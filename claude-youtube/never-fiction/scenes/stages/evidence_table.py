@@ -222,7 +222,7 @@ def area(name, at, to, size, watts, rgb, group, spread=180):
     o.visible_camera = False; return put(group, o)
 
 
-def window(name, at, along, up, cols, rows, azim, elev, watts, rgb, group, bar=4.0, dist=.45, far=2.4, src=.022):
+def window(name, at, along, up, cols, rows, azim, elev, watts, rgb, group, bar=4.0, dist=.45, far=2.4, src=.012):
     """The light of a window, drawn where it falls: `at` = the patch's near left corner on the table (mm), `along` and `up` = its two sides
     (mm), cols x rows panes with glazing bars `bar` wide. The frame that throws it hangs between the table and a small far source, so
     everything that stands or curls on the table breaks the pattern as it should."""
@@ -295,7 +295,7 @@ def lights():
     would come through a door left ajar. What each puts on the table (W/m2, measured): lamp about 4, window about 5, television about 5."""
     LIGHTS["lamp"] = spot("lamp", (-.170, -.055, .365), (.030, .004, .008), 11.0, LAMP_RGB, 27, 1.0, .028, "always")
     w = window("gold", (-27, 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33, 3.7, GOLD_RGB, "gold", bar=3.4)
-    v = window("tv", (-118, -63), (236, 9), (10, 47), 1, 1, -118, 30, .85, TV_RGB, "tv", bar=0, dist=.36, far=1.2, src=.055)
+    v = window("tv", (-118, -63), (186, 7), (10, 47), 1, 1, -118, 30, 2.0, TV_RGB, "tv", bar=0, dist=.36, far=1.2, src=.055)
     a = lambda az, el, d: Vector((math.sin(math.radians(az)) * math.cos(math.radians(el)), math.cos(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(el)))) * d
     spot("pool", (-.10, .12, .38), (.060, 0, 0), 4.2, LAMP_RGB, 19, .9, .022, "pool")
     spot("two_gold", a(52, 31, .6), (0, 0, 0), 9.5, GOLD_RGB, 30, .9, .008, "two"); spot("two_tv", a(-64, 31, .6), (0, 0, 0), 9.5, TV_RGB, 30, .9, .008, "two")

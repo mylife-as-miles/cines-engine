@@ -6,8 +6,8 @@ import bpy
 import numpy as np
 
 import hospital_bay_cloth as cloth
-from hospital_bay_kit import (M, Noise, bevel, dup, fillet, frames, grid, holder, lathe, loft, mesh, prism, quads, rbox, round_rect, smooth, span, sweep,
-                              tube)
+from hospital_bay_kit import (M, Noise, bevel, dup, fillet, frames, grid, holder, lathe, light, loft, mesh, only, prism, quads, rbox, round_rect, smooth,
+                              span, spot, sweep, tube)
 
 RX = (math.pi / 2, 0, 0)
 
@@ -65,7 +65,8 @@ def side_rail(p, side, up=True, length=1.28, y0=-0.52):
 
 
 def trolley(name, loc, rz=0.0, made=True, rails=(True, False), iv=True):
-    """An emergency department trolley, feet towards -y. made: sheet, pillow, blanket. rails: (its left, its right) up?"""
+    """An emergency department trolley, feet towards -y. made: sheet, pillow, blanket. rails: (its left, its right) up? "either": both
+    ways are built, and a camera shows "rail_up" or "rail_down"."""
     p = holder(name, loc, rz)
     # chassis: a long moulded cover over the base tubes, two bellows columns, four wheels
     for sx in (-1, 1):
@@ -119,8 +120,12 @@ def trolley(name, loc, rz=0.0, made=True, rails=(True, False), iv=True):
         for sy in (-1, 1):
             lathe("buffer", [(0, -0.020), (0.040, -0.019), (0.046, -0.012), (0.046, 0.012), (0.040, 0.019), (0, 0.020)], M["dark plastic"], 32, parent=p, loc=(sx * 0.345, sy * 1.005, 0.672))
             rbox("buffer arm", (0.050, 0.030, 0.012), (sx * 0.318, sy * 1.000, 0.672), M["grey enamel"], 0.002, 2, parent=p)
-    side_rail(p, -1, rails[0])
-    side_rail(p, 1, rails[1])
+    for side, up in zip((-1, 1), rails):
+        if up == "either":
+            only("rail_up", side_rail(p, side, True))
+            only("rail_down", side_rail(p, side, False))
+        else:
+            side_rail(p, side, up)
     # underneath: an oxygen cylinder lying in its cradle, a clip for papers
     c = holder("cylinder", (-0.02, -0.15, 0.400), 0, p)
     c.rotation_euler = (math.pi / 2, 0, math.radians(1.2))
@@ -390,6 +395,111 @@ def shade(on):
         o.hide_render = not on
 
 
+# ---------------------------------------------------------------- places for people
+SEAT = dict(loc=(-1.455, 5.055, 0.803), faces=(-0.819, 0.574))                                  # on the trolley's far edge, his back to the gap
+NURSE = dict(loc=(-1.02, 2.90, 0.0), faces=(-0.20, 0.98))                                       # at the curtain's free edge
+OFFICERS = (dict(loc=(1.02, 6.55, 0.0), faces=(-0.62, 0.78)), dict(loc=(1.66, 7.05, 0.0), faces=(-0.95, 0.30)))
+
+
+def people():
+    """Marked places (empties), the light of his phone, and a stand-in that shows his size (`figure`)."""
+    from hospital_bay_layers import group
+    f = np.array(SEAT["faces"])
+    spot("student_spot", SEAT["loc"], SEAT["faces"])
+    spot("nurse_spot", NURSE["loc"], NURSE["faces"])
+    for n, o in zip("ab", OFFICERS):
+        spot(f"officer_{n}_spot", o["loc"], o["faces"])
+    x, y, z = SEAT["loc"]
+    hand = (x + 0.40 * f[0], y + 0.40 * f[1], z + 0.37)
+    spot("phone_spot", hand, tuple(-f))
+    face = (x + 0.13 * f[0], y + 0.13 * f[1], z + 0.74)
+    a = light("phone", "AREA", hand, 7.0, PHONE, (0.065, 0.135), aim=face, spread=170)
+    group("phone", a)
+    # what of it reaches the curtain: a pool on the inner side of the cloth, beside him. It lights nothing else
+    b = light("phone on the cloth", "SPOT", (-1.47, 3.96, 1.10), 30.0, PHONE, radius=0.05, aim=(-1.36, 3.22, 1.14), cone=128, blend=1.0)
+    c = bpy.data.collections.new("curtain only")
+    c.objects.link(bpy.data.objects["curtain"])
+    b.light_linking.receiver_collection = c
+    group("glow", b)
+    only("figure", figure())
+
+
+PHONE = (0.58, 0.79, 1.00)
+
+
+def figure(at=SEAT, phone=True):
+    """A stand-in, seen from behind: a hooded top, jeans, short hair, the head bent over a phone. It shows how big he will be and how the
+    light falls on a back; the film uses the cast's own student."""
+    N = Noise(21)
+    p = holder("figure", at["loc"], math.degrees(math.atan2(at["faces"][1], at["faces"][0])))
+
+    def body(name, path, wide, deep, m, n=56, rings=46, power=2.5, wrinkle=0.0, fq=(5.0, 16.0)):
+        """path: points (x forward, y left, z up); wide across, deep along; eased between, wrinkled along the folds."""
+        path = np.array(path, float)
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+        t = np.linspace(0, s[-1], rings)
+
+        def ease(v):
+            v = np.asarray(v, float)
+            r = np.interp(t, s, v)
+            for _ in range(5):
+                r[1:-1] = (r[:-2] + 2 * r[1:-1] + r[2:]) / 4
+            return r
+        c = np.stack([ease(path[:, k]) for k in range(3)], 1)
+        w, d = ease(wide), ease(deep)
+        out = []
+        for i in range(rings):
+            tg = c[min(i + 1, rings - 1)] - c[max(i - 1, 0)]
+            tg /= np.linalg.norm(tg)
+            a = np.array([0.0, 1.0, 0.0]) - tg * tg[1]
+            a /= np.linalg.norm(a)
+            b = np.cross(a, tg)
+            q = np.linspace(0, 2 * math.pi, n, endpoint=False)
+            cq, sq = np.cos(q), np.sin(q)
+            k = (np.abs(cq) ** power + np.abs(sq) ** power) ** (-1 / power)
+            r = 1.0 + 0.0 * q
+            if wrinkle:
+                r = r + wrinkle * (N.fbm(q * fq[0] / 6.28 * 2 + 3, np.full(n, t[i] * fq[1]), 4)) * 2.2
+            out.append([tuple(c[i] + a * (w[i] * k[j] * cq[j] * r[j]) + b * (d[i] * k[j] * sq[j] * r[j])) for j in range(n)])
+        loft(name, out, m, parent=p, smooth=179)
+    cloth_, jean, hair, skin = M["stand hoodie"], M["stand jeans"], M["stand hair"], M["stand skin"]
+    body("torso", [(-0.02, 0, -0.03), (-0.035, 0, 0.05), (-0.045, 0, 0.16), (-0.035, 0, 0.28), (0.0, 0, 0.40), (0.035, 0, 0.485), (0.065, 0, 0.54), (0.090, 0, 0.580), (0.105, 0, 0.605)],
+         [0.188, 0.198, 0.188, 0.190, 0.203, 0.205, 0.168, 0.098, 0.064], [0.140, 0.150, 0.142, 0.140, 0.138, 0.124, 0.098, 0.074, 0.060], cloth_, wrinkle=0.030, fq=(4.0, 15.0))
+    for sy in (-1, 1):
+        body("sleeve", [(0.030, sy * 0.155, 0.505), (0.035, sy * 0.205, 0.455), (0.060, sy * 0.238, 0.36), (0.105, sy * 0.250, 0.25), (0.185, sy * 0.225, 0.195), (0.30, sy * 0.130, 0.245), (0.375, sy * 0.070, 0.300)],
+             [0.060, 0.078, 0.072, 0.066, 0.060, 0.050, 0.042], [0.060, 0.080, 0.072, 0.066, 0.058, 0.048, 0.040], cloth_, n=36, rings=40, power=2.1, wrinkle=0.060, fq=(3.0, 22.0))
+        body("hand", [(0.370, sy * 0.072, 0.300), (0.405, sy * 0.050, 0.325), (0.425, sy * 0.030, 0.352)], [0.030, 0.036, 0.018], [0.022, 0.026, 0.014], skin, n=20, rings=10, power=2.0)
+        body("thigh", [(-0.05, sy * 0.095, 0.045), (0.16, sy * 0.115, 0.062), (0.36, sy * 0.140, 0.060), (0.435, sy * 0.145, 0.020), (0.445, sy * 0.145, -0.08), (0.430, sy * 0.145, -0.38)],
+             [0.088, 0.086, 0.074, 0.070, 0.064, 0.058], [0.080, 0.078, 0.068, 0.066, 0.062, 0.058], jean, n=32, rings=34, power=2.1, wrinkle=0.035, fq=(3.0, 14.0))
+        body("shoe", [(0.37, sy * 0.145, -0.415), (0.43, sy * 0.145, -0.415), (0.60, sy * 0.150, -0.440)], [0.036, 0.046, 0.030], [0.030, 0.044, 0.022], M["dark plastic"], n=24, rings=14, power=2.4)
+    # the hood lies on his back in two soft folds
+    for w, path in ((0.052, [(0.150, 0.095, 0.580), (0.075, 0.128, 0.575), (0.000, 0.108, 0.560), (-0.045, 0.045, 0.545), (-0.050, -0.045, 0.545), (0.000, -0.108, 0.560), (0.075, -0.128, 0.575), (0.150, -0.095, 0.580)]),
+                    (0.046, [(0.060, 0.140, 0.530), (-0.020, 0.125, 0.505), (-0.075, 0.062, 0.470), (-0.088, 0.0, 0.452), (-0.075, -0.062, 0.470), (-0.020, -0.125, 0.505), (0.060, -0.140, 0.530)])):
+        k = len(path)
+        r = [w * (0.55 + 0.45 * math.sin(math.pi * j / (k - 1))) for j in range(k)]
+        tb = tube("hood", path, r, cloth_, bend=0.05, seg=22, parent=p)
+        del tb
+    head = holder("head", (0.158, 0, 0.700), 0, p)
+    head.rotation_euler.y = math.radians(27)
+    import bmesh
+    for name, loc, size, m in (("skull", (0.006, 0, 0.0), (0.096, 0.076, 0.116), skin), ("hair", (-0.010, 0, 0.022), (0.100, 0.083, 0.108), hair), ("nape", (-0.045, 0, -0.030), (0.056, 0.066, 0.060), hair),
+                               ("ear", (0.006, 0.079, -0.006), (0.019, 0.010, 0.032), skin), ("ear", (0.006, -0.079, -0.006), (0.019, 0.010, 0.032), skin)):
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1.0)
+        V = np.array([v.co for v in bm.verts])
+        F = [tuple(v.index for v in f.verts) for f in bm.faces]
+        bm.free()
+        if m is hair:
+            q = np.arctan2(V[:, 1], V[:, 0])
+            V *= (1 + 0.035 * N.fbm(q * 5.0 + 2, V[:, 2] * 2.0, 4) + 0.020 * N.fbm(q * 22.0, V[:, 2] * 3.0, 3))[:, None]
+        mesh(name, V * np.array(size), F, m, smooth=179, parent=head, loc=loc)
+    body("neck", [(0.075, 0, 0.560), (0.105, 0, 0.610), (0.135, 0, 0.665)], [0.060, 0.056, 0.058], [0.058, 0.056, 0.060], skin, n=28, rings=12, power=2.0)
+    if phone:
+        ph = rbox("phone", (0.072, 0.150, 0.008), (0.40, 0, 0.37), M["dark plastic"], 0.006, 3, parent=p)
+        ph.rotation_euler = (0, math.radians(-52), math.radians(90))
+    return p
+
+
 def monitor(loc, rz=0.0):
     """A patient monitor on a wall arm, switched off. Faces -y."""
     p = holder("monitor", loc, rz)
@@ -466,6 +576,10 @@ def extra_mats():
     from hospital_bay_kit import Mat
     mats.plastic("trolley grey", (0.300, 0.350, 0.352), 0.40, 0.35, 500.0, dirt=0.35)
     mats.metal("chair steel", (0.42, 0.44, 0.44), 0.30, dull=0.28)
+    mats.cotton("stand hoodie", (0.110, 0.145, 0.200), 1.5, 0.0)
+    mats.cotton("stand jeans", (0.030, 0.045, 0.085), 0.8, 0.0)
+    mats.plastic("stand hair", (0.018, 0.014, 0.011), 0.62, 0.9, 420.0, dirt=0.0)
+    mats.plastic("stand skin", (0.420, 0.270, 0.200), 0.55, 0.15, 500.0, dirt=0.0)
     mats.plastic("glove", (0.16, 0.30, 0.52), 0.55, 0.2, through=0.2, dirt=0.0)
     mats.plastic("bin bag", (0.55, 0.50, 0.035), 0.30, 0.15, 60.0, dirt=0.05)
     g = Mat("exam glow")
@@ -481,20 +595,21 @@ def extra_mats():
 
 def build():
     extra_mats()
-    trolley("trolley", (-1.20, 5.335, 0), 0.0)
+    trolley("trolley", (-1.26, 5.31, 0), -6.0, rails=("either", False))
     trolley("parked trolley", (2.06, 9.35, 0), 1.5, made=False, rails=(True, True), iv=False)
-    chair("chair a", (-2.02, 2.70, 0), 4.0)
-    chair("chair b", (-1.40, 2.64, 0), -9.0)
-    sharps((-0.655, 6.416, 1.035))
+    chair("chair a", (-2.06, 2.80, 0), 4.0)
+    chair("chair b", (-1.44, 2.76, 0), -9.0)
+    sharps((-0.760, 6.416, 1.035))
     dispenser((0.0, 0.0, 0.0), 0, "gloves").location = (-0.20, 6.50, 1.30)
     g = dispenser((0, 0, 0), -90, "gel")
     g.location = (0.20, 4.30, 1.18)
     pedal_bin((-0.10, 6.02, 0), -90)
-    monitor((-2.12, 6.18, 1.74), 14)
+    only("monitor", monitor((-2.12, 6.18, 1.70), 14))
     cabinet((-2.33, 5.60, 0), 90)
     kidney((-2.34, 5.52, 0.800), 62)
     stool((-0.02, 5.10, 0), 20)
     drip_stand((0.66, 6.10, 0), 15)
     exam_lamp()
     sitter()
+    people()
     # a lamp somebody left on standby is the only red thing here: the monitor's; it belongs to the cool group by default

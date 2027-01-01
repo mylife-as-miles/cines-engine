@@ -14,17 +14,6 @@ DENIM = dict(weight=380, warp=86, weft=82, shear=56, bend=11, stretch=1.3)
 FLANNEL = dict(weight=300, warp=78, weft=74, shear=50, bend=7.5, stretch=1.4)       # soft grey wool trousers
 LAMBSWOOL = dict(weight=340, warp=34, weft=26, shear=16, bend=2.6, stretch=0.7)     # a close rib jumper
 
-# what each of our garments takes the place of in the editor's package, and the editor's garments that are worn over ours
-REPLACES = {"trousers": ("oxfordTrousers", "cargo", "berryFlares", "paddockFlares"), "top": ("knitCrew", "longTee", "tourTee"),
-            "coat": ("oxfordCoat",), "shirt": ("checkShirt",), "jacket": ("motoJacket",)}
-OUTSIDE = ("hoodie",)
-
-
-def replaced(g, names):
-    """g: what the package says about one of the editor's garments (its id and type)."""
-    return any(t in (g["id"], g["type"]) for n in names for t in REPLACES.get(n, ()))
-
-
 COARSE = float(os.environ.get("COARSE", "1"))                   # a quick look: COARSE=1.4 sews with larger triangles
 
 # innermost first; "over" (below) says what each garment is draped over

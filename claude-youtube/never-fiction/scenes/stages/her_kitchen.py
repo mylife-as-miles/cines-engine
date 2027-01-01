@@ -1,10 +1,13 @@
-"""her_kitchen: a small rented kitchen in the English Midlands, late on a winter night. One lamp low over a table for two: a dinner kept under a
-second plate, tea gone cold, a telephone lying face up with its screen on and nothing on it. Washing on the line, nobody on the road.
-Somebody is being waited for.
+"""her_kitchen: a small rented kitchen in the English Midlands. One lamp low over a table for two, washing on the line, a window on a street of
+brick houses; the weekend is mild and wet and the warm room has misted the foot of the glass.
 
-Cameras: wide, phone (close past the phone to the window), window (from behind the place where a man will stand and look out: about
-x 0.12, y 0.50, facing +y), table. Gold from the one lamp, blue from the street.
+Three states, by camera: `dusk` (an afternoon: coffee for two, a cigarette left on a saucer, the blue coming up outside), `night` (a dinner kept
+warm under a second plate, tea gone cold, a dark telephone: somebody is being waited for) and `street` (the same night seen from the road).
+The telephone is black glass; only `phone_lights` shows it lit, by its own light group, so the same picture exists dark and lit.
+
+People stand or sit on the markers <who>_spot (moved for each camera; <who>_spot.<camera> stay). Gold from the one lamp, blue from outside.
 """
+import os
 import sys
 import traceback
 
@@ -14,28 +17,75 @@ import her_kitchen_room as room
 import her_kitchen_things as things
 import romania_table_food as food
 import romania_table_kit as k
+import romania_table_layers as layers
 import romania_table_room as rr
 import romania_table_soft as soft
 import romania_table_ware as ware
-from romania_table_kit import SNOW
+from romania_table_kit import GOLD, SNOW
 
-MAN = (0.12, 0.50)                                                 # his place at the window: feet here, looking along +y
+BIG = (1920, 1080)
+_cx, _cy, _cz, _cr = things.CLOCK
+_phone = dict(loc=(-0.700, -1.060, 1.040), aim=(-0.800, 0.060, 0.800), lens=33, focus="phone_mark", fstop=3.2, state="night", final_res=BIG)
 CAMERAS = {
-    "wide": dict(loc=(1.18, -1.74, 1.52), aim=(-0.50, 0.36, 1.00), lens=26, focus="cover_mark", fstop=5.0, final_res=(1920, 1080)),
-    "phone": dict(loc=(-1.045, -0.960, 0.905), aim=(-0.640, 0.300, 0.905), lens=34, focus="phone_mark", fstop=3.2, final_res=(1920, 1080)),
-    "window": dict(loc=(-0.06, -1.74, 1.50), aim=(0.14, 1.45, 1.37), lens=30, focus="sill_mark", fstop=4.0, final_res=(1920, 1080)),
-    "table": dict(loc=(-0.400, -0.760, 1.240), aim=(-1.035, -0.075, 0.775), lens=45, focus="cover_mark", fstop=3.5, final_res=(1920, 1080)),
+    # night
+    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
+    "phone": _phone,
+    "phone_him": dict(_phone, spots={"partner": ((-0.340, 0.520, 0.0), 0.0)}),
+    "phone_lights": dict(_phone, gains={"phone": 1.0}),
+    "place": dict(loc=(-0.400, -0.760, 1.240), aim=(-1.035, -0.075, 0.775), lens=45, focus="cover_mark", fstop=3.5, state="night", final_res=BIG),
+    "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),
+    "ceiling": dict(loc=(0.55, -1.35, 1.05), aim=(-0.85, 0.45, 2.05), lens=24, focus=None, fstop=8.0, state="night", frame=60, final_res=BIG),
+    "maria_reaches": dict(loc=(-0.62, -2.45, 1.42), aim=(-0.90, -0.40, 0.95), lens=40, focus="phone_mark", fstop=3.2, state="night reach", hide=("k_wall_near",),
+                          spots={"maria": ((-1.030, -0.960, 0.0), 0.0)}, pose={"maria": "sit reach"}, final_res=BIG),
+    "partner_stands": dict(loc=(0.62, -1.62, 1.50), aim=(-0.72, 0.05, 1.06), lens=30, focus="partner_back", fstop=3.5, state="night up",
+                           spots={"partner": ((-0.420, -0.620, 0.0), 42.0)}, pose={"partner": "phone"}, final_res=BIG),
+    "partner_window": dict(loc=(0.90, -1.74, 1.50), aim=(0.02, 1.45, 1.36), lens=30, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.330, 0.500, 0.0), 0.0)}, final_res=BIG),
+    # dusk
+    "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.930, -0.175, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
+    "cups_close": dict(loc=(-1.100, -0.800, 0.805), aim=(-0.640, 0.300, 0.965), lens=40, focus="cups_mark", fstop=2.8, state="dusk", final_res=BIG),
+    "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=27, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
+    # the same night from the road
+    "from_street": dict(loc=(-1.20, 9.20, 1.35), aim=(0.35, 1.60, 1.55), lens=50, focus="sill_mark", fstop=4.0, state="night street", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
 }
 EXPOSURE = 0.0
+GROUPS = [("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
+          ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone", "phone")]
+GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "head": 0.0},
+         "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "head": 0.0}}
+for _n, _c in CAMERAS.items():
+    _c["gains"] = {**GAINS[_c["state"].split()[0]], **_c.get("gains", {})}
 
 
 def light():
-    """The lamp over the table (in things.pendant), the blue of the street at the window, the telephone's own glow."""
+    """The lamp over the table is in things.pendant. Here: what its light does when it comes back off the primrose wall, the blue of the street at
+    the window and in the corners the lamp does not reach, and the telephone's own glow."""
     w = room.WIN
     cx = (w["x0"] + w["x1"]) / 2
-    k.light("street_shade", "AREA", (cx, room.Y1 + 0.42, 1.62), SNOW, 4.0, (cx - 0.1, 0.0, 0.75), shape="RECTANGLE", size=1.05, size_y=0.90)
-    k.light("phone_glow", "AREA", (-0.905, -0.455, room.TABLE["h"] + 0.022), (0.66, 0.80, 1.0), 0.045, (-0.905, -0.455, 2.0), shape="RECTANGLE", size=0.064, size_y=0.140)
+    k.light("lamp_bounce", "AREA", (room.X0 + 0.05, -0.30, 1.45), (1.0, 0.70, 0.36), 6.5, (0.55, -0.30, 1.00), shape="RECTANGLE", size=1.7, size_y=1.1)
+    k.light("street_shade", "AREA", (cx, room.Y1 + 0.42, 1.62), SNOW, 13.0, (cx - 0.1, 0.0, 0.75), shape="RECTANGLE", size=1.05, size_y=0.90)
+    k.light("blue_air", "AREA", (0.55, -0.35, room.TOP - 0.04), (0.30, 0.48, 1.0), 5.0, (0.45, -0.30, 0.0), shape="RECTANGLE", size=1.3, size_y=2.6)
+    for n in ("lamp_bounce", "blue_air"):
+        bpy.data.objects[n].visible_glossy = False
+    x, y, _ = things.PHONE
+    k.light("phone_glow", "AREA", (x, y, room.TABLE["h"] + 0.022), (0.66, 0.80, 1.0), 0.16, (x, y, 2.0), shape="RECTANGLE", size=0.064, size_y=0.140)
     k.empty("sill_mark", (0.15, room.Y1 + 0.02, 1.30))
+    k.empty("partner_back", (0, 0, 1.3))
+    k.empty("maria_back", (0, 0, 1.3))
+
+
+def prepare(name, c):
+    """Before each picture: the hour, the frame, and the focus mark at the back of whoever stands there."""
+    sc = bpy.context.scene
+    sc.frame_set(c.get("frame", 1))
+    things.set_clock(c.get("time", 16.10 if "dusk" in c["state"] else 22.15))
+    for who, (at, facing) in c.get("spots", {}).items():
+        o = bpy.data.objects.get(who + "_back")
+        if o is not None:
+            o.location = (at[0], at[1], 1.30)
+    cam = sc.camera
+    f = c.get("focus")
+    if f and f.endswith("_back") and cam.data.dof.use_dof:
+        cam.data.dof.focus_object = bpy.data.objects[f]
 
 
 def finish():
@@ -49,10 +99,17 @@ def finish():
     k.glow_round_lights()
 
 
+def by_lamp():
+    layers.group_all(GROUPS, "small")
+    layers.install(CAMERAS, None, EXPOSURE)
+    k.by_camera(CAMERAS, prepare)
+
+
 def build(cast=True):
     for q in (ware, rr, food, soft, room, things):
         q.materials()
     here = {}
+    part = os.environ.get("RT_PART", "")
 
     def front():
         here["front"] = room.fridge()
@@ -60,9 +117,15 @@ def build(cast=True):
     def dinner():
         things.table()
         things.laid(things.runner())
-    for f in (room.shell, room.window, room.units, front, room.street, dinner, things.washing, things.clutter, lambda: things.magnets(here["front"]), things.chairs, things.pendant, light, finish):
+
+    def outside():
+        k.only("street", room.facade)
+    for f in (room.shell, room.window, room.units, front, room.street, room.headlights, outside, dinner, things.washing, things.clutter, lambda: things.magnets(here["front"]), things.clock, things.chairs, things.pendant, light, finish, by_lamp):
+        if part == "bare" and f in (things.washing, things.chairs):
+            continue
         try:
             f()
         except Exception:
             print("BROKEN", getattr(f, "__name__", f), flush=True)
             traceback.print_exc(file=sys.stdout)
+    _ = GOLD

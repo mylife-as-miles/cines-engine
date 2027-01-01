@@ -15,6 +15,7 @@ from romania_table_kit import M, smooth, fractal, noise
 X0, X1, Y0, Y1, TOP = -2.15, 2.15, -2.30, 1.80, 2.58
 WIN = dict(x0=-1.36, x1=-0.16, z0=0.66, z1=1.93, deep=0.40)        # the hole in the far wall
 DOOR = dict(y0=0.86, y1=1.70, z1=2.02)                             # in the right-hand wall, near the window
+BARS = (0.335, 0.675)                                             # glazing bars: three small panes to a casement
 STOVE = dict(x0=0.30, x1=1.02, y0=1.16, y1=1.74, h=1.96)
 
 
@@ -285,7 +286,7 @@ def shell():
 
 
 def window():
-    """Two old casements with one glazing bar each, in a frame; the outer pair stands a hand's breadth behind."""
+    """Two old casements of three small panes each, in a frame; the outer pair stands a hand's breadth behind."""
     w = WIN
     z0, z1, x0, x1 = w["z0"] + 0.004, w["z1"] - 0.018, w["x0"] + 0.028, w["x1"] - 0.028
     for row, y in (("in", Y1 + 0.215), ("out", Y1 + 0.345)):
@@ -296,7 +297,7 @@ def window():
         for s, (a, b_) in enumerate(((x0 + f, mid), (mid, x1 - f))):
             s0, s1, q = z0 + f, z1 - f, 0.040
             for n, xx, zz in (("l", (a, a + q), (s0, s1)), ("r", (b_ - q, b_), (s0, s1)), ("b", (a + q, b_ - q), (s0, s0 + q * 1.3)), ("t", (a + q, b_ - q), (s1 - q, s1)),
-                              ("m", (a + q, b_ - q), (s0 + (s1 - s0) * 0.66, s0 + (s1 - s0) * 0.66 + 0.024))):
+                              *[(f"m{i}", (a + q, b_ - q), (s0 + (s1 - s0) * p, s0 + (s1 - s0) * p + 0.022)) for i, p in enumerate(BARS)]):
                 k.span(f"sash_{row}{s}_{n}", xx, (y - 0.022, y + 0.018), zz, M["white paint"], 0.004)
             g = k.mesh(f"pane_{row}{s}", [(a + q - b_ / 2 - a / 2, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, (s1 - s0) / 2), (a + q - b_ / 2 - a / 2, 0, (s1 - s0) / 2)], np.array([[0, 1, 2, 3]]), M["pane"], False)
             g.location = ((a + b_) / 2, y, (s0 + s1) / 2)
@@ -306,7 +307,8 @@ def window():
             k.tube("latch", k.curve([(mid, y - 0.030, z0 + 0.555), (mid, y - 0.060, z0 + 0.555), (mid - 0.012, y - 0.066, z0 + 0.540), (mid - 0.016, y - 0.066, z0 + 0.470)], 6), 0.0065, M["brass"])
     # snow that has settled on the outer bars and the outer sill
     rng = np.random.default_rng(2)
-    for (a, b_), z, h in (((x0, x1), z0 + 0.045, 0.055), ((x0 + 0.045, (x0 + x1) / 2), z0 + 0.045 + (z1 - z0 - 0.09) * 0.66 + 0.024, 0.020), (((x0 + x1) / 2, x1 - 0.045), z0 + 0.045 + (z1 - z0 - 0.09) * 0.66 + 0.024, 0.017)):
+    half = ((x0 + 0.045, (x0 + x1) / 2), ((x0 + x1) / 2, x1 - 0.045))
+    for (a, b_), z, h in [((x0, x1), z0 + 0.045, 0.055)] + [(half[i], z0 + 0.045 + (z1 - z0 - 0.09) * p + 0.022, 0.020 - 0.003 * i) for i in (0, 1) for p in BARS]:
         t = np.linspace(0, 1, 60)
         q = np.linspace(0, np.pi, 9)
         xx = a + (b_ - a) * t
@@ -325,7 +327,7 @@ def curtain():
     for s in (-1, 1):
         k.mesh("rail_end", *k.ball_geo(0.017, 20, 10), M["brass"]).location = ((w["x0"] - 0.245) if s < 0 else (w["x1"] + 0.245), y, z + 0.012)
     W, H = sh.LACE
-    for side, (a, b_, hooks) in (("l", (w["x0"] - 0.20, -0.985, 15)), ("r", (-0.585, w["x1"] + 0.20, 15))):
+    for side, (a, b_, hooks) in (("l", (w["x0"] - 0.20, -1.075, 15)), ("r", (-0.500, w["x1"] + 0.20, 15))):
         V, F, uv, nu, nv = k.sheet(W, H, 0.0125)
         t = V[:, 0] / W + 0.5
         hang = np.zeros_like(V)

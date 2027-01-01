@@ -1,6 +1,6 @@
 # They Were Looking for Maria
 
-Maria's version of the third False Floor documentary. One calm male narrator, 1,442 narrated words, 9 recorded passages, 11:33.
+Maria's version of the third False Floor documentary. One calm male narrator, 1,442 narrated words, 9 recorded passages, 11:29.
 
 ## Titles
 
@@ -27,13 +27,13 @@ He wanted a stranger. Maria Saceanu had a partner waiting to hear from her, a fr
 |  | The hook | 0:00 | 0:31 | 64 | who gets there first |
 | 1 | Maria | 0:31 | 1:24 | 225 | two men are waiting for her, and one is already in that house |
 | 2 | A student | 1:55 | 1:53 | 280 | he's the only person she's a stranger to |
-| 3 | A friend | 3:49 | 2:20 | 279 | two calls that nothing connects, and the need for a third |
-| 4 | A guest | 6:09 | 2:27 | 300 | his last story, and it's about her |
-| 5 | Her father | 8:36 | 2:56 | 294 | nothing: it stops at a statement we can't read |
+| 3 | A friend | 3:49 | 2:18 | 279 | two calls that nothing connects, and the need for a third |
+| 4 | A guest | 6:07 | 2:27 | 300 | his last story, and it's about her |
+| 5 | Her father | 8:34 | 2:54 | 294 | nothing: it stops at a statement we can't read |
 
 ## The script
 
-Seconds are the line and the pause after it, estimated from the pace of the last film's narrator. The recorded voices are guesses until we have the files. "On the glass" means the gold touches only the windows of her car. Emi is said EH-mee. Places in `code type` are the brief's.
+Seconds are the line and the pause after it, timed with the channel's free narrator voice on this machine at normal speed, except 03.11, 03.16, 05.08 and 05.10, which are estimated at the same pace. The recorded voices are guesses until we have the files. "On the glass" means the gold touches only the windows of her car. Emi is said EH-mee. Places in `code type` are the brief's.
 
 ### The hook
 
@@ -101,12 +101,12 @@ Seconds are the line and the pause after it, estimated from the pace of the last
 | 03.08 | In those same hours, Maria's partner is trying to reach her. This is Samantha Lewis, a senior detective on the case. | `her_kitchen`: her partner from behind, the phone at his ear. He takes it down and looks at it. | Home | 8.2 |
 | 03.09 | [REAL VOICE: Det Ch Insp Samantha Lewis, "Her partner then made attempts to contact her and it was very unusual that he was unable to contact her.", Press Association, 4 December 2026] | Her voice over a place still set at the table. Captions and wave. | Home | 8.0 |
 | 03.10 | [REAL VOICE: an officer and Benjamin Day, "What's gone on? Have you been attacked? Have you been somewhere to meet someone and something's gone on and you've ended up injured? To be honest with you, your story doesn't quite check out." / "I don't know if it was a wild dog or what happened. I don't know.", police body-worn video, SWNS, 7 October 2026] | The police film again, now on a small monitor on the `evidence_table`. He's a quarter of the frame. | Record | 19.5 |
-| 03.11 | They don't believe him. But he's badly cut, so he's taken to the hospital. In the end he tells a nurse he did it himself, with a knife. He doesn't say how. | `pavement`: an empty kerb, the blue light going off the wall. Then `hospital_bay`: a nurse from behind, drawing a curtain. | Screen | 12.0 |
+| 03.11 | They don't believe him. But he's badly cut, so he's taken to the hospital. In the end he tells a nurse he did it himself, with a knife. He doesn't say how. | `pavement`: an empty kerb, the blue light going off the wall. Then `hospital_bay`: a nurse from behind, drawing a curtain. | Screen | 10.7 |
 | 03.12 | Maria's partner could leave it till morning. He gets hold of a friend of hers. | `her_kitchen`: her partner stands up. From behind, he looks for a number. | Home | 5.0 |
 | 03.13 | She could tell him to wait. She calls the police. We don't know what time that was. | The friend from behind, the phone at her ear now. Then a paper strip with the night's times on it. A gold pin lies beside it, because nobody knows where it goes. | Home, then record | 5.6 |
 | 03.14 | You don't need their names. They didn't ask to be in this. | The judge's page. A slip of paper lies over one word, a name. | Record | 3.4 |
 | 03.15 | What the two of them did gets one sentence in the judge's remarks. Because of it, the police know Maria's missing. They treat her as high risk, and they have the number of her car. | The real sentence, paragraph 30, the name covered. Then the back of her car, its number in the dark. | Record, then home (on the glass) | 11.6 |
-| 03.16 | So that's two calls in one night. One was from a man who said a dog had bitten him. The other was about a woman nobody can reach. Nothing connects them. | The strip: a white pin at 12.50, the loose gold pin, bare wood between them. | Record | 11.6 |
+| 03.16 | So that's two calls in one night. One was from a man who said a dog had bitten him. The other was about a woman nobody can reach. Nothing connects them. | The strip: a white pin at 12.50, the loose gold pin, bare wood between them. | Record | 10.4 |
 | 03.17 | It takes a third call to do that. | The camera follows the strip to the right. Nothing is on it yet. | Record | 3.2 |
 
 ### 4. A guest
@@ -149,9 +149,9 @@ Seconds are the line and the pause after it, estimated from the pace of the last
 | 05.05 | He pleads not guilty. He says he only wanted to film a tribute to the show, and that Maria came at him with a knife. | `court`: the bench, the dock glass, the clock. Nobody. | Record (court) | 7.8 |
 | 05.06 | The judge called that untrue. There were wounds on both her hands, and he was in no doubt how she got them. She was trying to protect herself. | The judge's page; the camera finds the real words "attempts to protect herself". The lines around them stay dark. | Record | 9.0 |
 | 05.07 | The trial starts the next October. On the second day, he pleads guilty. Later he tells a psychiatrist he'd been there "to try and get away with homicide". The judge could find no other reason. | `court`: cold windows, the clock. Then the page with the real words "to try and get away with homicide". It turns. | Record (court, then table) | 13.2 |
-| 05.08 | On the fourth of December he gets a life sentence, with at least twenty-five years and eight months of it inside. That's the last of him. | His police photograph, once, as it is, stamp-sized on the wood. A hand closes the folder over it. | Record | 9.9 |
+| 05.08 | On the fourth of December he gets a life sentence, with at least twenty-five years and eight months of it inside. That's the last of him. | His police photograph, once, as it is, stamp-sized on the wood. A hand closes the folder over it. | Record | 8.9 |
 | 05.09 | [REAL VOICE: Det Ch Insp Samantha Lewis, "This investigation is about Maria. It is absolutely about her and about what happened to her.", Press Association, 4 December 2026] | Her voice over the closed folder. The lamp, nothing else on the table. Captions and wave. | Record | 7.1 |
-| 05.10 | You've heard his voice. Of Maria, we have one photograph. | On "one photograph": hers, whole, full colour, alone. Hold in silence. | Her photo, as it is | 9.3 |
+| 05.10 | You've heard his voice. Of Maria, we have one photograph. | On "one photograph": hers, whole, full colour, alone. Hold in silence. | Her photo, as it is | 8.9 |
 | 05.11 | Page six. | The foot of a page: "Page 6 of 12". | Record | 1.9 |
 | 05.12 | [REAL VOICE: Mr Justice Bryan, "What is all the more poignant is that it was at the present time of year that Maria travelled every year to be with her family in Romania, and she will never again be able to return home for Christmas, she will never have the possibility of getting married and having children, and her father will never have the possibility of becoming a grandfather.", sentencing remarks, paragraph 32, 4 December 2026] [CHECK: he may have worded it a little differently on film] | The judge on film for the first words. On "Romania", `romania_table`, snow at the window. On "her father", her father from behind, sitting down. One chair is empty. | Record (court), then home | 28.5 |
 | 05.13 | We counted the headlines of the news reports we used for this film. There are twenty. Seventeen have the name of the TV series in them. One has Maria's name. The title you clicked on doesn't. [CHECK: count again when the source list is final] | Twenty plain paper slips dealt into piles: seventeen, two, one. Nothing is written on them. The one catches gold. | Record | 14.0 |
@@ -180,19 +180,19 @@ Seconds are the line and the pause after it, estimated from the pace of the last
 ## Doubts
 
 1. **The last line rests on a fact we've only seen in search extracts:** that her father asked for his statement to stay private. It was found twice that way, and never on a page. If it's right, he asked for privacy, so if his figure feels like an intrusion, play the line over the empty chair.
-2. **I don't say who Ina Suci is to Maria's partner.** The record offers "her partner's sister". Spoken beside her full name, that could give viewers half of the partner's.
+2. **I don't say how Ina Suci was related to Maria.** Beside her full name it would point to a private person.
 3. **"She's told her partner where she's going" (01.10)** may make people ask why nobody went there. The record has no answer. It's said once, early, and nothing leans on it later.
 4. **"The third call"** counts the calls. The record doesn't say the friend rang before the landlord, and the film shouldn't be cut to suggest a time.
 5. **The detective speaks three times (03.09, 04.20 and 05.09), and no recording of those words is confirmed.** The catalogue thinks a BBC film may have a detective on camera (D1). If her words aren't on it, the narrator reads the first two with the words as type, and 05.09 goes. 04.20 would lose the most.
 6. **The hook needs the real 999 recording.** Only seven words of it are in print. The question ends at 26 seconds with four allowed for the call, so the real sentence can run to about eight. If it's longer, cut 00.05, which comes back in 03.03.
 7. **05.13 points at our own title.** It fails if the title on YouTube ever has her name in it. If the author would rather not, cut its last sentence and keep the count.
 8. **"Emi" is a family name.** It's used once. If it feels like taking something, cut 05.14 and nothing else has to change.
-9. **Her death is told at 3:34.** That's on purpose. After it the suspense is whether he gets back into that room, and nobody is strung along about whether she's alive. The answer to the opening question comes at 8:04.
+9. **Her death is told at 3:34.** That's on purpose. After it the suspense is whether he gets back into that room, and nobody is strung along about whether she's alive. The answer to the opening question comes at 8:02.
 10. **Left out on purpose:** the 78 injuries, many of them after her death; what was on the list; his late apology; figures on danger to sex workers; and his autism. If fairness needs the last one, two sentences fit after 02.04: "He's autistic. The judge was careful about that: it may explain why he fixed on the show, and the decision to kill was his own."
 11. **His rented car stood on the same driveway.** Keep the frames tight on hers.
 12. **The cups, the suitcase and the laid table** are pictures of what the record says, an evening with Ina and a journey home. They aren't claims about her rooms.
-13. **Her photograph, the police film and the judge's film** each come with terms, and nobody has asked her family. That's for the author to settle before release.
-14. **It runs 11:33 with the free narrator at normal speed.** A slower read has about 25 seconds to use before twelve minutes. If it still runs over, cut 02.06 and 02.07 together, then 05.02 and 05.03 together, and in that case 05.04 opens "Three days later it's Christmas Eve".
+13. **Her photograph, the police film and the judge's film** each come with terms, and I've seen nothing to say her family has been asked. That's for the author to settle before release.
+14. **It runs 11:29 with the free narrator at normal speed.** A slower read has about 30 seconds to use before twelve minutes. If it still runs over, cut 02.06 and 02.07 together, then 05.02 and 05.03 together, and in that case 05.04 opens "Three days later it's Christmas Eve".
 
 ## If a check fails
 

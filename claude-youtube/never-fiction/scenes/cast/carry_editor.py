@@ -1,13 +1,15 @@
-"""Drape the editor's own garments (its washed hoodie and cargo jeans) on a character in a film pose. Same solver
-environment as make_clothes.py:
+"""Drape one of the editor's own garments (its washed hoodie) on a character in a film pose. Same solver environment as
+make_clothes.py:
 
-    $PY -B carry_editor.py <character> <pose>
+    $PY -B carry_editor.py <character> <pose> [garment ...] [finish]
 
-editor_clothes.py has taken the garments off the editor's A-pose export and made an even sheet of each. Here the
-sheets settle on the A-pose body, ride it into the pose and rest there, exactly like the garments cut in patterns/;
-then every point of the editor's garment (seams, stitching, pockets, rivets, cord) is carried by the sheet under it.
-Writes $CAST_OUT/cloth/<character>-<pose>-<garment>.npz with the new points of the editor's mesh, in its own order.
+editor_clothes.py has taken the garment off the editor's A-pose export and made an even sheet of each of its pieces. Here the
+sheets settle on the A-pose body, over the clothes of ours that lie under them, ride it into the pose and rest there, exactly
+like the garments cut in patterns/; then every point of the editor's garment (seams, stitching, pocket, hood, cord) is carried
+by the sheet under it. The new points go into <character>-<pose>-worn.npz in place of the rig's, where finish.py and assemble.py
+find them. "finish" alone repeats only that last part.
 """
+import json
 import os
 import sys
 
@@ -20,9 +22,10 @@ import drape as D  # noqa: E402
 from make_clothes import layer, moving  # noqa: E402
 from patterns.wearer import OUT, Wearer  # noqa: E402
 
-# weight g/m2, stiffness as in patterns/: a washed heavy cotton fleece, its ribbing, and dark denim
+SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
+
+# weight g/m2, stiffness as in patterns/: a washed heavy cotton fleece and its ribbing
 CLOTH = {
-    "cargo": {"whole": dict(weight=380, warp=86, weft=82, shear=56, bend=11, stretch=1.3)},
     "hoodie": {"body": dict(weight=420, warp=50, weft=42, shear=32, bend=9, stretch=0.9),
                "sleeves": dict(weight=420, warp=50, weft=42, shear=32, bend=9, stretch=0.9),
                "hood": dict(weight=520, warp=54, weft=48, shear=36, bend=16, stretch=0.9),
@@ -31,6 +34,7 @@ CLOTH = {
 
 
 GRIP = 0.86
+UNDER = {"hoodie": ["trousers"]}                                  # clothes of ours it is draped over
 
 
 def flat(P, T):
@@ -101,14 +105,10 @@ def zipped(P, T, of, reach=0.022):
     return (np.vstack([T, new]), np.r_[of, lab], len(used) // 2) if new else (T, of, 0)
 
 
-def hold(P, T, of, name, depth=0.026):
-    """What stays put on the wearer: the whole waistband of the jeans, and the hoodie's ribbed cuffs on the wrists."""
-    if name != "cargo":
-        c = np.unique(T[of == "ribbing"])
-        return c[np.abs(P[c, 0]) > 0.30]
-    from finish import boundary_loops
-    top = max(boundary_loops(T), key=lambda L: P[L, 2].mean() + 0.1 * (len(L) > 40))
-    return np.flatnonzero(cKDTree(P[top]).query(P)[0] < depth)
+def hold(P, T, of):
+    """What stays put on the wearer: the ribbed cuffs on the wrists."""
+    c = np.unique(T[of == "ribbing"])
+    return c[np.abs(P[c, 0]) > 0.30]
 
 
 def carried(P0, sheet0, sheet1, T, of_sheet, near):
@@ -150,7 +150,7 @@ def carried(P0, sheet0, sheet1, T, of_sheet, near):
     return out
 
 
-def run(cid, pose, names=("cargo", "hoodie"), log=print):
+def run(cid, pose, names=("hoodie",), log=print):
     w = Wearer(cid)
     d = np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz"))
     last = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["frames"][-1].astype(float) if pose != "a" else w.P
@@ -163,9 +163,9 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
         _, foot, _ = Body(w.P.astype(np.float32), w.F).closest(c.astype(np.float32), 0.5)
         T, _ = D.orient(T, P, c - foot)
         rest = flat(P, T)
-        if name == "hoodie":                                       # its bottom rib grips: knitted narrower than the body of it
-            low = (of == "ribbing") & (np.abs(P[T][:, :, 0]) < 0.24).all(1) & (P[T][:, :, 2].max(1) < w.waist + 0.02)
-            rest[low, :, 0] *= GRIP
+        # its bottom rib grips: knitted narrower than the body of it
+        low = (of == "ribbing") & (np.abs(P[T][:, :, 0]) < 0.24).all(1) & (P[T][:, :, 2].max(1) < w.waist + 0.02)
+        rest[low, :, 0] *= GRIP
         cl = {k: np.array([CLOTH[name][o][k] for o in of], float) for k in ("weight", "warp", "weft", "shear", "bend", "stretch")}
         per = {}
         for k in ("bend", "stretch"):
@@ -174,9 +174,10 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
                 np.add.at(s, T[:, q], cl[k])
                 np.add.at(n, T[:, q], 1)
             per[k] = s / np.maximum(n, 1)
-        pad = np.full(len(w.P), 0.0015) + (w.hollows(w.crotch + 0.02, w.waist, 0.02) + w.shoe_pads(0.02) if name == "cargo" else w.hollows(w.waist, w.armpit + 0.08, 0.02))
-        if name == "hoodie":
-            pad = np.maximum(pad, layer(w, cid, pose, last, ["cargo"]))
+        pad = np.full(len(w.P), 0.0015) + w.hollows(w.waist, w.armpit + 0.08, 0.02)
+        under = [u for u in UNDER[name] if os.path.exists(os.path.join(OUT, "cloth", f"{cid}-{pose}-{u}.npz"))]
+        if under:
+            pad = np.maximum(pad, layer(w, cid, pose, last, under))
         B, F, shift = moving(w, cid, pose, pad)
         x = P + shift
         # start clear of the padded body
@@ -184,7 +185,7 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
             h, foot, _ = Body(B[0].astype(np.float32), F).closest(x.astype(np.float32), 0.2)
             nn = np.sign(h)[:, None] * (x - foot) / np.maximum(np.linalg.norm(x - foot, axis=1, keepdims=True), 1e-9)
             x += nn * np.clip(0.0035 - h, 0, 0.01)[:, None]
-        pins = hold(P, T, of, name)
+        pins = hold(P, T, of)
         tacks = joins(P, T, of)
         log(f"{cid} {pose} {name}: {len(P)} points, {len(pins)} held, {len(T)} triangles, {seams} seams closed, {len(tacks)} stitches, {len(D.crossings(x, T))} edges crossing")
         C = D.Cloth(x, T, rest, B[0], F, dict(cl, **per, damping=1.0), pins=pins, tacks=tacks or None, log=log)
@@ -193,7 +194,7 @@ def run(cid, pose, names=("cargo", "hoodie"), log=print):
         C.run([B[0]], 40, targets=first, label=f"{name} settles")
         C.run(B, 540, targets=still, label=f"{name} into {pose}")
         y = C.run([B[-1]], 420, targets=None if still is None else still[-1:], label=f"{name} rests", quiet=2.0)
-        if name == "hoodie" and "floor" in pose:
+        if SPEC[cid]["poses"].get(pose, {}).get("props", {}).get("seat"):
             y = gathered(y, P, T, rest, low, np.intersect1d(T[low], T[of == "body"]), B[-1], F, dict(cl, **per, damping=1.0), pins, tacks, log)
         log(f"  {name}: {len(D.crossings(y, T))} edges crossing at the end")
         np.savez_compressed(os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz"), x=y.astype(np.float32), tri=T.astype(np.int32),
@@ -290,42 +291,46 @@ def finer(x0, x1, T, of, n=2):
     return a, b, Ta, names[np.round(K[:, 0, 0]).astype(int)]
 
 
-def finish(cid, pose, names=("cargo", "hoodie")):
-    """Bring the editor's full meshes along."""
+def finish(cid, pose, names=("hoodie",)):
+    """Bring the editor's full meshes along, and put them in the place of what its rig made of them."""
+    from finish import Solid, lift_off
     d = np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz"))
     shift = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["shift"] if pose != "a" else 0
-    out = {}
-    sheets = {n: dict(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{n}.npz"))) for n in names}
-    if len(sheets) == 2:                                           # the hoodie's body lies over the seat of the jeans
-        from finish import Solid, lift_off
-        h, c = sheets["hoodie"], sheets["cargo"]
-        t = h["tri"][np.isin(h["of"], ["body", "ribbing"]) & (np.abs(h["x0"][h["tri"]][:, :, 0]) < 0.20).all(1)]
-        use, back = np.unique(t, return_inverse=True)
-        x = h["x"].astype(float)
-        if "floor" in pose:
-            still = np.unique(h["tri"][(h["of"] == "hood") | ((h["of"] == "ribbing") & (np.abs(h["x0"][h["tri"]][:, :, 0]) > 0.30).any(1))])
-            x = softened(x, h["tri"].astype(int), still)       # the hood keeps its folds, the cuffs their grip
-            f = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))
-            x = lift_off(x, h["tri"].astype(int), Solid(f["frames"][-1], Wearer(cid).F), 0.004, rounds=12)
-        y = lift_off(x[use], back.reshape(-1, 3), Solid(c["x"], c["tri"]), 0.0045, rounds=40, deep=0.065)
-        print(f"  hoodie lifted over the jeans by up to {np.linalg.norm(y - x[use], axis=1).max() * 1000:.0f} mm")
-        x[use] = y
-        h["x"] = x.astype(np.float32)
-        out["hoodie_sheet"], out["hoodie_sheet_T"] = h["x"], t.astype(np.int32)
+    path = os.path.join(OUT, "cloth", f"{cid}-{pose}-worn.npz")
+    worn = dict(np.load(path))
+    index = json.loads(str(worn["index"]))
     for name in names:
-        s = sheets[name]
+        s = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz"))
+        x, tri, of, x0 = s["x"].astype(float), s["tri"].astype(int), s["of"], s["x0"].astype(float)
+        still = np.unique(tri[(of == "hood") | ((of == "ribbing") & (np.abs(x0[tri][:, :, 0]) > 0.30).any(1))])
+        x = softened(x, tri, still)                                # the hood keeps its folds, the cuffs their grip
+        for u in UNDER[name]:                                      # its body lies over the seat of the jeans
+            q = os.path.join(OUT, "cloth", f"{cid}-{pose}-{u}.npz")
+            if os.path.exists(q):
+                c = np.load(q)
+                t = tri[np.isin(of, ["body", "ribbing"]) & (np.abs(x0[tri][:, :, 0]) < 0.20).all(1)]
+                use, back = np.unique(t, return_inverse=True)
+                y = lift_off(x[use], back.reshape(-1, 3), Solid(c["x"].astype(float), c["tri"].astype(int)), 0.0045, rounds=40, deep=0.065)
+                print(f"  {name} lifted over the {u} by up to {np.linalg.norm(y - x[use], axis=1).max() * 1000:.0f} mm")
+                x[use] = y
         P0 = d[f"{name}_P"].astype(float) + shift
         T, mat, mn = d[f"{name}_T"], d[f"{name}_mat"], [str(m).split(".")[0] for m in d[f"{name}_names"]]
         near = np.full(len(P0), None, object)
         for i, m in enumerate(mn):
-            near[np.unique(T[mat == i])] = RIDES.get(m) if name == "hoodie" else None
-        out[name] = carried(P0, *finer(s["x0"].astype(float), s["x"].astype(float), s["tri"].astype(int), s["of"]), near).astype(np.float32)
-    np.savez_compressed(os.path.join(OUT, "cloth", f"{cid}-{pose}-carried.npz"), **out)
-    print("CARRIED", cid, pose, {k: v.shape for k, v in out.items()})
+            near[np.unique(T[mat == i])] = RIDES.get(m)
+        X = carried(P0, *finer(x0, x, tri, of), near)
+        i = next(i for i, g in enumerate(index) if g["mesh"] == str(d[f"{name}_mesh"]))
+        assert worn[f"{i}:P"].shape == X.shape, (worn[f"{i}:P"].shape, X.shape)
+        worn[f"{i}:P"], index[i]["draped"] = X.astype(np.float32), True
+        print("CARRIED", cid, pose, name, X.shape, X.min(0).round(3), X.max(0).round(3))
+    worn["index"] = json.dumps(index)
+    np.savez_compressed(path, **worn)
 
 
 if __name__ == "__main__":
     cid, pose, *names = sys.argv[1:]
-    if names != ["finish"]:
-        run(cid, pose, names or ("cargo", "hoodie"), log=lambda m: print(m, flush=True))
-    finish(cid, pose, tuple(n for n in ("cargo", "hoodie") if os.path.exists(os.path.join(OUT, "cloth", f"{cid}-{pose}-{n}.npz"))))
+    only = "finish" in names
+    names = tuple(n for n in names if n != "finish") or ("hoodie",)
+    if not only:
+        run(cid, pose, names, log=lambda m: print(m, flush=True))
+    finish(cid, pose, names)

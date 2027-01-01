@@ -250,6 +250,25 @@ class Wearer:
         y = P[:, 1] - self.shoulder[1]
         return self.smooth(need * np.exp(-(np.abs(y) / 0.085) ** 3) * np.clip(z / 0.045, 0, 1), 2)
 
+    def over_shoes(self, q, gap=0.007, reach=0.034, high=0.19):
+        """A trouser leg laid out round a foot with a shoe on: the hem rests on the instep and toe cap instead of starting
+        inside the shoe, and the length above is pushed together. That spare length makes the break."""
+        if not self.shod:
+            return q
+        from scipy.spatial import cKDTree
+        foot = self.P[self.P[:, 2] < high - 0.02]
+        low = np.flatnonzero(q[:, 2] < high)
+        if not len(low):
+            return q
+        q, z0 = q.copy(), q[:, 2].min()
+        for i, near in zip(low, cKDTree(foot[:, :2]).query_ball_point(q[low, :2], reach)):
+            if near:
+                d = np.linalg.norm(foot[near, :2] - q[i, :2], axis=1)
+                up = min((foot[near, 2] - 2.0 * np.maximum(d - 0.008, 0)).max() + gap, high - 0.012)
+                if up > z0:
+                    q[i, 2] = up + (q[i, 2] - z0) / (high - z0) * (high - up)
+        return q
+
     def shoe_pads(self, thick=0.011):
         """Room for shoes: the hem of a trouser leg breaks on these, not on bare feet."""
         d = np.zeros(len(self.P))

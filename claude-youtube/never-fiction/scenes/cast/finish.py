@@ -1223,8 +1223,9 @@ def soft_heads(G, radius=0.030, rounds=50):
     fair(G, np.vstack(P), radius, rounds)
 
 
-def outfit(cid, pose, names, log=print):
-    """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide."""
+def outfit(cid, pose, names, name=None, log=print):
+    """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide.
+    name: what this outfit is called, when the same pose is worn with and without a coat."""
     import os
 
     from patterns.wearer import OUT
@@ -1260,14 +1261,14 @@ def outfit(cid, pose, names, log=print):
             ps, ts = [skin] + [G[o].P for o in u], [skin_t] + [G[o].T for o in u]
             off = np.cumsum([0] + [len(q) for q in ps])
             snug(G[n], Solid(np.vstack(ps), np.vstack([t + o for t, o in zip(ts, off)])))
-    from patterns.wardrobe import OUTSIDE, replaced
+    from layers import over_ours, replaced
     from patterns.wearer import Wearer
     w = Wearer(cid)
     skin_a = np.load(os.path.join(folder, f"{cid}-a.npz"))["skin"].astype(float)
     body_ = Solid(skin, skin_t)
     worn, on_feet = editor_worn(cid, pose)
     worn = [dict(g, no=i) for i, g in enumerate(worn) if not replaced(g, names)]
-    outer = [g for g in worn if g["type"] in OUTSIDE or g["id"] in OUTSIDE]      # the editor's own pieces worn over ours
+    outer = [g for g in worn if over_ours(g)]      # the editor's own pieces worn over ours
     outer_ = [Solid(g["P"], outward(g["P"], g["T"], body_)) for g in outer]
     for n in names:                                                # a trouser leg breaks over the shoe, not into it
         if how[n]["key"] == "trousers":
@@ -1363,7 +1364,7 @@ def outfit(cid, pose, names, log=print):
         _, _, h_, ok = o.closest(skin, 0.3)
         hid |= ok & (h_ < 0.004) & (skin[:, 2] < o.P[:, 2].max() - 0.025)
     log(f"  skin: {int(hid.sum())} of {len(hid)} points hidden")
-    path = os.path.join(folder, f"{cid}-{pose}-parts.npz")
+    path = os.path.join(folder, f"{cid}-{name or pose}-parts.npz")
     arr = {"hidden": hid, "skin": skin.astype(np.float32), "skin_T": skin_t.astype(np.int32), "index": json.dumps([{k: p[k] for k in ("name", "key", "kind")} for p in parts])}
     for i, p in enumerate(parts):
         for k in ("P", "T", "uv", "seam", "edge", "trim"):
@@ -1380,4 +1381,6 @@ if __name__ == "__main__":
 
     from patterns.wardrobe import WEARS
     cid, pose, *names = sys.argv[1:]
-    outfit(cid, pose, names or WEARS.get(cid, []))
+    called_ = names.pop(names.index("--as") + 1) if "--as" in names else None
+    names = [n for n in names if n != "--as"]
+    outfit(cid, pose, names or WEARS.get(cid, []), called_)

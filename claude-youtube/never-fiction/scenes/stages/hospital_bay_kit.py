@@ -46,6 +46,23 @@ def holder(name, loc=(0, 0, 0), rz=0.0, parent=None):
     return add(h, parent, loc, (0, 0, math.radians(rz)))
 
 
+def spot(name, loc, faces):
+    """A marked place for a person: an empty at the height of the seat or the floor. Its -Y looks the way they face, so a figure
+    that looks along -Y (every figure of the cast does) takes the empty's location and rotation as they are. faces: (x, y)."""
+    o = add(bpy.data.objects.new(name, None), None, loc)
+    o.rotation_euler.z = math.atan2(faces[0], -faces[1])
+    o.empty_display_type, o.empty_display_size = "ARROWS", 0.30
+    return o
+
+
+def only(tag, *roots):
+    """Things that are there for some cameras only: a camera names them in `show` (see hands() in the stages)."""
+    for r in roots:
+        for o in [r, *r.children_recursive]:
+            o["only"] = tag
+    return roots
+
+
 def mesh(name, V, F, m=None, smooth=35.0, uv=None, idx=None, parent=None, loc=None, rot=None, attrs=None):
     """V (n, 3); F an (k, 3|4) int array or a list of tuples; uv per vertex; smooth: sharp edges over this angle, None flat."""
     V = np.asarray(V, np.float32).reshape(-1, 3)
@@ -251,9 +268,14 @@ def frames(P, closed=False, up=(0, 0, 1)):
 
 
 def tube(name, P, r, m, bend=0.0, seg=14, closed=False, parent=None, caps=True, n=7, smooth=60.0, loc=None, rot=None):
-    """A round bar along a polyline; r a number or one radius per point of P (then no bend)."""
-    P = fillet(P, bend, n) if bend else [Vector(p) for p in P]
+    """A round bar along a polyline; r a number or one radius per point of P (between them it changes evenly)."""
+    Q = [Vector(p) for p in P]
+    P = fillet(P, bend, n) if bend else Q
     R = list(r) if isinstance(r, (list, tuple, np.ndarray)) else [r] * len(P)
+    if len(R) != len(P):
+        far = lambda A: np.concatenate([[0.0], np.cumsum([(b - a).length for a, b in zip(A, A[1:])])])
+        a, b = far(Q), far(P)
+        R = [float(v) for v in np.interp(b / b[-1], a / a[-1], R)]
     T, S, U = frames(P, closed)
     a = np.linspace(0, 2 * math.pi, seg, endpoint=False)
     V = []

@@ -333,15 +333,6 @@ class Car:
                 j = (i + 1) % m
                 B.sheet(V, np.stack([i, j, m + j, m + i], 1), 0)
             self.add(B.obj(f"{self.name}_{nm}_wall", M["black"], shade=True), None)
-            for sy in (-1, 1):
-                for zz, rr in (((0.905, 0.050), (0.795, 0.030)) if nm == "tail" else ((0.700, 0.055), (0.705, 0.040))):
-                    d = (1, 0, 0) if nm == "tail" else (-1, 0, 0)
-                    yy = 0.715 if nm == "tail" else (0.50 if rr > 0.05 else 0.66)
-                    h = self.hit((-3 if nm == "tail" else 3, sy * yy, zz), d)
-                    a = np.linspace(0, math.pi / 2, 9)
-                    k = -1.0 if nm == "tail" else 1.0
-                    o = g.lathe(f"{self.name}_{nm}_dish", [(rr * math.sin(q) + 1e-4, -k * (0.026 + 0.022 * math.cos(q) - 0.014)) for q in a], M["lamp_bowl"], n=40, axis="x", loc=tuple(h[0]))
-                    self.add(o, None)
 
     def arches(self):
         """Dark liners in the arches, the floor pan, mud flaps, the exhaust."""

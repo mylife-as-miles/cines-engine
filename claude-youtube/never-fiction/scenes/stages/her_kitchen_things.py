@@ -14,6 +14,7 @@ import romania_table_shape as sh
 import romania_table_soft as soft
 import romania_table_ware as ware
 from romania_table_kit import M, GOLD, fractal, smooth
+from suitcase_hall_things import Hung, ruled
 
 LINE = ((room.X0, 1.000, 2.205), (room.X1, 1.055, 2.215))          # where the cord is tied
 
@@ -60,17 +61,103 @@ def stripes(name, ground, line, pitch=0.030, width=0.011, axis=1):
 
 
 def screen_mat():
-    """A telephone's screen, lit and empty: a cold even glow, a touch brighter in the middle. No picture, no word, no sign."""
+    """A telephone's screen: black glass with the smears of a thumb on it. Its own light (a cold even glow, no picture, no word, no sign) is
+    the light group `phone`, which every picture but one leaves out."""
     m = bpy.data.materials.new("blank screen")
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.004, 0.005, 0.007, 1)
-    k.set_(b, rough=0.04, spec=0.5)
-    x, y, _ = k.xyz(nt, k.obj(nt))
+    b.inputs["Base Color"].default_value = (0.0035, 0.0040, 0.0055, 1)
+    k.set_(b, spec=0.5)
+    o = k.obj(nt)
+    x, y, _ = k.xyz(nt, o)
+    smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.46, 0.66)
+    k.put(nt, k.ramp(nt, smear, 0.0, 1.0, 0.055, 0.24), b.inputs["Roughness"])
     r = k.math_(nt, "SQRT", k.add(nt, k.math_(nt, "POWER", k.mul(nt, x, 9.0), 2.0), k.math_(nt, "POWER", k.mul(nt, y, 5.0), 2.0)))
     k.put(nt, k.mix(nt, k.ramp(nt, r, 0.0, 0.75), (0.60, 0.76, 1.0), (0.42, 0.60, 0.95)), b.inputs["Emission Color"])
     k.put(nt, k.ramp(nt, r, 0.0, 0.8, 1.15, 0.85), b.inputs["Emission Strength"])
+    return m
+
+
+def coffee_mat():
+    """Black coffee in the cup: nearly black, brown where the rim is thin, a broken ring of pale froth."""
+    m, nt, b = k.new("coffee")
+    x, y, _ = k.xyz(nt, k.obj(nt))
+    r = k.math_(nt, "SQRT", k.add(nt, k.math_(nt, "POWER", x, 2.0), k.math_(nt, "POWER", y, 2.0)))
+    n = k.nz(nt, k.obj(nt), 160.0, 4, 0.6)
+    foam = k.ramp(nt, k.add(nt, r, k.mul(nt, k.sub(nt, n, 0.5), 0.012)), 0.0330, 0.0370)
+    c = k.mix(nt, k.ramp(nt, r, 0.020, 0.037), (0.0200, 0.0075, 0.0030), (0.0520, 0.0200, 0.0070))
+    k.put(nt, k.mix(nt, k.mul(nt, foam, k.ramp(nt, n, 0.42, 0.56)), c, (0.330, 0.180, 0.080)), b.inputs["Base Color"])
+    k.put(nt, k.ramp(nt, foam, 0, 1, 0.03, 0.45), b.inputs["Roughness"])
+    k.set_(b, spec=0.5)
+    return m
+
+
+def cigarette_mat():
+    """White paper with the faint rings of its making, cork-coloured at one end, a grey ash at the other, a seam of fire between."""
+    m, nt, b = k.new("cigarette")
+    z = k.xyz(nt, k.obj(nt))[2]
+    n = k.nz(nt, k.obj(nt), 900.0, 3, 0.7)
+    c = k.mix(nt, k.ramp(nt, n, 0.3, 0.7), (0.700, 0.680, 0.620), (0.560, 0.535, 0.470))
+    c = k.mix(nt, k.math_(nt, "LESS_THAN", z, 0.0235), c, k.mix(nt, k.ramp(nt, n, 0.44, 0.60), (0.480, 0.230, 0.075), (0.330, 0.140, 0.040)))
+    burn = k.add(nt, z, k.mul(nt, k.sub(nt, k.nz(nt, k.obj(nt), 420.0, 3), 0.5), 0.0035))
+    c = k.mix(nt, k.ramp(nt, burn, 0.0535, 0.0560), c, (0.018, 0.012, 0.010))
+    c = k.mix(nt, k.ramp(nt, burn, 0.0570, 0.0585), c, k.mix(nt, k.ramp(nt, n, 0.35, 0.65), (0.200, 0.195, 0.190), (0.420, 0.410, 0.400)))
+    k.put(nt, c, b.inputs["Base Color"])
+    k.set_(b, rough=0.85, spec=0.2)
+    fire = k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, burn, 0.0575)), 0.0016, 0.0), k.ramp(nt, n, 0.40, 0.60))
+    b.inputs["Emission Color"].default_value = (1.0, 0.20, 0.030, 1)
+    k.put(nt, k.mul(nt, fire, 5.0), b.inputs["Emission Strength"])
+    k.bump(nt, b, k.mul(nt, n, k.ramp(nt, z, 0.053, 0.058, 0.15, 1.0)), 0.8, 0.0012)
+    return m
+
+
+def smoke(x, y, z, seed=5, height=0.52):
+    """The thread of smoke from a cigarette left alone: one thin blue-white line that wavers, folds over itself and comes apart. It moves."""
+    from romania_table import drifting
+    m = bpy.data.materials.new("smoke thread")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    uv = k.uvs(nt)
+    u, v, _ = k.xyz(nt, uv)
+    total = None
+    for i, (amp, wid, a0) in enumerate(((0.30, 0.016, 0.75), (0.38, 0.011, 0.45))):
+        q = drifting(nt, k.vec(nt, float(i) * 3.1, k.mul(nt, v, 2.6), float(seed + i)), (0.0, -3.2, 0.25))
+        q2 = drifting(nt, k.vec(nt, float(i) * 1.7 + 9.0, k.mul(nt, v, 8.0), float(seed + 2 * i)), (0.0, -6.5, 0.5))
+        rise = k.ramp(nt, v, 0.02, 0.85, 0.02, 1.0, soft=True)
+        cx = k.add(nt, 0.5, k.mul(nt, rise, k.add(nt, k.mul(nt, k.sub(nt, k.nz(nt, q, 1.0, 2, 0.5), 0.5), amp * 2.2), k.mul(nt, k.sub(nt, k.nz(nt, q2, 1.0, 2, 0.5), 0.5), amp * 0.55))))
+        w = k.add(nt, wid * 0.5, k.mul(nt, k.math_(nt, "POWER", v, 1.5), wid * 5.5))
+        line = k.math_(nt, "EXPONENT", k.mul(nt, k.math_(nt, "POWER", k.math_(nt, "DIVIDE", k.sub(nt, u, cx), w), 2.0), -1.0))
+        thin = k.ramp(nt, v, 0.10, 0.95, a0, 0.05, soft=True)
+        p = k.mul(nt, line, thin)
+        total = p if total is None else k.add(nt, total, p)
+    a = k.mul(nt, k.mul(nt, total, k.ramp(nt, v, 1.0, 0.72, soft=True)), 0.42)
+    d, t, tr, mx, s2 = (k.node(nt, q) for q in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeMixShader"))
+    d.inputs[0].default_value = t.inputs[0].default_value = (0.86, 0.92, 1.0, 1)
+    s2.inputs[0].default_value = 0.6
+    nt.links.new(d.outputs[0], s2.inputs[1])
+    nt.links.new(t.outputs[0], s2.inputs[2])
+    k.put(nt, a, mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1])
+    nt.links.new(s2.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    nu, nv = 9, 30
+    U, W = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
+    an = -0.75 + 0.5 * np.sin(2.2 * W)                             # the sheet it is drawn on turns a little, square to both cameras that see it
+    r = 0.13 * (U - 0.5)
+    V = np.stack([x + r * np.cos(an) * -1 + 0.012 * np.sin(5 * W), y + r * np.sin(an) + 0.010 * np.sin(3.1 * W), z + W * height], -1).reshape(-1, 3)
+    o = k.mesh("smoke_thread", V, k.grid_faces(nu, nv), m, uv=np.stack([U, W], -1).reshape(-1, 2))
+    o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+    return o
+
+
+def dial_mat():
+    """The face of a kitchen clock, painted in this lane (kitchen_dial): cream enamel gone ivory, brown numerals."""
+    m, nt, b = k.new("kitchen dial")
+    c, _ = k.image(nt, "kitchen_dial", k.uvs(nt), extend="EXTEND")
+    k.put(nt, c, b.inputs["Base Color"])
+    k.set_(b, rough=0.30, spec=0.45)
     return m
 
 
@@ -101,11 +188,13 @@ def paper_flake():
 
 
 def materials():
-    k.textures(["snowflake", "hills", "pottery", "band", "line", "linen"])
+    k.textures(["snowflake", "hills", "pottery", "band", "line", "linen", "kitchen_dial"])
     p = ware.k_plain
     M.update({
         "runner": runner_mat(1.10), "screen": screen_mat(), "hills": card("postcard", "hills"), "flake": paper_flake(),
         "mug cream": rr.glaze("mug cream", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10), "mug blue": rr.glaze("mug blue", (0.050, 0.135, 0.200), (0.022, 0.066, 0.110), 0.10),
+        "coffee": coffee_mat(), "cigarette": cigarette_mat(), "dial": dial_mat(), "clock rim": rr.glaze("clock rim", (0.240, 0.036, 0.026), (0.120, 0.016, 0.012), 0.16), "clock hand": room.plastic("clock hand", (0.030, 0.016, 0.010), 0.35, 0.0),
+        "clock pane": ware.clear("clock pane", (0.985, 0.985, 0.975), 1.45, smear=0.25, shadow=0.95), "oat rib": soft.knit("oat rib", (0.440, 0.300, 0.160), (0.520, 0.370, 0.215), 0.0082), "horn": room.plastic("horn button", (0.120, 0.060, 0.028), 0.22, 0.2),
         "tea": ware.clear("tea", (0.420, 0.120, 0.022), 1.33, smear=0.0, shadow=0.6), "phone body": room.plastic("phone body", (0.020, 0.022, 0.028), 0.22, 0.1), "phone case": room.plastic("phone case", (0.230, 0.052, 0.030), 0.5, 0.2), "pottery small": ware.porcelain("pottery small", "pottery", 0.048, 0.14, gold=False),
         "table top": ware.varnish("table top lie", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.30, (0.520, 0.330, 0.170)), "table leg": ware.varnish("table leg up", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.34),
         "oat knit": soft.knit("oat knit", (0.420, 0.285, 0.150), (0.520, 0.370, 0.215), 0.0046), "jersey": stripes("striped jersey", (0.560, 0.520, 0.440), (0.030, 0.050, 0.095)),
@@ -197,9 +286,25 @@ def phone(loc, turn):
     return g
 
 
+PHONE = (-0.930, -0.395, 12.0)
+
+
 def laid(on):
-    """Two places. Hers: dinner under a second plate, knife and fork, a clean mug. The other: tea gone cold, and the telephone."""
+    """What is always there, and the two settings of the table: coffee for two on an afternoon, and the dinner kept warm that night."""
     o = lambda x, y, up=0.0005: on(x, y) + up
+    # clementines, a few walnuts from home
+    z = o(-1.215, -0.265)
+    ware.bowl("k_bowl", -1.215, -0.265, z, 0.088, 0.052, turn=15)
+    for i, (x, y, zz, r) in enumerate(((-0.030, -0.018, 0.040, 0.0270), (0.030, -0.020, 0.040, 0.0282), (0.002, 0.034, 0.040, 0.0275), (0.002, -0.004, 0.080, 0.0270))):
+        food.orange(f"clementine_{i}", (-1.215 + x, -0.265 + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
+    for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
+        k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
+    k.only("night street", lambda: dinner_kept(o))
+    k.only("dusk", lambda: coffee(o))
+
+
+def dinner_kept(o):
+    """Two places. Hers: dinner under a second plate, knife and fork, a clean mug. The other: tea gone cold, and the telephone."""
     hx, hy = -1.022, 0.005
     z = o(hx, hy)
     ware.plate("dinner", hx, hy, z, "plate used", turn=20)
@@ -211,21 +316,51 @@ def laid(on):
     soft.folded_napkin("k_napkin", (hx + 0.205, hy - 0.075, o(hx + 0.205, hy - 0.075)), 82, w=0.13, d=0.085)
     mug("mug_hers", (hx + 0.120, hy - 0.185, o(hx + 0.12, hy - 0.185)), 145, "mug blue")
     mug("mug_cold", (-1.120, -0.560, o(-1.12, -0.56)), -40, "mug cream", r=0.043, h=0.086, fill=0.55)
-    phone((-0.905, -0.455, o(-0.905, -0.455, 0.0004)), 14)
-    k.empty("phone_mark", (-0.905, -0.455, o(-0.905, -0.455) + 0.008))
+    x, y, t = PHONE
+    phone((x, y, o(x, y, 0.0004)), t)
+    k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
     # a saucer with a spoon and the squeezed bag
     z = o(-1.235, -0.440)
-    k.lathe("saucer", k.curve([(0.0, 0.0042), (0.022, 0.0040), (0.040, 0.0060), (0.056, 0.0118), (0.0575, 0.0118), (0.0570, 0.0100), (0.042, 0.0036), (0.030, 0.0), (0.027, 0.0), (0.0, 0.0014)], 5), M["enamel white"], 72).location = (-1.235, -0.440, z)
+    saucer("saucer", -1.235, -0.440, z)
     ware.spoon("k_spoon", -1.232, -0.428, z + 0.0085, 62, tilt=-3, size=0.72)
     food.blob("teabag", (-1.245, -0.452, z + 0.0035), 0.018, "basket", 4, 0.28, 0.36)
-    # clementines, a few walnuts from home
-    z = o(-1.215, -0.265)
-    ware.bowl("k_bowl", -1.215, -0.265, z, 0.088, 0.052, turn=15)
-    for i, (x, y, zz, r) in enumerate(((-0.030, -0.018, 0.040, 0.0270), (0.030, -0.020, 0.040, 0.0282), (0.002, 0.034, 0.040, 0.0275), (0.002, -0.004, 0.080, 0.0270))):
-        food.orange(f"clementine_{i}", (-1.215 + x, -0.265 + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
     food.walnuts([(-1.110, -0.300, o(-1.11, -0.3) + 0.0162), (-1.095, -0.262, o(-1.095, -0.262) + 0.0162)], seed=17)
-    for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
-        k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
+
+
+def saucer(name, x, y, z):
+    k.lathe(name, k.curve([(0.0, 0.0042), (0.022, 0.0040), (0.040, 0.0060), (0.056, 0.0118), (0.0575, 0.0118), (0.0570, 0.0100), (0.042, 0.0036), (0.030, 0.0), (0.027, 0.0), (0.0, 0.0014)], 5), M["enamel white"], 72).location = (x, y, z)
+
+
+CUPS = ((-0.985, -0.310, 150.0), (-0.868, -0.085, -35.0))          # the two mugs of an afternoon
+ASH = (-0.852, -0.262)
+
+
+def coffee(o):
+    """Two friends' coffee: both mugs full and steaming, the saucer that serves as an ashtray between them, a walnut already cracked."""
+    from romania_table import steam
+    for i, ((x, y, t), m, r, h) in enumerate(zip(CUPS, ("mug blue", "mug cream"), (0.0405, 0.043), (0.091, 0.086))):
+        z = o(x, y)
+        mug(f"cup_{i}", (x, y, z), t, m, r=r, h=h)
+        k.lathe(f"cup_coffee_{i}", [(0.0, h * 0.800), (r * 0.60, h * 0.800), (r * 0.900, h * 0.802), (r * 0.918, h * 0.812)], M["coffee"], 64).location = (x, y, z)
+        steam(x - 0.004, y, z + h * 0.86, 21 + 2 * i, 0.040, 0.34)
+        steam(x + 0.006, y + 0.008, z + h * 0.90, 22 + 2 * i, 0.055, 0.20)
+    k.empty("cups_mark", (CUPS[0][0], CUPS[0][1], o(*CUPS[0][:2]) + 0.08))
+    x, y = ASH
+    z = o(x, y)
+    saucer("ash_saucer", x, y, z)
+    a = math.radians(200)                                          # it lies across the rim, its fire over the saucer
+    c = k.mesh("cigarette", *k.lathe_geo([(0.0, 0.0), (0.0039, 0.0), (0.0040, 0.0005), (0.0039, 0.0535), (0.0036, 0.0580), (0.0034, 0.0680), (0.0020, 0.0705), (0.0, 0.0708)], 28), M["cigarette"])
+    c.location = (x - 0.066 * math.cos(a), y - 0.066 * math.sin(a), z + 0.0172)
+    c.rotation_euler = (0, math.pi / 2 + math.radians(7.5), a)
+    tip = (x + 0.000 * math.cos(a), y, z + 0.0125)
+    smoke(tip[0] - 0.003 * math.cos(a), tip[1], tip[2], 5)
+    stub = k.mesh("stub", *k.lathe_geo([(0.0, 0.0), (0.0039, 0.0), (0.0040, 0.0230), (0.0046, 0.0270), (0.0030, 0.0310), (0.0, 0.0318)], 20), M["cigarette"])
+    stub.location, stub.rotation_euler = (x + 0.012, y + 0.020, z + 0.0090), (0.25, math.pi / 2, 2.1)
+    food.crumbs([(x + 0.006, y - 0.004, z + 0.0046, 0.013, 26)], seed=4, m="wick")
+    food.walnuts([(-1.095, -0.170, o(-1.095, -0.17) + 0.0162)], seed=17)
+    for i, (px, py) in enumerate(((-1.060, -0.195), (-1.045, -0.160))):
+        food.half_shell(f"k_shell_{i}", (px, py, o(px, py) + 0.0148), (1.6 + 0.3 * i, 0.1, 1.1 + 2.0 * i), seed=1 + i, kernel=i == 0)
+    k.empty("hands_mark", (x, y, z + 0.02))
 
 
 # ---------------------------------------------------------------- washing
@@ -436,6 +571,47 @@ def magnets(yf):
     k.lathe("fridge_basket", [(max(0.0, q[0]), q[1]) for q in P], M["basket"], 90, jitter=lambda a_, zz: 1 + 0.012 * np.sin(36 * a_ + 260 * zz)).location = (-1.110, 1.190, z)
 
 
+CLOCK = (room.X0 + 0.004, 0.560, 1.800, 0.158)                     # on the lamp's wall, past her chair; as large as the one in the hospital
+
+
+def clock():
+    """A kitchen clock: pressed steel rim in old red, a cream face. set_clock(10.15) puts it at a quarter past ten."""
+    x, y, z, r = CLOCK
+    h = k.empty("k_clock", (x, y, z))
+    h.rotation_euler = (math.pi / 2, 0, math.pi / 2)               # its own z looks into the room, its y is up
+    P = k.curve([(0.0, 0.0), (r - 0.012, 0.0), (r - 0.003, 0.004), (r, 0.014), (r - 0.001, 0.028), (r - 0.007, 0.0385), (r - 0.014, 0.0400), (r - 0.0185, 0.0365), (r - 0.0200, 0.0280), (r - 0.0200, 0.0160)], 5)
+    k.lathe("k_clock_rim", [(max(0.0, q[0]), q[1]) for q in P], M["clock rim"], 128, parent=h)
+    R = r - 0.0195
+    a = np.linspace(0, 2 * np.pi, 120, endpoint=False)
+    rr_ = np.linspace(0, 1, 9)[:, None]
+    V = np.stack([R * rr_ * np.cos(a), R * rr_ * np.sin(a), 0.0172 - 0.0012 * np.broadcast_to(rr_, (9, 120)) ** 3], -1).reshape(-1, 3)
+    k.mesh("k_clock_dial", V, k.grid_faces(120, 9, wrap=True), M["dial"], uv=np.stack([0.5 + 0.5 * (rr_ * np.cos(a)), 0.5 + 0.5 * (rr_ * np.sin(a))], -1).reshape(-1, 2), parent=h)
+    V, F = k.lathe_geo([(0.0, 0.0440), (R * 0.4, 0.0434), (R * 0.8, 0.0405), (R + 0.001, 0.0362)], 96)
+    g = k.mesh("k_clock_pane", V, F, M["clock pane"], parent=h)
+    g.visible_shadow = False
+
+    def hand(name, pts, zz, m="clock hand"):
+        q = np.array(pts, float)
+        n = len(q)
+        V = np.concatenate([np.column_stack([q, np.full(n, zz)]), np.column_stack([q, np.full(n, zz + 0.0009)])])
+        return k.mesh(name, V, [k.grid_faces(n, 2, wrap=True), (np.arange(n) + n)[None].astype(np.int32), np.arange(n)[::-1][None].astype(np.int32)], M[m], False, parent=h)
+    spade = [(-0.0032, -0.020), (0.0032, -0.020), (0.0026, 0.046), (0.0088, 0.056), (0.0070, 0.066), (0.0, 0.084), (-0.0070, 0.066), (-0.0088, 0.056), (-0.0026, 0.046)]
+    hand("k_hour", spade, 0.0232)
+    hand("k_minute", [(-0.0028, -0.028), (0.0028, -0.028), (0.0024, 0.070), (0.0046, 0.084), (0.0, 0.1180), (-0.0046, 0.084), (-0.0024, 0.070)], 0.0268)
+    hand("k_second", [(-0.0020, -0.034), (0.0020, -0.034), (0.0007, -0.008), (0.0004, 0.114), (-0.0004, 0.114), (-0.0007, -0.008)], 0.0302, "clock rim")
+    k.lathe("k_clock_boss", [(0.0, 0.0330), (0.0046, 0.0326), (0.0056, 0.0312), (0.0056, 0.0228), (0.0, 0.0228)], M["clock hand"], 32, parent=h)
+    k.empty("clock_mark", (x + 0.020, y, z))
+    set_clock(10.15)
+
+
+def set_clock(when, second=47):
+    hh, mm = int(when), round((when - int(when)) * 100)
+    for n, d in (("k_hour", 30 * (hh % 12) + 0.5 * (mm + second / 60)), ("k_minute", 6 * (mm + second / 60)), ("k_second", 6 * second + 0.4)):
+        o = bpy.data.objects.get(n)
+        if o is not None:
+            o.rotation_euler[2] = -math.radians(d)
+
+
 # ---------------------------------------------------------------- light
 def pendant(watts=17.0):
     """The one lamp: a linen shade low over the table on its flex."""
@@ -462,9 +638,71 @@ def pendant(watts=17.0):
     return k.light("pendant_light", "POINT", (x, y, zb + 0.108), GOLD, watts, shadow_soft_size=0.030)
 
 
+CARDIGAN = [(-0.262, 0.0), (0.262, 0.0), (0.258, 0.400), (0.452, 0.1425), (0.548, 0.1975), (0.232, 0.612), (0.085, 0.648), (0.050, 0.622), (0.0, 0.612), (-0.050, 0.622), (-0.085, 0.648), (-0.232, 0.612), (-0.548, 0.1975), (-0.452, 0.1425), (-0.258, 0.400)]
+
+
+def cardigan(at, turn, high=0.93, seat_h=0.455):
+    """Her cardigan, put over the back of her chair as over somebody's shoulders: the chair's back inside it, the front with its band and
+    buttons toward the seat, the sleeves hanging. Sewn from two knitted pieces and let fall."""
+    U, L, F, _, _ = k.sewn(CARDIGAN, {0, 3, 6, 7, 8, 9, 12}, 0.0160, 9)
+    F = F[:, ::-1]
+    x, y = U.T
+    E = np.asarray(CARDIGAN, float)
+    d = np.full(len(U), 9.0)
+    for i, (a, b) in enumerate(zip(E, np.roll(E, -1, 0))):
+        if i in (0, 3, 6, 7, 8, 9, 12):
+            continue
+        s = np.clip(((U - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1)
+        d = np.minimum(d, np.linalg.norm(U - a - s[:, None] * (b - a), axis=1))
+    full = np.sqrt(np.clip(d / 0.060, 0, 1))
+    body = smooth((0.262 - np.abs(x)) / 0.03)
+    lie = lambda q: -0.297 - 0.026 * (1 - np.clip(q / 0.196, -1, 1) ** 2)                # the top rail, from above
+    z = high + 0.034 - (0.648 - y)
+    slab = np.interp(z, (0.40, 0.66, 0.88, 0.93), (-0.178, -0.205, -0.262, -0.297)) - 0.026 * (1 - np.clip(x / 0.196, -1, 1) ** 2)
+    half = (0.020 + 0.040 * body) * full + 0.014 * body
+    Y = np.where(z > 0.90, lie(x), slab) + np.where(L > 0, half, np.where(L < 0, -half, 0.0))
+    Y = Y + 0.010 * np.sin(x * 26 + 1.0) * full * smooth((0.55 - y) / 0.2) * np.where(L > 0, 1.0, 0.4)
+    c = np.stack([x * 0.97, Y, z], 1)
+    bV, bF = ware.chair_back_geo((0, 0), 0, high, seat_h)
+    seam = np.nonzero((np.abs(L) < 0.5) & (y > 0.612) & (np.abs(x) > 0.090) & (np.abs(x) < 0.190))[0]
+    to = np.stack([x[seam] * 0.985, lie(x[seam]), np.full(len(seam), high + 0.0015) + 0.014 * np.exp(-((np.abs(x[seam]) - 0.182) / 0.020) ** 2)], 1)
+    P = k.drape("cardigan", c, F, [(bV, bF, 0.003, 9.0)], frames=95, pins=seam, pin_to=to,
+                cloth=dict(mass=0.48, tension_stiffness=14.0, compression_stiffness=14.0, shear_stiffness=5.0, bending_stiffness=1.3, air_damping=2.5, quality=9),
+                collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.005, collision_quality=4))
+    W = k.place(P, (*at, 0), (0, 0, math.radians(turn)))
+    vee = (L[F] > 0.5).all(1) & (y[F].mean(1) > 0.405) & (np.abs(x[F].mean(1)) < 0.006 + 0.074 * (y[F].mean(1) - 0.405) / 0.225)
+    ob = k.mesh("cardigan", W, F[~vee], M["oat knit"], uv=np.stack([x + 1.3 * (L < 0), y], 1))
+    k.solid(ob, 0.0034, 0.0)
+    k.subdiv(ob)
+    h = Hung(U, L, F, W)
+    ln = np.linspace
+    X, Y_ = ruled([(-0.018, 0.004), (-0.018, 0.405)], [(0.018, 0.004), (0.018, 0.405)], 7, 44)
+    h.patch("cardigan_band", X, Y_, 0.0042, "oat rib", 0.0036)
+    for s_ in (-1, 1):
+        X, Y_ = ruled([(s_ * 0.002, 0.395), (s_ * 0.042, 0.520), (s_ * 0.076, 0.640)], [(s_ * 0.036, 0.385), (s_ * 0.078, 0.510), (s_ * 0.112, 0.630)], 7, 30)
+        h.patch("cardigan_neck", X, Y_, 0.0050 + 0.0030 * np.sin(ln(0, 1, 7)[None] * math.pi), "oat rib", 0.0038)
+        a, b = np.array((s_ * 0.452, 0.1425)), np.array((s_ * 0.548, 0.1975))
+        ax = np.array((s_ * 0.5, -0.866))
+        t, q = np.meshgrid(ln(0.03, 0.97, 11), ln(0.002, 0.058, 7))
+        G = a + (b - a) * t[..., None] - ax * q[..., None]
+        h.patch("cardigan_cuff", G[..., 0], G[..., 1], 0.0034, "oat rib", 0.0034)
+        X, Y_ = np.meshgrid(ln(s_ * 0.085, s_ * 0.195, 12), ln(0.085, 0.205, 13))
+        h.patch("cardigan_pocket", X, Y_, 0.0034 + 0.003 * smooth((Y_ - 0.18) / 0.02), "oat knit", 0.0034)
+    X, Y_ = np.meshgrid(ln(-0.250, 0.250, 40), ln(0.002, 0.056, 6))
+    h.patch("cardigan_hem", X, Y_, 0.0026, "oat rib", 0.0034)
+    V, Fb = k.lathe_geo([(0.0, 0.0), (0.0096, 0.0), (0.0104, 0.0012), (0.0100, 0.0026), (0.0078, 0.0022), (0.0, 0.0018)], 24)
+    for i, yy in enumerate(ln(0.045, 0.375, 5)):
+        p, n = h.at(np.array([0.0]), np.array([yy]))
+        o = k.mesh("cardigan_button", V, Fb, M["horn"])
+        o.location = tuple(p[0] + n[0] * 0.0088)
+        o.rotation_euler = k.Vector(n[0]).to_track_quat("Z", "Y").to_euler()
+
+
 def chairs():
-    """Hers stands straight, the long oat cardigan she left on it; the other is pushed back and turned from the table."""
+    """Hers stands straight, the long oat cardigan she left on it; the other is pushed back and turned from the table, where somebody got up.
+    In the state `reach` it stands at the table and she sits on it."""
     t = room.TABLE["at"]
     ware.chair("k_chair_hers", (t[0] + 0.005, t[1] + 0.620), 180, "table leg", "table top", slats=4, high=0.93)
-    soft.over_chair("cardigan", (t[0] + 0.005, t[1] + 0.620), 180, 0.50, 0.92, "oat knit", slip=0.03, front=0.36, seed=8, high=0.93, skew=0.06, mass=0.42, bend=0.9, t=0.0036, step=0.014)
-    ware.chair("k_chair_other", (t[0] + 0.235, t[1] - 0.730), -28, "table leg", "table top", slats=4, high=0.93)
+    cardigan((t[0] + 0.005, t[1] + 0.620), 180)
+    k.only("night dusk street -reach", lambda: ware.chair("k_chair_other", (t[0] + 0.235, t[1] - 0.730), -28, "table leg", "table top", slats=4, high=0.93))
+    k.only("reach", lambda: ware.chair("k_chair_hers_now", (-1.030, -0.985), 0, "table leg", "table top", slats=4, high=0.93))

@@ -1,12 +1,10 @@
-"""Take the editor's own garments (patterns/wardrobe.json) off its A-pose export for the solver, and carry its boots
-into a film pose on the rig.
+"""Take a garment of the editor's own off its A-pose export as even sheets the solver can move.
 
-    $BPY -I editor_clothes.py -- <character> [pose ...]
+    $BPY -I editor_clothes.py -- <character> [garment ...]          hoodie
 
-Writes $CAST_OUT/cloth/<character>-editor.npz (each garment's points on the spread A pose of cloth_body.py, triangles,
-materials) and <character>-<pose>-boots.npz (the boots' points in the pose). Epic-derived weights: outside Git.
+Writes $CAST_OUT/cloth/<character>-editor.npz: each garment's points on the spread A pose of cloth_body.py, its triangles and
+materials, and one even open sheet for every cut piece. Epic-derived weights: outside Git.
 """
-import json
 import os
 import sys
 
@@ -18,13 +16,10 @@ import numpy as np
 from mathutils import Vector  # noqa: E402
 
 import beyond_rig as br  # noqa: E402
-from cloth_body import OUT, bone_worlds, fresh, raw_mesh, skinned, spread_legs  # noqa: E402
-
-GARMENTS = {"cargo": "Cargo_jeans", "hoodie": "Washed_hoodie", "boots": "Lace-up_boots"}
-
+from cloth_body import OUT, bone_worlds, fresh, garment_of, raw_mesh, skinned, spread_legs  # noqa: E402
 
 # the sheets the solver moves; everything else (seams, stitches, pockets, cord) rides on them
-SHEETS = {"cargo": ["whole"], "hoodie": ["body", "sleeves", "ribbing", "hood"]}
+SHEETS = {"hoodie": ["body", "sleeves", "ribbing", "hood"]}
 EVEN = 0.0135
 
 
@@ -133,42 +128,29 @@ def sheets(P, T, mats, names, want):
     return out
 
 
-def main(cid, poses_):
-    want = [g["preset"] for g in json.load(open(os.path.join(HERE, "patterns", "wardrobe.json")))[cid]["editor"]]
+def main(cid, want=()):
     fresh()
-    _, arm, _ = br.load(os.path.join(OUT, "editor", f"{cid}-a.glb"), cid)
+    _, arm, meshes = br.load(os.path.join(OUT, "pkg", f"{cid}-a", "character.glb"), cid)
     M0, parents = bone_worlds(arm)
     inv = {n: m.inverted() for n, m in M0.items()}
     M = spread_legs(M0, parents)
-    raw, out = {}, {}
-    for g in want:
-        ob = bpy.data.objects[f"{cid}_{GARMENTS[g]}"]
+    out = {}
+    for ob in meshes:
+        g = garment_of(ob)
+        k = g and next((k for k in want or SHEETS if k in g.values()), None)
+        if not k:
+            continue
         P, T, names, W = raw_mesh(ob)
         mats = np.array([t.material_index for t in ob.data.loop_triangles])
-        raw[g] = (P, W, names)
-        out[f"{g}_P"] = skinned(P, W, names, M, inv).astype(np.float32)
-        out[f"{g}_T"], out[f"{g}_mat"] = T.astype(np.int32), mats.astype(np.int16)
-        out[f"{g}_names"] = np.array([s.material.name for s in ob.material_slots])
-        if g in SHEETS:
-            for k, v in sheets(out[f"{g}_P"].astype(float), T, mats, list(out[f"{g}_names"]), SHEETS[g]).items():
-                out[f"{g}_sheet_{k}"] = v
+        out[f"{k}_P"] = skinned(P, W, names, M, inv).astype(np.float32)
+        out[f"{k}_T"], out[f"{k}_mat"] = T.astype(np.int32), mats.astype(np.int16)
+        out[f"{k}_names"] = np.array([m.material.name for m in ob.material_slots])
+        out[f"{k}_mesh"] = ob.name.removeprefix(cid + "_")
+        for q, v in sheets(out[f"{k}_P"].astype(float), T, mats, list(out[f"{k}_names"]), SHEETS[k]).items():
+            out[f"{k}_sheet_{q}"] = v
     path = os.path.join(OUT, "cloth", f"{cid}-editor.npz")
     np.savez_compressed(path, **out)
-    print("EDITOR", path, {k: v.shape for k, v in out.items()})
-    if "boots" not in raw:
-        return
-    import assemble
-    import poses
-    for pose in poses_:
-        fresh()
-        holder, arm, body = assemble.load(cid, pose)
-        poses.apply(cid, pose, holder, arm, type("B", (), {"obj": body}), [])
-        bpy.context.view_layer.update()
-        Mb, _ = bone_worlds(arm)
-        P, W, names = raw["boots"]
-        X = skinned(P, W, names, Mb, inv)
-        np.savez_compressed(os.path.join(OUT, "cloth", f"{cid}-{pose}-boots.npz"), P=X.astype(np.float32))
-        print("BOOTS", cid, pose, X.min(0).round(3), X.max(0).round(3))
+    print("EDITOR", path, {k: np.shape(v) for k, v in out.items()})
 
 
 if __name__ == "__main__":

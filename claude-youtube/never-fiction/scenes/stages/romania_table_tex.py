@@ -866,7 +866,111 @@ def hills():
     save_colour("hills", c * (1 + 0.05 * fractal(x * 30, y * 30, 730, 3))[..., None])
 
 
-ALL = dict(band=band, line=line, linen=linen, cloth_low=cloth_low, pottery=pottery, plate=plate, sweet_cut=sweet_cut, bread_cut=bread_cut,
+def kitchen_dial():
+    """The face of her kitchen clock: cream enamel yellowed toward the rim, brown numerals, a ring of minutes, hair cracks. No maker's name."""
+    n = 1600
+    s = n / 2
+    Y, X = np.mgrid[0:n, 0:n].astype(np.float32)
+    x, y = (X + 0.5) / s - 1, (Y + 0.5) / s - 1
+    r = np.hypot(x, y)
+    surf = skia.Surface(n, n)
+    c = surf.getCanvas()
+    c.clear(skia.ColorBLACK)
+    p = skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)
+    f = skia.Font(skia.Typeface.MakeFromFile("/usr/share/fonts/truetype/crosextra/Caladea-Bold.ttf") or skia.Typeface("Liberation Serif", skia.FontStyle.Bold()), 0.215 * s)
+    f.setScaleX(0.92)
+    for h in range(1, 13):
+        a = math.radians(90 - 30 * h)
+        path = skia.Path()
+        x0 = 0.0
+        for g, w in zip(f.textToGlyphs(str(h)), f.getWidths(f.textToGlyphs(str(h)))):
+            q = f.getPath(g)
+            q.offset(x0, 0)
+            path.addPath(q)
+            x0 += w * 0.96
+        b = path.computeTightBounds()
+        path.offset(s + 0.700 * s * math.cos(a) - b.centerX(), s - 0.700 * s * math.sin(a) - b.centerY())
+        c.drawPath(path, p)
+    line = lambda w: skia.Paint(AntiAlias=True, Color=skia.ColorWHITE, Style=skia.Paint.kStroke_Style, StrokeWidth=w * s)
+    for i in range(60):
+        a = math.radians(6 * i)
+        r0, w = (0.858, 0.022) if i % 5 == 0 else (0.888, 0.0075)
+        c.drawLine(s + r0 * s * math.cos(a), s - r0 * s * math.sin(a), s + 0.945 * s * math.cos(a), s - 0.945 * s * math.sin(a), line(w))
+    for q, w in ((0.950, 0.006), (0.884, 0.0035)):
+        c.drawCircle(s, s, q * s, line(w))
+    ink = surf.toarray()[..., 0].astype(np.float32)[::-1] / 255.0
+    worn = 0.86 + 0.14 * smooth((fractal(x * 40, y * 40, 71, 4) + 0.35) / 0.5)
+    tone = fractal(x * 3.0, y * 3.0, 72, 4)
+    base = np.array((0.700, 0.620, 0.440), np.float32) * (1 + 0.05 * tone[..., None]) * (1 - 0.34 * smooth((r - 0.45) / 0.55)[..., None] * np.array((0.45, 0.75, 1.25), np.float32))
+    crack = np.abs(noise(x * 5.0 + 0.35 * fractal(x * 9, y * 9, 73, 3), y * 5.0, 74))
+    base = base * (1 - 0.30 * smooth((0.010 - crack) / 0.010) * smooth((fractal(x * 1.3, y * 1.3, 75, 2) - 0.02) / 0.15))[..., None]
+    k = (ink * worn)[..., None]
+    save_colour("kitchen_dial", np.clip(base * (1 - k) + np.array((0.060, 0.026, 0.014), np.float32) * k, 0, 1))
+
+
+def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
+    """What a warm kitchen leaves on a cold window: a soft mist over the lower third, highest in the corners, beads that have grown too
+    heavy and run, each leaving a clear lane with small drops standing in it, a row of fat ones along the foot.
+    R: how thick the mist is, G: how high the water stands (drops as lenses), B: where there is a drop at all."""
+    w, h = int(W * px), int(H * px)
+    rng = np.random.default_rng(seed)
+    Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+    x, y = X / px, Y / px                                          # metres, y = 0 at the foot of the pane
+    u = np.abs(x / W - 0.5) * 2
+    edge = 0.235 + 0.125 * u ** 3 + 0.050 * fractal(x * 7, y * 3.5, 801, 4, 0.55) + 0.020 * fractal(x * 30, y * 22, 802, 3)
+    mist = smooth((edge - y) / 0.170) * (0.90 + 0.10 * fractal(x * 60, y * 60, 803, 3))
+    mist = np.maximum(mist, 0.16 * smooth((u - 0.86) / 0.14) * smooth((0.60 - y) / 0.25))
+    water = np.zeros((h, w), np.float32)
+
+    def drop(cx, cy, r, sx=1.0, sy=1.0, fat=1.0):
+        """One bead, a little heavier at its foot, its outline not quite round."""
+        q = int(r * 1.6 * max(sx, sy) * px) + 2
+        ix, iy = int(cx * px), int(cy * px)
+        a, b, c_, d = max(0, ix - q), min(w, ix + q + 1), max(0, iy - q), min(h, iy + q + 1)
+        if a >= b or c_ >= d:
+            return
+        dx, dy = (X[c_:d, a:b] / px - cx) / (r * sx), (Y[c_:d, a:b] / px - cy) / (r * sy)
+        dx = dx * (1 + 0.18 * dy)
+        an = np.arctan2(dy, dx)
+        rr = np.hypot(dx, dy) / (1 + 0.07 * np.sin(2 * an + cx * 900) + 0.05 * np.sin(3 * an + cy * 700))
+        water[c_:d, a:b] = np.maximum(water[c_:d, a:b], r * fat * np.sqrt(np.clip(1 - rr ** 2, 0, 1)))
+    lane = np.zeros((h, w), np.float32)
+    for _ in range(23):                                            # the runs
+        cx = W * rng.uniform(0.03, 0.97)
+        top = float(np.interp(cx, x[0], edge.mean(0))) * rng.uniform(0.45, 1.05)
+        foot = max(0.004, top - rng.uniform(0.05, 0.30))
+        rad = rng.uniform(0.0016, 0.0027)
+        n = int((top - foot) * px) + 2
+        yy = np.linspace(top, foot, n)
+        path = cx + 0.0035 * fractal(yy * 30, np.full(n, _ * 3.7), 810 + _, 3) + 0.0011 * fractal(yy * 190, np.full(n, _ * 1.3), 840 + _, 2)
+        wid = rad * (0.62 + 0.30 * fractal(yy * 90, np.full(n, 2.0 * _), 870 + _, 2)) * np.clip((top - yy) / 0.010, 0.25, 1)
+        for j in range(0, n, 2):
+            iy = int(yy[j] * px)
+            if 0 <= iy < h:
+                a, b = max(0, int((path[j] - 3.2 * wid[j]) * px)), min(w, int((path[j] + 3.2 * wid[j]) * px) + 1)
+                s = smooth((1.25 - np.abs(X[iy, a:b] / px - path[j]) / wid[j]) / 0.45)
+                lane[max(0, iy - 1):iy + 2, a:b] = np.maximum(lane[max(0, iy - 1):iy + 2, a:b], s)
+        drop(path[-1], foot, rad * 1.25, 1.0, 1.35, 0.95)
+        for _q in range(int((top - foot) * 110)):                  # what it left standing
+            j = rng.integers(0, n)
+            drop(path[j] + rng.normal(0, 0.0003), yy[j], rad * rng.uniform(0.16, 0.42), 1, rng.uniform(1.0, 1.4), 0.7)
+    mist = mist * (1 - 0.93 * cv2.GaussianBlur(lane, (0, 0), 1.3))
+    for _ in range(5200):                                          # beads in the mist, big ones rare
+        cx, cy = W * rng.random(), 0.36 * rng.random() ** 1.7
+        r = 0.00042 * (1 - rng.random()) ** -0.42
+        iy, ix = min(h - 1, int(cy * px)), min(w - 1, int(cx * px))
+        if mist[iy, ix] > 0.25 * rng.random() + 0.12:
+            drop(cx, cy, min(r, 0.0024), 1, rng.uniform(0.95, 1.2), 0.75)
+    for cx in np.arange(0.004, W, 0.0052):                         # the row along the foot
+        if rng.random() < 0.8:
+            drop(cx + rng.normal(0, 0.0012), 0.0016 + 0.0010 * rng.random(), rng.uniform(0.0014, 0.0030), 1.15, 0.9, 0.9)
+    on = smooth(water / 0.00016)
+    bare = cv2.GaussianBlur(cv2.dilate((water > 0.0006).astype(np.float32), np.ones((5, 5), np.uint8)), (0, 0), 1.4)
+    mist = mist * (1 - 0.75 * bare)                                # a big bead has drunk the mist round it
+    save_data(name, np.clip(mist, 0, 1), np.clip(water / 0.0030, 0, 1), on)
+
+
+ALL = dict(kitchen_dial=kitchen_dial, wet_glass=wet_glass, band=band, line=line, linen=linen, cloth_low=cloth_low, pottery=pottery, plate=plate, sweet_cut=sweet_cut, bread_cut=bread_cut,
            lace=lace, rug=rug, rag_rug=rag_rug, roller=roller, tile=tile, snowflake=snowflake, hills=hills, border=border, hall_tiles=hall_tiles)
 
 if __name__ == "__main__":

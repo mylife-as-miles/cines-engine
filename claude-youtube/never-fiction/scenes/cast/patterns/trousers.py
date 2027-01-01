@@ -76,7 +76,7 @@ def trousers(w, spacing=0.0135, top=None, hem=0.080, hem_width=0.215, knee_width
             b = b * b * (3 - 2 * b)
             q = leg * (1 - b) + hp * b
             q[:, 0] = np.maximum(q[:, 0], 0.003)
-            return q * [sg, 1, 1]
+            return w.over_shoes(q * [sg, 1, 1])
         return go
     fm_line = line((fm + 0.002, zc + 0.05), (fm, zk), (fm, hem + 0.0))
     bm_line = line((bm, zc - 0.06), (bm, zk), (bm, hem + 0.0))

@@ -12,7 +12,7 @@ import romania_table_ware as ware
 from romania_table_kit import M, GOLD, fractal, smooth
 
 
-CUSHION, COVER = 0.345, 0.44                                     # the sides of her cushion and of the cloth over the bowl
+CUSHION, COVER = 0.345, 0.385                                     # the sides of her cushion and of the cloth over the bowl
 
 
 # ---------------------------------------------------------------- materials
@@ -236,18 +236,25 @@ def covered(name, x, y, z, r=0.140, h=0.072, heap=0.036, turn=32.0, lumps=7):
 def over_chair(name, at, turn, w, h, m, slip=0.0, front=0.5, seed=1, high=1.03, seat_h=0.455, step=0.013, skew=0.0, t=0.0022, mass=0.35, bend=0.5, frames=75):
     """A cloth thrown over a chair's back: `front` of its length hangs on the sitter's side. `at`, `turn`: the chair's."""
     V, F, uv, nu, nv = k.sheet(w, h, step, seed=seed)
-    s = uv[:, 1] - h * front                                       # 0 on the top rail, below 0 in front (toward +y of the chair)
+    row = int(round(front * (nv - 1)))                             # the row of threads that lies on the top rail
+    s = uv[:, 1] - uv[row * nu, 1]                                 # 0 on the top rail, below 0 in front (toward +y of the chair)
     x = V[:, 0] * 0.90 + slip + skew * s
-    top = high + 0.016
-    flare = 0.020 + 0.30 * np.abs(s)
-    y = -0.298 + np.where(s < 0, flare, -flare)
-    z = top + 0.018 - np.abs(s) * 0.93 + 0.006 * np.sin(x * 60 + seed)
-    y = y + 0.008 * fractal(x / 0.08, s / 0.3, 530 + seed, 2)
-    q = np.stack([x, y, z], 1)
-    c = k.place(q, (*at, 0), (0, 0, math.radians(turn)))
-    bV, bF = ware.chair_back_geo(at, turn, high, seat_h)
-    P = k.drape("over_" + name, c, F, [(bV, bF, 0.003, 30.0)], frames=frames,
-                cloth=dict(mass=mass, tension_stiffness=18.0, compression_stiffness=18.0, shear_stiffness=6.0, bending_stiffness=bend, air_damping=2.0, quality=9),
+    rail = lambda q: (-0.296 - 0.028 * (1 - np.clip(q / 0.196, -1, 1) ** 2), high - 0.006 + 0.016 * np.exp(-((np.abs(q) - 0.184) / 0.022) ** 2))
+    ry, _ = rail(x)
+    flare = 0.020 + 0.26 * np.abs(s)
+    y = ry + np.where(s < 0, flare, -flare) * (np.abs(s) > 1e-9)
+    z = high + 0.020 - np.abs(s) * 0.955 + 0.004 * np.sin(x * 60 + seed)
+    y = y + 0.006 * fractal(x / 0.08, s / 0.3, 530 + seed, 2)
+    c = k.place(np.stack([x, y, z], 1), (*at, 0), (0, 0, math.radians(turn)))
+    bV, bF = ware.chair_back_geo(at, turn, high - 0.006, seat_h)
+    # three rows are held on the rail (a narrow edge would cut through a cloth that hangs on it); all the rest finds its own way
+    pins = np.nonzero((np.abs(s) < 1.5 * step) & (np.abs(x) < 0.204))[0]
+    px = x[pins]
+    py, pz = rail(px)
+    g = np.sign(np.round(s[pins] / step))
+    to = np.stack([px + 0.0015 * np.sin(px * 90 + seed), py - g * 0.0125, pz + 0.0035 - 0.0050 * np.abs(g) + 0.0012 * np.sin(px * 70 + 2 * seed)], 1)
+    P = k.drape("over_" + name, c, F, [(bV, bF, 0.003, 4.0)], frames=frames, pins=pins, pin_to=k.place(to, (*at, 0), (0, 0, math.radians(turn))), rest=V,
+                cloth=dict(mass=mass, tension_stiffness=18.0, compression_stiffness=18.0, shear_stiffness=6.0, bending_stiffness=bend, air_damping=2.5, quality=9),
                 collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.004, collision_quality=4))
     ob = k.mesh(name, P, F, M[m], uv=uv)
     k.solid(ob, t, 0.0)

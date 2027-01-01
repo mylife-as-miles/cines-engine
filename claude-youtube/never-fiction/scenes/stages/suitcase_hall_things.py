@@ -128,6 +128,8 @@ class Hung:
         a, b, c = (U[s.F[:, i]] for i in range(3))
         s.a, s.e0, s.e1 = a, b - a, c - a
         s.det = s.e0[:, 0] * s.e1[:, 1] - s.e0[:, 1] * s.e1[:, 0]
+        good = np.abs(s.det) > 1e-8                                # slivers along a straight edge tell nothing
+        s.F, s.a, s.e0, s.e1, s.det = (q[good] for q in (s.F, s.a, s.e0, s.e1, s.det))
         n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
         N = np.zeros_like(P)
         for i in range(3):
@@ -183,6 +185,12 @@ def ruled(a, b, nu, nv, bow=0.0):
     return G[..., 0], G[..., 1]
 
 
+def behind(p):
+    """What hangs there leans on: the wall, the board with the hooks, the dado rail (in the coat's own frame)."""
+    parts = [k.block_geo((1.8, 0.10, 2.2), (0, -0.050, -0.7)), k.block_geo((1.8, 0.026, 0.116), (0, 0.011, room.RAIL["z"] - p[2])), k.block_geo((1.8, 0.030, 0.050), (0, 0.012, 0.930 - p[2]))]
+    return [(*k.join(parts), 0.003, 12.0)]
+
+
 def coat(p):
     """Hang the coat on the place `p`. Returns the settled surface for what lies over it."""
     U, L, F, _, _ = k.sewn(OUTLINE, OPEN, 0.0165, 5)
@@ -205,8 +213,7 @@ def coat(p):
     nape = back[np.argsort(np.abs(x[back]))[:5]]
     to = np.stack([x[nape] * 0.55, np.full(len(nape), 0.046), np.full(len(nape), 0.004)], 1)
     V = V.astype(float)
-    wall = k.block_geo((1.8, 0.10, 2.2), (0, -0.050, -0.7))
-    P = k.drape("coat", V, F, [(wall[0], wall[1], 0.003, 12.0)], frames=110, pins=nape, pin_to=to,
+    P = k.drape("coat", V, F, behind(p), frames=110, pins=nape, pin_to=to,
                 cloth=dict(mass=0.55, tension_stiffness=42.0, compression_stiffness=42.0, shear_stiffness=18.0, bending_stiffness=4.5, air_damping=2.5, quality=10),
                 collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.0055, collision_quality=4))
     return U, L, F, P
@@ -312,8 +319,7 @@ def scarf(p, h):
     row = row[np.argsort(u[row])]
     to = np.stack([np.zeros(nu), 0.066 + 0.030 * np.linspace(-1, 1, nu) + 0.004 * np.sin(np.linspace(0, 1, nu) * 2 * math.pi * 4), 0.012 + 0.005 * np.cos(np.linspace(0, 1, nu) * 2 * math.pi * 4)], 1)
     own = np.stack([p[1] - h.P[:, 1], h.P[:, 0] - room.X0, h.P[:, 2] - p[2]], 1)      # the coat, back in its own frame
-    wall = k.block_geo((1.8, 0.10, 2.2), (0, -0.050, -0.7))
-    P = k.drape("scarf", q, F, [(own, h.all, 0.0050, 18.0), (wall[0], wall[1], 0.003, 10.0)], frames=80, pins=row, pin_to=to, rest=V,
+    P = k.drape("scarf", q, F, [(own, h.all, 0.0050, 18.0)] + behind(p), frames=80, pins=row, pin_to=to, rest=V,
                 cloth=dict(mass=0.30, tension_stiffness=14.0, compression_stiffness=10.0, shear_stiffness=3.0, bending_stiffness=0.7, air_damping=2.5, quality=9),
                 collide=dict(distance_min=0.0040, use_self_collision=True, self_distance_min=0.0055, collision_quality=4))
     W = to_hall(P, p)
@@ -339,38 +345,49 @@ def loop(w, h, r, nw, nh, nc):
     return np.array(out)
 
 
-CASE = dict(w=0.440, h=0.600, d=0.245, foot=0.062)
+CASE = dict(w=0.440, h=0.600, d=0.245, foot=0.062, pull=0.360)
 
 
 def suitcase(x, y, turn):
-    """A cabin case that has been about: two ribbed shells and a zip between them, four small wheels, its handle pushed in, a strip of woven
-    band round the grip so that she finds it on the belt. Its own front looks along -y."""
+    """A cabin case that has been about: two ribbed shells and a zip between them, four small wheels, a strip of woven
+    band round the grip so that she finds it on the belt. Its own front looks along -y, its handle is drawn out at the back."""
     c = CASE
     W, H, D = c["w"], c["h"], c["d"] / 2
     g = k.empty("case_at", (x, y, c["foot"]), turn)
-    nw, nh, nc = 96, 128, 12
-    edge = 0.036
-    rings = [(0.0, 0.005), (0.0, 0.020), (0.0004, D * 0.5), (0.0012, D - edge)]
-    rings += [(0.0012 + edge * (1 - math.cos(a)), D - edge + edge * math.sin(a)) for a in np.linspace(0, math.pi / 2, 10)[1:]]
-    rings += [(i, D + 0.0035 * smooth((i - edge) / 0.10)) for i in np.linspace(edge + 0.004, W / 2 - 0.004, 44)]
-    V, T = [], []
-    for i, d in rings:
-        q = loop(W - 2 * i, H - 2 * i, max(0.060 - i, 0.010), nw, nh, nc)
-        V.append(np.column_stack([q[:, 0], np.full(len(q), d), q[:, 1] + H / 2]))
-        corner = smooth((np.minimum(np.abs(q[:, 0]) / (W / 2), 1) + np.minimum(np.abs(q[:, 1]) / (H / 2), 1) - 1.62) / 0.32)
-        T.append(np.clip(corner * (1 - 0.6 * smooth((i - 0.01) / 0.05)) + 0.28 * np.exp(-((i - edge * 0.35) / 0.010) ** 2), 0, 1))
-    V, T = np.array(V), np.array(T)
-    n = V.shape[1]
-    ix = W / 2 - np.abs(V[..., 0])
-    iz = np.minimum(V[..., 2], H - V[..., 2])
-    rib = smooth((np.cos(V[..., 0] * 2 * math.pi / 0.0480) + 0.35) / 0.55)
-    face = smooth((V[..., 1] - (D - 0.006)) / 0.004)
-    V[..., 1] -= 0.0050 * (1 - rib) * face * smooth((iz - 0.040) / 0.014) * smooth((ix - 0.038) / 0.010)
-    F = [k.grid_faces(n, len(rings), wrap=True), (np.arange(n) + (len(rings) - 1) * n)[None].astype(np.int32)]
+    edge, big = 0.036, 0.060
+    nx, nz = 200, 150
+    a, b, r0 = W / 2 - edge, H / 2 - edge, big - edge
+    X, Z = np.meshgrid(np.linspace(-a, a, nx), np.linspace(-b, b, nz))
+    px, pz = np.clip((np.abs(X) - (a - r0)) / r0, 0, 1), np.clip((np.abs(Z) - (b - r0)) / r0, 0, 1)
+    in_ = (px > 0) & (pz > 0)                                      # a square grid whose corners are drawn in to a round
+    X = np.where(in_, np.sign(X) * (a - r0 + r0 * px * np.sqrt(1 - pz ** 2 / 2)), X)
+    Z = np.where(in_, np.sign(Z) * (b - r0 + r0 * pz * np.sqrt(1 - px ** 2 / 2)), Z)
+    iz, ix = b + edge - np.abs(Z), a + edge - np.abs(X)
+    rib = smooth((np.cos(X * 2 * math.pi / 0.0480) + 0.35) / 0.55)
+    face = D + 0.0035 * smooth((np.minimum(ix, iz) - edge) / 0.10) - 0.0050 * (1 - rib) * smooth((iz - 0.042) / 0.014) * smooth((ix - 0.040) / 0.010)
+    top = np.stack([X, face, Z + H / 2], -1).reshape(-1, 3)
+    g_ = np.arange(nx * nz).reshape(nz, nx)
+    rim = np.concatenate([g_[0, :-1], g_[:-1, -1], g_[-1, :0:-1], g_[:0:-1, 0]])
+    q = top[rim]
+    c_ = np.stack([np.sign(q[:, 0]) * np.minimum(np.abs(q[:, 0]), a - r0), np.sign(q[:, 2] - H / 2) * np.minimum(np.abs(q[:, 2] - H / 2), b - r0)], 1)
+    out = np.stack([q[:, 0], q[:, 2] - H / 2], 1) - c_
+    out /= np.linalg.norm(out, axis=1, keepdims=True) + 1e-12      # which way is out, all round
+    V, T = [top], [np.zeros(len(top))]
+    turn_ = np.linspace(math.pi / 2, 0, 11)[1:]
+    for o_, d in [(edge * math.cos(t), D - edge + edge * math.sin(t)) for t in turn_] + [(edge + 0.0008, D * 0.5), (edge + 0.0012, 0.020), (edge + 0.0012, 0.005)]:
+        p_ = np.stack([q[:, 0], q[:, 2] - H / 2], 1) + out * o_
+        V.append(np.column_stack([p_[:, 0], np.full(len(q), d), p_[:, 1] + H / 2]))
+        corner = np.minimum(np.abs(out[:, 0]), np.abs(out[:, 1])) * 1.41
+        T.append(np.clip(0.95 * smooth(corner / 0.7) * smooth(o_ / edge / 0.45) * (1 if d > 0.03 else 0.5) + 0.30 * math.exp(-((o_ / edge - 0.68) / 0.20) ** 2), 0, 1))
+    V, T = np.concatenate(V), np.concatenate(T)
+    n = len(rim)
+    F = [k.grid_faces(nx, nz)]
+    at_ = np.stack([rim] + [len(top) + j * n + np.arange(n) for j in range((len(V) - len(top)) // n)])
+    for r1, r2 in zip(at_[:-1], at_[1:]):
+        F.append(np.stack([r1, r2, np.roll(r2, -1), np.roll(r1, -1)], 1))
+    F = np.concatenate(F)[:, ::-1]
     for s in (-1, 1):
-        q = V.reshape(-1, 3) * (1, s, 1)
-        f = F if s > 0 else [a[:, ::-1] for a in F]
-        k.mesh("case_shell", q, [a[:, ::-1] for a in f], M["case"], parent=g, tone=T.ravel())
+        k.mesh("case_shell", V * (1, s, 1), F if s > 0 else F[:, ::-1], M["case"], parent=g, tone=T)
     o = loop(W - 0.004, H - 0.004, 0.058, 30, 40, 10)
     line = np.column_stack([o[:, 0], np.zeros(len(o)), o[:, 1] + H / 2])
     k.sweep("case_zip", line, k.rrect(0.0030, 0.0120, 0.001, 2), M["zip"], up=(0, 1, 0), closed=True, parent=g)
@@ -390,9 +407,14 @@ def suitcase(x, y, turn):
         return P
     P = grip((-0.085, 0.0, H - 0.001), (0.085, 0.0, H - 0.001), 0.030, (0, 0, 1))
     grip((W / 2 - 0.001, 0.0, H * 0.30), (W / 2 - 0.001, 0.0, H * 0.53), 0.026, (1, 0, 0))
-    # the pull-out handle, pushed in
+    # the pull-out handle, out: it is going somewhere
     k.block("case_well", (0.190, 0.034, 0.008), (0, D * 0.56, H - 0.001), M["case trim"], 0.003, parent=g)
-    k.block("case_pullbar", (0.150, 0.022, 0.016), (0, D * 0.56, H + 0.006), M["case trim"], 0.005, parent=g)
+    up = c["pull"]
+    for s in (-1, 1):
+        k.tube("case_pole", [(s * 0.066, D * 0.56, H - 0.004), (s * 0.066, D * 0.56, H + up * 0.52)], 0.0068, M["zip metal"], 16, parent=g)
+        k.tube("case_pole", [(s * 0.066, D * 0.56, H + up * 0.50), (s * 0.066, D * 0.56, H + up - 0.010)], 0.0054, M["zip metal"], 16, parent=g)
+        k.block("case_pole_ring", (0.018, 0.020, 0.012), (s * 0.066, D * 0.56, H + up * 0.515), M["case trim"], 0.004, parent=g)
+    k.sweep("case_pullbar", k.curve([(-0.074, D * 0.56, H + up - 0.026), (-0.070, D * 0.56, H + up - 0.004), (-0.052, D * 0.56, H + up + 0.006), (0.0, D * 0.56, H + up + 0.008), (0.052, D * 0.56, H + up + 0.006), (0.070, D * 0.56, H + up - 0.004), (0.074, D * 0.56, H + up - 0.026)], 6), k.rrect(0.026, 0.021, 0.009, 4), M["case trim"], up=(0, 1, 0), parent=g)
     # wheels
     for sx in (-1, 1):
         for sy in (-1, 1):

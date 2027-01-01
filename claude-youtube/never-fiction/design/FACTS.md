@@ -17,7 +17,7 @@ Court, 4 December 2026 (12 pages, paragraph numbers given; read in full). **CPS*
 | Lived near the property with her partner | J 15 |
 | Every year, at this time of year, she travelled to Romania to be with her family for Christmas | J 32 |
 | "She will never again be able to return home for Christmas", never marry or have children; "her father will never have the possibility of becoming a grandfather" | J 32 |
-| "She came to try to have all the things she never had when she was growing up. He took that away from her." "She was a survivor." Ina Suci, her partner's sister (best supported; CBS has it turned round, see `RESEARCH_RECORD.md` 6) | CBS |
+| "She came to try to have all the things she never had when she was growing up. He took that away from her." "She was a survivor." Ina Suci, who spoke for the family (`RESEARCH_RECORD.md` 6). The outlets word the first sentence differently, so the film tells it in its own words | CBS |
 | "For my family this is not entertainment, a headline." and, printed apart from it, "We are the ones who must continue living with the consequences." Ina Suci | CBS |
 | "Maria was much-loved to her family and to her friends and to everyone that knew her, and she's really missed by everyone." "They've got a hole in their lives now where Maria was that they can never fill." Det Ch Insp Samantha Lewis | PA |
 | She advertised as a sex worker; that is how he found her. The judge: the nature of her work made her "uniquely vulnerable"; she was "an innocent stranger" who had done nothing wrong | J 5, 13, 14, 48 |

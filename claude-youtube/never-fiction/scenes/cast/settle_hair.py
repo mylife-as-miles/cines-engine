@@ -1,6 +1,6 @@
 """Let somebody's hair fall over the clothes they wear in a pose. Runs in the editor's solver environment (no Blender):
 
-    $BE/venv/bin/python -B settle_hair.py <character> <pose> [--as name] [--samples 52] [--steps 240] [--many 1] [--wind x,y]
+    $BE/venv/bin/python -B settle_hair.py <character> <pose> [--as name] [--samples 52] [--steps 240] [--many 1] [--wind x,y] [--scarf]
 
 The editor styles hair over its own garments; a coat with a collar, or a scarf, is not there yet. This takes the hairs of
 the package (hair.bin) as they were styled, keeps every root, every length and the order in which they lie over each other,
@@ -16,13 +16,16 @@ import os
 import sys
 import time
 
-import numpy as np
-from scipy import ndimage
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import numpy as np  # noqa: E402
 from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
+from solid import Field  # noqa: E402
+
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
-CELL = 0.005
+SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
 
 
 def read(folder):
@@ -37,55 +40,6 @@ def read(folder):
     return np.stack([P[..., 0], -P[..., 2], P[..., 1]], -1), r, c
 
 
-def points_on(P, T, step):
-    """Points spread over triangles, none further than about a step from the next."""
-    a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
-    m = np.maximum(np.maximum(np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1)), np.linalg.norm(c - b, axis=1))
-    k = np.clip(np.ceil(m / step).astype(int), 1, 40)
-    out = []
-    for q in np.unique(k):
-        s = k == q
-        for i in range(q + 1):
-            for j in range(q + 1 - i):
-                out.append(a[s] + (b[s] - a[s]) * (i / q) + (c[s] - a[s]) * (j / q))
-    return np.vstack(out)
-
-
-class Field:
-    """Signed distance to a closed solid, on a grid: outside positive."""
-
-    def __init__(self, sheets, solid, lo, hi, bridge=0.022):
-        self.lo = np.asarray(lo, float)
-        n = np.ceil((np.asarray(hi) - self.lo) / CELL).astype(int) + 1
-        full = np.zeros(n, bool)
-        for P, T in [*sheets, *solid]:
-            on = ((P > self.lo - 0.05) & (P < np.asarray(hi) + 0.05)).all(1)
-            T = T[on[T].all(1)]
-            if not len(T):
-                continue
-            q = np.round((points_on(P, T, CELL * 0.8) - self.lo) / CELL).astype(int)
-            q = q[((q >= 0) & (q < n)).all(1)]
-            full[tuple(q.T)] = True
-        # closed by a ball: gaps narrower than twice `bridge` are spanned; then everything the open air cannot reach is solid
-        near = ndimage.distance_transform_edt(~full) * CELL <= bridge
-        tag, _ = ndimage.label(~near)
-        air = np.zeros_like(full)
-        for i in np.unique(np.concatenate([tag[:, :, -1].ravel(), tag[0].ravel(), tag[-1].ravel(), tag[:, 0].ravel(), tag[:, -1].ravel()])):
-            if i:
-                air |= tag == i
-        solid_ = ndimage.distance_transform_edt(~air) * CELL > bridge
-        solid_ |= full
-        d = ndimage.distance_transform_edt(~solid_) - ndimage.distance_transform_edt(solid_)
-        self.d = ndimage.gaussian_filter(d.astype(np.float32) * CELL, 0.9)
-        self.g = np.stack(np.gradient(self.d, CELL), -1).astype(np.float32)
-
-    def at(self, X):
-        q = ((X - self.lo) / CELL).reshape(-1, 3).T
-        d = ndimage.map_coordinates(self.d, q, order=1, mode="nearest").reshape(X.shape[:-1])
-        g = np.stack([ndimage.map_coordinates(self.g[..., k], q, order=1, mode="nearest") for k in range(3)], -1).reshape(X.shape)
-        return d, g / np.maximum(np.linalg.norm(g, axis=-1, keepdims=True), 1e-6)
-
-
 def triangles(path, keep=None):
     """What finish.py made: [(P, T), ...]."""
     d = np.load(path)
@@ -96,9 +50,28 @@ def triangles(path, keep=None):
     return out
 
 
-def worn(path, names=None):
+def worn(path):
+    """What the editor dressed them in, and styled the hair over (cloth_body.py)."""
     d = np.load(path)
-    return [(d[f"{n}:P"].astype(float), d[f"{n}:T"].astype(int)) for n in sorted({k.split(":")[0] for k in d.files}) if names is None or n in names]
+    return [(d[f"{i}:P"].astype(float), d[f"{i}:T"].astype(int)) for i, g in enumerate(json.loads(str(d["index"]))) if not g["shoe"]]
+
+
+def with_skin(P, before, after, k=24):
+    """Hairs rooted in skin that has moved: each goes along as the skin round its root does, turned as that is turned."""
+    tree = cKDTree(before)
+    u, of = np.unique(tree.query(P[:, 0])[1], return_inverse=True)
+    near = tree.query(before[u], k=k)[1]
+    A, B = before[near], after[near]
+    a, b = A.mean(1), B.mean(1)
+    U, _, V = np.linalg.svd(np.einsum("nki,nkj->nij", A - a[:, None], B - b[:, None]))
+    flip = np.ones((len(u), 3))
+    flip[:, 2] = np.sign(np.linalg.det(np.einsum("nij,njk->nik", U, V)))
+    R = np.einsum("nji,nj,nkj->nik", V, flip, U)
+    for _ in range(2):                                             # neighbours go together
+        q = cKDTree(before[u]).query(before[u], k=10)[1]
+        U, _, V = np.linalg.svd(R[q].mean(1))
+        R = np.einsum("nij,njk->nik", U, V)
+    return np.einsum("nij,nsj->nsi", R[of], P - a[of][:, None]) + b[of][:, None]
 
 
 def relay(P, L):
@@ -109,23 +82,30 @@ def relay(P, L):
     return P
 
 
-def settle(cid, pose, name, samples=52, steps=240, many=1, wind=(0.0, 0.0), clump=0.55, wave=0.010, seed=5, log=print):
+def settle(cid, pose, name, samples=52, steps=240, many=1, wind=(0.0, 0.0), clump=0.55, wave=0.010, seed=5, scarf=False, log=print):
     t0 = time.time()
+    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))
     folder = os.path.join(OUT, "pkg", f"{cid}-{pose}")
-    P0, r0, c0 = read(folder)
+    a = np.load(os.path.join(OUT, "cloth", f"{cid}-a.npz"))
+    skin, skin_t = d["skin"].astype(float), a["skin_faces"].astype(int)
+    posed = os.path.isdir(folder)
+    P0, r0, c0 = read(folder if posed else os.path.join(OUT, "pkg", f"{cid}-a"))
+    if not posed:
+        P0 = with_skin(P0, a["skin"].astype(float), skin)
     n, s0 = P0.shape[:2]
     u0, u = np.linspace(0, 1, s0), np.linspace(0, 1, samples)
     X = CubicSpline(u0, P0, axis=1)(u)
     R = np.stack([np.interp(u, u0, q) for q in r0]) if n < 5e4 else r0
     C = np.stack([CubicSpline(u0, c0[..., k], axis=1)(u) for k in range(3)], -1).clip(0, 1)
-    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))
-    a = np.load(os.path.join(OUT, "cloth", f"{cid}-a.npz"))
-    skin, skin_t = d["skin"].astype(float), a["skin_faces"].astype(int)
     lo, hi = X.min((0, 1)) - 0.10, X.max((0, 1)) + 0.10
     lo[2] -= 0.12
     old = worn(os.path.join(OUT, "cloth", f"{cid}-{pose}-worn.npz"))
     before = Field(old, [(skin, skin_t)], lo, hi)
-    after = Field(triangles(os.path.join(OUT, "cloth", f"{cid}-{pose}-parts.npz")), [(skin, skin_t)], lo, hi)
+    mine = os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz")
+    now = triangles(mine)
+    if scarf:
+        now += triangles(mine.replace("-parts", "-scarf-parts"), lambda q: q == "scarf")
+    after = Field(now, [(skin, skin_t)], lo, hi)
     log(f"  hair: {n} hairs, solids ready in {time.time() - t0:.0f} s, field {before.d.shape}")
     L = np.linalg.norm(np.diff(X, axis=1), axis=-1)
     S = np.c_[np.zeros(n), np.cumsum(L, 1)]                        # how far along the hair
@@ -136,6 +116,17 @@ def settle(cid, pose, name, samples=52, steps=240, many=1, wind=(0.0, 0.0), clum
     hang = np.clip((S - 0.10) / 0.10, 0, 1) * np.clip((head[2] + 0.055 - X[..., 2]) / 0.06, 0, 1)        # the head's own shape stays
     hang = hang * hang * (3 - 2 * hang)
     hang = np.maximum.accumulate(hang, 1)
+    rng = np.random.default_rng(seed)
+    longer = SPEC[cid].get("blender", {}).get("hair", {}).get("longer", 0)
+    if longer:                                                     # grown past the editor's cut, uneven as hair is, longest down the back
+        side = np.clip(np.abs(X[:, -1, 0] - head[0]) / 0.14, 0, 1)
+        lock = cKDTree(X[::160, samples // 2]).query(X[:, samples // 2])[1]
+        more = longer * (1 - 0.30 * side ** 2) * (1 + 0.13 * rng.standard_normal(lock.max() + 1)[lock] + 0.05 * rng.standard_normal(n))
+        more *= np.clip((head[2] - 0.10 - X[:, -1, 2]) / 0.08, 0, 1)                 # short hairs round the face stay short
+        w = hang[:, 1:] * L
+        L = L * (1 + hang[:, 1:] * (more / np.maximum(w.sum(1), 1e-6))[:, None])
+        S = np.c_[np.zeros(n), np.cumsum(L, 1)]
+        log(f"  hair: {longer * 100:.0f} cm longer than the editor's style, now {np.median(S[:, -1]) * 100:.0f} cm (median)")
     X0, V = X.copy(), np.zeros_like(X)
     pull = np.array([wind[0], wind[1], -9.81])
     dt = 1 / 120
@@ -160,7 +151,6 @@ def settle(cid, pose, name, samples=52, steps=240, many=1, wind=(0.0, 0.0), clum
         if it % 60 == 59:
             log(f"    step {it + 1}: moving {np.percentile(fast, 95) * 1000:.2f} mm, {100 * (h < -0.001).mean():.2f}% of points inside")
     # locks: neighbours draw together toward their ends, and the ends turn in one soft wave
-    rng = np.random.default_rng(seed)
     mid = X[:, int(0.72 * samples)]
     lead = rng.choice(n, max(60, n // 75), replace=False)
     near = cKDTree(mid[lead]).query(mid)[1]
@@ -201,6 +191,7 @@ if __name__ == "__main__":
     ap.add_argument("--steps", type=int, default=240)
     ap.add_argument("--many", type=int, default=1)
     ap.add_argument("--wind", default="0,0")
+    ap.add_argument("--scarf", action="store_true", help="over the scarf that lay_scarf.py has laid")
     a = ap.parse_args()
-    settle(a.cid, a.pose, a.name, a.samples, a.steps, a.many, tuple(float(v) for v in a.wind.split(",")), log=lambda m: print(m, flush=True))
+    settle(a.cid, a.pose, a.name, a.samples, a.steps, a.many, tuple(float(v) for v in a.wind.split(",")), scarf=a.scarf, log=lambda m: print(m, flush=True))
     sys.exit(0)

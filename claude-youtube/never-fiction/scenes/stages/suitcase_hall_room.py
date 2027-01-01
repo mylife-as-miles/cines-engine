@@ -144,11 +144,11 @@ def materials():
 def shell():
     L = Y1 - Y0
     half, dr = DOOR["w"] / 2 + 0.045, 0.930
-    rr.rough_wall("h_wall_far", (X1, Y1, 0), (-1, 0, 0), (0, 0, 1), X1 - X0, TOP, M["hall wall"], hole=(X1 - half, X1 + half, -0.01, DOOR["top"] + 0.045), depth=0.003)
-    for n, o, v, s in (("left", (X0, Y1), -1, 2), ("right", (X1, Y0), 1, 3)):
+    rr.rough_wall("h_wall_far", (X0, Y1, 0), (1, 0, 0), (0, 0, 1), X1 - X0, TOP, M["hall wall"], hole=(-X0 - half, -X0 + half, -0.01, DOOR["top"] + 0.045), depth=0.003)
+    for n, o, v, s in (("left", (X0, Y0), 1, 2), ("right", (X1, Y1), -1, 3)):
         rr.rough_wall(f"h_wall_{n}", (*o, dr), (0, v, 0), (0, 0, 1), L, TOP - dr, M["hall wall"], depth=0.006, seed=s)
         rr.rough_wall(f"h_dado_{n}", (*o, 0), (0, v, 0), (0, 0, 1), L, dr, M["dado"], depth=0.004, seed=s + 10)
-    rr.rough_wall("h_wall_near", (X0, Y0, 0), (1, 0, 0), (0, 0, 1), X1 - X0, TOP, M["hall wall"], depth=0.005, seed=4)
+    rr.rough_wall("h_wall_near", (X1, Y0, 0), (-1, 0, 0), (0, 0, 1), X1 - X0, TOP, M["hall wall"], depth=0.005, seed=4)
     rr.rough_wall("h_ceiling", (X0, Y1, TOP), (1, 0, 0), (0, -1, 0), X1 - X0, L, M["hall ceiling"], depth=0.006, seed=5)
     k.span("h_floor", (X0 - 0.1, X1 + 0.1), (Y0 - 0.1, Y1 + 0.10), (-0.04, 0.0), M["hall floor"], 0)
     for s, x in ((1, X0), (-1, X1)):

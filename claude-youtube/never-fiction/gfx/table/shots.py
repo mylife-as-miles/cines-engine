@@ -57,12 +57,12 @@ def clock(tb, hours, root, sec=None):
     return things(tb, "clock", root, over)
 
 
-def lights(t, window=None, door=None, lamp=11.0, gold=3.7, blue=.85, seed=11, room=(.030, .032, .037)):
+def lights(t, window=None, door=None, lamp=11.0, gold=3.7, blue=2.0, seed=11, room=(.030, .032, .037)):
     """The three lights, in the Blender stage's watts. The television's band carries the colours of its screen's parts; the lamp is
     steady but for the breath of a real bulb."""
     tv = F.television(t, 4, 2, seed); tv = tv * .55 + tv.mean(0) * .45
     return dict(lamp=dict(at=(-.170, -.055, .365), to=(.030, .004, .008), deg=27, blend=1.0, radius=.028, rgb=LAMP, power=lamp * .0796 * (1 + .006 * math.sin(t * 3.1) + .004 * math.sin(t * 7.7))),
-                window=window, gold=np.array(GOLD) * gold, door=door, blue=tv * blue * 1.15, room=room)
+                window=window, gold=np.array(GOLD) * gold, door=door, blue=(tv + .10 * np.array((.20, .46, 1.0))) * blue, room=room)
 
 
 def threads(tb, t, a="2.20", b="2.40", seconds=8.0):
@@ -72,7 +72,7 @@ def threads(tb, t, a="2.20", b="2.40", seconds=8.0):
     for where, sg in ((HIS, -1), (THEIRS, 1)):
         for n, (x, y, r, when) in where.items():
             if STATE[b][0] + 1e-6 >= when: I.append(dict(mesh="slip_" + n, M=put(x, y + sg * (gap - 12.5) / 2, r), mat=dict(PAPER, tex="slip_" + n, size=(33, 11.5))))
-    I += clock(tb, hr + (t / 3600 if a == b else 0), put(97, 24, -20) @ S3(.80)); W = G.Window((-27 + 5 * (s - .5), 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33); D = G.Window((-118, -63), (236, 9), (10, 47), 1, 1, -118, 30, bar=0, dist=.36, far=1.2, src=.055); eye, at = orbit((22 + 1.5 * s, 14, 0), .362 - .016 * s, 41 - .6 * s, -5 + 4 * s)
+    I += clock(tb, hr + (t / 3600 if a == b else 0), put(97, 24, -20) @ S3(.80)); W = G.Window((-27 + 5 * (s - .5), 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33); D = G.Window((-118, -63), (186, 7), (10, 47), 1, 1, -118, 30, bar=0, dist=.36, far=1.2, src=.055); eye, at = orbit((22 + 1.5 * s, 14, 0), .362 - .016 * s, 41 - .6 * s, -5 + 4 * s)
     return dict(items=I, cam=dict(eye=eye, at=at, mm=60, fstop=11.0), **lights(t, W, D))
 
 

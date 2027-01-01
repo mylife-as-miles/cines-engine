@@ -6,6 +6,7 @@ set after the render, and a far window can flicker, or a garland twinkle, from t
 
     LAYERS_DIR=<dir> keeps the groups of each view as <stage>_<camera>.npz for remixing.
 """
+import math
 import os
 import shutil
 import subprocess
@@ -27,6 +28,15 @@ def group(name, *objs):
 
 def groups():
     return [x.name for x in bpy.context.view_layer.lightgroups]
+
+
+def use(names):
+    """Render these groups and no others (an object keeps its group's name, so nothing is lost)."""
+    vl = bpy.context.view_layer
+    for lg in list(vl.lightgroups):
+        vl.lightgroups.remove(lg)
+    for n in names:
+        vl.lightgroups.add(name=n)
 
 
 # ---------------------------------------------------------------- rendering
@@ -188,16 +198,28 @@ def develop(L, gains, path, exposure=0.0, halo=((3, 0.045), (11, 0.040), (38, 0.
     d = view(lin, exposure, look)
     write_png(path, d)
     lum = np.clip(d, 0, 1) * 255 @ np.array((0.2126, 0.7152, 0.0722), np.float32)
-    print(f"DEVELOP {os.path.basename(path)}: luma mean {lum.mean():.1f} median {np.median(lum):.0f} p90 {np.percentile(lum, 90):.0f} p99 {np.percentile(lum, 99):.0f}", flush=True)
+    print(f"DEVELOP {os.path.basename(path)}: luma mean {lum.mean():.1f} median {np.median(lum):.0f} p90 {np.percentile(lum, 90):.0f} p99 {np.percentile(lum, 99):.0f}, under 12: {(lum < 12).mean() * 100:.0f} %", flush=True)
     return d
 
 
-# ---------------------------------------------------------------- the night
-def night_world(ambient=(0.10, 0.22, 0.42), k=0.10, look=1.0, stars=1.0, name="night"):
-    """A clear winter night over a town that is not there: deep teal low down, near black above, thin high cloud, stars.
-    What the eye (and a wet road) sees is the sky; what the set is lit by is its plain colour."""
-    w = bpy.data.worlds.new(name)
-    bpy.context.scene.world = w
+# ---------------------------------------------------------------- skies
+SKIES = {
+    # low, middle, high: what one sees from the horizon up; cloud: the paler cloud; cover: how much of it; flat: the light the
+    # set gets from it (its colour and strength); warm: a glow at the horizon round `sun` (azimuth in degrees from north)
+    "night": dict(low=(0.0300, 0.0520, 0.0690), mid=(0.0205, 0.0400, 0.0570), high=(0.0100, 0.0215, 0.0340), cloud=(0.0420, 0.0640, 0.0790), cover=0.75, flat=(0.10, 0.20, 0.34), k=0.16),
+    "evening": dict(low=(0.0640, 0.1150, 0.1700), mid=(0.0330, 0.0750, 0.1330), high=(0.0130, 0.0340, 0.0700), cloud=(0.0700, 0.1000, 0.1330), cover=0.45, flat=(0.10, 0.22, 0.42), k=0.30),
+    "grey": dict(low=(0.60, 0.65, 0.70), mid=(0.52, 0.58, 0.65), high=(0.40, 0.47, 0.56), cloud=(0.74, 0.77, 0.80), cover=0.80, flat=(0.66, 0.78, 0.92), k=1.0),
+    "morning": dict(low=(0.62, 0.60, 0.58), mid=(0.34, 0.47, 0.62), high=(0.13, 0.25, 0.44), cloud=(0.74, 0.70, 0.68), cover=0.30, flat=(0.30, 0.46, 0.74), k=0.62, warm=(1.30, 0.66, 0.30), sun=128.0),
+}
+
+
+def sky_world(kind):
+    """A sky as the eye and a wet road see it, and a plain even light of its colour for everything else."""
+    k = SKIES[kind]
+    w = bpy.data.worlds.get("sky " + kind)
+    if w is not None:
+        return w
+    w = bpy.data.worlds.new("sky " + kind)
     w.use_nodes = True
     nt = w.node_tree
     nt.nodes.clear()
@@ -208,23 +230,26 @@ def night_world(ambient=(0.10, 0.22, 0.42), k=0.10, look=1.0, stars=1.0, name="n
     D = S(T, tc.outputs["Generated"])
     x, y, z = T.sep(D)
     e = z.max(0.0)
-    col = T.stops(e.ramp(0.0, 0.75, 0, 1, False), (0.0, (0.0265, 0.0600, 0.0830)), (0.10, (0.0175, 0.0455, 0.0720)), (0.34, (0.0078, 0.0225, 0.0420)), (1.0, (0.0022, 0.0066, 0.0160)))
-    q = T.comb(x / (e + 0.16), y / (e + 0.16), 0.0)
-    cl = T.noise(T.stretch(T.warp(q, 0.5, 0.7), (0.55, 1.5, 1.0)), 0.75, 5, 0.58).ramp(0.46, 0.80) * e.ramp(0.02, 0.20)
-    col = T.mix(cl * 0.62, col, (0.0300, 0.0520, 0.0660))
-    d, c = T.vor(D, 170.0, ("Distance", "Color"))
-    r, gg, b = T.sep(c, rgb=True)
-    st = d.ramp(0.035, 0.085, 1.0, 0.0) * r.ramp(0.80, 1.0, 0.0, 1.0, False) ** 2.0 * e.ramp(0.05, 0.40) * cl.inv() * (0.55 * stars)
-    col = T.vec("ADD", col, T.times(T.mix(gg, (0.75, 0.86, 1.0), (1.0, 0.93, 0.86)), st))
+    col = T.stops(e.ramp(0.0, 0.75, 0, 1, False), (0.0, k["low"]), (0.16, tuple((a + b) / 2 for a, b in zip(k["low"], k["mid"]))), (0.42, k["mid"]), (1.0, k["high"]))
+    q = T.comb(x / (e + 0.14), y / (e + 0.14), 0.0)
+    n = T.noise(T.stretch(T.warp(q, 0.55, 0.7), (0.50, 1.25, 1.0)), 0.80, 6, 0.58)
+    cl = n.ramp(0.72 - 0.42 * k["cover"], 0.98 - 0.30 * k["cover"]) * e.ramp(0.0, 0.10, 0.35, 1.0)
+    col = T.mix(cl * 0.80, col, k["cloud"])
+    col = T.times(col, T.noise(T.stretch(q, (1.1, 2.6, 1.0)), 1.0, 4, 0.55).ramp(0.25, 0.75, 0.86, 1.12))
+    if "warm" in k:
+        a = math.radians(k["sun"])
+        s = (x * math.sin(a) + y * math.cos(a)).max(0.0)
+        col = T.mix((s ** 5.0) * e.ramp(0.0, 0.42, 0.85, 0.0), col, k["warm"])
     lp = T.n("ShaderNodeLightPath")
     seen = S(T, lp.outputs["Is Camera Ray"]).max(S(T, lp.outputs["Is Glossy Ray"]))
-    flat = T.times(ambient, z.ramp(-0.1, 1.0, 0.55, 1.10, False) * k)
+    flat = T.times(k["flat"], z.ramp(-0.1, 1.0, 0.50, 1.12, False) * k["k"])
     bg = T.n("ShaderNodeBackground")
-    T.put(bg.inputs["Color"], T.mix(seen, flat, T.times(col, look)))
+    T.put(bg.inputs["Color"], T.mix(seen, flat, col))
     out = T.n("ShaderNodeOutputWorld")
     nt.links.new(bg.outputs[0], out.inputs["Surface"])
     w.cycles.sampling_method = "MANUAL"
     w.cycles.sample_map_resolution = 256
+    w.lightgroup = "sky"
     return w
 
 

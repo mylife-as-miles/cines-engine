@@ -1,16 +1,19 @@
 """Stage: an English emergency department, a little before four in the morning. Where a lie runs out.
 
-One lamp is on, over an empty trolley behind a half-drawn curtain; the corridor beside it goes away into the dark with one tube
-that cannot make up its mind. Nobody is here, nothing here can be read.
+One lamp is on, over a trolley behind a half-drawn curtain; the corridor beside it goes away into the dark with one tube that cannot
+make up its mind. Nobody is here, nothing here can be read.
 
-Cameras: wide (the curtain, the gap, the corridor), bay (the trolley through the gap), clock and clock_342 (close on the clock;
-c["time"]: 3.35 is 3:35), chairs, shade (wide, with a seated shape between lamp and curtain: only its shadow on the cloth).
-To put your own shape there: place it at hospital_bay_props.SHADE, switch off its visible_camera, visible_glossy and visible_diffuse.
-Light groups: bay (the lamp over the trolley), exam (an examination lamp pushed aside behind the curtain), flicker (the near,
-unsteady tube), tubes (the two beyond it), night (blue night lamps low in the walls), hall (a dimmed panel over the chairs and a desk
-behind us), yard (the window at the far end). States written beside a final: _dip (the tube drops out), _low (half way back).
+Cameras: him (through the gap: his back on the trolley, the phone on the cloth, the clock over him), him_far (the same from further
+away), nurse (from behind her, the curtain in her hand), clock and clock_342 (c["time"]: 3.35 is 3:35), corridor_police, wide, bay, chairs,
+shade (a seated shape behind the curtain, only its shadow on the cloth). him_size: `him` with a stand-in, to see how big he will be.
+Places for people are empties: student_spot, phone_spot, nurse_spot, officer_a_spot, officer_b_spot. Their -Y looks where the person looks:
+give a figure of the cast the empty's location and rotation as they are.
+A camera's own things: curtain (x of its free edge; hospital_bay_set.draw), show (rail_up, rail_down, monitor, figure), time, hide, shade.
+Light groups: bay (the lamp over the trolley), phone (on him), glow (the phone on the curtain), exam (an examination lamp pushed aside
+behind the curtain), flicker (the near, unsteady tube), tubes (the two beyond it), night (blue night lamps low in the walls), hall (a dimmed
+panel over the chairs and a desk behind us), yard (the window at the far end). States written beside a final: _dip, _low (the tube).
 
-    heavy <bpy python> -I scenes/shoot.py -- hospital_bay wide,bay out/stages/hospital_bay/prev.png --res 960x540 --spp 24
+    heavy <bpy python> -I scenes/shoot.py -- hospital_bay him,nurse out/stages/hospital_bay/prev.png --res 960x540 --spp 24
 """
 import os
 import sys
@@ -35,7 +38,11 @@ WHEN = float(os.environ.get("CLOCK", "3.35"))
 def hands(c):
     """Before a camera's render: the clock, the shape behind the curtain, things that camera should not see."""
     hs.set_clock(c.get("time", WHEN), c.get("second"))
+    hs.draw(c.get("curtain", -1.175))
     props.shade(c.get("shade") == "sit")
+    for o in bpy.data.objects:
+        if o.get("only"):
+            o.hide_render = o["only"] not in c.get("show", ("rail_up", "monitor"))
     for o in bpy.data.objects:
         if o.get("hid"):
             o.visible_camera, o["hid"] = True, False
@@ -44,15 +51,20 @@ def hands(c):
 
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
+QUIET = dict(phone=0.0, glow=0.0)                                                   # the cameras from before he sat there
+HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down",), gains=dict(exam=0.25))
 CAMERAS = {
-    "wide": dict(loc=(0.90, 0.0, 1.22), aim=(-1.4868, 5.9077, 1.22), lens=28, focus="trolley", fstop=4.0, shift=(0.0, -0.055), before=hands, states=DIP),
-    "bay": dict(loc=(-0.10, 1.40, 1.30), aim=(-1.53, 6.0, 1.06), lens=35, focus="blanket place", fstop=2.5, before=hands, states=DIP, hide=("shell", "leg", "foot", "brace")),
-    "clock": dict(loc=(-0.92, 4.95, 1.94), aim=(-1.13, 6.5, 2.115), lens=85, focus="clock", fstop=4.0, before=hands, time=3.35, hide=("iv ",)),
-    "clock_342": dict(loc=(-0.92, 4.95, 1.94), aim=(-1.13, 6.5, 2.115), lens=85, focus="clock", fstop=4.0, before=hands, time=3.42, second=12, hide=("iv ",)),
-    "chairs": dict(loc=(0.55, 1.05, 0.86), aim=(-1.72, 2.90, 0.56), lens=40, focus="chair b", fstop=2.8, before=hands, states=DIP),
+    "him": dict(HIM, loc=(0.80, 0.15, 1.22), shift=(0.0, -0.062)),
+    "him_far": dict(HIM, loc=(1.78, -1.98, 1.22), aim=(-1.20, 6.0, 1.22), shift=(0.0, -0.050)),
+    "nurse": dict(HIM, loc=(0.58, -0.20, 1.34), aim=(-1.42, 6.0, 1.34), lens=35, shift=(0.0, -0.070), curtain=-1.10),
+    "clock": dict(loc=(-1.754, 4.538, 1.933), aim=(-2.02, 6.46, 2.180), lens=85, focus="clock", fstop=4.0, before=hands, time=3.35, hide=("iv ",), gains=QUIET),
+    "clock_342": dict(loc=(-1.754, 4.538, 1.933), aim=(-2.02, 6.46, 2.180), lens=85, focus="clock", fstop=4.0, before=hands, time=3.42, second=12, hide=("iv ",), gains=QUIET),
+    "corridor_police": dict(loc=(2.12, 0.90, 1.18), aim=(1.02, 9.0, 1.18), lens=32, focus="officer_a_spot", fstop=3.2, before=hands, states=DIP, shift=(0.0, -0.020), gains=QUIET),
+    "wide": dict(loc=(0.90, 0.0, 1.22), aim=(-1.4868, 5.9077, 1.22), lens=28, focus="trolley", fstop=4.0, shift=(0.0, -0.055), before=hands, states=DIP, gains=QUIET),
+    "bay": dict(loc=(-0.10, 1.40, 1.30), aim=(-1.53, 6.0, 1.06), lens=35, focus="blanket place", fstop=2.5, before=hands, states=DIP, hide=("shell", "leg", "foot", "brace"), gains=QUIET),
+    "chairs": dict(loc=(0.55, 1.05, 0.86), aim=(-1.72, 2.90, 0.56), lens=40, focus="chair b", fstop=2.8, before=hands, states=DIP, gains=QUIET),
 }
-
-
+CAMERAS["him_size"] = dict(CAMERAS["him"], show=("rail_down", "figure"))
 CAMERAS["shade"] = dict(CAMERAS["wide"], shade="sit")
 
 

@@ -1,13 +1,16 @@
-"""Stage: a student's room at night, lit by a television we never see. Its light moves over the wall; the picture is nobody's business.
+"""Stage: a student's room, lit by a television we never see. Its light moves over the wall; the picture is nobody's business.
 
 The screen is six lamps in two rows (groups tv1 .. tv6, left to right, upper row second), so one render holds every programme:
-any look of a shot is a colour for each of the six. The cool shade is a yard lamp behind the drawn blind (group "street").
+any look of a shot is a colour for each of the six. With the set off a street lamp comes through the slatted blind (group "street",
+with the yard's teal sky); by day the blind is drawn up (group "day").
 
-Cameras: wide (from behind the bed to the lit wall; the middle of the bed's far edge is kept free for a seated figure, its back to
-us: see SEAT), wall (the light on the bare wall), desk (closed laptop, notebook, mug).
-States beside a final, the same picture under nine different shots: _night _day _white _room _sea _black _lab _face _red.
+Cameras: wall (the light on a bare wall: room for the chapter's name), wall_day (the same wall by plain daylight, nothing on it), him
+(from behind, half the height of the picture: see student_spot), chair (the same chair, empty, the set off), arm (the arm of the chair),
+shelf (ordinary things), day (a mug, a duvet, a rucksack), wide, desk. him_size: `him` with a stand-in.
+States beside a final, the same picture under nine different shots: _night _day _white _room _sea _black _lab _face _red, and _off.
+student_spot: an empty on the seat of the chair; its -Y looks at the television.
 
-    heavy <bpy python> -I scenes/shoot.py -- student_room wide out/stages/student_room/prev_wide.png --res 960x540 --spp 24
+    heavy <bpy python> -I scenes/shoot.py -- student_room wall,him out/stages/student_room/prev.png --res 960x540 --spp 24
 """
 import math
 import os
@@ -27,14 +30,15 @@ import hospital_bay_mats as mats  # noqa: E402
 import hospital_bay_relight as rl  # noqa: E402
 import setkit as sk  # noqa: E402
 import student_room_cloth as cloth  # noqa: E402
-from hospital_bay_kit import M, Mat, Noise, bevel, dup, grid, holder, lathe, light, loft, mesh, prism, quads, rbox, round_rect, span, sweep, tube  # noqa: E402
+import student_room_things as things  # noqa: E402
+from hospital_bay_kit import M, Mat, Noise, grid, holder, lathe, light, mesh, only, prism, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
 W, D, H = 3.05, 3.95, 2.42                                                          # the room: x 0 .. W, y 0 .. D
 BEDC = (1.98, 1.20)                                                                 # middle of the bed, its head at +x against the right wall
 POD = (0.82, 2.30)                                                                  # the shower pod by the door: its corner hides the television
-SEAT = dict(loc=(1.85, 1.50, 0.50), faces=(-0.64, 0.77))                            # hips of a seated figure, and where it looks (the television)
+CHAIR = dict(loc=(1.62, 2.40, 0.0), faces=(-0.79, 0.61))                             # the easy chair, and where it looks (the television)
 TV = dict(loc=(0.33, 3.30, 0.98), aim=(2.30, 1.75, 0.90), w=0.96, h=0.54)
 
 
@@ -55,9 +59,8 @@ def build_mats():
     mats.cotton("fitted sheet", (0.560, 0.620, 0.640), 0.7, share=0.10)
     printed("duvet cover", (0.030, 0.105, 0.150), (0.300, 0.400, 0.420))
     mats.cotton("pillowcase", (0.440, 0.540, 0.580), 0.8)
-    knit("hoodie cloth", (0.215, 0.030, 0.034))
+    knit("hoodie cloth", (0.110, 0.045, 0.135))
     denim("jeans cloth", (0.026, 0.052, 0.112))
-    blind()
     mats.black()
     mats.plastic("laptop shell", (0.120, 0.130, 0.138), 0.34, 0.25, 900.0, dirt=0.35)
     mats.plastic("grey plastic", (0.235, 0.270, 0.268), 0.46, 0.3)
@@ -72,6 +75,15 @@ def build_mats():
     mats.plastic("pen blue", (0.02, 0.05, 0.25), 0.3, 0.05)
     mats.plastic("cork", (0.20, 0.13, 0.075), 0.9, 0.9, 90.0, dirt=0.3, spec=0.1)
     mats.plastic("blu tack", (0.10, 0.22, 0.42), 0.8, 0.3)
+    mats.plastic("tea", (0.055, 0.026, 0.010), 0.08, 0.0, dirt=0.0)
+    mats.metal("copper", (0.40, 0.20, 0.11), 0.34)
+    mats.lens_glass("jar glass", 0.05, 0.02)
+    things.build_mats()
+    mats.cotton("stand hoodie", (0.110, 0.145, 0.200), 1.5, 0.0)
+    mats.cotton("stand jeans", (0.030, 0.045, 0.085), 0.8, 0.0)
+    mats.plastic("stand hair", (0.018, 0.014, 0.011), 0.62, 0.9, 420.0, dirt=0.0)
+    mats.plastic("stand skin", (0.420, 0.270, 0.200), 0.55, 0.15, 500.0, dirt=0.0)
+    mats.plastic("dark plastic", (0.020, 0.023, 0.025), 0.5, 0.3)
 
 
 def carpet():
@@ -143,7 +155,7 @@ def knit(name, rgb):
     col = m.mix(m.mr(f, 0.42, 0.68, 0.0, 0.5), col, tuple(min(1, c * 1.9 + 0.012) for c in rgb))
     pill = m.mr(m.vor(uv, 160.0), 0.10, 0.20, 1.0, 0.0)
     pill = m.mul(pill, m.mr(m.noise(uv, 22.0, 3.0), 0.55, 0.66, 0.0, 1.0))
-    m.set(base=m.mix(m.mul(pill, 0.5), col, mats.k(rgb, 1.7)), sheen=0.4, sheen_rough=0.45, sheen_tint=(1.0, 0.6, 0.6))
+    m.set(base=m.mix(m.mul(pill, 0.5), col, mats.k(rgb, 1.7)), sheen=0.4, sheen_rough=0.45, sheen_tint=(0.9, 0.7, 1.0))
     rib = m.sin(m.mul(m.xyz(uv)[0], 2 * math.pi / 0.0021))
     n0 = m.bump(m.noise(uv, 30.0, 4.0, 0.6), 0.5, 0.0030, last=False)
     m.bump(m.add(m.mul(f, 0.8), m.mul(rib, 0.25), m.mul(pill, 1.2)), 0.55, 0.0008, normal=n0)
@@ -162,18 +174,6 @@ def denim(name, rgb):
     m.set(base=col, sheen=0.1)
     n0 = m.bump(m.noise(uv, 26.0, 5.0, 0.62), 0.55, 0.0032, last=False)
     m.bump(m.add(tw, m.mul(slub, 0.6)), 0.35, 0.0005, normal=n0)
-    return m.m
-
-
-def blind():
-    """Blackout roller blind, coated: a dull slate sheet with a few kinks; only its edges let the yard in."""
-    m = Mat("blind cloth", (0.085, 0.120, 0.135), 0.62, spec=0.35)
-    o = m.obj()
-    a = m.noise(o, 2.6, 5.0, 0.6)
-    w = m.noise(o, 1.0, 2.0, 0.5, map=(700.0, 40.0, 700.0))
-    m.set(base=m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), (0.070, 0.102, 0.116), (0.105, 0.145, 0.160)))
-    n0 = m.bump(m.add(m.noise(o, 1.5, 3.0, 0.5, map=(1.0, 1.0, 0.4)), m.mul(a, 0.3)), 0.8, 0.0060, last=False)
-    m.bump(w, 0.25, 0.0005, normal=n0)
     return m.m
 
 
@@ -212,8 +212,6 @@ def mug_glaze():
     col = m.mix(band, (0.440, 0.505, 0.510), (0.030, 0.105, 0.165))
     m.set(base=m.mix(sp, col, (0.06, 0.065, 0.06)), coat=0.6, coat_rough=0.05)
     m.bump(m.noise(o, 24.0, 3.0, 0.5), 0.15, 0.0010)
-    t = Mat("tea", (0.055, 0.026, 0.010), 0.08)
-    del t
 
 
 # ---------------------------------------------------------------- the room
@@ -241,19 +239,9 @@ def shell():
     span("window board", (x0 - 0.035, x1 + 0.035), (D - 0.040, D + 0.16), (z0 - 0.022, z0), M["skirting white"], 0.006, 3)
     for a, b, c, d in ((x0, x0 + 0.055, z0, z1), (x1 - 0.055, x1, z0, z1), (x0, x1, z0, z0 + 0.055), (x0, x1, z1 - 0.055, z1), (1.70, 1.76, z0, z1)):
         span("window frame", (a, b), (D + 0.095, D + 0.16), (c, d), M["white plastic"], 0.004, 2)
-    # roller blind: cassette, cloth hanging a finger off the reveal, a weighted bar, its chain
     y = D + 0.045
-    tube("blind roll", [(x0 + 0.012, y, z1 - 0.030), (x1 - 0.012, y, z1 - 0.030)], 0.021, M["blind cloth"], seg=24)
-    n, k = 36, 48
-    N = Noise(14)
-    G = np.zeros((k, n, 3))
-    for i in range(k):
-        for j in range(n):
-            e, u = i / (k - 1), j / (n - 1)
-            G[i, j] = (x0 + 0.018 + (x1 - x0 - 0.036) * u, y - 0.021 + 0.004 * N.fbm(u * 3, e * 2) * e + 0.0035 * math.sin(u * math.pi) * e, z1 - 0.035 - (z1 - z0 - 0.055) * e)
-    grid("blind", G, M["blind cloth"], thick=0.0006)
-    rbox("blind bar", (x1 - x0 - 0.036, 0.012, 0.026), ((x0 + x1) / 2, y - 0.019, z0 + 0.016), M["white plastic"], 0.004, 2)
-    tube("blind chain", [(x1 - 0.012, y - 0.022, z1 - 0.05), (x1 - 0.010, y - 0.030, z0 + 0.30), (x1 - 0.008, y - 0.026, z0 + 0.22), (x1 - 0.004, y - 0.022, z1 - 0.05)], 0.0016, M["white plastic"], bend=0.02, seg=6)
+    only("blind_down", things.slats(x0, x1, y, z0, z1))
+    only("blind_up", things.slats(x0, x1, y, z0, z1, up=True))
     # skirting all round, a radiator under the window's far half, sockets
     sec = [(0.0, 0.095), (0.004, 0.095), (0.0095, 0.088), (0.0145, 0.072), (0.0150, 0.0), (0.0, 0.0)]
     sweep("skirting", [(px, 0), (px, py), (0, py), (0, D), (W, D), (W, 0)], sec, M["skirting white"])
@@ -279,7 +267,7 @@ def shelf():
         prism("bracket", [(0, 0), (0.17, 0), (0.17, -0.018), (0.02, -0.15), (0, -0.15)], 0.004, M["grey plastic"], 0.001, 1, loc=(W, y + 0.002, z - 0.022), rot=(math.pi / 2, 0, math.pi))
     rng = random.Random(21)
     y = y0 + 0.030
-    names = ["book f", "book b", "book a", "book d", "book c", "book g", "book e", "book h", "book a", "book d", "book f"]
+    names = ["book f", "book b", "book a", "book d", "book c", "book g", "book e", "book h", "book a"]
     for k, n in enumerate(names):
         t, h, dp = rng.uniform(0.016, 0.046), rng.uniform(0.185, 0.248), rng.uniform(0.125, 0.172)
         lean = 0.0
@@ -293,6 +281,9 @@ def shelf():
     for k, (n, t) in enumerate((("book g", 0.030), ("book b", 0.022))):
         o = holder("flat book", (W - 0.110, y1 - 0.155, z + sum((0.030, 0.022)[:k])), 90 + (4, -7)[k])
         flat_book(n, t, 0.205, 0.140, o)
+    things.plant((W - 0.105, y1 - 0.405, z))
+    things.headphones((W - 0.118, y1 - 0.155, z + 0.052), 62)
+    things.jar((W - 0.095, y0 + 0.455, z))
     lathe("pen tin", [(0, 0), (0.036, 0), (0.037, 0.003), (0.037, 0.098), (0.0355, 0.099), (0.0350, 0.006), (0, 0.006)], M["bed steel"], 48, loc=(W - 0.10, y1 - 0.295, z))
     for k in range(5):
         a, r = 1.3 * k, 0.018
@@ -327,11 +318,10 @@ def bed():
     c = cloth.sheet()
     grid("fitted", c["P"].astype(float) + (0, 0, 0.002), M["fitted sheet"], uv=c["uv"], parent=o, sub=1)
     d = cloth.duvet()
-    q = mesh("duvet", d["V"].astype(float), d["F"].astype(int), M["duvet cover"], smooth=179, uv=d["uv"], parent=o)
-    q.modifiers.new("sub", "SUBSURF").render_levels = 1
+    mesh("duvet", d["V"], d["F"].astype(int), M["duvet cover"], smooth=179, uv=d["uv"], parent=o)
     import hospital_bay_cloth as hc
     p = hc.pillow()
-    for k, (px, py, pz, rx, ry, rz) in enumerate(((0.70, 0.02, 0.115, 0, -24, 86), )):
+    for k, (px, py, pz, rx, ry, rz) in enumerate(((0.70, 0.02, 0.045, 0, -5, 86), )):
         h = holder("pillow place", (px, py, pz), 0, o)
         h.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rz))
         w = mesh("pillow", p["V"].astype(float), p["F"].astype(int), M["pillowcase"], smooth=179, uv=p["uv"], parent=h)
@@ -386,10 +376,7 @@ def desk():
     o = holder("loose page", (2.030, 3.660, z), -24)
     grid("page", s, M["paper"], thick=0.00018, parent=o)
     # the mug, half full and cold
-    g = holder("mug", (1.655, 3.795, z), 215)
-    lathe("mug", [(0, 0.0045), (0.026, 0.0040), (0.0295, 0.0), (0.0325, 0.0), (0.0360, 0.006), (0.0405, 0.020), (0.0415, 0.060), (0.0412, 0.0930), (0.0402, 0.0955), (0.0388, 0.0945), (0.0378, 0.0900), (0.0375, 0.060), (0.0362, 0.022), (0.031, 0.009), (0, 0.0075)], M["mug glaze"], 64, parent=g, smooth=60)
-    lathe("tea", [(0, 0.0510), (0.0372, 0.0512), (0.0376, 0.0520)], M["tea"], 48, parent=g, smooth=80)
-    tube("mug handle", [(0.0395, 0, 0.078), (0.062, 0, 0.080), (0.0735, 0, 0.060), (0.0700, 0, 0.036), (0.0400, 0, 0.022)], 0.0055, M["mug glaze"], bend=0.018, parent=g, seg=14)
+    only("desk_mug", things.mug((1.655, 3.795, z), 215))
     for k, (bn, t, r) in enumerate((("book c", 0.034, 5), ("book f", 0.021, -3), ("book d", 0.027, 9))):
         o = holder("pile", (2.235, 3.800, z + (0, 0.034, 0.055)[k]), 180 + r)
         flat_book(bn, t, 0.235 - 0.012 * k, 0.165 - 0.006 * k, o)
@@ -398,7 +385,7 @@ def desk():
 
 def chair():
     """A plain desk chair pulled out from the desk, tonight's clothes over it. Faces -y in its own space."""
-    p = holder("chair", (1.72, 2.86, 0), 192)
+    p = holder("chair", (2.60, 2.80, 0), -72)
     V, F = cloth.slab(0.43, 0.41, 0.035, 0.016)
     mesh("chair seat", np.array(V) + (0, 0, 0.47), F, M["chair shell"], smooth=70, parent=p)
     V, F = cloth.slab(0.41, 0.022, 0.30, 0.0105, 10, 0.0105)
@@ -433,10 +420,44 @@ def lamps():
             li = light(n, "AREA", tuple(c), 13.0, (1, 1, 1), (w, h), aim=tuple(c + f), spread=170, seen=False)
             li.visible_glossy = True
             ll.group(n, li)
-    span("set back", (0.02, 0.10), (2.9, 3.0), (0.4, 0.5), M["black plastic"], 0.01)
-    yard = light("yard", "AREA", (1.73, D + 0.60, 1.9), 34.0, (0.16, 0.46, 0.70), (1.6, 1.0), aim=(1.73, D, 1.2))
-    sky = light("door gap", "AREA", (1.35, 0.0, 0.02), 0.25, (0.70, 1.0, 0.74), (0.76, 0.02), aim=(1.2, 1.2, 0.0))
-    ll.group("street", yard, sky)
+    # outside: the teal of a town's night sky in the yard, and one street lamp far off, small and white, through the slats
+    yard = light("yard", "AREA", (1.73, D + 1.10, 1.75), 20.0, (0.14, 0.44, 0.66), (2.2, 1.6), aim=(1.73, D, 1.45))
+    lamp = light("street lamp", "SUN", (-6.0, D + 9.0, 5.0), 2.6, (0.86, 1.00, 0.84), aim=(-6.0 + 0.56, D + 9.0 - 0.80, 5.0 - 0.215))
+    lamp.data.angle = math.radians(0.42)
+    gap = light("door gap", "AREA", (1.35, 0.0, 0.02), 0.25, (0.70, 1.0, 0.74), (0.76, 0.02), aim=(1.2, 1.2, 0.0))
+    from hospital_bay_kit import Mat as Mt
+    for name, tag, lo, hi, k, grp in (("night outside", "blind_down", (0.010, 0.040, 0.070), (0.030, 0.095, 0.140), 1.0, "street"), ("day outside", "blind_up", (0.46, 0.60, 0.74), (0.80, 0.92, 1.00), 7.0, "day")):
+        m = Mt(name)
+        e = m.n("ShaderNodeEmission")
+        z = m.xyz(m.world())[2]
+        m.put(e.inputs["Color"], m.mix(m.mr(z, 0.9, 2.4, 0.0, 1.0, soft=True), lo, hi))
+        m.put(e.inputs["Strength"], k)
+        m.surface(e.outputs[0])
+        m.m.cycles.emission_sampling = "NONE"
+        o = mesh(name, [(-2.5, D + 2.6, -1.0), (6.0, D + 2.6, -1.0), (6.0, D + 2.6, 5.0), (-2.5, D + 2.6, 5.0)], [(0, 1, 2, 3)], m.m, smooth=None)
+        o.visible_shadow = False
+        only(tag, o)
+        ll.group(grp, o)
+    ll.group("street", yard, lamp, gap)
+    # by day an overcast sky fills the window; a pale wall across the yard gives some of it back from below
+    day = light("day sky", "AREA", (1.73, D + 0.62, 2.10), 165.0, (0.74, 0.88, 1.00), (1.9, 1.3), aim=(1.73, D - 0.6, 1.05))
+    low = light("day yard", "AREA", (1.73, D + 0.50, 0.90), 26.0, (0.90, 0.96, 0.92), (1.6, 0.6), aim=(1.73, D - 0.5, 1.9))
+    ll.group("day", day, low)
+
+
+def easy_chair():
+    """Where he sits. The seat is marked; a stand-in shows the size."""
+    import hospital_bay_props as hp
+    (x, y, _), f = CHAIR["loc"], CHAIR["faces"]
+    things.easy_chair((x, y, 0), math.degrees(math.atan2(f[0], -f[1])))
+    seat = (x - 0.075 * f[0], y - 0.075 * f[1], things.CHAIR["seat"] - 0.005)
+    spot("student_spot", seat, f)
+    only("figure", hp.figure(dict(loc=seat, faces=f), phone=False))
+    # a mug on the arm nearer to us, by day a rucksack on the bed where the cover is turned back
+    left = (-f[1], f[0])                                                            # the sitter's left hand
+    w = things.CHAIR["half"] - 0.022
+    only("mug", things.mug((x + left[0] * w + 0.10 * f[0], y + left[1] * w + 0.10 * f[1], things.CHAIR["arm"]), 130))
+    only("rucksack", things.rucksack((BEDC[0] + 0.28, BEDC[1] + 0.22, 0.512), -24))
 
 
 def build(cast=True):
@@ -446,14 +467,41 @@ def build(cast=True):
     bed()
     desk()
     chair()
+    easy_chair()
     lamps()
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)
 
 
-STATES = {k: rl.tv_tiles(k) for k in rl.LOOKS}
-MAIN = rl.tv_tiles("sea")
+def things_for(c):
+    """Before a camera's render: what it shows of the things that are not always there."""
+    show = c.get("show", ("blind_down", "desk_mug"))
+    for o in bpy.data.objects:
+        if o.get("only"):
+            o.hide_render = o["only"] not in show
+
+
+NIGHT = dict(street=1.0, day=0.0)
+OFF = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=1.0, day=0.0)
+DAY = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=0.0, day=1.0)
+STATES = dict({k: rl.tv_tiles(k) for k in rl.LOOKS}, off=OFF)
+UP = ("blind_up", "mug", "rucksack", "desk_mug")
+
+
+def tv(look):
+    return dict(NIGHT, **rl.tv_tiles(look))
+
+
+BACK = dict(loc=(2.15, -0.65, 1.12), aim=(1.46, 3.00, 1.12), lens=37, focus="student_spot", fstop=3.2, shift=(0.0, -0.060), before=things_for)
+WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.20, 1.58), lens=35, focus=None, fstop=5.6, before=things_for)
 CAMERAS = {
-    "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=MAIN, states=STATES),
-    "wall": dict(loc=(1.18, 1.06, 1.36), aim=(W, 2.10, 1.40), lens=35, focus=None, fstop=5.6, gains=rl.tv_tiles("day"), states=STATES),
-    "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=MAIN, states=STATES),
+    "wall": dict(WALL, gains=tv("day"), states=STATES),
+    "wall_day": dict(WALL, gains=DAY, show=UP),
+    "him": dict(BACK, gains=tv("sea"), states=STATES),
+    "chair": dict(BACK, gains=OFF),
+    "arm": dict(loc=(1.90, 1.28, 1.02), aim=(1.37, 2.26, 0.60), lens=45, focus="student_spot", fstop=2.8, gains=tv("sea"), states=STATES, before=things_for),
+    "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, gains=tv("room"), states=STATES, before=things_for),
+    "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
+    "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
+    "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),
 }
+CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))

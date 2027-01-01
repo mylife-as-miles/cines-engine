@@ -539,6 +539,115 @@ def glow_round_lights(threshold=1.3, strength=0.35, size=0.45):
     sc.render.use_compositing = True
 
 
+# ---------------------------------------------------------------- one set, many pictures
+def shown(tag, state):
+    """Is a thing marked `tag` there in `state`? Both are words; one word in common is enough, a word with a minus keeps it away."""
+    tag, state = set(tag.split()), set(state.split())
+    return bool(tag & state) and not any("-" + s in tag for s in state)
+
+
+def only(tag, fn):
+    """Run a builder and mark what it makes: it is there only for cameras whose `state` shares a word with `tag` ("night dusk -reach")."""
+    was = set(bpy.data.objects)
+    r = fn()
+    for o in set(bpy.data.objects) - was:
+        o["only"] = tag
+    return r
+
+
+def spot(who, at, facing, name=None):
+    """A place kept free for a person: feet at `at` (z = the floor; for one who sits the floor under the seat), looking along `facing`
+    degrees from +y, counter-clockwise. The cast stand on z = 0 and look along -y, so this empty's turn is what their holder takes."""
+    n = name or f"{who}_spot"
+    o = bpy.data.objects.get(n) or empty(n)
+    o.location, o.rotation_euler = at, (0, 0, math.radians(facing + 180))
+    o["who"], o["facing"] = who, float(facing)
+    return o
+
+
+def by_camera(cameras, prepare):
+    """Before each camera's picture: show what belongs to its state, take away what its `hide` names (from its eye only, the light stays as
+    it was), put the markers <who>_spot where its `spots` say {who: ((x, y, z), facing)}, then prepare(name, camera)."""
+    import setkit as sk
+    inner = sk.render
+
+    def render(path, *a, **kw):
+        n = bpy.context.scene.camera.get("stage_camera") or next(iter(cameras))
+        c = cameras[n]
+        for o in bpy.data.objects:
+            if o.get("only"):
+                o.hide_render = not shown(o["only"], c.get("state", ""))
+            if o.get("unseen"):
+                o.visible_camera, o["unseen"] = True, False
+            if c.get("hide") and o.name.startswith(tuple(c["hide"])):
+                o.visible_camera, o["unseen"] = False, True
+        for who, (at, facing) in c.get("spots", {}).items():
+            spot(who, at, facing)
+            if os.environ.get("STANDIN"):
+                stand_in(who, at, facing, c.get("pose", {}).get(who, ""))
+        prepare(n, c)
+        bpy.context.view_layer.update()
+        try:
+            return inner(path, *a, **kw)
+        finally:
+            for o in [o for o in bpy.data.objects if o.name.startswith("standin_")]:
+                bpy.data.objects.remove(o)
+    for n, c in cameras.items():                                   # every place is also marked for good: <who>_spot.<camera>
+        for who, (at, facing) in c.get("spots", {}).items():
+            spot(who, at, facing, f"{who}_spot.{n}")
+    sk.render = render
+
+
+WEAR = {"maria": ((0.420, 0.270, 0.130), (0.012, 0.010, 0.010), 1.67), "partner": ((0.090, 0.120, 0.165), (0.030, 0.020, 0.014), 1.79), "father": ((0.150, 0.085, 0.060), (0.300, 0.290, 0.270), 1.74), "friend": ((0.420, 0.300, 0.190), (0.060, 0.030, 0.016), 1.66)}
+
+
+def stand_in(who, at, facing, pose=""):
+    """A dressmaker's dummy in the person's colours, for framing and light only (STANDIN=1): a coat or a jumper, trousers, a head of hair seen
+    from behind. Never in a picture that leaves this folder."""
+    wool, hair, tall = WEAR[who]
+    s = tall / 1.78
+    g = spot(who, at, facing, f"standin_{who}")
+    mats = []
+    for q, rgb, r in (("wool", wool, 0.9), ("hair", hair, 0.45), ("legs", (0.060, 0.062, 0.070), 0.9)):
+        m = bpy.data.materials.get(f"standin {who} {q}")
+        if m is None:
+            m, nt, b = new(f"standin {who} {q}")
+            b.inputs["Base Color"].default_value = (*rgb, 1)
+            set_(b, rough=r, spec=0.25)
+        mats.append(m)
+    sit = "sit" in pose
+    zb = 0.46 if sit else 0.90
+    body = [(zb - 0.02, 0.345, 0.235), (zb + 0.10, 0.350, 0.230), (zb + 0.28, 0.385, 0.235), (zb + 0.42, 0.430, 0.225), (zb + 0.52, 0.400, 0.185), (zb + 0.560, 0.200, 0.140), (zb + 0.600, 0.120, 0.125)]
+    if who == "maria" and not sit:
+        body = [(0.36, 0.470, 0.400), (0.62, 0.430, 0.340), (0.95, 0.360, 0.260)] + body[2:]
+    P = np.array([(0, 0.02 * ((z - zb) > 0.4), z) for z, _, _ in body])
+    sec = np.stack([rrect(w, d, 0.49 * min(w, d), 6) for _, w, d in body])
+    sweep("standin_body", P, sec, mats[0], up=(0, 1, 0), parent=g)
+    top = zb + 0.735
+    for r, m, dy in (((0.084, 0.104, 0.120), mats[1], 0.0),):
+        o = mesh("standin_head", *ball_geo(1.0, 32, 20), m, parent=g)
+        o.location, o.scale = (0, dy - 0.01, top), r
+    if who in ("maria", "friend"):                                 # long hair down the back
+        H = np.array([(0, 0.060, top + 0.03), (0, 0.095, top - 0.12), (0, 0.120, top - 0.30), (0, 0.125, top - 0.44)])
+        sweep("standin_hair", H, np.stack([rrect(w, 0.05, 0.02, 4) for w in (0.16, 0.20, 0.21, 0.16)]), mats[1], up=(0, 1, 0), parent=g)
+    for sd in (-1, 1):
+        a = [(sd * 0.205, 0.0, zb + 0.49), (sd * 0.245, 0.02, zb + 0.22), (sd * 0.225, -0.08, zb - 0.03)]
+        if "phone" in pose and sd == -1:                           # their right hand, at the ear
+            a = [(sd * 0.205, 0.0, zb + 0.49), (sd * 0.270, -0.10, zb + 0.30), (sd * 0.105, -0.03, top - 0.03)]
+        if "reach" in pose and sd == -1:
+            a = [(sd * 0.205, 0.0, zb + 0.49), (sd * 0.240, -0.20, zb + 0.34), (sd * 0.150, -0.46, zb + 0.32)]
+        tube("standin_arm", curve(a, 8), np.linspace(0.056, 0.036, 17), mats[0], 14, parent=g)
+        if sit:
+            leg = [(sd * 0.095, 0.0, 0.50), (sd * 0.115, -0.42, 0.50), (sd * 0.115, -0.44, 0.06)]
+        else:
+            leg = [(sd * 0.085, 0.0, zb), (sd * 0.095, -0.01, 0.48), (sd * 0.105, 0.02, 0.05)]
+        tube("standin_leg", curve(leg, 8), np.linspace(0.085, 0.058, 17), mats[2], 14, parent=g)
+        block("standin_shoe", (0.095, 0.26, 0.07), (leg[-1][0], leg[-1][1] - 0.06, 0.035), mats[2], 0.03, parent=g)
+    if not sit:
+        g.scale = (s, s, s)
+    return g
+
+
 # ---------------------------------------------------------------- cloth
 def drape(key, V, F, colliders, frames=60, pins=None, pin_to=None, cloth=None, collide=None, sew=None, gravity=(0, 0, -9.81), wind=None, rest=None, quiet=False, keep_every=None):
     """Let a cloth fall or hang until it is still, with Blender's own solver, and return its points. The result is kept by a hash of
@@ -553,6 +662,8 @@ def drape(key, V, F, colliders, frames=60, pins=None, pin_to=None, cloth=None, c
     h = hashlib.sha1(repr((key, frames, sorted((cloth or {}).items()), sorted((collide or {}).items()), gravity, wind)).encode())
     for a in [V, *F] + [q for c in colliders for q in (np.asarray(c[0]), *(c[1] if isinstance(c[1], list) else [c[1]]), np.array(c[2:], float))] + [np.asarray(q) for q in (pins, pin_to, sew, rest) if q is not None]:
         h.update(np.ascontiguousarray(a).tobytes())
+    if rest is not None:
+        h.update(b"starts where it was put")
     path = os.path.join(CACHE, f"drape_{key}_{h.hexdigest()[:12]}.npy")
     if os.path.exists(path):
         return np.load(path)
@@ -620,6 +731,7 @@ def drape(key, V, F, colliders, frames=60, pins=None, pin_to=None, cloth=None, c
                 ob.shape_key_add(name="Basis")
             k = ob.shape_key_add(name="rest")
             k.data.foreach_set("co", np.asarray(rest, np.float32).ravel())
+            k.value = 0.0                                          # a new key starts at 1 in Blender 5: the cloth would begin flat at the origin
             st.rest_shape_key = k
         cs = md.collision_settings
         cs.use_collision, cs.distance_min, cs.collision_quality = True, 0.002, 3

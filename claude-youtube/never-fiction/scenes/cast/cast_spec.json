@@ -15,7 +15,7 @@
     },
     "tone": 0.3,
     "eyes": "brown",
-    "hair": "long-black",
+    "hair": "sleek-middle-part",
     "hairColor": "#0c0a0b",
     "brows": "natural",
     "lashes": "natural",
@@ -136,6 +136,9 @@
     }
    },
    "blender": {
+    "hair": {
+     "longer": 0.15
+    },
     "coat": {
      "tone": "#966C46"
     },
@@ -240,6 +243,79 @@
        "opposition": 12,
        "fingerSpread": -8
       }
+     }
+    },
+    "trolley": {
+     "base": "a",
+     "pelvis": 0.9124,
+     "angles": {
+      "pelvis": [4.0, 2.0, 12.0],
+      "spine_01": [0.8, 0.64, -8.0],
+      "spine_02": [1.0, 0.8, -10.0],
+      "spine_03": [1.0, 0.8, -10.0],
+      "spine_04": [1.1, 0.88, -11.0],
+      "spine_05": [1.1, 0.88, -11.0],
+      "neck_01": [-1.99, -0.22, -8.53],
+      "neck_02": [-1.97, -0.25, -5.58],
+      "head": [-4.12, 1.05, -10.8],
+      "thigh_l": [-6.01, -17.86, 78.17],
+      "calf_l": [0.0, 0.0, -70.0],
+      "foot_l": [0.0, 0.0, -14.0],
+      "thigh_r": [-4.18, -5.91, 77.61],
+      "calf_r": [0.0, 0.0, -84.0],
+      "foot_r": [0.0, 0.0, -18.0],
+      "clavicle_l": [-0.6, 2.69, -6.71],
+      "upperarm_l": [-4.69, 12.82, -14.8],
+      "lowerarm_l": [0.0, 0.0, -47.19],
+      "hand_l": [-64.88, 23.67, -3.06],
+      "clavicle_r": [-0.68, 0.63, -9.93],
+      "upperarm_r": [12.9, 5.42, -26.09],
+      "lowerarm_r": [0.0, 0.0, -60.29],
+      "hand_r": [-50.74, 16.07, -16.46]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 15.8,
+       "indexPip": 29.2,
+       "indexDip": 12.0,
+       "middleMcp": 20.9,
+       "middlePip": 33.1,
+       "middleDip": 13.7,
+       "ringMcp": 23.8,
+       "ringPip": 35.4,
+       "ringDip": 14.6,
+       "pinkyMcp": 26.0,
+       "pinkyPip": 37.1,
+       "pinkyDip": 15.3,
+       "thumbMcp": 4,
+       "thumbIp": 8,
+       "opposition": 12,
+       "fingerSpread": -8
+      },
+      "right": {
+       "indexMcp": 28.5,
+       "indexPip": 44.9,
+       "indexDip": 19.5,
+       "middleMcp": 30.0,
+       "middlePip": 46.0,
+       "middleDip": 20.0,
+       "ringMcp": 31.2,
+       "ringPip": 46.9,
+       "ringDip": 20.4,
+       "pinkyMcp": 33.0,
+       "pinkyPip": 48.3,
+       "pinkyDip": 21.0,
+       "thumbMcp": 14,
+       "thumbIp": 22,
+       "opposition": 30,
+       "fingerSpread": -4
+      }
+     },
+     "props": {
+      "seat": [
+       [-0.75, -0.13, 0.7000000000000001],
+       [0.75, 0.9, 0.8]
+      ]
      }
     }
    },

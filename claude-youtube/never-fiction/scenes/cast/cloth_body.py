@@ -3,8 +3,8 @@ sewn), and the same body carried frame by frame from there into a film pose, wit
 
     $BPY -I cloth_body.py -- <character> [pose ...]
 
-Both poses come from the editor itself (editor.cjs package <character>:a,<pose>): one package holds the body in the A
-pose, the other the same body in the film pose with the editor's own corrective shapes and soft tissue.
+The body comes from the editor's package of the A pose (editor.cjs package <character>:a). The film pose is made from it on the
+package's own rig, by the angles in cast_spec.json (skeleton.py); if the editor has exported that pose itself, that is used.
 
 Writes $CAST_OUT/cloth/<character>-a.npz (form, landmarks) and <character>-<pose>.npz (frames, props). These hold
 Epic-derived geometry: they stay outside Git.
@@ -26,8 +26,10 @@ from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import beyond_rig as br  # noqa: E402
+from skeleton import Joints, joint_angles, pose_rig  # noqa: E402
 
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
+SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
 FRAMES = 48
 VOXEL = 0.009
 SPREAD = 6.0
@@ -161,11 +163,28 @@ def spread_legs(M, parents, deg=SPREAD):
     return out
 
 
+def folder_of(cid, pose):
+    """The editor's package for this pose, and whether it still has to be put into it."""
+    own = os.path.join(OUT, "pkg", f"{cid}-{pose}")
+    return (own, False) if os.path.isdir(own) else (os.path.join(OUT, "pkg", f"{cid}-a"), True)
+
+
+def put(cid, pose, arm):
+    """Put the rig of the A package into a pose of cast_spec.json. Returns what every joint did, as 4 x 4 matrices."""
+    p = SPEC[cid]["poses"][pose]
+    moves = Joints(cid).moves(joint_angles(p), p["pelvis"])
+    pose_rig(arm, moves)
+    bpy.context.view_layer.update()
+    return moves
+
+
 def package(cid, pose):
-    """The character as the editor wrote it in one pose: that pose is the rig's rest pose."""
-    holder, arm, meshes = br.load(os.path.join(OUT, "pkg", f"{cid}-{pose}", "character.glb"), cid)
+    """The character as the editor wrote it, in one pose. Also how the head has moved from the package's own pose."""
+    folder, bend = folder_of(cid, pose)
+    holder, arm, meshes = br.load(os.path.join(folder, "character.glb"), cid)
+    head = put(cid, pose, arm)["head"] if bend else np.eye(4)
     body = next(o for o in meshes if any(m and m.name.split(".")[0] == "Character surface" for m in o.data.materials))
-    return holder, arm, body, worn(cid, pose, [o for o in meshes if o is not body])
+    return holder, arm, body, worn(cid, pose, [o for o in meshes if o is not body]), head
 
 
 def garment_of(o):
@@ -230,7 +249,7 @@ def worn(cid, pose, meshes):
         o.data.loop_triangles.foreach_get("vertices", T)
         k = str(len(index))
         out[f"{k}:P"], out[f"{k}:T"] = P.astype(np.float32), T.reshape(-1, 3).astype(np.int32)
-        index.append(dict(g, mesh=o.name.split(".")[0].removeprefix(cid + "_"), material=[m.name for m in o.data.materials if m],
+        index.append(dict(g, mesh=o.name.removeprefix(cid + "_"), material=[m.name for m in o.data.materials if m],
                           shoe=bool(P[:, 2].max() < 0.45 and P[:, 2].min() < 0.08)))
         print("WORN", index[-1], len(P), "z %.3f to %.3f" % (P[:, 2].min(), P[:, 2].max()))
     feet = [out[f"{i}:P"] for i, g in enumerate(index) if g["shoe"]]
@@ -246,7 +265,7 @@ def worn(cid, pose, meshes):
 
 def a_pose(cid):
     fresh()
-    holder, arm, body, on = package(cid, "a")
+    holder, arm, body, on, _ = package(cid, "a")
     P, T, names, W = raw_mesh(body)
     E = posed_points(body)
     print("A pose: raw against evaluated, max mm", np.abs(P - E).max() * 1000)
@@ -292,7 +311,7 @@ def mix(A, B, t):
 
 def frames(cid, pose, a):
     fresh()
-    holder, arm, body, _ = package(cid, pose)
+    holder, arm, body, _, head = package(cid, pose)
     bpy.context.view_layer.update()
     Mb, parents = bone_worlds(arm)
     final = posed_points(body)
@@ -333,16 +352,10 @@ def frames(cid, pose, a):
         seq.append(skin(a["Q"], a["wq"], pose_at(t)) + (t * t * (3 - 2 * t)) * fq)
     # the exact last frame: the film pose's own skin, carrying the form's small offset
     J = landmarks(arm)
-    props = {}
-    for o in bpy.data.objects:
-        if o.get("cast_prop") and o.type == "MESH" and "phone" not in o.name and "laptop" not in o.name:
-            c = [o.matrix_world @ Vector(v) for v in o.bound_box]
-            lo = [min(p[i] for p in c) for i in range(3)]
-            hi = [max(p[i] for p in c) for i in range(3)]
-            props[o.name] = (lo, hi)
+    props = SPEC[cid]["poses"][pose].get("props", {})               # what they sit on or lean on, as boxes: {name: [lowest corner, highest]}
     path = os.path.join(OUT, "cloth", f"{cid}-{pose}.npz")
     np.savez_compressed(path, frames=np.array(seq, np.float32), shift=np.array(shift), joints=json.dumps(J),
-                        props=json.dumps(props), skin=final.astype(np.float32))
+                        props=json.dumps(props), skin=final.astype(np.float32), head=head)
     print("FRAMES", cid, pose, np.array(seq).shape, path, "floor", final[:, 2].min(), json.dumps(props)[:300])
 
 

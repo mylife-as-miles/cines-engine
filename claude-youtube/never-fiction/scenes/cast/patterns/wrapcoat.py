@@ -148,7 +148,7 @@ def wrap_coat(w, spacing=0.0135, chest=1.16, waist=1.08, skirt=1.56, hem=0.196, 
             else:
                 e["vent"] = lower
         g.add(Piece(f"back_{sd}", e, torso(sg, 0.0 if sd == "r" else 0.004, "back"), layer=vents(sd == "l"), **cloth))
-        g.add(Piece(f"side_{sd}", side, torso(sg, 0.0, "side"), **cloth))
+        g.add(Piece(f"side_{sd}", side, torso(sg, 0.002, "side"), **cloth))
         g.add(Piece(f"front_{sd}", front, torso(sg, off, "front"), layer=fronts(sg), **{**cloth, "bend": cloth["bend"] * 2.0}))
         g.sew((f"back_{sd}", "side"), (f"side_{sd}", "back", False))
         g.sew((f"side_{sd}", "front"), (f"front_{sd}", "side", False))
@@ -206,7 +206,7 @@ def wrap_coat(w, spacing=0.0135, chest=1.16, waist=1.08, skirt=1.56, hem=0.196, 
         b2 = belt_width / 2
 
         def belt_place(P):
-            xy = ring(P[:, 0] * half / (L0 / 2), np.full(len(P), off))
+            xy = ring(P[:, 0] * half / (L0 / 2 + 0.004), np.full(len(P), off))
             return np.stack([xy[:, 0], xy[:, 1], zb + P[:, 1]], 1)
         e = dict(low=line((-L0 / 2, -b2), (L0 / 2, -b2)), end_l=line((L0 / 2, -b2), (L0 / 2, b2)),
                  up=line((L0 / 2, b2), (-L0 / 2, b2)), end_r=line((-L0 / 2, b2), (-L0 / 2, -b2)))

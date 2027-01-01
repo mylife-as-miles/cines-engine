@@ -18,6 +18,12 @@ with the number, so the film never says they were searching for the car, never p
 suggests anyone failed. The sentence to build to is the detective's: "whilst they were reporting her missing to the
 police ... she had been killed at that location."
 
+**Quoting her family.** The newspapers print Ina Suci's statement in slightly different words. Only sentences that two of them print
+the same way go in quotation marks; the rest is told in our own words. We say she was family, never how she was related.
+
+**Only two real pages of the judge's remarks are ever seen**, 6 and 12. Every other quoted line stands alone on a plain sheet, because
+the real pages carry private names and a street.
+
 Her family's own words are the film's conscience: **"For my family this is not entertainment."** He turned a programme
 into a murder. We do not turn the murder back into a programme.
 
@@ -28,7 +34,8 @@ into a murder. We do not turn the murder back into a programme.
 2. **We never show the room as he made it, and never stage the killing, the wounds, a body, blood or a knife.** The room
    is seen only before he enters it: an ordinary rented bedroom. After that, its door, from outside.
 3. **Maria is a person before she is a victim.** Her released photograph is used as it is, never cut out, aged, coloured,
-   animated or "brought to life". Our own figure for her is generic, adult, dressed for winter, seen from behind or as a
+   animated or "brought to life", and three times only: when her name is first said, at the start of her chapter, and as the last
+   picture. Our own figure for her is generic, adult, dressed for winter, seen from behind or as a
    silhouette, never at the house that night. How he found her is said once, plainly, and never in a title, thumbnail
    or description.
 4. **He is never an antihero.** No slow push on his smile, no cool light, no music that admires him, no list of methods
@@ -74,13 +81,14 @@ Generic adults, no likeness of anyone. Real clothes, real hair. Mostly from behi
 | `officer_a`, `officer_b` | two police officers, from behind | dark uniform, plain yellow jacket, no words, no badge |
 | `nurse` | from behind | plain teal scrubs |
 | `detective` | a woman in her forties, from behind or hands only | dark trouser suit |
-| `father` | a man of about sixty, from behind, at a table | knitted waistcoat or cardigan, shirt, trousers |
+
+Her father is never a figure: he asked the judge for privacy. Nobody ever sits at the Romanian table.
 
 ## Places
 
 | id | Place | Light |
 | --- | --- | --- |
-| `drive_night` | a quiet suburban cul-de-sac in winter, an invented brick house with a short drive, one small car | street lamp (cold white), one upstairs window dark, frost; gold on the car's glass |
+| `drive_night` | a quiet suburban cul-de-sac in winter, an invented brick house with a short drive, one small car | street lamp (cold white), one upstairs window dark, a mild damp night (7 to 10 °C, no frost: `RESEARCH_RECORD.md` 16), mist on the glass; gold in the car's windows |
 | `shared_hall` | the hall and stairs of a shared house, front door, hooks, post on a shelf | one cheap ceiling light |
 | `plain_room` | the rented bedroom before anyone comes: made bed, lamp, curtain, wardrobe | grey-blue afternoon |
 | `student_room` | a student bedroom at night | only the light of a television we do not see |
@@ -89,7 +97,7 @@ Generic adults, no likeness of anyone. Real clothes, real hair. Mostly from behi
 | `pavement` | a kerb at one in the morning, patrol car behind | its blue light on wet ground |
 | `hospital_bay` | a curtain, a trolley, a wall clock | tubes, green shade |
 | `her_kitchen` | a small kitchen, a phone on the table, a place still set, a window on the street | **gold** lamp against blue night |
-| `romania_table` | a laid Christmas table in a village house, one empty chair, snow at the window | **gold** lamp and candles, blue snow light |
+| `romania_table` | a laid Christmas table in a village house, snow at the window; laid for a family in chapter 1, for two at the end, always empty | **gold** lamp and candles, blue snow light |
 | `suitcase_hall` | a packed suitcase by a door, a coat on a hook, a wrapped parcel | **gold** |
 | `court` | an English Crown Court, empty: bench, dock glass, clock | tall cold windows |
 | `evidence_table` | the record | the desk lamp |

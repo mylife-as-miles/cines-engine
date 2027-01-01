@@ -61,39 +61,81 @@ def bag(w, h, cell, puff, N, k=6.0):
 
 
 # ---------------------------------------------------------------- the duvet
-def _duvet(seed, w, h, cell, press):
-    """A single duvet in its cover, thrown back towards the head and the wall: somebody was sitting here."""
+def _duvet(seed, w, h, cell, stiff):
+    """A single duvet in its cover, as it lies when somebody has got up: over the bed, hanging at its near side, the corner by the
+    pillow turned back so that the underside shows. Settled as one thick sheet; the filling is put in afterwards."""
     N = Noise(seed)
-    V, F, flat, uv, n = bag(w, h, cell, 0.030, N)
-    # laid askew over the head half of the bed, its foot corner turned back
-    a = math.radians(-9)
+    nx, ny = int(w / cell) + 1, int(h / cell) + 1
+    u, v = np.meshgrid(np.linspace(-w / 2, w / 2, nx), np.linspace(-h / 2, h / 2, ny))
+    k = 0.945                                                                       # less room than cloth: it has to wave
+    a = math.radians(4.0)
     c, s = math.cos(a), math.sin(a)
-    x, y, z = V[:, 0] * 0.90, V[:, 1] * 0.90, V[:, 2]
-    P = np.stack([x * c - y * s + 0.30, x * s + y * c - 0.10, z + 0.10 + 0.05 * N.fbm(x * 2.5 + 4, y * 2.5)], 1)
-    fold = smooth(-0.30, -0.62, P[:, 0] + 0.55 * P[:, 1])                            # the corner by the sitter's place goes up and over
-    P[:, 2] += 0.16 * np.sin(np.pi * np.clip(fold, 0, 1)) + 0.05 * fold
-    P[:, 0] += fold * 0.34
-    P[:, 1] -= fold * 0.10
+    x, y = (u * c - v * s) * k - 0.03, (u * s + v * c) * k - 0.08
+    R = 0.055                                                                       # the turned corner rolls over this radius
+    nn = (0.74, 0.673)
+    d = (x - 0.20) * nn[0] + (y - 0.10) * nn[1] + 0.03 * N.fbm(x * 3, y * 3)
+    q = np.clip(d / R, 0, math.pi)
+    along = np.where(d > 0, R * np.sin(q) - np.maximum(d - math.pi * R, 0) - d, 0.0)
+    up = np.where(d > 0, R * (1 - np.cos(q)), 0.0)
+    P = np.stack([x + nn[0] * along, y + nn[1] * along, 0.050 + up + 0.034 * (N.fbm(x * 2.4 + 4, y * 2.4) + 0.5 * N.fbm(x * 6, y * 6 + 5))], -1)
+    hang = np.maximum(-(P[..., 1] + 0.47), 0) + np.maximum(P[..., 1] - 0.47, 0)
+    P[..., 2] -= 0.70 * hang
+    P[..., 1] += np.sign(P[..., 1]) * -0.45 * hang
     pins, end = {}, P.copy()
 
     def grab(cu, cv, r, mv):
-        d = np.hypot(flat[:, 0] - cu, flat[:, 1] - cv)
-        wgt = smooth(r, r * 0.4, d)
-        for i in np.nonzero(wgt > 0.05)[0]:
-            pins[int(i)] = max(float(wgt[i]), pins.get(int(i), 0.0))
-        end[:] = end + wgt[:, None] * np.array(mv)
-    grab(-0.45, 0.42, 0.16, (0.34, -0.22, 0.10))
-    grab(0.05, 0.50, 0.13, (0.10, -0.24, 0.07))
-    grab(0.55, -0.20, 0.13, (-0.14, 0.09, 0.04))
+        wgt = smooth(r, r * 0.4, np.hypot(u - cu, v - cv))
+        for j, i in zip(*np.nonzero(wgt > 0.05)):
+            pins[int(j * nx + i)] = max(float(wgt[j, i]), pins.get(int(j * nx + i), 0.0))
+        end[...] = end + wgt[..., None] * np.array(mv)
+    grab(-0.55, 0.22, 0.13, (0.20, -0.12, 0.04))
+    grab(-0.20, -0.30, 0.13, (-0.12, 0.15, 0.04))
+    grab(-0.80, -0.34, 0.12, (0.15, 0.06, 0.03))
+    grab(0.34, -0.38, 0.12, (-0.14, 0.07, 0.03))
     mv, mf = slab(BED["L"], BED["W"], BED["thick"], BED["r"])
+    pv, pf = slab(0.40, 0.62, 0.11, 0.05)
+    pv = np.array(pv) + (0.70, 0.02, 0.105)
     fl = [(-2, -2, -0.48), (2, -2, -0.48), (2, 2, -0.48), (-2, 2, -0.48)]
-    V1 = simulate(P, F, frames=64, pins=pins, end=end, move=(3, 20), release=25, rest=flat, colliders=[(mv, mf), (fl, [(0, 1, 2, 3)])], mass=0.0022, tension=7.0, shear=2.4, bend=0.045,
-                  damping=2.5, bend_damp=0.15, air=1.2, quality=8, dist=0.006, self_dist=0.005, friction=20.0, self_friction=10.0, pressure=press)
-    return dict(V=V1.astype(np.float32), F=F.astype(np.int32), uv=uv.astype(np.float32))
+    rest = np.stack([u, v, np.zeros_like(u)], -1)
+    V1 = simulate(P.reshape(-1, 3), quads(ny, nx), frames=70, pins=pins, end=end.reshape(-1, 3), move=(3, 20), release=24, rest=rest.reshape(-1, 3), colliders=[(mv, mf), (pv, pf), (fl, [(0, 1, 2, 3)])],
+                  mass=0.35, tension=16.0, shear=5.0, bend=stiff, damping=6.0, bend_damp=1.0, air=2.0, quality=9, dist=0.018, self_dist=0.020, friction=30.0, self_friction=16.0)
+    return dict(P=V1.reshape(ny, nx, 3).astype(np.float32), u=u.astype(np.float32), v=v.astype(np.float32))
 
 
-def duvet(seed=5, w=1.92, h=1.32, cell=0.022, press=24.0):
-    return cache(STAGE, "duvet", _duvet, seed, w, h, cell, press)
+def filled(P, u, v, t=0.021, seed=2, fine=3):
+    """Put the filling into a settled sheet: an upper and a lower skin, thin at the seam, lumpy where it has moved about: (V, F, uv)."""
+    from scipy.interpolate import RectBivariateSpline
+    N = Noise(seed)
+    ny, nx, _ = P.shape
+    w, h = u[0, -1] - u[0, 0], v[-1, 0] - v[0, 0]
+    a, b = np.linspace(0, 1, (nx - 1) * fine + 1), np.linspace(0, 1, (ny - 1) * fine + 1)
+    Q = np.stack([RectBivariateSpline(np.linspace(0, 1, ny), np.linspace(0, 1, nx), P[..., k], kx=3, ky=3, s=0.00004 * nx * ny / 100)(b, a) for k in range(3)], -1)
+    A, B = np.meshgrid(a, b)
+    U, W = A * w, B * h
+    n = np.cross(np.gradient(Q, axis=1), np.gradient(Q, axis=0))
+    n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-9)
+    e = np.minimum(np.minimum(U, w - U), np.minimum(W, h - W))                        # distance from the seam
+    puff = np.sqrt(np.clip(1 - np.clip(1 - e / 0.075, 0, 1) ** 2, 0, 1))
+    pucker = 0.0045 * np.exp(-e / 0.030) * np.sin((U + W) * 2 * math.pi / 0.034 + 5 * N.fbm(U * 9, W * 9))  # the seam gathers the cloth
+    out = []
+    for s in (1, -1):
+        lump = 1 + 0.34 * N.fbm(U * 5 + 3 * s, W * 5, 4) + 0.16 * N.fbm(U * 14, W * 14 + s, 3)
+        crease = 0.0042 * N.fbm(U * 21 + 6 * N.fbm(U * 4, W * 4), W * 21 + s, 4)
+        out.append(Q + n * (s * (t * puff * lump + puff * crease) + pucker)[..., None])
+    m = Q.shape[0] * Q.shape[1]
+    rim = (e < 1e-6).ravel()
+    idx = np.arange(m)
+    idx[~rim] = m + np.arange((~rim).sum())
+    F1 = quads(Q.shape[0], Q.shape[1])
+    V = np.concatenate([out[0].reshape(-1, 3), out[1].reshape(-1, 3)[~rim]])
+    uv = np.stack([U, W], -1).reshape(-1, 2)
+    return V, np.concatenate([F1, idx[F1][:, ::-1]]), np.concatenate([uv, uv[~rim] + (0.37, 0.21)])
+
+
+def duvet(seed=5, w=1.95, h=1.34, cell=0.030, stiff=6.0):
+    c = cache(STAGE, "duvet", _duvet, seed, w, h, cell, stiff)
+    V, F, uv = filled(c["P"].astype(float), c["u"].astype(float), c["v"].astype(float))
+    return dict(V=V, F=F, uv=uv)
 
 
 def _sheet(seed, L, W, cell):

@@ -28,9 +28,9 @@ X0 = -.42                                                           # the window
 LACE = 1.08                                                         # one drawn millimetre of lace in real ones
 SHM = 2048
 SHOTS = dict(
-    first=dict(seconds=8.0, sun=(58.0, 17.0), sunrgb=(1.075, 1.0, .835), sune=1.0, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.400, open=(.145, .505), sway=.0042, drift=.010, gap=.016,
+    first=dict(seconds=8.0, sun=(58.0, 17.0), sunrgb=(1.075, 1.0, .825), sune=.95, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.400, open=(.145, .505), sway=.0042, drift=.010, gap=.016,
                eye=((.150, -.660, .215), (.034, -.446, .120)), at=((.012, -.018, .080), (.0, -.020, .0742)), mug=1),
-    later=dict(seconds=9.0, sun=(63.0, 9.5), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.268, open=(.120, .400), sway=.0035, drift=-.012, gap=.014,
+    later=dict(seconds=9.0, sun=(63.0, 9.5), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.268, open=(.120, .302), sway=.0035, drift=-.012, gap=.014,
                eye=((-.110, -.600, .135), (-.026, -.420, .092)), at=((.010, -.018, .078), (.0, -.020, .0750)), mug=0))
 
 VERT = """#version 450
@@ -56,7 +56,7 @@ void main(){
   vec3 V=normalize(eye-P), n=normalize(N); if(dot(n,V)<0.) n=-n; vec3 g=n; vec3 al=base; float R=rough, F0=.04;
   if(kind==1){ vec4 t=texture(tex,UV,-.4); al=pow(t.rgb,vec3(2.2)); R=t.a; vec3 q=texture(nrm,UV,-.4).rgb*2.-1.; n=abs(g.z)>.5?normalize(vec3(q.x,q.y,q.z)):normalize(vec3(q.x,-q.z,q.y)); }
   else if(kind==2){ al=texture(tex,UV,-.7).rgb; F0=.006; }
-  else if(kind==4){ float r=smoothstep(.0727,.0731,P.z); al=mix(base,vec3(.030,.050,.095),r); }
+  else if(kind==4){ float r=smoothstep(.0727,.0731,P.z); al=mix(base,vec3(.300,.190,.100),r); R=mix(R,.6,r); }
   float a=max(R*R,.003); vec3 c=vec3(0.), s=vec3(0.); float nl=dot(n,Sd);
   if(nl>0.&&dot(g,Sd)>0.){ float v=curtain(P,Sd); if(v>0.) v*=sh(Smap,Sm,.0011); c+=Sc*nl*v; s+=Sc*ggx(n,V,Sd,min(a+.01,1.),F0)*v; }
   vec3 l=Kp-P; float d2=dot(l,l); l/=sqrt(d2); nl=dot(n,l); float wl=max(-l.x,0.); if(nl>0.){ float v=sh(Kmap,Km,.0006)*wl/d2; c+=Kc*nl*v; s+=Kc*ggx(n,V,l,min(a+.20,1.),F0)*v; }
@@ -107,7 +107,7 @@ class Scene:
         x, y, W, H = S.WALL; u, v = np.meshgrid((0, 1.0), (0, 1.0)); add("wall", tri(np.stack([x + u * W, u * 0, y + v * H], -1), np.stack([u, v], -1), False), kind=1, tex="wall")
         x, y, W, H = S.BOARD; add("board", tri(np.stack([x + u * W, y + v * H, u * 0], -1), np.stack([u, v], -1)), kind=1, tex="board")
         f, b, e = sheet(); add("print", f, kind=2, tex="print", rough=.52); add("back", b, kind=0, base=(.80, .79, .76), rough=.7); add("edge", e, kind=0, base=(.86, .85, .82), rough=.7)
-        if mug: add("mug", lathe(MUG, mug), kind=4, base=(.80, .76, .66), rough=.22); add("ear", handle(mug, -28), kind=4, base=(.80, .76, .66), rough=.22); add("tea", lathe(TEA, mug), kind=0, base=(.060, .018, .006), rough=.12)
+        if mug: add("mug", lathe(MUG, mug), kind=4, base=(.105, .046, .019), rough=.24); add("ear", handle(mug, -28), kind=4, base=(.105, .046, .019), rough=.24); add("tea", lathe(TEA, mug), kind=0, base=(.060, .018, .006), rough=.12)
         s.tx = {}; c.pack_alignment = 1
         for n in ("wall", "board"): s.tx[n] = s.tex(np.load(S.CACHE / f"photo_{n}.npy")); s.tx[n + "_n"] = s.tex(np.load(S.CACHE / f"photo_{n}_n.npy"))
         s.tx["print"] = s.tex(np.load(S.CACHE / "photo_print.npy")); s.tx["lace"] = s.tex(cv2.imread(str(S.ROOT / "out/gfx/tex/lace.png"), 0)[::-1, :, None].copy(), True); s.maps = {}

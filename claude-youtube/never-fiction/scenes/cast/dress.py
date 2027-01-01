@@ -25,6 +25,8 @@ FABRIC = {
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
     "rib": dict(weave=("rib", 0.0034, 0.00090), slub=(0.015, 0.00015), rough=0.92, sheen=0.35, stitch=None, fleck=0.08, seam=0.0008),
     "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.55, stitch=0.008, fleck=0.0, seam=0.0016, nap=True),
+    "scarf": dict(weave=("open", 0.0026, 0.00110), slub=(0.006, 0.00030), rough=0.95, sheen=0.45, stitch=None, fleck=0.10, seam=0.0),
+    "scarf_yarn": dict(weave=None, slub=None, rough=0.95, sheen=0.45, stitch=None, fleck=0.0, seam=0.0),
     "flannel": dict(weave=("twill", 0.00085, 0.00010), slub=(0.005, 0.00007), rough=0.90, sheen=0.35, stitch=None, fleck=0.16, seam=0.0010, melange=0.16),
     "denim": dict(weave=("twill", 0.00100, 0.00014), slub=(0.004, 0.00008), rough=0.86, sheen=0.06, stitch=0.0065, fleck=0.12, seam=0.0016, melange=0.10),
     "silk": dict(weave=("twill", 0.00070, 0.00010), slub=(0.02, 0.00004), rough=0.48, sheen=0.15, stitch=None, fleck=0.03, seam=0.0005),
@@ -108,6 +110,12 @@ def fabric(name, colour, kind):
             t = math("ADD", t, math("MULTIPLY", s(math("SUBTRACT", v, u), 1.4), 0.35))
         elif kind_ == "plain":
             t = math("MULTIPLY", s(u), s(v))
+        elif kind_ == "open":                                   # thick soft yarns over and under, small gaps between them
+            wu, wv = math("ABSOLUTE", s(u, 0.5)), math("ABSOLUTE", s(v, 0.5))
+            over = math("SIGN", math("MULTIPLY", s(u, 0.5, np.pi / 2), s(v, 0.5, np.pi / 2)))
+            t = math("ADD", math("MAXIMUM", wu, wv), math("MULTIPLY", over, math("MULTIPLY", math("SUBTRACT", wu, wv), 0.55)))
+            gap = math("MAXIMUM", wu, wv)
+            nt.links.new(math("SUBTRACT", 1.0, math("MULTIPLY", math("LESS_THAN", gap, 0.36), 0.85)), b.inputs["Alpha"])
         elif kind_ == "knit":                                   # columns of V stitches
             c = math("ABSOLUTE", s(u, 0.5))
             t = math("ADD", math("MULTIPLY", c, 1.1), math("MULTIPLY", math("SINE", math("MULTIPLY_ADD", v, w * 1.25, math("MULTIPLY", c, 2.2))), 0.7))
@@ -226,14 +234,19 @@ def mesh_object(name, P, T, uv, seam, edge, trim, material):
     return ob
 
 
-def dress(cid, pose, holder=None, body=None, wear=()):
-    """Our own garments on one person: every part of finish.py's outfit as an object; skin under them is hidden."""
-    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-parts.npz"))
+def dress(cid, pose, holder=None, body=None, wear=(), name=None):
+    """Our own garments on one person: every part of finish.py's outfit as an object; skin under them is hidden.
+    name: which finished outfit (finish.py --as), when it is not the pose's own."""
+    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz"))
     objs = []
-    for i, p in enumerate(json.loads(str(d["index"]))):
-        g = lambda k: d[f"{i}_{k}"]  # noqa: E731, B023
-        m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"])
-        objs.append(mesh_object(f"{cid}_{p['name']}", g("P"), g("T"), g("uv"), g("seam"), g("edge"), g("trim"), m))
+    for s in ("parts", "scarf-parts"):
+        if s == "scarf-parts" and "scarf" not in wear:
+            continue
+        q = d if s == "parts" else np.load(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-{s}.npz"))
+        for i, p in enumerate(json.loads(str(q["index"]))):
+            g = lambda k: q[f"{i}_{k}"]  # noqa: E731, B023
+            m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather", "scarf_yarn") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"])
+            objs.append(mesh_object(f"{cid}_{p['name']}", g("P"), g("T"), g("uv"), g("seam"), g("edge"), g("trim"), m))
     if body is not None:
         hid = np.flatnonzero(d["hidden"])
         assert len(d["hidden"]) == len(body.data.vertices), (len(d["hidden"]), len(body.data.vertices))
@@ -246,4 +259,5 @@ def dress(cid, pose, holder=None, body=None, wear=()):
         for o in objs:
             o.parent = holder
             o.matrix_parent_inverse = holder.matrix_world.inverted()
+            o.location.z += holder.get("raised", 0.0)
     return objs

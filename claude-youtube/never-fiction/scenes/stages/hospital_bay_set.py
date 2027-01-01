@@ -224,7 +224,7 @@ def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0, seen=0.10):
     return h
 
 
-def bedhead(x=-1.20, z=1.70, L=1.20, strength=340.0):
+def bedhead(x=-1.14, z=1.70, L=1.20, strength=340.0):
     """The lamp over the trolley: a long wall fitting, one tube up and one down behind a ribbed cover. The light of the room."""
     h = holder("bedhead lamp", (x, YK, z))
     d = 0.088
@@ -369,9 +369,11 @@ def services():
     tube("oxygen tubing", loop, 0.0032, M["tubing"], seg=8, parent=f)
 
 
-def clock(x=-1.13, z=2.135, r=0.158, when=3.35):
+def clock(x=-2.02, z=2.18, size=0.40, when=3.35):
     """A plain wall clock, battery driven: dished dial, black numerals, flat hands, a pressed cover glass. Nobody's name on it."""
+    r = 0.158                                                                       # drawn at 32 cm across, then scaled: a big one, 40 cm
     h = holder("clock", (x, YK, z))
+    h.scale = (size / 0.319,) * 3
     face = holder("clock face", (0, 0, 0), 0, h)
     face.rotation_euler = (math.pi / 2, 0, 0)                                       # its own z looks into the room, y up
     face.rotation_euler.z = 0
@@ -425,23 +427,30 @@ def rail():
         lathe("dropper plate", [(0, -0.012), (0.012, -0.011), (0.026, -0.004), (0.027, 0), (0, 0)], M["aluminium"], 28, loc=(x, y, H))
         rbox("dropper clamp", (0.030, 0.032, 0.016), (x, y, RAIL_Z + 0.018), M["aluminium"], 0.003, 2)
     c = cloth.curtain()
-    x0, drop = -1.175, RAIL_Z - 0.040 - 1.90
     P = c["P"].astype(float).copy()
-    P[..., 0] += x0
-    P[..., 1] += y
-    P[..., 2] += drop
-    P[..., 0] = np.maximum(P[..., 0], X0 + 0.006)
+    P[..., 0] = np.maximum(P[..., 0] + 1.400, 0.006)                                  # x from the wall: 0 .. 1.40, scaled by draw()
     cu = grid("curtain", P, M["curtain"], uv=c["uv"])
-    hooks = [x0 + float(a) for a, _ in c["hooks"]]
-    spare = [x0 + 0.030 + 0.021 * k for k in range(4)]                               # gliders nobody used, pushed along with the free edge
-    for k, x in enumerate(hooks + spare):
-        x = max(x, X0 + 0.012)
-        rbox("glider", (0.010, 0.0066, 0.020), (x, y, RAIL_Z - 0.010), M["white plastic"], 0.0015, 2)
-        if k < len(hooks):
-            tube("hook", [(x, y, RAIL_Z - 0.018), (x, y, RAIL_Z - 0.030), (x + 0.004, y + 0.004, RAIL_Z - 0.039), (x + 0.001, y + 0.006, RAIL_Z - 0.060)], 0.0011, M["white plastic"], seg=6)
+    cu.location = (X0 + 0.025, y, RAIL_Z - 0.040 - 1.90)
+    hooks = [1.400 + float(a) for a, _ in c["hooks"]]
+    for k, x in enumerate(hooks + [None] * 4):                                        # four gliders nobody used, pushed along with the free edge
+        g = holder("glider place", (0, y, RAIL_Z))
+        g["along"], g["past"] = (x, 0.0) if x is not None else (1.400, 0.030 + 0.021 * (k - len(hooks)))
+        rbox("glider", (0.010, 0.0066, 0.020), (0, 0, -0.010), M["white plastic"], 0.0015, 2, parent=g)
+        if x is not None:
+            tube("hook", [(0, 0, -0.018), (0, 0, -0.030), (0.004, 0.004, -0.039), (0.001, 0.006, -0.060)], 0.0011, M["white plastic"], seg=6, parent=g)
         else:
-            tube("hook", [(x, y, RAIL_Z - 0.018), (x, y, RAIL_Z - 0.032), (x + 0.004, y, RAIL_Z - 0.040), (x - 0.001, y, RAIL_Z - 0.046)], 0.0011, M["white plastic"], seg=6)
+            tube("hook", [(0, 0, -0.018), (0, 0, -0.032), (0.004, 0, -0.040), (-0.001, 0, -0.046)], 0.0011, M["white plastic"], seg=6, parent=g)
+    draw(-1.175)
     return cu
+
+
+def draw(x1):
+    """Draw the curtain until its free edge stands at x1 (-1.175 as it was left, -0.89 half over the gap, 0.17 closed)."""
+    k = (x1 - X0 - 0.025) / 1.400
+    for o in bpy.data.objects:
+        if o.name.startswith("glider place"):
+            o.location.x = X0 + 0.025 + max(0.012, o["along"] * k) + o["past"]
+    bpy.data.objects["curtain"].scale = (k, min(1.18, k ** -0.55), 1.0)               # the folds open as it is pulled wide
 
 
 def extra_mats():

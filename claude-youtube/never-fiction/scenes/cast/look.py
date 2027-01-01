@@ -1,11 +1,11 @@
 """Working pictures of one dressed person, in a plain place with one light. Start it through the shared queue:
 
-    $BPY -I look.py -- <file.blend> <out prefix> --views back,back+38,back-80 --frames full,bust [--light snow|window|lamp]
+    $BPY -I look.py -- <file.blend> <out prefix> --views back,back+38,back-80 --frames full,bust [--light day|window|lamp|ward]
                        [--res 640x960] [--spp 24] [--tone standard|agx] [--exposure 0]
 
 A view is how far the camera stands from straight behind: + toward the person's right, - toward their left. People marked
 "behind" in cast_spec.json are refused nearer than 100 degrees to their front. Frames: full, knee (head to knee), legs,
-bust (head to belt), collar, hem, hand_l, hand_r. Writes <prefix>_<view>_<frame>.png.
+bust (head to belt), belted (head to below the belt), collar, hem, hand_l, hand_r. Writes <prefix>_<view>_<frame>.png.
 """
 import argparse
 import json
@@ -20,6 +20,9 @@ import bpy  # noqa: E402  (first)
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+from assemble import dressed  # noqa: E402
+from cloth_body import garment_of  # noqa: E402
+
 SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
 
 
@@ -32,7 +35,6 @@ def settings(res, spp, tone, exposure):
     c.caustics_reflective = c.caustics_refractive = False
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     sc.render.resolution_x, sc.render.resolution_y = res
-    sc.render.hair_type = "STRAND" if hasattr(sc.render, "hair_type") else sc.render.hair_type
     v = sc.view_settings
     v.view_transform = "AgX" if tone == "agx" else "Standard"
     v.look = "AgX - Base Contrast" if tone == "agx" else "None"
@@ -79,7 +81,7 @@ def world(rgb, strength):
 
 def place(light):
     """Somewhere plain to stand, with one light."""
-    if light == "snow":                                            # an overcast day over snow, as in the photographs
+    if light == "day":                                             # an overcast day out of doors, to compare with the photographs
         w = world((0.80, 0.90, 1.0), 1.0)
         nt = w.node_tree
         tc, sp, r = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
@@ -91,13 +93,18 @@ def place(light):
         m = e.new(0.28)
         m.color = (0.30, 0.34, 0.35, 1)
         nt.links.new(r.outputs[0], nt.nodes["Background"].inputs[0])
-        plane("ground", (30, 30), (0, 0, 0), (0, 0, 0), paint("snow", (0.80, 0.84, 0.88)))
+        plane("ground", (30, 30), (0, 0, 0), (0, 0, 0), paint("ground", (0.80, 0.84, 0.88)))
     elif light == "window":                                        # a room by day: one tall window on the person's left
         world((0.55, 0.62, 0.72), 0.03)
         plane("floor", (8, 8), (0, 0, 0), (0, 0, 0), paint("boards", (0.16, 0.105, 0.066), 0.45))
         plane("wall", (8, 3.2), (0, -1.9, 1.6), (math.radians(90), 0, 0), paint("plaster", (0.42, 0.39, 0.34)))
         plane("side", (8, 3.2), (-2.6, 1.0, 1.6), (math.radians(90), 0, math.radians(90)), paint("plaster2", (0.42, 0.39, 0.34)))
         area("window", (2.5, 0.4, 1.75), (0, 0, 1.15), (1.5, 1.9), 190, (0.86, 0.93, 1.0))
+    elif light == "ward":                                          # a hospital bay at night: one cold tube above, a little behind
+        world((0.30, 0.48, 0.55), 0.06)
+        plane("floor", (8, 8), (0, 0, 0), (0, 0, 0), paint("lino", (0.20, 0.25, 0.27), 0.35))
+        plane("curtain", (8, 3.2), (0, -1.7, 1.6), (math.radians(90), 0, 0), paint("curtain", (0.10, 0.25, 0.27)))
+        area("tube", (-0.5, 1.3, 2.6), (0, -0.1, 0.9), (1.2, 0.3), 62, (0.80, 0.97, 1.0))
     else:                                                          # a street at night, one lamp above and ahead
         world((0.10, 0.16, 0.30), 0.05)
         plane("street", (30, 30), (0, 0, 0), (0, 0, 0), paint("asphalt", (0.045, 0.045, 0.05), 0.55))
@@ -127,7 +134,7 @@ if __name__ == "__main__":
     ap.add_argument("out")
     ap.add_argument("--views", default="back")
     ap.add_argument("--frames", default="full")
-    ap.add_argument("--light", default="snow")
+    ap.add_argument("--light", default="day")
     ap.add_argument("--res", default="640x960")
     ap.add_argument("--spp", type=int, default=24)
     ap.add_argument("--tone", default="standard")
@@ -139,20 +146,26 @@ if __name__ == "__main__":
     holder = next(o for o in bpy.data.objects if o.name.startswith("Cast "))
     cid = holder.name.split()[1].split(".")[0]
     people = [o for o in holder.children_recursive]
-    clothes = [o for o in people if o.type == "MESH" and (o.get("cloth") or o.name.startswith(f"{cid}_"))]
-    assert clothes or any(o.get("garment") for o in people), "nobody is ever shown without clothes"
+    ours = {o.name.split("_")[1].split(".")[0] for o in people if o.type == "MESH" and o.name.startswith(f"{cid}_")}
+    dressed(cid, ours, [g for o in people if o.type == "MESH" and (g := garment_of(o))])      # nobody is ever shown without clothes
     lo, hi = bounds([o for o in people if o.type == "MESH"])
-    tall = hi[2] - lo[2]
-    holder.location.z -= lo[2]
+    size, tall = hi[2] - lo[2], SPEC[cid]["record"]["height"] / 100 * 1.03
+    seat = SPEC[cid]["poses"].get(holder.get("pose", ""), {}).get("props", {})
     rig = next(o for o in people if o.type == "ARMATURE")
-    bone = lambda n: np.array(rig.matrix_world @ rig.data.bones[n].head_local) - [0, 0, lo[2]]      # noqa: E731
+    bone = lambda n: np.array(rig.matrix_world @ rig.pose.bones[n].head)      # noqa: E731
     place(a.light)
+    for n, (p, q) in seat.items():                                 # what they sit on and lean on, as plain blocks
+        p, q = np.array(p) + [0, 0, 0 if "desk" in n or "table" in n else -0.30], np.array(q)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(p + q) / 2)
+        bpy.context.object.scale = q - p
+        bpy.context.object.data.materials.append(paint(n, (0.42, 0.45, 0.47)))
     w, h = (int(v) for v in a.res.split("x"))
     settings((w, h), a.spp, a.tone, a.exposure)
     c = (bone("pelvis") + bone("neck_01")) / 2
+    down = lambda m: hi[2] - (1 - m) * tall                        # noqa: E731   measured from the top of the head
     frames = {                                                     # middle height, height seen
-        "full": (0.50 * tall, 1.13 * tall), "knee": (0.655 * tall, 0.80 * tall), "legs": (0.24 * tall, 0.56 * tall),
-        "bust": (0.805 * tall, 0.46 * tall), "collar": (0.865 * tall, 0.27 * tall), "hem": (0.13 * tall, 0.32 * tall)}
+        "full": ((lo[2] + hi[2]) / 2, 1.13 * size), "knee": (down(0.655), 0.80 * tall), "legs": (lo[2] + 0.24 * tall, 0.56 * tall),
+        "bust": (down(0.805), 0.46 * tall), "belted": (down(0.742), 0.556 * tall), "collar": (down(0.865), 0.27 * tall), "hem": (lo[2] + 0.13 * tall, 0.32 * tall)}
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     sc.collection.objects.link(cam)
     sc.camera = cam

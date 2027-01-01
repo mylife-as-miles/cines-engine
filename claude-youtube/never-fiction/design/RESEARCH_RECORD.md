@@ -103,7 +103,7 @@ It was Christmas week. The judge says that at this time Maria "travelled every y
 | --- | --- | --- | --- |
 | Ina Suci, statement to the court | "For my family this is not entertainment, a headline." / "We are the ones who must continue living with the consequences." | [CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) | Two or more outlets. Printed as two pieces: leave a breath between them |
 | Ina Suci | "She came to try to have all the things she never had when she was growing up. He took that away from her." | [CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) | Two or more outlets |
-| Ina Suci | "She was not just a sister-in-law; she was a sister to me." † | [AOL UK](https://www.aol.co.uk/articles/dexter-obsessed-killer-learns-fate-123200000.html) | One outlet; the BBC has "like a sister" † |
+| Ina Suci | "…she was a sister to me." † | [AOL UK](https://www.aol.co.uk/articles/dexter-obsessed-killer-learns-fate-123200000.html) | One outlet; the BBC has "like a sister" † |
 | Ina Suci | A "real person who was loved"; her death left "unimaginable pain" † | [Irish Times](https://www.irishtimes.com/world/uk/2026/12/05/student-obsessed-with-tv-show-dexter-jailed-for-murder-of-woman/), [IBTimes UK](https://www.ibtimes.co.uk/benjamin-day-life-sentence-maria-saceanu-murder-1836863) | Two or more outlets |
 | Ina Suci | "I know what happened but I still don't understand how another human being can do something so horrific" † | [Nation News](https://nationnews.com/2026/12/05/man-jailed-for-murdering-woman-24-in-attack-copying-dexter-tv-show/) | Two or more outlets, but [another †](https://www.examinerlive.co.uk/news/uk-world-news/dexter-killer-jailed-life-over-35010207) words it differently. Check first |
 | Ina Suci, reported | They talked often, and talked about their future lives together † | [Yahoo US](https://www.yahoo.com/news/us/articles/man-jailed-murdering-woman-dexter-145808959.html) | One outlet |
@@ -121,13 +121,11 @@ or it was only read to the court, so check before showing her speaking. One more
 
 ## 6. Who Ina Suci is
 
-| Said to be | By | Confidence |
-| --- | --- | --- |
-| **The sister of Maria's partner** | The [BBC text †](https://prostitutescollective.net/bbc-news-forensics-student-sentenced-to-25-years-for-murdering-maria-saceanu/); and a [Yahoo US report †](https://www.yahoo.com/news/us/articles/man-jailed-murdering-woman-dexter-145808959.html) that she herself called Maria "her brother's partner" | Two or more outlets. **Best supported** |
-| Sister-in-law | [Irish Times †](https://www.irishtimes.com/world/uk/2026/12/05/student-obsessed-with-tv-show-dexter-jailed-for-murder-of-woman/), [IBTimes UK †](https://www.ibtimes.co.uk/benjamin-day-life-sentence-maria-saceanu-murder-1836863) | Two or more outlets. The same thing, said loosely |
-| A friend, and the partner of Maria's brother | [CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) | One outlet, then copied. Probably "her brother's partner" turned round: Maria is reported to be an only child, and the judge says her father can now never be a grandfather (32) |
+She was family to Maria, and her statement was read out in court for the family. Two or more outlets describe the relation
+the same way; one (CBS) has it turned round, and Maria was an only child. **We don't write the relation down, in the film or
+in these files:** beside her full name it would point to Maria's partner, who is a private person.
 
-Safe wording: "Ina Suci, her partner's sister", or "Ina Suci, who spoke for the family".
+Safe wording: "Ina Suci was family to her", or "Ina Suci, who spoke for the family".
 
 ## 7. What was said in court and by police
 
@@ -219,7 +217,7 @@ Decided 1 January 2027: all five are corrected in `BRIEF.md` and `FACTS.md`.
 | `BRIEF.md`, the story | It lasted five hours and twenty minutes "because of something he did not know" | Two things he did not know: she had been reported missing, **and** the other guest had come back. The second brought the police ([judge, 30–31](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf)). Court document |
 | `FACTS.md`, about 2.20am | The guest is "home early" | The judge says only that they were out for the night and came back after he had left ([11, 30](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf)). Court document |
 | `FACTS.md`, about 2.40am | "The owner calls the police" | The call was at about 2.20am; about 2.40am is when officers went in ([CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/); [judge, 31](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf)). Court document for 2.40am |
-| `FACTS.md`, Ina Suci | Partner's sister, or brother's partner | Partner's sister is best supported ([BBC text †](https://prostitutescollective.net/bbc-news-forensics-student-sentenced-to-25-years-for-murdering-maria-saceanu/), section 6). Two or more outlets |
+| `FACTS.md`, Ina Suci | How she was related to Maria | Left out on purpose (section 6) |
 | `FACTS.md`, her words | Two lines joined as one quotation | [CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) prints them as two pieces (section 5). Two or more outlets |
 
 ## 14. What I read and what I could not open
@@ -230,8 +228,8 @@ BBC, the Guardian, the Irish Times, AOL, the Romanian sites, the smaller sites, 
 Midlands Police site shows a bot check, so I left it. Everything from those is marked †. No fact here came from saved memory.
 
 **Checked a second time, 1 January 2027, by the lead, through separate searches** (still from search extracts, so still
-marked †): her father gave the judge a statement and asked that it stay private (UKNIP and another outlet); Ina Suci is
-the sister of Maria's partner and her statement was read to the court (the BBC report as carried by Yahoo); the cousin
+marked †): her father gave the judge a statement and asked that it stay private (UKNIP and another outlet); Ina Suci
+was family to Maria and her statement was read to the court (the BBC report as carried by Yahoo); the cousin
 missed a call at about 8pm that night; Maria was an only child from Alexandria whose mother died in 2023. The figure of
 180 people murdered from 1990 to 2016, 110 of them while working, is confirmed from the paper's own abstract. Not
 confirmed a second time: that she was packing to travel. The film says what the judge says: she went home every year.
@@ -244,7 +242,7 @@ these five:
 
 | Fact | Exact words on the page |
 | --- | --- |
-| Ina Suci's statement was **read out in court**, so no one has a recording of her saying it there | "In a statement read out in court, the victim's sister-in-law, Ina Suci, said" |
+| Ina Suci's statement was **read out in court**, so no one has a recording of her saying it there | "In a statement read out in court, … Ina Suci, said" |
 | Her family called her Emi (another outlet spells it Emy, and says friends did; it sounds the same) | "who her family knew as Emi" |
 | "real person who was loved", "unimaginable pain" | both printed in quotation marks |
 | **She was going home.** | "At the time of her murder, Saceanu was getting ready to return to Romania to visit her father for Christmas." Another outlet (IBTimes UK, search) gives it as part of the family's statement. So: two outlets, and it may be said as what her family told the court |
@@ -264,31 +262,17 @@ cigarette." It is the only picture of an ordinary day in her life that anyone ha
 The detective's "Is it funny?" and the criminologist's "red herring" did not come back in new searches: take the first from the
 clip itself when it arrives, and do not build anything on the second.
 
-## 16. Twenty headlines, counted on 1 January 2027
+## 16. The headlines, counted on 1 January 2027
 
-Every news report about the case that this session could open and read whole, each headline once (one of them runs on two
-pages). Counted by script, not by eye: **twenty headlines; 17 have the name of the TV show in them, 1 has Maria's name, 2 have
-neither.** Count again if reports are added before release.
+The first count was of the twenty reports this session had read whole: seventeen with the name of the show in the headline, one
+with Maria's. That was too small a sample. Every headline that came up in all the searches made for this film was then
+collected by script, and the picture changed: her name is in more of them than we first thought. **177 English headlines, each
+wording once: 160 name the show (90 in a hundred), 29 name Maria (16 in a hundred).** The list, the rules and the script are in
+[HEADLINES.md](HEADLINES.md). Row 4.14 uses these numbers and no others. Count again before release.
 
-| Headline | Name in it | Where |
-| --- | --- | --- |
-| Benjamin Day jailed for murder of Maria Saceanu | **Maria** | [page](https://uk.news.yahoo.com/benjamin-day-jailed-murder-maria-145512053.html) |
-| Chilling footage shows moment Dexter-obsessed killer arrested by cops | the show | [page](https://uk.news.yahoo.com/chilling-footage-shows-moment-dexter-093653254.html) |
-| Chilling moment Benjamin Day smirks when asked about the TV show Dexter | the show | [page](https://uk.news.yahoo.com/chilling-moment-benjamin-day-smirks-150737794.html) |
-| Copycat Dexter killer jailed for life after luring innocent victim to her death | the show | [page](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html) |
-| “Dexter”-Obsessed Man Stabbed Woman 78 Times in ‘Kill Room’ Airbnb — Footage Shows What He Said on Arrest | the show | [page](https://uk.news.yahoo.com/dexter-obsessed-man-stabbed-woman-181612542.html) |
-| Forensic science student jailed for Dexter-inspired murder | the show | [page](https://uk.news.yahoo.com/forensic-science-student-jailed-dexter-121908505.html) |
-| Forensics student admits 'Dexter-style' murder in 'kill room' | the show | [page](https://uk.news.yahoo.com/forensic-student-admits-dexter-style-061600078.html) |
-| Forensics student stabbed sex worker 78 times in Dexter-style ‘kill room’ | the show | [page](https://uk.news.yahoo.com/forensics-student-admits-murder-sex-144531801.html) |
-| The real killers drawn to TV show Dexter - as copycat starts life sentence | the show | [page](https://uk.news.yahoo.com/real-killers-drawn-tv-show-145633773.html) |
-| Watch Dexter-obsessed killer smirk to police after horror Airbnb murder | the show | [page](https://uk.news.yahoo.com/watch-dexter-obsessed-killer-smirk-150756251.html) |
-| Killer obsessed with Dexter ‘showed no remorse and smirked in police interview’ | the show | [page](https://uk.news.yahoo.com/killer-obsessed-dexter-showed-no-122831248.html) |
-| Dexter copycat killer smirked and stifled laughter during police interview | the show | [page](https://uk.news.yahoo.com/dexter-copycat-killer-smirked-stifled-171630546.html) |
-| Dexter-obsessed forensics student jailed for 25 years for murdering woman in ‘kill room’ | the show | [page](https://uk.news.yahoo.com/dexter-obsessed-forensics-student-jailed-123141684.html) |
-| Killer obsessed with Dexter smiles during police interview | the show | [page](https://uk.news.yahoo.com/killer-obsessed-dexter-smiles-during-162644596.html) |
-| Student obsessed with TV show Dexter jailed for murder of woman | the show | [page](https://www.irishtimes.com/world/uk/2026/12/05/student-obsessed-with-tv-show-dexter-jailed-for-murder-of-woman/) |
-| Forensics student jailed for life for killing woman in murder plot inspired by TV series "Dexter" | the show | [page](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) |
-| Moment Dexter-obsessed killer calmly lies to police after Airbnb murder | the show | [page](https://discover.swns.com/2026/10/moment-dexter-obsessed-killer-calmly-lies-to-police-after-airbnb-murder/) |
-| Forensics student jailed for murder inspired by TV serial killer Dexter | the show | NBC News |
-| How Midlands student with no criminal record turned a TV serial killer into reality | neither | [page](https://uk.news.yahoo.com/midlands-student-no-criminal-record-053200918.html) |
-| Man charged with woman's murder in Oldbury as police remain at scene 72 hours on | neither | [page](https://uk.news.yahoo.com/man-charged-womans-murder-oldbury-123245926.html) |
+**The weather that night.** No frost and no snow in the West Midlands: the Met Office describes the first three weeks of
+December 2025 as mild and wet, with [7 to 10 °C that weekend](https://www.metoffice.gov.uk/blog/2025/weekend-weather-wet-and-windy-at-first-before-a-gradual-change-next-week)
+and colder, drier air only for Christmas ([December statistics](https://www.metoffice.gov.uk/blog/2026/met-office-weather-stats-for-december-2025),
+[Christmas outlook](https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2025/pre-christmas-weather)).
+No reading for that one night was found. So: a damp street, mist on glass, breath just visible, never ice. Snow belongs to the
+Romanian table only, and that is an imagined place.

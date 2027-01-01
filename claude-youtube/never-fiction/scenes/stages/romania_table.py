@@ -1,6 +1,7 @@
 """romania_table: a family's front room in a small town in the south of Romania, Christmas, the last blue of the afternoon in the window. The
-table is laid for five and nobody has begun: the plates are clean, the hot dish is under a cloth to keep it warm, somebody has cracked a few
-walnuts and taken off their glasses. Across the table, lit by its own candle, is the place they are waiting for.
+table is laid for four and nobody has begun: the plates are clean, the hot dish is under a cloth to keep it warm, somebody has cracked a few
+walnuts and taken off their glasses. Across the table, lit by its own candle, is the place they are waiting for. We stand where there is
+no chair: between us and her plate the cloth is bare.
 
 Everything gold in the film is here. Cameras: wide, chair, window, door, candle. The flames, the steam and the snow move with the frame.
 """
@@ -14,6 +15,7 @@ import numpy as np
 
 import romania_table_food as food
 import romania_table_kit as k
+import romania_table_layers as layers
 import romania_table_room as room
 import romania_table_shape as sh
 import romania_table_soft as soft
@@ -23,14 +25,15 @@ from romania_table_kit import M, CANDLE, GOLD, SNOW
 
 HER = (-0.10, 0.205)                                               # the middle of her plate
 CAMERAS = {
-    "wide": dict(loc=(1.36, -2.02, 1.43), aim=(-0.20, 0.35, 0.83), lens=36, focus="her_mark", fstop=4.0, final_res=(1920, 1080)),
-    "chair": dict(loc=(0.47, -0.52, 1.20), aim=(-0.10, 0.36, 0.815), lens=47, focus="her_plate", fstop=3.2, final_res=(1920, 1080)),
+    "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, final_res=(1920, 1080)),
+    "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_plate", fstop=3.2, final_res=(1920, 1080)),
     "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="orange_top", fstop=3.5),
     "door": dict(loc=(2.52, 1.30, 1.55), aim=(-0.28, -0.06, 0.86), lens=38, focus="her_mark", fstop=4.5),
-    "candle": dict(loc=(0.36, -0.13, 0.925), aim=(0.155, 0.25, 0.895), lens=70, focus="her_candle", fstop=3.2),
+    "candle": dict(loc=(0.178, -0.165, 0.900), aim=(0.122, 0.262, 0.902), lens=60, focus="her_candle", fstop=3.2),
 }
 EXPOSURE = 0.0
 FLAMES = {}
+GROUPS = [("candle_her", "her_candle"), ("candle", "candles"), ("lamp", "lamp"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
 
 
 def light():
@@ -111,7 +114,7 @@ def steam(x, y, z, seed, size=0.16, strength=0.10):
     k.subdiv(o)
 
 
-def place_setting(at, turn, on, hers=False, seed=1, glass=True, wine=0.0):
+def place_setting(at, turn, on, hers=False, seed=1, glass=(0.148, 0.150), wine=0.0):
     """A clean place as somebody sits at it: plate, fork left, knife and spoon right, glass at the knife's tip. Hers has the good napkin on
     the plate and lies as straight as a hand can lay it; the others were put down quickly. `turn`: the way the sitter looks (0 = +y)."""
     rng = np.random.default_rng(seed)
@@ -136,7 +139,7 @@ def place_setting(at, turn, on, hers=False, seed=1, glass=True, wine=0.0):
     x, y = q(0.181 + j(0.004), -0.012 + j(0.006))
     ware.spoon(n + "_spoon", x, y, on(x, y) + 0.0008, turn - 1.0 + j(3.5))
     if glass:
-        x, y = q(0.148 + j(0.006), 0.150 + j(0.006))
+        x, y = q(glass[0] + j(0.006), glass[1] + j(0.006))
         ware.stem_glass(n + "_glass", x, y, on(x, y) + 0.0006, wine)
     return z
 
@@ -146,77 +149,72 @@ def table_things(on, flat):
     o = lambda x, y, up=0.0006: on(x, y) + up
     place_setting(HER, 180, on, hers=True, seed=5)
     k.empty("her_mark", (HER[0], 0.72, 0.80))
-    place_setting((-0.345, -0.325), 0, on, seed=1, wine=0.30)
-    place_setting((0.455, -0.325), 0, on, seed=2)
-    place_setting((-0.590, -0.055), -90, on, seed=3)
-    place_setting((0.685, -0.035), 90, on, seed=4, glass=False)
-    ware.tumbler("p4_glass", 0.545, 0.115, o(0.545, 0.115), 0.62)
+    place_setting((-0.285, -0.320), 0, on, seed=1, glass=(0.050, 0.168), wine=0.30)
+    place_setting((-0.585, -0.030), -90, on, seed=3)
+    place_setting((0.690, -0.055), 90, on, seed=4, glass=None)
+    ware.tumbler("p4_glass", 0.582, -0.238, o(0.582, -0.238), 0.62)
     # light
-    z = o(-0.415, 0.065)
-    FLAMES["a"] = ware.candle("candle_a", -0.415, 0.065, ware.stick("stick_a", -0.415, 0.065, z, 0.150), h=0.165, seed=11, watts=1.5, size=1.0, lean=(0.05, -0.03))
-    z = o(0.655, 0.255)
-    FLAMES["b"] = ware.candle("candle_b", 0.655, 0.255, ware.stick("stick_b", 0.655, 0.255, z, 0.128), h=0.105, seed=12, watts=1.4, size=0.95, lean=(-0.06, 0.02))
+    z = o(-0.400, 0.075)
+    FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=1.5, size=1.0, lean=(0.05, -0.03))
+    z = o(0.590, 0.288)
+    FLAMES["b"] = ware.candle("candle_b", 0.590, 0.288, ware.stick("stick_b", 0.590, 0.288, z, 0.128), h=0.105, seed=12, watts=1.4, size=0.95, lean=(-0.06, 0.02))
     z = o(0.158, 0.262)
     FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=1.6, size=1.05, lean=(0.03, -0.05))
     k.empty("her_candle", FLAMES["her"])
     # the hot dish, under its cloth
-    x, y = 0.385, 0.000
+    x, y = 0.402, 0.118
     z = o(x, y)
-    ware.bowl("warm_bowl", x, y, z, 0.140, 0.072)
-    soft.covered("cover", x, y, z)
+    ware.bowl("warm_bowl", x, y, z, 0.122, 0.068)
+    soft.covered("cover", x, y, z, r=0.122, h=0.068, heap=0.032)
     for i in range(2):
         steam(x - 0.03 + 0.05 * i, y + 0.02 * i, z + 0.112, 11 + i, 0.11, 0.075)
     # the sweet loaf on its board, two slices cut so that the swirl shows
-    z = o(-0.205, -0.140)
-    k.block("loaf_board", (0.335, 0.158, 0.017), (-0.205, -0.140, z + 0.0085), M["board"], 0.006, rot=(0, 0, math.radians(5)))
-    h = k.empty("loaf_at", (-0.172, -0.112, z + 0.0172), 100)
-    food.sweet_loaf("sweet_loaf", h, 0.190)
-    h = k.empty("loaf_slice_a", (-0.050, -0.176, z + 0.0178), 101)
-    h.rotation_euler = (math.radians(-79), 0, math.radians(108))
+    x, y = 0.412, -0.262
+    z = o(x, y)
+    k.block("loaf_board", (0.290, 0.172, 0.017), (x, y, z + 0.0085), M["board"], 0.006, rot=(0, 0, math.radians(14)))
+    h = k.empty("loaf_at", (x + 0.030, y + 0.036, z + 0.0172), 33)
+    food.sweet_loaf("sweet_loaf", h, 0.165)
+    h = k.empty("loaf_slice_a", (x - 0.090, y - 0.030, z + 0.0178), 101)
+    h.rotation_euler = (math.radians(-79), 0, math.radians(30))
     food.slice_("slice_a", sh.loaf_outline(140), 0.016, 0.15, 0.14, "sweet cut", "sweet crust", h, seed=3)
-    # the house loaf and its first two slices, where the two at the front can both reach
-    z = o(0.060, -0.305)
-    k.block("bread_board", (0.330, 0.190, 0.019), (0.060, -0.305, z + 0.0095), M["board"], 0.007, rot=(0, 0, math.radians(-4)))
-    h = k.empty("bread_at", (0.010, -0.275, z + 0.019), 62)
+    # the end of the house loaf, standing on its cut face to stay fresh
+    x, y = -0.610, 0.262
+    h = k.empty("bread_at", (x, y, o(x, y)), 62)
     food.bread_half("bread", h)
-    for i, (x, y, yaw, lie, t) in enumerate(((0.116, -0.318, 70, -74, 0.014), (0.150, -0.322, 64, -66, 0.013))):
-        h = k.empty(f"bread_slice_at{i}", (x, y, z + 0.0195), yaw)
-        h.rotation_euler = (math.radians(lie), 0, math.radians(yaw + 90))
-        food.slice_(f"bread_slice{i}", sh.bread_outline(132) * 0.97, t, 0.26, 0.13, "bread cut", "crust", h, seed=6 + i)
-    ware.knife("bread_knife", 0.050, -0.413, o(0.05, -0.413), -84)
     # oranges in a country bowl, walnuts in a small one
     z = o(-0.435, 0.245)
     ware.bowl("orange_bowl", -0.435, 0.245, z, 0.120, 0.046, turn=40)
     for i, (x, y, zz, r) in enumerate(((-0.046, -0.022, 0.046, 0.0365), (0.036, -0.036, 0.047, 0.0385), (0.030, 0.044, 0.046, 0.0360), (-0.040, 0.050, 0.046, 0.0375), (-0.003, 0.006, 0.101, 0.0370))):
         food.orange(f"orange_{i}" if i < 4 else "orange_top", (-0.435 + x, 0.245 + y, z + zz), r, tuple(np.random.default_rng(i).uniform(-1.2, 1.2, 3)), seed=i)
-    z = o(0.105, -0.040)
-    ware.bowl("nut_bowl", 0.105, -0.040, z, 0.072, 0.040, turn=80)
-    food.walnuts([(0.105 + 0.040 * math.cos(a), -0.040 + 0.040 * math.sin(a), z + 0.030) for a in np.linspace(0, 5.4, 6)] + [(0.105, -0.041, z + 0.028), (0.090, -0.035, z + 0.052), (0.122, -0.049, z + 0.053)])
+    x, y = 0.128, -0.022
+    z = o(x, y)
+    ware.bowl("nut_bowl", x, y, z, 0.072, 0.040, turn=80)
+    food.walnuts([(x + 0.040 * math.cos(a), y + 0.040 * math.sin(a), z + 0.030) for a in np.linspace(0, 5.4, 6)] + [(x, y - 0.001, z + 0.028), (x - 0.015, y + 0.005, z + 0.052), (x + 0.017, y - 0.009, z + 0.053)])
     # waiting: a few shells and a pair of glasses at the near place, half an orange at the end
-    x, y = -0.530, -0.300
+    x, y = -0.475, -0.300
     ware.spectacles("reading_glasses", x, y - 0.010, o(x, y) + 0.0006, 24)
     rng = np.random.default_rng(8)
-    for i, (x, y, kn) in enumerate(((-0.180, -0.255, False), (-0.158, -0.272, False), (-0.190, -0.283, True), (-0.545, -0.395, False), (-0.520, -0.408, False))):
+    for i, (x, y, kn) in enumerate(((-0.090, -0.205, False), (-0.068, -0.222, False), (-0.100, -0.233, True), (-0.490, -0.395, False), (-0.465, -0.408, False))):
         food.half_shell(f"shell_{i}", (x, y, o(x, y) + 0.0148), (rng.normal(math.pi / 2, 0.2), 0, rng.uniform(0, 6.28)), seed=1 + i % 3, kernel=kn)
-    food.walnuts([(-0.505, -0.380, o(-0.505, -0.38) + 0.0165), (0.262, -0.120, o(0.262, -0.12) + 0.0165)], seed=9)
+    food.walnuts([(-0.450, -0.380, o(-0.450, -0.38) + 0.0165), (-0.045, -0.262, o(-0.045, -0.262) + 0.0165)], seed=9)
     for i in range(3):
-        food.segment(f"segment_{i}", (0.520 + 0.017 * i, -0.135 + 0.010 * i, o(0.52, -0.13) + 0.0125), (math.pi / 2 - 0.1, 0.25 * i, 0.5 + 0.4 * i))
-    for i, (x, y, rot, s) in enumerate(((0.590, -0.185, (0.2, 0.1, 0.4), 1.0), (0.560, -0.205, (2.9, 0.1, 1.4), 0.8))):
+        food.segment(f"segment_{i}", (0.520 + 0.017 * i, -0.085 + 0.010 * i, o(0.52, -0.08) + 0.0125), (math.pi / 2 - 0.1, 0.25 * i, 0.5 + 0.4 * i))
+    for i, (x, y, rot, s) in enumerate(((0.545, -0.125, (0.2, 0.1, 0.4), 1.0), (0.505, -0.128, (2.9, 0.1, 1.4), 0.8))):
         food.peel_piece(f"peel_{i}", (x, y, o(x, y) + (0.0 if abs(rot[0]) < 1 else 0.012)), rot, s, seed=i + 2, curl=0.9)
-    ware.bottle("wine_bottle", -0.655, 0.255, o(-0.655, 0.255), 0.62)
+    ware.bottle("wine_bottle", 0.742, 0.288, o(0.742, 0.288), 0.62)
     c = k.mesh("cork", *k.lathe_geo([(0.0, -0.019), (0.0095, -0.019), (0.0108, -0.017), (0.0112, 0.014), (0.0102, 0.0185), (0.0, 0.019)], 24), M["cork"])
-    c.location, c.rotation_euler = (-0.590, 0.330, o(-0.59, 0.33) + 0.0110), (math.pi / 2, 0, 0.7)
-    food.crumbs([(0.060, -0.395, o(0.06, -0.395), 0.07, 46), (0.10, -0.31, o(0.06, -0.305) + 0.019, 0.07, 90), (-0.05, -0.24, o(-0.05, -0.24), 0.05, 16)])
-    food.crumbs([(-0.10, -0.175, o(-0.205, -0.14) + 0.0172, 0.045, 90), (-0.02, -0.215, o(-0.02, -0.215), 0.04, 14)], seed=12, m="crumb dark")
+    c.location, c.rotation_euler = (0.668, 0.205, o(0.668, 0.205) + 0.0110), (math.pi / 2, 0, 0.7)
+    food.crumbs([(-0.520, 0.190, o(-0.52, 0.19), 0.05, 30)])
+    food.crumbs([(0.340, -0.290, o(0.412, -0.262) + 0.0172, 0.045, 90), (0.235, -0.320, o(0.235, -0.32), 0.04, 14)], seed=12, m="crumb dark")
 
 
 def chairs():
     hers = ware.chair("chair_her", (HER[0], 0.640), 180)
     soft.cushion(hers)
-    at = {"nl": ((-0.43, -0.900), 14), "nr": ((0.60, -1.000), -24), "l": ((-1.090, -0.130), -78), "r": ((1.215, 0.030), 101)}
+    at = {"nl": ((-0.325, -0.900), 10), "l": ((-1.090, -0.090), -80), "r": ((1.215, 0.030), 101)}
     for n, (p, t) in at.items():
         ware.chair("chair_" + n, p, t)
-    p, t = at["nr"]
+    p, t = at["r"]
     o, P, nu, nv = soft.over_chair("shawl", p, t, 0.62, 1.05, "shawl", slip=0.04, front=0.38, seed=3, step=0.015, skew=0.10, mass=0.45, bend=1.2, t=0.0042)
     soft.fringe(P, nu, nv, "shawl")
     p, t = at["l"]
@@ -232,6 +230,12 @@ def finish():
     c.transparent_max_bounces, c.max_bounces, c.transmission_bounces = 24, 12, 12
     c.diffuse_bounces, c.glossy_bounces = 4, 4
     k.glow_round_lights()
+
+
+def by_lamp():
+    """Every lamp a light group: the candles, hers, the lamp behind us, the window; `small` is the fir's bulbs and the stove's embers."""
+    layers.group_all(GROUPS, "small")
+    layers.install(CAMERAS, None, EXPOSURE)
 
 
 def build(cast=True):
@@ -255,7 +259,7 @@ def build(cast=True):
         here["cupboard"] = soft.cupboard()
         soft.lamp(-1.52, -2.06, here["cupboard"])
     for f in (room.shell, room.window, room.curtain, room.yard, dusk, room.stove, room.wall_rug, room.doorway, lambda: soft.draught_roll(room.Y1 + 0.115, room.WIN["z0"] + 0.004), lambda: soft.cactus(-1.08, room.Y1 + 0.060, room.WIN["z0"] + 0.004),
-              ware.table, cloth_and_things, chairs, far_side, near_side, light, finish):
+              ware.table, cloth_and_things, chairs, far_side, near_side, light, finish, by_lamp):
         try:
             f()
         except Exception:                                          # a preview with one thing missing says more than none; a final must show no BROKEN line

@@ -3,12 +3,15 @@ unseen television, and the writer that turns draw(t) into a clip. Linear HDR in,
 import math
 import os
 import subprocess
+import sys
+import time
 from pathlib import Path
 import cv2
 import numba as nb
 import numpy as np
 
 FPS = 24
+START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))      # a clip stops (exit 3) after so many seconds and goes on in the next turn: gfx/long.sh
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
@@ -39,11 +42,12 @@ def bloom(a, amount, knee=.7, radii=(3, 11, 38, 120)):
 _g = {}
 
 
-def finish(a, frame=0, ev=0.0, sat=1.10, lift=.018, glow=.10, vig=.26, grain=.013):
-    """Light to print. `frame` seeds the grain."""
+def finish(a, frame=0, ev=0.0, sat=1.10, lift=.018, glow=.10, vig=.26, grain=.013, con=0.0):
+    """Light to print. `frame` seeds the grain; `con` steepens the middle of the curve (papers lighter, shade deeper)."""
     a = np.ascontiguousarray(np.maximum(a, 0), np.float32); a = bloom(a * 2.0 ** ev, glow) if glow else a * 2.0 ** ev; o = _agx(a, 1.0, sat, lift); h, w = o.shape[:2]
     if (h, w) not in _g:
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = ((xx / w - .5) ** 2 * 1.15 + (yy / h - .5) ** 2) * 2; _g[h, w] = (1 - vig * d ** 1.15)[..., None]
+    if con: o += con * (o - .40) * np.clip(4 * o * (1 - o), 0, 1)
     o *= _g[h, w]
     if grain:
         r = np.random.default_rng(frame * 7919 + 3); g = r.standard_normal((h, w), np.float32); g = .6 * g + .9 * cv2.GaussianBlur(g, (0, 0), .9 * h / 1080 + .25); l = o.mean(-1); o += (g * grain * (.35 + 1.3 * np.clip(l * (1 - l) * 4, 0, 1)) * .8)[..., None]
@@ -77,6 +81,7 @@ def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12):
     for a in range(0, n, part):
         f = tmp / f"p{a:05d}.mp4"; names.append(f)
         if f.exists(): continue
+        if time.time() - START > BUDGET: print(f"{path.stem}: gives the machine back after {time.time() - START:.0f} s", flush=True); sys.exit(3)
         p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", *enc, "-threads", "2", str(f) + ".tmp.mp4"], stdin=subprocess.PIPE)
         for i in range(a, min(a + part, n)): p.stdin.write(draw(t0 + i / FPS, w, h, i).tobytes())
         p.stdin.close(); assert p.wait() == 0; os.replace(str(f) + ".tmp.mp4", f); print(f"{path.stem} {min(a + part, n)}/{n}", flush=True)

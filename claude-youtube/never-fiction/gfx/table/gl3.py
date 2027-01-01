@@ -56,9 +56,9 @@ vec3 env(vec3 r){                                                     // what a 
   return c; }
 void main(){
   vec3 V=normalize(eye-P), n=normalize(N); if(dot(n,V)<0.) n=-n; vec3 al=base; float R=rough, F0=spec, mt=metal; vec3 em=vec3(0.);
-  if(kind==1){ vec4 t=texture(tex,UV,-.6); if(hasalpha==1 && t.a<.02+.96*fract(ign(gl_FragCoord.xy)+seed)) discard; al=t.rgb; float l=dot(al,vec3(.33)); R=mix(.50,rough,smoothstep(.02,.4,l)); F0=.035;
+  if(kind==1){ vec4 t=texture(tex,UV,-.6); if(hasalpha==1 && t.a<.02+.96*fract(ign(gl_FragCoord.xy)+seed)) discard; al=t.rgb; float l=dot(al,vec3(.33)); R=mix(.62,rough,smoothstep(.02,.4,l)); F0=mix(.006,.030,smoothstep(.02,.4,l));
     vec2 b=texture(tooth,UV*size/11.).rg-.5; n=normalize(n+(T*b.x+B*b.y)*.34*step(.2,l)); }
-  else if(kind==2){ vec4 t=texture(tex,UV,-.5); al=t.rgb*base; R=t.a; vec3 q=texture(tex2,UV,-.3).rgb*2.-1.; n=normalize(T*q.x+B*q.y+n*max(q.z,.2)); F0=.036; }
+  else if(kind==2){ vec4 t=texture(tex,UV,-.5); al=t.rgb*base; R=t.a; vec3 q=texture(tex2,UV,.9).rgb*2.-1.; n=normalize(T*q.x+B*q.y+n*max(q.z,.75)); R=max(R,.50); F0=.030; }
   else if(kind==5){ em=texture(tex,UV).rgb*glow; al=vec3(.003); }
   else if(kind==3){ vec2 b=texture(tooth,UV*size+P.xz*40.).rg-.5; R=clamp(R+b.x*.10,.05,1.); }
   float a=max(R*R,.0025); vec3 c=vec3(0.), sp=vec3(0.);
@@ -68,8 +68,8 @@ void main(){
   nl=dot(n,Dd); if(nl>0.) c+=Dc*nl*2.*shadow(Dm,Ds,.0016);
   vec3 r=reflect(-V,n); float nv=max(dot(n,V),0.), fr=F0+(1.-F0)*pow(1.-nv,5.);
   if(kind==4){ vec3 e=env(r); float k=min(1.,(.04+.96*pow(1.-nv,5.))*1.7); o=vec4(e*k,k); return; }   // glass: the mirror over what lies behind
-  vec3 dif=al*c*(1.-mt)/PI, s=sp/PI*mix(vec3(1.),al/max(F0,.02),mt);
-  s+=env(r)*mix(vec3(fr),al*mix(1.,1.3,fr),mt)*(1.-smoothstep(.25,.75,R))*(mt>.5?1.:1.);
+  if(kind==2) sp=min(sp,.05+.35*c); vec3 dif=al*c*(1.-mt)/PI, s=sp/PI*mix(vec3(1.),al/max(F0,.02),mt);
+  s+=env(r)*mix(vec3(fr),al*mix(1.,1.3,fr),mt)*(1.-smoothstep(.22,.45,R));
   o=vec4(dif+s+em,1.); }"""
 
 
@@ -102,7 +102,7 @@ def ortho(s, n, f): return np.array([[1 / s, 0, 0, 0], [0, 1 / s, 0, 0], [0, 0, 
 
 class Window:
     """The same as evidence_table.window: a patch drawn on the table (mm) and the direction its light comes from. power() in the stage's watts."""
-    def __init__(s, at, along, up, cols, rows, azim, elev, bar=3.4, dist=.45, far=2.4, src=.022):
+    def __init__(s, at, along, up, cols, rows, azim, elev, bar=3.4, dist=.45, far=2.4, src=.012):
         a, e = math.radians(azim), math.radians(elev); s.d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)]); s.A, U, V = (np.array(q, float) * MM for q in (at, along, up)); s.mid = np.append(s.A + U / 2 + V / 2, 0.0)
         s.S, s.c, s.src = s.mid + s.d * far, s.mid + s.d * dist, src; s.I = np.linalg.inv(np.stack([U, V], 1)); s.G = (cols, rows, bar * MM / np.linalg.norm(U) / 2, bar * MM / np.linalg.norm(V) / 2)
         q = -s.d; s.r, s.u = side(q); s.size = max(np.linalg.norm(U), np.linalg.norm(V)) * .75 + .04; h = math.radians(12); s.k = math.tan(h) / (math.tan(h) - h) / (math.pi * far * far)
@@ -133,7 +133,7 @@ class Table:
 
     def draw(s, scene, t, n=32, shutter=.5, seed=0):
         """scene(t) -> dict (see shots.py). Returns linear light, h x w x 3."""
-        c, w, h = s.c, s.w, s.h; total = np.zeros((h, w, 3), np.float64); s.sum.use(); s.sum.clear(0, 0, 0, 0, 1.0); first = True; acc = None
+        c, w, h = s.c, s.w, s.h; s.sum.use(); s.sum.clear(0, 0, 0, 0, 1.0)
         if not hasattr(s, "one"): s.one = c.framebuffer([c.texture((w, h), 4, dtype="f2")], c.depth_renderbuffer((w, h))); s.add = c.program(vertex_shader="#version 450\nout vec2 uv;void main(){uv=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(uv*2.-1.,0.,1.);}", fragment_shader="#version 450\nin vec2 uv;out vec4 o;uniform sampler2D a;uniform float k,lim;void main(){vec4 q=texture(a,uv);float m=max(q.r,max(q.g,q.b));o=q*k*min(1.,lim/max(m,1e-6));}"); s.vq = c.vertex_array(s.add, [])
         for i in range(n):
             k = i + 1 + seed * n; H = lambda b: halton(k, b); g = scene(t + ((i + .5) / n - .5) * shutter / F.FPS); s.moment(g, H, (i * .61803398875) % 1.0, i, n)
@@ -149,7 +149,7 @@ class Table:
             a, b = (H(5), H(7)) if nm == "G" else (H(7), (H(5) + .37) % 1.0); Sj = W.S + W.r * (a - .5) * W.src + W.u * (b - .5) * W.src; col = np.asarray(col, float); col = col[int(a * 4) + 4 * int(b * 2)] if col.ndim == 2 else col; S[nm] = ortho(W.size, -.25, .25) @ view(W.mid, unit(W.mid - Sj)); ws.append((W, Sj, col * W.k, nm))
         V = g.get("screen") or dict(at=(0, 0, 1), to=(0, 0, 0), size=(.1, .1), spread=150, power=0.0, parts=np.zeros((8, 3))); f = unit(np.array(V["to"]) - V["at"]); r, u = side(f); a, b = H(11), H(13); q = int(a * 4) + 4 * int(b * 2); tu, tv = -r * V["size"][0], u * V["size"][1]; Tj = np.array(V["at"], float) + tu * (a - .5) + tv * (b - .5); S["T"] = persp(1 / math.tan(math.radians(50)), 1, .02, 1.2) @ view(Tj, unit(np.array(V["to"]) - Tj))
         z = .06 + .94 * H(17); a = 6.2831853 * ((H(19) + i / n) % 1.0); D = np.array([math.cos(a) * math.sqrt(1 - z * z), math.sin(a) * math.sqrt(1 - z * z), z]); S["D"] = ortho(.30, -.35, .35) @ view(np.array(g.get("mid", (.02, .01, 0.0))), -D)
-        put = lambda q, k, v: q[k].write(np.asarray(v, "f4").T.tobytes() if np.ndim(v) == 2 else np.asarray(v, "f4").tobytes()) if k in q else None
+        put = lambda q, k, v: q[k].write(np.asarray(v, "f4").T.tobytes() if np.shape(v) in ((4, 4), (3, 3), (2, 2)) else np.asarray(v, "f4").tobytes()) if k in q else None
         items = g["items"]; c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND | moderngl.CULL_FACE)
         for k, m in S.items():                                                                                       # shadows from exactly this moment's lights
             if k == "T" and V["power"] <= 0: continue
@@ -160,7 +160,7 @@ class Table:
                 put(s.ps, "M", it["M"]); s.ps["hasalpha"] = int(mt.get("alpha", 0))
                 if mt.get("alpha"): s.pic(mt["tex"]).use(0); s.ps["tex"] = 0
                 s.mesh[it["mesh"]][1].render()
-        C = g["cam"]; eye, at = np.array(C["eye"], float), np.array(C["at"], float); f = unit(at - eye); r, u = side(f); r, u = r * math.cos(C.get("roll", 0)) + u * math.sin(C.get("roll", 0)), u * math.cos(C.get("roll", 0)) - r * math.sin(C.get("roll", 0)); lens = C["mm"] / 18.0 * 16 / 9 * .5 * 2 / 2; lens = C["mm"] / 36.0 * 2 * s.w / s.h
+        C = g["cam"]; eye, at = np.array(C["eye"], float), np.array(C["at"], float); f = unit(at - eye); r, u = side(f); r, u = r * math.cos(C.get("roll", 0)) + u * math.sin(C.get("roll", 0)), u * math.cos(C.get("roll", 0)) - r * math.sin(C.get("roll", 0)); lens = C["mm"] / 36.0 * 2 * s.w / s.h
         ax, ay = disc(H(23), (H(29) + i * .618) % 1.0, C["mm"] / 2000 / C["fstop"]); fd = C.get("focus") or float(np.linalg.norm(at - eye)); e = eye + r * ax + u * ay; m = np.eye(4); m[0, :3], m[1, :3], m[2, :3] = r, u, -f; m[:3, 3] = -m[:3, :3] @ e
         jx, jy = (H(31) - .5) * 2 / s.w, (H(37) - .5) * 2 / s.h; VP = persp(lens, s.w / s.h, .02, 4.0, -(lens / (s.w / s.h) * ax / fd) - jx, -(lens * ay / fd) - jy) @ m
         put(p, "VP", VP); put(p, "eye", e); put(p, "seed", seed); put(p, "Lp", Lp); put(p, "Ld", unit(np.array(L["to"]) - L["at"])); put(p, "Lc", np.array(L["rgb"]) * L["power"]); ca = math.cos(math.radians(L["deg"] / 2)); put(p, "Lk", (ca, ca + (1 - ca) * L.get("blend", 1.0))); put(p, "Lr", L["radius"]); put(p, "Ls", S["L"])

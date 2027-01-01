@@ -30,8 +30,8 @@ def emulsion(name, base, seed=0.0, marks=True):
     c = k.mix(nt, k.ramp(nt, k.nz(nt, p, 1.7, 2, offset=(seed, 5, 1)), 0.60, 0.612, 0.0, 0.30), c, tuple(min(0.8, q * 1.18) for q in base))
     c = k.mix(nt, k.ramp(nt, mid, 0.52, 0.72, 0.0, 0.30), c, tuple(q * 0.66 for q in base))
     if marks:
-        rub = k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, z, 0.86)), 0.13, 0.02), k.ramp(nt, k.nz(nt, p, 15.0, 4, 0.65, stretch=(1, 1, 0.3)), 0.52, 0.68, 0.0, 0.55))
-        c = k.mix(nt, rub, c, (0.150, 0.110, 0.075))
+        rub = k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, z, 0.84)), 0.16, 0.03, soft=True), k.ramp(nt, k.nz(nt, p, 2.6, 3, 0.5), 0.46, 0.70, 0.0, 0.16, soft=True))
+        c = k.mix(nt, rub, c, tuple(q * 0.72 for q in base))       # a hand's height where chair backs touch: a soft greyness, no strokes
         c = k.mix(nt, k.mul(nt, k.ramp(nt, z, 0.40, 0.0), k.ramp(nt, mid, 0.40, 0.62, 0.15, 0.55)), c, (0.170, 0.135, 0.095))
     k.put(nt, c, b.inputs["Base Color"])
     k.put(nt, k.ramp(nt, mid, 0.3, 0.7, 0.55, 0.74), b.inputs["Roughness"])
@@ -133,34 +133,43 @@ def plastic(name, rgb, rough=0.35, dirt=0.6, orange=0.0):
 
 
 def wet_pane():
-    """The window in a kitchen in December: clear in the middle, misted toward its foot and corners, runs and beads of water in the mist."""
+    """The window of a warm kitchen on a mild wet night: clear above, the lower third under soft mist that blurs the road and its lamps, beads
+    and runs of water in it that turn the street upside down (the picture `wet_glass`, painted in this lane)."""
     m = bpy.data.materials.new("kitchen pane")
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
-    o = k.obj(nt)
-    x, _, z = k.xyz(nt, o)
-    tr, gl, df, a, c = (k.node(nt, s) for s in ("ShaderNodeBsdfTransparent", "ShaderNodeBsdfGlossy", "ShaderNodeBsdfTranslucent", "ShaderNodeMixShader", "ShaderNodeMixShader"))
+    N = lambda s: k.node(nt, s)
+    pic, _ = k.image(nt, "wet_glass", k.uvs(nt), data=True, extend="EXTEND")
+    mist, high, on = k.xyz(nt, pic)
+
+    def mixed(f, a, b):
+        s = N("ShaderNodeMixShader")
+        k.put(nt, f, s.inputs[0])
+        nt.links.new(a.outputs[0], s.inputs[1])
+        nt.links.new(b.outputs[0], s.inputs[2])
+        return s
+    tr, gl, fr = N("ShaderNodeBsdfTransparent"), N("ShaderNodeBsdfGlossy"), N("ShaderNodeFresnel")
     tr.inputs[0].default_value = (0.90, 0.93, 0.94, 1)
-    gl.inputs["Roughness"].default_value = 0.015
-    df.inputs[0].default_value = (0.62, 0.70, 0.82, 1)
-    fr = k.node(nt, "ShaderNodeFresnel")
+    gl.inputs["Roughness"].default_value = 0.012
     fr.inputs["IOR"].default_value = 1.5
-    n = k.nz(nt, o, 5.0, 5, 0.62)
-    runs = k.ramp(nt, k.nz(nt, o, 1.0, 2, 0.6, stretch=(85.0, 1.0, 3.0)), 0.60, 0.66)
-    mist = k.ramp(nt, k.add(nt, z, k.add(nt, k.mul(nt, k.sub(nt, n, 0.5), 0.40), k.mul(nt, k.math_(nt, "POWER", k.math_(nt, "ABSOLUTE", x), 2.0), -0.35))), -0.17, -0.40, 0.0, 0.62, soft=True)
-    mist = k.mul(nt, mist, k.sub(nt, 1.0, k.mul(nt, runs, 0.85)))
-    bead = k.ramp(nt, k.cells(nt, k.moved(nt, o, scale=(1, 1, 0.8)), 150.0), 0.24, 0.14)
-    bead = k.mul(nt, bead, k.ramp(nt, k.add(nt, n, k.mul(nt, z, -0.9)), 0.52, 0.70))
-    k.put(nt, k.add(nt, k.mul(nt, fr.outputs[0], 1.5), k.mul(nt, bead, 0.35)), a.inputs[0])
-    nt.links.new(tr.outputs[0], a.inputs[1])
-    nt.links.new(gl.outputs[0], a.inputs[2])
-    nm = k.bump(nt, None, k.add(nt, bead, k.mul(nt, k.nz(nt, o, 3.0, 2), 0.4)), 0.5, 0.002)
-    nt.links.new(nm, gl.inputs["Normal"])
-    k.put(nt, mist, c.inputs[0])
-    nt.links.new(a.outputs[0], c.inputs[1])
-    nt.links.new(df.outputs[0], c.inputs[2])
-    nt.links.new(c.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    nt.links.new(k.bump(nt, None, k.nz(nt, k.obj(nt), 3.0, 2), 0.2, 0.002), gl.inputs["Normal"])
+    clear = mixed(k.mul(nt, fr.outputs[0], 1.5), tr, gl)           # two sheets of glass: each light stands in them twice
+    fog, white, back = N("ShaderNodeBsdfRefraction"), N("ShaderNodeBsdfTranslucent"), N("ShaderNodeBsdfDiffuse")
+    fog.inputs["Color"].default_value = (0.90, 0.93, 0.95, 1)
+    fog.inputs["Roughness"].default_value, fog.inputs["IOR"].default_value = 0.56, 1.45
+    white.inputs[0].default_value = back.inputs[0].default_value = (0.66, 0.72, 0.78, 1)
+    misty = mixed(0.30, fog, mixed(0.45, white, back))
+    lens, shine, f2 = N("ShaderNodeBsdfRefraction"), N("ShaderNodeBsdfGlossy"), N("ShaderNodeFresnel")
+    nm = k.bump(nt, None, high, 1.0, 0.0030)
+    lens.inputs["Color"].default_value = (0.96, 0.98, 0.99, 1)
+    lens.inputs["Roughness"].default_value, lens.inputs["IOR"].default_value = 0.0, 1.33
+    shine.inputs["Roughness"].default_value, f2.inputs["IOR"].default_value = 0.02, 1.33
+    for q in (lens, shine, f2):
+        nt.links.new(nm, q.inputs["Normal"])
+    water = mixed(k.mul(nt, f2.outputs[0], 1.3), lens, shine)
+    last = mixed(on, mixed(k.mul(nt, mist, 0.86), clear, misty), water)
+    nt.links.new(last.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
 
@@ -179,6 +188,53 @@ def brick():
     return m
 
 
+def front_brick():
+    """The brick we stand in front of: every brick its own red, soot under the sills, pale salts low down, mortar raked back."""
+    m, nt, b = k.new("front brick")
+    p = k.world_pos(nt)
+    x, _, z = k.xyz(nt, p)
+    row = k.math_(nt, "FLOOR", k.math_(nt, "DIVIDE", z, 0.075))
+    u = k.add(nt, k.math_(nt, "DIVIDE", x, 0.225), k.mul(nt, k.math_(nt, "FRACT", k.mul(nt, row, 0.5)), 1.0))
+    wn = k.node(nt, "ShaderNodeTexWhiteNoise", noise_dimensions="2D")
+    nt.links.new(k.vec(nt, k.math_(nt, "FLOOR", u), row), wn.inputs["Vector"])
+    fu, fv = k.math_(nt, "FRACT", u), k.math_(nt, "FRACT", k.math_(nt, "DIVIDE", z, 0.075))
+    fine, mid = k.nz(nt, p, 90.0, 4, 0.65), k.nz(nt, p, 2.2, 4, 0.6)
+    wob = k.mul(nt, k.sub(nt, k.nz(nt, p, 38.0, 3), 0.5), 0.045)
+    eu = k.math_(nt, "MINIMUM", fu, k.sub(nt, 1.0, fu))
+    ev = k.math_(nt, "MINIMUM", fv, k.sub(nt, 1.0, fv))
+    face = k.mul(nt, k.ramp(nt, k.add(nt, eu, k.mul(nt, wob, 0.35)), 0.018, 0.040, soft=True), k.ramp(nt, k.add(nt, ev, wob), 0.055, 0.115, soft=True))
+    own, hue = wn.outputs["Value"], k.xyz(nt, wn.outputs["Color"])
+    c = k.mix(nt, own, (0.235, 0.082, 0.046), (0.140, 0.052, 0.034))
+    c = k.mix(nt, k.ramp(nt, hue[1], 0.80, 0.84, 0.0, 0.8), c, (0.070, 0.036, 0.034))
+    c = k.shade(nt, c, k.ramp(nt, fine, 0.3, 0.7, 0.72, 1.16))
+    c = k.mix(nt, face, k.shade(nt, (0.190, 0.168, 0.138), k.ramp(nt, fine, 0.3, 0.7, 0.7, 1.1)), c)
+    c = k.mix(nt, k.ramp(nt, mid, 0.44, 0.72, 0.0, 0.55), c, (0.046, 0.028, 0.024))
+    c = k.mix(nt, k.mul(nt, k.ramp(nt, z, 0.55, -0.20), k.ramp(nt, k.nz(nt, p, 6.0, 4, 0.7), 0.50, 0.66, 0.0, 0.35)), c, (0.330, 0.310, 0.280))
+    k.put(nt, c, b.inputs["Base Color"])
+    k.put(nt, k.ramp(nt, fine, 0.3, 0.7, 0.68, 0.90), b.inputs["Roughness"])
+    k.set_(b, spec=0.25)
+    k.bump(nt, b, k.add(nt, face, k.mul(nt, fine, 0.22)), 0.9, 0.0065)
+    return m
+
+
+def drawn(name, rgb, strength, seed=0.0):
+    """Curtains drawn over a lit room across the road: light comes through the folds, strongest in the middle, none at the hems."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    x, _, z = k.xyz(nt, k.gen(nt))
+    wx = k.xyz(nt, k.world_pos(nt))[0]
+    fold = k.nz(nt, k.vec(nt, k.mul(nt, wx, 9.0), k.mul(nt, z, 0.6), seed), 1.0, 3, 0.6)
+    body = k.mul(nt, k.ramp(nt, z, 0.0, 0.55, 0.35, 1.0, soft=True), k.ramp(nt, z, 1.0, 0.75, 0.45, 1.0, soft=True))
+    e = k.node(nt, "ShaderNodeEmission")
+    k.put(nt, k.mix(nt, fold, tuple(q * p for q, p in zip(rgb, (0.80, 0.58, 0.40))), rgb), e.inputs["Color"])
+    k.put(nt, k.mul(nt, k.mul(nt, body, k.ramp(nt, fold, 0.28, 0.72, 0.35, 1.15)), strength), e.inputs["Strength"])
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"
+    return m
+
+
 def tarmac():
     """The road after rain: black, with water lying where the surface dips, so that every light stands in it twice."""
     m, nt, b = k.new("wet road")
@@ -193,6 +249,7 @@ def tarmac():
 
 
 def materials():
+    k.textures(["wet_glass"])
     M.update({
         "emulsion": emulsion("primrose emulsion", (0.560, 0.450, 0.245)), "emulsion top": emulsion("ceiling emulsion", (0.560, 0.520, 0.420), 3.0, False),
         "laminate": laminate("teal laminate", (0.060, 0.165, 0.160)), "worktop": worktop(), "wall tile": wall_tile(), "vinyl": vinyl(),
@@ -201,10 +258,11 @@ def materials():
         "sink": ware.metal("sink steel", (0.500, 0.505, 0.500), 0.26, (0.300, 0.290, 0.270), 0.5), "chrome": ware.metal("chrome", (0.620, 0.620, 0.620), 0.09, (0.350, 0.340, 0.320), 0.25, False),
         "kitchen pane": wet_pane(), "brick": brick(), "road": tarmac(), "pavement": rr.iron("wet pavement", (0.075, 0.078, 0.082), 0.42), "slate": rr.iron("wet slate", (0.030, 0.034, 0.042), 0.38),
         "house paint": plastic("house paint", (0.420, 0.420, 0.400), 0.5), "door red": plastic("front door", (0.120, 0.016, 0.018), 0.3), "door green": plastic("front door 2", (0.016, 0.062, 0.050), 0.3),
-        "dark room": plastic("dark window", (0.008, 0.012, 0.020), 0.06, 0.0), "curtain lit": k.glow_mat("curtains lit", (1.0, 0.56, 0.22), 0.55), "curtain lit 2": k.glow_mat("curtains lit 2", (1.0, 0.68, 0.38), 0.30),
+        "dark room": plastic("dark window", (0.008, 0.012, 0.020), 0.06, 0.0), "curtain lit": drawn("curtains lit", (1.0, 0.56, 0.22), 0.75), "curtain lit 2": drawn("curtains lit 2", (1.0, 0.66, 0.34), 0.42, 4.0),
+        "front brick": front_brick(), "brass plain": ware.metal("letter plate", (0.560, 0.390, 0.170), 0.30, (0.260, 0.170, 0.070), 0.6), "concrete": rr.iron("concrete sill", (0.230, 0.220, 0.200), 0.85), "frosted": plastic("frosted fanlight", (0.060, 0.075, 0.095), 0.35, 0.3),
         "car": plastic("parked car", (0.022, 0.030, 0.042), 0.16, 0.2), "car 2": plastic("parked car 2", (0.085, 0.018, 0.020), 0.18, 0.2), "tyre": plastic("tyre", (0.010, 0.010, 0.011), 0.7, 0.0),
         "lamp head": k.glow_mat("street lamp", (0.66, 0.80, 1.0), 42.0)})
-    for q in ("pavement", "slate"):
+    for q in ("pavement", "slate", "concrete"):
         M[q].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.0
 
 
@@ -247,9 +305,9 @@ def window():
         k.span("k_sash_" + n, xx, (y - 0.052, y + 0.02), zz, M["upvc"], 0.006)
     k.span("k_handle_plate", (a + 0.008, a + 0.032), (y - 0.062, y - 0.050), (1.50, 1.60), M["upvc"], 0.004)
     k.sweep("k_handle", k.curve([(a + 0.020, y - 0.062, 1.55), (a + 0.020, y - 0.088, 1.55), (a + 0.020, y - 0.092, 1.535), (a + 0.020, y - 0.092, 1.43)], 6), k.rrect(0.016, 0.011, 0.004, 3), M["upvc"], up=(1, 0, 0))
-    for n, (p0, p1), (s0, s1) in (("big", (x0 + f, mid - f / 2), (z0 + f, z1 - f)), ("small", (a + q, b - q), (z0 + f + q, z1 - f - q))):
+    for n, (p0, p1), (s0, s1), (u0, u1) in (("big", (x0 + f, mid - f / 2), (z0 + f, z1 - f), (0.0, 1.0)), ("small", (a + q, b - q), (z0 + f + q, z1 - f - q), (0.65, 1.0))):
         h, v = (p1 - p0) / 2, (s1 - s0) / 2
-        g = k.mesh("k_pane_" + n, [(-h, 0, -v), (h, 0, -v), (h, 0, v), (-h, 0, v)], np.array([[0, 1, 2, 3]]), M["kitchen pane"], False)
+        g = k.mesh("k_pane_" + n, [(-h, 0, -v), (h, 0, -v), (h, 0, v), (-h, 0, v)], np.array([[0, 1, 2, 3]]), M["kitchen pane"], False, uv=[(u0, 0), (u1, 0), (u1, 2 * v / 0.86), (u0, 2 * v / 0.86)])
         g.location = ((p0 + p1) / 2, y, (s0 + s1) / 2)
         g.visible_shadow = False
         for zz, xx in (((s0, s0 + 0.006), (p0, p1)), ((s1 - 0.006, s1), (p0, p1))):
@@ -386,7 +444,7 @@ def street():
     k.tube("lamp_post", [(lx, ly, gz), (lx, ly, 1.2), (lx, ly, 1.25), (lx, ly, 4.75), (lx, ly - 0.25, 5.05), (lx, ly - 0.95, 5.12)], [0.075, 0.072, 0.050, 0.040, 0.034, 0.030], M["slate"], 14)
     k.span("lamp_box", (lx - 0.12, lx + 0.12), (ly - 1.45, ly - 0.85), (5.06, 5.15), M["slate"], 0.02)
     k.span("lamp_glass", (lx - 0.09, lx + 0.09), (ly - 1.40, ly - 0.92), (5.045, 5.06), M["lamp head"], 0)
-    li = k.light("street_lamp", "SPOT", (lx, ly - 1.15, 5.02), (0.62, 0.78, 1.0), 900.0, (lx - 0.3, ly - 2.2, 0.0), spot_size=2.45, spot_blend=0.7, shadow_soft_size=0.12)
+    li = k.light("street_lamp", "SPOT", (lx, ly - 1.15, 5.02), (0.62, 0.78, 1.0), 2400.0, (lx - 0.3, ly - 2.2, 0.0), spot_size=2.45, spot_blend=0.7, shadow_soft_size=0.12)
     for x, y, m, t in ((-2.9, Y1 + 8.05, "car", 0.0), (4.6, Y1 + 8.10, "car 2", 0.0), (-8.4, Y1 + 8.05, "car 2", 0.0)):
         car(x, y, gz, m)
     # sky
@@ -396,12 +454,89 @@ def street():
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     zz = k.xyz(nt, k.world_pos(nt))[2]
     e = k.node(nt, "ShaderNodeEmission")
-    k.put(nt, k.mix(nt, k.ramp(nt, zz, 4.0, 22.0), (0.030, 0.052, 0.105), (0.008, 0.018, 0.050)), e.inputs["Color"])
+    c = k.mix(nt, k.ramp(nt, zz, 3.0, 20.0), (0.270, 0.385, 0.640), (0.050, 0.125, 0.360))      # as it is at dusk; the night is this layer turned down
+    c = k.mix(nt, k.ramp(nt, zz, 8.5, 3.5, 0.0, 0.40, soft=True), c, (0.480, 0.330, 0.340))
+    c = k.mix(nt, k.ramp(nt, k.nz(nt, k.world_pos(nt), 0.11, 4, 0.55, stretch=(1, 1, 3.5)), 0.44, 0.68, 0.0, 0.5), c, (0.110, 0.165, 0.300))
+    k.put(nt, c, e.inputs["Color"])
+    k.light("sky_over_road", "AREA", (0.0, Y1 + 5.0, 13.0), (0.26, 0.47, 1.0), 2600.0, (0.0, Y1 + 8.0, 0.0), shape="RECTANGLE", size=30.0, size_y=9.0)
     nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     m.cycles.emission_sampling = "NONE"
     o = k.mesh("night_back", [(-40, 30, -2), (40, 30, -2), (40, 30, 26), (-40, 30, 26)], np.array([[3, 2, 1, 0]]), m, False)
     o.visible_diffuse = o.visible_shadow = False
     return li
+
+
+def facade():
+    """This house from the road: brick, the one lit window, a front door, a drainpipe, a bin, the low wall. Only for the camera outside."""
+    gz, yo, w = -0.28, Y1 + 0.285, WIN
+    L, H, x0 = 9.6, 5.9, -4.4
+    o = k.mesh("front_wall", *_holed(x0, x0 + L, gz, gz + H, [(w["x0"], w["x1"], w["z0"], w["z1"]), (1.34, 2.20, gz + 0.16, gz + 2.62), (w["x0"] - 0.02, w["x1"] + 0.10, 3.10, 4.25), (1.50, 2.30, 3.25, 4.25)], yo), M["front brick"], False)
+    o.visible_shadow = True
+    for (a, b, c, d), m in (((w["x0"], w["x1"], w["z0"], w["z1"]), "front brick"), ((1.34, 2.20, gz + 0.16, gz + 2.62), "house paint"), ((w["x0"] - 0.02, w["x1"] + 0.10, 3.10, 4.25), "front brick"), ((1.50, 2.30, 3.25, 4.25), "front brick")):
+        y1 = Y1 + 0.17
+        for n, V in (("l", [(a, yo, c), (a, y1, c), (a, y1, d), (a, yo, d)]), ("r", [(b, yo, d), (b, y1, d), (b, y1, c), (b, yo, c)]), ("t", [(a, yo, d), (a, y1, d), (b, y1, d), (b, yo, d)])):
+            k.mesh("front_reveal_" + n, V, np.array([[0, 1, 2, 3]]), M[m], False)
+        if c > 0:
+            k.span("front_sill", (a - 0.10, b + 0.10), (y1 - 0.02, yo + 0.055), (c - 0.085, c - 0.001), M["concrete"], 0.010)
+            k.span("front_lintel", (a - 0.14, b + 0.14), (yo - 0.02, yo + 0.006), (d, d + 0.215), M["concrete"], 0.006)
+    for a, b, c, d in ((w["x0"] - 0.02, w["x1"] + 0.10, 3.10, 4.25), (1.50, 2.30, 3.25, 4.25)):       # upstairs: dark, curtains drawn
+        y = Y1 + 0.175
+        k.span("up_glass", (a, b), (y - 0.01, y), (c, d), M["dark room"], 0)
+        for xx, zz in (((a, a + 0.06), (c, d)), ((b - 0.06, b), (c, d)), ((a, b), (c, c + 0.06)), ((a, b), (d - 0.06, d)), (((a + b) / 2 - 0.03, (a + b) / 2 + 0.03), (c, d))):
+            k.span("up_bar", xx, (y, y + 0.05), zz, M["upvc"], 0.006)
+    # the front door
+    a, b, y = 1.34, 2.20, Y1 + 0.19
+    k.span("front_door", (a + 0.05, b - 0.05), (y - 0.03, y + 0.015), (gz + 0.20, gz + 2.12), M["door green"], 0.006)
+    for zz in ((gz + 0.34, gz + 0.98), (gz + 1.16, gz + 1.98)):
+        for xx in ((a + 0.14, (a + b) / 2 - 0.035), ((a + b) / 2 + 0.035, b - 0.14)):
+            k.span("front_panel", xx, (y + 0.005, y + 0.026), zz, M["door green"], 0.012)
+    k.span("front_letters", ((a + b) / 2 - 0.13, (a + b) / 2 + 0.13), (y + 0.014, y + 0.024), (gz + 1.035, gz + 1.105), M["brass plain"], 0.003)
+    for xx, zz in (((a, a + 0.05), (gz + 0.16, gz + 2.62)), ((b - 0.05, b), (gz + 0.16, gz + 2.62)), ((a, b), (gz + 2.12, gz + 2.20)), ((a, b), (gz + 2.55, gz + 2.62))):
+        k.span("front_frame", xx, (y - 0.03, y + 0.045), zz, M["house paint"], 0.006)
+    k.span("front_fanlight", (a + 0.05, b - 0.05), (y - 0.01, y), (gz + 2.20, gz + 2.55), M["frosted"], 0)
+    k.span("front_step", (a - 0.06, b + 0.06), (yo - 0.1, yo + 0.34), (gz, gz + 0.16), M["concrete"], 0.012)
+    # pipe, its brackets, a bin, the ground, the low wall in front
+    x = -1.05
+    k.tube("front_pipe", [(x, yo + 0.055, gz + 0.02), (x, yo + 0.055, gz + H)], 0.036, M["black plastic"], 16)
+    for zz in (0.55, 2.25, 3.95):
+        k.span("front_bracket", (x - 0.060, x + 0.060), (yo, yo + 0.05), (gz + zz, gz + zz + 0.05), M["black plastic"], 0.006)
+    k.span("front_bin", (-2.05, -1.50), (yo + 0.12, yo + 0.78), (gz + 0.06, gz + 1.02), M["door green"], 0.05)
+    k.block("front_bin_lid", (0.60, 0.74, 0.07), (-1.775, yo + 0.46, gz + 1.06), M["door green"], 0.03, rot=(0.06, 0, 0))
+    k.span("front_ground", (-8, 8), (Y1 + 0.1, Y1 + 2.0), (gz - 0.05, gz + 0.004), M["pavement"], 0)
+    for xx in ((-6.0, 1.05), (2.45, 6.0)):
+        k.span("front_low_wall", xx, (Y1 + 1.55, Y1 + 1.77), (gz, gz + 0.62), M["front brick"], 0.004)
+        k.span("front_coping", (xx[0] - 0.02, xx[1] + 0.02), (Y1 + 1.52, Y1 + 1.80), (gz + 0.62, gz + 0.685), M["concrete"], 0.012)
+    k.light("front_lamp", "SPOT", (-5.2, Y1 + 3.2, 4.9), (0.62, 0.78, 1.0), 900.0, (0.4, Y1 + 0.3, 1.2), spot_size=1.7, spot_blend=0.9, shadow_soft_size=0.10)
+
+
+def _holed(x0, x1, z0, z1, holes, y):
+    """A flat wall facing +y with rectangular holes in it."""
+    xs, zs = sorted({x0, x1, *[q for h in holes for q in h[:2]]}), sorted({z0, z1, *[q for h in holes for q in h[2:]]})
+    V = [(x, y, z) for z in zs for x in xs]
+    n = len(xs)
+    F = []
+    for j in range(len(zs) - 1):
+        for i in range(n - 1):
+            cx, cz = (xs[i] + xs[i + 1]) / 2, (zs[j] + zs[j + 1]) / 2
+            if not any(a < cx < b and c < cz < d for a, b, c, d in holes):
+                F.append((j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1))
+    return V, np.array(F, np.int32)
+
+
+def headlights():
+    """A car passing close by the house: two lamps low over the road that carry the window's shape across ceiling and wall. Frames 1 to 120."""
+    for i, dx in enumerate((-0.62, 0.62)):
+        o = k.light(f"headlight_{i}", "SPOT", (0, 0, 0), (1.0, 0.90, 0.74), 1500.0, None, spot_size=1.15, spot_blend=0.8, shadow_soft_size=0.055)
+        for f in range(1, 122, 6):
+            t = (f - 1) / 120
+            x = 6.8 - 12.6 * t + dx
+            y = Y1 + 3.1 + 1.6 * (2 * t - 1) ** 2
+            o.location = (x, y, 0.40)
+            o.rotation_euler = (k.Vector((0.17, Y1, 1.62)) - k.Vector(o.location)).to_track_quat("-Z", "Y").to_euler()
+            o.data.energy = 1500.0 * float(smooth(t / 0.16) * smooth((1 - t) / 0.16))
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+            o.data.keyframe_insert("energy", frame=f)
 
 
 def car(x, y, z, m):

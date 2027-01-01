@@ -68,7 +68,8 @@ def two_piece_sleeve(g, w, side, armhole, total, wrist, bicep, ease=0.025, shift
             y = P[:, 1]
             hw = width(y) / 2
             u = (P[:, 0] - mid(y)) / hw
-            th = u * np.pi / 2
+            um = (-shift if under_side else shift) / (2 * b)      # a hair narrower than its share, so the seams start apart
+            th = (um + (u - um) * 0.95) * np.pi / 2
             if under_side:
                 th = np.pi - th
             r = np.maximum(2 * hw / np.pi, 0.038) + 0.005
