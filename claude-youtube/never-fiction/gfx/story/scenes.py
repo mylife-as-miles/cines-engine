@@ -23,8 +23,10 @@ RUN = (54, 460)
 def talk(c, t, pages, x, y, align=0.0, lead=1.18):
     """Pages of spoken words. A page: (lines, times, gone). A line: (text, 'r' running | 'k' key | size, colour). Times: one for every word of the page, in order.
     The lines of a page stand where they will end from the start: nothing jumps when the next word comes."""
+    free = -9.0
     for lines, times, gone in pages:
-        if gone < 900: gone = max(times[-1] + .28, gone - .21)          # the old words are gone when the next one is said
+        times = [max(v, free + .03 * i) for i, v in enumerate(times)] if times[0] < free else times          # quick speech: never two pages over each other
+        if gone < 900: gone = max(times[-1] + .28, gone - .21); free = gone + .24                            # the old words are gone when the next one is said
         if t < times[0] - .1 or t > gone + .45: continue
         L = []
         for text, how, *col in lines:
@@ -157,7 +159,7 @@ def no_comment(c, t):
 @scene(3.4, 2)
 def stand_up(c, t):
     """4.10  'Stand up, Mr Day.' The court, as wide as it was filmed."""
-    pic = at(footage(COURT, 10.9, 14.1, (920, 518, 160, 57)), t); cam = Cam(near=(.86 if DARK else 1.10) + .012 * t, yaw=-1.5 + .5 * t, x=965); ground(c, cam, "record", [(pic, 960, 540, 1400, .8)], t); C = Card(1700, 957, (960, 540, 0)); C.put(c, cam, picture(image(pic), 1700, 957)); shade(c, 1080, 560, .78, True)
+    pic = at(footage(COURT, 10.9, 14.1, (920, 518, 160, 57)), t); cam = Cam(near=(.86 if DARK else 1.17) + .012 * t, yaw=-1.5 + .5 * t, x=965); ground(c, cam, "record", [(pic, 960, 540, 1400, .8)], t); C = Card(1700, 957, (960, 540, 0)); C.put(c, cam, picture(image(pic), 1700, 957)); shade(c, 1080, 560, .78, True)
     v = vo("4.10s", COURT, 10.9, 14.1); th = spline([(-200, 960, -60), (700, 958, -60), (1300, 958, -60), (2200, 950, -60)]); thread(c, cam, carry(th, v, t, 60, 2600, 26, 0, 1, .05)); talk(c, t, [([("Stand up, Mr Day.", 128)], [.62, 1.02, 1.34, 1.68], 9)], 960, 742, .5)
 
 
@@ -165,19 +167,20 @@ def stand_up(c, t):
 def life(c, t):
     """4.10  The sentence, by the judge himself. 'Life' is big enough to hold him; then the years stand beside him."""
     pic = at(footage(COURT, 104.6, 114.0, (920, 518, 160, 57)), t); v = vo("4.10", COURT, 104.6, 114.0); u = smooth(3.5, 4.7, t); cam = Cam(x=mix(960, 1000, u) + 4 * t, y=540, near=mix(1.06, 1.0, u) + .008 * t, yaw=mix(0, -3, u) + .2 * t, focus=0, lens=.015)
-    ground(c, cam, "record", [(pic, mix(960, 520, u), 500, 1300, .8)], t); C = Card(1560, 878, (mix(960, 500, u), mix(540, 470, u), mix(0, 160, u)), (0, 9 * u, 0), mix(.90 if DARK else 1.12, .70, u)); C.put(c, cam, picture(image(pic), 1560, 878, dim=.55 * smooth(2.3, 2.75, t) * (1 - smooth(3.5, 4.0, t))))
-    if t < 3.8: shade(c, 1080, 560, .72 * (1 - smooth(2.2, 2.8, t)), True)
-    talk(c, t, [([("The sentence I pass", "r"), ("is one of custody", "r")], [.05, .35, .68, 1.0, 1.44, 2.0, 2.2, 2.42], 2.5)], 960, 830, .5)
-    l = line("for life,", 250, 680); y = 860
+    ground(c, cam, "record", [(pic, mix(960, 520, u), 500, 1300, .8)], t); C = Card(1560, 878, (mix(960, 500, u), mix(540, 470, u), mix(0, 160, u)), (0, 9 * u, 0), mix(.90 if DARK else 1.21, .70, u)); C.put(c, cam, picture(image(pic), 1560, 878, dim=.55 * smooth(2.3, 2.75, t) * (1 - smooth(3.5, 4.0, t))))
+    if t < 3.8: shade(c, 1080, 440, .78 * (1 - smooth(2.2, 2.8, t)), True)
+    talk(c, t, [([("The sentence I pass is one of custody", "r")], [.05, .35, .68, 1.0, 1.44, 2.0, 2.2, 2.42], 3.7)], 960, 644, .5)
+    l = line("for life,", 250, 680); y = 905
     if 2.6 < t < 4.6: say(c, l, 960, y, t, [2.62, 2.84], PAPER, .5, gone=3.5)
     th = spline([(-200, 965, -30), (600, 962, -40), (1300, 960, -40), (2300, 950, -30)]); thread(c, cam, carry(th, v, t, 62, 2600, 26, 0, 1, .05))
     talk(c, t, [([("and I set the minimum term at", "r")], [3.62, 4.4, 4.52, 4.66, 4.92, 5.2, 5.6], 99)], 1090, 262)
     say(c, line("25 years", 190, 680, digits=True), 1090, 500, t, [6.0, 6.62]); say(c, line("and 8 months", 104, 600, digits=True), 1090, 650, t, [7.2, 7.5, 7.94])
 
 
+LAST = 1.0                                         # the recording goes black after it
 @scene(1.5, 2)
 def take_down(c, t):
-    pic = at(footage(COURT, 178.45, 179.78, (920, 518, 160, 57)), t); cam = Cam(near=(.88 if DARK else 1.14) + .012 * t, yaw=1.2, x=965); ground(c, cam, "record", [(pic, 960, 540, 1400, .8)], t); Card(1700, 957, (960, 540, 0)).put(c, cam, picture(image(pic), 1700, 957)); shade(c, 1080, 560, .78, True)
+    pic = at(footage(COURT, 178.45, 179.78, (920, 518, 160, 57)), min(t, LAST)); cam = Cam(near=(.88 if DARK else 1.19) + .012 * t, yaw=1.2, x=965); ground(c, cam, "record", [(pic, 960, 540, 1400, .8)], t); Card(1700, 957, (960, 540, 0)).put(c, cam, picture(image(pic), 1700, 957)); shade(c, 1080, 560, .78, True)
     talk(c, t, [([("Take him down.", 128)], [.1, .42, .58], 9)], 960, 742, .5); v = vo("4.10t", COURT, 178.45, 179.78); thread(c, cam, carry(spline([(-200, 960, -60), (700, 958, -60), (1300, 958, -60), (2200, 950, -60)]), v, t, 60, 2600, 26, 0, 1, .05))
 
 

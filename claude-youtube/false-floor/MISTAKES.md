@@ -119,3 +119,4 @@ new production; add to it after one.
 | News clips are checked frame by frame | Station reports carry names and faces the film must not show |
 | The privacy check runs on every text file before every commit, and covers places, coordinates, map pins, file names and news links, not only the person's name | A name is not the only thing that identifies someone, and this repository is public |
 | A figure that stands for a protected person is always dressed, seen from behind, and checked that way in every working picture | The rule covers test renders and contact sheets, not only the film |
+| Graphics were loud: coloured key words, swinging photos, counting numbers, a sound for every move. The author: "don't make it too much on everything" | One idea at a time; the recording and the voice carry it. When a page of spoken words changes, the old one is fully gone before the next begins (`talk` in `never-fiction/gfx/story/scenes.py` now does this by itself) |

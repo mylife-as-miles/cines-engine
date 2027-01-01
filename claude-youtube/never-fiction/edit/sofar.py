@@ -1,6 +1,7 @@
 """Everything that is finished, as one video on one clock: the opening, chapter one to 1.05, and the later scenes with the author's recordings.
     <gfx python> edit/sofar.py [check]        -> out/film/sofar.mp4 and sofar_phone.mp4
 A scene of gfx/story or a finished clip follows the other, straight cuts. Narrator and recordings lie at -18 LUFS each, the music goes on unbroken and dips under them."""
+from concurrent.futures import ThreadPoolExecutor
 import json, os, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R + "/edit"); sys.path.insert(0, R + "/gfx/story"); os.chdir(R)
 import numpy as np, film as F, mix as X
@@ -99,14 +100,15 @@ def sound():
 
 
 def main():
-    files = []
-    for i, (name, n, *_) in enumerate(PLAN):
+    def one(i):
+        name, n = PLAN[i][:2]
         src = f"out/{name}.mp4" if name.startswith("story/") else f"out/clips/{name}.mp4"; have = F.frames_in(src)
-        if have < n: print("too short", name, have, n); sys.exit(4)
+        if have < n: raise SystemExit(f"too short {name} {have} {n}")
         f = f"{T}{i:02d}.mp4"; key = f"{name} {n} {os.path.getmtime(src)}"; k = f + ".key"
         if not (os.path.exists(f) and os.path.exists(k) and open(k).read() == key):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-frames:v", str(n), "-an", *F.encoder((1920, 1080)), "-video_track_timescale", "12288", f], check=True); open(k, "w").write(key)
-        files.append(f)
+        return f
+    with ThreadPoolExecutor(2) as pool: files = list(pool.map(one, range(len(PLAN))))
     wav = sound(); out = R + "/out/film/sofar.mp4"; F.join(files, wav, out); print(out, F.frames_in(out), int(start[-1]), "%.1f s" % (start[-1] / FPS)); F.phone(out, out[:-4] + "_phone.mp4")
     json.dump([[p[0], int(s)] for p, s in zip(PLAN, start)], open(T + "order.json", "w"))
 
