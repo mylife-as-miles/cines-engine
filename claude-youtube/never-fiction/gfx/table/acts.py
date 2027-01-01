@@ -75,22 +75,14 @@ class FaceDown:
     def light(s, t): M = s.root(ease(0, 1.02, t - s.at)); return dict(lamp=lamp((.240, .160, .400), (.020, .010, .040), 56, 14.0, t), room=(.050, .058, .068), wall=(.018, .020, .024), ground=(.030, .017, .010), screen=shine(M, np.array((.74, .93, 1.0)) * (16.0 + 44.0 * (1 - ease(0, 1.0, t - s.at))) * s.glow(t)))
 
 # ---------------------------------------------------------------- the owner
-def notice(kind="gold"):
-    """What the owner's phone shows when it is woken: something has come, with three pictures. Nothing to read."""
-    g, d = (np.array(q, np.float32) for q in R.Call.INK[kind]); w, h = 528, 1136; y, x = np.mgrid[0:h, 0:w].astype(np.float32); k = w / K.SCREEN[0]
-    def box(cx, cy, a, b, r): q = np.maximum(np.stack([np.abs(x / k - cx) - a + r, np.abs(y / k - cy) - b + r]), 0); return np.clip((r - np.hypot(*q)) * k / 1.5 + .5, 0, 1)
-    c = K.SCREEN[0] / 2; m = .26 * box(c, 50, 28.5, 16.5, 4.5) + sum(q * box(c + j * 17.6, 50, 7.9, 10.5, 2.2) for j, q in ((-1, .50), (0, .62), (1, .44))); return (g * (1.15 - .5 * y / h)[..., None] + d * m[..., None]).astype(np.float32)
-
 class OwnerPicksUp:
-    """3.12 The owner's phone lights and shakes on the oak, without a sound of its own. A hand comes and takes it away."""
-    seconds = 5.3; mid = (.02, .0, .02); wide = 52.0; step = 2; n = 20; level = 7.0; AT = (-4, 6, -9.0)
+    """3.12 The owner's phone lights at twenty past two and shakes on the oak: a message with photographs, none of them shown. A hand comes and takes it away."""
+    seconds = 5.3; mid = (.02, .0, .02); wide = 52.0; step = 2; n = 32; level = 7.0; grain = .5; AT = (-4, 6, -9.0)
 
     def __init__(s, e):
-        s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.o = over(s.h); s.still = [R.oak(e)]; a = notice(); s.mean = a.reshape(-1, 3).mean(0); s.lit = dict(kind=5, tex=e.tex((np.clip(K.P.srgb(np.clip(a, 0, 1)), 0, 1) * 255 + .5).astype(np.uint8), srgb=True), rough=.11, spec=.045)
-        s.wake, s.take = s.cue["wake"], s.cue["take"]; s.buzz = [(s.wake + .08, s.wake + .46), (s.wake + .72, s.wake + 1.10)]
+        s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.o = over(s.h); s.still = [R.oak(e)]; s.wake, s.take = s.cue["wake"], s.cue["take"]; s.m = R.C.Screen(e, "lock_photos", "msg=0.120", 1.2, s.wake); s.buzz = [(s.wake + .08, s.wake + .46), (s.wake + .72, s.wake + 1.10)]
 
     def quick(s, t): return s.wake - .05 < t < s.take + 1.9
-    def on(s, t): return ease(s.wake, s.wake + .14, t) * (1 + .12 * math.exp(-max(t - s.wake - .14, 0) * 4))
 
     def root(s, t):
         k = sum(ease(a, a + .05, t) * (1 - ease(b - .05, b, t)) for a, b in s.buzz); crept = sum(np.clip((t - a) / (b - a), 0, 1) for a, b in s.buzz); x, y, r = s.AT; a = t - s.take - .42
@@ -99,18 +91,18 @@ class OwnerPicksUp:
         return M
 
     def moving(s, t):
-        M = s.root(t); o = R.phone(s.engine, M @ DOWN, dict(s.lit, glow=1.5 * s.on(t))); a = t - s.take
+        M = s.root(t); o = R.phone(s.engine, M @ DOWN, {**s.m.mat(), "press": .45, **s.m.live(t)}); a = t - s.take
         if a > -.62:
             g = H.placed(s.o, M); near = H.placed(H.opened(s.o, 1.0, (6, -3, 15)), M); far = dict(H.placed(H.opened(s.o, .7, (0, 0, 0)), M)); far["at"] = np.array(far["at"]) + (215, -120, 66); far["along"] = np.array(far["along"]) + (.1, .2, .10)
             p = H.between(far, near, ease(-.60, .16, a)); p = H.between(p, g, ease(.10, .38, a)); o += s.h.items(**p)
         return o
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((8 - 4 * u, 2, 8), .498 - .014 * u, 33, 14 - 3.4 * u); return dict(eye=eye, at=at, mm=56, fstop=6.3, focus=reach(eye, at, (0, 0, 8)))
-    def light(s, t): return dict(lamp=lamp((-.130, .060, .430), (.014, .006, 0), 54, 16.0, t), room=(.046, .050, .056), wall=(.016, .016, .018), ground=(.030, .017, .010), screen=shine(s.root(t), s.mean * 1.5 * s.on(t)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((14 - 4 * u, 6, 8), .432 - .016 * u, 47, 7 - 3.4 * u); return dict(eye=eye, at=at, mm=56, fstop=9, focus=reach(eye, at, (-2, 10, 8)))
+    def light(s, t): return dict(lamp=lamp((-.170, -.115, .420), (.014, .010, 0), 60, 20.0, t), room=(.078, .083, .092), wall=(.016, .016, .018), ground=(.030, .017, .010), screen=s.m.light(s.root(t) @ DOWN, t))
 
 class OwnerReads:
     """3.17 The owner's phone in the owner's hand, the right way up for the one who reads it. It lights, and the whole message is there at once."""
-    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 3; n = 24; level = 104.0; lit = .5
+    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 3; n = 24; level = 104.0; grain = .5
 
     def __init__(s, e):
         s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.c = cradle(s.h); s.m = R.C.Chat(e, "keys", dict(msg=-9), wake=s.cue["wake"]); s.still = [R.oak(e)]
@@ -118,7 +110,8 @@ class OwnerReads:
     def root(s, t): return T3(.000, .004 + .0005 * math.sin(t * .9), .108 + .0007 * math.sin(t * 1.25)) @ Rz(5 + .25 * math.sin(t * .8)) @ Rx(50 + .35 * math.sin(t * 1.1 + 1)) @ Ry(2)
     def quick(s, t): return t < s.cue["wake"] + .4
     def moving(s, t): M = s.root(t); return R.phone(s.engine, M @ DOWN, {**s.m.mat(), **s.m.live(t)}) + s.h.items(**H.placed(s.c, M))
-    def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((7 - 1 * u, 0, 101), .384 * (1 - .066 * u), 41, -1.5 - 3.6 * u); return dict(eye=eye, at=at, mm=66, fstop=5.6, focus=reach(eye, at, (0, 0, 108)))
+    def camera(s, t):
+        u = np.clip((t + .3) / (s.seconds + 1.3), 0, 1); u = u * u * (3 - 2 * u) * .6 + .4 * u; P = (s.root(0) @ np.array([.0035, -.026 - .008 * u, 0, 1]))[:3] / MM; eye, at = orbit(P, .400 * (.300 / .400) ** u, 41, -1.5 - 3.6 * u); return dict(eye=eye, at=at, mm=66, fstop=5.6 + 5 * u, focus=reach(eye, at, P))
     def light(s, t): M = s.root(t); return dict(lamp=lamp((-.150, -.050, .460), (.010, -.010, .060), 46, 11.0, t), room=(.046, .050, .056), wall=(.014, .015, .017), ground=(.030, .017, .010), screen=s.m.light(M @ DOWN, t))
 
 # ---------------------------------------------------------------- a pin for somebody who is not named

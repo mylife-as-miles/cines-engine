@@ -102,7 +102,7 @@ base = lambda s: re.sub(r"[._ ]?\d+$", "", re.sub(r"\.\d+$", "", s))
 
 def mirrors(place, cam, grid=(112, 63), rough=0.36, bounces=3):
     """The glossy things in the picture of the active camera, most mirroring first: [dict(thing, material, share of the picture, rough, strength,
-    lost, lost_to, sees)]. A mirror in a mirror is followed `bounces` times."""
+    lost, low, lost_to, sees)]. A mirror in a mirror is followed `bounces` times."""
     sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
     c = sc.camera.evaluated_get(dg)
     M = c.matrix_world
@@ -120,7 +120,7 @@ def mirrors(place, cam, grid=(112, 63), rough=0.36, bounces=3):
             f = finish_of(m)
             if f["rough"] > rough:
                 continue
-            e = R.setdefault((base(o.name), m.name if m else "-"), dict(n=0, w=0.0, lost=0.0, sees={}, by={}, rough=f["rough"]))
+            e = R.setdefault((base(o.name), m.name if m else "-"), dict(n=0, w=0.0, lost=0.0, low=0.0, sees={}, by={}, rough=f["rough"]))
             n = -n if n.dot(d) > 0 else n
             w = f["f0"] + (1 - f["f0"]) * (1 - min(1.0, -n.dot(d))) ** 5
             e["n"] += 1
@@ -135,6 +135,7 @@ def mirrors(place, cam, grid=(112, 63), rough=0.36, bounces=3):
                 n = -n if n.dot(d) > 0 else n
             if a is None:
                 e["lost"] += w
+                e["low"] += w * (d.z < 0.14)                       # under 8 degrees over the horizon: no open sky, something should stand there
                 way = max(zip((abs(d.x), abs(d.y), abs(d.z)), ("+x" if d.x > 0 else "-x", "+y" if d.y > 0 else "-y", "up" if d.z > 0 else "down")))[1]
                 k = (f"through {glass[-1]} " if glass else "") + way
                 e["by"][k] = e["by"].get(k, 0.0) + w
@@ -142,11 +143,11 @@ def mirrors(place, cam, grid=(112, 63), rough=0.36, bounces=3):
                 k = base(a[2].name)
                 e["sees"][k] = e["sees"].get(k, 0.0) + w
     N = grid[0] * grid[1]
-    rows = [dict(place=place, cam=cam, thing=k[0], material=k[1], share=e["n"] / N, rough=e["rough"], strength=e["w"] / e["n"], lost=e["lost"] / e["w"], lost_to=max(e["by"], key=e["by"].get) if e["by"] else "",
+    rows = [dict(place=place, cam=cam, thing=k[0], material=k[1], share=e["n"] / N, rough=e["rough"], strength=e["w"] / e["n"], lost=e["lost"] / e["w"], low=e["low"] / e["w"], lost_to=max(e["by"], key=e["by"].get) if e["by"] else "",
                  sees=sorted(((s, v / e["w"]) for s, v in e["sees"].items()), key=lambda t: -t[1])[:3]) for k, e in R.items()]
     return sorted(rows, key=lambda r: -r["share"] * r["strength"])
 
 
 def line(r):
-    return (f"{r['thing'][:22]:22s} {r['material'][:20]:20s} {100 * r['share']:5.2f}% of picture, rough {r['rough']:.2f}, mirrors {100 * r['strength']:3.0f}%, lost {100 * r['lost']:3.0f}%{' ' + r['lost_to'] if r['lost'] >= 0.01 else ''}; sees "
+    return (f"{r['thing'][:22]:22s} {r['material'][:20]:20s} {100 * r['share']:5.2f}% of picture, rough {r['rough']:.2f}, mirrors {100 * r['strength']:3.0f}%, lost {100 * r['lost']:3.0f}%{' ' + r['lost_to'] + f" ({100 * r['low']:.0f}% low)" if r['lost'] >= 0.01 else ''}; sees "
             + ", ".join(f"{s} {100 * v:.0f}%" for s, v in r["sees"]))

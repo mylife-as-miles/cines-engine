@@ -1,6 +1,8 @@
-"""What is on the owner's phone: the lead's chat screen (gfx/chat/chat.html, our own design), picture by picture on the phone's glass.
+"""What is on the phones: the lead's chat screen and the others drawn with it (gfx/chat/chat.html, our own design), picture by picture on the glass.
 
     Chat(e, "keys" | "days", cue)      cue: dots, msg = seconds of the shot at which the three dots and the message come (msg < 0: it is there already)
+    Screen(e, mode, "answer=1.4", seconds, start)   any other mode of the page: a call that goes out, a lock screen; start = the shot's second at which it lights
+    Film(e, picture_at, start)      a film that plays, lying on its side, with the thin line under it that shows how far it is
 
 The pictures are made once with gfx/chat/render.js (1179x2535) and kept in out/gfx/parts/chat/. The glass has faint finger marks and dust: they show
 only where the lamp's light is thrown back.
@@ -29,6 +31,13 @@ def pictures(mode, dots, msg):
     return f
 
 
+def frames(mode, cue, n):
+    """n pictures, 24 a second, of another mode of the page."""
+    d = ROOT / "out/gfx/parts/chat" / (mode + "_" + cue.replace(",", "_").replace("=", "")); f = [d / f"{i:05d}.png" for i in range(n)]
+    if not all(q.exists() for q in f): subprocess.run(["node", str(ROOT / "gfx/chat/render.js"), "seq", mode, str(n), str(d), "--cue", cue, "--fps", "24"], check=True)
+    return f
+
+
 def marks(res=10):
     """Finger marks and dust on the glass: red = grease (0..1), green = dust. Most where thumbs write and wipe."""
     w, h = round(K.SCREEN[0] * res), round(K.SCREEN[1] * res); r = np.random.default_rng(8); y, x = np.mgrid[0:h, 0:w].astype(np.float32) / res; a = np.zeros((h, w), np.float32)
@@ -47,19 +56,42 @@ def marks(res=10):
 
 class Chat:
     def __init__(s, e, mode, cue, wake=-9.0):
-        s.e, s.f, s.wake, s.msg, s.now, s.tx = e, pictures(mode, cue.get("dots", -9), cue["msg"]), wake, cue["msg"], None, None
+        s.set(e, pictures(mode, cue.get("dots", -9), cue["msg"]), wake); s.msg = cue["msg"]
+
+    def set(s, e, f, wake, start=0.0, white=WHITE, curve=LUT, tint=TINT):
+        s.e, s.f, s.wake, s.start, s.white, s.curve, s.tint, s.now, s.tx = e, f, wake, start, white, curve, tint, None, None
         if "glass_n" not in e.tx: e.tx["glass_n"] = e.tex(marks())
 
     def on(s, t): u = np.clip((t - s.wake) / .16, 0, 1); return float(u * u * (3 - 2 * u))
 
     def picture(s, t):
-        i = min(max(int(t * 24 + .5), 0), len(s.f) - 1)
+        i = min(max(int((t - s.start) * 24 + .5), 0), len(s.f) - 1)
         if i != s.now:
-            q = cv2.imread(str(s.f[i])); a = np.stack([(LUT * k + .5).astype(np.uint8)[q[..., 2 - j]] for j, k in enumerate(TINT)], -1); s.now = i; s.mean = (np.where(a <= 10.31, a / 255 / 12.92, ((a / 255 + .055) / 1.055) ** 2.4)).reshape(-1, 3).mean(0)
+            q = cv2.imread(str(s.f[i])); a = np.stack([(s.curve * k + .5).astype(np.uint8)[q[..., 2 - j]] for j, k in enumerate(s.tint)], -1); s.now = i; s.mean = (np.where(a <= 10.31, a / 255 / 12.92, ((a / 255 + .055) / 1.055) ** 2.4)).reshape(-1, 3).mean(0)
             if s.tx: s.tx.release()
             s.tx = s.e.tex(np.ascontiguousarray(a), srgb=True)
         return s.tx
 
     def mat(s): return dict(kind=5, tex="none", tex2="glass_n", rough=.10, spec=.045, press=1.0)
-    def live(s, t): return dict(tex=s.picture(t), glow=WHITE * s.on(t))
-    def light(s, M, t): s.picture(t); return dict(at=(M @ np.array([0, 0, 7.8 * MM, 1]))[:3], x=M[:3, 0] * K.SCREEN[0] * MM, y=M[:3, 1] * K.SCREEN[1] * MM, normal=M[:3, 2], rgb=s.mean * WHITE * s.on(t), live=True)
+    def live(s, t): return dict(tex=s.picture(t), glow=s.white * s.on(t))
+    def light(s, M, t): s.picture(t); return dict(at=(M @ np.array([0, 0, 7.8 * MM, 1]))[:3], x=M[:3, 0] * K.SCREEN[0] * MM, y=M[:3, 1] * K.SCREEN[1] * MM, normal=M[:3, 2], rgb=s.mean * s.white * s.on(t), live=True)
+
+
+class Screen(Chat):
+    """A dark screen with light signs on it: its own curve is softer than the chat's, so the ground does not sink into the black edge."""
+    def __init__(s, e, mode, cue, seconds, start=0.0, white=1.55): s.set(e, frames(mode, cue, math.ceil(seconds * 24) + 1), start, start, white, 255 * (np.arange(256) / 255) ** 1.12, (1.0, 1.0, 1.0))
+
+
+class Film(Chat):
+    """A film on the glass: its picture comes from at(seconds) -> BGR bytes; over it lie a pause sign, the line and the bar at the edge."""
+    def __init__(s, e, at, start, long=600, seconds=6, white=1.0): s.set(e, frames("film", f"from=0.0,long={long}", math.ceil(seconds * 24) + 1), start, start, white); s.at = at
+
+    def picture(s, t):
+        i = min(max(int((t - s.start) * 24 + .5), 0), len(s.f) - 1)
+        if i != s.now:
+            over = np.rot90(cv2.resize(cv2.imread(str(s.f[i])), (528, 1136), interpolation=cv2.INTER_AREA)).astype(np.float32) / 255; a = s.at(i / 24); H, W = a.shape[:2]; w, h = 1136, 528; k = w / h
+            a = a[:, round((W - H * k) / 2):round((W + H * k) / 2)] if W / H > k else a[round((H - W / k) / 2):round((H + W / k) / 2)]; a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]
+            a = a * (1 - .55 * np.clip((y - .62) / .38, 0, 1) ** 1.5); a = a * (1 - over) + over * .93; a = np.ascontiguousarray((np.rot90(a, 3)[..., ::-1] * 255 + .5).astype(np.uint8)); s.now = i; s.mean = ((a / 255.) ** 2.2).reshape(-1, 3).mean(0)
+            if s.tx: s.tx.release()
+            s.tx = s.e.tex(a, srgb=True)
+        return s.tx

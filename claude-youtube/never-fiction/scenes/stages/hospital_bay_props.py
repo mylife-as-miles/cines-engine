@@ -469,7 +469,7 @@ def phone_light(him, eye=(0.55, 0.15, 1.22), away=-10.0, tip=25.0):
     alone(g, bed, his + bed)
     group("fill", f)
     group("bed", g)
-    s = light("wall lamp across him", "AREA", back + Vector((1.753, 0.338, 0.45)), 45.0, (0.84, 1.00, 0.82), (0.45, 0.40), aim=back + Vector((0, 0, 0.05)), spread=120)
+    s = light("wall lamp across him", "AREA", back + Vector((2.05, -0.52, 0.50)), 45.0, (0.84, 1.00, 0.82), (0.36, 0.36), aim=back + Vector((0, 0, 0.05)), spread=120)
     alone(s, dark, his)                                                              # from the side of the lamp one sees: across the folds, right shoulder to left hip
     group("side", s)
     e = light("corridor on him", "AREA", back + Vector((1.75, 2.10, 0.85)), 220.0, (0.72, 0.93, 1.00), (0.25, 0.90), aim=back + Vector((0, 0, 0.15)), spread=120)

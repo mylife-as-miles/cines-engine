@@ -83,7 +83,7 @@ judge's published remarks, PA the Press Association; the rest are named in `../d
 | 3.12 | 6:16 | It's the middle of the night. The owner calls the police. That's the third call. | The third phone lights and shakes on the dark wood. It doesn't ring. A hand picks it up. | J31 |
 | 3.13 | 6:21 | At about two forty, officers go in. They find her. | Two officers from behind at the front door. The camera stays in the street. On the mat inside, the key. | J31 |
 | 3.14 | 6:25 | (no words) | No words and no music. Her car. Blue light goes round the walls, and the gold in the glass stays. |  |
-| 3.15 | 6:29 | Her car is in the driveway. They have its number. | Her car from behind. A yellow jacket stops beside it. | J30, J31 |
+| 3.15 | 6:29 | Her car is in the driveway. They have its number. | Her car from behind. A navy jacket with silver bands stops beside it. | J30, J31 |
 | 3.16 | 6:33 | The student had wanted a stranger. The police already had her name. | The lamp on the table. Two gold pins, side by side. | J5, J30, J31 |
 | 3.16b | 6:37 | At some point, somebody has to tell her partner. None of that is in the record. | Her kitchen table. The phone, still dark. We stay on it after the words. | record 12 |
 | 3.17 | 6:44 | When the student books that room again, the police have been there for nearly an hour. He's thanking the person who called them. | Every window of the house lit, a patrol car outside. Then his phone: “thank you”. | J29, J31 |

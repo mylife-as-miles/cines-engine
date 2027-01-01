@@ -1,11 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>A phone's chat, our own design</title>
 <!-- The chat on the phones of this film. Our own design: no maker, no app, no brand. Words only as they stand in the judge's remarks.
-     window.draw(mode, t): mode keys = the owner's phone at 03:35, days = the same chat at 01:05; t = seconds since the glass is lit. -->
+     window.draw(mode, t): mode keys = the owner's phone at 03:35, days = the same chat at 01:05; t = seconds since the glass is lit.
+     Other screens in the same drawing (gfx lane): call_cool, call_warm = a call that goes out (CUE.answer = when it is answered); lock_photos = the owner's
+     phone at 02:20, a message with photographs, none of them shown; lock_her, lock_her_empty = a phone on a kitchen table, no clock, because none is on
+     record (CUE.msg = when the card comes); film = what lies over a film that plays (white on black, to be laid over its picture; CUE.from, CUE.long). -->
 <style>
 @font-face{font-family:UI;src:url(../fonts/publicsans/PublicSans[wght].ttf);font-weight:100 900}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:393px;height:845px;overflow:hidden;background:#000;font-family:UI,sans-serif;-webkit-font-smoothing:antialiased;color:#12181d}
-#s{position:relative;width:393px;height:845px;overflow:hidden;background:#dfe6ea}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#000;font-family:UI,sans-serif;-webkit-font-smoothing:antialiased;color:#12181d}
+#s{position:relative;width:100vw;height:100vh;overflow:hidden;background:#dfe6ea}
 #s:before{content:"";position:absolute;inset:0;background:linear-gradient(#e6ecef,#d6dfe5)}
 .bar{position:absolute;left:0;right:0;top:0;height:50px;padding:18px 26px 0 32px;display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:17px;z-index:5}
 .bar svg{height:14px;margin-left:6px;display:inline-block;vertical-align:-1px}
@@ -25,6 +28,32 @@ html,body{width:393px;height:845px;overflow:hidden;background:#000;font-family:U
 .foot .f{position:absolute;left:54px;right:60px;top:9px;height:41px;border:1.3px solid #b9c5cd;border-radius:21px;background:#fff;color:#8796a1;font-size:18px;padding:9px 16px;font-weight:420}
 .foot svg{position:absolute;top:15px;width:29px;height:29px;color:#2b6479}
 .home{position:absolute;left:126px;width:141px;bottom:9px;height:5px;border-radius:3px;background:#12181d;z-index:6}
+/* the other screens */
+#o{position:absolute;inset:0;display:none;z-index:9;color:#f3f7f9;text-align:center}
+.other #o{display:block}.other .head,.other .foot,.other .thread,.other #s>.bar{display:none}
+#o .bar{color:#f3f7f9}#o .home{background:#f3f7f9;opacity:.85}
+.call{background:linear-gradient(#3b515d,#16222a 82%)}.call.warm{background:linear-gradient(#5b4732,#21170e 82%)}
+.face{position:absolute;left:50%;border-radius:50%;background:#a9b8c1;overflow:hidden;transform:translateX(-50%)}.face svg{display:block;width:100%;height:100%}
+.warm .face{background:#c4ad8c}
+.ring{position:absolute;left:50%;top:217px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2.5px solid #dcebf2}.warm .ring{border-color:#ffe3b4}
+.state{position:absolute;left:0;right:0;top:330px;font-size:38px;line-height:46px;font-weight:520;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.row{position:absolute;left:34px;right:34px;top:518px;display:flex;justify-content:space-between}
+.k{width:88px;height:88px;border-radius:50%;background:rgba(226,240,247,.17);display:flex;align-items:center;justify-content:center}.warm .k{background:rgba(255,235,205,.17)}
+.k svg{width:42px;height:42px}
+.end{position:absolute;left:50%;top:664px;width:98px;height:98px;margin-left:-49px;border-radius:50%;background:#d23b30;display:flex;align-items:center;justify-content:center}.end svg{width:56px;height:56px}
+.lock{background:radial-gradient(120% 60% at 20% 8%,#41586688,transparent),linear-gradient(165deg,#2c3f4b,#121c23 78%)}.lock.her{background:radial-gradient(130% 55% at 78% 6%,#3d5a5f99,transparent),linear-gradient(195deg,#253a40,#0e181b 76%)}
+.pad{position:absolute;left:50%;top:74px;width:30px;height:30px;margin-left:-15px}.her .pad{top:150px;width:46px;height:46px;margin-left:-23px;opacity:.9}
+.big{position:absolute;left:0;right:0;top:112px;font-size:118px;line-height:126px;font-weight:520;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
+.card{position:absolute;left:15px;right:15px;top:330px;height:122px;border-radius:30px;background:#eaf0f3;color:#12181d;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.card .face{left:19px;top:24px;width:74px;height:74px;transform:none;background:#8fa2ae}
+.card b{position:absolute;left:112px;top:26px;font-size:30px;line-height:36px;font-weight:680;letter-spacing:-.3px}
+.card span{position:absolute;left:112px;top:66px;font-size:25px;line-height:32px;font-weight:560;color:#1f2a32;display:flex;align-items:center;gap:9px}.card span svg{width:29px;height:29px}
+.her .card{top:320px;height:136px}.her .card .face{top:27px;width:82px;height:82px}.her .card b{left:120px;top:48px;font-size:33px;line-height:40px}
+.film{background:#000}.film .w{position:absolute;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+.film .home{left:50%;margin-left:-90px;width:180px;bottom:10px}
+.film .line{position:absolute;left:112px;right:58px;bottom:57px;height:5px;border-radius:3px;background:#6b6b6b}.film .line i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#fff}
+.film .line u{position:absolute;top:-6px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:#fff}
+.film .p{position:absolute;left:58px;bottom:42px;width:35px;height:35px}
 </style></head><body><div id="s">
 <div class="bar"><span id="clock"></span><span>
 <svg viewBox="0 0 20 14"><g fill="currentColor"><rect x="0" y="9" width="3.4" height="5" rx="1"/><rect x="5.4" y="6" width="3.4" height="8" rx="1"/><rect x="10.8" y="3" width="3.4" height="11" rx="1"/><rect x="16.2" y="0" width="3.4" height="14" rx="1" opacity=".3"/></g></svg>
@@ -41,16 +70,35 @@ html,body{width:393px;height:845px;overflow:hidden;background:#000;font-family:U
 <div class="thread" id="th"></div>
 <div class="foot"><svg style="left:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round"><path d="M12 4.500v15M4.500 12h15"/></svg><div class="f">Message</div>
 <svg style="right:17px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></div>
-<div class="home"></div></div>
+<div class="home"></div><div id="o"></div></div>
 <script>
 const $=q=>document.querySelector(q), cl=x=>Math.max(0,Math.min(1,x)), ease=(a,b,t)=>{const u=cl((t-a)/(b-a));return u*u*(3-2*u)};
 const pop=(a,t)=>{const u=(t-a)/.30;if(u<=0)return 0;if(u>=1.6)return 1;return 1-Math.exp(-5.2*u)*Math.cos(5.4*u)};
 // The text of 01:05: the judge quotes only these words of it, so the dots stand for what is not on record.
+const face='<svg viewBox="0 0 46 46"><circle cx="23" cy="18" r="8" fill="#eef3f5"/><path d="M7 46c0-11 7-17 16-17s16 6 16 17z" fill="#eef3f5"/></svg>';
+const line='<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">', sv=q=>`<svg viewBox="0 0 24 24">${q}</svg>`;
+const MUTE=sv(line+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.500 6.500 0 0 0 13 0M12 18v3M4 3.500l16.500 17"/></g>');
+const PAD=sv('<g fill="currentColor">'+[0,1,2,3].map(j=>[0,1,2].map(i=>j<3||i===1?`<circle cx="${6+6*i}" cy="${3.6+5.6*j}" r="1.750"/>`:'').join('')).join('')+'</g>');
+const LOUD=sv(line+'<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.300 9a4.300 4.300 0 0 1 0 6M18 6.400a8 8 0 0 1 0 11.200"/></g>');
+const HANG=sv('<g transform="rotate(135 12 12)"><path fill="#fff" d="M6.200 3.500h3l1.600 4.300-2.100 1.700a12.600 12.600 0 0 0 5.800 5.800l1.700-2.100 4.300 1.600v3c0 1.100-.9 2-2 2C10.900 19.800 4.200 13.100 4.200 5.500c0-1.100.9-2 2-2z"/></g>');
+const LOCKED=sv(line+'<path d="M7.500 10.500V7.800a4.500 4.500 0 0 1 9 0v2.700"/></g><rect x="5" y="10.500" width="14" height="10" rx="2.600" fill="currentColor"/>');
+const PICTURE=sv(line+'<rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M3.500 16.500l5-5 4.500 4.500 2.500-2.500 5 4.500"/></g><circle cx="15.800" cy="9" r="1.500" fill="currentColor"/>');
+const signs=n=>{const b=document.querySelectorAll('#s>.bar svg');return `<div class="bar"><span></span><span>${b[0].outerHTML}${n?'':b[1].outerHTML}${b[2].outerHTML}</span></div>`}, home='<div class="home"></div>';
+const call=warm=>t=>{const a=window.CUE.answer??1.3, on=t>=a, n=1+Math.floor(t-a+1e-6), two=x=>String(x).padStart(2,'0');
+  const rings=[0,1,2].map(j=>{const p=((t/1.9+j/3)%1), k=on?cl(1-(t-a)/.35):1;return t<0?'':`<div class="ring" style="transform:scale(${1+.62*p});opacity:${.62*k*(1-p)**1.4}"></div>`}).join('');
+  $('#o').innerHTML=`<div class="call ${warm?'warm':''}" style="position:absolute;inset:0">${signs(1)}${rings}<div class="face" style="top:142px;width:150px;height:150px">${face}</div><div class="state">${on?two(Math.floor(n/60))+':'+two(n%60):'Calling\u2026'}</div>
+  <div class="row"><div class="k">${MUTE}</div><div class="k">${PAD}</div><div class="k">${LOUD}</div></div><div class="end">${HANG}</div>${home}</div>`};
+const lock=(her,empty)=>t=>{const p=empty?0:pop(window.CUE.msg,t), q=cl(p*2);
+  $('#o').innerHTML=`<div class="lock ${her?'her':''}" style="position:absolute;inset:0">${signs(0)}<div class="pad">${LOCKED}</div>${her?'':'<div class="big">02:20</div>'}
+  <div class="card" style="opacity:${q};transform:translateY(${(1-p)*-26}px) scale(${.94+.06*p})"><div class="face">${face}</div><b>New message</b>${her?'':`<span>${PICTURE}Photos</span>`}</div>${home}</div>`};
+const film=t=>{const u=100*cl(((window.CUE.from??0)+t)/(window.CUE.long??600));$('#o').innerHTML=`<div class="film" style="position:absolute;inset:0"><div class="w"><svg class="p" viewBox="0 0 24 24"><g fill="#fff"><rect x="5" y="3.500" width="5" height="17" rx="1.300"/><rect x="14" y="3.500" width="5" height="17" rx="1.300"/></g></svg><div class="line"><i style="width:${u}%"></i><u style="left:${u}%"></u></div>${home}</div></div>`};
+const OTHER={call_cool:call(0),call_warm:call(1),lock_photos:lock(0,0),lock_her:lock(1,0),lock_her_empty:lock(1,1),film};
 const DAYS='\u2026 at least 2 or 3 days', day='<div class="day">Today</div>';
 const earlier=day+`<div class="b" style="margin-bottom:12px"><p>${DAYS}</p><time>01:05</time></div>`;
 const KEYS='I already have the keys and won\u2019t be needing checking, thank you';
 window.CUE={dots:.12,msg:.95};
 window.draw=(mode,t)=>{
+  const other=!!OTHER[mode];document.body.className=other?'other':'';if(other){OTHER[mode](t);return}
   const th=$('#th'), on=window.CUE; $('#clock').textContent=mode==='days'?'01:05':'03:35';
   if(mode==='days'){const p=pop(on.msg,t);
     th.innerHTML=day+(t<on.msg?dots(t):`<div class="b" style="transform:scale(${.86+.14*p});opacity:${cl(p*2)}"><p>${DAYS}</p><time>01:05</time></div>`);return}

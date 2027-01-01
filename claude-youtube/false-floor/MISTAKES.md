@@ -45,6 +45,8 @@ new production; add to it after one.
 | A police jacket lay over a pullover, and the pullover came through in five places | What a closed jacket hides is deleted under it, before the cloth is draped |
 | Silver bands stood three millimetres off the jacket and looked like padded tubes | Sewn-on tape is a strip of the jacket's own surface, less than a millimetre high |
 | A wall lit by a television looked like grey fog with a cardboard coat on it | Light needs its source in the picture, or the dark edge of it; film past the back of the set |
+| A cap on the encoder (`-maxrate 24M`) was too tight for moving film grain, which then beat twice a second in the finished clips | No cap on clips and masters, only a quality (crf 16); the grain's strength is measured frame by frame (weakest at least 0.85 of the strongest) |
+| The phones of three people calling for help were to show lock screens, and the owner's phone "three pictures", a number that stands nowhere | What a screen shows follows the record like a spoken line: who calls, who writes, and no count or clock it doesn't give |
 
 ## Pace and sound
 

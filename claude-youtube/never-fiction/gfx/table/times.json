@@ -1,8 +1,13 @@
 {
- "_": "Inside each shot, when things happen, in seconds from its first frame: the moments of the recorded voice (out/vo/lines, where a shot begins in its line: edit/cut.json). Change them here if a line is read again.",
+ "_": "Inside each shot, when things happen, in seconds from its first frame: the moments of the recorded voice (out/vo/lines, where a shot begins in its line: edit/cut.json). Change them here if a line is read again. \"seconds\": this shot is at least so long, whatever edit/cut.json says.",
  "owner_phone": {
-  "dots": 0.12,
-  "msg": 0.95
+  "dots": -1,
+  "msg": 0.55,
+  "seconds": 4.875,
+  "voice": [
+   0.79,
+   1.77
+  ]
  },
  "owner_phone_days": {
   "dots": 1.3,

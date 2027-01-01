@@ -65,9 +65,8 @@ def stripes(name, ground, line, pitch=0.030, width=0.011, axis=1):
 
 
 def screen_mat():
-    """A telephone's screen: black glass with the smears of a thumb on it. Its own light is the light group `phone`, which every picture but one
-    leaves out: a telephone that wakes, dark at the edges, a soft cool nothing for a picture, and on it one lighter bar with round ends where a message
-    would be. No word, no clock, no sign."""
+    """A telephone's screen: black glass with the smears of a thumb on it. What is on it when it wakes is laid in at the desk (romania_table_alive.screen),
+    so the glass stays glass and the picture on it can change without a new render."""
     m = bpy.data.materials.new("blank screen")
     m.use_nodes = True
     nt = m.node_tree
@@ -79,17 +78,6 @@ def screen_mat():
     smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.46, 0.66)
     k.put(nt, k.ramp(nt, smear, 0.0, 1.0, 0.055, 0.24), b.inputs["Roughness"])
 
-    def inside(hx, hy, r, cy=0.0, soft=0.0006):
-        """1 in a box with round corners (half sizes, metres), 0 outside it."""
-        a = k.math_(nt, "MAXIMUM", k.sub(nt, k.math_(nt, "ABSOLUTE", x), hx - r), 0.0)
-        c = k.math_(nt, "MAXIMUM", k.sub(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, y, cy)), hy - r), 0.0)
-        d = k.sub(nt, k.math_(nt, "SQRT", k.add(nt, k.mul(nt, a, a), k.mul(nt, c, c))), r)
-        return k.ramp(nt, d, soft, -soft, soft=True)
-    lit, bar = inside(0.0300, 0.0680, 0.0085, soft=0.0022), inside(0.0245, 0.0078, 0.0070, 0.0250)
-    far = k.ramp(nt, k.add(nt, y, k.mul(nt, k.nz(nt, o, 16.0, 2), 0.03)), -0.055, 0.075, soft=True)      # lighter towards its head, like a sky
-    c = k.mix(nt, far, (0.055, 0.105, 0.230), (0.190, 0.330, 0.560))
-    k.put(nt, k.mix(nt, bar, c, (0.640, 0.760, 0.900)), b.inputs["Emission Color"])
-    k.put(nt, k.mul(nt, lit, k.ramp(nt, bar, 0.0, 1.0, 0.30, 0.34)), b.inputs["Emission Strength"])
     return m
 
 
@@ -349,7 +337,11 @@ def waiting(o):
     """Where somebody sat and waited: tea gone cold, and the telephone, face up and dark."""
     mug("mug_cold", (-0.800, -0.120, o(-0.800, -0.120)), -25, "mug his", r=0.043, h=0.086, fill=0.55)
     x, y, t = PHONE
-    phone((x, y, o(x, y, 0.0004)), t)
+    z = o(x, y, 0.0004)
+    phone((x, y, z), t)
+    a = math.radians(t)
+    at = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a), z + 0.0084 + 0.0008)
+    la.moving("screen", "phone_picture", at=(x, y, z + 0.0092), wide=0.07, low=-0.01, high=0.01, light="phone", strength=0.25, corners=[at(-0.0314, 0.0696), at(0.0314, 0.0696), at(0.0314, -0.0696), at(-0.0314, -0.0696)])
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
 
 

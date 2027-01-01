@@ -7,6 +7,7 @@ behind glasses, chairs and lace), so what is drawn here stands at its right plac
 seconds; every thing is a plain function of time, so a picture can be made alone, in any order, or as a moving shot.
 """
 import math
+import os
 
 import numpy as np
 
@@ -348,12 +349,51 @@ def thread(cam, item, layers, t, out, bright=1.0):
     wool = out[max(0, yy - m):max(1, yy + m), max(0, xx - m):max(1, xx + m)]
     if not wool.size:
         return
-    c = wool.reshape(-1, 3).mean(0) * (1.10 + 0.18 * np.sin(n * 1.9))[..., None]      # two strands turned round each other
+    c = wool.reshape(-1, 3).mean(0)
+    c = (0.65 * c + 0.35 * c.mean()) * (1.05 + 0.18 * np.sin(n * 1.9))[..., None]      # two strands turned round each other
     al = (al * np.clip(bright, 0, 1))[..., None].astype(np.float32)
     out[c0:d0, a0:b0] = out[c0:d0, a0:b0] * (1 - al) + c.astype(np.float32) * al
 
 
-DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke, "thread": thread}
+SCREENS: dict = {}
+
+
+def screen(cam, item, layers, t, out, bright=1.0):
+    """What a telephone shows, laid onto its glass and seen through the camera's own lens: the empty lock screen going over into the one with the card
+    (item["card"]: 0..1). The graphics helper makes both (gfx/chat/lock_files.js). Its light comes on top of what the glass mirrors, as it does."""
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "out", "gfx", "phone")
+    pair = [os.path.join(here, n) for n in ("lock_empty.png", "lock_card.png")]
+    if cv2 is None or not all(os.path.exists(p) for p in pair):
+        print("SCREEN: no picture for the telephone, it stays dark", flush=True)
+        return
+    x, y, z = project(cam, item["corners"])
+    c = float(coc(cam, z.mean()))
+    w = _window(cam["res"], x.min() - c - 3, x.max() + c + 3, y.min() - c - 3, y.max() + c + 3)
+    if w is None:
+        return
+    a, b, c0, d = w
+    S = 4                                                          # worked out four times as fine, then brought together: no steps along its edge
+    edge = lambda i, j: S * max(40, 20 * round(math.dist((x[i], y[i]), (x[j], y[j])) / 20 + 0.5))
+    size = (max(edge(0, 1), edge(3, 2)), max(edge(0, 3), edge(1, 2)))
+    for path in pair:
+        key = (path, size)
+        if key in SCREENS:
+            continue
+        im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+        al = im[..., 3:4].astype(np.float32) / 255 if im.shape[2] == 4 else np.ones((*im.shape[:2], 1), np.float32)
+        s = im[..., 2::-1].astype(np.float32) / 255
+        s = np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4) * al
+        SCREENS[key] = cv2.resize(s, (min(size[0], s.shape[1]), min(size[1], s.shape[0])), interpolation=cv2.INTER_AREA).astype(np.float32)
+    card = float(np.clip(item.get("card", 1.0), 0, 1))
+    s = SCREENS[pair[0], key[1]] * np.float32(1 - card) + SCREENS[pair[1], key[1]] * np.float32(card)
+    h, n = s.shape[:2]
+    M = cv2.getPerspectiveTransform(np.float32([(0, 0), (n, 0), (n, h), (0, h)]), np.float32([((p - a) * S, (q - c0) * S) for p, q in zip(x, y)]))
+    im = cv2.warpPerspective(s, M, ((b - a) * S, (d - c0) * S), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    im = cv2.resize(im, (b - a, d - c0), interpolation=cv2.INTER_AREA)
+    out[c0:d, a:b] += disc_blur(im, c) * np.float32(item["strength"] * bright)
+
+
+DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke, "thread": thread, "screen": screen}
 
 
 def add(lin, layers, meta, gains, t=0.0):

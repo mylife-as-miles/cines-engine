@@ -59,7 +59,7 @@ def encoder(size):
     """Key frames only where a shot begins: between them fine grain settles and wakes with a jerk at each one. psy-rd's second number keeps the grain
     moving (three times as much of it as without), aq-mode 3 gives the dark parts their share."""
     full = size[1] >= 1080
-    return ["-c:v", "libx264", "-preset", "medium" if full else "veryfast", "-crf", "16" if full else "17", "-aq-mode", "3", *(["-psy-rd", "1.0:0.3", "-maxrate", "24M", "-bufsize", "48M"] if full else []),
+    return ["-c:v", "libx264", "-preset", "medium" if full else "veryfast", "-crf", "16" if full else "17", "-aq-mode", "3", *(["-psy-rd", "1.0:0.3"] if full else []),
             "-pix_fmt", "yuv420p", "-g", "500", "-threads", THREADS, *TAGS]
 
 

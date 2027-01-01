@@ -258,7 +258,6 @@ def shell():
         b = lathe("putty", [(0, 0.0022), (0.004, 0.0018), (0.0065, 0.0006), (0.007, 0), (0, 0)], M["blu tack"], 9, loc=(W - 0.0002, y_ + rng.uniform(-.01, .01), z_), rot=(0, -math.pi / 2, rng.uniform(0, 3)))
         b.scale = (1.0, rng.uniform(0.6, 1.3), 1.0)
     tube("nail", [(W, 1.18, 1.93), (W - 0.016, 1.18, 1.934)], 0.0011, M["chrome"], seg=8)
-    only("jacket", things.hooks((W, 0.665, 1.865)))
 
 
 def shelf():
@@ -456,6 +455,11 @@ def lamps():
         o.visible_shadow = False
         only(tag, o)
         ll.group(grp, o)
+        if grp == "sky":                                                            # seen from low down the picture of the houses ends too early: its own sky goes on
+            o = mesh("day sky above", [(x0, y, z1 - 0.01), (x1, y, z1 - 0.01), (x1, y, z1 + 45), (x0, y, z1 + 45)], [(0, 1, 2, 3)], m.m, smooth=None, uv=[(0, 0.985), (1, 0.985), (1, 0.995), (0, 0.995)])
+            o.visible_shadow = False
+            only(tag, o)
+            ll.group(grp, o)
     ll.group("street", yard, lamp)
     ll.group("hall", hall)
     # by day an overcast sky fills the window; a pale wall across the yard gives some of it back from below
@@ -484,10 +488,13 @@ def easy_chair():
 def build(cast=True):
     build_mats()
     shell()
-    shelf()
-    bed()
-    desk()
-    chair()
+    run = sys.argv[sys.argv.index("--") + 1:][1:2] if "--" in sys.argv else []
+    if not (run and all("corner" in CAMERAS.get(n, ()) for n in run[0].split(","))):  # the corner with the set needs nothing of the rest
+        only("jacket", things.hooks((W, 0.665, 1.865)))
+        shelf()
+        bed()
+        desk()
+        chair()
     easy_chair()
     lamps()
     tvset.build()
@@ -517,12 +524,17 @@ def tv(look):
 
 BACK = dict(loc=(2.15, -0.65, 1.12), aim=(1.46, 3.00, 1.12), lens=37, focus="student_spot", fstop=3.2, shift=(0.0, -0.060), before=things_for)
 WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.08, 1.56), lens=35, focus=None, fstop=5.6, before=things_for)
+def seen(look):
+    return rl.screen([0.2], [look], [])[0]
+
+
 # the set from behind: its back in the near left, the wall beyond, and on it the shadow of the chair that is empty tonight
-TVWALL = dict(loc=(-0.25, 2.62, 0.70), aim=(3.05, 2.343, 0.70), lens=30, focus="chair shadow", fstop=4.0, before=things_for,
-              corner=dict(tv=(0.60, 3.02, 0.60), to=-12.0, chair=(1.44, 2.50), chair_to=(0.60, 3.02), spread=110))
+TVWALL = dict(loc=(-0.25, 2.40, 0.70), aim=(3.05, 2.982, 0.70), lens=30, focus="chair shadow", fstop=4.0, before=things_for,
+              corner=dict(tv=(0.60, 3.02, 0.60), to=-9.0, chair=(1.47, 2.66), chair_to=(0.60, 3.02), spread=110))
+NEARBY = (("set ", "stand "), ("chair ", "seat cushion", "back cushion", "back stile", "back rail", "webbing"))
 CAMERAS = {
-    "wall": dict(TVWALL, gains=dict(tv("sea"), street=0.0, out=0.0, hall=0.12), states=STATES, show=("blind_down", "set")),
-    "wall_day": dict(WALL, gains=DAY, show=UP),
+    "wall": dict(TVWALL, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.0, out=0.0, hall=0.3, back=0.6)), states=STATES, show=("blind_down", "set"), near=NEARBY),
+    "wall_day": dict(TVWALL, gains=DAY, show=("blind_up", "set"), near=NEARBY),       # the same corner by winter daylight, the set dark
     "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
     "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),

@@ -25,14 +25,16 @@ def upholstery(name="chair cloth", rgb=(0.066, 0.060, 0.030)):
     col = m.mix(m.mr(fleck, 0.52, 0.66, 0.0, 0.55), col, (0.200, 0.190, 0.095))
     col = m.mix(m.mr(yarn, -0.2, 0.6, 0.0, 0.35), col, mats.k(rgb, 0.45))
     rub = m.mul(m.mr(m.pointy(), 0.505, 0.55, 0.0, 1.0), m.mr(m.noise(o, 14.0, 5.0, 0.66), 0.36, 0.62, 0.0, 0.6))
-    m.set(base=m.mix(rub, col, (0.215, 0.205, 0.140)), sheen=0.22, sheen_rough=0.5)
+    thin = m.mul(m.mr(y, -0.218, -0.272, 0.0, 1.0, soft=True), m.mr(m.noise(o, 11.0, 5.0, 0.68), 0.34, 0.62, 0.0, 1.0), 0.72)               # the front edge of the seat, under the knees
+    m.set(base=m.mix(m.clip(m.add(rub, thin)), col, (0.215, 0.205, 0.140)), sheen=0.22, sheen_rough=0.5)
     n0 = m.bump(m.add(m.noise(o, 9.0, 4.0, 0.6), m.mul(a, 0.6)), 0.5, 0.0060, last=False)
     m.bump(m.add(yarn, m.mul(fleck, 0.8)), 0.45, 0.0007, normal=n0)
     return m.m
 
 
-def wood(name, rgb, gloss=0.34, along="y"):
-    """Stained timber under an old lacquer: long grain, pores, the lacquer worn through on the edges."""
+def wood(name, rgb, gloss=0.34, along="y", hands=None):
+    """Stained timber under an old lacquer: long grain, pores, the lacquer worn through on the edges. hands: (y0, y1, z) where
+    hands have rubbed it away, along y and above z in the thing's own space."""
     m = Mat(name, rgb, gloss)
     o = m.obj()
     s = {"x": (1.0, 15.0, 15.0), "y": (15.0, 1.0, 15.0), "z": (15.0, 15.0, 1.0)}[along]
@@ -43,6 +45,11 @@ def wood(name, rgb, gloss=0.34, along="y"):
     edge = m.mul(m.mr(m.pointy(), 0.51, 0.56, 0.0, 1.0), m.mr(m.noise(o, 40.0, 5.0, 0.7), 0.42, 0.62, 0.0, 0.8))
     col = m.mix(edge, col, mats.k(rgb, 2.1))
     d = m.noise(o, 8.0, 6.0, 0.7)
+    if hands:
+        _, y, z = m.xyz(o)
+        bare = m.mul(m.mr(m.add(y, m.mul(m.sub(m.noise(o, 22.0, 4.0, 0.6), 0.5), 0.16)), hands[0], hands[1], 0.0, 1.0, soft=True), m.mr(z, hands[2] - 0.006, hands[2], 0.0, 1.0), m.mr(fine, 0.60, 0.72, 1.0, 0.45))
+        col = m.mix(m.mul(bare, 0.85), col, (0.300, 0.205, 0.130))
+        edge = m.clip(m.add(edge, bare))
     m.set(base=col, rough=m.add(gloss - 0.05, m.mul(m.mr(d, 0.4, 0.75, 0.0, 1.0), 0.24), m.mul(edge, 0.2)), coat=0.15, coat_rough=0.22)
     m.bump(m.add(fine, m.mul(g, 0.6)), 0.14, 0.0005)
     return m.m
@@ -102,6 +109,7 @@ def slat():
 def build_mats():
     upholstery()
     wood("chair wood", (0.150, 0.082, 0.046))
+    wood("chair arm wood", (0.150, 0.082, 0.046), hands=(-0.06, -0.24, 0.022))
     canvas("rucksack cloth", (0.030, 0.085, 0.075))
     canvas("rucksack dark", (0.016, 0.020, 0.024))
     slat()
@@ -166,7 +174,7 @@ def easy_chair(loc, rz):
         x = s * (w - 0.022)
         arm = [(-0.0345, -0.330), (0.0345, -0.330)]
         ol = [(-0.033, -0.34), (0.033, -0.34), (0.0345, -0.20), (0.0330, 0.05), (0.0270, 0.30), (-0.0270, 0.30), (-0.0330, 0.05), (-0.0345, -0.20)]
-        a = prism("chair arm", [(px, py) for px, py in ol], 0.026, wd, 0.008, 4, parent=p, loc=(x, 0.0, CHAIR["arm"] - 0.026))
+        a = prism("chair arm", [(px, py) for px, py in ol], 0.026, M["chair arm wood"], 0.008, 4, parent=p, loc=(x, 0.0, CHAIR["arm"] - 0.026))
         a.rotation_euler.x = math.radians(-1.6)
         del arm
         for y0, y1, z1, dy in ((-0.285, -0.245, CHAIR["arm"] - 0.018, -0.030), (0.215, 0.255, CHAIR["arm"] - 0.022, 0.085)):      # front leg, back leg
@@ -180,7 +188,7 @@ def easy_chair(loc, rz):
     for y, z, h in ((-0.275, 0.318, 0.060), (0.235, 0.262, 0.050)):
         rbox("chair cross rail", (2 * w - 0.06, 0.022, h), (0, y, z), wd, 0.005, 3, parent=p)
     a = math.radians(-7)
-    cushion("seat cushion", 0.560, 0.560, 0.125, 0.04, p, (0, -0.030, CHAIR["seat"] - 0.055), (a, 0, 0), dent=((0.0, 0.03, 0.15, 0.16, 0.020), (-0.10, -0.13, 0.09, 0.12, 0.006), (0.10, -0.13, 0.09, 0.12, 0.006)), seed=4)
+    cushion("seat cushion", 0.560, 0.560, 0.125, 0.04, p, (0, -0.030, CHAIR["seat"] - 0.055), (a, 0, 0), dent=((0.0, 0.03, 0.15, 0.16, 0.034), (-0.10, -0.13, 0.09, 0.12, 0.006), (0.10, -0.13, 0.09, 0.12, 0.006)), seed=4)
     b = math.radians(90 - 17)
     cushion("back cushion", 0.560, 0.520, 0.115, 0.04, p, (0, 0.290, 0.655), (b, 0, 0), dent=((0.0, -0.06, 0.16, 0.14, 0.016), (0.02, 0.15, 0.10, 0.07, 0.010)), seed=9)
     # the frame of the back, seen from behind: two stiles, a top and a low rail, webbing between

@@ -14,7 +14,7 @@ from clutter_lay import solid, tree, triangles
 
 SMALL, TOUCH, SINK, LOOK = 0.45, 0.00025, 0.0003, 0.030                             # metres: what counts as small; touching; gone in; how deep and far is looked
 WORDS = ("her_kitchen", "romania_table", "suitcase_hall", "friend_room")           # places whose o["only"] is a list of states, not a thing's own name
-OUT = "/tmp/claude-0/s/649034347245/scratchpad/detail/contact.txt"
+OUT = os.environ.get("CONTACT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "out", "detail", "contact.txt")
 
 
 def top(o):
@@ -161,6 +161,7 @@ def contact(place, write=True, skip=("smoke", "steam", "haze", "air", "mist", "g
     if write:
         old = open(OUT).read().split("\n== ") if os.path.exists(OUT) else []
         keep = [("" if q.startswith("== ") else "== ") + q.strip() for q in old if q.strip() and not q.lstrip("= ").startswith(place + ":")]
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
         with open(OUT, "w") as f:
             f.write("\n\n".join(keep + [text]) + "\n")
     return out

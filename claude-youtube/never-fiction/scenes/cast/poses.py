@@ -91,6 +91,23 @@ def trolley(sk):
                 trolley.__doc__, {"seat": [[-0.75, -0.13, seat - 0.10], [0.75, 0.90, seat]]}, dict(holds={"both": "phone"}, dressing="left"))
 
 
+def trolley_one_hand(sk):
+    """The same seat on the trolley, later: the phone in the right hand alone, the dressed left hand resting on his left thigh."""
+    k, seat = K(sk), 0.80
+    spec, a, s0 = first(sk, "student", "trolley")
+    phone = np.array([0.020 * k, -0.425 * k, seat + 0.265 * k])
+    st = {**moved(a, pelvis=(0, 1, 0), thigh_l=(-4, -4, -1), clavicle_l=(0, 1, 6), head=(-6, 1, 1)),
+          **arms("l", clavicle=(0, 3, -5), upperarm=(8, 20, -14), lowerarm=(0, 0, -36), hand=(30, 0, 4))}
+    thigh = lambda s, t: (1 - t) * s.at("thigh_l") + t * s.at("calf_l")      # noqa: E731
+    want = [point(grip("l"), lambda s: thigh(s, 0.70) + [0.040 * k, 0, 0.096 * k], 0.006), point(place_of("calf_l", 0), [0.245 * k], 0.008), pointing(palm("l"), (-0.34, 0.06, -0.94), 9), pointing(along("l"), (0.02, -0.99, -0.06), 11),
+            point(place_of("lowerarm_l", 0), [0.325 * k], 0.02), point(place_of("lowerarm_l", 1), [-0.030 * k], 0.03),
+            point(grip("r"), phone + [-0.030, 0.006, -0.016], 0.010), pointing(palm("r"), (0.50, 0.36, 0.78), 14), pointing(along("r"), (0.60, -0.78, 0.16), 14),
+            eyes_on(phone, 0.66, 14), point(place_of("lowerarm_r", 0), [-0.225 * k], 0.02),
+            lambda s: (s.at("thigh_l")[2] - s.at("calf_l")[2] - 0.010) / 0.012, lambda s: (s.at("thigh_r")[2] - s.at("calf_r")[2] - 0.004) / 0.012]
+    return Pose(st, ARM("l") + ARM("r") + ["head", "neck_01", "neck_02", "thigh_l", "thigh_r"], want, dict(left=LYING, right=HOLDS_PHONE), seat, "hang",
+                trolley_one_hand.__doc__, {"seat": [[-0.75, -0.13, seat - 0.10], [0.75, 0.90, seat]]}, dict(holds={"right": "phone"}, dressing="left"))
+
+
 def armchair(sk):
     """Sunk in the low easy chair before a television (student_room: cushion 0.405, wooden arms 0.585, 0.31 to each side): hips
     forward, back rounded against the cushion, forearms on the arms."""
@@ -334,9 +351,9 @@ def hands_stay(s0, sides="lr", up=0.0, tol=0.002):
     return w
 
 
-def breathes(sk):
+def breathes(sk, pose="trolley"):
     """Breathing in on the trolley: chest and shoulders rise by some 7 mm, the head sinks by 8 degrees; the phone stays."""
-    spec, a, s0 = first(sk, "student", "trolley")
+    spec, a, s0 = first(sk, "student", pose)
     st = moved(a, spine_03=(0, 0, 0.4), spine_04=(0, 0, 0.7), spine_05=(0, 0, 0.9), clavicle_l=(0, -2.2, 0), clavicle_r=(0, -2.2, 0), neck_01=(0, 0, -2.5), neck_02=(0, 0, -2.5), head=(0, 0, -5.0))
     return Pose(st, [f"{b}_{sd}" for b in ("upperarm", "lowerarm", "hand") for sd in "lr"], hands_stay(s0), spec["digits"], 0.80, "hang", breathes.__doc__, spec["props"],
                 {k: spec[k] for k in ("holds", "dressing") if k in spec})
@@ -415,7 +432,7 @@ def steps_past(sk):
 
 
 OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall": hair_out, "window": worktop_cup, "table": reaches, "door_b": steps_off},
-      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "stand": at_rest, "walk": walking, "trolley_b": breathes, "armchair_b": leans_in, "stool_b": lab_breath, "stand_b": other_foot, "walk_b": other_step},
+      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "stand": at_rest, "walk": walking, "trolley_b": breathes, "trolley2": trolley_one_hand, "trolley2_b": lambda sk: breathes(sk, "trolley2"), "armchair_b": leans_in, "stool_b": lab_breath, "stand_b": other_foot, "walk_b": other_step},
       "partner": {"window": worktop_lean, "phone": phone_ear, "table": at_table},
       "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r"), "phone_b": phone_down},
       "guest": {"stairs": frozen, "step": phone_read},

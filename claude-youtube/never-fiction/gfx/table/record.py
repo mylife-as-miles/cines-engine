@@ -152,7 +152,9 @@ def clock(e, hours, root):
     return things(e, "clock", root, over)
 
 
-def phone(e, root, screen=None): return [dict(it, mat=screen or NAMES["phone glass"]) if "phone_screen" in it["mesh"] else it for it in things(e, "phone", root)]
+def phone(e, root, screen=None):
+    """A phone on `root`. Round a screen with marks on it (chat.py) the black glass is calmer: its rounded edge does not glitter."""
+    calm = dict(NAMES["phone glass"], rough=.05, spec=.022); return [dict(it, mat=screen or NAMES["phone glass"]) if "phone_screen" in it["mesh"] else dict(it, mat=calm) if screen and "press" in screen and it["mat"] is NAMES["phone glass"] else it for it in things(e, "phone", root)]
 
 
 TIMES = json.loads((Path(__file__).with_name("times.json")).read_text())      # when each word is read, in seconds of its shot: the voice's clock
@@ -189,7 +191,7 @@ def cloth(e, at, rot, size=(150, 130)):
 class OwnerPhone:
     """0.02, 2.22 The owner's phone, face up on the dark oak, and on it the chat with his own words. The camera begins over the whole phone and
     goes down to the last message; the phone shakes once as it arrives."""
-    mode, seconds, run, span, foot = "keys", 4.2, (.10, 3.75), (178, 69), -41.5; mid = (.0, .0, 0.0); step = 1; n = 24; lit, halo = .5, .60; AT = (0, 0, -6.0)      # run: when the camera goes; span: how much of the table it sees from top to bottom, first and last (mm)
+    mode, seconds, run, span, foot = "keys", 4.9, (.10, 4.10), (178, 69), -41.5; mid = (.0, .0, 0.0); step = 1; n = 24; grain, halo = .5, .60; AT = (0, 0, -6.0)      # run: when the camera goes; span: how much of the table it sees from top to bottom, first and last (mm)
 
     def __init__(s, e): s.m = C.Chat(e, s.mode, s.cue); s.still = cloth(e, (-118, 84), 17.0) + [oak(e)]
     def quick(s, t): return True
@@ -309,19 +311,19 @@ class Call:
 
 
 class ThreePhones:
-    """3.08 Three plain phones in a row wake one after another, a call each: his in white, the two others' in gold."""
-    seconds = 9.0; mid = (.0, .0, 0.0); wide = 46.0; step = 2; level = 7.8; PLACES = [(-98, 2, 5.0), (2, -3, -3.0), (101, 4, -7.0)]; lit = ("white", "gold", "gold")
+    """3.08 Three plain phones in a row wake one after another, and each calls: his in a cool light, the two others' in a warm one. Each is answered."""
+    seconds = 9.0; mid = (.0, .0, 0.0); wide = 46.0; step = 2; level = 7.8; PLACES = [(-83, 2, 3.5), (1, -3, -2.0), (85, 3, -4.5)]; grain = .5
 
     def __init__(s, e):
-        s.still = [oak(e)]
+        s.still, s.calls = [oak(e)], []
         for k, (x, y, r) in enumerate(s.PLACES):
-            ph = phone(e, put(x, y, r), dict(kind=5, tex="none", rough=.11, spec=.045)); c = Call(e, s.lit[k], s.cue["on"][k])
+            ph = phone(e, put(x, y, r), dict(C.Chat.mat(None), press=.45)); c = C.Screen(e, "call_cool" if k == 0 else "call_warm", "answer=1.450", LONG["three_phones"] + 1.2 - s.cue["on"][k], s.cue["on"][k]); s.calls.append((c, put(x, y, r)))
             for it in ph:
                 if "phone_screen" in it["mesh"]: it["live"] = c.live
             s.still += ph
 
-    def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-15 + 28 * u, -6, 0), .457, 31, -13 + 6 * u); return dict(eye=eye, at=at, mm=48, fstop=5.6, focus=reach(eye, at, (0, -18, 8)))
-    def light(s, t): return dict(lamp=lamp((-.100, .170, .420), (.0, .010, 0), 52, 13.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
+    def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-9 + 17 * u, -1, 0), .408 - .018 * u, 47, -11 + 6 * u); return dict(eye=eye, at=at, mm=48, fstop=8, focus=reach(eye, at, (0, 0, 8)))
+    def light(s, t): return dict(lamp=lamp((-.285, .150, .400), (.006, .002, 0), 62, 23.0, t), room=(.030, .032, .037), wall=(.016, .016, .018), ground=(.030, .017, .010))
 
 
 # ---------------------------------------------------------------- the twelve pages
@@ -453,13 +455,16 @@ class ThisFilm(Slips):
     seconds = 3.4; level = 9.0; n = 24; own, lit = .10, 1.80; OWN = (2, -55, -1.6); fall, sun = (-9.0, -5.0), (-5.0, -4.0); dark = 99.0; root = put(4, -4, 83.0, 2.2)
 
     def more(s, e):
-        ph = phone(e, s.root, dict(kind=5, tex="none", rough=.055, spec=.045)); s.film = first_shot(e)
+        ph = phone(e, s.root, dict(kind=5, tex="none", rough=.055, spec=.045)); a = s.lit if s.lit > 0 else ThisFilm.lit - LONG["this_film"]; s.film = C.Film(e, first_shot(), a, seconds=LONG["this_film"] + 1.2 - ThisFilm.lit)      # in 4.16 it goes on where 4.15 was cut
         if not (K.P.TEX / "slip_title.png").exists(): K.own_title()
         e.put("slip_title", *K.leaf(116, 12, 991, (1.0, .3), .2)); x, y = ((s.at - np.array(s.OWN[:2])) @ np.array([[math.cos(math.radians(s.OWN[2])), -math.sin(math.radians(s.OWN[2]))], [math.sin(math.radians(s.OWN[2])), math.cos(math.radians(s.OWN[2]))]])).T; s.hers[(np.abs(x) < 73) & (np.abs(y) < 13)] = False      # none of the raised slips is under it: the gold ones stand elsewhere in this frame
         for it in ph:
-            if "phone_screen" in it["mesh"]: it["live"] = lambda t: dict(tex=s.film(t - s.lit), glow=ease(s.lit, s.lit + .14, t) * (1.0 - ease(s.dark, s.dark + .16, t)))
+            if "phone_screen" in it["mesh"]: it["live"] = s.face
+            elif it["mat"] is NAMES["phone glass"]: it["live"] = s.rim
         return ph
 
+    def rim(s, t): return {}
+    def face(s, t): o = s.film.live(t); return dict(o, glow=o["glow"] * (1.0 - ease(s.dark, s.dark + .16, t)))
     def quick(s, t): return s.own - .1 < t < s.own + 1.0 or s.lit - .1 < t
     def moving(s, t):
         p = np.clip((t - s.own) / .80, 0, 1); q = 1 - p; x, y, r = s.OWN; o = Slips.moving(s, t)
@@ -470,26 +475,24 @@ class ThisFilm(Slips):
 
 class DarkGlass(ThisFilm):
     """4.16 The phone goes dark. In the black glass there is a gold window; the eye goes to it."""
-    seconds = 3.9; dark = .40; n = 48; step = 6; own, lit, quick = -9.0, -4.0, None
+    seconds = 3.9; dark = .40; n = 64; step = 6; own, lit = -9.0, -4.0
+    def quick(s, t): return t < 1.05
+    def rim(s, t): return dict(spec=.002 + .043 * ease(.36, 1.0, t))
+    def face(s, t): return {**ThisFilm.face(s, t), **s.rim(t)}      # the window comes up in the glass as the picture goes
     def camera(s, t): C = ThisFilm.camera(s, LONG["this_film"], .75 * (t / s.seconds)); f = ease(1.3, 3.4, t); return dict(C, focus=1 / ((1 - f) / C["focus"] + f / 1.9))
     def light(s, t): return dict(Slips.light(s, t), pic=(.17, 2.11, .44, .35))
 
 
-def first_shot(e):
-    """The film's own first shot as a picture for the phone's face: out/gfx/first_shot.mp4 if it is there, else a still of the same place."""
-    v = K.P.ROOT / "out/gfx/first_shot.mp4"; w, h = 1136, 528; still = None; cap = cv2.VideoCapture(str(v)) if v.exists() else None; keep = {}
-
-    def put_(a):
-        a = a[..., ::-1]; H, W = a.shape[:2]; k = w / h; a = a[:, round((W - H * k) / 2):round((W + H * k) / 2)] if W / H > k else a[round((H - W / k) / 2):round((H + W / k) / 2)]; a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        return e.tex(np.rot90(F.untone(a, n=10, **LOOK) / 2.0 ** -1, 3).astype(np.float16).copy())
+def first_shot():
+    """The film's own first shot, for the phone's face: at(seconds) -> its picture. From out/clips, else a still of the same place."""
+    v = next((q for q in (K.P.ROOT / "out/clips/0.01a.mp4",) if q.exists()), None); cap = cv2.VideoCapture(str(v)) if v else None; keep = {}
 
     def at(t):
-        i = max(int(t * F.FPS), 0) if cap else 0
+        i = max(int(t * F.FPS + .5), 0) if cap else 0
         if i not in keep:
-            if cap: cap.set(cv2.CAP_PROP_POS_FRAMES, i % max(int(cap.get(cv2.CAP_PROP_FRAME_COUNT)), 1)); a = cap.read()[1]
-            else: a = cv2.imread(str(K.P.ROOT / "out/stages/hospital_bay/look_him_graded.png"))
-            for q in keep.values(): q.release()
-            keep.clear(); keep[i] = put_(a)
+            if cap: cap.set(cv2.CAP_PROP_POS_FRAMES, min(i, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) - 1)); a = cap.read()[1]
+            else: a = cv2.imread(str(next(q for q in (K.P.ROOT / f"out/stages/hospital_bay/{n}_graded.png" for n in ("final_him_night", "look_him")) if q.exists())))
+            keep.clear(); keep[i] = a
         return keep[i]
     return at
 
@@ -512,7 +515,7 @@ IDS = {"0.02a": "owner_phone", "2.06a": "sheet_decision", "2.12a": "calendar", "
        "4.06a": "sheet_protect", "4.07b": "sheet_homicide", "4.02a": "monitor", "4.03a": "monitor_voice", "4.14a": "slips", "4.15a": "this_film", "4.16a": "dark_glass", "4.18a": "page_six"}
 PLAN = {q["id"]: q["sec"] for q in json.loads((K.P.ROOT / "design/shotplan.json").read_text())["shots"]}
 if (K.P.ROOT / "edit/cut.json").exists(): PLAN.update({q["id"]: q["seconds"] for q in json.loads((K.P.ROOT / "edit/cut.json").read_text())["shots"] if q["id"] in PLAN})      # the cut knows the recorded voice
-LONG = {n: PLAN[i] for i, n in IDS.items() if i in PLAN}
+LONG = {n: max(PLAN[i], TIMES.get(n, {}).get("seconds", 0)) for i, n in IDS.items() if i in PLAN}
 
 
 def shot(name, w, h):
@@ -556,10 +559,10 @@ def printed(q, a, i, t, grain=0):
     m = np.zeros((h, w), np.float32); cv2.fillPoly(m, [np.round(cv2.convexHull(p.astype(np.float32)) * 16).astype(np.int32)], 1.0, cv2.LINE_AA, 4); m = (1 - .9 * cv2.GaussianBlur(m, (0, 0), 2.0 * w / 1920))[..., None]; return (o + (halo.halo(o, k, .03).astype(np.float32) - o) * m + .5).astype(np.uint8)
 
 
-def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: printed(b.q, b(t, w, h, i), i, t), t1 - t0, path, (w, h), t0, vf="grain", lit=getattr(b.q, "lit", 1.0))      # no light is added round his photograph
+def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: printed(b.q, b(t, w, h, i), i, t), t1 - t0, path, (w, h), t0, vf="grain", lit=getattr(b.q, "grain", 1.0))      # no light is added round his photograph
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, n), frame, t, .010 * getattr(q, "lit", 1.0))
+def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, n), frame, t, .010 * getattr(q, "grain", 1.0))
 
 
 def main(a):
@@ -568,6 +571,7 @@ def main(a):
     elif a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, int(opt("--n", 40))), a[3])
     elif a[0] == "final":
         for i in a[1:]:
+            if i in ("4.15a", "4.16a") and not (K.P.ROOT / "out/clips/0.01a.mp4").exists(): sys.exit(f"{i} waits for out/clips/0.01a.mp4, the film that plays on its phone")
             if i in IDS: c = SHOTS[IDS[i]]; clip(IDS[i], K.P.ROOT / f"out/clips/{i}.mp4", 1920, 1080, getattr(c, "n", 16), getattr(c, "step", 4), 0.0, LONG[IDS[i]] + 1.0)
     else: clip(a[1], a[2], w, h, int(opt("--n", 16)), int(opt("--step", getattr(SHOTS[a[1]], "step", 4))), float(opt("--from", 0)), float(opt("--to", shot(a[1], w, h).seconds)))
 

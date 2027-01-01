@@ -301,6 +301,8 @@ class Way:
                 over(out[Y0:Y1, X0:X1], q, np.float32(K))
             for it in p["items"]:
                 b = g.get(it["name"], 1.0)
+                if b and it["kind"] == "screen":                   # card=0>1@0.9+0.3: when the card comes
+                    it = dict(it, card=float(np.mean(now.get("card", 1.0))))
                 if b:
                     if down.get(it["name"]):
                         lower = lambda q: [q[0], q[1], q[2] - down[it["name"]]]
@@ -331,7 +333,7 @@ class Way:
 
 
 # ---------------------------------------------------------------- a shot
-ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-aq-mode", "3", "-psy-rd", "1.0:0.3", "-maxrate", "24M", "-bufsize", "48M", "-pix_fmt", "yuv420p", "-g", "500",
+ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-aq-mode", "3", "-psy-rd", "1.0:0.3", "-pix_fmt", "yuv420p", "-g", "500",
           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart"]      # as edit/film.py has it
 
 

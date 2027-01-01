@@ -3,7 +3,8 @@
   "Where the pieces of music start and end: the cut they were written for (1 January, 03:03). edit/cut.py gives the pauses a little more or less so that these rows keep their times, and no line is hurried.",
   "at: row -> seconds. instead: how long a real recording's row was while the narrator stood in for it; when the recording comes, everything after it moves by the difference.",
   "Written again when the music is written for another cut.",
-  "joined: shots whose length in frames the next shot's clip goes on from, because both are one move. If one changes, the next clip must be filmed again; edit/cut.py says so."
+  "joined: shots whose length in frames the next shot's clip goes on from, because both are one move. If one changes, the next clip must be filmed again; edit/cut.py says so.",
+  "picture leads: shots whose picture comes in so many frames before their row, in the pause after the sentence before. Only the cut moves: rows, voices and music stay. A sound that belongs to the picture goes with it: make the effects again (parts.py --only effects)."
  ],
  "at": {
   "0.07": 35.566,
@@ -41,6 +42,9 @@
   "3.19": 7.239,
   "4.03": 4.103,
   "4.19": 22.419
+ },
+ "picture leads": {
+  "0.02a": 16
  },
  "joined": {
   "0.05b": [69, "0.06a"],

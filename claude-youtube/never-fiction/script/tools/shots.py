@@ -94,7 +94,7 @@ S = {
 '3.12': [(1, 'evidence_table', 'owner_picks_up', 'lamp', 'hand', "The third phone lights and shakes on the oak. It doesn't ring. A hand picks it up.", 'the phone moves')],
 '3.13': [(1, 'drive_night', 'officers', 'blue', 'officer_a,officer_b', 'Two officers from behind at the front door. The camera stays in the street.', 'push 2%')],
 '3.14': [(1, 'drive_night', 'glass_gold', 'blue', '', 'Her car. Blue light goes round the brick, and the gold in the glass stays.', 'still, the light moves')],
-'3.15': [(1, 'drive_night', 'officer_car', 'blue', 'officer_a', 'Her car from behind. A yellow jacket stops beside it.', 'push 2%')],
+'3.15': [(1, 'drive_night', 'officer_car', 'blue', 'officer_a', 'Her car from behind. A navy jacket with silver bands stops beside it.', 'push 2%')],
 '3.16': [(1, 'evidence_table', 'two_pins', 'lamp', '', 'Two gold pins side by side: the blank slip, and 2.40am.', 'slide 3%')],
 '3.16b': [(1, 'her_kitchen', 'phone', 'night', '', 'Her kitchen table. The phone, still dark. We stay on it after the words.', 'push 2%')],
 '3.17': [(.5, 'drive_night', 'every_window', 'blue', '', 'Every window of the house lit, a patrol car outside.', 'pull back 4%'),

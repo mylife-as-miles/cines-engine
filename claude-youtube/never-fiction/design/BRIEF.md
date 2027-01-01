@@ -78,7 +78,7 @@ Generic adults, no likeness of anyone. Real clothes, real hair. Mostly from behi
 | `partner` | a man in his twenties, at home late, from behind | soft jumper, joggers, socks |
 | `friend` | a woman in her twenties, phone at her ear, from behind or three-quarter back | big cardigan, leggings or soft trousers |
 | `guest` | a man in his thirties, coat still on, from behind | padded winter jacket, work trousers, shoes |
-| `officer_a`, `officer_b` | two police officers, from behind | dark uniform, plain yellow jacket, no words, no badge |
+| `officer_a`, `officer_b` | two police officers, from behind | dark uniform, navy jacket with two flat silver bands, no words, no badge |
 | `nurse` | from behind | plain teal scrubs |
 | `detective` | a woman in her forties, from behind or hands only | dark trouser suit |
 

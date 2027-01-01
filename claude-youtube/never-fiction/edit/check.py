@@ -5,9 +5,9 @@
 
 Give it the same --from, --to and --as-planned that film.py had. It says what is wrong and ends with "ALL GOOD" or the number of faults.
 Faults      a wrong length, size, frame rate, colour tag or number of frames; times that do not run on evenly; decode errors; black or frozen
-            frames; a cut that is not where the list has it; a shot with a mean luma under 30 or over 140; the border of a picture in the
+            frames; a cut that is not where the list has it; a shot with a mean luma under 30 or over 140 (0.03a: 150, see clip_check.py); the border of a picture in the
             frame; a voice line that is cut short, runs into the next one or is not where it should be; loudness other than -14 LUFS, a true
-            peak above -1.5 dBTP; music in a silence.
+            peak above -1.5 dBTP; music in a silence; grain that beats because the encoder starves it (clip_check.py, full size only).
 To look at  a jump inside a shot (a light that goes out is one); sound that is not there yet; everything in out/film/missing.txt.
 The first, middle and last frame of every shot go to <film>_sheet_1.jpg, _2.jpg ... beside the film, two shots to a row, in the order of the cut;
 <film>_sheets.txt says which row holds which shot. Nothing is written on the pictures.
@@ -25,6 +25,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
+import clip_check  # noqa: E402
 
 FPS = 24
 LUMA = np.array([.2126, .7152, .0722], np.float32)
@@ -91,7 +92,7 @@ def pictures(film, info, cut, take, bad, see):
         if not len(l): bad(f"{s['id']} is not in the film"); continue
         if l.min() < 6: bad(f"{s['id']} is black from {(a + int(np.argmax(l < 6))) / FPS:.2f} s")
         elif l.mean() < 30: bad(f"{s['id']} is too dark: mean luma {l.mean():.0f}")
-        elif l.mean() > 140: bad(f"{s['id']} is too bright: mean luma {l.mean():.0f}")
+        elif l.mean() > clip_check.BRIGHTER.get(s["id"], clip_check.LIGHT[1]): bad(f"{s['id']} is too bright: mean luma {l.mean():.0f}")
         same, run, most = m < .02, 0, 3 if H >= 1080 else 1e9 if re.match("still|$", s["move"]) else 16       # a small test loses its grain in the encoder: there a slow move may rest a while
         for i, q in enumerate(same):
             run = run + 1 if q else 0
@@ -104,6 +105,12 @@ def pictures(film, info, cut, take, bad, see):
         if k >= len(moved) or q.get("goes_on") == "same camera": continue
         near = np.r_[moved[max(1, k - 4):k], moved[k + 1:k + 5]]
         if moved[k] < 2 * np.median(near) + .5: (see if q["picture"]["file"] == s["picture"]["file"] else bad)(f"no cut to be seen between {s['id']} and {q['id']} at {k / FPS:.2f} s")
+    if H >= 1080:                                                     # does the grain stay even, or does the encoder starve it?
+        see(f"{os.path.getsize(film) * 8 / (len(luma) / FPS) / 1e6:.0f} Mbit/s")
+        for s in shots:
+            if s["frames"] < 24: continue
+            r, g = clip_check.grain(film, (s["start"] - f0) / FPS, min(s["frames"], 48))
+            if r < clip_check.STEADY: (see if s["picture"]["source"] == "real" else bad)(f"{s['id']}: the grain beats, {r:.2f} (0.85 or more is steady), its strength {g:.2f}")
     for s in shots:                                                   # borders, at full size
         for i in (0, s["frames"] - 1):
             a = grab(film, (s["start"] - f0 + i) / FPS, (W, H)).astype(np.float32) @ LUMA; b = border(a)

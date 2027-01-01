@@ -65,8 +65,8 @@ def roll(pictures, size, out, camera, fps=24, deliver=(1920, 1080), graded=True)
         if two is None:
             vf = grain.moving(grade(), sum(ord(c) * (i + 7) for i, c in enumerate(os.path.basename(out))) % 9973, grain.level(rgb)) if graded else "null"
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-            two = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", f"{fps:g}", "-i", "-", "-filter_complex" if ";" in vf else "-vf", vf,
-                                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+            two = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", f"{fps:g}", "-i", "-", "-filter_complex" if ";" in vf else "-vf", vf + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         two.stdin.write(rgb.tobytes())
         n += 1
     th.join()

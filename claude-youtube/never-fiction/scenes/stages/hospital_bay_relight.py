@@ -250,7 +250,7 @@ LOOKS = {
     "white": ((0.98, 1.00, 0.97), (0.84, 0.92, 1.00), (0.0, 0.1), 1.36), "room": ((1.00, 0.84, 0.90), (0.54, 0.50, 0.84), (-0.5, 0.1), 0.42),
     "sea": ((0.66, 0.87, 1.00), (0.38, 0.74, 0.96), (0.1, 0.55), 0.82), "black": ((0.60, 0.75, 1.00), (0.60, 0.75, 1.00), (0.0, 0.0), 0.02),
     "lab": ((0.64, 1.00, 0.86), (0.44, 0.70, 0.92), (0.45, 0.2), 0.70), "face": ((1.00, 0.91, 0.93), (0.46, 0.52, 0.82), (-0.3, -0.25), 0.60),
-    "red": ((1.00, 0.36, 0.42), (0.50, 0.30, 0.56), (0.3, -0.3), 0.32),
+    "red": ((1.00, 0.36, 0.42), (0.50, 0.30, 0.56), (0.3, -0.3), 0.32), "ice": ((0.74, 0.90, 1.00), (0.52, 0.80, 1.00), (0.5, -0.4), 1.10),
 }
 
 
@@ -283,6 +283,38 @@ def measured():
         h = np.minimum(h, h[:, 2:] * np.array([1.0, 1.03, 1.0])) * np.array([0.95, 0.98, 1.05])       # neither red nor green over blue: a screen's white is cool
         white.append(np.minimum(y, 1.9) ** 0.72 * h / (h @ np.array([0.2126, 0.7152, 0.0722]))[:, None])
     return white
+
+
+def screen(t, looks, cuts, offset=0.0, stop=None, off=None, least=0.34, lean=1.0):
+    """The set's light where one sees what it does to the room: at every cut another programme (looks: names of LOOKS) with its light on another side
+    of the glass, so the shadow of what stands before it jumps; between the cuts it drifts, and a measured screen (out/light) gives it its life.
+    cuts: seconds from the clip's first picture. looks: one more than cuts, each name or name:side:height (-1 .. 1, from the sitter's left to right)."""
+    film = measured()
+    if not film:
+        raise SystemExit("no measured television light in out/light (scenes/tv_light.py)")
+    Y, out, grid = np.array([0.2126, 0.7152, 0.0722]), [], [(i - 1.0, 2.0 * j - 1.0) for j in range(2) for i in range(3)]
+    for v in np.asarray(t, float):
+        v = min(v, float(stop)) if stop is not None else v
+        k = sum(v >= c - 1e-6 for c in cuts)
+        name, *at = looks[k].split(":")
+        side, high = (float(at[0]) if at else LOOKS[name][2][0]), (float(at[1]) if len(at) > 1 else LOOKS[name][2][1])
+        u, c1, c2, lv = v - ([-0.6] + list(cuts))[k], *(np.array(q) for q in LOOKS[name][:2]), LOOKS[name][3]
+        a = film[(k * 5 + int(offset)) % len(film)]
+        y = a @ Y
+        live = float(y[min(int(u * 24) + 7, len(a) - 1)] / y.mean()) ** 0.8
+        side, high = side + 0.16 * math.sin(u * 1.1 + k), high + 0.12 * math.sin(u * 0.8 + 2 * k)
+        w = np.array([math.exp(lean * (1.5 * side * x + 0.9 * high * z)) for x, z in grid])
+        w *= 6 / w.sum()
+        g = {}
+        for n, (x, z) in enumerate(grid, 1):
+            m = 0.5 + 0.5 * math.tanh(1.2 * (side * x + high * z))
+            rgb = c2 + (c1 - c2) * m
+            g[f"tv{n}"] = rgb / (rgb @ Y) * w[n - 1]
+        lv = max(least, lv ** 0.6 * 0.66 * live * (1 + 0.03 * math.sin(u * 5.3 + k)))
+        if off is not None:
+            lv *= float(np.interp(v - float(off), [0.0, 0.03, 0.09], [1.0, 0.22, 0.0]))
+        out.append({q: [float(c * lv) for c in r] for q, r in g.items()})
+    return out
 
 
 def tv(t, seed=1, offset=0.0, stop=None, off=None, least=0.34):
@@ -360,6 +392,8 @@ def programme(name, t, seed, args):
         return [{**{k: float(v[i]) for k, v in g.items()}, **rest[i]} for i in range(n)]
     if name == "hold":
         return [{} for _ in t]
+    if name == "screen":
+        return screen(t, str(args["--looks"]).split(","), [float(q) for q in str(args["--cuts"]).split(",")], float(args.get("--offset", 0)), args.get("--stop"), args.get("--off"), float(args.get("--least", 0.34)))
     if name == "tv":
         return tv(t, seed, float(args.get("--offset", 0)), args.get("--stop"), args.get("--off"), float(args.get("--least", 0.34)))
     if name == "beacon":                                                            # b1 .. b12 round the bar; each picture is open for half its time
@@ -821,8 +855,8 @@ def clip(npz, out, o):
         box = np.s_[max(0, ys[0] - 4):ys[-1] + 5, max(0, xs[0] - 4):xs[-1] + 5]
     sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (p.w, p.h) else ""
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for i, g in enumerate(frames):
         lin, blown = light(g), None
         if figure:
@@ -854,17 +888,19 @@ def clip(npz, out, o):
 
 # ---------------------------------------------------------------- the shots of the plan that this tool makes
 ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", seed=5)
+SET = dict(npz="student_room/final_wall_tv.layers.npz", program="screen", move="push 2%", plane=1.7)                       # the set from behind: its light jumps over the wall
 RUN = dict(ROOM, run="2.00a", offset=981.88)                                        # one stretch of the programme under four shots: the light carries on over the cuts
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 LAB = dict(npz="teaching_lab/final_{cam}_day.layers.npz")
 SHOTS = {
-    "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks"),
+    "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=121),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
-    "0.05a": dict(ROOM, offset=949.17), "2.00a": RUN, "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
+    "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.375,1.292,2.167"),                 # frames 9, 31, 52
+    "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
     "2.04a": dict(LAB, program="cloud", life="breathes"), "2.04b": dict(LAB, program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.05a": dict(npz="student_room/final_{cam}_day.layers.npz", program="cloud"),
     "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", names="t8,t7,t6,t5,t4,t3,t2,t1", found=0.9, life="breathes"),
-    "2.10a": dict(ROOM, offset=1116.04, stop=1.25),
+    "2.10a": dict(SET, looks="lab:0.7:0.2,sea:-0.7:-0.2", cuts="0.75", stop=1.25, offset=6),
     "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", offset=564.17, off=0.75),
     "2.20a": dict(STREET), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", force=0.8),
 }
@@ -890,15 +926,18 @@ def ready(i, extra):
     q, c = plan[i], dict(SHOTS[i])
     npz = os.path.join(OUT, c.pop("npz").format(cam=q["cam"]))
     sec = float(q["sec"])
-    o, cam = {"--" + k: v for k, v in c.items()}, npz.replace(".layers.npz", ".camera.json")
+    o, cam = {"--" + k: v for k, v in c.items() if k != "frames"}, npz.replace(".layers.npz", ".camera.json")
     cut = os.path.join(EDIT, "cut.json")
     if os.path.exists(cut):                                                         # as long as the cut has it, and never shorter than the plan
         S = json.load(open(cut))["shots"]
         k = next((k for k, r in enumerate(S) if r["id"] == i), None)
         if k is not None:
-            sec = S[k]["frames"] / 24.0
+            sec = c.get("frames", S[k]["frames"]) / 24.0
             if "run" in c:
                 o["--offset"] = c["offset"] + (S[k]["start"] - next(r["start"] for r in S if r["id"] == c["run"])) / 24.0
+            if "move" in c:                                                         # a clip that has a move of its own where the cut says "still"
+                S[k]["move"] = c["move"]
+                del o["--move"]
             if "--move" not in o and "--move" not in extra:
                 o.update(travels(S, k, npz, cam))
     o = {"--seconds": sec + 1.0, "--over": sec, "--deliver": "1920x1080", **o}

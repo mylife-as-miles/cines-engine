@@ -1883,7 +1883,7 @@ def outfit(cid, pose, names, name=None, log=print):
             onto = [(body_, how[n].get("off", 0.003))] + [(Solid(G[o].P, G[o].T), 0.0015 + how[o].get("thick", 0.0025) * 0.5 + how[n].get("thick", 0.0025) * 0.5) for o in names[:k]]
             G[n].P = stand_off(G[n].P, G[n].T, onto, seats, log=lambda t, n=n: log(f"  fit of the {n}: {t}"))
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
-    solids, parts = {}, []
+    solids, parts, bare = {}, [], set()
     for k in range(len(names) - 1, -1, -1):                        # outermost first: what lies under gives way
         n = names[k]
         for o in outer_:
@@ -1928,7 +1928,10 @@ def outfit(cid, pose, names, name=None, log=print):
             i = g.names.index("back")
             q = g.K[:, :, :2].mean(1)
             nk = cKDTree(resample(np.array(g.info["cut"]["back:neck"]), 40)).query(q)[0]
-            drop |= (g.piece == i) & (nk > 0.085) & (q[:, 1] > g.info["hem"] + 0.12)
+            long_ = g.P[g.T[g.piece == i]][..., 2].min() < solids["cardigan"].P[:, 2].min() + 0.03
+            drop |= (g.piece == i) & (nk > 0.085) & ((q[:, 1] > g.info["hem"] + 0.12) | (not long_))
+            drop |= np.isin(g.piece, [j for j, q_ in enumerate(g.names) if q_.startswith(("sleeve", "cuff"))])      # and its sleeves, which nobody ever sees
+            bare.add(n)
         if names[k + 1:] and not any(q.startswith("sleeve") for q in g.names):
             drop |= by_armhole(g, 0.05 if any(G[o].info.get("lapel") for o in names[k + 1:]) else 0.010)    # no sleeves of its own
         cut = min([G[o].info["button_y"][0] + h.get("cut", -0.03) for o in names[k + 1:] if G[o].info.get("button_y") and G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
@@ -1980,7 +1983,7 @@ def outfit(cid, pose, names, name=None, log=print):
     for n in names:
         for sd, sg in (("l", 1), ("r", -1)):
             hem = [v for k, v in G[n].edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")] + [v for k, v in G[n].edges.items() if k.startswith(f"cuff_{sd}")]
-            if hem:
+            if hem and n not in bare:
                 E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
                 d_ = unit(W - E)
                 t1 = np.percentile((G[n].P0[np.unique(np.concatenate(hem))] - W) @ d_, 10)

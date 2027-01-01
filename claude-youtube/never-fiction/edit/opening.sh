@@ -32,6 +32,7 @@ elif [ "${1:-}" = title ]; then
   end=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$O/title.mp4"); ffmpeg -loglevel error -y -ss "$(python3 -c "print($end - ${TITLE_BACK:-0.6})")" -i "$O/title.mp4" -frames:v 1 "$O/title.png"; 
   mkdir -p out/send; cp "$O/title.mp4" "out/send/The title.mp4"; cp "$O/title_phone.mp4" "out/send/The title - phone.mp4"; cp "$O/title.png" "out/send/The title.png"; ls -la out/send/The\ title*
 else
+  python3 edit/cut.py --quiet; run $locked $PY audio/tools/parts.py --out out/score/stems_voice --only effects || exit      # the effects lie where the pictures have them today
   film --from 0.01 --to 0.07 --without 0.06 --out "$O/opening.mp4" || exit
   film --from 0.01 --to 0.07 --out "$O/opening_narrator.mp4" || exit
   for f in opening opening_narrator; do run $locked $PY edit/check.py "$O/$f.mp4" --from 0.01 --to 0.07; done

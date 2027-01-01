@@ -3,7 +3,7 @@ last steps a little; he shifts his weight to the other foot and breathes; the pa
 
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- look  <out.png> [--res 640x360] [--spp 12] [--box x0,y0,x1,y1] [--pose 0]
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- plate <folder> 0|1 [--spp 24]        first and last picture, base and blue
-    heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- hand  <folder>                      the hand with the torch anew, in both
+    heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- hand|head <folder>                  that part of him anew, in both
     light <bpy python> -I scenes/stages/shared_hall_officer.py -- shape <folder>                       the place and him as triangles, no drawing
     heavy <graphics python> scenes/stages/shared_hall_officer.py film <folder> <out.mp4> [--seconds 6.1] [--still t out.png] [--sheet out.png]
 
@@ -23,8 +23,8 @@ UP, LONG = 2.60, 5.40
 SPOT = (0.70, 4.92, 16.0)                                                                     # x, y, the way he faces (degrees right of +y)
 CAMS = (dict(loc=(1.62, 2.48, UP + 0.84), az=-9.5, el=0.0, lens=22, shift=0.004), dict(loc=(1.605, 2.54, UP + 0.89), az=-9.5, el=0.0, lens=22, shift=0.004))
 BASE = ("bulb", "pane", "street", "air", "line0", "line1", "line2", "rise_left", "rise_right", "bounce")
-MIX = dict(rise_left=0.60, rise_right=0.20, bounce=1.0)
-HAND = (0.435, 0.405, 0.505, 0.545)                                                           # of the picture, from its top left
+MIX = dict(rise_left=0.60, rise_right=0.20, bounce=1.3)
+PART = dict(hand=(0.435, 0.405, 0.505, 0.545), head=(0.345, 0.030, 0.428, 0.190))               # of the picture, from its top left
 BACK = 2.6                                                                                    # the silver bands in the blue light, white paper = 0.8
 step = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))          # noqa: E731
 
@@ -280,16 +280,16 @@ def blender(a):
         return shape(bpy, man, a[1])
     res = tuple(int(v) for v in o("--res", "1280x720" if a[0] == "plate" else "640x360").split("x"))
     spp = int(o("--spp", 24 if a[0] == "plate" else 12))
-    if a[0] == "hand":                                                                              # the hand with the torch alone, laid into both plates
+    if a[0] in PART:                                                                                # a part of him alone, laid into both plates
         os.environ["LAYERS_DIR"] = os.path.abspath(a[1])
         for i in (0, 1):
             move(man, **POSES[i])
             camera(bpy, sk, CAMS[i])
             bands(bpy)
-            draw(bpy, m, BASE, (1280, 720), 24, keep=f"him_hand_base{i}", box=HAND)
+            draw(bpy, m, BASE, (1280, 720), 24, keep=f"him_{a[0]}_base{i}", box=PART[a[0]])
             bands(bpy, BACK)
-            draw(bpy, m, m.SWEEP, (1280, 720), 24, keep=f"him_hand_blue{i}", box=HAND)
-        print("OFFICER hand", flush=True)
+            draw(bpy, m, m.SWEEP, (1280, 720), 24, keep=f"him_{a[0]}_blue{i}", box=PART[a[0]])
+        print("OFFICER", a[0], flush=True)
         return
     if a[0] == "plate":
         os.environ["LAYERS_DIR"] = os.path.abspath(a[1])

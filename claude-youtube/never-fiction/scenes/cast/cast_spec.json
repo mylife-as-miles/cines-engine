@@ -1350,6 +1350,162 @@
       }
      },
      "props": {}
+    },
+    "trolley2": {
+     "base": "a",
+     "pelvis": 0.9128,
+     "angles": {
+      "pelvis": [4.0, 3.0, 12.0],
+      "spine_01": [1.28, 0.64, -8.0],
+      "spine_02": [1.6, 0.8, -10.0],
+      "spine_03": [1.6, 0.8, -10.0],
+      "spine_04": [1.76, 0.88, -11.0],
+      "spine_05": [1.76, 0.88, -11.0],
+      "neck_01": [0.09, -0.43, -8.42],
+      "neck_02": [-0.88, -0.4, -5.41],
+      "head": [-3.78, 1.46, -10.16],
+      "thigh_l": [-10.06, -9.55, 78.56],
+      "calf_l": [0.0, 0.0, -70.0],
+      "foot_l": [0.0, 0.0, -14.0],
+      "thigh_r": [-4.18, -5.89, 77.4],
+      "calf_r": [0.0, 0.0, -84.0],
+      "foot_r": [0.0, 0.0, -18.0],
+      "clavicle_l": [-0.39, -13.12, 4.07],
+      "upperarm_l": [15.28, 26.61, -28.6],
+      "lowerarm_l": [0.0, 0.0, -38.36],
+      "hand_l": [59.46, 19.16, -27.93],
+      "clavicle_r": [-1.73, 8.82, -15.57],
+      "upperarm_r": [10.33, 2.44, -25.82],
+      "lowerarm_r": [0.0, 0.0, -46.99],
+      "hand_r": [-61.56, 21.15, -12.05]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 7.2,
+       "indexPip": 14.6,
+       "indexDip": 6.0,
+       "middleMcp": 9.5,
+       "middlePip": 16.6,
+       "middleDip": 6.8,
+       "ringMcp": 10.8,
+       "ringPip": 17.7,
+       "ringDip": 7.3,
+       "pinkyMcp": 11.8,
+       "pinkyPip": 18.5,
+       "pinkyDip": 7.6,
+       "thumbMcp": 4,
+       "thumbIp": 8,
+       "opposition": 6,
+       "fingerSpread": 0
+      },
+      "right": {
+       "indexMcp": 28.5,
+       "indexPip": 44.9,
+       "indexDip": 19.5,
+       "middleMcp": 30.0,
+       "middlePip": 46.0,
+       "middleDip": 20.0,
+       "ringMcp": 31.2,
+       "ringPip": 46.9,
+       "ringDip": 20.4,
+       "pinkyMcp": 33.0,
+       "pinkyPip": 48.3,
+       "pinkyDip": 21.0,
+       "thumbMcp": 14,
+       "thumbIp": 22,
+       "opposition": 30,
+       "fingerSpread": -4
+      }
+     },
+     "props": {
+      "seat": [
+       [-0.75, -0.13, 0.7000000000000001],
+       [0.75, 0.9, 0.8]
+      ]
+     },
+     "feet_off": true,
+     "holds": {
+      "right": "phone"
+     },
+     "dressing": "left"
+    },
+    "trolley2_b": {
+     "base": "a",
+     "pelvis": 0.9128,
+     "angles": {
+      "pelvis": [4.0, 3.0, 12.0],
+      "spine_01": [1.28, 0.64, -8.0],
+      "spine_02": [1.6, 0.8, -10.0],
+      "spine_03": [1.6, 0.8, -9.6],
+      "spine_04": [1.76, 0.88, -10.3],
+      "spine_05": [1.76, 0.88, -10.1],
+      "neck_01": [0.09, -0.43, -10.92],
+      "neck_02": [-0.88, -0.4, -7.91],
+      "head": [-3.78, 1.46, -15.16],
+      "thigh_l": [-10.06, -9.55, 78.56],
+      "calf_l": [0.0, 0.0, -70.0],
+      "foot_l": [0.0, 0.0, -14.0],
+      "thigh_r": [-4.18, -5.89, 77.4],
+      "calf_r": [0.0, 0.0, -84.0],
+      "foot_r": [0.0, 0.0, -18.0],
+      "clavicle_l": [-0.39, -15.32, 4.07],
+      "upperarm_l": [15.23, 29.02, -28.58],
+      "lowerarm_l": [0.0, 0.0, -35.68],
+      "hand_l": [58.4, 20.18, -28.49],
+      "clavicle_r": [-1.73, 6.62, -15.57],
+      "upperarm_r": [10.59, 5.31, -24.63],
+      "lowerarm_r": [0.0, 0.0, -44.86],
+      "hand_r": [-62.07, 22.63, -12.93]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 7.2,
+       "indexPip": 14.6,
+       "indexDip": 6.0,
+       "middleMcp": 9.5,
+       "middlePip": 16.6,
+       "middleDip": 6.8,
+       "ringMcp": 10.8,
+       "ringPip": 17.7,
+       "ringDip": 7.3,
+       "pinkyMcp": 11.8,
+       "pinkyPip": 18.5,
+       "pinkyDip": 7.6,
+       "thumbMcp": 4,
+       "thumbIp": 8,
+       "opposition": 6,
+       "fingerSpread": 0
+      },
+      "right": {
+       "indexMcp": 28.5,
+       "indexPip": 44.9,
+       "indexDip": 19.5,
+       "middleMcp": 30.0,
+       "middlePip": 46.0,
+       "middleDip": 20.0,
+       "ringMcp": 31.2,
+       "ringPip": 46.9,
+       "ringDip": 20.4,
+       "pinkyMcp": 33.0,
+       "pinkyPip": 48.3,
+       "pinkyDip": 21.0,
+       "thumbMcp": 14,
+       "thumbIp": 22,
+       "opposition": 30,
+       "fingerSpread": -4
+      }
+     },
+     "props": {
+      "seat": [
+       [-0.75, -0.13, 0.7000000000000001],
+       [0.75, 0.9, 0.8]
+      ]
+     },
+     "feet_off": true,
+     "holds": {
+      "right": "phone"
+     },
+     "dressing": "left"
     }
    },
    "blender": {

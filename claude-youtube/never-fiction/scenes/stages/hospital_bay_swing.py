@@ -142,8 +142,8 @@ def make(full, cloth, bare, out, seconds=5.6, fps=24.0, size=(1920, 1080), gains
             rl.write(big(q.picture(t)), png, sharp + grade)
         return
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade.replace("allf=u", "allf=t+u") + ",format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade.replace("allf=u", "allf=t+u") + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     n = int(round(seconds * fps))
     for i in range(n):
         pipe.stdin.write(rl.raw(big(q.picture(i / fps)), 7 + i).tobytes())

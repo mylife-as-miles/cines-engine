@@ -43,6 +43,21 @@ in 3.42am. A blank slip means: nobody has published this time. It stays blank. T
 Made once, in this order, if `out/gfx/tex` is empty: `table/prints.py`, `$BPY scenes/stages/evidence_export.py`, `table/kit.py`, then any shot.
 The hands need the cast package in `/home/user/cast/`, which is never to be copied into this folder.
 
+### The phones
+
+Every screen is drawn by one page, `chat/chat.html` (our own design, no maker, no app), and laid on the glass of the same phone by `table/chat.py`:
+
+| Mode of the page | Shot | What it shows |
+|---|---|---|
+| `keys` `days` | 0.02a 3.17b, 2.22a | the chat with his own words; no answer, because none is on record |
+| `call_cool` `call_warm` | 3.08ba | a call that goes out and is answered: no number, no name, no clock |
+| `lock_photos` | 3.12a | 02:20, "New message", "Photos"; none of the photographs, and not how many |
+| `lock_her` `lock_her_empty` | 2.14b (her kitchen) | files for another lane: `chat/lock_files.js`, `chat/lock_round.py` -> `out/gfx/phone/`; no clock, because no time is on record |
+| `film` | 4.15a 4.16a | what lies over a film that plays; the film is `out/clips/0.01a.mp4`, or a still of that place while the clip is missing |
+
+The pictures of a mode are kept in `out/gfx/parts/chat/`. After a change to the page delete the folder of that mode there, or the old ones are used.
+A lit phone has half the grain on its glass (`grain = .5` in the shot), and in 0.02a and 2.22a a little glow on the wood round it, never on its letters.
+
 ## Her photograph
 
 `photo/surfaces.py` paints the wall, the cupboard top and the print; `photo/photo.py` lights and films them. The picture is the released file, whole

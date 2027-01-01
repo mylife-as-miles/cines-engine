@@ -173,7 +173,7 @@ def _finish():
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, cuffs_to=dict(l=-0.018, r=-0.018), margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,
-        ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, even_seams=True, folds={}, cuffs_to=dict(l=-0.016, r=-0.027), dressed=dict(trolley=dict(l=0.0035)), trim=("cuff_l", "cuff_r", "hem_band")),
+        ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, even_seams=True, folds={}, cuffs_to=dict(l=-0.016, r=-0.027), dressed=dict(trolley=dict(l=0.0035), trolley2=dict(l=0.0035)), trim=("cuff_l", "cuff_r", "hem_band")),
         ("partner", "trousers"): soft, ("friend", "trousers"): soft,
         ("partner", "top"): dict(key="top", kind="knit", thick=0.0026, folds=dict(high=0.85, size=1.15), cuffs_to=dict(l=-0.020, r=-0.020), smooth=2, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), prepare=f.ribbed),
         ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),

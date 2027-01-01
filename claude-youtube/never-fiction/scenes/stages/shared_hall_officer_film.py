@@ -120,9 +120,10 @@ class Shot:
         self.at = [np.concatenate([self.V, so.way(self.MV, **p)]) for p in so.POSES]
         self.cams = [frame_of(c) for c in so.CAMS]
         self.size = (W, H)
-        self.depth = []
+        self.depth, self.silver = [], []
         for P, c in zip(self.at, so.CAMS):
-            Z = draw(seen(P, c, *self.size), self.T, *self.size, 8)[0]
+            Z, K, _, _ = draw(seen(P, c, *self.size), self.T, *self.size, 8)
+            self.silver.append(((self.kind[np.maximum(K, 0)] == 1) & (K >= 0)).astype(np.float32))
             box = np.ones((3, 3), np.uint8)
             self.depth.append((cv2.erode(Z, box), cv2.dilate(Z, box)))
 
@@ -168,6 +169,25 @@ def grey(S, u, size=(960, 540), cam=None, **how):
     return (np.clip(im, 0, 1) * 255).astype(np.uint8)
 
 
+def depth_of(S, png):
+    """The depth beside the still, for the editor's camera: as scenes/stages/drive_night_depth.py writes it."""
+    import json
+    w, h = 3840, 2160
+    Z = draw(seen(S.at[0], so.CAMS[0], w, h), S.T, w, h, 8)[0]
+    np.savez_compressed(png.replace(".png", ".depth.npz"), w=np.where(Z < 1e8, 1 / np.maximum(Z, 1e-3), 0.05).astype(np.float16))
+    p = png.replace(".png", ".depth.json")
+    j = json.load(open(p))
+    at, R, lens, shift = S.cams[0]
+    M = np.eye(4)
+    M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = R[0], R[1], -R[2], at
+    for k, v in dict(lens=so.CAMS[0]["lens"], shift_y=shift, matrix=M.round(6).tolist(), focus=round(float((np.array((1.36, so.LONG, so.UP + 0.4)) - at) @ R[2]), 4)).items():
+        q = next((n for n in j if n.startswith(k)), None)
+        if q is None:
+            raise KeyError(f"{k} in {sorted(j)}")
+        j[q] = v
+    json.dump(j, open(p, "w"), indent=1)
+
+
 def main(a):
     o = lambda k, d: a[a.index(k) + 1] if k in a else d                                            # noqa: E731
     folder = a[1]
@@ -176,9 +196,13 @@ def main(a):
         t = [grey(S, 0.0, **so.POSES[0]), grey(S, 1.0, **so.POSES[1])]
         cv2.imwrite(a[2], np.hstack(t)[..., ::-1])
         return
-    T, out, amount = float(o("--seconds", 6.1)), os.path.abspath(a[2]), float(o("--amount", 1.0))
+    T, out, amount = float(o("--seconds", 6.1)), os.path.abspath(a[2]), float(o("--amount", 0.5))
     mix = {**so.MIX, **{q.split(":")[0]: float(q.split(":")[1]) for q in o("--mix", "").split(",") if ":" in q}}
-    F = [mv.Film([q for q in (os.path.join(folder, f"him_{k}{i}.npz") for k in ("base", "blue", "hand_base", "hand_blue")) if os.path.exists(q)], mix) for i in (0, 1)]
+    F = [mv.Film([q for q in (os.path.join(folder, f"him_{k}{i}.npz") for k in ("base", "blue", "hand_base", "hand_blue", "head_base", "head_blue")) if os.path.exists(q)], mix) for i in (0, 1)]
+    dull = float(o("--bands", 0.30))                                                                # the silver bands in the base light; the blue finds them as they are
+    for f, k in zip(F, S.silver):
+        f.frame(mv.sweep(0.0, T, 0.0))
+        f.still *= 1 - (1 - dull) * cv2.resize(k, (f.w, f.h), interpolation=cv2.INTER_AREA)[..., None]
     sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
     import moves
     n = int(round(T * FPS))
@@ -203,6 +227,8 @@ def main(a):
             q = picture(int(round(t * FPS)), "--noblue" not in a)
             one(q, png.replace(".png", "_graded.png"))
             one(q, png, None, False)
+            if "--depth" in a:
+                depth_of(S, png)
             print("OFFICER still", png)
             return
         tmp, t = tempfile.mktemp(suffix=".png"), []

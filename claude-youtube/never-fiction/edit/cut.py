@@ -248,7 +248,7 @@ def build(as_planned=False):
     for q in plan:
         for w in [q] + ([dict(q["alt"], state="")] if q.get("alt") else []): uses.setdefault((w["place"], w["cam"]), set()).add(w["state"]); cams.setdefault(w["place"], set()).add(w["cam"])
     light = {k: {slug(x) for x in v if x} for k, v in uses.items()}; uses = {k: len(v) for k, v in uses.items()}
-    table_marks = {c: {**({"wakes": v["wake"]} if "wake" in v else {}), **{f"lights up {i + 1}": x for i, x in enumerate(v.get("on", []))}} for c, v in load(P("gfx/table/times.json"), {}).items() if isinstance(v, dict)}
+    table_marks = {c: {**({"wakes": v.get("wake", v.get("msg"))} if "wake" in v or "msg" in v else {}), **{f"lights up {i + 1}": x for i, x in enumerate(v.get("on", []))}} for c, v in load(P("gfx/table/times.json"), {}).items() if isinstance(v, dict)}
     for r in rows:
         mine, whole, at = by[r["id"]], sum(q["sec"] for q in by[r["id"]]), [r["t"]]
         for q in mine: at.append(at[-1] + (r["end"] - r["t"]) * q["sec"] / whole)
@@ -265,6 +265,10 @@ def build(as_planned=False):
             m = {**table_marks.get({"2.22a": "owner_phone_days"}.get(q["id"], cam), {}), **MARKS.get(q["id"], {})} if place != "real" else {}
             if m: s["marks"] = m
             shots.append(s)
+    leads = {} if as_planned else (load(os.path.join(HERE, "keep.json")) or {}).get("picture leads", {})
+    for before, s in zip(shots, shots[1:]):                           # the picture is there before its words
+        n = leads.get(s["id"], 0)
+        if n: assert 0 < n < before["end"] - before["start"], f"keep.json: {s['id']} cannot come {n} frames earlier"; before["end"] -= n; s["start"] -= n
     for s in shots: s.update(frames=s["end"] - s["start"], seconds=round((s["end"] - s["start"]) / FPS, 3))
     # one move through several shots
     for i, s in enumerate(shots):

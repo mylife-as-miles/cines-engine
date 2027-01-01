@@ -103,7 +103,7 @@ Made from `script/script.json` and `script/tools/shots.py`; change those, not th
 | 3.12a | 6:16.5 | 5.3 | evidence_table | owner_picks_up | lamp | hand | The third phone lights and shakes on the oak. It doesn't ring. A hand picks it up. | the phone moves |
 | 3.13a | 6:21.8 | 3.6 | drive_night | officers | blue | officer_a, officer_b | Two officers from behind at the front door. The camera stays in the street. | push 2% |
 | 3.14a | 6:25.4 | 4.5 | drive_night | glass_gold | blue |  | Her car. Blue light goes round the brick, and the gold in the glass stays. | still, the light moves |
-| 3.15a | 6:29.9 | 3.4 | drive_night | officer_car | blue | officer_a | Her car from behind. A yellow jacket stops beside it. | push 2% |
+| 3.15a | 6:29.9 | 3.4 | drive_night | officer_car | blue | officer_a | Her car from behind. A navy jacket with silver bands stops beside it. | push 2% |
 | 3.16a | 6:33.3 | 4.6 | evidence_table | two_pins | lamp |  | Two gold pins side by side: the blank slip, and 2.40am. | slide 3% |
 | 3.16ba | 6:37.9 | 6.4 | her_kitchen | phone | night |  | Her kitchen table. The phone, still dark. We stay on it after the words. | push 2% |
 | 3.17a | 6:44.3 | 4.2 | drive_night | every_window | blue |  | Every window of the house lit, a patrol car outside. | pull back 4% |
