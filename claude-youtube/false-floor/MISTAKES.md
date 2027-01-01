@@ -87,6 +87,9 @@ new production; add to it after one.
 | Four helpers put 24 jobs in line at once; a waiting job is stopped after two hours, so many died without having started | A helper queues only what can start within the hour, one job each while the line is long; the line is the lead's to order |
 | A sheet of enlarged details looked clean, and the whole picture still had a pale patch on a bed and torn scraps at a door frame | Look at the details and at the whole picture, at the first, the middle and the last frame that the cut shows |
 | An opening cut fell in the middle of a phrase | Compare every cut with the words; where a question is asked, the answer's picture arrives in the pause before it |
+| A finished picture was full of white specks: the denoiser had run out of memory and given up without an error | `never-fiction/scenes/grain_raw.py` measures the grain of every final before it is graded, and `shoot.py` stops on a bad one; give large outdoor places more memory |
+| A new check looked for a picture under one name while some places add the time of day to theirs, and a good render ended with an error | Try a new check on one picture of every place before it goes into the tool that all of them use |
+| Walnut crumbs on a pale cloth came out dark red-brown, in a film about a murder | No small dark red-brown thing on a light ground in such a film, whatever it is meant to be; ask how a stranger would read it |
 
 ## Protecting people
 

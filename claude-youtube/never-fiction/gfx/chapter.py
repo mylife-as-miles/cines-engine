@@ -26,7 +26,7 @@ from prints import font  # noqa: E402
 CACHE = Path("/tmp/claude-0/s/649034347245/scratchpad/gfx/chapter")
 PAINT = np.array((.085, .080, .078), np.float32)                     # how much light the paint gives back, as a part of what the wall gives back
 # at: where the name's foot begins (picture, 0..1); flat: a piece of bare wall there (x0, y0, x1, y1), from which the wall's plane is taken; cap: metres
-NAMES = {"2.00a": dict(text="A Student", at=(.300, .435), flat=(.12, .20, .58, .46), cap=.066), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
+NAMES = {"2.00a": dict(text="A Student", at=(.345, .222), flat=(.31, .06, .66, .28), cap=.145), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
 
 
 def painted(name, z, f, up, over=1.0):
@@ -57,7 +57,7 @@ def student(shot, still=None, out=None):
         t = CACHE / (Path(base).name + q); t.unlink(missing_ok=True); t.symlink_to(base + q)
     o.pop("--move", None)
     if still is None: tmp = CACHE / f"{shot}.mp4"; R.clip(str(mine), str(tmp), o); os.replace(tmp, out); return
-    t = np.array([still]); g = R.programme("tv", t, int(o.get("--seed", 1)), o)[0]; p = R.Plate(str(mine), float(cam.get("exposure", -2.0))); d = p.print(R.Mix(p, {k: v for k, v in cam.get("gains", {}).items() if k not in g})(g)); R.write(np.clip(cv2.resize(d, (1920, 1080), interpolation=cv2.INTER_LANCZOS4), 0, 1), str(out), R.grade_chain())
+    t = np.array([still]); g = R.programme(o["--program"], t, int(o.get("--seed", 1)), o)[0]; p = R.Plate(str(mine), float(cam.get("exposure", -2.0))); d = p.print(R.Mix(p, {k: v for k, v in cam.get("gains", {}).items() if k not in g})(g)); R.write(np.clip(cv2.resize(d, (1920, 1080), interpolation=cv2.INTER_LANCZOS4), 0, 1), str(out), R.grade_chain())
 
 
 def kitchen(shot, still=None, out=None):

@@ -24,6 +24,7 @@ from scipy.spatial import cKDTree
 
 from groom import groom, smooth, turned  # noqa: E402
 from solid import Field  # noqa: E402
+from tied import Head, stubble, tied  # noqa: E402
 
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
@@ -143,6 +144,16 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         P0 = with_skin(P0, a["skin"].astype(float), skin)
     n, s0 = P0.shape[:2]
     rng = np.random.default_rng(seed)
+    path = os.path.join(OUT, "hair", f"{cid}-{name or pose}.npz")
+    if "tied" in k:                                                # combed back and held: nothing falls
+        hd = Head(a["skin"].astype(float), np.array(json.loads(str(a["joints"]))["head"]), skin)
+        lo, hi = hd.o - 0.24, hd.o + 0.26
+        F = Field(triangles(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz")), [(skin, skin_t)], lo, hi)
+        X, R, C = tied(P0[:, 0], hd, Field([], [(skin, skin_t)], lo, hi), F, k["tied"], rng, samples, log)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
+        log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")
+        return
     u0, u = np.linspace(0, 1, s0), np.linspace(0, 1, samples)
     X = CubicSpline(u0, P0, axis=1)(u)
     R = np.stack([np.interp(u, u0, q) for q in r0]) if n < 5e4 else r0
@@ -263,7 +274,9 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         o[::many] = 0
         sway[::many] = 0
         X, R, C = X[q] + o + sway, R[q] / np.sqrt(many) * 1.05, C[q]
-    path = os.path.join(OUT, "hair", f"{cid}-{name or pose}.npz")
+    if "stubble" in k:
+        more = stubble(a["skin"].astype(float), np.array(json.loads(str(a["joints"]))["head"]), skin, skin_t, (X, C), k["stubble"], rng, X.shape[1], log)
+        X, R, C = (np.concatenate([v, w]) for v, w in zip((X, R, C), more))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")

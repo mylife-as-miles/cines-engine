@@ -93,7 +93,7 @@ STATES = {
 }
 GAINS = dict()
 STATE_GAINS = {"evening": dict(bulb=0.45)}
-TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.6, pane=1.5)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
+TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.6, pane=1.5, rake=0.16)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
 STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
 SET = {}
 

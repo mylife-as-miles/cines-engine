@@ -208,7 +208,7 @@ def line(name, text, pt=15.0, res=40, wght=430, face="serif"):
 
 def quotes():
     for k, t in QUOTES.items(): line(k, t)
-    line("pages", "Twelve Pages", 30.0)
+    line("pages", "Twelve Pages", 44.5, wght=500)
 
 
 def inksize(name): a = cv2.imread(str(P.TEX / f"ink_{name}.png"), cv2.IMREAD_GRAYSCALE); return a.shape[1] / 40, a.shape[0] / 40

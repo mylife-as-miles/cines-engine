@@ -149,7 +149,9 @@ def laminate(hexa="#A58D6C", along=(38.0, 38.0, 1.6), rough=0.36):
     gr = T.noise(T.stretch(T.warp(q, 0.05, 2.0), along), 1.0, 4, 0.60)
     line = T.noise(T.stretch(q, tuple(v * 3.4 for v in along)), 1.0, 2, 0.6)
     c = T.times(lin(hexa), (gr * 0.7 + line * 0.3).ramp(0.25, 0.75, 0.70, 1.22))
-    edge = S(T, T.geo().outputs["Pointiness"]).ramp(0.535, 0.62)
+    bv = T.n("ShaderNodeBevel", samples=4)                                                  # the true edge, however few corners a board has
+    bv.inputs["Radius"].default_value = 0.0035
+    edge = (1.0 - T.vec("DOT_PRODUCT", bv.outputs[0], T.geo().outputs["True Normal"])).ramp(0.03, 0.22)
     c = T.mix(edge * T.noise(P, 40, 3).ramp(0.5, 0.62) * 0.8, c, lin("#CDBFA4"))
     T.set(color=c, rough=T.noise(P, 5, 3).ramp(0.3, 0.8, rough - 0.05, rough + 0.14), spec=0.45)
     T.bump(line, 0.00025)
@@ -176,7 +178,7 @@ def plastic(hexa, rough=0.4, trans=0.0):
     T = Mat(f"plastic in {hexa} {trans}")
     P = T.pos()
     c = T.times(lin(hexa), T.noise(P, 4, 3, 0.6).ramp(0.2, 0.8, 0.86, 1.06))
-    T.set(color=c, rough=rough, sss=trans, sss_s=0.02)
+    T.set(color=c, rough=rough, sss=trans, sss_s=0.02, sss_r=(1.0, 0.96, 0.90))
     T.bump(T.noise(P, 260, 2), 0.00015)
     return T.m
 

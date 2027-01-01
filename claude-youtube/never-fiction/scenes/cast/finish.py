@@ -1762,7 +1762,43 @@ def legs_hang(G, joints, free=0.016):
     return said
 
 
-def legs_laid(G, joints, skin, low=0.050, top=0.41, over=0.15, seed=7, log=print):
+def shoe_ring(shoes, foot, low, most=0.150, ahead=0.062):
+    """Round one ankle: how far the collar of the shoe reaches in every direction (a hull, the toe left out), and how high the
+    shoe stands in front, where the cloth comes to lie. Returns (middle, reach(angle), height(xy)), or None for bare feet."""
+    from scipy.interpolate import LinearNDInterpolator
+    from scipy.spatial import ConvexHull
+    S = np.vstack([o.P for o in shoes]) if shoes else np.zeros((0, 3))
+    S = S[np.linalg.norm(S[:, :2] - foot[:2], axis=1) < 0.30]
+    S = S[(S[:, 2] < most + 0.03)]
+    mine = np.linalg.norm(S[:, :2] - foot[:2], axis=1) < 0.085
+    if mine.sum() < 50:
+        return None
+    toe = S[S[:, 2] < 0.05]
+    toe = toe[np.linalg.norm(toe[:, :2] - foot[:2], axis=1) > 0.10]
+    f = unit(np.median(toe[:, :2], 0) - foot[:2]) if len(toe) > 20 else np.array([0.0, -1.0])
+    near = (np.abs((S[:, :2] - foot[:2]) @ [-f[1], f[0]]) < 0.075) & ((S[:, :2] - foot[:2]) @ f > -0.12) & ((S[:, :2] - foot[:2]) @ f < 0.17)
+    S = S[near]
+    R = S[(S[:, 2] > low - 0.006) & ((S[:, :2] - foot[:2]) @ f < ahead), :2]
+    if len(R) < 50:
+        return None
+    H = R[ConvexHull(R).vertices]
+    mid = (H.min(0) + H.max(0)) / 2
+    a = np.linspace(-np.pi, np.pi, 181)
+    dirs = np.stack([np.cos(a), np.sin(a)], 1)
+    p, q = H - mid, np.roll(H, -1, 0) - mid                         # where a ray from the middle leaves the hull
+    nrm = np.stack([(q - p)[:, 1], -(q - p)[:, 0]], 1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t = (nrm * p).sum(1)[None] / (dirs @ nrm.T)
+    reach = np.where(t > 1e-6, t, np.inf).min(1)
+    cell = np.round(S[:, :2] / 0.006).astype(int)                  # the shoe seen from above
+    u, i = np.unique(cell, axis=0, return_inverse=True)
+    z = np.zeros(len(u))
+    np.maximum.at(z, i.ravel(), S[:, 2])
+    high = LinearNDInterpolator(u * 0.006, z, fill_value=0.0)
+    return mid, (lambda phi: np.interp(np.angle(np.exp(1j * phi)), a, reach)), high, f
+
+
+def legs_laid(G, joints, skin, low=0.050, top=0.41, over=0.15, seed=7, shoes=(), log=print):
     """The last foot of a trouser leg laid round the shin again by its pattern, hanging straight down to the shoe: the drape
     often leaves an end flattened, folded or standing off beside the boot. Above `top` metres from the hem the drape stays."""
     rng, said = np.random.default_rng(seed), []
@@ -1811,7 +1847,23 @@ def legs_laid(G, joints, skin, low=0.050, top=0.41, over=0.15, seed=7, log=print
         soft = 0.0030 * np.sin(2 * phi + ph[2] + 5 * y) + 0.0022 * np.sin(3 * phi + ph[3] - 7 * y) + 0.0012 * np.sin(5 * phi + ph[4] + 9 * y)
         soft = soft + 0.0024 * np.sin(2 * np.pi * (y + 0.028 * np.sin(phi + ph[0])) / 0.105 + ph[1] + phi) * np.exp(-((y - 0.24) / 0.10) ** 2)      # a few slanting ones down the calf
         r = wide / (2 * np.pi) + bend + soft
-        aim = np.c_[axis(z) + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1) + [0, 0.004], z + 0.004 * np.sin(phi + ph[5]) * np.clip(1 - y / 0.1, 0, 1)]
+        ring_ = shoe_ring(shoes, F_, low)
+        mid_xy = axis(z)
+        if ring_:                                                  # the end hangs round the collar of the shoe, and in front it lies on the instep
+            m_, reach, high, f_ = ring_
+            w_ = np.clip((0.36 - z) / 0.24, 0, 1)                   # straight down from the calf, no bell
+            w_ = w_ * w_ * (3 - 2 * w_)
+            mid_xy = mid_xy * (1 - w_[:, None]) + m_ * w_[:, None]
+            r = r + np.clip(reach(phi) + 0.0045 + 0.4 * soft - r, 0, None) * w_
+            xy = mid_xy + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1)
+            fw = np.clip((xy - F_[:2]) @ f_ / 0.045, 0, 1)
+            rim = np.array([high(*(m_ + (reach(p_) + 0.0045) * np.array([np.cos(p_), np.sin(p_)]))) for p_ in phi]).ravel()
+            floor = low + np.clip(rim + 0.004 - low, 0, 0.085) * fw * fw * (3 - 2 * fw)
+            y2 = 0.20                                              # what is too long there is pushed up into one soft fold
+            z2 = z1 - (y1 - y2) * s
+            z = np.where(y < y2, np.maximum(z, floor + (z2 - floor) * np.clip(y / y2, 0, 1)), z)
+            r = r + 0.10 * np.clip(floor - low, 0, 0.06) * np.exp(-((y - 0.075) / 0.030) ** 2) * (0.7 + 0.3 * np.sin(3 * phi + ph[1]))
+        aim = np.c_[mid_xy + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1) + [0, 0.004], z + 0.004 * np.sin(phi + ph[5]) * np.clip(1 - y / 0.1, 0, 1)]
         k = np.clip((top - y) / over, 0, 1)
         k = (k * k * (3 - 2 * k))[:, None]
         G.P[v] = (1 - k) * P + k * aim
@@ -1840,6 +1892,23 @@ def editor_worn(cid, pose):
     for i, g in enumerate(items):
         g["P"], g["T"] = d[f"{i}:P"].astype(float), d[f"{i}:T"].astype(int)
     return items, [Solid(d[f"last_{s}:P"], d[f"last_{s}:T"]) for s in "lr" if f"last_{s}:P" in d.files]
+
+
+def in_the_leg(P, G, joints, up=0.014):
+    """Points of a shoe that stand higher than the end of the trouser leg over them: shaft, tongue and laces belong inside the
+    leg, and whatever of them comes out through the cloth is not there."""
+    inside = np.zeros(len(P), bool)
+    for sd in "lr":
+        f = np.array(joints[f"foot_{sd}"])[:2]
+        q = G.P[np.isin(np.arange(len(G.P)), np.unique(G.T[np.isin(G.piece, [G.names.index(f"front_{sd}"), G.names.index(f"back_{sd}")])]))]
+        q = q[q[:, 2] < 0.30]
+        az = np.arctan2(q[:, 1] - f[1], q[:, 0] - f[0])
+        ring = np.linspace(-np.pi, np.pi, 73)
+        end = np.array([min([*q[np.abs(np.angle(np.exp(1j * (az - a)))) < 0.10, 2], 9.0]) for a in ring])
+        d = P[:, :2] - f
+        at = np.interp(np.arctan2(d[:, 1], d[:, 0]), ring, end)
+        inside |= (np.linalg.norm(d, axis=1) < 0.135) & (P[:, 2] > at + up)
+    return inside
 
 
 def outward(P, T, body):
@@ -1963,11 +2032,11 @@ def outfit(cid, pose, names, name=None, log=print):
             if "coat" not in names:
                 log(f"  {n}: the ends of the legs went back over the shoes by {np.round(legs_hang(G[n], joints))} mm")
             if standing and how[n].get("laid"):
-                legs_laid(G[n], joints, skin, low=how[n].get("low", 0.050), log=log)
+                legs_laid(G[n], joints, skin, low=how[n].get("low", 0.050), shoes=on_feet, log=log)
             for o in on_feet:
                 was = G[n].P
                 G[n].P = lift_off(was, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
-                if standing:                                     # off the shoe itself; a boot's shaft is inside the leg and not seen
+                if standing:                                       # off the shoe itself; a boot's shaft is inside the leg and not seen
                     G[n].P = was + (G[n].P - was) * np.clip((0.150 - was[:, 2:]) / 0.040, 0, 1)
             legs_apart(G[n], joints)
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
@@ -2057,6 +2126,8 @@ def outfit(cid, pose, names, name=None, log=print):
     for g in worn:                                                 # and what the editor's pieces show of themselves under ours
         if g not in outer:
             hide[g["no"]] = lies_under(g["P"], body_, list(solids.values()) + outer_, past=0.035 if g["shoe"] or "coat" not in names else 0.13)
+            if g["shoe"] and "trousers" in names and how["trousers"].get("laid") and joints["thigh_l"][2] - joints["calf_l"][2] > 0.30:
+                hide[g["no"]] |= in_the_leg(g["P"], G["trousers"], joints)
             log(f"  {g['name']} ({g['mesh']}): {int(hide[g['no']].sum())} of {len(g['P'])} points hidden under our clothes")
     # skin under cloth is hidden, except a margin inside every opening
     N = D.vertex_normals(skin, skin_t)

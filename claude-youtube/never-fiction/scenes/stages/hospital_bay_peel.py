@@ -1,6 +1,6 @@
 """A finished picture taken apart into sheets, front to back, for a clip whose camera really goes round its things.
 
-    heavy $BPY -I scenes/stages/hospital_bay_peel.py -- <shot id> [--res 1280x720] [--spp 24] [--beside <final without .png>]
+    heavy $BPY -I scenes/stages/hospital_bay_peel.py -- <shot id> [--res 1280x720] [--spp 24] [--beside <final without .png>] [--more]
 
 The picture itself stays as it is. For every set of things (`sets`, the nearest first) this tool makes
     its matte       how much of each pixel it covers, lens blur and the fine edge included (every object white or black, no light),
@@ -8,7 +8,7 @@ The picture itself stays as it is. For every set of things (`sets`, the nearest 
     its own depth.
 The last of these pictures is the empty place: whatever a moving camera uncovers comes from there, never from a picture with somebody in it.
 Somebody who moves gets a matte for every step of hospital_bay_living.py. All goes into <final>.sheets.npz; hospital_bay_relight.Sheets
-puts it together again. At the clip's first picture, where the camera stands as in the still, that gives back the still.
+puts it together again. --more: only the sets that <final>.sheets.npz does not have yet are made, behind those it has. At the clip's first picture, where the camera stands as in the still, that gives back the still.
 """
 import importlib
 import os
@@ -23,8 +23,8 @@ OUT = os.path.join(HERE, "..", "..", "out", "stages")
 # sets: names as they are, with * as they begin, or the tag `only` of a person
 CHAIR = ("chair *", "seat cushion*", "back cushion*", "back stile*", "back rail*", "webbing*")
 SHOTS = {
-    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", sets=(("chair a", "chair b"), ("curtain",), ("blanket",), ("student",)), who="student"),
-    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", sets=(("chair a", "chair b"), ("curtain",), ("blanket",), ("student",)), who="student"),
+    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", sets=(("chair a", "chair b"), ("curtain",), ("blanket",), ("student",), ("trolley",)), who="student"),
+    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", sets=(("chair a", "chair b"), ("curtain",), ("blanket",), ("student",), ("trolley",)), who="student"),
     "2.01a": dict(place="student_room", cam="him", final="final_him_tv", sets=(("student",),), who="student"),
     "2.04a": dict(place="teaching_lab", cam="him", final="final_him_day", sets=(("student",),), who="student"),
     "0.05a": dict(place="student_room", cam="wall", final="final_wall_tv", sets=(("set *", "stand *"), CHAIR)),
@@ -41,6 +41,7 @@ def main():
     sys.argv = [sys.argv[0], "--", s["place"], s["cam"], out + ".png"]
     import bpy
     import numpy as np
+    from mathutils import Vector
     import setkit as sk
     sk.reset()
     import hospital_bay_kit as kit
@@ -135,12 +136,27 @@ def main():
         if who:
             who.second(0.0)
         things = [o for o in bpy.data.objects if o.type in SOLID and not o.hide_render and o.visible_camera]
-        mine = {k: [o for o in things if one_of(o, names)] for k, names in enumerate(s["sets"], 1)}
+        mine, left = {}, things
+        for k, names in enumerate(s["sets"], 1):                                     # a thing belongs to the nearest set that names it
+            mine[k] = [o for o in left if one_of(o, names)]
+            left = [o for o in left if o not in mine[k]]
         for k, os_ in mine.items():
             for o in os_:
                 o.pass_index = k
         keep, n = {"_sets": np.array([" ".join(q) for q in s["sets"]]), "_res": np.array([W, H])}, 0
+        have = 0
+        if "--more" in a:
+            with np.load(out + ".sheets.npz") as q:
+                have = len(q["_sets"])
+                if [str(v) for v in q["_sets"]] != [" ".join(v) for v in s["sets"][:have]] or tuple(q["_res"]) != res:
+                    raise SystemExit("the sheets that are there are of other sets")
+                keep = {**{v: q[v] for v in q.files}, "_sets": keep["_sets"]}
+            for k in range(1, have + 1):
+                for o in mine[k]:
+                    o.visible_camera = False
         for k, names in enumerate(s["sets"], 1):
+            if k <= have:
+                continue
             z = ll.clean_depth()
             ids = ll.LAST["ids"]
             put = lambda v: v[((np.arange(H) + 0.5) * v.shape[0] / H).astype(int)][:, ((np.arange(W) + 0.5) * v.shape[1] / W).astype(int)]
@@ -167,6 +183,15 @@ def main():
                     keep["_steps"] = (np.stack(got) * 65535 + 0.5).astype(np.uint16)
             for o in mine[k]:
                 o.visible_camera = False
+            bpy.context.view_layer.update()                                          # what lies on these things and is not one of them would hang in the air behind them
+            ends = lambda o: np.array([o.matrix_world @ Vector(v) for v in o.bound_box])
+            E = np.concatenate([ends(o) for o in mine[k]])
+            lo, hi, alone = E.min(0), E.max(0), []
+            for o in left:
+                e = ends(o)
+                if np.all(e.min(0) > lo - 0.03) and np.all(e.max(0) < hi + 0.03):
+                    alone.append(o.name)
+            print(f"INSIDE {names[0]} and not of it: {alone}", flush=True)
             zone = ll.wider(m > 0.004, 4)
             y, x = np.nonzero(zone.any(1))[0], np.nonzero(zone.any(0))[0]
             b = (max(0, x[0] - 10), max(0, y[0] - 10), min(W, x[-1] + 11), min(H, y[-1] + 11))
@@ -184,7 +209,8 @@ def main():
             n += 1
             print(f"SHEET {k} {names[0]}: {len(mine[k])} things, box {b}", flush=True)
         keep["_empty"] = ll.clean_depth().astype(np.float32)
-        np.savez_compressed(out + ".sheets.npz", **keep)
+        np.savez_compressed(out + ".new.npz", **keep)
+        os.replace(out + ".new.npz", out + ".sheets.npz")
         print(f"PEELED {a[0]}: {n} sheets and the empty place, {time.time() - t0:.0f} s", flush=True)
 
     ll.LIVE = peel

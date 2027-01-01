@@ -51,7 +51,7 @@ CAMERAS = {
     "window": aimed((2.02, 1.22, 1.24), (1.30, D, 1.40), 38, 0.0, 3.2, "f_window"),
 }
 CAMERAS["back_out_afternoon"] = dict(CAMERAS["back_out"], base="back_out")                 # its name in design/SHOTPLAN.md
-GAINS = dict(sky=1.0, sun=1.0, view=1.0, hall=1.0)
+GAINS = dict(sky=6.0, sun=1.5, view=2.0, hall=0.85)
 TRIM = {}
 OFF = (1.42, -5.52, -2.60)                                 # shared_hall's own coordinates + OFF = this room's: its landing lies outside this door
 SET = {}
@@ -64,9 +64,10 @@ def sky_card():
     q = T.comb(u * 2.6, v * 5.2, 0.0)
     n = T.noise(T.warp(q, 0.35, 1.2), 1.0, 5, 0.58)
     m = T.noise(T.warp(T.comb(u * 6.0, v * 15.0, 4.0), 0.3, 2.0), 1.0, 4, 0.6)
-    c = T.stops(v, (0.0, (0.70, 0.71, 0.74)), (0.34, (0.62, 0.68, 0.76)), (0.62, (0.40, 0.49, 0.61)), (1.0, (0.27, 0.36, 0.49)))
-    c = T.mix((n * 0.7 + m * 0.3).ramp(0.40, 0.66) * 0.75, c, (0.80, 0.82, 0.86))
-    c = T.mix((n * 0.5 + m * 0.5).ramp(0.50, 0.30) * 0.45, c, (0.27, 0.33, 0.42))
+    low = v.ramp(0.375, 0.47)                                                               # under the skyline: gardens and hedges in the haze, never a white ground
+    c = T.stops(v, (0.0, (0.15, 0.175, 0.165)), (0.335, (0.20, 0.23, 0.225)), (0.372, (0.33, 0.37, 0.38)), (0.40, (0.62, 0.67, 0.74)), (0.62, (0.40, 0.49, 0.61)), (1.0, (0.27, 0.36, 0.49)))
+    c = T.mix((n * 0.7 + m * 0.3).ramp(0.40, 0.66) * low * 0.75, c, (0.80, 0.82, 0.86))
+    c = T.mix((n * 0.5 + m * 0.5).ramp(0.50, 0.30) * low * 0.45, c, (0.27, 0.33, 0.42))
     T.surface(T.shader("ShaderNodeEmission", Color=c, Strength=1.0))
     T.m.cycles.emission_sampling = "NONE"
     y = D + 34
@@ -208,7 +209,7 @@ def build(cast=True):
         k.color = c
     nt.links.new(cr.outputs[0], bg.inputs[0])
     bg.inputs[1].default_value = 6.0
-    w.lightgroup = "sky"
+    lt.group("sky", w)
     w.cycles_visibility.camera = False
     li = bpy.data.lights.new("window_portal", "AREA")
     li.shape, li.size, li.size_y = "RECTANGLE", u1 - u0 + 0.06, z1 - z0 + 0.06
@@ -255,6 +256,30 @@ def pose(n, t=0.0):
     SET["hinge"].rotation_euler.z = -math.radians(door)
     bpy.context.view_layer.update()
     return door
+
+
+def one_light(mix=None):
+    """For a clip: the gains go into the lamps and one light group is left, so each picture is cleaned once instead of four times."""
+    k = dict(GAINS, **(mix or {}))
+    vl, w, seen = bpy.context.view_layer, bpy.context.scene.world, set()
+    w.node_tree.nodes["Background"].inputs[1].default_value *= k["sky"]
+    for o in bpy.data.objects:
+        if o.type == "LIGHT" and o.lightgroup:
+            o.data.energy *= k[o.lightgroup]
+        elif o.lightgroup == "view":
+            for m in o.data.materials:
+                if m.name not in seen:
+                    seen.add(m.name)
+                    for nd in m.node_tree.nodes:
+                        if nd.type == "EMISSION":
+                            nd.inputs["Strength"].default_value *= k["view"]
+    for q in list(vl.lightgroups):
+        vl.lightgroups.remove(q)
+    vl.lightgroups.add(name="all")
+    w.lightgroup = "all"
+    for o in bpy.data.objects:
+        if o.lightgroup or o.type == "LIGHT":
+            o.lightgroup = "all"
 
 
 def clay_state(n, c):

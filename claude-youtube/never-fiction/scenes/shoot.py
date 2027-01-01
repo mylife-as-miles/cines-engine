@@ -82,7 +82,18 @@ for n in names:
         render_res = c["final_res"]
     threshold = opt("--noise-threshold", c.get("noise_threshold", getattr(mod, "NOISE_THRESHOLD", None)))
     sampling = {} if threshold is None else {"noise_threshold": float(threshold)}
+    started = time.time()
     sk.render(path, spp, render_res, exposure=c.get("exposure", getattr(mod, "EXPOSURE", -2.0)), **sampling)
+    if final:
+        import glob
+        import grain_raw
+        # some places add their state to the name (final_cups_dusk.png) and grade the picture themselves
+        drawn = [path] if os.path.exists(path) else [p for p in glob.glob(glob.escape(path[:-4]) + "_*.png") if os.path.getmtime(p) >= started and not p.endswith(("_graded.png", "_grain.png"))]
+        for p in drawn:
+            v = grain_raw.noise(p)
+            if v > grain_raw.LIMIT:
+                os.replace(p, p.replace(".png", "_grain.png"))
+                sys.exit(f"SHOOT the denoiser did not run on {p} (grain {v:.1f}, clean is under {grain_raw.LIMIT}): memory ran short; give the job more (LEASH) and draw it again")
     if "--deliver" in a:
         dw, dh = (int(v) for v in opt("--deliver", "1920x1080").split("x"))
         big = path.replace(".png", ".big.png")

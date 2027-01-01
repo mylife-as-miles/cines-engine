@@ -187,7 +187,7 @@ def front_door(fr, u0, u1, h):
         F.rod(L[i], L[i + 1], 0.0032, None, 2, 6)
     B.beam(fr(k - 0.005, d1 + 0.024, lm + 0.002), fr(k + 0.100, d1 + 0.026, lm), 0.018, 0.014, 2, c=0.005)
     bx(k - 0.022, k + 0.022, lm - 0.07, lm + 0.10, d1, d1 + 0.007, 2, 0.003)
-    bx(a + 0.01, b - 0.01, 0.040, 0.075, d1, d1 + 0.016, 2, 0.003)                                 # brush strip at the foot
+    bx(a + 0.01, b - 0.01, 0.057, 0.078, d1, d1 + 0.011, 4, 0.0012)                                # brush strip at the foot: a dull aluminium holder, black bristles under it
     for z in (0.30, 1.05, 1.80):                                                                  # hinges
         F.rod(fr(b + 0.004, -0.010, z - 0.05), fr(b + 0.004, -0.010, z + 0.05), 0.0065, None, 2, 12)
     brass = mm.metal("#A79C80", 0.30)
@@ -195,7 +195,8 @@ def front_door(fr, u0, u1, h):
     hinge = pivot("front_hinge", tuple(fr(b + 0.004, -0.010, 0)))
     flap = pivot("front_flap", tuple(fr(m0, d1 + 0.0085, lm + 0.026)), hinge)
     knob = pivot("front_knob", tuple(fr(kc[0], d1 + 0.03, kc[1])), hinge)
-    o = hang(B.obj("front_door", [mm.door_green(), mm.gloss("#D8D3C2", 0.4), brass, mm.plastic("#060606", 0.7)], shade=True, sharp=32), hinge)
+    o = hang(B.obj("front_door", [mm.door_green(), mm.gloss("#D8D3C2", 0.4), brass, mm.plastic("#060606", 0.7), mm.metal("#8D8E88", 0.52)], shade=True, sharp=32), hinge)
+    hang(bristles(fr, a + 0.012, b - 0.012, d1), hinge)
     hang(Fl.obj("front_flap_plate", brass, shade=True, sharp=32), flap)
     hang(Kn.obj("front_knob_brass", mm.metal("#B09A62", 0.24), shade=True, sharp=32), knob)
     bolt = hang(Bo.obj("front_bolt", mm.metal("#B9AE8C", 0.22), shade=True, sharp=32), hinge)
@@ -209,6 +210,19 @@ def front_door(fr, u0, u1, h):
     return o, gl, bl, (np.mean(V, 0), q - p, gz1 - gz0), hinge
 
 
+def bristles(fr, a, b, d1, n=5600):
+    """The brush under the front door: three rows of stiff black hairs, most just over the light, a few long or bent ones across it."""
+    rs = np.random.RandomState(77)
+    u = np.sort(rs.uniform(a, b, n))
+    d = d1 + rs.choice((0.0035, 0.0055, 0.0075), n) + rs.normal(0, 0.0004, n)
+    tip = 0.0362 + 0.0010 * np.sin(u * 41.0) + rs.normal(0, 0.0006, n) - np.where(rs.rand(n) < 0.05, rs.uniform(0.002, 0.008, n), 0.0)
+    lean, out = rs.normal(0, 0.0011, n) + 0.0012 * np.sin(u * 23.0), rs.normal(0.0006, 0.0008, n)
+    P = np.stack([np.array([fr(u[i] + lean[i] * k * k, d[i] + out[i] * k * k, 0.058 + (tip[i] - 0.058) * k) for k in (0.0, 0.5, 1.0)]) for i in range(n)])
+    T = mm.Mat("brush hair")
+    T.set(color=T.stops(T.attr("tone"), (0.0, (0.008, 0.008, 0.009)), (1.0, (0.030, 0.029, 0.028))), rough=0.42, spec=0.4)
+    return g.hair("front_brush", np.full(n, 3), P.reshape(-1, 3), np.tile((0.00016, 0.00015, 0.00011), n), T.m, rs.uniform(0, 1, n))
+
+
 def dropped_key():
     """The guest's key on its ring with a plain tag, modelled flat about its own middle; returns the empty that carries it."""
     e = g.empty("dropped_key", (0, 0, 0))
@@ -220,7 +234,7 @@ def dropped_key():
     r = g.tube("dropped_ring", ring, 0.00075, mm.metal("#A9A9A6", 0.25), res=2)
     w = math.radians(152)
     R = np.array(((math.cos(w), -math.sin(w), 0), (math.sin(w), math.cos(w), 0), (0, 0, 1.0)))
-    metals = [mm.metal("#B9AE8C", 0.22), mm.plastic("#DAD6CA", 0.35), mm.metal("#A9A9A6", 0.3)]
+    metals = [mm.metal("#B9AE8C", 0.22), mm.plastic("#98938A", 0.42), mm.metal("#A9A9A6", 0.3)]
     tag = g.empty("dropped_tag", (-0.0165, 0.0035, 0.0016))                                        # the tag hangs on the ring by itself and comes to rest last
     tag.rotation_euler.z, tag.parent = w, e
     Tg = Parts(92)

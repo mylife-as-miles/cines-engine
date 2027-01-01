@@ -347,7 +347,7 @@ class Twelve:
             q = (1 - min(p, 1)) ** 2.2; w = (1 - min(p, 1)) ** 1.5; o.append(dict(it, M=T3(.300 * q, -.085 * q, .050 * w) @ it["M"] @ Rz((9 - 5 * (k % 2)) * q) @ Ry(-4.0 * w)))
         return o
 
-    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8.5 - 1.5 * u, 1, 0), .436 - .026 * u, 33, -14.5 + 3.4 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))
+    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((6.5 - 1.5 * u, 4, 0), .462 - .028 * u, 45, -12.5 + 3.4 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (8, 6, 4)))
     def light(s, t): return dict(lamp=lamp((-.160, -.215, .345), (.004, .004, 0), 46, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
 
 

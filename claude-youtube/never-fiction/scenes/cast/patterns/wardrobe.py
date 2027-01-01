@@ -174,7 +174,7 @@ def _finish():
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,
         ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, even_seams=True, folds={}, cuffs_to=dict(l=-0.016, r=-0.027), dressed=dict(trolley=dict(l=0.0035), trolley2=dict(l=0.0035)), trim=("cuff_l", "cuff_r", "hem_band")),
-        ("partner", "trousers"): soft, ("friend", "trousers"): soft,
+        ("partner", "trousers"): dict(soft, low=0.088), ("friend", "trousers"): soft,
         ("partner", "top"): dict(key="top", kind="knit", thick=0.0026, folds=dict(high=0.85, size=1.15), cuffs_to=dict(l=-0.020, r=-0.020), smooth=2, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), prepare=f.ribbed),
         ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),
         ("friend", "cardigan"): dict(key="cardigan", kind="knit", thick=0.0036, cuffs_to=dict(l=-0.016, r=-0.022), smooth=2, trim=("cuff_l", "cuff_r"), set_in=dict(roll=0.0006, sink=0.0010),

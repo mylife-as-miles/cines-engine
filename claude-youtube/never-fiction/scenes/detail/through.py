@@ -66,9 +66,10 @@ def from_behind(T, colour, skin=True):
     T.m["through"] = True
 
 
-def cloth(name, one, w=None, h=None, hem=0.008, folds=3, body=1, foot=None, pitch=0.0011, uneven=0.30):
+def cloth(name, one, w=None, h=None, hem=0.008, folds=3, body=1, foot=None, pitch=0.0011, uneven=0.30, slub=0.0):
     """A washed cotton with its own flat metres as UV. one: the share a single layer lets through; body: how many layers hang here; w, h: the
-    size of the piece, its edges turned over `hem` wide (`foot`: the lower one) to so many layers."""
+    size of the piece, its edges turned over `hem` wide (`foot`: the lower one) to so many layers. slub: how much darker the thick places in the thread
+    are, some 4 mm wide and a hand long."""
     m = material(name)
     if m.get("through"):
         return
@@ -78,6 +79,8 @@ def cloth(name, one, w=None, h=None, hem=0.008, folds=3, body=1, foot=None, pitc
     plain, turned = layers(one, body), layers(one, body - 1 + folds)
     yarn = T.noise(T.stretch(uv, (1 / pitch, 0.02 / pitch, 1.0)), 1.0, 2, 0.6) * 0.5 + T.noise(T.stretch(uv, (0.02 / pitch, 1 / pitch, 1.0)), 1.0, 2, 0.6) * 0.5      # thick and thin threads
     k = yarn.ramp(0.34, 0.66, 1.0 + uneven, 1.0 - uneven)
+    if slub:
+        k = k * (1.0 - T.noise(T.stretch(uv, (260.0, 7.0, 1.0)), 1.0, 1, 0.5).ramp(0.58, 0.70).max(T.noise(T.stretch(uv, (7.0, 260.0, 1.0)), 1.0, 1, 0.5).ramp(0.58, 0.70)) * slub)
     if w:
         edge = (u.min(w - u)).ramp(hem, hem + 0.0006, 1.0, 0.0).max(v.ramp(foot or hem, (foot or hem) + 0.0006, 1.0, 0.0)).max((h - v).ramp(hem, hem + 0.0006, 1.0, 0.0))
     else:
@@ -172,17 +175,17 @@ def street_window(x0, x1, z0, z1, y, frame, curtain, across=3, up=2, drawn=0.34)
         V = np.stack([x + s * drawn * t, y + 0.075 + 0.028 * np.sin(t * 17 * math.pi) * (0.7 + 0.3 * v), 0.06 + (z1 + 0.12 - 0.06) * v], -1).reshape(-1, 3)
         obs.append(k.mesh("mirrored_curtain", V, k.grid_faces(90, 5), curtain, uv=np.stack([t * 0.9, v * 2.1], -1).reshape(-1, 2)))
     mirrored(*obs)
+    for o in obs:
+        o["plane"] = "room"
 
 
 # ---------------------------------------------------------------- the places
 def her_kitchen(cam):
-    """The lamp over the table; the washing between us and the window; the basil on the sill. The mugs are thick earthenware and the phone is
-    shut: no light goes through them. Nothing shiny mirrors emptiness here: the room is closed on all sides, and the street is there."""
+    """The lamp over the table, and the tea towel, which hangs half before the window. It hangs over her head too, so gently. The pillowcase and the
+    shirt were tried: nobody would see it. The mugs are thick earthenware and the phone is shut: no light goes through them. Nothing shiny mirrors
+    emptiness here: the room is closed on all sides, and the street is there."""
     shade("pendant_shade", seam=-62.0)
-    cloth("pillowcase", 0.34, 0.48, 0.46, hem=0.010, body=2, foot=0.030)
-    cloth("tea towel", 0.26, 0.45, 0.33, hem=0.009)
-    cloth("striped jersey", 0.34, hem=0.018, folds=2, pitch=0.0016, uneven=0.22)
-    leaf("basil")
+    cloth("tea towel", 0.13, 0.45, 0.33, hem=0.009, foot=0.014, uneven=0.40, slub=0.30)
 
 
 def friend_room(cam):
@@ -213,4 +216,10 @@ def teaching_lab(cam):
             q.visible_camera = q.visible_glossy = False            # only its shade on the inside of the vinyl
 
 
-PLACES = {"her_kitchen": her_kitchen, "friend_room": friend_room, "suitcase_hall": suitcase_hall, "teaching_lab": teaching_lab}
+class Places(dict):
+    """A place that is not in here needs nothing of this part: say so and go on."""
+    def get(self, place, other=None):
+        return super().get(place, other) or (lambda cam: print(f"DETAIL through: nothing to do in {place}", flush=True))
+
+
+PLACES = Places({"her_kitchen": her_kitchen, "friend_room": friend_room, "suitcase_hall": suitcase_hall, "teaching_lab": teaching_lab})

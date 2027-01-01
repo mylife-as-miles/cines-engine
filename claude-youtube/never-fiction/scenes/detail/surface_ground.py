@@ -24,7 +24,7 @@ def drive_night(cam=None):
     F.foot("galvanised", "metal paint", "brickwork", "brick", "edging")
     F.cushions(where=(2.6, -9.0, 14.0, -2.0), keep=paved)
     F.grit(2200, where=(1.0, -9.5, 12.5, -2.0))
-    F.grit(3600, (0.0014, 0.0050), seed=5, along=F.paving[..., 1] ** 2)                                                 # silt and crumbs in the gutter
+    F.grit(3600, (0.0014, 0.0050), seed=5, along=F.silt ** 2)                                                 # silt and crumbs in the gutter
     return [F]
 
 

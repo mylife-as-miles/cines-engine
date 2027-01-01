@@ -1140,21 +1140,21 @@ def clip(npz, out, o):
 
 
 # ---------------------------------------------------------------- the shots of the plan that this tool makes
-ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", seed=5)
 SET = dict(npz="student_room/final_wall_tv.layers.npz", program="screen", move="still", flat=2.0)                       # the set from behind: its light jumps over the wall
-RUN = dict(ROOM, run="2.00a", offset=981.88)                                        # one stretch of the programme under four shots: the light carries on over the cuts
+RUN = dict(npz="student_room/final_{cam}_tv.layers.npz", program="screen")         # 2.00a to 2.02b: each begins in the light that the one before it ends with
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 LAB = dict(npz="teaching_lab/final_{cam}_day.layers.npz")
 SHOTS = {
     "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=127, arc=0.5),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
     "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.370,1.287,2.162"),                 # frames 9, 31, 52
-    "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
+    "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans", looks="sea:0.6:-0.3,night:-0.6:0.2,ice:0.5:0.3,lab:-0.4:0.2", cuts="0.958,2.375,4.083", offset=8),
+    "2.02a": dict(RUN, looks="lab:-0.4:0.2,sea:0.5:0.3,night:-0.6:-0.1", cuts="0.917,2.292", offset=11), "2.02b": dict(RUN, looks="night:-0.6:-0.1,ice:0.4:0.3,sea:0.1:0.3", cuts="0.750,1.958", offset=14),
     "2.04a": dict(LAB, program="cloud", life="breathes"), "2.04b": dict(LAB, program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.05a": dict(npz="student_room/final_{cam}_day.layers.npz", program="cloud"),
     "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", names="t8,t7,t6,t5,t4,t3,t2,t1", found=0.9, life="breathes"),
     "2.10a": dict(SET, looks="lab:0.7:0.2,sea:-0.7:-0.2", cuts="0.75", stop=1.25, offset=6),
-    "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", offset=564.17, off=0.75),
+    "2.29a": dict(npz="student_room/final_chair_tv_goes_off.layers.npz", program="screen", looks="sea:0.2:0.3,sea:0.2:0.3", cuts="99", offset=5, off=0.75),
     "2.20a": dict(STREET), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", force=0.8),
 }
 EDIT = os.path.join(HERE, "..", "..", "edit")

@@ -34,8 +34,9 @@ elif [ "${1:-}" = title ]; then
 else
   python3 edit/cut.py --quiet; run $locked $PY audio/tools/parts.py --out out/score/stems_voice --only effects || exit      # the effects lie where the pictures have them today
   # As a piece of its own it holds the whole title to the end of its clip and the music rings out; in the film the next sentence begins there.
-  film --from 0.01 --to 0.07 --spare --soft-end 0.8 --without 0.06 --out "$O/opening.mp4" || exit
+  # The narrator's version first, with its check: that is the one to send.
   film --from 0.01 --to 0.07 --spare --soft-end 0.8 --out "$O/opening_narrator.mp4" || exit
-  run $locked $PY edit/check.py "$O/opening.mp4" --from 0.01 --to 0.07 --spare --without 0.06
   run $locked $PY edit/check.py "$O/opening_narrator.mp4" --from 0.01 --to 0.07 --spare
+  film --from 0.01 --to 0.07 --spare --soft-end 0.8 --without 0.06 --out "$O/opening.mp4" || exit
+  run $locked $PY edit/check.py "$O/opening.mp4" --from 0.01 --to 0.07 --spare --without 0.06
 fi

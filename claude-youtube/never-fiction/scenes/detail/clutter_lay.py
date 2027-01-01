@@ -279,7 +279,7 @@ class Around:
         g = np.random.RandomState(self.rng(name).randrange(2 ** 31))
         fx, fy = far if isinstance(far, (tuple, list)) else (far, far)
         B, F = ball(detail)
-        on, left = {}, n
+        on, left, large = {}, n, []
         for _ in range(n * 8):
             if left <= 0:
                 break
@@ -291,6 +291,8 @@ class Around:
             c, q = math.cos(t), math.sin(t)
             if d > 2.2 or (inside and not inside(x, y)) or any(math.hypot(x - kx, y - ky) < kr for kx, ky, kr in keep):
                 continue
+            if s > 0.002 and any(math.hypot(x - kx, y - ky) < 1.3 * (s + kr) for kx, ky, kr in large):      # dust may lie on dust, a splinter not inside a splinter
+                continue
             u = s * np.column_stack([u[:, 0] * c - u[:, 1] * q, u[:, 0] * q + u[:, 1] * c, u[:, 2]]) + (x, y, 0)
             low = u[:, 2] < 0.2 * s
             h = self.heights(u[low], at[2] + top)
@@ -298,6 +300,8 @@ class Around:
                 continue
             u[:, 2] += (h - u[low, 2]).max() + SKIN / 2
             on.setdefault(self.under(x, y, at[2] + top)[1], []).append(u)
+            if s > 0.002:
+                large.append((x, y, s))
             left -= 1
         out = []
         for who, us in on.items():

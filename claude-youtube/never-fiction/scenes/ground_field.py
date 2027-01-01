@@ -65,6 +65,13 @@ class _Nodes:
         n = s.new("ShaderNodeMix", data_type="FLOAT"); s.put(n.inputs[0], k); s.put(n.inputs[2], a); s.put(n.inputs[3], b); return n.outputs[0]
 
 
+def picture(name, px):
+    """Four maps of 0..1 as one picture of bytes: a float one of a street takes 36 MB and its packed copy as much again, and a denoiser that
+    runs out of memory says nothing and leaves the grain in."""
+    im = bpy.data.images.new(name, px.shape[1], px.shape[0], alpha=True, is_data=True); im.alpha_mode = "CHANNEL_PACKED"
+    im.pixels.foreach_set(px.ravel()); im.update(); return im
+
+
 def _was(sock):
     """What fed this socket before: its link, or its number."""
     if sock.is_linked: return sock.links[0].from_socket
@@ -125,12 +132,16 @@ class Field:
         x, y = np.asarray(x, float), np.asarray(y, float)
         if not s.on or not x.size: return np.zeros_like(x)
         if s.bvh is None:
-            V, F, n = [], [], 0
+            sq = 0.25; near = np.zeros((int((s.box[3] - s.box[1]) / sq) + 3, int((s.box[2] - s.box[0]) / sq) + 3), np.int32); cx = lambda v: np.clip(((v - s.box[0]) / sq).astype(int), 0, near.shape[1] - 2); cy = lambda v: np.clip(((v - s.box[1]) / sq).astype(int), 0, near.shape[0] - 2)
+            near[cy(y.ravel()) + 1, cx(x.ravel()) + 1] = 1; near = near.cumsum(0).cumsum(1); V, F, n = [], [], 0                     # only the paving under these points
             for o in bpy.data.objects:
                 if o.type != "MESH" or o.hide_render or o.name.split(".")[0] not in s.on: continue
                 me = o.data; M = np.array(o.matrix_world); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
                 me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); t = t.reshape(-1, 3); a, b = v[t, 0], v[t, 1]
-                t = t[(a.max(1) > s.box[0]) & (a.min(1) < s.box[2]) & (b.max(1) > s.box[1]) & (b.min(1) < s.box[3])]; u, i = np.unique(t, return_inverse=True)
+                t = t[(a.max(1) > s.box[0]) & (a.min(1) < s.box[2]) & (b.max(1) > s.box[1]) & (b.min(1) < s.box[3])]; i0, i1, j0, j1 = cy(v[t, 1].min(1)), cy(v[t, 1].max(1)) + 1, cx(v[t, 0].min(1)), cx(v[t, 0].max(1)) + 1
+                t = t[near[i1, j1] - near[i0, j1] - near[i1, j0] + near[i0, j0] > 0]
+                if not len(t): continue
+                u, i = np.unique(t, return_inverse=True)
                 V += v[u].tolist(); F += (i.reshape(-1, 3) + n).tolist(); n += len(u)
             s.bvh = BVHTree.FromPolygons(V, F, all_triangles=True) if F else False
         if not s.bvh: return np.zeros_like(x)
@@ -138,7 +149,7 @@ class Field:
         X, Y = (q[:, :1] + ox) * grain, (q[:, 1:] + oy) * grain; Z = np.asarray(s.ground(X, Y), float) + np.zeros_like(X); r = np.zeros_like(X)
         for i in np.ndindex(*X.shape):
             h = s.bvh.ray_cast((X[i], Y[i], Z[i] + 0.05), (0, 0, -1), 0.10)[0]; r[i] = h.z - Z[i] if h else 0.0
-        return np.median(r, 1)[inv].reshape(x.shape)
+        s.bvh = None; return np.median(r, 1)[inv].reshape(x.shape)
 
     # ---- how much grows where
     def _fbm(s, size, seed, octaves=4):
@@ -162,10 +173,10 @@ class Field:
         place = np.clip((s._fbm(0.75, seed + 3) - 0.36) / 0.22, 0, 1)                                 # moss takes some stretches and leaves others
         G = near(s.d, moss * (0.15 + 0.35 * broad + 0.75 * s._fbm(0.07, seed + 4))) ** 0.6 * place
         W = near(s.d, damp * (0.30 + 0.45 * broad + 0.40 * mid))
-        px = np.stack([D, G, W, s.z], 2).astype(np.float32)
+        s.low, s.tall = float(s.z.min()) - 1e-3, float(np.ptp(s.z)) + 2e-3
+        px = np.stack([D, G, W, (s.z - s.low) / s.tall], 2).astype(np.float32)
         for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:, :3] = 0.0                                 # beyond the map nothing grows
-        im = bpy.data.images.new(f"{s.name} {len(s.grown)}", s.w, s.h, alpha=True, float_buffer=True, is_data=True); im.alpha_mode = "CHANNEL_PACKED"
-        im.pixels.foreach_set(px.ravel()); im.update(); im.pack()
+        im = picture(f"{s.name} {len(s.grown)}", px)
         s.grown[key] = (im, D, G, W); return s.grown[key]
 
     # ---- what the materials read
@@ -176,7 +187,7 @@ class Field:
         t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0])
         c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"])
         z = N.new("ShaderNodeSeparateXYZ"); N.put(z.inputs[0], P)
-        return P, c.outputs, N.math("SUBTRACT", z.outputs[2], t.outputs["Alpha"])
+        return P, c.outputs, N.math("SUBTRACT", z.outputs[2], N.math("ADD", N.math("MULTIPLY", t.outputs["Alpha"], s.tall), s.low))
 
     def _mats(s, names): return [m for m in bpy.data.materials if m.use_nodes and any(m.name == n or m.name.startswith((n + ".", n + " ")) for n in names)]
 
@@ -217,9 +228,9 @@ class Field:
         for o in bpy.data.objects:
             if o.type == "MESH" and not o.hide_render and o.name.split(".")[0] in seams: s._slice(o.data, np.array(o.matrix_world), hit, (-0.012,))
         near = lambda d, to: (lambda t: t * t * (3 - 2 * t))(np.clip(1 - d / np.maximum(to, 1e-4), 0, 1)); step = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1)
-        d = distances(hit, int(0.12 / s.cell)) * s.cell; broad, mid = s._fbm(0.9, seed), s._fbm(0.10, seed + 1)
-        E = near(d, 0.010 + 0.085 * step(0.35, 0.85, broad) * (0.35 + 0.9 * mid)) ** 0.8 * (0.35 + 0.65 * step(0.30, 0.60, broad))
-        W = step(0.47, 0.60, s._fbm(0.62, seed + 2) * 0.75 + s._fbm(0.09, seed + 3) * 0.25); G = np.zeros_like(E); X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; out = np.ones_like(E)
+        d = distances(hit, int(0.32 / s.cell)) * s.cell; broad, mid = s._fbm(0.9, seed), s._fbm(0.10, seed + 1)
+        E = near(d, 0.010 + 0.066 * step(0.35, 0.85, broad) * (0.25 + 1.1 * mid)) ** 0.8 * (0.35 + 0.65 * step(0.30, 0.60, broad))
+        W = step(0.10, 0.50, near(d, 0.03 + 0.27 * step(0.45, 0.80, s._fbm(0.62, seed + 2)) * (0.55 + 0.9 * s._fbm(0.09, seed + 3)))); G = np.zeros_like(E); X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; out = np.ones_like(E)
         if gutter:
             a = np.asarray(gutter(*np.meshgrid(X, Y)), np.float32); G = near(a, 0.05 + 0.24 * broad + 0.10 * mid) ** 0.6 * (a > -0.03); out = np.clip(-a / 0.02, 0, 1)
         rs = np.random.RandomState(seed); P = np.zeros_like(E); area = (s.box[2] - s.box[0]) * (s.box[3] - s.box[1]); bed = step(0.50, 0.72, s._fbm(0.45, seed + 4)) ** 1.5; n = int(area * (lichen * 5 + gum))
@@ -229,20 +240,20 @@ class Field:
             r = (0.005 + 0.017 * rs.uniform() ** 2.5 if old else rs.uniform(0.009, 0.017)) / s.cell; q = int(r + 2); i0, i1, j0, j1 = max(int(y) - q, 0), min(int(y) + q + 1, s.h), max(int(x) - q, 0), min(int(x) + q + 1, s.w)
             jj, ii = np.meshgrid(np.arange(j0, j1), np.arange(i0, i1)); a = np.arctan2(ii - y, jj - x); v = np.clip(r * (1 + 0.16 * np.sin(3 * a + k) + 0.10 * np.sin(5 * a + 2 * k)) - np.hypot(ii - y, jj - x) + 0.5, 0, 1); z = P[i0:i1, j0:j1]
             np.copyto(z, np.maximum(z, v * rs.uniform(0.45, 1.0)) if old else np.where(v > 0, -v, z))
-        px = np.stack([E * out, G, W * out, P * out], 2).astype(np.float32)
-        for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:] = 0.0
-        im = bpy.data.images.new(s.name + " paving", s.w, s.h, alpha=True, float_buffer=True, is_data=True); im.alpha_mode = "CHANNEL_PACKED"; im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); s.paving = px
+        px = np.stack([E * out, G, W * out, P * out * 0.5 + 0.5], 2).astype(np.float32)                         # spots: above one half lichen, below it gum
+        for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:] = (0.0, 0.0, 0.0, 0.5)
+        im = picture(s.name + " paving", px); s.silt = G
         for mat in s._mats((*slabs, *kerbs, *road)):
             N = _Nodes(mat); P_ = N.new("ShaderNodeNewGeometry").outputs["Position"]; m = N.new("ShaderNodeMapping", vector_type="TEXTURE"); N.put(m.inputs["Vector"], P_); m.inputs["Location"].default_value = (*s.box[:2], 0); m.inputs["Scale"].default_value = (s.box[2] - s.box[0], s.box[3] - s.box[1], 1)
-            t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0]); c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"]); e, g_, w = c.outputs; p = t.outputs["Alpha"]
+            t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0]); c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"]); e, g_, w = c.outputs; p = N.math("SUBTRACT", N.math("MULTIPLY", t.outputs["Alpha"], 2.0), 1.0)
             fine = N.noise(P_, 190, 3); rag = N.math("MULTIPLY", N.math("SUBTRACT", fine, 0.5), 0.8)
             for b in s._skins(mat):
                 col, ro = _was(b.inputs["Base Color"]), _was(b.inputs["Roughness"])
                 if s._mats(road) and mat in s._mats(road):                                                # silt: fine, dark, dull, a little higher than the tarmac
-                    k = N.ramp(N.math("ADD", g_, rag), 0.24, 0.66); col = N.mix(N.math("MULTIPLY", k, 0.95), col, N.mix(fine, (0.014, 0.011, 0.008, 1), (0.080, 0.064, 0.044, 1))); ro = N.lerp(k, ro, 0.95)
+                    k = N.ramp(N.math("ADD", g_, rag), 0.24, 0.66); col = N.mix(N.math("MULTIPLY", k, 0.95), col, N.mix(fine, (0.011, 0.009, 0.007, 1), (0.060, 0.050, 0.037, 1))); ro = N.lerp(k, ro, 0.95)
                     N.put(b.inputs["Coat Weight"], N.math("MULTIPLY", _was(b.inputs["Coat Weight"]), N.math("SUBTRACT", 1.0, k))); N.put(b.inputs["Specular IOR Level"], N.lerp(k, _was(b.inputs["Specular IOR Level"]), 0.15)); h = N.math("MULTIPLY", k, N.math("ADD", N.math("MULTIPLY", fine, 0.8), 0.3))
                 else:
-                    k = N.ramp(N.math("ADD", e, N.math("MULTIPLY", rag, 0.9)), 0.16, 0.80); col = N.tint(N.math("MULTIPLY", w, 0.62), col, (0.50, 0.51, 0.50, 1)); ro = N.lerp(N.math("MULTIPLY", w, 0.6), ro, 0.46)
+                    k = N.ramp(N.math("ADD", e, N.math("MULTIPLY", rag, 0.9)), 0.16, 0.80); col = N.tint(1.0, col, (1.07, 1.07, 1.06, 1)); col = N.tint(N.math("MULTIPLY", w, 0.50), col, (0.56, 0.57, 0.56, 1)); ro = N.lerp(N.math("MULTIPLY", w, 0.5), ro, 0.48)
                     col = N.mix(N.math("MULTIPLY", k, 0.78), col, N.mix(fine, (0.020, 0.018, 0.014, 1), (0.075, 0.070, 0.056, 1))); ro = N.lerp(k, ro, 0.93)
                     old, new = N.ramp(N.math("ADD", p, N.math("MULTIPLY", rag, 0.7)), 0.25, 0.55), N.ramp(N.math("MULTIPLY", p, -1.0), 0.3, 0.7); col = N.mix(N.math("MULTIPLY", old, 0.72), col, N.mix(fine, (0.20, 0.21, 0.18, 1), (0.47, 0.48, 0.42, 1))); col = N.mix(N.math("MULTIPLY", new, 0.8), col, (0.045, 0.045, 0.047, 1))
                     ro = N.lerp(old, ro, 0.95); h = N.math("SUBTRACT", N.math("ADD", N.math("MULTIPLY", old, 0.35), N.math("MULTIPLY", new, 0.3)), N.math("MULTIPLY", N.math("MULTIPLY", k, fine), 0.3))
@@ -281,7 +292,7 @@ class Field:
         if where:
             X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; k *= ((X > where[0]) & (X < where[2]))[None] * ((Y > where[1]) & (Y < where[3]))[:, None]
         c = np.cumsum(k.ravel()); i = np.searchsorted(c, rs.uniform(0, c[-1], count)); iy, ix = np.divmod(i, s.w)
-        x = s.box[0] + (ix + rs.uniform(0, 1, count)) * s.cell; y = s.box[1] + (iy + rs.uniform(0, 1, count)) * s.cell; z = np.asarray(s.ground(x, y)) + s.sunk(x, y)
+        x = s.box[0] + (ix + rs.uniform(0, 1, count)) * s.cell; y = s.box[1] + (iy + rs.uniform(0, 1, count)) * s.cell; z = np.asarray(s.ground(x, y)) + (s.sunk(x, y) if along is None else 0.0)
         f = (1 + 5 ** .5) / 2; V = np.array([(-1, f, 0), (1, f, 0), (-1, -f, 0), (1, -f, 0), (0, -1, f), (0, 1, f), (0, -1, -f), (0, 1, -f), (f, 0, -1), (f, 0, 1), (-f, 0, -1), (-f, 0, 1)]) / math.hypot(1, f)
         T = np.array([(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)])
         r = size[0] + (size[1] - size[0]) * rs.uniform(0, 1, count) ** 3; W = V[None] * rs.uniform(.65, 1.2, (count, 12, 1)) * np.stack([np.ones(count), rs.uniform(.6, 1, count), rs.uniform(.4, .8, count)], 1)[:, None]

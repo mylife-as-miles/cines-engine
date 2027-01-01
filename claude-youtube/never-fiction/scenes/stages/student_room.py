@@ -534,15 +534,15 @@ TVWALL = dict(loc=(-0.25, 2.40, 0.70), aim=(3.05, 2.982, 0.70), lens=30, focus="
 NEARBY = (("set ", "stand "), ("chair ", "seat cushion", "back cushion", "back stile", "back rail", "webbing"))
 CAMERAS = {
     "wall": dict(TVWALL, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.0, out=0.0, hall=0.3, back=0.6)), states=STATES, show=("blind_down", "set"), near=NEARBY),
-    "wall_day": dict(TVWALL, gains=DAY, show=("blind_up", "set"), near=NEARBY),       # the same corner by winter daylight, the set dark
+    "wall_day": dict(TVWALL, gains=dict(DAY, day=(1.7, 1.86, 2.12), sky=1.3), show=("blind_up", "set"), near=NEARBY),       # the same corner by winter daylight, the set dark
     "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
     "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
-    "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, gains=tv("room"), states=STATES, before=things_for),
+    "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, exposure=-2.3, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.35, hall=0.10)), states=STATES, before=things_for),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
     "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),
 }
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))
 for c_ in CAMERAS.values():                                                          # lamps that are dark in a picture cost it no time
-    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall", "back") if c_["gains"] is DAY else ("day", "sky") + (("street", "out") if "corner" in c_ else ("back",))
+    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall", "back") if c_["gains"].get("day") else ("day", "sky") + (("street", "out") if "corner" in c_ else ("back",))

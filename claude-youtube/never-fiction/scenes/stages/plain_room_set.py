@@ -70,13 +70,13 @@ def bedding(base="#C9CDCB", band="#7F96A5", line="#9C6468", tag="duvet", turn=Fa
     c = T.mix((b2 + b3) * th.ramp(0.3, 0.6, 0.55, 0.90), c, lin(line))
     c = T.times(c, th.ramp(0.25, 0.75, 0.93, 1.05))
     crease = T.noise(T.warp(T.comb(u, v, 0.0), 0.05, 5), 13, 3, 0.55)
-    T.set(color=c, rough=0.86, sheen=0.25, sheen_rough=0.5, spec=0.25, sss=0.10, sss_s=0.012)
+    T.set(color=c, rough=0.86, sheen=0.25, sheen_rough=0.5, spec=0.25, sss=0.10, sss_s=0.012, sss_r=(1.0, 0.96, 0.90))
     T.bump(th * 0.10 + crease * 1.0, 0.0028)
     return T.m
 
 
 @keep("terry")
-def terry(hexa="#9A5A5C"):
+def terry(hexa="#B7B5A6"):
     """Washed-thin terry: loops, a flat woven band near one end."""
     T = Mat("terry")
     u, v, _ = T.sep(T.uv())
@@ -85,7 +85,7 @@ def terry(hexa="#9A5A5C"):
     rib = (v * 2 * math.pi / 0.0042).sin() * 0.5 + 0.5
     loop = T.noise(P, 430, 2, 0.7)
     c = T.times(lin(hexa), T.noise(P, 7, 4, 0.6).ramp(0.2, 0.8, 0.86, 1.12) * loop.ramp(0.2, 0.8, 0.55, 1.35))
-    c = T.mix(band, c, T.times(lin("#B98A84"), rib.ramp(0, 1, 0.75, 1.1, False)))
+    c = T.mix(band, c, T.times(lin("#8DA3A6"), rib.ramp(0, 1, 0.75, 1.1, False)))
     T.set(color=c, rough=0.96, sheen=0.5, sheen_rough=0.6, spec=0.1)
     T.bump(T.fmix(band, loop, rib * 0.35), 0.0030)
     return T.m
@@ -100,19 +100,19 @@ def pane():
     edge = (v + (T.noise(P, 5, 4, 0.62) - 0.5) * 0.14).ramp(0.05, 0.23, 1.0, 0.0)
     drop = T.vor(P, 210, "Distance").ramp(0.20, 0.30, 1.0, 0.0) * T.noise(P, 30, 2).ramp(0.35, 0.6)
     run = (T.noise(T.stretch(P, (95, 95, 3)), 1.0, 2, 0.5)).ramp(0.66, 0.70) * edge
-    mist = (edge * 0.60 - run * 0.5 + drop * edge * 0.25).clamp()
+    mist = (edge * 0.34 - run * 0.3 + drop * edge * 0.25).clamp()
     fn = T.n("ShaderNodeFresnel")
     fn.inputs["IOR"].default_value = 1.5
     tr = T.shader("ShaderNodeBsdfTransparent", Color=(0.90, 0.945, 0.935))
     gl = T.shader("ShaderNodeBsdfGlossy", Color=(1, 1, 1), Roughness=0.012)
     body = T.blend(S(T, fn.outputs[0]) * 0.9, tr, gl)
-    t1 = T.shader("ShaderNodeBsdfTranslucent", Color=(0.84, 0.90, 0.95))
+    t1 = T.shader("ShaderNodeBsdfTranslucent", Color=(0.085, 0.094, 0.10))
     T.surface(T.blend(mist * 0.72, body, t1))
     return T.m
 
 
 @keep("drapecloth")
-def drape_cloth(hexa="#50655F", through=0.34):
+def drape_cloth(hexa="#6C837B", through=0.40):
     """Lined curtain cotton, faded where the sun has found the folds for years; it lets a little light through."""
     T = Mat("curtain cloth")
     u, v, _ = T.sep(T.uv())
@@ -292,7 +292,7 @@ def towel(G, at=(1.44, -0.20), yaw=8.0, size=(0.300, 0.440)):
     C = np.stack([p, p + nr * l + side * l * 0.3, p + nr * l * 0.9 + side * l * 0.8], 1)
     T = Mat("terry loops")
     r = T.attr("tone")
-    T.set(color=T.stops(r, (0.0, shade("#9A5A5C", 0.55)), (0.5, lin("#9A5A5C")), (1.0, shade("#A96B6B", 1.25))), rough=0.95, sheen=0.3)
+    T.set(color=T.stops(r, (0.0, shade("#B7B5A6", 0.55)), (0.5, lin("#B7B5A6")), (1.0, shade("#BDBBAC", 1.2))), rough=0.95, sheen=0.3)
     hh = g.hair("towel_loops", np.full(n, 3), C.reshape(-1, 3), np.tile((0.00022, 0.0002, 0.00014), n), T.m, rs.uniform(0, 1, n))
     hh.location = o.location
     return o, hm + 4 * s

@@ -40,16 +40,49 @@ def material_names(o):
     return {m.name.split(".")[0] for m in o.data.materials if m}
 
 
+def islands(bm):
+    """The connected pieces of a mesh: lists of faces."""
+    seen, out = set(), []
+    for f in bm.faces:
+        if f.index in seen:
+            continue
+        seen.add(f.index)
+        one, todo = [], [f]
+        while todo:
+            a = todo.pop()
+            one.append(a)
+            for v in a.verts:
+                for b in v.link_faces:
+                    if b.index not in seen:
+                        seen.add(b.index)
+                        todo.append(b)
+        out.append(one)
+    return out
+
+
+def scraps(before, bm, area=6e-4, few=30):
+    """What a cut has left over: small pieces that were part of something larger, and now hang in the air by themselves.
+    before: {corner's number: faces of the piece it was in}."""
+    return [f for one in islands(bm) if (len(one) < few or sum(f.calc_area() for f in one) < area) and len(one) < 0.5 * before[one[0].verts[0].index] for f in one]
+
+
 def prune(o, hide):
-    """Leave out the faces whose every corner is marked."""
+    """Leave out the faces whose every corner is marked, and the scraps that this leaves."""
     import bmesh
     me = o.data
     assert len(hide) == len(me.vertices), (o.name, len(hide), len(me.vertices))
     bm = bmesh.new()
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
+    bm.faces.index_update()
+    before = {v.index: len(one) for one in islands(bm) for f in one for v in f.verts}
     gone = [f for f in bm.faces if all(hide[v.index] for v in f.verts)]
     bmesh.ops.delete(bm, geom=gone, context="FACES_ONLY")
+    bm.faces.index_update()
+    left = scraps(before, bm)
+    if left:
+        print(f"SCRAPS {o.name}: {len(left)} faces left hanging by the cut taken away")
+        bmesh.ops.delete(bm, geom=left, context="FACES_ONLY")
     bm.to_mesh(me)
     bm.free()
 

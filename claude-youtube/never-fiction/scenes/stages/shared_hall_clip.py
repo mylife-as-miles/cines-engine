@@ -58,7 +58,9 @@ def main(a):
         _, state, _ = mod.dress(cam)
         mix0, halo = dict(mod.GAINS, **mod.STATE_GAINS.get(state, {}), **mod.TRIM.get(base, {})), None
     else:
-        mix0 = dict(mod.GAINS, **mod.TRIM.get(base, {}))
+        mod.one_light(mod.TRIM.get(base, {}))
+        mix0, halo = {"all": 1.0}, None
+        sc.render.use_persistent_data = True
     move = [q for q in movers(mod, hall) + [camera] if q]
 
     def at(t):
