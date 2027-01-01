@@ -1,5 +1,19 @@
 # Paused on 1 January 2027, 19:00 UTC
 
+## Evening of 1 January: the new graphics (read this first)
+The author woke this up for one job: use all three Sky clips, take 0:10 to 0:18 out, and make the presentation creative and of one piece again. Done in
+`gfx/story` (eighteen scenes, rules in `design/GRAPHICS.md`) and joined with the finished shots by `edit/sofar.py`. Its list `PLAN` is the order now.
+
+**Still to be carried into the film's own files** (`script/script.json`, `design/shotplan.json`, `edit/real.json`, `edit/keep.json`), together, because the music's times hang on them:
+- 0.03 out. 0.04 from 1.50 s of its take ("The police are at the house now ..."). 4.02 ends after "two days after his arrest".
+- Real voices: 0.06 bodycam 50.2-53.5; 2.24b (new) 29.98-38.25; 2.25 and 2.26 40.98-57.95; 3.19 60.76-66.0; 4.03 report 0-18.6; 4.09 (new) 138.62-157.9;
+  4.13b (new) 88.93-104.75; 4.10 judge 10.9-14.1, 104.6-114.0, 178.45-179.78 instead of the narrator. Seconds are those of the files in `out/archive/video`.
+- 2.08 takes the yard's camera; the corridor of lockers is free for another row.
+- 2.24 ("I was attacked by a wild dog") leaves the narrator if the words in 2.25 and 2.26 carry it; the clip with his own sentence is still missing.
+- Rows without a picture that the new language could carry: 1.06, 2.07a, 2.11a, 3.05b, 3.12a, 3.17b, 4.01a, 4.05b, 4.07, 4.08, 4.12a, 4.13a, 4.15a, 4.16a, 4.18a, 4.19a.
+
+The 3D places and figures below stay paused until the author says continue.
+
 The author asked for everything that is finished in one video, and then a pause. Nothing runs. This page says where to pick up.
 
 ## Finished and looked at
@@ -26,7 +40,7 @@ window (1.07a) was stopped while it was drawn and starts again from the beginnin
 ## Open with the author
 - Does the chat on the phones look real now, and is there anything to change in the opening?
 - Which tune is hers, the violin or the cello?
-- Two Sky News clips arrived after the pause (see `archive/CATALOGUE.md`): first job is the officer's real voice at 0.06. Still missing: the ambulance call,
+- Two Sky News clips arrived after the pause (see `archive/CATALOGUE.md`): they are in use now, with a third. Still missing: the ambulance call,
   "I was attacked by a wild dog", the judge's two passages, the detective's line of 3.08. And two pages to check (the father's words; the word "coffee").
 
 Renders, clips and figures are in `out/` and outside the repository. They are not in Git.

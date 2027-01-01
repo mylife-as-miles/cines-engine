@@ -22,3 +22,9 @@ Read before changing anything. Started 1 January 2027.
 | "He smiles." (4.02) | Two words that say what we decided not to show. They stay until the clip arrives, because without them nobody could tell why the detective asks what is funny. If the clip makes that plain, they go |
 | Her partner (1.06, 1.07) | He is waiting to hear from her, and that is all we say. "He knows she's going" was cut: it could be heard as if he had let her go |
 | Chapter 4 | "Twelve Pages", after the judge's remarks. Her father is in them once, on page six |
+| The graphic language | The author, 1 January 2027: the graphics had become lazy, "make it unified and make it better and great"; look at Cinetic, "especially version 3.1"; and three films "for inspiration". One world of cards and one gold thread: `GRAPHICS.md`. The 3D rooms stay, the graphics carry the real material |
+| 0:10 to 0:18 out of the opening | The author: "Remove 00:10 to 00:18". Row 0.03 (her photograph and its sentence) is gone. "The student killed her." is gone with it, because nobody had been named; 0.04 begins at "The police are at the house now". No new words were recorded. Maria is first seen on her own card after the title |
+| The three Sky News clips | The author: "Use all. The videos I gave you". His face is seen where he is arrested and where he is asked about the show. This replaces "His interview: heard, not seen". The broadcaster's banners, captions and end card are always cropped away; the police's name inside the interview picture is part of the recording and stays |
+| "He smiles." | Cut from 4.02, with the sentence before it: now it can be seen |
+| The sentence | The judge says it himself (4.10), instead of the narrator |
+| Gold | Maria's, and of those who looked for her or answered for her: the partner, the friend, the officers, the judge, the detective. The thread turns cold while he speaks |

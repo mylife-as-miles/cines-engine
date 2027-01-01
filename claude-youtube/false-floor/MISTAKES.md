@@ -48,6 +48,8 @@ new production; add to it after one.
 | A cap on the encoder (`-maxrate 24M`) was too tight for moving film grain, which then beat twice a second in the finished clips | No cap on clips and masters, only a quality (crf 16); the grain's strength is measured frame by frame (weakest at least 0.85 of the strongest) |
 | The phones of three people calling for help were to show lock screens, and the owner's phone "three pictures", a number that stands nowhere | What a screen shows follows the record like a spoken line: who calls, who writes, and no count or clock it doesn't give |
 | A clip passed every measurement (length, brightness, grain) and had a second copy of its figure standing behind a curtain: the camera uncovered a part of the room that had been filled from the picture with the figure in it | Whatever a move uncovers is filled from a room rendered without the figure and without what stands in front; the last frame of the cut is always looked at enlarged, along every front edge. Measurements don't replace looking |
+| The third film was built as one 3D room after another, and the real footage waited outside it. The author: "you're no longer creative on how you present the whole stuff" | The 3D rooms are one kind of picture among several. Before filming, write down the one graphic idea that carries the recordings, photographs and pages through the whole film, and look at the first two minutes as one sheet: if ten pictures in a row are the same kind, change the plan (`never-fiction/design/GRAPHICS.md`) |
+| A recording laid on a tablet on a dark table looked lifeless | A recording lights the space around it: its card stands in front, large, and its colour falls on the ground |
 
 ## Pace and sound
 

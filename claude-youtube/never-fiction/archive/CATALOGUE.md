@@ -29,12 +29,23 @@ Words come from a local speech check and, where there are any, from Sky's own su
 | `sky_bodycam_nov.mp4`, 1:30 | 0:41-0:54 | The officer: "What's gone on? Have you been attacked? ... your story doesn't quite check out." | 0.06, 2.25 |
 | | 0:56-0:58 | The officer asks where it really happened; he says "I said I don't know." | part of 2.26 |
 | | 0:58-1:05 | "... it's 3.42 hours and you're under arrest on suspicion of murder." His face is seen from 0:58 | 3.19 |
-| | 0:12-0:36 | Where the tape on his hand came from: three answers, among them "It was in my car." | not in the script |
+| | 0:12-0:36 | Where the tape on his hand came from: three answers, among them "It was in my car." | 2.24b |
 | `sky_report_dec.mp4`, 2:57 | 0:00-0:20 | The interview whole: the question about the programme, "No comment", "What, is that funny?", "No comment", "It's not funny?" | 4.03 |
 | | 1:29-1:44 | The detective chief inspector on camera, on what the family heard in court | not in the script; not the line of 3.08 |
 | | 1:57-2:09 | The officer's words again | spare for 0.06, 2.25 |
 | | 2:18-2:37 | The judge on camera; not one of our two passages | his picture only |
 | | 1:45-1:50, 2:46-2:52 | CCTV: him at his car with a bag | possible in chapter two |
+
+**The third file**, `sky_judge_sentence.mp4`, sent the same evening: the judge passing sentence (Sky News, from the court's own camera).
+
+| Time | What it gives | For |
+| --- | --- | --- |
+| 0:10-0:14 | "Stand up, please." | 4.10 |
+| 1:44-1:54 | The sentence: life, and the minimum term | 4.10 |
+| 2:58-3:00 | "Take him down, please." | 4.10 |
+
+Only the crop 920x518 at x160 y57 is clean. The banners, the "live" tag and the end card never appear. In use since 1 January 2027: `gfx/story`, `edit/sofar.py`.
+Also in use from the first two files: 0:30-0:38 (the officer asks about the tape), 1:29-1:45 (the detective), 2:18-2:38 (the judge), 2:41-2:51 (the yard's camera).
 
 **To settle:** the speech check hears "I'll be honest with you", the script and the narrator say "To be honest with you"; and "Okay Ben" where the script has "Right Ben".
 The captions follow the recording.
