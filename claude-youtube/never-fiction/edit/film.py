@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""The film: every shot of the cut -> out/film/shots/, joined with straight cuts, the sound under it.
+
+    <gfx python> edit/film.py [--from 0.01] [--to 0.07] [--size 1920x1080] [--silent] [--phone] [--as-planned] [--only 0.05b,0.06a]
+                              [--again] [--out FILE]
+
+--from and --to take a row (0.07) or a shot (0.05b); without them it is the whole film. It cuts whatever is finished: cut.py says
+which picture every shot has today, and out/film/missing.txt lists what only stands in. A shot is made again only if its picture,
+its length, its move or its print has changed. --silent leaves the sound out, --phone adds the 720p copy for a telephone.
+
+On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next turn):
+    HEAVY_PRIO=4 HEAVY_NAME=edit gfx/long.sh /root/venv-gfx/bin/python edit/film.py ...
+"""
+import argparse
+import ast
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import zlib
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+
+import cut as C  # noqa: E402
+import moves as M  # noqa: E402
+
+FPS = C.FPS
+P = C.P
+OUT = P("out/film")
+VERSION = 3                                                          # another number makes every shot again
+START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))
+THREADS = os.environ.get("OMP_NUM_THREADS", "2")
+TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+STAGES = P("scenes/stages")
+GRAIN = "noise=all_seed={seed}:alls=3:allf=t+u"                       # for pictures that are printed already and stand still
+WORLD = dict(hospital_bay="screen", student_room="screen", lockers="screen", teaching_lab="screen", pavement="screen", shared_hall="screen", plain_room="screen", drive_night="screen",
+             evidence_table="record", court="record", her_kitchen="home", suitcase_hall="home", romania_table="home", friend_room="home", photo="home")
+
+
+def encoder(size):
+    full = size[1] >= 1080
+    return ["-c:v", "libx264", "-preset", "medium" if full else "veryfast", "-crf", "16" if full else "19", *(["-maxrate", "20M", "-bufsize", "40M"] if full else []),
+            "-pix_fmt", "yuv420p", "-g", "48", "-threads", THREADS, *TAGS]
+
+
+# ------------------------------------------------------------------------------------------------ the print
+def print_of(place):
+    """The film's print as the stage's own stills have it: its GRADE, the one of the module that its GRADE names, or shoot.py's."""
+    def named(f, name="GRADE"):
+        tree = ast.parse(open(f, encoding="utf8").read())
+        alias = {a.asname or a.name: a.name for n in tree.body if isinstance(n, ast.Import) for a in n.names}
+        for n in tree.body:
+            if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == name:
+                if isinstance(n.value, ast.Constant): return n.value.value
+                if isinstance(n.value, ast.Attribute): return named(os.path.join(STAGES, alias[n.value.value.id] + ".py"), n.value.attr)
+        return None
+    f = os.path.join(STAGES, place + ".py")
+    return (named(f) if os.path.exists(f) else None) or named(P("scenes/shoot.py"))
+
+
+def moving(grade, seed): return grade.replace("noise=alls", f"noise=all_seed={seed}:alls").replace("allf=u", "allf=t+u")
+
+
+# ------------------------------------------------------------------------------------------------ pictures
+def cloth(place, cam, size):
+    """Where there is no picture yet: dark cloth with one soft light on it, in the colour of the world that the shot belongs to. Nothing is written on it."""
+    w, h = size; k = h / 1080
+    r = np.random.default_rng(zlib.crc32(f"{place}/{cam}".encode()))
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    def soft(s, n): return cv2.resize(r.standard_normal((max(3, int(h / s) + 3), max(3, int(w / s) + 3))).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) * n
+    warp, weft = 2 * np.pi / max(3.4 * k, 2.4), 2 * np.pi / max(4.1 * k, 2.6)
+    a = 1 + .10 * np.sin(xx * warp + soft(40 * k, .9)) + .09 * np.sin(yy * weft + soft(30 * k, .9)) + soft(300 * k, .10) + soft(7 * k, .035)
+    fold = np.sin((xx * np.cos(.5) + yy * np.sin(.5)) / (430 * k) + soft(500 * k, .8)) * .16
+    cx, cy = r.uniform(.30, .70), r.uniform(.28, .55)
+    d = ((xx / w - cx) / .46) ** 2 + ((yy / h - cy) / .52) ** 2
+    light = .10 + 1.0 * np.exp(-d)
+    rgb = np.array(dict(screen=(.145, .255, .275), record=(.235, .205, .160), home=(.330, .215, .110))[WORLD.get(place, "screen")], np.float32)
+    return np.clip(((a + fold) * light)[..., None] * rgb * 255 + .5, 0, 255).astype(np.uint8)
+
+
+def see(f, size):
+    """A picture as RGB, not larger than it need be."""
+    a = cv2.imread(P(f), cv2.IMREAD_COLOR)
+    if a is None: raise SystemExit(f"cannot read {f}")
+    a = a[..., ::-1]; w = int(size[0] * 1.16)
+    return cv2.resize(a, (w, round(a.shape[0] * w / a.shape[1])), interpolation=cv2.INTER_AREA) if a.shape[1] > w * 1.05 else np.ascontiguousarray(a)
+
+
+def sixteen_nine(a):
+    """A picture of another shape is cut to 16:9 around its middle (never her photograph: that one comes in a frame of its own)."""
+    h, w = a.shape[:2]
+    if abs(w / h - 16 / 9) < .01: return a
+    if w / h > 16 / 9: n = round(h * 16 / 9); return a[:, (w - n) // 2:(w - n) // 2 + n]
+    n = round(w * 9 / 16); return a[(h - n) // 2:(h - n) // 2 + n]
+
+
+# ------------------------------------------------------------------------------------------------ one shot
+def recipe(s, spec, size, hold):
+    """Everything that a shot is made of: if this is the same, the file that is there is right."""
+    p = s["picture"]; files = [p.get("file"), p.get("printed"), p.get("clip")]
+    if p.get("depth"): d = f"out/stages/{s['place']}/{p['depth']}.depth"; files += [d + ".json", d + ".npz"]
+    st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
+    grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
+    return dict(v=VERSION, size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
+
+
+def make(s, spec, size, f, hold):
+    """One shot -> one file with exactly its frames."""
+    p, n, (w, h) = s["picture"], s["frames"], size
+    seed = 1000 + zlib.crc32(s["id"].encode()) % 90000
+    enc = [*encoder(size), "-video_track_timescale", "12288", "-an", "-movflags", "+faststart", f]
+    if p["source"] in ("a", "real"):
+        src = p["file"] if p["source"] == "a" else p["clip"]
+        have = frames_in(P(src))
+        if p["source"] == "a":
+            vf = f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30,{TO_YUV}"
+            if have < n: print(f"   {s['id']}: its clip has {have} pictures, the cut needs {n}: the last one is held", flush=True)
+            cmd = ["-i", P(src), "-vf", vf]
+        else:                                                         # real footage: as it is, whole, on a dark ground if it has another shape
+            vf = f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30,{TO_YUV}"
+            a = C.load(os.path.join(HERE, "real.json"))[p["row"]]
+            cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(src), "-vf", vf]
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *cmd, "-frames:v", str(n), *enc], check=True)
+        return
+    if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), moving(print_of(s["place"]), seed)
+    elif p.get("printed") and not p.get("flat"): a, vf = see(p["file"], size), moving(print_of(s["place"]), seed)          # the picture before its print: so the grain moves
+    else: a, vf = see(p["file"], size), GRAIN.format(seed=seed)
+    a, m = sixteen_nine(a), {k: spec[k] for k in ("zoom", "x", "y")}
+    u = M.curve(spec["n"], spec["soft_start"], spec["soft_end"])[spec["at"]:spec["at"] + n]
+    cam = None
+    if p.get("depth") and any(m.values()):
+        sys.path.insert(0, M.OLD)
+        import dolly
+        d = P("out/stages", s["place"]); a = see(p["file"], (1920, 1080)) if size[0] == 1920 else a
+        cam = M.Deep(a, m, size, dolly.load(d, p["depth"]), d, p["depth"], tuple(hold.get("hold", (.5, .5))), **{k: v for k, v in hold.items() if k not in ("hold", "frame", "_")})
+    cam = cam or M.Flat(a, m, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
+    ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", f"{vf},{TO_YUV}", *enc], stdin=subprocess.PIPE)
+    last, was = None, None
+    for q in u:
+        if last is None or q != was: last, was = cam.frame(q).tobytes() if any(m.values()) or last is None else last, q
+        ff.stdin.write(last)
+    ff.stdin.close()
+    if ff.wait(): raise SystemExit(f"{s['id']}: ffmpeg failed")
+
+
+def frames_in(f):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True, check=True)
+    return int(r.stdout.strip().split(",")[0])
+
+
+def shots_of(cut, a, b, only=None):
+    """The shots from row or shot a to row or shot b, both included."""
+    S = cut["shots"]; hit = lambda q, v: q["id"] == v or q["row"] == v
+    i = next((k for k, q in enumerate(S) if hit(q, a)), None) if a else 0
+    j = next((k for k in range(len(S) - 1, -1, -1) if hit(S[k], b)), None) if b else len(S) - 1
+    if i is None or j is None: raise SystemExit(f"no row or shot {a if i is None else b} in this cut")
+    return [k for k in range(i, j + 1) if not only or S[k]["id"] in only]
+
+
+def segments(cut, take, size, again=False):
+    """The shots that are wanted, each in its own file; what has not changed is kept."""
+    d = os.path.join(OUT, "shots", f"{size[0]}x{size[1]}"); os.makedirs(d, exist_ok=True)
+    book = os.path.join(d, "made.json"); made = C.load(book, {})
+    hold, out, new = M.settings(), [], 0
+    for k in take:
+        s = cut["shots"][k]; spec = M.spec(cut["shots"], k); f = os.path.join(d, s["id"] + ".mp4")
+        how = {**hold.get(f"{s['place']}/{s['cam']}", {}), **hold.get(s["id"], {})}
+        key = hashlib.sha1(json.dumps(recipe(s, spec, size, how), sort_keys=True).encode()).hexdigest()[:16]
+        out.append(f)
+        if not again and made.get(s["id"]) == key and os.path.exists(f): continue
+        if new and time.time() - START > BUDGET: print(f"gives the machine back after {time.time() - START:.0f} s, {len(out) - 1} of {len(take)} shots are there", flush=True); sys.exit(3)
+        t = time.time(); make(s, spec, size, f + ".part.mp4", how); os.replace(f + ".part.mp4", f)
+        made[s["id"]] = key; new += 1
+        json.dump(made, open(book + ".tmp", "w"), indent=0, sort_keys=True); os.replace(book + ".tmp", book)
+        print(f"{s['id']:7s} {s['frames']:4d} frames  {s['picture']['source']:4s} {s['place']}/{s['cam']}  {s['move'] or 'footage'}  {time.time() - t:.1f} s", flush=True)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the film
+def join(files, sound, f):
+    """One after the other, straight cuts, nothing encoded again."""
+    lst = f + ".list.txt"
+    with open(lst, "w") as o: o.writelines(f"file '{x}'\n" for x in files)
+    a = ["-i", sound, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac", "-b:a", "256k", "-ar", "48000"] if sound and not sound.endswith(".m4a") else ["-i", sound, "-map", "0:v:0", "-map", "1:a:0", "-c:a", "copy"] if sound else []
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, *a, "-c:v", "copy", "-movflags", "+faststart", f + ".part.mp4"], check=True)
+    os.replace(f + ".part.mp4", f); os.remove(lst)
+
+
+def phone(f, out, kbits=1600):
+    """A copy that plays on any telephone: 720p, AAC, two passes, a size one can send."""
+    log = out + ".pass"
+    base = ["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-vf", "scale=1280:720:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-preset", "medium", "-b:v", f"{kbits}k", "-maxrate", f"{kbits * 2}k", "-bufsize", f"{kbits * 4}k", "-threads", THREADS, *TAGS, "-passlogfile", log]
+    subprocess.run([*base, "-pass", "1", "-an", "-f", "null", "-"], check=True)
+    subprocess.run([*base, "-pass", "2", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out + ".part.mp4"], check=True)
+    os.replace(out + ".part.mp4", out)
+    for x in os.listdir(os.path.dirname(out)):
+        if x.startswith(os.path.basename(log)): os.remove(os.path.join(os.path.dirname(out), x))
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
+    for k in ("silent", "phone", "as-planned", "again"): a.add_argument("--" + k, action="store_true")
+    a.add_argument("--out"); a = a.parse_args()
+    size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
+    subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
+    cut = C.load(os.path.join(HERE, "cut.json"))
+    take = shots_of(cut, a.a, a.b, only)
+    files = segments(cut, take, size, a.again)
+    if only: print(f"{len(files)} shots in {os.path.dirname(files[0])}"); return
+    part = bool(a.a or a.b)
+    name = "never_fiction" + (f"_{a.a or 'start'}-{a.b or 'end'}" if part else "") + ("_planned" if a.as_planned else "") + ("" if size[1] == 1080 else f"_{size[1]}p") + ("_silent" if a.silent else "")
+    f = os.path.abspath(a.out) if a.out else os.path.join(OUT, name + ".mp4")
+    t0, t1 = cut["shots"][take[0]]["start"] / FPS, cut["shots"][take[-1]]["end"] / FPS
+    sound = None
+    if not a.silent:
+        import mix
+        sound = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name))
+    join(files, sound, f)
+    n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take)
+    print(f"{f}: {n} frames, {n / FPS:.2f} s" + ("" if n == want else f"   WRONG: the cut has {want}"))
+    if n != want: sys.exit(1)
+    if a.phone: q = f[:-4] + "_phone.mp4"; phone(f, q); print(q, f"{os.path.getsize(q) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

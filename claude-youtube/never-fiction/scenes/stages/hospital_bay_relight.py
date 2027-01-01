@@ -1,18 +1,26 @@
 """Light that moves, from one render: mixes the kept light layers of a picture (see hospital_bay_layers.py) into stills or clips.
 No Blender at mixing time: runs in the graphics Python, a few pictures a second.
 
+    $GFXPY scenes/stages/hospital_bay_relight.py shot  <id> [<id> ...]         a shot of the plan: out/clips/<id>.mp4, its length plus one second
     $GFXPY scenes/stages/hospital_bay_relight.py still <x.layers.npz> <out.png> [--gains "bay=1,hall=.5,flicker=.2/.3/.4"] [--exposure -2]
-    $GFXPY scenes/stages/hospital_bay_relight.py clip  <x.layers.npz> <out.mp4> --program tube|walk|tv|beacon [--seconds 6] [--fps 24] [--seed 1] [--gains ...]
+    $GFXPY scenes/stages/hospital_bay_relight.py clip  <x.layers.npz> <out.mp4> --program tube|walk|tv|beacon|hold [--seconds 6] [--fps 24]
+            [--seed 1] [--gains ...] [--deliver 1920x1080] [--move push:3] [--sheet 6 out.jpg]
 
 A gain is a number or r/g/b. Programs:
+    hold    nothing moves but the camera
     tube    hospital_bay: the unsteady tube: long steady spells, a dip, a stutter, it catches again
-    walk    lockers: lamps t1 .. t8 wake one after the other as somebody walks (--step seconds a lamp; --from first lit)
-    tv      student_room: a programme nobody can see: shots of one to five seconds, each its own light, drifting inside (--list shows the looks)
+    walk    lockers, teaching_lab: lamps t1, t2 ... wake one after the other (--step seconds a lamp; --from first lit; --names t1,t2,..)
+    tv      student_room: a programme nobody can see: shots of one to three seconds, each its own light, drifting inside (--list shows the
+            looks). --offset: where in the programme this clip begins, so that cuts of the film don't jump in it; --stop: from this second
+            the light stands still, a pause; --off: at this second the set is switched off
     beacon  pavement: the light bar's twelve modules lit one after the other, two beams opposite each other going round (--turns a second)
+Moves (from <name>_depth.png beside the layers): push:3 pull:3 (per cent, on the plane of --plane metres), drift:5 (the camera slides to the
+right, minus to the left, by per cent of the width on that plane, and keeps looking at it), track:6 (the same without turning back).
 
 The print is the stage's: AgX through a table that Blender wrote once (out/stages/agx_base.npz, made by
-`<bpy python> -I scenes/stages/hospital_bay_relight.py table`), then the same grade chain in ffmpeg.
+`<bpy python> -I scenes/stages/hospital_bay_relight.py table`), then the same grade chain in ffmpeg, its grain moving.
 """
+import json
 import math
 import os
 import subprocess
@@ -118,8 +126,12 @@ class Plate:
             g = np.asarray(gains.get(n, 1.0), np.float32)
             if np.any(g):
                 lin += a * g
+        return self.print(lin)
+
+    def print(self, lin):
+        """Scene light to the display, the last edge taken off as the stills do."""
         d = self.look(lin, self.lut, 2.0 ** self.ev, LO, HI)
-        return self.cv2.GaussianBlur(d, (0, 0), 0.55 * self.h / 1080.0) if self.h >= 800 else d
+        return self.cv2.GaussianBlur(d, (0, 0), 0.55 * self.h / 1080.0)
 
 
 def measure(a):
@@ -167,14 +179,14 @@ def tube(t, rng, state):
     return state["g"]
 
 
-def walk(t, k, first, step, last=None):
-    """Lamp k (from 1): a starter's two blinks, then it runs up in a second."""
+def walk(t, k, first, step, last=None, wait=0.5):
+    """Lamp k (from 1): a starter's two blinks, then it runs up in a second. Lamps before `first` are on from the beginning."""
     on = (k - first) * step
     if k < first:
         return np.ones_like(t)
     if last and k > last:
         return np.zeros_like(t)
-    u = t - 0.5 - on
+    u = t - wait - on - 0.11 * math.sin(k * 2.4)
     g = np.where(u < 0, 0.0, np.where(u < 0.05, 0.55, np.where(u < 0.17, 0.02, np.where(u < 0.22, 0.75, np.where(u < 0.30, 0.10, 0.80 + 0.20 * np.clip((u - 0.30) / 1.1, 0, 1))))))
     return g
 
@@ -197,6 +209,37 @@ def tv_tiles(look, nx=3, ny=2, wob=(0.0, 0.0)):
     return g
 
 
+def tv(t, seed=1, offset=0.0, stop=None, off=None):
+    """The set's light at every moment of a clip. One programme for the whole film: the same seed gives the same cuts, so a clip that
+    begins at `offset` carries on where the last one ended."""
+    rng = np.random.default_rng(seed)
+    t = np.asarray(t, float) + offset
+    if stop is not None:
+        t = np.minimum(t, offset + float(stop))
+    names, order, at, last = [k for k in LOOKS if k not in ("black", "red")], [], -3.0, None
+    while at < t[-1] + 2:
+        k = names[rng.integers(len(names))]
+        dur, black, sx, sy, lv = rng.uniform(0.75, 2.5), rng.random() < 0.10, rng.uniform(-0.5, 0.5), rng.uniform(-0.3, 0.3), rng.uniform(0.85, 1.2)
+        if k == last or (last and abs(LOOKS[k][2] - LOOKS[last][2]) < 0.12):        # two shots in a row must not look alike on the wall
+            continue
+        if black:
+            order.append((at, "black", 0, 0, 1))
+            at += 0.25
+        order.append((at, k, sx, sy, lv))
+        at += dur
+        last = k
+    out = []
+    for i, v in enumerate(t):
+        a, k, sx, sy, lv = [o for o in order if o[0] <= v][-1]
+        u = v - a
+        g = tv_tiles(k, wob=(sx * math.sin(u * 0.9 + sx * 9), sy * math.sin(u * 0.7 + sy * 7)))
+        lv *= 1 + 0.10 * math.sin(u * 2.1 + sx * 20) + 0.05 * math.sin(u * 5.3 + sy * 31)
+        if off is not None:                                                         # the backlight dies in two pictures
+            lv *= float(np.interp(v - offset - float(off), [0.0, 0.03, 0.09], [1.0, 0.22, 0.0]))
+        out.append({q: [c * lv for c in w] for q, w in g.items()})
+    return out
+
+
 def beacon(a, arms=2, width=21.0, peak=3.0, rest=0.02):
     """Gains of a light bar whose beams look along a and the other way (degrees, clockwise from ahead of the car)."""
     g, half = {}, 180.0 / arms
@@ -215,33 +258,197 @@ def programme(name, t, seed, args):
         return [{"flicker": float(v)} for v in g]
     if name == "walk":
         first, step, last = int(args.get("--from", 1)), float(args.get("--step", 0.9)), int(args.get("--last", 0)) or None
-        K = {f"t{k}": walk(t, k, first, step, last) for k in range(1, 9)}
+        names = args.get("--names", "t1,t2,t3,t4,t5,t6,t7,t8").split(",")
+        K = {q: walk(t, k, first, step, last, float(args.get("--wait", 0.5))) for k, q in enumerate(names, 1)}
         return [{k: float(v[i]) for k, v in K.items()} for i in range(n)]
+    if name == "hold":
+        return [{} for _ in t]
     if name == "tv":
-        names, order, at = [k for k in LOOKS if k not in ("black", "red")], [], 0.0
-        last = None
-        while at < t[-1] + 1:
-            k = names[rng.integers(len(names))]
-            if k == last:
-                continue
-            if rng.random() < 0.12:
-                order.append((at, "black", 0, 0, 0))
-                at += rng.uniform(0.15, 0.5)
-            order.append((at, k, rng.uniform(-0.5, 0.5), rng.uniform(-0.3, 0.3), rng.uniform(0.85, 1.2)))
-            at += rng.uniform(0.9, 3.6)
-            last = k
-        out = []
-        for v in t:
-            a, k, sx, sy, lv = [o for o in order if o[0] <= v][-1]
-            u = v - a
-            g = tv_tiles(k, wob=(sx * math.sin(u * 0.9 + sx * 9), sy * math.sin(u * 0.7 + sy * 7)))
-            lv *= 1 + 0.10 * math.sin(u * 2.1 + sx * 20) + 0.05 * math.sin(u * 5.3 + sy * 31)
-            out.append({q: [c * lv for c in w] for q, w in g.items()})
-        return out
+        return tv(t, seed, float(args.get("--offset", 0)), args.get("--stop"), args.get("--off"))
     if name == "beacon":                                                            # b1 .. b12 round the bar; each picture is open for half its time
         w, sh = 360.0 * float(args.get("--turns", 0.95)), 0.5 * (t[1] - t[0] if n > 1 else 1 / 24)
         return [{k: sum(beacon(float(args.get("--start", 0)) + w * (v + sh * q))[k] for q in (0.0, 0.33, 0.67, 1.0)) / 4 for k in beacon(0)} for v in t]
     raise SystemExit(f"unknown programme {name}")
+
+
+# ---------------------------------------------------------------- a camera that moves, from the still and its depth
+def _warp():
+    import numba
+
+    @numba.njit(parallel=True, fastmath=True, cache=False)
+    def lay(tx, ty, inv, W, H, k, jump, bands):
+        """Every small square between four pixels of the still is laid where the moved camera sees it, near over far. tx, ty: where each
+        pixel goes (delivered pixels); inv: 1 / depth. Returns where to read the still, and the 1 / depth it came from (0: nothing there)."""
+        h, w = tx.shape
+        mx, my, z = np.zeros((H, W), np.float32), np.zeros((H, W), np.float32), np.zeros((H, W), np.float32)
+        for b in numba.prange(bands):
+            r0, r1 = b * H // bands, (b + 1) * H // bands
+            for y in range(h - 1):
+                for x in range(w - 1):
+                    a0, a1, a2, a3 = inv[y, x], inv[y, x + 1], inv[y + 1, x], inv[y + 1, x + 1]
+                    lo, hi = min(a0, a1, a2, a3), max(a0, a1, a2, a3)
+                    if hi > lo * jump + 0.004:                                      # an edge: what is behind it is another thing
+                        continue
+                    x0, x1, x2, x3 = tx[y, x], tx[y, x + 1], tx[y + 1, x], tx[y + 1, x + 1]
+                    y0, y1, y2, y3 = ty[y, x], ty[y, x + 1], ty[y + 1, x], ty[y + 1, x + 1]
+                    j0, j1 = max(r0, int(math.ceil(min(y0, y1, y2, y3) - 0.02))), min(r1 - 1, int(math.floor(max(y0, y1, y2, y3) + 0.02)))
+                    if j0 > j1:
+                        continue
+                    i0, i1 = max(0, int(math.ceil(min(x0, x1, x2, x3) - 0.02))), min(W - 1, int(math.floor(max(x0, x1, x2, x3) + 0.02)))
+                    ex, ey, fx, fy = (x1 - x0 + x3 - x2) / 2, (y1 - y0 + y3 - y2) / 2, (x2 - x0 + x3 - x1) / 2, (y2 - y0 + y3 - y1) / 2
+                    d = ex * fy - ey * fx
+                    if abs(d) < 1e-6:
+                        continue
+                    cx, cy = (x0 + x1 + x2 + x3) / 4, (y0 + y1 + y2 + y3) / 4
+                    q = (a0 + a1 + a2 + a3) / 4
+                    for j in range(j0, j1 + 1):
+                        for i in range(i0, i1 + 1):
+                            u = ((i - cx) * fy - (j - cy) * fx) / d
+                            v = ((j - cy) * ex - (i - cx) * ey) / d
+                            if abs(u) <= 0.53 and abs(v) <= 0.53 and q > z[j, i]:
+                                z[j, i], mx[j, i], my[j, i] = q, x + 0.5 + u, y + 0.5 + v
+        return mx, my, z
+
+    @numba.njit(cache=False)
+    def fill(mx, my, z, reach):
+        """What the camera newly sees behind an edge: the farther neighbour goes on, mirrored."""
+        H, W = z.shape
+        for j in range(H):
+            i = 0
+            while i < W:
+                if z[j, i] > 0:
+                    i += 1
+                    continue
+                e = i
+                while e < W and z[j, e] <= 0:
+                    e += 1
+                l, r = i - 1, e
+                left = l >= 0 and (r >= W or z[j, l] <= z[j, r])
+                for c in range(i, e):
+                    if left:
+                        o = max(l - (c - l), 0)
+                        if abs(mx[j, o] - mx[j, l]) > 2.0 * (c - l) + 2 or z[j, o] <= 0:
+                            o = l
+                        mx[j, c], my[j, c] = mx[j, o], my[j, o]
+                    elif r < W:
+                        o = min(r + (r - c), W - 1)
+                        if abs(mx[j, o] - mx[j, r]) > 2.0 * (r - c) + 2 or z[j, o] <= 0:
+                            o = r
+                        mx[j, c], my[j, c] = mx[j, o], my[j, o]
+                i = e
+        return mx, my
+    return lay, fill
+
+
+class Move:
+    """Where each pixel of the delivered picture comes from. kind:amount as in the head of this file."""
+
+    def __init__(self, spec, npz, size, still, lens, shift=(0.0, 0.0), plane=None):
+        import cv2
+        self.cv2, (self.W, self.H), (self.w, self.h) = cv2, size, still
+        self.kind, amt = (spec.split(":") + ["0"])[:2]
+        self.amt = float(amt) / 100.0
+        d = cv2.imread(npz.replace(".layers.npz", "_depth.png"), cv2.IMREAD_UNCHANGED)
+        if d is None:
+            raise SystemExit(f"no depth beside {npz}")
+        d = cv2.resize(d.astype(np.float32) / 1000.0, (self.w, self.h), interpolation=cv2.INTER_NEAREST)
+        d = cv2.medianBlur(np.maximum(d, 0.05), 3)
+        self.inv = 1.0 / cv2.erode(d, np.ones((3, 3), np.uint8))                    # a near thing keeps its soft edge with it
+        self.Z = float(plane) if plane else float(np.median(d[self.h // 3: 2 * self.h // 3, self.w // 3: 2 * self.w // 3]))
+        self.f, self.k = lens / 36.0 * self.w, self.W / self.w
+        y, x = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
+        self.X, self.Y = x - self.w * (0.5 - shift[0]) + 0.5, y - (self.h * 0.5 + shift[1] * self.w) + 0.5
+        self.cx, self.cy = self.w * (0.5 - shift[0]) - 0.5, self.h * 0.5 + shift[1] * self.w - 0.5
+        self.lay, self.fill = _warp()
+        self.room = 1.0
+        if self.kind not in ("push", "hold"):                                       # a little inside the picture, so that no edge comes in
+            lim = [self._at(e, 1.0) for e in (0.0, 1.0)]
+            need = 1.0
+            for tx, ty in lim:
+                c = self.w / 2 - 0.5
+                need = max(need, c / max(1.0, c - max(0.0, float(tx[:, 0].max()))), c / max(1.0, float(tx[:, -1].min()) - c) if tx[:, -1].min() < self.w - 1 else 1.0,
+                           (self.h / 2 - 0.5) / max(1.0, self.h / 2 - 0.5 - max(0.0, float(ty[0].max()))))
+            self.room = min(need, 1.12)
+            print(f"MOVE {spec}: enlarged {self.room:.3f} so that no edge shows; plane {self.Z:.2f} m", flush=True)
+
+    def _at(self, e, room):
+        """Where every pixel of the still goes (still's pixels) at e, 0 .. 1 along the move."""
+        inv, Z = self.inv, self.Z
+        if self.kind in ("push", "pull"):
+            dz = Z * (1 - 1 / (1 + self.amt)) * (e if self.kind == "push" else 1 - e)
+            w = 1.0 / np.maximum(1 - dz * inv, 0.15)
+            x, y = self.X * w, self.Y * w
+        else:
+            dx = self.amt * self.w * Z / self.f * (e - 0.5)
+            x, y = self.X - self.f * dx * (inv - (1 / Z if self.kind == "drift" else 0.0)), self.Y
+        c, r = self.w / 2 - 0.5, self.h / 2 - 0.5
+        return (x + self.cx - c) * room + c, (y + self.cy - r) * room + r
+
+    def maps(self, e):
+        """Where to read the still (its pixels) for every pixel of the delivered picture."""
+        tx, ty = self._at(e, self.room)
+        k = self.k
+        tx, ty = ((tx + 0.5) * k - 0.5).astype(np.float32), ((ty + 0.5) * k - 0.5).astype(np.float32)
+        mx, my, z = self.lay(tx, ty, self.inv.astype(np.float32), self.W, self.H, k, 1.035, 8)
+        return self.fill(mx, my, z, 40)
+
+
+def clip(npz, out, o):
+    import cv2
+    grade = grade_chain().replace("alls=4:allf=u", "alls=4:allf=t+u")
+    p = Plate(npz, float(o.get("--exposure", -2.0)))
+    base = parse(o.get("--gains"))
+    fps, sec = float(o.get("--fps", 24)), float(o.get("--seconds", 6))
+    t = np.arange(int(round(fps * sec))) / fps
+    frames = programme(o.get("--program", "hold"), t, int(o.get("--seed", 1)), o)
+    W, H = (int(v) for v in o.get("--deliver", f"{p.w}x{p.h}").split("x"))
+    spec = o.get("--move", "")
+    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane")) if spec and spec != "still" else None
+    sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (p.w, p.h) else ""
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",format=yuv420p",
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    still, moving = None, None
+    span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
+    for i, g in enumerate(frames):
+        mine = tuple(sorted(n for n in g if n in p.layers))
+        if mine != moving:                                                          # what does not change is summed once
+            still = sum((p.layers[n] * np.asarray(base.get(n, 1.0), np.float32) for n in p.layers if n not in mine and np.any(np.asarray(base.get(n, 1.0)))), np.zeros((p.h, p.w, 3), np.float32))
+            moving = mine
+        d = p.print(still + sum((p.layers[n] * (np.asarray(g[n], np.float32) * np.asarray(base.get(n, 1.0), np.float32)) for n in mine), np.zeros((p.h, p.w, 3), np.float32)))
+        if mv:
+            mx, my = mv.maps(t[i] / span)
+            d = cv2.remap(d, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+        elif (W, H) != (p.w, p.h):
+            d = cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4)
+        pipe.stdin.write(raw(np.clip(d, 0, 1), 7 + i).tobytes())
+    pipe.stdin.close()
+    if pipe.wait():
+        raise SystemExit("ffmpeg failed")
+    print("RELIGHT", out, len(frames), "pictures", f"{W}x{H}", flush=True)
+
+
+# ---------------------------------------------------------------- the shots of the plan that this tool makes
+ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", gains="street=1,day=0")
+SHOTS = {
+    "0.05a": dict(ROOM, seed=5, offset=40.0),
+    "2.00a": dict(ROOM, seed=5, offset=0.0), "2.01a": dict(ROOM, seed=5, offset=6.5, move="push:3"),
+    "2.02a": dict(ROOM, seed=5, offset=12.4, move="drift:4"), "2.02b": dict(ROOM, seed=5, offset=16.0, move="drift:4"),
+    "2.10a": dict(ROOM, seed=5, offset=60.0, stop=1.25),
+    "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", seed=5, offset=80.0, off=0.75),
+}
+
+
+def shot(i, extra):
+    plan = {q["id"]: q for q in json.load(open(os.path.join(HERE, "..", "..", "design", "shotplan.json")))["shots"]}
+    q, c = plan[i], dict(SHOTS[i])
+    npz = os.path.join(OUT, c.pop("npz").format(cam=q["cam"]))
+    o = {"--seconds": q["sec"] + 1.0, "--over": q["sec"], "--deliver": "1920x1080", **{"--" + k: v for k, v in c.items()}}
+    if "--move" in o:
+        cam = json.load(open(npz.replace(".layers.npz", ".camera.json")))
+        o.update({"--lens": cam["lens"], "--shift": "/".join(str(v) for v in cam["shift"]), "--plane": o.get("--plane", cam["focus"])})
+    o.update(extra)
+    clip(npz, o.get("--out", os.path.join(OUT, "..", "clips", i + ".mp4")), o)
 
 
 def main():
@@ -251,28 +458,21 @@ def main():
     if "--list" in a:
         print(*LOOKS)
         return
+    if a[0] == "shot":
+        ids = [q for q in a[1:] if q in SHOTS]
+        o = {a[i]: a[i + 1] for i in range(1, len(a) - 1) if a[i].startswith("--")}
+        for i in ids:
+            shot(i, o)
+        return
     kind, npz, out = a[:3]
     o = {a[i]: a[i + 1] for i in range(3, len(a) - 1) if a[i].startswith("--")}
-    grade = grade_chain()
-    p = Plate(npz, float(o.get("--exposure", -2.0)))
-    base = parse(o.get("--gains"))
     if kind == "still":
-        d = p.picture(base)
-        write(d, out, grade)
+        p = Plate(npz, float(o.get("--exposure", -2.0)))
+        write(p.picture(parse(o.get("--gains"))), out, grade_chain())
         chk = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", out, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
         print("RELIGHT", out, measure(np.frombuffer(chk, np.uint8)), "| groups", *p.names)
         return
-    fps, sec = float(o.get("--fps", 24)), float(o.get("--seconds", 6))
-    t = np.arange(int(round(fps * sec))) / fps
-    frames = programme(o["--program"], t, int(o.get("--seed", 1)), o)
-    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{p.w}x{p.h}", "-r", str(fps), "-i", "-", "-vf", grade.replace("alls=4:allf=u", "alls=4:allf=t+u") + ",format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for i, g in enumerate(frames):
-        pipe.stdin.write(raw(p.picture({**base, **g}), 7 + i).tobytes())
-    pipe.stdin.close()
-    if pipe.wait():
-        raise SystemExit("ffmpeg failed")
-    print("RELIGHT", out, len(frames), "pictures")
+    clip(npz, out, o)
 
 
 if __name__ == "__main__":

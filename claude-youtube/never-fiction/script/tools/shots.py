@@ -108,7 +108,7 @@ S = {
 # ------------------------------------------------------------------------------------------------ 4 twelve pages
 '4.00': [(1, 'evidence_table', 'twelve', 'lamp', '', "Twelve pages, closed, squared up under the lamp. The chapter's name.", 'push 3%')],
 '4.01': [(1, 'evidence_table', 'turn_1', 'lamp', 'hand', 'A hand lifts the cover sheet. From here, every line about him turns a page.', 'the page turns')],
-'4.04': [(.45, 'drive_night', 'morning', 'low gold sun', '', 'The same street in low winter sun. Her car is gone, and police tape moves across the empty drive.', 'track 5%'),
+'4.04': [(.45, 'drive_night', 'morning', 'low gold sun', '', 'The same street in low winter sun. Police tape moves in the wind. The driveway is out of the frame.', 'track 5%'),
          (.55, 'drive_night', 'flowers', 'low gold sun', '', 'A low wall: a pot of flowers, a clear folder with cards in it. Nobody can read them.', 'push 3%')],
 '4.05': [(.5, 'pavement', 'hedge', 'winter day', '', 'On his first story: the same hedge in plain daylight. There is nothing in it.', 'push 3%'),
          (.5, 'court', 'wide', 'winter day', '', 'On his second: an empty courtroom, tall cold windows.', 'push 5%')],
@@ -125,7 +125,7 @@ S = {
 '4.12': [(1, 'suitcase_hall', 'hook', 'morning', '', "Hard cut to gold. Maria's hall in the morning: the hook where her coat was.", 'push 3%')],
 '4.12b': [(1, 'suitcase_hall', 'parcel', 'morning', '', 'On the shelf under it, a parcel in brown paper, ready to go.', 'push goes on')],
 '4.13': [(1, 'suitcase_hall', 'case', 'morning', '', 'The suitcase by the door. Two seconds of nothing after the words.', 'push goes on')],
-'4.14': [(1, 'evidence_table', 'slips', 'gold window', '', 'A hundred and seventy-seven blank slips of paper, one for every headline, until they cover the oak. Twenty-nine of them catch the gold.', 'the slips fall, the light moves')],
+'4.14': [(1, 'evidence_table', 'slips', 'gold window', '', 'A hundred and seventy-four blank slips of paper, one for every headline, until they cover the oak. Twenty-nine of them catch the gold.', 'the slips fall, the light moves')],
 '4.15': [(1, 'evidence_table', 'this_film', 'gold window', '', 'One more phone is laid on the table. On it is the first shot of this film.', 'push 4%')],
 '4.16': [(1, 'evidence_table', 'dark_glass', 'gold window', '', "The phone goes dark. In the black glass there's a gold window.", 'focus goes to it')],
 '4.18': [(1, 'evidence_table', 'page_six', 'gold window', '', 'The foot of a page: 6 of 12.', 'still')],

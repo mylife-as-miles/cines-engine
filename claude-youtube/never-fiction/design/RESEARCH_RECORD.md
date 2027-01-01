@@ -255,6 +255,9 @@ All that was taken away from her."): **tell it in our own words** and do not put
 **How the two women were together** † (one outlet, AOL; the same sentence came back in separate searches): "She said she was known
 as Emy to her friends adding that the pair were like sisters. They would talk about holidays and share recipes over coffee and a
 cigarette." It is the only picture of an ordinary day in her life that anyone has printed.
+The sentence has now come back in three separate searches, each time beside the same two AOL pages; the likelier one is
+[this](https://www.aol.com/articles/dexter-killer-binge-watched-every-132725000.html). Nobody here has opened it, because the site asks
+automated visitors to stay out. If a person finds that it is not there, row 1.02 ends at "They were like sisters, she said."
 
 **How he chose** (Guardian): he looked through the site "filtering availability by postcode". He did not choose her. He chose an area.
 
@@ -265,8 +268,9 @@ clip itself when it arrives, and do not build anything on the second.
 
 The first count was of the twenty reports this session had read whole: seventeen with the name of the show in the headline, one
 with Maria's. That was too small a sample. Every headline that came up in all the searches made for this film was then
-collected by script, and the picture changed: her name is in more of them than we first thought. **177 English headlines, each
-wording once: 160 name the show (90 in a hundred), 29 name Maria (16 in a hundred).** The list, the rules and the script are in
+collected by script, and the picture changed: her name is in more of them than we first thought. **174 English headlines, each
+wording once: 157 name the show (90 in a hundred), 29 name Maria (17 in a hundred).** Three more were general pieces about
+the show that never mention this murder in their headline, so they were taken out again. The list, the rules and the script are in
 [HEADLINES.md](HEADLINES.md). Row 4.14 uses these numbers and no others. Count again before release.
 
 **The weather that night.** No frost and no snow in the West Midlands: the Met Office describes the first three weeks of

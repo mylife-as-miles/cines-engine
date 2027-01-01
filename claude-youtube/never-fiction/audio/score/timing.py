@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Where everything falls: script/script.json (seconds of every line) -> audio/score/timing.json
+"""Where everything falls: script/script.json (seconds of every line) and design/shotplan.json -> audio/score/timing.json
 
     python3 audio/score/timing.py [script/script.json] [--lines out/edit/lines.json] [--check]
 
@@ -8,6 +8,8 @@ may write it itself, in seconds of the finished film:
   length   how long the film is
   lines    every line of the script: [kind, start, end of the words, end of the pause after them]
            kinds: n narrator, q written words the narrator reads, v a real recording, t the title, b no words
+  shots    every shot: [start, end, place, light], from design/shotplan.json, moved along with its line; the room tone and the
+           effects hang on these
   at       the turns of the music, by name. Made from the lines with the table WHERE below; a number that the edit puts
            here by hand is kept if its name is also listed under "fixed"
 --lines takes real times instead of planned ones: {"1.01": [start, end of the words]} in seconds (the narrator's takes as they
@@ -38,6 +40,23 @@ WHERE = {
 }
 
 
+def shots(plan, lines):
+    """Each shot keeps its share of its line, whatever the line's real length is."""
+    out, by = {}, {}
+    for s in plan["shots"]:
+        by.setdefault(s["row"], []).append(s)
+    for row, ss in by.items():
+        if row in lines:
+            _, a, _, b = lines[row]
+            t0, n = ss[0]["t"], sum(s["sec"] for s in ss)
+            t = a
+            for s in ss:
+                e = b if s is ss[-1] else a + (s["t"] + s["sec"] - t0) * (b - a) / n
+                out[s["id"]] = [round(t, 3), round(e, 3), s["place"], s.get("state", "")]
+                t = e
+    return out
+
+
 def build(script, real=None):
     real = real or {}
     lines, t = {}, 0.0
@@ -66,11 +85,14 @@ if __name__ == "__main__":
     for k in old.get("fixed", []):
         new["at"][k] = old["at"][k]
     new["fixed"] = old.get("fixed", [])
+    plan = os.path.join(ROOT, "design/shotplan.json")
+    new["shots"] = shots(json.load(open(plan, encoding="utf8")), new["lines"]) if os.path.exists(plan) else {}
     late = [k for k, v in new["at"].items() if abs(v - old["at"].get(k, -99)) > 0.02]
-    print(f"{new['length']:.1f} s, {len(new['lines'])} lines, {len(new['at'])} turns; moved since last time: {', '.join(late) or 'none'}")
+    print(f"{new['length']:.1f} s, {len(new['lines'])} lines, {len(new['shots'])} shots, {len(new['at'])} turns; moved since last time: {', '.join(late) or 'none'}")
     if not a.check:
         with open(OUT, "w", encoding="utf8") as f:
-            f.write('{\n "film": %s,\n "length": %s,\n "lines": {\n%s\n },\n "at": {\n%s\n },\n "fixed": %s\n}\n' % (
+            f.write('{\n "film": %s,\n "length": %s,\n "lines": {\n%s\n },\n "shots": {\n%s\n },\n "at": {\n%s\n },\n "fixed": %s\n}\n' % (
                 json.dumps(new["film"], ensure_ascii=False), new["length"],
                 ",\n".join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in new["lines"].items()),
+                ",\n".join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in new["shots"].items()),
                 ",\n".join(f'  {json.dumps(k)}: {v}' for k, v in new["at"].items()), json.dumps(new["fixed"])))

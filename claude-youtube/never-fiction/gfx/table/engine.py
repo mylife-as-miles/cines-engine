@@ -60,7 +60,7 @@ vec3 env(vec3 r){ vec3 c=mix(wall*.35,wall,smoothstep(-.2,.9,r.z));
   if(r.z<-.02){ vec3 q=P+r*(-P.z/r.z); vec3 l=L0-q; float w=smoothstep(Lk.x,Lk.y,dot(normalize(-l),Ld))/dot(l,l)*max(normalize(l).z,0.); return ground*(Lc*w/PI+vec3(.03)); }
   vec3 l=normalize(L0-P); float s=Lr/length(L0-P); c+=Lc*smoothstep(cos(s*1.35),cos(s*.9),dot(r,l))/(PI*Lr*Lr)*.22;
 #if PICW
-  if(r.y>.02){ vec3 q=P+r*((1.7-P.y)/r.y); vec2 u=(q.xz-pic.xy)/pic.zw; vec2 k=vec2(1.,1.5), b=abs(fract(u*k+.5)-.5)/k*pic.zw; float w=(1.-smoothstep(.985,1.015,abs(u.x)))*(1.-smoothstep(.985,1.015,abs(u.y)))*smoothstep(.018,.024,b.x)*smoothstep(.018,.024,b.y); w*=.62+.38*smoothstep(-1.,1.,u.y); c+=Gc*vec3(1.,.97,.86)*w*.50; }
+  if(r.y>.02){ vec3 q=P+r*((1.7-P.y)/r.y); vec2 u=(q.xz-pic.xy)/pic.zw; vec2 d=abs(vec2(u.x,u.y-.40))*pic.zw; float w=(1.-smoothstep(.985,1.015,abs(u.x)))*(1.-smoothstep(.985,1.015,abs(u.y)))*smoothstep(.015,.021,d.x)*smoothstep(.013,.019,d.y); float e=abs(u.x)-.50-.10*u.y*u.y, cu=smoothstep(0.,.05,e); w*=mix(.80+.20*smoothstep(-1.,1.,u.y),.34+.13*sin(u.x*41.+1.3*sin(u.y*2.))+.05*sin(u.x*97.),cu); c+=Gc*vec3(1.,1.03,1.)*w*.74; }
 #endif
   return c; }
 void main(){

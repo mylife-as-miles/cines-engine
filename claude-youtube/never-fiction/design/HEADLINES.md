@@ -1,10 +1,11 @@
 # The headline count (row 4.14)
 
-**177 English headlines. 160 name the show (90.4%). 29 name Maria (16.4%).** 20 name both, 8 name neither.
+**174 English headlines. 157 name the show (90.2%). 29 name Maria (16.7%).** 20 name both, 8 name neither.
 
 How it was made: every result of every web search done for this film, up to 1 January 2027, was collected by script. Kept:
 news headlines in English about this case, each wording counted once however many sites carried it. Left out: videos and social
-posts, pages of the police, the court, the prosecutors, the barristers and campaign groups, other languages, other cases, and
+posts, pages of the police, the court, the prosecutors, the barristers and campaign groups, other languages, other cases,
+general pieces about the show whose headline does not mention this murder (three of them, all with the show in the headline), and
 any page whose headline we only know from its address. Small sites that rewrite the news are in; without them her share is
 lower still. Count again before release: `python3 script/tools/headlines.py design/headlines.json design/HEADLINES.md`
 
@@ -133,11 +134,9 @@ lower still. Count again before release: `python3 script/tools/headlines.py desi
 | Forensics student who built Dexter-inspired 'kill room' jailed for 25 years | yes |  | crimesite.com |
 | How a Dexter-obsessed student planned a murder | yes |  | mblip.com, theboldnews.com |
 | How Midlands student with no criminal record turned a TV serial killer into reality |  |  | uk.news.yahoo.com |
-| How the TV show Dexter has inspired a string of real-life killings | yes |  | yahoo.com, aol.com |
 | How Worcester Uni's 'Dexter' killer used city storage locker | yes |  | cotswoldjournal.co.uk |
 | ‘I want that scumbag to suffer every year of his life’: Cousin of woman murdered by Dexter-obsessed student says she was ‘one in a million’ who dreamed of becoming a mother | yes |  | ghanamma.com |
 | Inside the real-life Dexter kill room: Moment murderer grins as police compare chilling bedroom he lined with plastic sheets to a scene out of serial killer show | yes |  | khanlist.com |
-| Is Dexter the most dangerous crime drama on TV? At least SEVEN murders linked to hit show as criminologist warns it provides a 'how-to script' for killers and offers them justification for gruesome slayings | yes |  | newsbreak.com |
 | Killer obsessed with Dexter 'showed no remorse and smirked in police interview' | yes |  | birmingham-now.co.uk, irishnews.com and 6 more |
 | Killer obsessed with Dexter smiles during police interview | yes |  | uk.news.yahoo.com |
 | Life Sentence for Dexter-Obsessed Killer Who Lined Room With Sheets | yes |  | internewscast.com |
@@ -170,7 +169,6 @@ lower still. Count again before release: `python3 script/tools/headlines.py desi
 | The chilling Worcester link to Benjamin Day’s ‘Dexter’ murder plot | yes |  | uk.news.yahoo.com |
 | The crime that saw 'Dexter' killer handed a life sentence | yes |  | khanlist.com, yahoo.com and 1 more |
 | The real killers drawn to TV show Dexter - as copycat starts life sentence | yes |  | uk.news.yahoo.com |
-| The True Story Of The Killer Inspired By Dexter | yes |  | gamerant.com |
 | UK Forensic Student Obsessed With 'Dexter' Prepared Plastic-Lined Room for Woman He Stabbed 78 Times | yes |  | ibtimes.co.uk |
 | UK forensics student jailed for murder inspired by TV serial killer "Dexter" | yes |  | yahoo.com, usnews.com and 1 more |
 | UK forensics student jailed for over 25 years for murder inspired by TV serial killer 'Dexter' | yes |  | khanlist.com |

@@ -302,7 +302,7 @@ def gold(c):
     up = 0 if w == "carol" else 12
     M.accordion(sc, ck, [(i, q, d, E.m(p) - 12 + up, 66) for i in bars[:6] for q, d, p, _ in M.TUNE[w][i]], "g", gain=-14)
     rolls = [(1, 3.0, 1.9, ["G3", "C4"] if w == "carol" else ["D4", "G4"], 56), (3, 3.0, 1.9, ["E4", "B3"] if w == "carol" else ["D4", "G4"], 56),
-             (5, 3.0, 1.9, ["D4", "A3"] if w == "carol" else ["C4", "E4"], 54)]
+             (5, 3.0, 1.9, ["D4", "A3"] if w == "carol" else ["C4", "F4"], 54)]
     M.cimbalom(sc, ck, [x for x in rolls if x[0] < n], "g", gain=-15)
     M.metal(sc, ck, [(0, 0.2, 7, "D5", -22, 0.3), (4, 0, 6, "A5", -25, -0.3)], "g")
 

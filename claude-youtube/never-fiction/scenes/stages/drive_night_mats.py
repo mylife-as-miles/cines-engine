@@ -233,7 +233,7 @@ def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete"):
     lich = T.noise(P, 24, 4, 0.66).ramp(0.60, 0.68)
     c = T.mix(lich * 0.55, c, (0.028, 0.028, 0.026))
     h = T.noise(P, 150, 3, 0.7) * 0.5 + (worn * stone.ramp(0.0, 0.5, 1.0, 0.0)) * 0.5
-    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.17, film_normal=T.bumped(h, 0.00026))
+    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15)
 
 
 # ---------------------------------------------------------------- the ground
@@ -254,7 +254,7 @@ def road():
     P = T.pos()
     x, y, z = T.xyz()
     F = T.comb(x, y, 0.0)
-    water = T.attr("water") - 0.0022 + (T.noise(F, 7.0, 4, 0.62) - 0.5) * 0.007
+    water = T.attr("water") + (T.noise(F, 7.0, 4, 0.62) - 0.5) * 0.009
     patch, track, w = T.attr("patch"), T.attr("track"), dial(T, "wet")
     h1, c1, r1 = _stones(T, F, 92.0, 1.0)
     h2, c2, r2 = _stones(T, T.vec("ADD", F, (3.3, 7.1, 0.0)), 190.0, 0.8)
@@ -269,10 +269,10 @@ def road():
     col = T.times(col, T.fmix(w, 1.35, soak.ramp(0, 1, 0.86, 0.58, False)) * fill.ramp(0, 1, 1.0, 0.62, False))
     rough = T.fmix(fill, T.fmix(w, 0.80, T.fmix(soak, 0.44, 0.24)), 0.035)
     bump = T.bumped(h, 0.0052, T.fmix(fill, T.fmix(patch.over(0.5), 1.0, 0.6) * T.fmix(w * soak, 1.0, 0.55), 0.02))
-    level = T.mix(fill.ramp(0.35, 0.95), bump, T.comb(0.0, 0.0, 1.0))                            # standing water is flat whatever lies under it
-    T.set(color=col, rough=rough, spec=0.5, coat=w * soak * fill.inv() * 0.45, coat_rough=0.22, normal=T.vec("NORMALIZE", level))
+    bump = T.bumped(T.noise(F, 24, 3, 0.55), 0.0007, fill.inv() * 0.8, bump)
+    T.set(color=col, rough=rough, spec=0.5, coat=w * soak * 0.45, coat_rough=0.20, normal=bump)
     T.put(T.b.inputs["Coat IOR"], 1.33)
-    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0010, 0.7))
+    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0016, 0.7, T.bumped(T.noise(F, 5, 2, 0.5), 0.0006)))
     return T.m
 
 

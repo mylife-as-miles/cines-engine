@@ -12,13 +12,15 @@ In a camera dict, beside what shoot.py knows:
     before=callable         run before the render (a clock's hands, things to hide)
 A stage with a sky of its own marks that world with world["own"] = True and gives it a light group; else the world is black.
 
-Written beside a final_*.png: <name>.layers.npz (half floats, one array a group) for relight.py-style mixing later
-(hospital_bay_relight.py). Dials: ONLY=main,dip develops only these pictures; LAYERS=1 keeps the layers of a preview too;
+Written beside a final_*.png: <name>.layers.npz (half floats, one array a group) for mixing later (hospital_bay_relight.py),
+<name>_depth.png (1920x1080, 16-bit grey, millimetres from the camera's plane, 65535 = farther than 65 m) and <name>.camera.json
+(lens, shift, metres to the plane in focus). Dials: ONLY=main,dip develops only these pictures; LAYERS=1 keeps the layers of a preview too;
 REUSE=1 develops again from the kept layers without rendering.
 
 The lamp colours are chosen for this print: GRADE below is the film's full-colour print turned to his world, tube white with a
 little green in it, shade that falls to deep teal, never gold.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -87,12 +89,37 @@ def _array(path, res):
     return px.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
+LAST = {}                                                                           # depth of the last render, metres from the camera's plane
+
+
+def write_depth(path, size=(1920, 1080)):
+    """The format every place of this film uses (drive_night was first)."""
+    d = LAST["depth"]
+    h, w = d.shape
+    q = np.clip(np.round(np.nan_to_num(d, nan=1e3, posinf=1e3) * 1000.0), 0, 65535).astype("<u2")
+    p = os.path.splitext(path)[0] + "_depth.png"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray16le", "-s", f"{w}x{h}", "-i", "-", "-vf", f"scale={size[0]}:{size[1]}:flags=bilinear",
+                    "-pix_fmt", "gray16be", p], input=q.tobytes(), check=True)
+    print(f"DEPTH {os.path.basename(p)}: {np.percentile(d, 1):.2f} .. {np.percentile(d, 50):.2f} .. {min(np.percentile(d, 95), 9999):.1f} m", flush=True)
+
+
+def write_camera(path):
+    """Lens and shift as Blender has them; focus: metres to the plane in focus, or to what the camera looks at."""
+    cam = bpy.context.scene.camera
+    fwd = cam.matrix_world.to_quaternion() @ __import__("mathutils").Vector((0, 0, -1))
+    dof = cam.data.dof
+    z = (dof.focus_object.matrix_world.translation - cam.matrix_world.translation).dot(fwd) if dof.use_dof and dof.focus_object else dof.focus_distance if dof.use_dof else float(np.median(LAST["depth"]))
+    with open(os.path.splitext(path)[0] + ".camera.json", "w") as f:
+        json.dump(dict(lens=cam.data.lens, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd]), f)
+
+
 def render_layers(samples, res, skip=(), **kw):
     """{group: (h, w, 3) scene linear}, each group denoised with the shared albedo and normal passes. skip: groups dark in this picture."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
     names = [n for n in groups() if n not in skip]
     sc.render.engine = "CYCLES"
     vl.cycles.denoising_store_passes = True
+    vl.use_pass_z = True
     tmp = tempfile.mkdtemp(prefix="layers_", dir=TMP if os.path.isdir(TMP) else None)
     tree = bpy.data.node_groups.new("light layers", "CompositorNodeTree")
     before = sc.compositing_node_group
@@ -118,6 +145,8 @@ def render_layers(samples, res, skip=(), **kw):
             tree.links.new(socks["Denoising Normal"], dn.inputs["Normal"])
             item = wr.file_output_items.new("RGBA", "lg_" + n)
             tree.links.new(dn.outputs[0], wr.inputs[item.name])
+        item = wr.file_output_items.new("FLOAT", "zz_depth")
+        tree.links.new(socks["Depth"], wr.inputs[item.name])
         sc.compositing_node_group = tree
         sc.render.use_compositing = True
         cycles(sc, samples, res, **kw)
@@ -126,6 +155,7 @@ def render_layers(samples, res, skip=(), **kw):
         bpy.ops.render.render(write_still=True)
         files = [os.path.join(d, f) for d, _, fs in os.walk(tmp) for f in fs if f.endswith(".exr")]
         layers = {}
+        LAST["depth"] = _array(next(f for f in files if "zz_depth" in os.path.basename(f)), res)[..., 0]
         for n in names:
             hit = [f for f in files if f"lg_{n}." in os.path.basename(f) or f"lg_{n}0" in os.path.basename(f) or os.path.basename(f).endswith(f"lg_{n}.exr")]
             if len(hit) != 1:
@@ -282,6 +312,8 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
             layers = render_layers(samples, res, c.get("skip", ()), noise=None if c.get("even") else noise_threshold, **cy)
             if final or os.environ.get("LAYERS"):
                 keep(npz, layers)
+                write_depth(out)
+                write_camera(out)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]
         base = c.get("gains", {})
         ex = c.get("exposure", exposure)

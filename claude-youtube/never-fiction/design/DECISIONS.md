@@ -17,6 +17,8 @@ Read before changing anything. Started 1 January 2027.
 | The script | Three versions were written by three helpers (the clock, Maria, fiction), read by five independent readers and one sceptic, and made into one. It lives in `script/script.json`; `script/THE_SCRIPT.md` is made from it. Nothing is recorded until the author says yes to the words |
 | No father on screen | 1 January 2027: he gave the judge a statement and asked that it not be read out. The film says exactly that, once, and shows an empty table. We invent nothing about him, not even his spectacles |
 | The weather | Mild and damp, never frost: the Met Office record for that weekend (`RESEARCH_RECORD.md` 16). Snow only at the imagined Romanian window |
-| The headline line | Counted by script, 177 English headlines: 160 name the show, 29 name Maria (`HEADLINES.md`). The first count of twenty was too small and made her look more forgotten than she was |
+| The headline line | Counted by script, 174 English headlines: 157 name the show, 29 name Maria (`HEADLINES.md`). Three general pieces about the show were taken out of the count, because their headlines never mention this murder; the sentence is true with or without them. The first count of twenty was too small and made her look more forgotten than she was |
 | His interview | Heard, not seen: the screen stands turned away, and we leave on the detective's question. His smile is not ours to look at |
+| "He smiles." (4.02) | Two words that say what we decided not to show. They stay until the clip arrives, because without them nobody could tell why the detective asks what is funny. If the clip makes that plain, they go |
+| Her partner (1.06, 1.07) | He is waiting to hear from her, and that is all we say. "He knows she's going" was cut: it could be heard as if he had let her go |
 | Chapter 4 | "Twelve Pages", after the judge's remarks. Her father is in them once, on page six |

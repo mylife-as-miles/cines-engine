@@ -832,10 +832,46 @@ def finish_jacket(G, key="jacket", womens=False, coat=False, cuff_buttons=3):
     return out, btn
 
 
+def under_belt(G, gap=0.0030, slope=1.1, reach=0.075, rounds=3):
+    """Hold the cloth in under its belt. The solver lets a deep fold slip through the belt now and then; a real belt presses it
+    flat, and it opens again above and below. Everything is measured round the belt's own middle, angle by angle."""
+    b = np.unique(G.T[G.piece == G.names.index("belt")])
+    c = G.P[b].mean(0)
+    turn = lambda P: np.arctan2(P[:, 1] - c[1], P[:, 0] - c[0])                                     # noqa: E731
+    far = lambda P: np.hypot(P[:, 0] - c[0], P[:, 1] - c[1])                                        # noqa: E731
+    n = 120
+    k = ((turn(G.P[b]) + np.pi) / (2 * np.pi) * n).astype(int) % n
+    R, lo, hi = np.full(n, np.nan), np.full(n, np.nan), np.full(n, np.nan)
+    for i in range(n):
+        q = b[(k == i) | (k == (i + 1) % n) | (k == (i - 1) % n)]
+        if len(q):
+            R[i], lo[i], hi[i] = np.percentile(far(G.P[q]), 20), G.P[q, 2].min(), G.P[q, 2].max()
+    for a_ in (R, lo, hi):
+        bad = np.isnan(a_)
+        a_[bad] = np.interp(np.flatnonzero(bad), np.flatnonzero(~bad), a_[~bad], period=n)
+        for _ in range(3):
+            a_[:] = 0.25 * np.roll(a_, 1) + 0.5 * a_ + 0.25 * np.roll(a_, -1)
+    mid = (np.arange(n) + 0.5) / n * 2 * np.pi - np.pi
+    at = lambda a_, t: np.interp(t, mid, a_, period=2 * np.pi)                                      # noqa: E731
+    body = np.isin(G.piece, [i for i, m in enumerate(G.names) if m not in ("belt", "stand") and not m.startswith("sleeve")])
+    v = np.setdiff1d(np.unique(G.T[body]), b)
+    v = v[np.abs(G.P[v, 2] - c[2]) < 0.05 + reach]
+    t, r = turn(G.P[v]), far(G.P[v])
+    d = np.maximum(np.maximum(at(lo, t) - G.P[v, 2], G.P[v, 2] - at(hi, t)), 0)                     # how far past the belt's edge
+    most = at(R, t) - gap + slope * d + 6.0 * d * d
+    over = r - most
+    w = np.clip(1 - d / reach, 0, 1)
+    new = r - np.maximum(over, 0) * w
+    G.P[v, 0], G.P[v, 1] = c[0] + (G.P[v, 0] - c[0]) * new / r, c[1] + (G.P[v, 1] - c[1]) * new / r
+    print(f"  belt: {int((over * (w > 0) > 0.0005).sum())} points of the coat drawn in under it, at most {float(np.maximum(over * w, 0).max()) * 1000:.0f} mm")
+
+
 def wrap_ready(G, out=0.0036):
     """A belt lies on the coat with its whole thickness, and is not half sunk into it."""
     if "belt" in G.names:
         v = np.unique(G.T[G.piece == G.names.index("belt")])
+        under_belt(G)
+        G.N = D.vertex_normals(G.P, G.T)
         G.P[v] += G.N[v] * out
         G.N = D.vertex_normals(G.P, G.T)
 

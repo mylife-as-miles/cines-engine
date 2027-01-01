@@ -80,8 +80,8 @@ LEANS = [(-5, 4), (3, -6), (-4, -3), (5, 5), (2, -5), (-6, 2), (4, 4), (-3, -5),
 class Threads:
     """3.22 The whole record from above: his acts on white pins, the others' on gold ones under them. The threads are drawn in, one way
     after another, and both end taut in 3.42. Two gold slips stay blank: nobody has published those times."""
-    seconds = 7.4; mid = (.01, .005, 0.0); wide = 42.0
-    def quick(s, t): return t < 5.9
+    seconds = 5.2; mid = (.01, .005, 0.0); wide = 42.0; begin, step_ = (.30, 2.20), .46
+    def quick(s, t): return t < s.begin[1] + 3 * s.step_ + 1.5
 
     def __init__(s, e):
         s.still = [tag(*q) for q in HIS + THEIRS] + [tag("342am", END, -1.5)] + baize(e)
@@ -89,16 +89,36 @@ class Threads:
         s.still += stick(END, WHITE, LEANS[8])
         s.one, s.two = [(-200, 50)] + [q[1] for q in HIS] + [END], [(-200, -52)] + [q[1] for q in THEIRS] + [END]
 
-    def pull(s, t, t0, n=5, step=.50): return [1.0] + [ease(t0 + step * k, t0 + step * k + .62, t) for k in range(n - 1)]
+    def pull(s, t, t0, n=5): return [1.0] + [ease(t0 + s.step_ * k, t0 + s.step_ * k + .62, t) for k in range(n - 1)]
 
     def moving(s, t):
         e = s.engine; o = []
-        for name, way, t0, mat, seed, hold in (("thread_his", s.one, .55, COTTON, 5, 0.0), ("thread_theirs", s.two, 3.35, SILK, 9, .0)):
-            w = s.pull(t, t0); end = t0 + .5 * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); o.append(dict(mesh=name, M=np.eye(4), mat=mat))
+        for name, way, t0, mat, seed in (("thread_his", s.one, s.begin[0], COTTON, 5), ("thread_theirs", s.two, s.begin[1], SILK, 9)):
+            w = s.pull(t, t0); end = t0 + s.step_ * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); o.append(dict(mesh=name, M=np.eye(4), mat=mat))
         return o
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((10.5 - 2.5 * u, 2, 0), .388 * (1 + .10 * ease(-.8, s.seconds + .8, t)), 66, -4 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((10.5 - 2.5 * u, 2, 0), .392 * (1 + .06 * ease(-.8, s.seconds + .8, t)), 66, -4 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
     def light(s, t): return dict(lamp=lamp((.050, .112, .400), (.012, .003, 0), 60, 20.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+
+
+class GoldRow(Threads):
+    """3.22b Close along the gold row, from its near end. The lamp's head turns from pin to pin, one for each of the four as they are named
+    (cue `on`), and the eye goes with it; on "none of them left it till morning" (cue `all`) the light opens and holds all four."""
+    seconds = 5.2; mid = (-.02, -.03, 0.0); wide = 34.0; quick = None; step = 2; n = 24; level = 6.0; slide = .36
+
+    def __init__(s, e): Threads.__init__(s, e); s.still = s.still + Threads.moving(s, 99.0)
+    def moving(s, t): return []
+
+    def spot(s, t):
+        """Where the lamp looks (mm), and how far it has opened."""
+        k = sum(ease(q - s.slide, q, t) for q in s.cue["on"][1:]); P = np.array([q[1] for q in THEIRS], float); i = min(int(k), 2); return P[i] + (P[i + 1] - P[i]) * (k - i) + (0, -6), ease(s.cue["all"] - .2, s.cue["all"] + 1.0, t)
+
+    def camera(s, t):
+        u = t / s.seconds; p, o = s.spot(t); eye, at = orbit((-37 + 8 * u, -47, 3), .246, 29, -39 + 3 * u); f = lambda q: reach(eye, at, (*q, 7)); return dict(eye=eye, at=at, mm=50, fstop=7.1 + 6 * o, focus=f(p) * (1 - o) + f((-30, -46)) * o)
+
+    def light(s, t):
+        p, o = s.spot(t); p = p * (1 - o) + np.array((-26, -50)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t)
+        return dict(lamp=lamp((-.060, .070, .330), (p[0] * MM, p[1] * MM, 0), 17 + 24 * o, 14.5 * a, t), room=tuple(5.0 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- phones
@@ -216,18 +236,6 @@ def watch(e, hours, root, second=0.0):
     return things(e, "watch", root, over)
 
 
-class Dial:
-    """2.23 A plain watch. The minute hand goes from five past one to twenty to three: about an hour and a half."""
-    seconds = 3.8; a, b = 1 + 5 / 60, 2 + 40 / 60; mid = (.0, .0, 0.0); step = 1; n = 12
-
-    def __init__(s, e):
-        papers(e, 31); s.root = put(0, 0, 14); al = watch(e, s.a, s.root); s.still = [it for it in al if not any(k in it["mesh"] for k in ("hour", "minute", "second", "glass"))] + [paper((96, 128), -11, 31), oak(e)]; s.hands = [n for n in e.mesh if n.startswith("watch/") and any(k in n for k in ("hour", "minute", "second", "glass"))]
-
-    def moving(s, t): h = s.a + (s.b - s.a) * ease(.35, 3.3, t); return [it for it in watch(s.engine, h, s.root, 6 * (17 + t * 8.0)) if it["mesh"] in s.hands]
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((1, 1, 5), .185 - .004 * u, 58, -10 + 3 * u); return dict(eye=eye, at=at, mm=90, fstop=9, focus=reach(eye, at, (0, 0, 6.3)))
-    def light(s, t): return dict(lamp=lamp((-.150, .135, .300), (0, 0, 0), 30, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
-
-
 # ---------------------------------------------------------------- gold pins close to
 class TwoPins:
     """3.16 Two gold pins side by side: the blank slip, and 2.40am."""
@@ -343,12 +351,14 @@ class MonitorVoice(Monitor):
 
 # ---------------------------------------------------------------- a slip for every headline
 class Slips:
-    """4.14 One blank slip of paper for every headline that was counted (design/HEADLINES.md): 177 of them come down on the oak until they
-    cover it. Then the sun gets in, low. 29 slips, one for every headline with her name, stand up a little at one end: they take the gold."""
-    seconds = 7.9; n = 12; N, HERS = 177, 29; mid = (.0, .0, .01); wide = 46.0; fall, sun = (.15, 4.5), (5.5, 7.7); size = (26.0, 11.0)
+    """4.14 One blank slip of paper for every headline that was counted (N, from design/HEADLINES.md) comes down on the oak until they cover
+    it. Then the sun gets in, low. The slips of the headlines with her name in them (HERS) stand up a little at one end: they take the gold.
+    The two numbers stand here and nowhere else."""
+    N, HERS = 174, 29
+    seconds = 7.9; n = 12; mid = (.0, .0, .01); wide = 46.0; fall, sun = (.15, 4.5), (5.5, 7.7); size = (26.0, 11.0)
 
     def __init__(s, e):
-        r = np.random.default_rng(12); C, R = 13, 14; x, y = np.meshgrid(np.arange(C) - (C - 1) / 2, np.arange(R) - (R - 1) / 2); x, y = x.ravel(), y.ravel(); far = np.hypot(x / C, y / R) + r.uniform(0, .05, len(x)); k = np.sort(np.argsort(far)[:s.N]); n = s.N
+        r = np.random.default_rng(12); C = 13; R = -(-s.N // C); x, y = np.meshgrid(np.arange(C) - (C - 1) / 2, np.arange(R) - (R - 1) / 2); x, y = x.ravel(), y.ravel(); far = np.hypot(x / C, y / R) + r.uniform(0, .05, len(x)); k = np.sort(np.argsort(far)[:s.N]); n = s.N
         s.at = np.stack([x[k] * 31.2 + r.uniform(-1.3, 1.3, n) + ((y[k] % 2) > .6) * 5.0, y[k] * 17.4 + r.uniform(-.9, .9, n)], -1); s.rot = np.radians(np.clip(r.normal(0, 3.2, n), -6.5, 6.5)); inner = np.nonzero((np.abs(x[k]) < C / 2 - .6) & (np.abs(y[k]) < R / 2 - .6))[0]
         pick = [int(inner[np.argmin(np.hypot(*(s.at[inner] - (-120, 40)).T))])]
         while len(pick) < s.HERS: d = np.min(np.hypot(s.at[inner][:, None, 0] - s.at[pick][None, :, 0], (s.at[inner][:, None, 1] - s.at[pick][None, :, 1]) * 1.25), 1) * r.uniform(.72, 1.0, len(inner)); pick.append(int(inner[np.argmax(d)]))
@@ -401,7 +411,7 @@ class DarkGlass(ThisFilm):
     """4.16 The phone goes dark. In the black glass there is a gold window; the eye goes to it."""
     seconds = 3.9; dark = .40; n = 48; step = 6
     def camera(s, t): C = ThisFilm.camera(s, 4.6 + t * .6); f = ease(1.3, 3.4, t); return dict(C, focus=1 / ((1 - f) / C["focus"] + f / 1.9))
-    def light(s, t): return dict(Slips.light(s, t), pic=(.16, 2.12, .42, .50))
+    def light(s, t): return dict(Slips.light(s, t), pic=(.17, 2.11, .44, .35))
 
 
 def first_shot(e):
@@ -434,10 +444,10 @@ class PageSix:
     def light(s, t): W = Window((-19 + 1.5 * t, -15), (66, 5), (-10, 38), 2, 1, -52, 27, bar=3.0); return dict(Slips.light(s, 99.0), window=W, gold=np.array((1.0, .54, .15)) * 9.0 / W.k, panes=1)
 
 
-SHOTS = {"threads": Threads, "owner_phone": OwnerPhone, "owner_phone_days": OwnerPhoneDays, "sheet_decision": Sheet, "sheet_protect": SheetProtect, "sheet_homicide": SheetHomicide, "calendar": Calendar, "dial": Dial, "two_pins": TwoPins, "three_phones": ThreePhones, "twelve": Twelve, "custody": Custody, "monitor": Monitor, "monitor_voice": MonitorVoice, "slips": Slips, "this_film": ThisFilm, "dark_glass": DarkGlass, "page_six": PageSix}
+SHOTS = {"threads": Threads, "gold_row": GoldRow, "owner_phone": OwnerPhone, "owner_phone_days": OwnerPhoneDays, "sheet_decision": Sheet, "sheet_protect": SheetProtect, "sheet_homicide": SheetHomicide, "calendar": Calendar, "two_pins": TwoPins, "three_phones": ThreePhones, "twelve": Twelve, "custody": Custody, "monitor": Monitor, "monitor_voice": MonitorVoice, "slips": Slips, "this_film": ThisFilm, "dark_glass": DarkGlass, "page_six": PageSix}
 
 
-IDS = {"0.02a": "owner_phone", "2.06a": "sheet_decision", "2.12a": "calendar", "2.22a": "owner_phone_days", "2.23c": "dial", "3.08ba": "three_phones", "3.16a": "two_pins", "3.20a": "custody", "3.22a": "threads", "4.00a": "twelve",
+IDS = {"0.02a": "owner_phone", "2.06a": "sheet_decision", "2.12a": "calendar", "2.22a": "owner_phone_days", "3.08ba": "three_phones", "3.16a": "two_pins", "3.20a": "custody", "3.22a": "threads", "3.22b": "gold_row", "4.00a": "twelve",
        "4.06a": "sheet_protect", "4.07b": "sheet_homicide", "4.02a": "monitor", "4.03a": "monitor_voice", "4.14a": "slips", "4.15a": "this_film", "4.16a": "dark_glass", "4.18a": "page_six"}
 PLAN = {q["id"]: q["sec"] for q in json.loads((K.P.ROOT / "design/shotplan.json").read_text())["shots"]}
 LONG = {n: PLAN[i] for i, n in IDS.items() if i in PLAN}

@@ -68,7 +68,7 @@ def build(which, only=None):
     if which == "carol":                                                  # an accordion two rooms away has the same tune in its fingers
         M.accordion(sc, ck, [(S + 4 + i, q, n, E.m(p) - 12, 62) for i in range(2) for q, n, p, _ in M.TUNE["carol"][4 + i]], "all", gain=-17)
     else:
-        M.cimbalom(sc, ck, [(S + 1, 3.0, 1.9, ["D4", "G4"], 52), (S + 3, 3.0, 1.9, ["D4", "G4"], 52), (S + 5, 3.0, 1.9, ["C4", "E4"], 50)], "all", gain=-17)
+        M.cimbalom(sc, ck, [(S + 1, 3.0, 1.9, ["D4", "G4"], 52), (S + 3, 3.0, 1.9, ["D4", "G4"], 52), (S + 5, 3.0, 1.9, ["C4", "F4"], 50)], "all", gain=-17)
     M.metal(sc, ck, [(S + 7, 3.2, 7.0, "D5", -23, 0.3), (S + 7, 4.2, 6.5, "A5", -28, -0.3)], "end")
     return ck, sc
 
