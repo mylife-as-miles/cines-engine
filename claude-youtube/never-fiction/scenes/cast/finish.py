@@ -1079,6 +1079,7 @@ def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3)
     y0, xh = hem[:, 1].mean(), np.abs(hem[:, 0]).max()
     tall = pit["l"][1] - y0
     seated = joints["thigh_l"][2] - joints["calf_l"][2] < 0.30
+    high = 0.8 * high                                              # a hard side light makes them stronger than they look in grey
     far = {sd: np.linalg.norm(np.array(joints[f"lowerarm_{sd}"]) - np.array(joints[f"thigh_{o}"])) for sd, o in ("lr", "rl")}
     lead = max(far, key=far.get)                                   # the arm that pulls more
     h = np.zeros(len(v))
@@ -1090,7 +1091,7 @@ def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3)
             B = np.array([m * x1 * xh, y0 + y1 * tall])
             t = np.linspace(0, run * (1 if k == 1 else 0.66), 26)[:, None]
             L = A + (B - A) * t + np.c_[np.zeros(26), -0.030 * np.sin(np.pi * t[:, 0]) + 0.0045 * np.sin(7 * t[:, 0] + rng.random() * 6.28)]
-            draws.append((L if m > 0 else L, a * k, w, lambda s: np.clip(s / 0.10, 0, 1) ** 0.6 * np.clip((1 - s) / 0.55, 0, 1) ** 1.2))
+            draws.append((L if m > 0 else L, a * k, w, lambda s: np.clip(s / 0.20, 0, 1) ** 0.9 * np.clip((1 - s) / 0.55, 0, 1) ** 1.2))
     for j in range(stack):
         x = np.linspace(*sorted(((-0.86, -0.62, -0.30)[j % 3] * xh, (0.52, 0.84, 0.66)[j % 3] * xh)), 26)
         y = y0 + 0.017 + 0.0235 * j + 0.0060 * np.sin(x * 21 + rng.random() * 6.28) + 0.10 * x * (-1) ** j * 0.35
@@ -1121,6 +1122,62 @@ def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3)
             m += (0.0046, 0.0052, 0.0040)[j % 3] * (np.exp(-u ** 2) - 0.45 * np.exp(-((np.abs(u) - 2.0) / 1.1) ** 2)) * np.exp(-(y / (0.042, 0.050, 0.036)[j % 3]) ** 2)
         G.P[sl] += N[sl] * (m * face * high * min(1, bend / 70) * (np.linalg.norm(rel, axis=1) < 0.13))[:, None]
     G.N = D.vertex_normals(G.P, G.T)
+
+
+def close_sleeves(G, joints, to=0.80, over=0.060):
+    """A working jacket's sleeve is drawn in at the wrist by its tab: the last hand's breadth narrows round the arm."""
+    for sd in "lr":
+        hem = np.unique(np.concatenate([e for k, e in G.edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")]))
+        E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
+        u = unit(W - E)
+        v = np.unique(G.T[np.isin(G.piece, [i for i, n in enumerate(G.names) if n.startswith(f"sleeve_{sd}")])])
+        end = ((G.P0[hem] - W) @ u).mean()
+        t = (G.P[v] - W) @ u
+        rel = G.P[v] - W - np.outer(t, u)
+        mid = rel[t > end - 0.02].mean(0) * 0.35                   # and hangs a little less off to one side
+        k = np.clip(1 - (end - t) / over, 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None]
+        r = np.linalg.norm(rel, axis=1, keepdims=True)
+        new = rel * (1 - k * (1 - to)) - mid * k
+        low = 0.033 / np.maximum(np.linalg.norm(new, axis=1, keepdims=True), 1e-6)
+        G.P[v] += np.where(r > 0.033, new * np.maximum(1, low) - rel, 0)
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def no_pits(G, reach=0.085, sharp=55, log=print):
+    """Below the armpits the drape's own crease and a drawn fold can meet in a pit with a hard edge: every such edge there is
+    smoothed until the cloth turns round it."""
+    pits = []
+    for sd in "lr":
+        for piece in [n for n in G.names if n.startswith(("back", "front")) and f"{n}:armhole_{sd}" in G.info["cut"]]:
+            L = np.array(G.info["cut"][f"{piece}:armhole_{sd}"])
+            L = L[L[:, 1].argmin()]
+            inwards = -np.sign(L[0])
+            pits.append(G.at(piece, [L + [inwards * 0.008, -0.004], L + [inwards * 0.03, -0.035], L + [inwards * 0.02, -0.075]])[0])
+    pits = np.vstack(pits)
+    fair(G, pits, 0.045, 16)
+    key = np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1)
+    order = np.lexsort(key.T[::-1])
+    k = key[order]
+    same = np.flatnonzero((k[1:] == k[:-1]).all(1))
+    tri = np.tile(np.arange(len(G.T)), 3)[order]
+    for r in range(8):
+        n = unit(np.cross(G.P[G.T[:, 1]] - G.P[G.T[:, 0]], G.P[G.T[:, 2]] - G.P[G.T[:, 0]]))
+        turn = np.degrees(np.arccos(np.clip((n[tri[same]] * n[tri[same + 1]]).sum(1), -1, 1)))
+        mid = G.P[k[same]].mean(1)
+        bad = (turn > sharp) & (cKDTree(pits).query(mid)[0] < reach)
+        if r == 0:
+            was = int(bad.sum())
+        if not bad.any():
+            break
+        fair(G, mid[bad], 0.024, 30)
+    for _ in range(3):
+        if not bad.any():
+            break
+        fair(G, mid[bad], 0.034, 70)
+        n = unit(np.cross(G.P[G.T[:, 1]] - G.P[G.T[:, 0]], G.P[G.T[:, 2]] - G.P[G.T[:, 0]]))
+        bad = (np.degrees(np.arccos(np.clip((n[tri[same]] * n[tri[same + 1]]).sum(1), -1, 1))) > sharp) & (cKDTree(pits).query(mid)[0] < reach)
+    log(f"  below the armpits: {was} hard edges before, {int(bad.sum())} after")
 
 
 def stand_off(P, T, onto, seats=(), deep=0.035, rounds=14, passes=3, log=None):
@@ -1213,19 +1270,21 @@ def ribbed(G, high=0.060):
     G.K[:, :, 4] = np.maximum(G.K[:, :, 4], body[:, None] * np.clip((G.info["hem"] + high - G.K[:, :, 1]) / 0.004, 0, 1))
 
 
-def tape(G, name, piece, y0, y1, key="tape", lift=0.0009, thick=0.0007, step=0.006):
+def tape(G, name, piece, y0, y1, key="tape", lift=0.0030, thick=0.0007, step=0.0045, m=12):
     """A level band of reflective tape sewn across a piece, from one side of it to the other."""
     cut = np.vstack([np.array(v) for k, v in G.info["cut"].items() if k.split(":")[0] == piece])
     rows = []
-    for y in np.linspace(y0, y1, 6):
+    for y in np.linspace(y0, y1, m):
         a, b = cut[:-1], cut[1:]
         hit = ((a[:, 1] - y) * (b[:, 1] - y) < 0) & (np.linalg.norm(b - a, axis=1) < 0.05)
         x = a[hit, 0] + (y - a[hit, 1]) / (b[hit, 1] - a[hit, 1]) * (b[hit, 0] - a[hit, 0])
         rows.append((x.min(), x.max()))
     n = max(4, int((rows[0][1] - rows[0][0]) / step))
-    Q = np.vstack([np.stack([np.linspace(a, b, n), np.full(n, y)], 1) for (a, b), y in zip(rows, np.linspace(y0, y1, 6))])
-    X, N, _, _ = G.at(piece, Q, lift)
-    t = facing(X, grid_tris(6, n), N)
+    Q = np.vstack([np.stack([np.linspace(a, b, n), np.full(n, y)], 1) for (a, b), y in zip(rows, np.linspace(y0, y1, m))])
+    rim = np.minimum(np.arange(m), np.arange(m)[::-1]).repeat(n)   # its two edges lie down on the cloth, its middle clears every fold
+    X, N, _, _ = G.at(piece, Q, 0.0012 + (lift - 0.0012) * np.clip(rim / 2, 0, 1))
+    t = facing(X, grid_tris(m, n), N)
+    X = lift_off(X, t, Solid(G.P, G.T[G.piece == G.names.index(piece)]), 0.0011, rounds=8, deep=0.008)
     return sheet(name, key, "tape", np.stack([Q[:, 1] - y0, Q[:, 0]], 1), t, X, thick, stitched=True)
 
 
@@ -1748,8 +1807,11 @@ def outfit(cid, pose, names, name=None, log=print):
             cuffs_to(G[n], joints, skin, how[n]["cuffs_to"], over=how[n].get("dressed", {}).get(pose.split("_")[0]))
         if how[n].get("even_seams"):
             clean_seams(G[n], log=log)
+        if n == "jacket":
+            close_sleeves(G[n], joints)
         if "folds" in how[n]:
             body_folds(G[n], joints, **how[n]["folds"])
+            no_pits(G[n], log=log)
         if "soft_heads" in how[n]:
             soft_heads(G[n], **how[n]["soft_heads"])
         if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin
@@ -1772,13 +1834,13 @@ def outfit(cid, pose, names, name=None, log=print):
             ps, ts = [skin] + [G[o].P for o in u], [skin_t] + [G[o].T for o in u]
             off = np.cumsum([0] + [len(q) for q in ps])
             snug(G[n], Solid(np.vstack(ps), np.vstack([t + o for t, o in zip(ts, off)])))
-    from layers import over_ours, replaced
+    from layers import left_out, over_ours
     from patterns.wearer import Wearer
     w = Wearer(cid)
     skin_a = np.load(os.path.join(folder, f"{cid}-a.npz"))["skin"].astype(float)
     body_ = Solid(skin, skin_t)
     worn, on_feet = editor_worn(cid, pose)
-    worn = [dict(g, no=i) for i, g in enumerate(worn) if not replaced(g, names)]
+    worn = [dict(g, no=i) for i, g in enumerate(worn) if not left_out(g, names)]
     outer = [g for g in worn if over_ours(g)]      # the editor's own pieces worn over ours
     outer_ = [Solid(g["P"], outward(g["P"], g["T"], body_)) for g in outer]
     for n in names:                                                # a trouser leg breaks over the shoe, not into it

@@ -84,7 +84,7 @@ SPOTS = {                                                  # x, y, floor, the wa
 }
 LINE = ("line0", "line1", "line2")
 UPSTAIRS = ("landing", "door_line")
-SWEEP = tuple(f"sweep{i}" for i in range(8))
+SWEEP = tuple(f"sweep{k}{i}" for k in "ab" for i in range(7))
 RISE_L, RISE_R = "rise_left", "rise_right"                  # the hall lamp coming up the stairs, past the spindles, or up the well itself
 STATES = {
     "night": dict(groups=("bulb", "pane", "street", "air")),
@@ -213,10 +213,11 @@ def build(cast=True):
     lt.group("sill", strip)
     lt.group("rake", *rake)                                                                       # low over the mat: gone within twenty centimetres
     lt.group("touch", g.spot("touch", (1.66, 2.30, UP + 0.55), 60.0, (0.03, 0.17, 1.0), (1.850, 5.30, UP + 1.20), 6.5, 1.0, 0.05))
-    # the patrol car's lamp through the glass downstairs and up the well: one wide soft beam in eight places, side by side, each
-    # its own group, so that a clip can let it pass over wall and door (SWEEP=1 renders these alone)
-    for i, name in enumerate(SWEEP):
-        o = g.spot(name, (0.70, 1.55, UP + 0.05), 260.0, (0.03, 0.17, 1.0), (-0.70 + 0.46 * i, LONG, UP + 1.05), 34, 1.0, 0.10)
+    # the patrol car's two lamps through the glass downstairs and up the well: each a wide soft beam in seven places, side by
+    # side, each place its own group, so that a clip can let them pass over wall, banister and door (SWEEP=1 renders these alone)
+    for name in SWEEP:
+        k, i = name[5] == "b", int(name[6])
+        o = g.spot(name, (0.98, 1.42, UP - 0.16) if k else (0.66, 1.58, UP + 0.06), 260.0, (0.03, 0.17, 1.0), (-0.75 + 0.54 * i, LONG, UP + (1.15 if k else 0.98)), 36, 1.0, 0.10)
         o.visible_glossy = False
         lt.group(name, o)
     lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))

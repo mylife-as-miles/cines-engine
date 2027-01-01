@@ -1,0 +1,212 @@
+"""The film of scenes/stages/shared_hall_officer.py (0.04a): every picture from the first and the last one, on the real shapes."""
+import math
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE]
+import cv2  # noqa: E402
+import numba as nb  # noqa: E402
+import numpy as np  # noqa: E402
+
+import drive_night_move as mv  # noqa: E402
+import shared_hall_officer as so  # noqa: E402
+
+W, H, FPS = 1920, 1080, 24
+
+
+def frame_of(c):
+    """Camera -> (place, right / up / forward, focal length and shift in picture widths)."""
+    a, e = math.radians(c["az"]), math.radians(c["el"])
+    f = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
+    r = np.array([math.cos(a), -math.sin(a), 0.0])
+    return np.array(c["loc"], float), np.stack([r, np.cross(r, f), f]), c["lens"] / 36.0, c["shift"]
+
+
+def between(u):
+    a, b = so.CAMS
+    return {k: (tuple(np.array(a[k]) * (1 - u) + np.array(b[k]) * u) if k == "loc" else a[k] * (1 - u) + b[k] * u) for k in a}
+
+
+def seen(P, cam, w, h):
+    at, R, s, sh = frame_of(cam)
+    q = (P - at.astype(np.float32)) @ R.T.astype(np.float32)
+    z = np.maximum(q[:, 2], 1e-3)
+    return np.stack([w / 2 + s * w * q[:, 0] / z, h / 2 - s * w * q[:, 1] / z + sh * w, q[:, 2]], 1).astype(np.float32)
+
+
+@nb.njit(parallel=True, cache=True, fastmath=True)
+def draw(P, T, w, h, bands):
+    """Nearest triangle and its weights (true in space) for every pixel. P: x, y, depth."""
+    Z, K = np.full((h, w), 1e9, np.float32), np.full((h, w), -1, np.int32)
+    A, B = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+    for band in nb.prange(bands):
+        lo, hi = band * h // bands, (band + 1) * h // bands - 1
+        for n in range(len(T)):
+            i, j, k = T[n, 0], T[n, 1], T[n, 2]
+            z0, z1, z2 = P[i, 2], P[j, 2], P[k, 2]
+            if z0 < 0.05 or z1 < 0.05 or z2 < 0.05:
+                continue
+            ay, by, cy = P[i, 1], P[j, 1], P[k, 1]
+            y0, y1 = max(int(math.ceil(min(ay, by, cy) - 0.5)), lo), min(int(math.floor(max(ay, by, cy) - 0.5)), hi)
+            if y1 < y0:
+                continue
+            ax, bx, cx = P[i, 0], P[j, 0], P[k, 0]
+            x0, x1 = max(int(math.ceil(min(ax, bx, cx) - 0.5)), 0), min(int(math.floor(max(ax, bx, cx) - 0.5)), w - 1)
+            if x1 < x0:
+                continue
+            d = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
+            if abs(d) < 1e-9:
+                continue
+            for y in range(y0, y1 + 1):
+                py = y + 0.5 - ay
+                for x in range(x0, x1 + 1):
+                    px = x + 0.5 - ax
+                    u = (px * (cy - ay) - (cx - ax) * py) / d
+                    v = ((bx - ax) * py - px * (by - ay)) / d
+                    if u < -1e-5 or v < -1e-5 or u + v > 1.00001:
+                        continue
+                    z = 1 / ((1 - u - v) / z0 + u / z1 + v / z2)
+                    if z < Z[y, x]:
+                        Z[y, x], K[y, x], A[y, x], B[y, x] = z, n, u * z / z1, v * z / z2
+    return Z, K, A, B
+
+
+@nb.njit(parallel=True, cache=True, fastmath=True)
+def look_up(K, A, B, T, Q, at, R, s, sh, w, h, lo, hi, tol):
+    """Where the points of a picture lie in a plate of w x h, and how well the plate sees them (lo, hi: the plate's depth, nearest
+    and farthest round each pixel)."""
+    hh, ww = K.shape
+    X, Y, C = np.zeros((hh, ww), np.float32), np.zeros((hh, ww), np.float32), np.zeros((hh, ww), np.float32)
+    for y in nb.prange(hh):
+        for x in range(ww):
+            n = K[y, x]
+            if n < 0:
+                X[y, x], Y[y, x], C[y, x] = (x + 0.5) * w / ww - 0.5, (y + 0.5) * h / hh - 0.5, 0.02
+                continue
+            a, b = A[y, x], B[y, x]
+            i, j, k = T[n, 0], T[n, 1], T[n, 2]
+            p0 = (1 - a - b) * Q[i, 0] + a * Q[j, 0] + b * Q[k, 0] - at[0]
+            p1 = (1 - a - b) * Q[i, 1] + a * Q[j, 1] + b * Q[k, 1] - at[1]
+            p2 = (1 - a - b) * Q[i, 2] + a * Q[j, 2] + b * Q[k, 2] - at[2]
+            z = R[2, 0] * p0 + R[2, 1] * p1 + R[2, 2] * p2
+            if z < 0.03:
+                C[y, x] = 0.001
+                continue
+            fx = w / 2 + s * w * (R[0, 0] * p0 + R[0, 1] * p1 + R[0, 2] * p2) / z
+            fy = h / 2 - s * w * (R[1, 0] * p0 + R[1, 1] * p1 + R[1, 2] * p2) / z + sh * w
+            X[y, x], Y[y, x] = fx - 0.5, fy - 0.5
+            ix, iy = int(fx), int(fy)
+            if fx < 0 or fy < 0 or ix >= w or iy >= h:
+                C[y, x] = 0.01 if -6 < fx < w + 6 and -6 < fy < h + 6 else 0.001
+            elif z > hi[iy, ix] + tol:
+                C[y, x] = 0.002                                                                    # something stands before it there
+            elif z > lo[iy, ix] + tol:
+                C[y, x] = 0.06                                                                     # right beside something nearer
+            else:
+                C[y, x] = 1.0
+    return X, Y, C
+
+
+class Shot:
+    def __init__(self, folder, fine=2):
+        q = np.load(os.path.join(folder, "him_shape.npz"))
+        self.V, self.MV, self.fine = q["V"], q["MV"], fine
+        self.T = np.concatenate([q["T"], q["MT"] + len(self.V)]).astype(np.int32)
+        self.first = len(q["T"])
+        self.at = [np.concatenate([self.V, so.way(self.MV, **p)]) for p in so.POSES]
+        self.cams = [frame_of(c) for c in so.CAMS]
+        self.size = (W, H)
+        self.depth = []
+        for P, c in zip(self.at, so.CAMS):
+            Z = draw(seen(P, c, *self.size), self.T, *self.size, 8)[0]
+            box = np.ones((3, 3), np.uint8)
+            self.depth.append((cv2.erode(Z, box), cv2.dilate(Z, box)))
+
+    def maps(self, u, **how):
+        """For the picture at camera u (0..1) and this state of him: for each plate x, y and how well it sees; and where he is."""
+        w, h = W * self.fine, H * self.fine
+        P = np.concatenate([self.V, so.way(self.MV, **how)])
+        Z, K, A, B = draw(seen(P, between(u), w, h), self.T, w, h, 8)
+        M = [look_up(K, A, B, self.T, Q, c[0], c[1], c[2], c[3], *self.size, *d, 0.03) for Q, c, d in zip(self.at, self.cams, self.depth)]
+        return M, K
+
+    def mixed(self, M, lin, s):
+        """The two plates (linear, already W x H) laid on the shapes and mixed: s of the second."""
+        tot, den = None, None
+        for (X, Y, C), L, k in zip(M, lin, (1 - s, s)):
+            g = C * (k + 0.004)
+            p = cv2.remap(L, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * g[..., None]
+            tot, den = (p, g) if tot is None else (tot + p, den + g)
+        return cv2.resize(tot / den[..., None], (W, H), interpolation=cv2.INTER_AREA)
+
+
+def acting(t, T):
+    """What he does, seconds -> state: he stands, breathes, lets his weight go to the other foot, and looks a little more to the door."""
+    e = lambda a, b: float(so.step(a, b, t))                                                       # noqa: E731
+    s = e(1.35, 3.05) * 1.06 - 0.06 * e(2.95, 3.70)
+    b = 0.5 - 0.5 * math.cos(2 * math.pi * (t + 0.9) / 3.9)
+    return dict(s=s, breath=b ** 1.25, head=e(0.55, 1.50) * 0.55 + e(3.5, 4.6) * 0.45)
+
+
+def grey(S, u, size=(960, 540), **how):
+    """The shapes alone, lit from the side: to see place and clothes without a render."""
+    w, h = size
+    P = np.concatenate([S.V, so.way(S.MV, **how)])
+    Z, K, A, B = draw(seen(P, between(u), w, h), S.T, w, h, 4)
+    a, b, c = (P[S.T[np.maximum(K, 0), i]] for i in range(3))
+    n = np.cross(b - a, c - a)
+    n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    v = 0.25 + 0.75 * np.abs(n @ np.array([0.35, -0.75, 0.55]))
+    im = v[..., None] * np.where((K >= S.first)[..., None], (1.0, 0.8, 0.5), (0.75, 0.8, 0.85))
+    return (np.clip(im, 0, 1) * 255).astype(np.uint8)
+
+
+def main(a):
+    o = lambda k, d: a[a.index(k) + 1] if k in a else d                                            # noqa: E731
+    folder = a[1]
+    S = Shot(folder, int(o("--fine", 2)))
+    if a[0] == "grey":
+        t = [grey(S, 0.0, **so.POSES[0]), grey(S, 1.0, **so.POSES[1])]
+        cv2.imwrite(a[2], np.hstack(t)[..., ::-1])
+        return
+    T, out, amount = float(o("--seconds", 6.1)), os.path.abspath(a[2]), float(o("--amount", 1.0))
+    mix = {**so.MIX, **{q.split(":")[0]: float(q.split(":")[1]) for q in o("--mix", "").split(",") if ":" in q}}
+    F = [mv.Film([os.path.join(folder, f"him_base{i}.npz"), os.path.join(folder, f"him_blue{i}.npz")], mix) for i in (0, 1)]
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
+    import moves
+    n = int(round(T * FPS))
+    U = moves.curve(n)
+    big = lambda q: np.maximum(cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC), 0)            # noqa: E731
+    enc = lambda x: (np.clip((np.log2(np.maximum(x, 2.0 ** mv.LO)) - mv.LO) / (mv.HI - mv.LO), 0, 1) * 65535 + 0.5).astype(np.uint16)      # noqa: E731
+
+    def picture(j, blue=True):
+        t = j / FPS
+        how = acting(t, T)
+        M, _ = S.maps(float(U[j]), **how)
+        g = {k: (v if blue else 0.0) for k, v in mv.sweep(t, T, amount).items()}
+        return S.mixed(M, [big(f.frame(g)) for f in F], min(max(how["s"], 0.0), 1.0))
+    lut = mv.cube(os.path.join(tempfile.mkdtemp(prefix="him_"), "a.cube"))
+    vf = f"lut3d=file={lut}:interp=tetrahedral,unsharp=5:5:0.35:5:5:0"
+    if "--still" in a or "--sheet" in a:
+        def one(q, png, size=None, grade=True):
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb48le", "-s", f"{W}x{H}", "-i", "-", "-vf", vf + ("," + mv.grade() if grade else "") + (f",scale={size}:flags=area" if size else ""),
+                            "-frames:v", "1", "-pix_fmt", "rgb24", png], input=enc(q).tobytes(), check=True)
+        if "--still" in a:
+            t, png = float(o("--still", 0)), a[a.index("--still") + 2]
+            q = picture(int(round(t * FPS)), "--noblue" not in a)
+            one(q, png.replace(".png", "_graded.png"))
+            one(q, png, None, False)
+            print("OFFICER still", png)
+            return
+        tmp, t = tempfile.mktemp(suffix=".png"), []
+        for j in np.linspace(0, n - 1, 12).astype(int):
+            one(picture(j), tmp, "640:360")
+            t.append(cv2.imread(tmp))
+            print(f"  {j / FPS:.2f} s mean {(t[-1] @ np.array((.0722, .7152, .2126))).mean():.1f}", flush=True)
+        cv2.imwrite(o("--sheet", ""), np.vstack([np.hstack(t[k:k + 3]) for k in range(0, 12, 3)]))
+        return
+    k = mv.roll((enc(picture(j)) for j in range(n)), (W, H), out, vf, FPS, (W, H))
+    print(f"OFFICER film {out}: {k} pictures", flush=True)

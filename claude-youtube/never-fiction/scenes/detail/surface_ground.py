@@ -17,7 +17,7 @@ def cameras(stage, m):
 
 def drive_night(cam=None):
     import drive_night_street as st
-    F = gf.Field((-5.6, -10.6, 14.5, 0.6), ground=st.ground, skip=("leaf", "leaves", "grass", "puddle", "kerb", "tape", "flower", "bouquet", "flag", "joint", "plot", "weed", "shrub", "manhole", "gully", "tyre", "patrol"))
+    F = gf.Field((-5.6, -10.6, 14.5, 0.6), ground=st.ground, skip=("leaf", "leaves", "grass", "puddle", "kerb", "tape", "flower", "bouquet", "flag", "joint", "plot", "weed", "shrub", "manhole", "gully", "tyre", "patrol"), on=("flags", "drive", "kerbs"))
     paved = lambda x, y: np.abs(np.abs(st.lane(x, y)[1]) - st.HALF - st.FOOT / 2 - 0.05) < st.FOOT / 2                      # the footways only
     F.weather("flags", "drive concrete", "kerb")
     F.foot("galvanised", "metal paint", "brickwork", "brick", "edging")
@@ -29,7 +29,7 @@ def drive_night(cam=None):
 def pavement(cam=None):
     import pavement_set as ps
     flags = lambda x, y: ps.ZK + ps.FALL * (x - ps.ROAD)
-    F = gf.Field((5.86, 5.0, 7.72, 20.0), ground=flags, cell=0.0075, skip=("leaf", "leaves", "hedge", "flag", "kerb", "bed", "field", "verge"), name="footway")
+    F = gf.Field((5.86, 5.0, 7.72, 20.0), ground=flags, cell=0.0075, skip=("leaf", "leaves", "hedge", "flag", "kerb", "bed", "field", "verge"), name="footway", on=("flags", "kerb"))
     F.weather("flag", "granite kerb")
     F.foot("edging", "lamp column", "coursed brick", "brick", "step stone")
     F.cushions()

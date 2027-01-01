@@ -82,6 +82,8 @@ def person(who, pose, at, cameras, tag=None):
             raise SystemExit(f"{see}: {who} ({pose}) is not made yet, so no final of this camera")
         print(f"PERSON {who} ({pose}) is not made yet: {see} without them", flush=True)
         return None
+    if os.path.exists(os.path.join(cast_link.OUT, f"{who}-{pose}-folds.blend")):       # the same pose with real folds in the cloth
+        pose += "-folds"
     p = PEOPLE[who] = cast_link.place(who, pose, at=at)
     for o in p.objects:
         if not o.get("never_rendered"):

@@ -45,7 +45,7 @@ def poses():
 
 class Person:
     def __init__(self, who, pose):
-        self.who, self.pose, self.spec = who, pose, SPEC[who]["poses"].get(pose, {})
+        self.who, self.pose, self.spec = who, pose, SPEC[who]["poses"].get(pose.split("-")[0], {})      # "trolley-folds": the trolley pose in another cloth
         self.root, self.objects, self.phone, self.rig = None, [], None, None
 
     def front(self):

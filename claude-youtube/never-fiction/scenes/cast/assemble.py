@@ -18,7 +18,7 @@ import bpy  # noqa: E402  (first)
 import numpy as np  # noqa: E402
 
 from cloth_body import folder_of, garment_of, put  # noqa: E402
-from layers import called, replaced  # noqa: E402
+from layers import called, left_out  # noqa: E402
 
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
@@ -111,7 +111,7 @@ def dressed(cid, wear, garments):
     here = set().union(*(called(g) for g in garments)) if garments else set()
     for it in SPEC[cid]["record"]["outfit"]:
         k = it if isinstance(it, str) else it["id"]
-        if k not in here and not replaced({"id": k}, wear):
+        if k not in here and not left_out({"id": k}, wear):
             raise SystemExit(f"{cid} would stand there without {k}: nothing is built. The package holds {sorted(map(str, here))}")
 
 
@@ -139,7 +139,7 @@ def person(cid, pose, wear=(), hair=None, name=None):
         g = garment_of(o) if o.type == "MESH" else None
         if g is None:
             continue
-        if replaced(g, wear):
+        if left_out(g, wear):
             new.remove(o)
             bpy.data.objects.remove(o, do_unlink=True)
             continue

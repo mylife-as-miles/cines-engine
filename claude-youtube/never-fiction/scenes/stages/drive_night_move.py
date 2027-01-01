@@ -177,13 +177,17 @@ def wake(t, T, **_):
 
 
 def sweep(t, T, amount=1.0, **_):
-    """The patrol car's lamp comes up the well and passes over wall and door, from left to right, twice; between, almost nothing."""
-    g, far = {}, 8
-    for t0, k in ((0.9, 0.85), (3.35, 1.0)):
-        c = -2.2 + (t - t0) / 1.15 * (far + 3.4)
-        for i in range(far):
-            g[f"sweep{i}"] = g.get(f"sweep{i}", 0.02) + k * float(np.exp(-((i - c) / 1.25) ** 2))
-    return {n: v * amount for n, v in g.items()}
+    """The two lamps of the patrol car come up the well, one after the other, each with its own turn (1.30 and 1.38 seconds), and
+    pass slowly from left to right over banister, wall and door. Two passes are never less than 0.45 s apart: under two a second."""
+    g, n = {}, 7
+    for k, turn, first, part in (("a", 1.30, 0.10, 1.0), ("b", 1.38, 0.62, 0.72)):
+        for i in range(n):
+            v = 0.035
+            for q in range(-1, int((T + 3) / turn) + 1):
+                c = -2.6 + (t - first - q * turn) / 1.02 * (n + 4.2)
+                v += float(np.exp(-((i - c) / 1.35) ** 2))
+            g[f"sweep{k}{i}"] = v * part * amount
+    return g
 
 
 def pulse(t, T, turns=1.15, **_):

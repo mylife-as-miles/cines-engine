@@ -69,6 +69,17 @@ class Eyes:
             x, y = (q @ r) / zz / hw, ((q @ u) / zz - c.get("shift_y", 0.0) * 2 * hw) / (hw * 9 / 16)
             yield z, (z > 0.02) & (np.abs(x) < 1.08) & (np.abs(y) < 1.12), 0.96 / hw / zz
 
+    def screen(self, P):
+        """Where points lie in the first camera's picture, 0..1 from its top left corner (nan behind it)."""
+        c, P = self.c[0], np.atleast_2d(np.asarray(P, float)) - np.array(self.c[0]["loc"], float)
+        d = np.array(c["aim"], float) - np.array(c["loc"], float)
+        d /= np.linalg.norm(d)
+        r = np.cross(d, (0.0, 0.0, 1.0))
+        r /= np.linalg.norm(r)
+        z = np.where(P @ d > 0.02, P @ d, np.nan)
+        hw = 18.0 / c.get("lens", 35)
+        return np.stack([0.5 + P @ r / z / hw / 2, 0.5 - (P @ np.cross(r, d) / z / hw / 2 - c.get("shift_y", 0.0)) * 16 / 9], 1)
+
     def scale(self, P):
         """Pixels a millimetre (at 1920 wide) in the closest view; 0 where no camera looks."""
         return np.max([np.where(k, s, 0.0) for _, k, s in self._each(P)], axis=0)

@@ -55,13 +55,16 @@ def world(bpy, o):
     return P.astype(float) @ M[:3, :3].T + M[:3, 3]
 
 
+CALLED = {}
+
+
 def path(cid, pose, what):
-    return os.path.join(OUT, "cloth", f"{cid}-{pose}-second-{what}.npz")
+    return os.path.join(OUT, "cloth", f"{cid}-{CALLED.get(pose, pose)}-second-{what}.npz")
 
 
 def dump(cid, pose):
     import bpy
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, f"{cid}-{pose}.blend"))
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, f"{cid}-{CALLED.get(pose, pose)}.blend"))
     h = holder_of(bpy, cid)
     arr, index = {}, []
     for o in h.children_recursive:
@@ -256,7 +259,7 @@ def solve(cid, pose):
 def build(cid, pose):
     import bpy
     from mathutils import Matrix
-    file = os.path.join(OUT, f"{cid}-{pose}.blend")
+    file = os.path.join(OUT, f"{cid}-{CALLED.get(pose, pose)}.blend")
     bpy.ops.wm.open_mainfile(filepath=file)
     h = holder_of(bpy, cid)
     d, q = np.load(path(cid, pose, "in")), np.load(path(cid, pose, "out"))
@@ -333,5 +336,6 @@ def build(cid, pose):
 
 
 if __name__ == "__main__":
-    what, cid, pose = [a for a in sys.argv[1:] if a not in ("--", "-I")][-3:]
+    what, cid, pose, *more = [a for a in sys.argv[1:] if a not in ("--", "-I")]
+    CALLED[pose] = more[0] if more else pose                       # the same pose under another name: trolley-folds
     {"dump": dump, "solve": solve, "build": build}[what](cid, pose)

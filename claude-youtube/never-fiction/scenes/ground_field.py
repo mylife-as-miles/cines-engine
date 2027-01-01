@@ -71,8 +71,9 @@ def _was(sock):
 
 
 class Field:
-    def __init__(s, box, ground=lambda x, y: np.zeros_like(x), cell=0.01, skip=("leaf", "leaves", "grass", "puddle", "kerb"), name="ground field"):
-        s.box, s.cell, s.ground = box, cell, ground
+    def __init__(s, box, ground=lambda x, y: np.zeros_like(x), cell=0.01, skip=("leaf", "leaves", "grass", "puddle", "kerb"), name="ground field", on=()):
+        """on: names of the meshes that are walked on; what is strewn lies on them, also where one slab has sunk."""
+        s.box, s.cell, s.ground, s.on, s.bvh = box, cell, ground, on, None
         x0, y0, x1, y1 = box
         s.w, s.h = int(round((x1 - x0) / cell)), int(round((y1 - y0) / cell))
         hit = np.zeros((s.h, s.w), bool); s.cut = {}
@@ -115,6 +116,27 @@ class Field:
             ix, iy = ((p[:, 0] - x0) / s.cell).astype(int), ((p[:, 1] - y0) / s.cell).astype(int); o = (ix >= 0) & (ix < s.w) & (iy >= 0) & (iy < s.h)
             hit[iy[o], ix[o]] = True; total += int(o.sum())
         return total
+
+    def sunk(s, x, y, grain=0.03):
+        """How far the real paving lies above or below the smooth ground at these points: the middle one of nine rays in each small square, so a joint does not count."""
+        from mathutils.bvhtree import BVHTree
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        if not s.on or not x.size: return np.zeros_like(x)
+        if s.bvh is None:
+            V, F, n = [], [], 0
+            for o in bpy.data.objects:
+                if o.type != "MESH" or o.hide_render or o.name.split(".")[0] not in s.on: continue
+                me = o.data; M = np.array(o.matrix_world); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+                me.calc_loop_triangles(); t = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); t = t.reshape(-1, 3); a, b = v[t, 0], v[t, 1]
+                t = t[(a.max(1) > s.box[0]) & (a.min(1) < s.box[2]) & (b.max(1) > s.box[1]) & (b.min(1) < s.box[3])]; u, i = np.unique(t, return_inverse=True)
+                V += v[u].tolist(); F += (i.reshape(-1, 3) + n).tolist(); n += len(u)
+            s.bvh = BVHTree.FromPolygons(V, F, all_triangles=True) if F else False
+        if not s.bvh: return np.zeros_like(x)
+        q, inv = np.unique(np.stack([np.floor(x.ravel() / grain), np.floor(y.ravel() / grain)], 1), axis=0, return_inverse=True); a = (np.arange(3) + 0.5) / 3; ox, oy = (k.ravel() for k in np.meshgrid(a, a))
+        X, Y = (q[:, :1] + ox) * grain, (q[:, 1:] + oy) * grain; Z = np.asarray(s.ground(X, Y), float) + np.zeros_like(X); r = np.zeros_like(X)
+        for i in np.ndindex(*X.shape):
+            h = s.bvh.ray_cast((X[i], Y[i], Z[i] + 0.05), (0, 0, -1), 0.10)[0]; r[i] = h.z - Z[i] if h else 0.0
+        return np.median(r, 1)[inv].reshape(x.shape)
 
     # ---- how much grows where
     def _fbm(s, size, seed, octaves=4):
@@ -203,8 +225,8 @@ class Field:
         k = k * keep(X, Y); lump = s._fbm(0.035, seed, 3); z = s.z - 0.004 + (high + 0.004) * np.sqrt(k) * (0.35 + 0.65 * lump)
         q = (k[:-1, :-1] > 0) | (k[1:, :-1] > 0) | (k[:-1, 1:] > 0) | (k[1:, 1:] > 0); iy, ix = np.nonzero(q)
         if not len(iy): return None
-        V = np.stack([iy * s.w + ix, iy * s.w + ix + 1, (iy + 1) * s.w + ix + 1, (iy + 1) * s.w + ix], 1); u, inv = np.unique(V, return_inverse=True)
-        me = bpy.data.meshes.new("moss"); me.from_pydata(np.stack([X.ravel()[u], Y.ravel()[u], z.ravel()[u]], 1).tolist(), [], inv.reshape(-1, 4).tolist()); me.polygons.foreach_set("use_smooth", np.ones(len(iy), bool))
+        V = np.stack([iy * s.w + ix, iy * s.w + ix + 1, (iy + 1) * s.w + ix + 1, (iy + 1) * s.w + ix], 1); u, inv = np.unique(V, return_inverse=True); ux, uy = X.ravel()[u], Y.ravel()[u]
+        me = bpy.data.meshes.new("moss"); me.from_pydata(np.stack([ux, uy, z.ravel()[u] + s.sunk(ux, uy)], 1).tolist(), [], inv.reshape(-1, 4).tolist()); me.polygons.foreach_set("use_smooth", np.ones(len(iy), bool))
         m = bpy.data.materials.new("moss cushion"); m.use_nodes = True; N = _Nodes(m); b = s._skins(m)[0]; P = N.new("ShaderNodeNewGeometry").outputs["Position"]; f = N.ramp(N.noise(P, 430, 3), .28, .74)
         col = N.mix(f, (0.012, 0.022, 0.004, 1), (0.105, 0.140, 0.030, 1)); N.put(b.inputs["Base Color"], N.mix(N.ramp(N.noise(P, 9, 3), .45, .70), col, N.mix(f, (0.016, 0.018, 0.005, 1), (0.125, 0.115, 0.034, 1))))
         b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.2; u = N.new("ShaderNodeBump"); u.inputs["Distance"].default_value = 0.0035; N.put(u.inputs["Height"], f); N.put(b.inputs["Normal"], u.outputs[0])
@@ -216,7 +238,7 @@ class Field:
         if where:
             X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; k *= ((X > where[0]) & (X < where[2]))[None] * ((Y > where[1]) & (Y < where[3]))[:, None]
         c = np.cumsum(k.ravel()); i = np.searchsorted(c, rs.uniform(0, c[-1], count)); iy, ix = np.divmod(i, s.w)
-        x = s.box[0] + (ix + rs.uniform(0, 1, count)) * s.cell; y = s.box[1] + (iy + rs.uniform(0, 1, count)) * s.cell; z = np.asarray(s.ground(x, y))
+        x = s.box[0] + (ix + rs.uniform(0, 1, count)) * s.cell; y = s.box[1] + (iy + rs.uniform(0, 1, count)) * s.cell; z = np.asarray(s.ground(x, y)) + s.sunk(x, y)
         f = (1 + 5 ** .5) / 2; V = np.array([(-1, f, 0), (1, f, 0), (-1, -f, 0), (1, -f, 0), (0, -1, f), (0, 1, f), (0, -1, -f), (0, 1, -f), (f, 0, -1), (f, 0, 1), (-f, 0, -1), (-f, 0, 1)]) / math.hypot(1, f)
         T = np.array([(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)])
         r = size[0] + (size[1] - size[0]) * rs.uniform(0, 1, count) ** 3; W = V[None] * rs.uniform(.65, 1.2, (count, 12, 1)) * np.stack([np.ones(count), rs.uniform(.6, 1, count), rs.uniform(.4, .8, count)], 1)[:, None]

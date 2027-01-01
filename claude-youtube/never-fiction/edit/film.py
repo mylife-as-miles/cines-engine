@@ -2,7 +2,7 @@
 """The film: every shot of the cut -> out/film/shots/, joined with straight cuts, the sound under it.
 
     <gfx python> edit/film.py [--from 0.01] [--to 0.07] [--size 1920x1080] [--silent] [--phone] [--as-planned] [--only 0.05b,0.06a]
-                              [--again] [--out FILE] [--look sheet.png] [--final] [--without 0.06] [--lead-in 1.2]
+                              [--again] [--out FILE] [--look sheet.png] [--final] [--without 0.06] [--lead-in 1.2] [--soft-end 1.3]
 
 --from and --to take a row (0.07) or a shot (0.05b); without them it is the whole film. It cuts whatever is finished: cut.py says
 which picture every shot has today, and out/film/missing.txt lists what only stands in. A shot is made again only if its picture,
@@ -10,6 +10,7 @@ its length, its move or its print has changed. --silent leaves the sound out, --
 --final joins nothing as long as a shot has no final picture (edit/waiting.json names pictures that are being made again): it makes the
 shots that are ready and says what it waits for. --without 0.06 leaves the narrator's line of that row out (a real voice that is there is heard).
 --lead-in 1.2 begins so many seconds earlier, with the end of the shot before, if that one is final.
+--soft-end 1.3 lets the sound go in the last seconds: for a part that is looked at alone, because in the film the music goes on there.
 --look sheet.png makes no film: it puts the first, middle and last frame of every shot into one picture, in seconds.
 
 On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next turn):
@@ -279,7 +280,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
     for k in ("silent", "phone", "as-planned", "again", "final"): a.add_argument("--" + k, action="store_true")
-    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a = a.parse_args()
+    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a.add_argument("--soft-end", type=float, default=0); a = a.parse_args()
     without = [x for x in a.without.split(",") if x]
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
@@ -309,6 +310,7 @@ def main():
     if not a.silent:
         import mix
         sound, heard = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name), without); note("SOUND", ["  " + x for x in heard])
+        if a.soft_end: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin", "-c:a", "pcm_s24le", soft], check=True); sound = soft
     join(files, sound, f)
     n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take) + extra
     print(f"{f}: {n} frames, {n / FPS:.2f} s" + ("" if n == want else f"   WRONG: the cut has {want}"))

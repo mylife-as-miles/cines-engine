@@ -12,7 +12,7 @@ import numba as nb
 import numpy as np
 
 FPS = 24
-START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))      # a clip stops (exit 3) after so many seconds and goes on in the next turn: gfx/long.sh
+START, BUDGET = time.time(), max(1200, float(os.environ.get("GFX_BUDGET", 1e9)))      # (never under 20 minutes: building a place again costs one or two) a clip stops (exit 3) after so many seconds and goes on in the next turn: gfx/long.sh
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)

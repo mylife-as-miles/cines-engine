@@ -49,6 +49,12 @@ def runner(eyes, rs):
         P = P + ru * (sway * (1 - smooth(0.0, 0.035, eu)))[..., None] + rv * (end * (1 - smooth(0.0, 0.035, ev)))[..., None]
         puck = 0.00035 * np.maximum(N3.at(np.stack([U * 1.0, Q, 0 * Q + 2.0], -1), 75.0), 0) * (1 - smooth(0.004, 0.016, e))
         P = P + N * (0.0005 * thick + puck)[..., None]
+        # it was ironed some weeks ago: shallow waves along the free parts of its edges, none under what stands on it
+        free = smooth(0.006, 0.045, standing(P[..., :2], float(np.median(P[..., 2]))))
+        side = np.stack([Q * 1.0, np.where(U > W / 2, 2.0, 6.0), 0 * Q], -1)
+        wave = 0.0042 * np.maximum(N3.at(side + 1.7, 12.0) + 0.15, 0) * np.exp(-eu / 0.030)
+        wave = np.maximum(wave, 0.0050 * np.maximum(N3.at(np.stack([U * 1.0, np.where(Q > L / 2, 4.0, 1.0), 0 * Q], -1), 13.0) + 0.1, 0) * np.exp(-ev / 0.035))
+        P[..., 2] += wave * free
         m, n = P.shape[:2]
         F = t.grid(m, n)
         flip = np.cross(P[0, 1] - P[0, 0], P[1, 0] - P[0, 0]) @ N[0, 0] < 0
@@ -65,6 +71,20 @@ def runner(eyes, rs):
                 mod.vertex_group, mod.thickness_vertex_group, mod.thickness = "hem", mod.thickness / 0.0021, 0.0021
         sew(ob, P, N, us, vs, W, L, rs)
         ends(ob, P, us, vs, eyes, rs)
+
+
+def standing(xy, z):
+    """How far a place on the table is from the nearest thing that stands on it."""
+    d = np.full(xy.shape[:-1], 1.0)
+    for o in bpy.data.objects:
+        if o.type != "MESH" or o.hide_render or o.name.startswith(("runner", "k_", "steam", "smoke", "cast_")):
+            continue
+        M, B = t.world(o), np.array(o.bound_box)
+        B = B @ M[:3, :3].T + M[:3, 3]
+        a, b = B.min(0), B.max(0)
+        if a[2] < z + 0.012 and b[2] > z - 0.004 and (b - a)[:2].max() < 0.5:
+            d = np.minimum(d, np.linalg.norm(np.maximum(np.maximum(a[:2] - xy, xy - b[:2]), 0), axis=-1))
+    return d
 
 
 def sew(ob, P, N, us, vs, W, L, rs):
@@ -110,6 +130,29 @@ def ends(ob, P, us, vs, eyes, rs):
         V, Q = t.tubes("runner_threads", lines, 0.00019, None, sides=5)
         o = t.new_object("runner_threads", V, Q, list(ob.data.materials), like=ob, sharp=None)
         o.data.uv_layers.new(name="UVMap").data.foreach_set("uv", np.full(len(o.data.loops) * 2, 0.016, np.float32))
+
+
+def saucers(eyes):
+    """Thrown by hand: its rim is not quite round or level, and one small piece of it is gone on the side towards us."""
+    from romania_table_kit import lathe_geo
+    for ob in objects("ash_saucer"):
+        V, M = t.points(ob), t.world(ob)
+        r = np.hypot(V[:, 0], V[:, 1])
+        k = (np.abs(V[:, 1]) < 1e-7) & (V[:, 0] >= -1e-9)
+        A, F = lathe_geo(np.column_stack([r[k], V[k, 2]]), 420)
+        rr, R = np.hypot(A[:, 0], A[:, 1]), r.max()
+        a = np.arctan2(A[:, 1], A[:, 0])
+        w = np.clip(rr / R, 0, 1) ** 4
+        A[:, :2] *= (1 + 0.009 * w * np.sin(2 * a + 0.6) + 0.004 * w * np.sin(5 * a + 2))[:, None]
+        A[:, 2] += w * (0.00045 * np.sin(2 * a - 1.0) + 0.0003 * np.sin(3 * a + 1.2))
+        e = np.asarray(eyes.c[0]["loc"], float) - M[:3, 3]
+        b = math.atan2(e[1], e[0]) - 0.40
+        z = A[rr > R * 0.985][:, 2].max()
+        A = bite((math.cos(b) * (R + 0.0010), math.sin(b) * (R + 0.0010), z + 0.0006), (0.0042, 0.0042, 0.0032), 0.22, 3, 420.0)(A)
+        F = [np.asarray(f) for f in (F if isinstance(F, list) else [F])]
+        T = np.concatenate([np.full(len(f), f.shape[1]) for f in F])
+        old = ob.data
+        ob.data = t.build(old.name, A, np.concatenate([f.ravel() for f in F]), np.concatenate([[0], np.cumsum(T)[:-1]]), np.zeros(len(T), int), list(old.materials), None, None, 50)
 
 
 def table(eyes, rs):
@@ -178,6 +221,6 @@ def table(eyes, rs):
 
 def dress(cam=None):
     eyes = Eyes("her_kitchen", cam, ("cups", "cups_close", "place", "place_dusk", "phone"))
-    print("  runner", flush=True)
     runner(eyes, rng("her_kitchen", "runner"))
     table(eyes, rng("her_kitchen", "table"))
+    saucers(eyes)

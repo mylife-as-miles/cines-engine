@@ -440,8 +440,8 @@ def alone(lamp, objs, blocks=None):
 
 def phone_light(him, eye=(0.55, 0.15, 1.22), away=-10.0, tip=25.0):
     """The cast's own student holds a phone. He turns `away` degrees about his seat, so that only ear, neck and hair are seen; the phone is
-    tipped towards the picture's eye, and its light falls on his bandage, his sleeves and the front of his hood. Two lamps are his alone: a low cool
-    one from our side of the bay (group "fill"), and the corridor's along his shoulder and hood (group "edge")."""
+    tipped towards the picture's eye, and its light falls on his bandage, his sleeves and the front of his hood. Three lamps are his alone: the wall
+    lamp's across his back (group "side"), a low cool one from our side of the bay, weak (group "fill"), and the corridor's along his shoulder and hood ("edge")."""
     from hospital_bay_layers import group
     seat = him.root.matrix_world.translation.copy()
     him.root.matrix_world = Matrix.Translation(seat) @ Matrix.Rotation(math.radians(away), 4, "Z") @ Matrix.Translation(-seat) @ him.root.matrix_world
@@ -467,7 +467,11 @@ def phone_light(him, eye=(0.55, 0.15, 1.22), away=-10.0, tip=25.0):
     alone(f, dark, his)
     g = light("our lamp on the bed", "AREA", back + Vector((-0.30, -2.35, -0.25)), 12.0, (0.80, 1.00, 0.97), (0.60, 0.45), aim=back, spread=120)
     alone(g, bed, his + bed)
-    group("fill", f, g)
+    group("fill", f)
+    group("bed", g)
+    s = light("wall lamp across him", "AREA", back + Vector((1.753, 0.338, 0.45)), 45.0, (0.84, 1.00, 0.82), (0.45, 0.40), aim=back + Vector((0, 0, 0.05)), spread=120)
+    alone(s, dark, his)                                                              # from the side of the lamp one sees: across the folds, right shoulder to left hip
+    group("side", s)
     e = light("corridor on him", "AREA", back + Vector((1.75, 2.10, 0.85)), 220.0, (0.72, 0.93, 1.00), (0.25, 0.90), aim=back + Vector((0, 0, 0.15)), spread=120)
     alone(e, skin)
     group("edge", e)

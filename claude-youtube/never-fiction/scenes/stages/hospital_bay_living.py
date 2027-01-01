@@ -21,12 +21,12 @@ sys.path[:0] = [HERE, os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "
 OUT = os.path.join(HERE, "..", "..", "out", "stages")
 TV = tuple(f"tv{k}" for k in range(1, 7))
 SHOTS = {
-    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=9, apart=("flicker", "phone", "screen", "fill"), clock=(3.35, 47, 9)),
+    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=7, apart=("flicker", "phone", "screen", "fill", "side"), clock=(3.35, 47, 9)),
     "2.01a": dict(place="student_room", cam="him", final="final_him_tv", who="student", keys=13, apart=TV),
     "2.04a": dict(place="teaching_lab", cam="him", final="final_him_day", who="student", keys=9, apart=("day", "sky")),
     "2.08a": dict(place="lockers", cam="wide", final="final_wide_night", who="student", keys=9, apart=tuple(f"t{k}" for k in range(1, 9))),
     "2.20a": dict(place="pavement", cam="empty", final="final_empty_one_in_the_morning", who="student", walk=((4.6, 14.2), (1.2, 22.4)), spp=48),
-    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="student", keys=7, apart=("flicker", "phone", "screen", "fill")),
+    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="student", keys=7, apart=("flicker", "phone", "screen", "fill", "side")),
     "2.27b nurse": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="nurse", walk=((1.95, 12.6), (1.15, 19.4)), apart=("flicker",), spp=48),
 }
 STEP = 0.72                                                                         # metres from heel to heel

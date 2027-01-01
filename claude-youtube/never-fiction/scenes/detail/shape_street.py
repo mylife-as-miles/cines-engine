@@ -11,6 +11,7 @@ from detail.shape_tools import N3, Eyes, bite, block, flake, objects, onto_box, 
 def paving(eyes):
     """Flags lie flat but not in one plane. Near the camera their arrises are worn and a corner is missing now and then: what
     shows there is the bed of the joints, 4 or 5 mm down."""
+    from drive_night_street import lane
     for ob in objects("flags"):
         e, rs = t.Edit(ob), rng("drive_night", ob.name)
         k = e.of(12)
@@ -23,8 +24,26 @@ def paving(eyes):
         q = P - mid[:, None]
         dz = (q[..., 0] / half[:, None, 0] * rock[:, None, 0] + q[..., 1] / half[:, None, 1] * rock[:, None, 1])
         P[..., 2] += dz + np.clip(rs.normal(0, 0.0006, len(k)), -0.0012, 0.0012)[:, None]
-        e.V[ids] = P
         s = eyes.scale(mid)
+        # seen from the title's camera, and the same in every other: one flag by the garden has gone down, three corners are off
+        first = Eyes("drive_night", "title")
+        xy, near1 = first.screen(mid), first.scale(mid)
+        whole = (half.min(1) > 0.25) & (xy[:, 1] < 0.97)
+        row = np.abs(lane(*mid[:, :2].T)[1])
+        g = whole & (row > np.median(row)) & (near1 > 0.2) & (xy[:, 0] > 0.22) & (xy[:, 0] < 0.42)
+        low, chips = [], {}
+        for i in np.where(g)[0][np.argsort(np.abs(xy[g, 0] - 0.33))][:1]:
+            tip = np.array((0.0011, -0.0016))
+            P[i, :, 2] -= 0.0065 + q[i, :, 0] / half[i, 0] * tip[0] + q[i, :, 1] / half[i, 1] * tip[1]
+            low.append((i, 0.0085))
+        for want in ((0.44, 0.90), (0.58, 0.84), (0.68, 0.93)):
+            at = first.screen(P[:, :4].reshape(-1, 3)).reshape(-1, 4, 2)
+            d = np.linalg.norm((at - want) * (1.0, 0.56), axis=2)
+            d[~whole | np.isin(np.arange(len(k)), list(chips) + [i for i, _ in low])] = 9
+            i, j = np.unravel_index(np.nanargmin(d), d.shape)
+            chips[int(i)] = (int(j), rs.uniform(0.055, 0.085))
+        bed([(P[i, :4, :2], d) for i, d in low], eyes)
+        e.V[ids] = P
         near = np.where(s > 0.20)[0]
         tops, _ = t.slabs_back(P[near])
         for n, (i, top) in enumerate(zip(near, tops)):
@@ -33,9 +52,11 @@ def paving(eyes):
             cuts = []
             for sx in (-1, 1):
                 for sy in (-1, 1):
-                    a = rs.uniform()
-                    if a < 0.15:
-                        d = rs.uniform(0.045, 0.085) if a < 0.035 else rs.uniform(0.012, 0.032)
+                    a, d = rs.uniform(), rs.uniform(0.010, 0.024)
+                    gone = chips.get(int(i), (None, 0))
+                    if gone[0] is not None and (sx, sy) == ((-1, -1), (1, -1), (1, 1), (-1, 1))[gone[0]]:
+                        a, d = 0.0, gone[1]
+                    if a < 0.10:
                         w = np.array((sx * rs.uniform(0.6, 1.5), sy, 0.35))
                         w /= np.linalg.norm(w)
                         cuts.append(flake(np.array((sx * H[0], sy * H[1], H[2])) - w * d * 0.72, w, 0.0035, n * 5 + sx, 45.0))
@@ -52,6 +73,32 @@ def paving(eyes):
             e.gone[i] = True
             e.add(onto_quad(V, H, top), Q, e.mat[i], like=i)
         e.done()
+
+
+def bed(low, eyes):
+    """The earth in the joints: washed out in one place, grown up with moss to the brim in the next, and down where a flag has sunk."""
+    for ob in objects("joint_bed"):
+        V = points(ob)
+        G = V.reshape(-1, 3, 3)
+        if eyes.scale(G[:, 1]).max() < 0.05 or len(G) != 420:
+            continue
+        a, b = np.linspace(0, 419, 419 * 5 + 1), np.concatenate([np.linspace(0, 1, 9), np.linspace(1, 2, 9)[1:]])
+        i, j = np.minimum(a.astype(int), 418), np.minimum(b.astype(int), 1)
+        f, g = (a - i)[:, None, None], (b - j)[None, :, None]
+        W = ((G[i][:, j] * (1 - f) + G[i + 1][:, j] * f) * (1 - g) + (G[i][:, j + 1] * (1 - f) + G[i + 1][:, j + 1] * f) * g).reshape(-1, 3)
+        flat = W * (1, 1, 0)
+        W[:, 2] += np.clip(N3.sum(flat, 2.3, 3) * 0.0075 - 0.0012, -0.0070, 0.0032)
+        for q, d in low:
+            u, v = q[1] - q[0], q[3] - q[0]
+            lu, lv = np.linalg.norm(u), np.linalg.norm(v)
+            x, y = np.abs((W[:, :2] - q.mean(0)) @ u / lu) - lu / 2, np.abs((W[:, :2] - q.mean(0)) @ v / lv) - lv / 2
+            W[:, 2] -= d * (1 - t.smooth(0.0, 0.10, np.maximum(x, y)))
+        F = t.grid(len(a), len(b))
+        me = ob.data
+        want = me.polygons[0].normal.z
+        if np.cross(W[F[0, 1]] - W[F[0, 0]], W[F[0, 3]] - W[F[0, 0]])[2] * want < 0:
+            F = F[:, ::-1]
+        ob.data = t.build(me.name, W, F.ravel(), np.arange(len(F)) * 4, np.zeros(len(F), int), list(me.materials), None, None, None)
 
 
 def kerbs(eyes):
@@ -182,7 +229,7 @@ def hedges(eyes):
             q = np.sign(q) * (np.minimum(np.abs(q), H - r) + d * np.where(l > r, r / np.maximum(l, 1e-6), 1.0)[:, None]) if skin else q
             f = np.clip((q[:, 2] + H[2]) / (2 * H[2]), 0, 1)
             lng = np.stack([q[:, 0], np.zeros(len(q)), np.zeros(len(q))], 1)
-            q[:, 2] += f * (N3.at(lng + 3.3, 0.75) * 0.050 + N3.at(lng + 5.1, 2.1) * 0.026 - 0.012 + N3.at(q + 2.2, 4.5) * 0.018)
+            q[:, 2] += f * (N3.at(lng + 3.3, 0.75) * 0.085 + N3.at(lng + 5.1, 2.1) * 0.040 - 0.020 + N3.at(q + 2.2, 4.5) * 0.018)
             q[:, 1] += N3.at(np.stack([q[:, 0], q[:, 2], 0 * q[:, 0]], 1) + 9.4, 1.5) * 0.040 * np.sign(q[:, 1]) * (0.4 + 0.6 * f) + N3.at(lng + 8, 0.6) * 0.03 * f
             out = np.empty_like(P)
             out[:, :2] = o + q[:, :1] * a + q[:, 1:2] * b
@@ -203,19 +250,27 @@ def hedges(eyes):
             old = h.data
             n = len(Q)
             h.data = t.build(old.name, reshape(W, False), Q.ravel() if np.linalg.det(np.array(((a[0], b[0], 0), (a[1], b[1], 0), (0, 0, 1)))) > 0 else Q[:, ::-1].ravel(), np.arange(n) * 4, np.zeros(n, int), list(old.materials), {"rnd": ("FLOAT_COLOR", np.full((len(W), 4), 0.5))})
-        # young shoots: straight up from the top, out and up from the faces, leaves in pairs
-        L = 2 * H[0]
-        n = int(L * 24)
-        side = rs.uniform(size=n) < 0.30
-        q = np.stack([rs.uniform(-1, 1, n) * (H[0] - 0.06), np.where(side, rs.choice((-1, 1), n) * (H[1] - 0.03), rs.uniform(-1, 1, n) * (H[1] - 0.05)), np.where(side, rs.uniform(-0.3, 0.9, n) * H[2], H[2] - 0.03)], 1)
+        # what has grown since: here and there two or three young shoots from one old stump, none as long as the next, some of them sideways
+        x, out, ln, lean, y = [], [], [], [], []
+        for _ in range(max(3, int(2 * H[0] * 2.1))):
+            at, face, size = rs.uniform(-0.97, 0.97), rs.choice((0, 0, -1, 1)), rs.choice((0.10, 0.14, 0.20), p=(0.5, 0.33, 0.17))
+            for j in range(rs.choice((1, 2, 3), p=(0.25, 0.45, 0.30))):
+                x.append(at + rs.normal(0, 0.030) / H[0])
+                y.append(rs.uniform(-0.75, 0.75) if face == 0 else face)
+                out.append(face)
+                ln.append(size * (1.0, 0.62, 0.36)[j] * rs.uniform(0.8, 1.2) + 0.03)
+                lean.append(rs.choice((-1, 1)) * rs.uniform(0.6, 1.7) if rs.uniform() < 0.34 else rs.normal(0, 0.28))
+        x, y, out, ln, lean = np.clip(x, -1, 1), np.array(y), np.array(out), np.array(ln), np.array(lean)
+        n, side = len(x), out != 0
+        q = np.stack([x * (H[0] - 0.06), y * (H[1] - 0.03), np.where(side, rs.uniform(-0.2, 0.9, n) * H[2], H[2] - 0.03)], 1)
         P0 = np.empty((n, 3))
         P0[:, :2] = o + q[:, :1] * a + q[:, 1:2] * b
         P0[:, 2] = q[:, 2] + (z0 + z1) / 2
         P0 = reshape(P0)
-        up = np.stack([rs.normal(0, 0.16, n), rs.normal(0, 0.16, n), np.ones(n)], 1)
-        up[side, :2] += np.sign(q[side, 1])[:, None] * b * rs.uniform(0.5, 1.4, (side.sum(), 1))
+        up = np.stack([rs.normal(0, 0.12, n), rs.normal(0, 0.12, n), np.ones(n)], 1)
+        up[:, :2] += lean[:, None] * a
+        up[side, :2] += np.sign(q[side, 1])[:, None] * b * rs.uniform(0.6, 1.6, (side.sum(), 1))
         up /= np.linalg.norm(up, axis=1, keepdims=True)
-        ln = np.minimum(rs.lognormal(math.log(0.065), 0.50, n), 0.19) + 0.03
         lines, rad, LP, LT, LN = [], [], [], [], []
         for i in range(n):
             g = np.linspace(0, 1, 6)

@@ -300,13 +300,13 @@ def tissue_box(name="tissue box", a=0.228, b=0.118, h=0.082):
     """A plain box, one tissue pulled up through its slit and left standing."""
     p = holder(name)
     rbox("tissue card", (a, b, h), (0, 0, h / 2), M("box"), 0.0012, 2, parent=p)
-    prism("tissue slit", [(0.060 * math.cos(t), 0.014 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40)[:-1]], 0.0003, M("graphite"), parent=p, loc=(0, 0, h))
-    N = Noise(12)
+    prism("tissue slit", [(min(0.060, 0.40 * a) * math.cos(t), min(0.014, 0.16 * b) * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40)[:-1]], 0.0003, M("graphite"), parent=p, loc=(0, 0, h))
+    N, k = Noise(12), min(1.0, 1.35 * a / 0.228)
     U, W = np.meshgrid(np.linspace(-1, 1, 54), np.linspace(0, 1, 30))
     wide = 0.040 + 0.030 * W ** 0.8
     y = 0.006 * np.sin(U * 5.2 + 0.5) * (0.35 + 1.9 * W) + 0.010 * N.fbm(U * 1.8, W * 1.6, 3) * W + 0.030 * W ** 2.2 * (0.4 + 0.5 * U)
     z = h - 0.004 + 0.078 * W * (1 - 0.25 * np.abs(U) ** 1.6) - 0.030 * W ** 3 * (0.5 + 0.5 * np.sin(2.3 * U + 1))
-    grid("tissue", np.stack([U * wide, y, z], -1), M("tissue"), thick=0.00012, parent=p)
+    grid("tissue", np.stack([k * U * wide, k * y, h + k * (z - h)], -1), M("tissue"), thick=0.00012, parent=p)
     return p
 
 

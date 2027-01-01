@@ -105,8 +105,9 @@ def student_room(cam=None):
 
 # ---------------------------------------------------------------- the hospital
 def hospital_bay(cam=None):
-    """The curtain's lower edge is turned up and sewn, as every ward curtain's is: the cloth lies double there and lets less light
-    through, its seam draws the folds a little together."""
+    """The curtain's lower and free edges are turned over and sewn, as every ward curtain's are: the cloth lies double there and
+    lets less light through, its seam draws the folds a little together. The blankets were folded by somebody in a hurry."""
+    blankets()
     for ob in objects("curtain"):
         me = ob.data
         V = t.points(ob)
@@ -127,20 +128,34 @@ def hospital_bay(cam=None):
         i = np.minimum(rows.astype(int), nv - 2)
         f = (rows - i)[:, None, None]
         P, W = G[i] * (1 - f) + G[i + 1] * f, T[i] * (1 - f) + T[i + 1] * f
+        cols = np.concatenate([np.arange(0, 5, 0.25), np.arange(5, nu)])                     # and along its free edge
+        i = np.minimum(cols.astype(int), nu - 2)
+        f = (cols - i)[None, :, None]
+        P, W = P[:, i] * (1 - f) + P[:, i + 1] * f, W[:, i] * (1 - f) + W[:, i + 1] * f
+        nu = len(cols)
         z = np.abs(W[..., 1] - W[0, 0, 1])
         du, dv = np.gradient(P, axis=1), np.gradient(P, axis=0)
         N = np.cross(du, dv)
         N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
-        seam, s = 0.042, W[..., 0]
+        seam, s, edge = 0.042, W[..., 0], np.abs(W[..., 0] - W[0, 0, 0])
         pull = np.exp(-((z - seam) / 0.006) ** 2)
         ruck = 0.0016 * N3.at(np.stack([s, 0 * s, 0 * s + 3.0], -1), 38.0) * np.exp(-np.abs(z - seam) / 0.018)
-        P = P + N * (ruck - 0.0011 * pull)[..., None]
+        fold = np.exp(-((edge - 0.026) / 0.0045) ** 2)
+        tuck = 0.0020 * N3.at(np.stack([z, 0 * s, 0 * s + 8.0], -1), 30.0) * np.exp(-np.abs(edge - 0.020) / 0.016)
+        P = P + N * (ruck + tuck - 0.0011 * np.maximum(pull, fold))[..., None]
+        t1 = (P[:, 1] - P[:, 0]) / np.maximum(np.linalg.norm(P[:, 1] - P[:, 0], axis=1, keepdims=True), 1e-9)
+        run = 0.0030 * N3.sum(np.column_stack([z[:, 0], 0 * z[:, 0], 0 * z[:, 0] + 5.0]), 14.0, 2)
+        P = P + t1[:, None] * (run[:, None] * np.exp(-edge / 0.020))[..., None]              # the edge itself runs in and out between its stitches
         m = P.shape[0]
         F = t.grid(m, nu)
         k = int(np.searchsorted(z[:, 0], seam)) + 1                                         # the part turned up, on the far side
         B = P[:k] - N[:k] * (0.0014 * np.sin(np.pi * np.clip(z[:k] / seam, 0, 1)) ** 0.5 + 0.0002)[..., None]
         Q = t.grid(k, nu)[:, ::-1] + m * nu
-        V2, UV2, F2 = np.concatenate([P.reshape(-1, 3), B.reshape(-1, 3)]), np.concatenate([W.reshape(-1, 2), W[:k].reshape(-1, 2)]), np.concatenate([F, Q])
+        c = int(np.searchsorted(edge[0], 0.026)) + 1
+        C = P[:, :c] - N[:, :c] * (0.0014 * np.sin(np.pi * np.clip(edge[:, :c] / 0.026, 0, 1)) ** 0.5 + 0.0004)[..., None]
+        Q2 = t.grid(m, c)[:, ::-1] + m * nu + k * nu
+        V2, F2 = np.concatenate([P.reshape(-1, 3), B.reshape(-1, 3), C.reshape(-1, 3)]), np.concatenate([F, Q, Q2])
+        UV2 = np.concatenate([W.reshape(-1, 2), W[:k].reshape(-1, 2), W[:, :c].reshape(-1, 2)])
         want = np.empty(len(me.polygons) * 3, np.float32)
         me.polygons.foreach_get("normal", want)
         q = F[len(F) // 2]
@@ -152,6 +167,35 @@ def hospital_bay(cam=None):
         if now @ want.reshape(-1, 3)[j] < 0:
             F2 = F2[:, ::-1]
         ob.data = t.build(me.name, V2, F2.ravel(), np.arange(len(F2)) * 4, np.zeros(len(F2), int), list(me.materials), None, UV2[F2.ravel()], None)
+
+
+def blankets():
+    """Each leaf of the pile a little out of line with the one below, one corner of the top one turned up, the ends bound."""
+    for ob in objects("blanket"):
+        me, V = ob.data, t.points(ob)
+        m = 64
+        if len(V) % m:
+            continue
+        P, rs = V.reshape(-1, m, 3).copy(), rng("hospital_bay", ob.name)
+        turn = np.cumsum(np.abs(np.diff(np.sign(np.gradient(P[:, m // 2, 1])), prepend=0)) > 1)   # which leaf a row belongs to
+        n = int(turn.max()) + 1
+        dx, dy, a = np.clip(rs.normal(0, 0.010, n), -0.018, 0.018), np.clip(rs.normal(0, 0.006, n), -0.010, 0.010), rs.normal(0, 0.018, n)
+        k = np.ones(9) / 9
+        soft = lambda q: np.convolve(np.pad(q[turn], 4, mode="edge"), k, "valid")           # noqa: E731
+        sx, sy, sa = soft(dx), soft(dy), soft(a)
+        x, y = P[..., 0].copy(), P[..., 1].copy()
+        P[..., 0] = x + sx[:, None] - y * sa[:, None]
+        P[..., 1] = y + sy[:, None] + x * sa[:, None]
+        h = P[..., 2] / P[..., 2].max()
+        end = np.abs(x) / np.abs(x).max()
+        lead = np.stack([x, turn[:, None] * 1.7 + 0 * x, y], -1)
+        P[..., 2] += h * (0.0050 * N3.at(lead, 11.0) * smooth(0.45, 1.0, end) + 0.0022 * N3.at(lead + 4, 26.0) * smooth(0.6, 1.0, end))
+        P[..., 0] += np.sign(x) * 0.004 * N3.at(lead + 9, 20.0) * smooth(0.8, 1.0, end)
+        top = turn == n - 1
+        for sg, lift in ((-1, 0.020), (1, 0.007)):
+            d = np.hypot(np.clip(np.abs(x).max() - sg * x, 0, None), y - y[top].min())
+            P[..., 2] += np.where(top[:, None], lift * (1 - smooth(0.0, 0.085, d)) ** 1.5, 0)
+        t.put(ob, P.reshape(-1, 3))
 
 
 # ---------------------------------------------------------------- the table with the evidence

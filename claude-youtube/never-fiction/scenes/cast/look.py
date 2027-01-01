@@ -148,7 +148,7 @@ if __name__ == "__main__":
     holder = next(o for o in bpy.data.objects if o.name.startswith("Cast "))
     cid = holder.name.split()[1].split(".")[0]
     people = [o for o in holder.children_recursive]
-    ours = {o.name.split("_")[1].split(".")[0] for o in people if o.type == "MESH" and o.name.startswith(f"{cid}_")}
+    ours = {o.name[len(cid) + 1:].split("_")[0].split(".")[0] for o in people if o.type == "MESH" and o.name.startswith(f"{cid}_")}
     dressed(cid, ours, [g for o in people if o.type == "MESH" and (g := garment_of(o))])      # nobody is ever shown without clothes
     lo, hi = bounds([o for o in people if o.type == "MESH"])
     size, tall = hi[2] - lo[2], SPEC[cid]["record"]["height"] / 100 * 1.03

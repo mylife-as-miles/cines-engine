@@ -283,6 +283,24 @@ def smoke(cam, item, layers, t, out, bright=1.0):
     if q is None:
         return
     (a, b, c, d), see, r = q
+    try:
+        import romania_table_smoke as ribbon
+    except ImportError:                                            # without numba: a drawn thread
+        ribbon = None
+    if ribbon is not None:
+        try:
+            D = ribbon.thickness(cam, project, coc, item, t, out.shape[:2])
+        except Exception as x:                                     # a picture is never lost for a thread of smoke
+            print("SMOKE drawn the old way:", repr(x), flush=True)
+            ribbon = None
+    if ribbon is not None:
+        if see.min() < 0.999 and layers.get("s_" + item["name"]) is None:       # something may stand before it
+            M_ = np.zeros(out.shape[:2], np.float32)
+            M_[c:d, a:b] = see
+            D = D * M_
+        I = 1 - np.exp(-0.80 * D)
+        out += (I * item["strength"] * 1.9 * bright)[..., None].astype(np.float32) * np.array(item["colour"], np.float32)
+        return
     u, v = _pane_uv(cam, item, a, b, c, d)
     s, up = item["seed"], item.get("speed", 0.20) * t / item["high"]
     vv = v[:, :1]

@@ -7,7 +7,7 @@ the worn copy, bounced light still meets the old one. So the light of the place 
     W = Marks(); W.put("scuff", at, size, out=(0, -1, 0), on=("gloss",)); W.lay()     # boxes that project a drawn mark on what is inside them
 
 A mark has colour, gloss, relief and metal together, a soft edge and a facing test. rides="<empty>" ties it to a thing that moves.
-The drawings are in surface_art.py, the two streets' ground in surface_ground.py.
+The drawings are in surface_art.py, the two streets' ground in surface_ground.py, the other places in surface_rooms.py.
 """
 import math
 import os
@@ -27,10 +27,13 @@ from detail import surface_art  # noqa: E402
 GREASE, DUST, RUBBER, FILLER = (0.085, 0.074, 0.055), (0.20, 0.19, 0.17), (0.022, 0.023, 0.025), (0.60, 0.59, 0.55)
 
 
+def fits(name, names):
+    """A material's name, or its first word(s); "=name" means this one only (and its numbered copies)."""
+    return any(name == n.lstrip("=") or name.startswith(n[1:] + "." if n[0] == "=" else (n + " ", n + ".")) for n in ((names,) if isinstance(names, str) else names))
+
+
 def called(names):
-    """Materials by name, or by the first word(s) of it."""
-    names = (names,) if isinstance(names, str) else names
-    return [m for m in bpy.data.materials if m.use_nodes and m.users and any(m.name == n or m.name.startswith((n + " ", n + ".")) for n in names)]
+    return [m for m in bpy.data.materials if m.use_nodes and m.users and fits(m.name, names)]
 
 
 class Worn(Mat):
@@ -144,7 +147,7 @@ class Worn(Mat):
 
 
 def worn(*names):
-    return [Worn(m) for m in called(names)]
+    return [Worn(m) for m in called([n for q in names for n in ((q,) if isinstance(q, str) else q)])]
 
 
 class Marks:
@@ -170,7 +173,7 @@ class Marks:
         """skins: the Worn materials of the place. Call it last."""
         for T in skins:
             for m in self.all:
-                if not any(T.m.name == n or T.m.name.startswith((n + " ", n + ".")) for n in m["on"]): continue
+                if not fits(T.m.name, m["on"]): continue
                 at = m["at"] - (bpy.data.objects[m["rides"]].matrix_world.translation if m["rides"] else Vector((0, 0, 0))); w, h = m["size"]
                 mp = T.n("ShaderNodeMapping", vector_type="TEXTURE"); T.put(mp.inputs["Vector"], T.at(m["rides"])); mp.inputs["Location"].default_value = at - m["u"] * w / 2 - m["v"] * h / 2
                 mp.inputs["Rotation"].default_value = Matrix((m["u"], m["v"], m["n"])).transposed().to_euler("XYZ"); mp.inputs["Scale"].default_value = (w, h, m["thick"])
@@ -225,4 +228,6 @@ def shared_hall(cam=None):
     M.lay([T for g in (gloss, paper, green, rail, carpet, vinyl, plug, steel) for T in g])
 
 
-PLACES = {"shared_hall": shared_hall}
+from detail import surface_rooms  # noqa: E402  (it needs everything above)
+
+PLACES = {"shared_hall": shared_hall, **surface_rooms.PLACES}

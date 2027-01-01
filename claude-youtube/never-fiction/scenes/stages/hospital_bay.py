@@ -56,7 +56,7 @@ def hands(c):
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
 QUIET = dict(phone=0.0, glow=0.0, night=0.0)                                                   # the cameras from before he sat there
-HIM = dict(focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down", "student"), skip=("night",), gains=dict(exam=0.25, glow=0.5, night=0.0, fill=0.4, edge=1.0, phone=(0.11, 0.26, 0.34), screen=(0.27, 0.31, 0.33)))
+HIM = dict(focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down", "student"), skip=("night",), gains=dict(exam=0.25, glow=0.5, night=0.0, fill=0.1, bed=0.4, side=1.0, edge=1.0, phone=(0.22, 0.50, 0.62), screen=(0.27, 0.31, 0.33)))
 # the clock, full frame: always the same size in the same place, so that another clock can take over in the cut
 CX, CZ, CK = hs.CLOCK["x"], hs.CLOCK["z"], hs.CLOCK["size"] / 0.40
 CLOSE = dict(loc=(CX + 0.266 * CK, hs.YK - 1.922 * CK, CZ - 0.247 * CK), aim=(CX, hs.YK, CZ), lens=85, focus="clock", fstop=4.0, before=hands, gains=QUIET)

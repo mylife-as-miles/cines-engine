@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # The opening, the title card on its own, and any finished clip on its own: 1920x1080, each with a copy for the phone (720p, AAC). One command, as often as you like.
 #     edit/opening.sh                    0:00 to the end of the title
+#     edit/opening.sh now                the opening with whatever is there today, stand-ins too, with the narrator at 0.06: out/film/opening_now.mp4. Only to
+#                                        find faults early, never to send on
 #     edit/opening.sh title              the title card (0.07a) with its music, from just before the last word of 0.06 if that shot is final, and one still
 #     edit/opening.sh single 4.20a       one clip (4.20a the candle, 3.08c the car window, or any other), whole, with one unbroken stretch of Maria's tune and the room from there,
 #                                        without narrator and effects, and one still
@@ -17,14 +19,17 @@ case "${1:-}" in title|single) first=1;; *) first=2;; esac                     #
 # One at a time: every step takes the lock that single.py takes too, and only when it has its turn on the machine.
 locked="flock $PWD/out/score/stems_single.lock"
 run() { if [ -n "${HEAVY:-}" ]; then HEAVY_PRIO=${HEAVY_PRIO:-$first} HEAVY_NAME=edit GFX_BUDGET=${GFX_BUDGET:-420} "$HEAVY" "$@"; else "$@"; fi; }
-film() { local e; while :; do run $locked $PY edit/film.py --final --phone "$@"; e=$?; [ $e = 3 ] || return $e; done; }       # 3: it gave the machine back and goes on in its next turn
+final=--final
+film() { local e; while :; do run $locked $PY edit/film.py $final --phone "$@"; e=$?; [ $e = 3 ] || return $e; done; }       # 3: it gave the machine back and goes on in its next turn
 if [ "${1:-}" = single ]; then
   run $PY edit/single.py "${@:2}"
+elif [ "${1:-}" = now ]; then
+  final=; film --from 0.01 --to 0.07 --out "$O/opening_now.mp4" && run $locked $PY edit/check.py "$O/opening_now.mp4" --from 0.01 --to 0.07
 elif [ "${1:-}" = title ]; then
   python3 edit/cut.py --quiet
   lead=$(python3 -c 'import json; r = {x["id"]: x for x in json.load(open("edit/cut.json"))["rows"]}; print(round(r["0.07"]["t"] - r["0.06"]["said"] + .5, 2))')      # the last word is the last half second of the line
-  film --from 0.07 --to 0.07 --without 0.06 --lead-in "${lead:-1}" --out "$O/title.mp4" || exit
-  end=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$O/title.mp4"); ffmpeg -loglevel error -y -ss "$(python3 -c "print($end - ${TITLE_BACK:-2.5})")" -i "$O/title.mp4" -frames:v 1 "$O/title.png"; 
+  film --from 0.07 --to 0.07 --without 0.06 --lead-in "${lead:-1}" --soft-end 1.3 --out "$O/title.mp4" || exit
+  end=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$O/title.mp4"); ffmpeg -loglevel error -y -ss "$(python3 -c "print($end - ${TITLE_BACK:-0.6})")" -i "$O/title.mp4" -frames:v 1 "$O/title.png"; 
   mkdir -p out/send; cp "$O/title.mp4" "out/send/The title.mp4"; cp "$O/title_phone.mp4" "out/send/The title - phone.mp4"; cp "$O/title.png" "out/send/The title.png"; ls -la out/send/The\ title*
 else
   film --from 0.01 --to 0.07 --without 0.06 --out "$O/opening.mp4" || exit

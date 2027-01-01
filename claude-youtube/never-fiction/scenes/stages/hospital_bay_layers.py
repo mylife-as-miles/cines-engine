@@ -98,6 +98,7 @@ def _array(path, res):
 
 
 LIVE = None                                                                         # a function that renders in the place of renderer(), when all is set
+LIMIT = {}                                                                          # group: no thing in this lamp gets brighter than this
 LAST = {}                                                                           # depth of the last render, metres from the camera's plane
 
 
@@ -201,6 +202,11 @@ def write_camera(path, **more):
         json.dump(dict(lens=cam.data.lens, fstop=round(dof.aperture_fstop, 3) if dof.use_dof else 64.0, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd], **more), f)
 
 
+def calm(v, top):
+    """A small lamp a centimetre from the skin would burn a white hole: nothing it lights is brighter than the glass it stands for."""
+    return (v / (1 + v @ np.array([0.2126, 0.7152, 0.0722], v.dtype) / top)[..., None]).astype(v.dtype)
+
+
 def render_layers(samples, res, skip=(), **kw):
     """{group: (h, w, 3) scene linear}, each group denoised with the shared albedo and normal passes. skip: groups dark in this picture."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
@@ -256,6 +262,9 @@ def render_layers(samples, res, skip=(), **kw):
         sc.compositing_node_group = before
         bpy.data.node_groups.remove(tree)
         shutil.rmtree(tmp, ignore_errors=True)
+    for n, top in LIMIT.items():
+        if n in layers:
+            layers[n] = calm(layers[n], top)
     return layers
 
 

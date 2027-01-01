@@ -344,7 +344,7 @@ def programme(name, t, seed, args):
         g = np.interp(u, (-0.02, 0.0, 0.06, 0.08, 0.13, 0.15, 0.24, 0.27, 0.36, 0.39, 0.55, 1.5), (1.0, 0.30, 0.22, 0.85, 0.78, 0.16, 0.10, 0.62, 0.70, 0.88, 0.92, 1.0))
         phone = (1 + 0.07 * np.sin(1.7 * t + 0.6) + 0.04 * np.sin(4.3 * t)) * np.interp(t, (0, 1.55, 1.65, 4.0, 4.1, 9), (0.92, 0.92, 1.12, 1.12, 0.96, 0.96))     # he moves something on with his thumb, twice
         lamp = 1 + 0.012 * np.sin(2 * np.pi * 5.1 * t) * np.sin(1.3 * t) - 0.06 * np.exp(-((t - 3.45) / 0.05) ** 2)       # an old tube, hardly seen
-        return [{"flicker": float(v), "phone": float(q), "screen": float(q), "fill": float(w)} for v, q, w in zip(g, phone, lamp)]
+        return [{"flicker": float(v), "phone": float(q), "screen": float(q), "fill": float(w), "side": float(w)} for v, q, w in zip(g, phone, lamp)]
     if name == "wake":
         K = wake(t, float(args.get("--over", t[-1])), args.get("--names", "t1,t2,t3,t4,t5,t6,t7,t8").split(","), found=float(args.get("--found", 1.0)))
         return [{q: float(K[q][i]) for q in K} for i in range(n)]

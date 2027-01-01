@@ -7,7 +7,7 @@ paper, words on a phone, paint, or letters that the street lamp lights. No label
 
 ## Finished clips
 
-    AGAIN=1 HEAVY_NAME=gfx bash gfx/finals.sh 0.02a 3.16a ...      # out/clips/<shot id>.mp4, through the queue, in turns of five minutes
+    AGAIN=1 HEAVY_NAME=gfx bash gfx/finals.sh 0.02a 3.16a ...      # out/clips/<shot id>.mp4, through the queue, in turns of twenty minutes
 
 1920x1080, 24 a second, no sound, as long as `edit/cut.json` says and one second more. They are graded and have their grain: **do not print them
 again.** The grain is the film's (`edit/grain.py`, independent from frame to frame, strongest in the middle tones). The film's glow (`edit/halo.py`) is

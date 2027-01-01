@@ -85,8 +85,6 @@ def her_kitchen(cam=None):
     """Her kitchen is clean: no dust, nothing forgotten. Only what hands have just put down, and the crumbs of a meal."""
     X, Z = 1.36, 0.742
     table = (-X, -0.80, Z - 0.06), (-0.70, 0.20, Z + 0.22)
-    a = Around("her_kitchen", *table)
-    t.hair_tie(a, "her hair tie", (-0.783, -0.285), Z)
     a = Around("her_kitchen", *table, while_("dusk"), only="dusk")
     a.bits("nut crumbs", 26, (-1.030, -0.205, Z), (0.040, 0.030), (0.0007, 0.0045), t.M("nut shell"), flat=0.35, step=0.006, long=1.8)
     a = Around("her_kitchen", *table, while_("night"), only="night -place")
@@ -96,10 +94,11 @@ def her_kitchen(cam=None):
     cloth = a.put(t.folded("tea towel", 0.215, 0.165, 4, 0.0019, "tea towel", 4, 1.3), (0.985, -0.395, z), rz=12, turn=5, reach=0.01, lean=4)
     if cloth:
         a.put(t.spoon("spoon by the towel"), (1.000, -0.385, z + 0.012), rz=58, turn=6, gap=None, lean=9, reach=0.01)
-    # the window sill: two pegs from the line above it, a leaf and a little earth by the pot
+    # the window sill, where she stands: two pegs from the line above it, the tie out of her hair, a leaf and a little earth by the pot
     a, z = Around("her_kitchen", (-0.42, 1.42, 1.02), (0.76, 1.64, 1.40)), 1.080
     a.put(t.peg("sill peg"), (0.040, 1.500, z), rz=24, turn=12, reach=0.012)
     a.put(t.peg("sill peg 2"), (0.105, 1.512, z), rz=-38, turn=12, reach=0.012)
+    t.hair_tie(a, "her hair tie", (0.215, 1.508), z, 0.022)
     a.bits("pot earth", 14, (-0.215, 1.480, z), (0.040, 0.016), (0.0006, 0.0026), t.M("earth"), keep=((-0.25, 1.515, 0.037),), step=0.006)
     t.leaf(a, "fallen leaf", (-0.165, 1.487), z, 0.026, 0.015, rz=35, curl=0.003, seed=4, m="herb leaf")
 
@@ -133,7 +132,7 @@ def lockers(cam=None):
     """A corridor swept once a week: grit and lint at the foot of the doors, a flake or two of cardboard, one leaf off a trolley's wheel."""
     a, z = Around("lockers", (-0.86, 0.9, -0.03), (0.86, 7.6, 0.16), real), 0.0
     for k, (side, y, n) in enumerate(((1, 3.05, 70), (1, 3.80, 110), (1, 4.62, 120), (1, 5.60, 90), (-1, 2.60, 80), (-1, 4.10, 80), (-1, 5.70, 60), (1, 6.90, 50))):
-        a.bits(f"corridor grit {k + 1}", n, (side * 0.755, y, z), (0.028, 0.330), (0.0008, 0.0062), t.M("grit"), step=0.005, fall=0.8)
+        a.bits(f"corridor grit {k + 1}", n, (side * 0.755, y, z), (0.028, 0.330), (0.0008, 0.0062), t.M("grit"), step=0.005, fall=0.8, inside=lambda x, y: abs(x) < 0.764)
     a.bits("corridor grit", 130, (0.10, 3.60, z), (0.34, 1.30), (0.0008, 0.0045), t.M("grit"), step=0.005, fall=0.8)
     a.bits("card flakes", 16, (0.52, 4.25, z), (0.16, 0.42), (0.003, 0.013), t.M("card crumb"), flat=0.12, long=1.8, step=0.005)
     for k, (x, y) in enumerate(((0.772, 3.58), (0.770, 4.87), (0.774, 4.96), (-0.772, 3.45), (-0.770, 4.84), (0.772, 6.10))):
@@ -147,7 +146,7 @@ def teaching_lab(cam=None):
     a = Around("teaching_lab", (-0.47, 0.18, 0.84), (0.47, 3.60, 1.10), real)
     a.put(t.folded("lens cloth", 0.120, 0.095, 4, 0.0011, "lens cloth", 2), (0.235, 0.905, Z), rz=24, turn=6, reach=0.01, lean=4)
     a.put(t.pencil("bench pencil", 0.137, "pencil green"), (0.250, 0.690, Z), rz=68, turn=8, reach=0.015)
-    a.put(t.tissue_box("lens tissues", 0.118, 0.072, 0.048), (0.285, 1.615, Z), rz=82, turn=5, reach=0.012)
+    a.put(t.tissue_box("lens tissues", 0.118, 0.072, 0.048), (0.310, 1.610, Z), rz=82, turn=5, reach=0.012)
     a.put(t.eraser("bench eraser"), (0.330, 1.765, Z), rz=30, turn=20, reach=0.01)
     a.bits("bench eraser crumbs", 24, (0.285, 1.755, Z), (0.045, 0.028), (0.0006, 0.0026), t.M("graphite"), long=2.6, step=0.005)
     a.put(t.paper_clip("bench clip"), (0.345, 2.160, Z), reach=0.012)

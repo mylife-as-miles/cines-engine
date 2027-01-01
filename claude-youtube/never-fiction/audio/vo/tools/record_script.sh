@@ -28,6 +28,6 @@ quiet() { "$@" 2> >(grep -v -i -E "warning|warn\(|huggingface|unauthenticated|it
 t() { echo "   ($((SECONDS / 60)) min $((SECONDS % 60)) s so far)"; }
 echo "== record"; quiet "$V" $T/vo_kokoro.py --out "$D" "${rec[@]}" --join "$name"
 case " ${rec[*]} " in *" --dry "*) exit;; esac; t
-echo "== a copy to listen to"; quiet "$V" $T/listen_copy.py "$D/$name.wav" "$(dirname "$D")/$name" --title "False Floor narration"; t
+echo "== a copy to listen to"; quiet "$V" $T/listen_copy.py "$D/$name.wav" "$(dirname "$D")/$name" --title "The Murder That Was Never Fiction"; t
 echo "== by sound: names, swallowed words"; quiet "$V" $T/ear_check.py "$D" "${rows[@]}"; t
 echo "== by word: words, clicks, pauses, pace"; quiet "$C" $T/asr_check.py "$D" "${rows[@]}"; t
