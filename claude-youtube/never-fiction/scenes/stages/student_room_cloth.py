@@ -254,6 +254,28 @@ def cut(outline, sewn, cell, seed=0):
     return V, F, V[:, :2].copy(), nv
 
 
+def _jacket(seed, cell):
+    """A plain zipped work jacket on a hook: cut with its arms down, hung by the loop inside its collar, its shoulders falling in, its back
+    against the wall. x across, y 0 the wall (the room is at -y), z up; the hook is at the origin."""
+    N = Noise(seed)
+    R = [(0.074, 0.032), (0.088, -0.012), (0.222, -0.070), (0.298, -0.200), (0.336, -0.430), (0.344, -0.640), (0.256, -0.648), (0.240, -0.440), (0.221, -0.240), (0.204, -0.450), (0.214, -0.730)]
+    ol = (R + [(-x, y) for x, y in reversed(R)])[::-1]
+    V, F, uv, n = cut(ol, lambda x, y: not ((y > 0.025 and abs(x) < 0.073) or (y < -0.632 and abs(x) > 0.258) or (y < -0.722 and abs(x) < 0.211)), cell, seed)
+    x, z, t = V[:, 0], V[:, 1], V[:, 2]
+    w = 0.006 * np.stack([N.fbm(x * 6, z * 6), 2.0 * N.fbm(x * 5 + 5, z * 3), N.fbm(x * 6, z * 6 + 9)], 1)
+    P = np.stack([x, -0.060 - 1.6 * t, z - 0.018], 1) + w
+    loop = {int(i): 1.0 for i in np.nonzero((np.abs(x) < 0.024) & (z > 0.008) & (t < 0.0))[0]}
+    wall = ([(-0.8, 0.0, -1.2), (0.8, 0.0, -1.2), (0.8, 0.0, 0.5), (-0.8, 0.0, 0.5)], [(0, 1, 2, 3)])
+    rest = np.stack([x, -1.2 * t, z], 1)
+    V1 = simulate(P, F, frames=110, pins=loop, rest=rest, colliders=[wall], mass=0.10, tension=45.0, shear=14.0, bend=1.1, damping=7.0, bend_damp=0.8, air=2.2, quality=10, dist=0.005, self_dist=0.0042,
+                  friction=8.0, self_friction=8.0)
+    return dict(V=V1.astype(np.float32), F=F.astype(np.int32), uv=uv.astype(np.float32))
+
+
+def jacket(seed=4, cell=0.0135):
+    return cache(STAGE, "jacket", _jacket, seed, cell)
+
+
 def chair_solids():
     """What the clothes fall over: the seat, the back and a strip of floor, as closed boxes with a little roundness."""
     V, F = slab(0.42, 0.042, 0.34, 0.019, 6, 0.019)                                        # the back's top edge, round

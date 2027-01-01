@@ -133,8 +133,9 @@ def plastic(name, rgb, rough=0.35, dirt=0.6, orange=0.0):
 
 
 def wet_pane():
-    """The window of a warm kitchen on a mild wet night: clear above, the lower third under soft mist that blurs the road and its lamps, beads
-    and runs of water in it that turn the street upside down (the picture `wet_glass`, painted in this lane)."""
+    """The window of a warm kitchen on a mild wet night: dark, under an even soft mist that is a little thicker towards the foot, with beads and runs
+    of water in it (the picture `wet_glass`, painted in this lane). To the eye, and in the telephone's glass, the mist has the blue of the street as
+    its own quiet glow, so it can never burn out; what the pane does to the light of the room, and how it looks from the road, is the older mist."""
     m = bpy.data.materials.new("kitchen pane")
     m.use_nodes = True
     nt = m.node_tree
@@ -142,6 +143,7 @@ def wet_pane():
     N = lambda s: k.node(nt, s)
     pic, _ = k.image(nt, "wet_glass", k.uvs(nt), data=True, extend="EXTEND")
     mist, high, on = k.xyz(nt, pic)
+    low = k.ramp(nt, k.xyz(nt, k.uvs(nt))[1], 0.300, 0.090, 0.0, 0.92, soft=True)
 
     def mixed(f, a, b):
         s = N("ShaderNodeMixShader")
@@ -156,9 +158,9 @@ def wet_pane():
     nt.links.new(k.bump(nt, None, k.nz(nt, k.obj(nt), 3.0, 2), 0.2, 0.002), gl.inputs["Normal"])
     clear = mixed(k.mul(nt, fr.outputs[0], 1.5), tr, gl)           # two sheets of glass: each light stands in them twice
     fog, white, back = N("ShaderNodeBsdfRefraction"), N("ShaderNodeBsdfTranslucent"), N("ShaderNodeBsdfDiffuse")
-    fog.inputs["Color"].default_value = (0.90, 0.93, 0.95, 1)
+    fog.inputs["Color"].default_value = (0.64, 0.67, 0.70, 1)
     fog.inputs["Roughness"].default_value, fog.inputs["IOR"].default_value = 0.56, 1.45
-    white.inputs[0].default_value = back.inputs[0].default_value = (0.66, 0.72, 0.78, 1)
+    white.inputs[0].default_value = back.inputs[0].default_value = (0.36, 0.40, 0.45, 1)          # nothing cold is brighter than the cloth on the table
     misty = mixed(0.30, fog, mixed(0.45, white, back))
     lens, shine, f2 = N("ShaderNodeBsdfRefraction"), N("ShaderNodeBsdfGlossy"), N("ShaderNodeFresnel")
     nm = k.bump(nt, None, high, 1.0, 0.0030)
@@ -168,7 +170,15 @@ def wet_pane():
     for q in (lens, shine, f2):
         nt.links.new(nm, q.inputs["Normal"])
     water = mixed(k.mul(nt, f2.outputs[0], 1.3), lens, shine)
-    last = mixed(on, mixed(k.mul(nt, mist, 0.86), clear, misty), water)
+    old = mixed(on, mixed(k.mul(nt, low, 0.86), clear, misty), water)
+    glow, bead = N("ShaderNodeEmission"), N("ShaderNodeEmission")
+    k.put(nt, k.mix(nt, k.ramp(nt, mist, 0.35, 1.0), (0.016, 0.036, 0.092), (0.040, 0.084, 0.190)), glow.inputs["Color"])
+    k.put(nt, k.mix(nt, k.ramp(nt, k.xyz(nt, nm)[2], -0.05, -0.65), (0.008, 0.018, 0.046), (0.105, 0.190, 0.360)), bead.inputs["Color"])      # a drop turns the street over: its foot is bright
+    shown = mixed(on, mixed(k.ramp(nt, mist, 0.0, 1.0, 0.0, 0.84), clear, glow), mixed(k.mul(nt, f2.outputs[0], 1.3), bead, shine))
+    way, geo = N("ShaderNodeLightPath"), N("ShaderNodeNewGeometry")
+    eye = k.math_(nt, "MAXIMUM", way.outputs["Is Camera Ray"], k.math_(nt, "MAXIMUM", way.outputs["Is Glossy Ray"], way.outputs["Is Transmission Ray"]))
+    last = mixed(k.mul(nt, eye, k.sub(nt, 1.0, geo.outputs["Backfacing"])), old, shown)
+    m.cycles.emission_sampling = "NONE"
     nt.links.new(last.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
@@ -463,7 +473,31 @@ def street():
     m.cycles.emission_sampling = "NONE"
     o = k.mesh("night_back", [(-40, 30, -2), (40, 30, -2), (40, 30, 26), (-40, 30, 26)], np.array([[3, 2, 1, 0]]), m, False)
     o.visible_diffuse = o.visible_shadow = False
+    far_lights()
     return li
+
+
+def far_lights():
+    """Two lights over the road, each in the soft ring that wet air and a misted pane put round it: a street lamp and one small window somebody has lit. Only for the eye: they give no light here."""
+    for n, at, r, soft, rgb, much in (("far_light_1", (5.70, 13.6, 3.85), 1.50, 0.30, (0.62, 0.74, 0.80), 1.9), ("far_light_2", (7.20, 13.6, 3.30), 1.10, 0.20, (1.0, 0.56, 0.22), 0.55)):
+        m = bpy.data.materials.new(n)
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.remove(nt.nodes["Principled BSDF"])
+        u, v, _ = k.xyz(nt, k.uvs(nt))
+        q = k.add(nt, k.math_(nt, "POWER", k.math_(nt, "ABSOLUTE", k.sub(nt, u, 0.5)), 2.0), k.math_(nt, "POWER", k.math_(nt, "ABSOLUTE", k.sub(nt, v, 0.5)), 2.0))
+        core = k.math_(nt, "EXPONENT", k.mul(nt, q, -((2 * r / soft) ** 2)))
+        ring = k.mul(nt, k.ramp(nt, k.math_(nt, "SQRT", q), 0.5, 0.0, soft=True), 0.10)
+        e, tr, both = k.node(nt, "ShaderNodeEmission"), k.node(nt, "ShaderNodeBsdfTransparent"), k.node(nt, "ShaderNodeAddShader")
+        e.inputs["Color"].default_value = (*rgb, 1)
+        k.put(nt, k.mul(nt, k.add(nt, core, ring), much), e.inputs["Strength"])
+        nt.links.new(e.outputs[0], both.inputs[0])
+        nt.links.new(tr.outputs[0], both.inputs[1])
+        nt.links.new(both.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+        m.cycles.emission_sampling = "NONE"
+        o = k.mesh(n, [(-r, 0, -r), (r, 0, -r), (r, 0, r), (-r, 0, r)], np.array([[0, 1, 2, 3]]), m, False, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
+        o.location = at
+        o.visible_diffuse = o.visible_shadow = o.visible_volume_scatter = False
 
 
 def facade():

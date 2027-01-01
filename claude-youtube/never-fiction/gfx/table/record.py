@@ -45,7 +45,7 @@ def lamp(at, to, deg, watts, t=0.0, radius=.028, blend=1.0): return dict(at=at, 
 
 # ---------------------------------------------------------------- what lies on the table
 PAPER = dict(kind=1, rough=.84, alpha=1)
-WHITE, BRASS = dict(kind=3, base=(.78, .765, .72), rough=.16, spec=.05), dict(kind=3, base=(1.0, .56, .095), metal=.35, rough=.24, spec=.05)
+WHITE, BRASS = dict(kind=3, base=(.70, .69, .65), rough=.58, spec=.03), dict(kind=3, base=(.86, .44, .065), rough=.55, spec=.035)   # matt heads
 STEEL = dict(kind=3, base=(.56, .555, .54), metal=1.0, rough=.27)
 COTTON, SILK = dict(kind=7, base=(.66, .635, .57), metal=1.5, rough=.8, spec=.02), dict(kind=7, base=(.86, .42, .060), metal=1.3, rough=.55, spec=.04)
 
@@ -70,16 +70,24 @@ def stick(at, mat, tilt=(0, 0), up=0.0):
     M = put(*at, 0, up, tilt); return [dict(mesh="pin_head", M=M, mat=mat), dict(mesh="pin_stem", M=M, mat=STEEL)]
 
 
+def drive(at, mat, tilt, t, t0, high=150.0, fall=.25):
+    """The same pin going in: it comes straight down, stands at t0 and trembles out."""
+    a = t - t0
+    if a < -fall: return []
+    q = .5 * math.exp(-11 * max(a, 0)) * math.sin(2 * math.pi * 9 * max(a, 0)) * 9; return stick(at, mat, (tilt[0] + q, tilt[1] - .6 * q), high * (1 - (1 + a / fall) ** 2) if a < 0 else 0.0)
+
+
 # ---------------------------------------------------------------- the record: pins and thread
 HIS = [("1022pm", (-112, 58), -2.2), ("1250am", (-66, 53.5), 1.6), ("105am", (-20, 57), -1.0), ("335am", (47, 52), 2.4, 11.5)]
-THEIRS = [("blank_a", (-98, -43), 1.8), ("blank_b", (-52, -49), -2.6), ("220am", (-6, -44), 1.1), ("240am", (40, -50), -1.7)]
+THEIRS = [("blank_a", (-98, -43), 1.8), ("blank_b", (-52, -49), -2.6), ("220am", (-6, -44), 1.1), ("blank_c", (40, -50), -1.7)]
 END = (82, 6)
 LEANS = [(-5, 4), (3, -6), (-4, -3), (5, 5), (2, -5), (-6, 2), (4, 4), (-3, -5), (-4, 6)]
 
 
 class Threads:
     """3.22 The whole record from above: his acts on white pins, the others' on gold ones under them. The threads are drawn in, one way
-    after another, and both end taut in 3.42. Two gold slips stay blank: nobody has published those times."""
+    after another, and both end taut in 3.42. Three gold slips stay blank: nobody has published
+    those times."""
     seconds = 5.2; mid = (.01, .005, 0.0); wide = 42.0; begin, step_ = (.30, 2.20), .46
     def quick(s, t): return t < s.begin[1] + 3 * s.step_ + 1.5
 
@@ -94,31 +102,32 @@ class Threads:
     def moving(s, t):
         e = s.engine; o = []
         for name, way, t0, mat, seed in (("thread_his", s.one, s.begin[0], COTTON, 5), ("thread_theirs", s.two, s.begin[1], SILK, 9)):
-            w = s.pull(t, t0); end = t0 + s.step_ * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); o.append(dict(mesh=name, M=np.eye(4), mat=mat))
+            w = s.pull(t, t0); end = t0 + s.step_ * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i, fv, fi = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); fv[:, 2] += (.0011 if mat is SILK else 0); e.put(name + "_fuzz", fv, fi); o += [dict(mesh=name, M=np.eye(4), mat=mat), dict(mesh=name + "_fuzz", M=np.eye(4), mat=dict(kind=3, base=mat["base"], rough=.8, size=(1, 1)), noshadow=True)]
         return o
 
     def camera(s, t): u = t / s.seconds; eye, at = orbit((9 - 2.5 * u, 2, 0), .404 * (1 + .10 * ease(-.8, s.seconds + .8, t)), 66, -4.5 + 3.2 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
-    def light(s, t): return dict(lamp=lamp((.050, .112, .400), (.012, .003, 0), 60, 20.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+    def light(s, t): return dict(lamp=lamp((.030, .085, .470), (.012, .003, 0), 52, 27.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
 class GoldRow(Threads):
     """3.22b Close along the gold row, from its near end. The lamp's head turns from pin to pin, one for each of the four as they are named
-    (cue `on`), and the eye goes with it; on "none of them left it till morning" (cue `all`) the light opens and holds all four."""
-    seconds = 5.2; mid = (-.02, -.03, 0.0); wide = 34.0; quick = None; step = 2; n = 24; level = 6.0; slide = .36
+    (cue `on`), and the eye goes with it; on "none of them waited till morning" (cue `all`) the light opens, runs on along both threads and
+    comes to rest where they meet, on 3.42."""
+    seconds = 5.2; mid = (.01, -.005, 0.0); wide = 42.0; quick = None; step = 2; n = 24; level = 3.0; slide = .34; run = 1.55
 
     def __init__(s, e): Threads.__init__(s, e); s.still = s.still + Threads.moving(s, 99.0)
     def moving(s, t): return []
 
     def spot(s, t):
         """Where the lamp looks (mm), and how far it has opened."""
-        k = sum(ease(q - s.slide, q, t) for q in s.cue["on"][1:]); P = np.array([q[1] for q in THEIRS], float); i = min(int(k), 2); return P[i] + (P[i + 1] - P[i]) * (k - i) + (0, -6), ease(s.cue["all"] - .2, s.cue["all"] + 1.0, t)
+        k = sum(ease(q - s.slide, q, t) for q in s.cue["on"][1:]); P = np.array([q[1] for q in THEIRS], float); i = min(int(k), 2); return P[i] + (P[i + 1] - P[i]) * (k - i) + (0, -6), ease(s.cue["all"] - .15, s.cue["all"] + s.run, t)
 
     def camera(s, t):
-        u = t / s.seconds; p, o = s.spot(t); eye, at = orbit((-39 + 11 * u, -47, 3), .248, 29, -40 + 3.2 * u); f = lambda q: reach(eye, at, (*q, 7)); return dict(eye=eye, at=at, mm=50, fstop=7.1 + 6 * o, focus=f(p) * (1 - o) + f((-30, -46)) * o)
+        u = t / s.seconds; p, o = s.spot(t); a = np.array((-39 + 11 * u, -47, 3)); a = a + (np.array((74, 1, 3)) - a) * o; eye, at = orbit(a, .248 + .064 * o, 29 + 21 * o, -40 + 3.2 * u + 22 * o); f = lambda q: reach(eye, at, (*q, 5)); return dict(eye=eye, at=at, mm=50, fstop=7.1 + 4 * o, focus=f(p) * (1 - o) + f((84, 4)) * o)
 
     def light(s, t):
-        p, o = s.spot(t); p = p * (1 - o) + np.array((-26, -50)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t)
-        return dict(lamp=lamp((-.060, .070, .330), (p[0] * MM, p[1] * MM, 0), 18.5 + 22.5 * o, 16.5 * a, t), room=tuple(7.0 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
+        p, o = s.spot(t); p = p * (1 - o) + np.array((88, 4)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t); w = math.sin(math.pi * o)
+        return dict(lamp=lamp((-.030 + .050 * o, .050, .400), (p[0] * MM, p[1] * MM, 0), 19.5 + 8.5 * o + 5.0 * w, (26.0 + 6 * o) * a, t), room=tuple(9.5 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- phones
@@ -169,12 +178,18 @@ class Message:
         s.picture(t); M = root; x, y = M[:3, 0] * K.SCREEN[0] * MM, M[:3, 1] * K.SCREEN[1] * MM; return dict(at=(M @ np.array([0, 0, 7.8 * MM, 1]))[:3], x=x, y=y, normal=M[:3, 2], rgb=s.mean * bright * s.on(t))
 
 
+def cloth(e, at, rot, size=(150, 130)):
+    """A corner of the green cloth on the oak: a loose piece, as thick as felt is."""
+    if "cloth" not in e.mesh: a, b = K.slab(*size, 1.3); e.put("cloth", *a); e.put("cloth_edge", *b)
+    M = put(*at, rot); return [dict(mesh="cloth", M=M, mat=dict(kind=6, tex="felt", tex2="felt_n", size=(size[0] / 64, size[1] / 64)), map=.36), dict(mesh="cloth_edge", M=M, mat=dict(kind=3, base=(.0075, .0185, .0130), rough=.95, spec=.01), map=.6)]
+
+
 class OwnerPhone:
     """0.02, 2.22 The owner's phone, face up on the dark oak: it lights, and his own words come up as they are read."""
-    what = ("keys", ["I already have", "the keys and", "won\u2019t be needing", "checking,", "thank you"], "3.35am"); seconds = 4.1; hours = 3 + 35 / 60; mid = (.0, .0, 0.0); level = 7.8
+    what = ("keys", ["I already have", "the keys and", "won\u2019t be needing", "checking,", "thank you"], ""); seconds = 4.1; mid = (.0, .0, 0.0); level = 7.8
 
     def __init__(s, e):
-        n, lines, tm = s.what; s.root = put(26, -18, -7.0); s.m = Message(e, s.cue, lines, tm, *((6.2, 8.5, 32.0) if n == "keys" else (8.0, 10.2, 40.0))); s.still = phone(e, s.root, s.m.mat()) + watch(e, s.hours, put(-66, -4, 26), 20.0) + [oak(e)]
+        n, lines, tm = s.what; s.root = put(26, -18, -7.0); s.m = Message(e, s.cue, lines, tm, *((6.2, 8.5, 28.0) if n == "keys" else (8.0, 10.2, 40.0))); s.still = phone(e, s.root, s.m.mat()) + cloth(e, (-122, 62), 17.0) + [oak(e)]
         for it in s.still:
             if "phone_screen" in it["mesh"]: it["live"] = s.m.live
 
@@ -182,7 +197,7 @@ class OwnerPhone:
     def light(s, t): return dict(lamp=lamp((-.215, .120, .340), (-.075, .020, 0), 46, 11.0, t), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010))
 
 
-class OwnerPhoneDays(OwnerPhone): what = ("days", ["at least", "2 or 3 days"], "1.05am"); seconds = 6.7; hours = 1 + 5 / 60
+class OwnerPhoneDays(OwnerPhone): what = ("days", ["at least", "2 or 3 days"], "1.05am"); seconds = 6.7      # the record gives this hour for this very message
 
 
 # ---------------------------------------------------------------- one sentence of the judge's, alone on a plain sheet
@@ -198,7 +213,7 @@ def papers(e, *seeds, size=(210, 297), curl=(.9, .7)):
 
 def words(name, at, size, k=.97):
     """An ink picture laid on a sheet: its middle at `at` (mm from the sheet's middle)."""
-    w, h = K.inksize(name); W, H = size; return dict(ink="ink_" + name, inkbox=((at[0] - w / 2 + W / 2) / W, (at[1] - h / 2 + H / 2) / H, W / w, H / h))
+    w, h = K.inksize(name); W, H = size; return dict(press=.9 if name == "pages" else 0.0, ink="ink_" + name, inkbox=((at[0] - w / 2 + W / 2) / W, (at[1] - h / 2 + H / 2) / H, W / w, H / h))
 
 
 class Sheet:
@@ -214,20 +229,28 @@ class Sheet:
 
 
 class SheetProtect(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = "protect", 6.9, 4.0, -8.0, .262, (.9, 4.4), -70, 12
-class SheetHomicide(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = "homicide", 5.9, -2.0, 4.0, .280, (.5, 3.2), -60, 26
+class SheetHomicide(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = "homicide", 5.9, -2.0, 4.0, .280, (1.35, 3.7), -60, 26
 
 
 # ---------------------------------------------------------------- calendar, watch
 class Calendar:
-    """2.12 A paper calendar. The lamp moves to the 20th."""
+    """2.12 A paper calendar. Day after day is struck off in pencil, and the lamp goes along, until only the 20th is left in its light."""
     seconds = 5.0; mid = (.0, .0, 0.0)
 
     def __init__(s, e):
         papers(e, 41, size=K.CAL["size"], curl=(.8, 1.1)); x, y = K.day(20); s.rot = -5.0; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.at = lambda n: (c[0] + K.day(n)[0] * math.cos(r) - K.day(n)[1] * math.sin(r), c[1] + K.day(n)[0] * math.sin(r) + K.day(n)[1] * math.cos(r))
-        s.still = [paper(c, s.rot, 41, K.CAL["size"], "calendar", .7), paper((c[0] + .5, c[1] - .8), s.rot - .15, 41, K.CAL["size"], up=.35), paper((c[0] - .4, c[1] - 1.5), s.rot + .15, 41, K.CAL["size"]), oak(e)]
+        s.still = [paper(c, s.rot, 41, K.CAL["size"], "calendar", .7, ink="none", inkbox=(0, 0, 1, 1)), paper((c[0] + .5, c[1] - .8), s.rot - .15, 41, K.CAL["size"], up=.35), paper((c[0] - .4, c[1] - 1.5), s.rot + .15, 41, K.CAL["size"]), oak(e)]; s.still[0]["live"] = s.pencil; s.now = None; w, f, r_ = s.cue["weeks"], s.cue["each"], np.random.default_rng(3); s.when = [w[k // 7] + f * (k % 7) + r_.uniform(-.03, .03) for k in range(19)]
+
+    def quick(s, t): return s.when[0] - .1 < t < s.when[-1] + .3
+    def pencil(s, t):
+        d = tuple(round(float(np.clip((t - a) / .13, 0, 1)), 2) for a in s.when)
+        if d != s.now:
+            if s.now is not None: s.tx.release()
+            s.now = d; s.tx = s.engine.tex(K.strokes(12, d)[..., None])
+        return dict(ink=s.tx)
 
     def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((-11 + 8 * u, 6, 0), .338 - .020 * u, 54, 9 - 4 * u); return dict(eye=eye, at=at, mm=80, fstop=5.6, focus=reach(eye, at, (-2, 2, .8)))
-    def light(s, t): u = ease(.7, 4.1, t); a, b = np.array(s.at(8)), np.array(s.at(20)); p = a + (b - a) * u; return dict(lamp=lamp((.095, .150, .320), (p[0] * MM, p[1] * MM, 0), 24, 8.0, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
+    def light(s, t): u = ease(.5, s.when[-1] + .5, t); a, b = np.array(s.at(4)), np.array(s.at(20)); p = a + (b - a) * u; return dict(lamp=lamp((.095, .150, .320), (p[0] * MM, p[1] * MM, 0), 24 - 5.5 * ease(s.when[-1] + .1, s.when[-1] + 1.0, t), 8.0, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
 
 
 def watch(e, hours, root, second=0.0):
@@ -238,15 +261,20 @@ def watch(e, hours, root, second=0.0):
 
 # ---------------------------------------------------------------- gold pins close to
 class TwoPins:
-    """3.16 Two gold pins side by side: the blank slip, and 2.40am."""
-    seconds = 3.8; mid = (.0, .0, 0.0)
+    """3.16 Two gold pins go in side by side: on the blank slip, and on 2.40am. The gold thread runs on to each and tightens."""
+    seconds = 3.8; mid = (.0, .0, 0.0); n = 20; level = 3.0
+    def quick(s, t): return s.cue["pins"][0] - .3 < t < s.cue["pins"][1] + 1.9
 
     def __init__(s, e):
-        s.still = [tag("blank_b", (-26, 7), -2.6), tag("240am", (24, 4.5), 2.0)] + stick((-26, 7), BRASS, (4, 4)) + stick((24, 4.5), BRASS, (3, -5)) + baize(e)
-        v, i = K.thread([(-26, 7), (24, 4.5)], [1.0, 1.0, 1.0], 9, .17, .52, ((-150, 1), (88, 34))); v[:, 2] += .0011; e.put("thread_pair", v, i); s.still.append(dict(mesh="thread_pair", M=np.eye(4), mat=SILK))
+        s.still = [tag("blank_b", (-26, 7), -2.6), tag("240am", (24, 4.5), 2.0)] + baize(e)
+
+    def moving(s, t):
+        a, b = s.cue["pins"]; o = drive((-26, 7), BRASS, (4, 4), t, a) + drive((24, 4.5), BRASS, (3, -5), t, b); run = lambda q: ease(q + .12, q + .55, t); tight = lambda q: ease(q + .50, q + .92, t)
+        z = lambda q: .8 * math.exp(-max(t - q - .92, 0) * 5) * math.sin(6.283 * 11 * t) * (t > q + .92); upto = .02 + .53 * run(a) + .45 * run(b)
+        v, i, fv, fi = K.thread([(-26, 7), (24, 4.5)], [tight(a), tight(b)], 9, .15, .44, ((-120, 2), None), z(b) if t > b else z(a), held=(ease(a + .45, a + .7, t), ease(b + .45, b + .7, t)), upto=min(upto, 1.0)); v[:, 2] += .0006; fv[:, 2] += .0006; s.engine.put("thread_pair", v, i); s.engine.put("thread_fuzz", fv, fi); return o + [dict(mesh="thread_pair", M=np.eye(4), mat=SILK), dict(mesh="thread_fuzz", M=np.eye(4), mat=dict(kind=3, base=SILK["base"], rough=.8, size=(1, 1)), noshadow=True)]
 
     def camera(s, t): u = t / s.seconds; eye, at = orbit((-3.5 + 5 * u, 1, 3), .262, 47, -9 + 3.6 * u); return dict(eye=eye, at=at, mm=80, fstop=7.1, focus=reach(eye, at, (0, 0, 2)))
-    def light(s, t): return dict(lamp=lamp((.120, .125, .300), (.004, .002, 0), 36, 11.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+    def light(s, t): return dict(lamp=lamp((.085, .075, .370), (.004, .002, 0), 32, 13.5, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- three phones
@@ -284,13 +312,23 @@ class ThreePhones:
 
 # ---------------------------------------------------------------- the twelve pages
 class Twelve:
-    """4.00 Twelve pages, closed, squared up, the blank back page up. The chapter's name."""
-    seconds = 5.5; mid = (.0, .0, 0.0)
+    """4.00 Twelve pages: the last ones are laid on, one after another, and then they lie there closed, the blank back page up. The
+    chapter's name."""
+    seconds = 5.5; mid = (.0, .0, 0.0); n = 20; level = 1.5; LAID = (.0, .30, .62, 1.0); wide = 52.0
+    def quick(s, t): return t < s.LAID[-1] + .75
 
     def __init__(s, e):
-        papers(e, 51, curl=(.18, .14)); e.put("edge_12", *K.skirt(209.6, 296.6, 1.55)); r = np.random.default_rng(5); s.still = []
-        for k in range(12): top = k == 11; s.still.append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.13 * k, map_=.5 if top else 1.5, **(words("pages", (-8, -88), (210, 297)) if top else {})))
+        papers(e, 51, curl=(.18, .14)); e.put("edge_12", *K.skirt(209.6, 296.6, 1.05)); r = np.random.default_rng(5); s.still = []; s.last = []
+        for k in range(12): top = k == 11; (s.still if k < 8 else s.last).append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.13 * k, map_=.5 if k in (7, 11) else 1.5, **(words("pages", (-8, -88), (210, 297)) if top else {})))
         s.still += [dict(mesh="edge_12", M=put(10, 96, 9), mat=dict(kind=3, base=(.66, .64, .58), rough=.85), map=1.0), oak(e)]
+
+    def moving(s, t):
+        o = []
+        for k, (it, a) in enumerate(zip(s.last, s.LAID)):
+            p = (t - a) / .62
+            if p <= 0: continue
+            q = (1 - min(p, 1)) ** 2.2; w = (1 - min(p, 1)) ** 1.5; o.append(dict(it, M=T3(.300 * q, -.085 * q, .050 * w) @ it["M"] @ Rz((9 - 5 * (k % 2)) * q) @ Ry(-4.0 * w)))
+        return o
 
     def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8.5 - 1.5 * u, 1, 0), .436 - .026 * u, 33, -14.5 + 3.4 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))
     def light(s, t): return dict(lamp=lamp((-.160, -.215, .345), (.004, .004, 0), 46, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
@@ -304,26 +342,27 @@ CUST = (40.0, 40.0 * 1944 / 1674); EDGE = 3.2; WHITE_AT = 1.25            # the 
 def custody_print():
     """out/archive/photos/day_custody_wmp.jpg as a small print: under the lamp's full light it shows its own colours, nothing changed."""
     if not (K.P.TEX / "custody.npy").exists():
-        a = cv2.imread(str(K.P.ROOT / "out/archive/photos/day_custody_wmp.jpg")); a = cv2.resize(a, (1128, round(1128 * a.shape[0] / a.shape[1])), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255; L = F.untone(a, **LOOK) / 2.0 ** -1 / (WHITE_AT * 2); res = a.shape[1] / CUST[0]; e = round(EDGE * res); o = np.empty((a.shape[0] + 2 * e, a.shape[1] + 2 * e, 3), np.float32); o[:] = (.90, .885, .85); o[e:-e, e:-e] = np.where(L > .85, .85 + .15 * (1 - np.exp(-(L - .85) / .15)), L); np.save(K.P.TEX / "custody.npy", o.astype(np.float16)); print("custody print", o.shape, "brightest %.2f" % L.max())
+        a = cv2.imread(str(K.P.ROOT / "out/archive/photos/day_custody_wmp.jpg")); a = cv2.resize(a, (1128, round(1128 * a.shape[0] / a.shape[1])), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255; L = F.untone(a, **LOOK) / 2.0 ** -1 / (WHITE_AT * 2); res = a.shape[1] / CUST[0]; e = round(EDGE * res); o = np.empty((a.shape[0] + 2 * e, a.shape[1] + 2 * e, 3), np.float32); o[:] = (.74, .73, .70); o[e:-e, e:-e] = np.where(L > .85, .85 + .15 * (1 - np.exp(-(L - .85) / .15)), L); np.save(K.P.TEX / "custody.npy", o.astype(np.float16)); print("custody print", o.shape, "brightest %.2f" % L.max())
     return np.load(K.P.TEX / "custody.npy")
 
 
 class Custody:
-    """3.20 His police photograph as it is: a small print on paper under the row of his own times, at the edge of the light. The camera
-    slides past. Nothing lies on it, nothing is pinned to it, no thread crosses it."""
-    seconds = 1.9; mid = (.0, .0, 0.0); wide = 44.0
+    """3.20 His police photograph as it is: a small print on paper under the row of his own times, at the edge of the light. The slip of
+    his last booking is pushed in under the lamp, above it. Nothing lies on the photograph, nothing is pinned to it, no thread crosses it."""
+    seconds = 1.9; mid = (.0, .0, 0.0); wide = 44.0; step = 1; n = 20
 
     def __init__(s, e):
         size = (CUST[0] + 2 * EDGE, CUST[1] + 2 * EDGE)
         if "custody" not in e.tx: e.tx["custody"] = e.tex(custody_print())
         if "print_c" not in e.mesh: e.put("print_c", *K.leaf(*size, 77, (.5, .4), .12, step=1.5))
         papers(e, 61, size=(148, 105), curl=(.8, .6)); papers(e, 62, size=(105, 74), curl=(.7, .5)); row = [("1022pm", (-148, 40), -2.2), ("1250am", (-99, 36), 1.6), ("105am", (-50, 41), -1.0), ("335am", (1, 37), 2.0)]
-        s.still = [dict(mesh="print_c", M=put(56, -27, -6.5), mat=dict(kind=1, tex="custody", rough=.60, size=size), map=.3), paper((-92, -48), 8.0, 61, (148, 105)), paper((-158, -22), -17, 62, (105, 74), up=1.6, base=(.86, .66, .42))] + [tag(*q) for q in row] + baize(e)
-        for (n, q, _), l in zip(row, LEANS): s.still += stick(q, WHITE, l)
-        v, i = K.thread([q for _, q, _ in row] + [(120, 66)], [1.0] * 5, 5, .17, .55, ((-230, 44), None)); e.put("thread_row", v, i); s.still.append(dict(mesh="thread_row", M=np.eye(4), mat=COTTON))
+        s.still = [dict(mesh="print_c", M=put(56, -27, -6.5), mat=dict(kind=1, tex="custody", rough=.60, size=size), map=.3), paper((-150, -108), 8.0, 61, (148, 105)), paper((-176, -52), -17, 62, (105, 74), up=1.6, base=(.74, .58, .40))] + [tag(*q) for q in row[:3]] + baize(e); s.slip = tag(*row[3])
+        for (n, q, _), l in zip(row[:3], LEANS): s.still += stick(q, WHITE, l)
+        v, i, fv, fi = K.thread([q for _, q, _ in row[:3]] + [(140, 62)], [1.0] * 4, 5, .17, .44, ((-230, 44), None)); e.put("thread_row", v, i); e.put("thread_row_fuzz", fv, fi); s.still += [dict(mesh="thread_row", M=np.eye(4), mat=COTTON), dict(mesh="thread_row_fuzz", M=np.eye(4), mat=dict(kind=3, base=COTTON["base"], rough=.8, size=(1, 1)), noshadow=True)]
 
+    def moving(s, t): q = (1 - np.clip((t - s.cue["slip"]) / .95, 0, 1)) ** 3; return [dict(s.slip, M=T3(.150 * q, .008 * q, .0002) @ s.slip["M"] @ Rz(-13 * q))]
     def camera(s, t): u = t / s.seconds; eye, at = orbit((-9 + 17 * u, 2, 0), .385, 57, -5.5 + 1.5 * u); return dict(eye=eye, at=at, mm=55, fstop=8, focus=reach(eye, at, (30, 0, .5)))
-    def light(s, t): return dict(lamp=lamp((-.110, .120, .370), (-.062, .004, 0), 46, 12.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+    def light(s, t): return dict(lamp=lamp((-.010, .100, .440), (.004, .008, 0), 46, 23.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- the small screen that is turned away from us
@@ -395,21 +434,29 @@ def unit3(*v): v = np.array(v, float); return v / np.linalg.norm(v)
 
 
 class ThisFilm(Slips):
-    """4.15 One more phone lies on them, and on it is the first shot of this film."""
-    seconds = 3.4; level = 9.0; quick = None; n = 24; fall, sun = (-9.0, -5.0), (-5.0, -4.0); dark = 99.0; root = put(4, -4, 83.0, 2.2)
+    """4.15 The last slip comes down: it has this film's own title on it, and no gold. Then the phone beside it lights, and on it is the first
+    shot of this film."""
+    seconds = 3.4; level = 9.0; n = 24; own, lit = .10, 1.80; OWN = (2, -55, -1.6); fall, sun = (-9.0, -5.0), (-5.0, -4.0); dark = 99.0; root = put(4, -4, 83.0, 2.2)
 
     def more(s, e):
         ph = phone(e, s.root, dict(kind=5, tex="none", rough=.055, spec=.045)); s.film = first_shot(e)
+        if not (K.P.TEX / "slip_title.png").exists(): K.own_title()
+        e.put("slip_title", *K.leaf(116, 12, 991, (1.0, .3), .2)); x, y = ((s.at - np.array(s.OWN[:2])) @ np.array([[math.cos(math.radians(s.OWN[2])), -math.sin(math.radians(s.OWN[2]))], [math.sin(math.radians(s.OWN[2])), math.cos(math.radians(s.OWN[2]))]])).T; s.hers[(np.abs(x) < 73) & (np.abs(y) < 13)] = False      # none of the raised slips is under it: the gold ones stand elsewhere in this frame
         for it in ph:
-            if "phone_screen" in it["mesh"]: it["live"] = lambda t: dict(tex=s.film(t), glow=1.0 - ease(s.dark, s.dark + .16, t))
+            if "phone_screen" in it["mesh"]: it["live"] = lambda t: dict(tex=s.film(t - s.lit), glow=ease(s.lit, s.lit + .14, t) * (1.0 - ease(s.dark, s.dark + .16, t)))
         return ph
 
-    def camera(s, t, more=0.0): u = ease(-.6, LONG["this_film"] + .8, t) + more; eye, at = orbit((5, -2, 6), .342 - .027 * u, 50, -3.2 - 3.4 * u); return dict(eye=eye, at=at, mm=60, fstop=5.6, focus=reach(eye, at, (4, -4, 10)))
+    def quick(s, t): return s.own - .1 < t < s.own + 1.0 or s.lit - .1 < t
+    def moving(s, t):
+        p = np.clip((t - s.own) / .80, 0, 1); q = 1 - p; x, y, r = s.OWN; o = Slips.moving(s, t)
+        return o if t < s.own else o + [dict(mesh="slip_title", M=T3((x + 34 * q ** 1.5) * MM, (y - 40 * q ** 1.5) * MM, (1.1 + 190 * q ** 1.25) * MM) @ Rz(r - 34 * q) @ Rx(58 * q ** 1.3 * math.cos(3.2 * p)) @ Ry(-16 * q ** 1.2), mat=dict(kind=1, tex="slip_title", rough=.84, press=.8, size=(116, 12)))]
+
+    def camera(s, t, more=0.0): u = ease(-.6, LONG["this_film"] + .8, t) + more; eye, at = orbit((5, -13 + 6 * ease(1.3, 3.5, t) + 5 * ease(0, .75, more), 6), .342 - .027 * u, 50, -3.2 - 3.4 * u); return dict(eye=eye, at=at, mm=60, fstop=5.6, focus=reach(eye, at, (4, -4, 10)))
 
 
 class DarkGlass(ThisFilm):
     """4.16 The phone goes dark. In the black glass there is a gold window; the eye goes to it."""
-    seconds = 3.9; dark = .40; n = 48; step = 6
+    seconds = 3.9; dark = .40; n = 48; step = 6; own, lit, quick = -9.0, -4.0, None
     def camera(s, t): C = ThisFilm.camera(s, LONG["this_film"], .75 * (t / s.seconds)); f = ease(1.3, 3.4, t); return dict(C, focus=1 / ((1 - f) / C["focus"] + f / 1.9))
     def light(s, t): return dict(Slips.light(s, t), pic=(.17, 2.11, .44, .35))
 
@@ -450,6 +497,7 @@ SHOTS = {"threads": Threads, "gold_row": GoldRow, "owner_phone": OwnerPhone, "ow
 IDS = {"0.02a": "owner_phone", "2.06a": "sheet_decision", "2.12a": "calendar", "2.22a": "owner_phone_days", "3.08ba": "three_phones", "3.16a": "two_pins", "3.20a": "custody", "3.22a": "threads", "3.22b": "gold_row", "4.00a": "twelve",
        "4.06a": "sheet_protect", "4.07b": "sheet_homicide", "4.02a": "monitor", "4.03a": "monitor_voice", "4.14a": "slips", "4.15a": "this_film", "4.16a": "dark_glass", "4.18a": "page_six"}
 PLAN = {q["id"]: q["sec"] for q in json.loads((K.P.ROOT / "design/shotplan.json").read_text())["shots"]}
+if (K.P.ROOT / "edit/cut.json").exists(): PLAN.update({q["id"]: q["seconds"] for q in json.loads((K.P.ROOT / "edit/cut.json").read_text())["shots"] if q["id"] in PLAN})      # the cut knows the recorded voice
 LONG = {n: PLAN[i] for i, n in IDS.items() if i in PLAN}
 
 
@@ -469,23 +517,25 @@ class Between:
             s.keep[k] = s.q.engine.draw(s.q, s.t0 + k * s.step / F.FPS, s.n)
         return s.keep[k]
 
-    def seen(s, t):
-        C = s.q.camera(t); at, e = np.array(C["at"]), s.q.engine; z = getattr(s.q, "level", .4) * MM; P = np.array([(at[0] + x, at[1] + y, z, 1) for x, y in ((-.06, -.04), (.06, -.04), (.06, .04), (-.06, .04))]); q = P @ e.lens(C, 0, 1, still=True)[1].T
+    def seen(s, t, at):
+        """Where four places of the table are in the picture at t. They must be the same four for a frame and for both its neighbours, or what
+        the aim has moved in between goes missing and everything is seen twice."""
+        C = s.q.camera(t); e = s.q.engine; z = getattr(s.q, "level", .4) * MM; P = np.array([(at[0] + x, at[1] + y, z, 1) for x, y in ((-.06, -.04), (.06, -.04), (.06, .04), (-.06, .04))]); q = P @ e.lens(C, 0, 1, still=True)[1].T
         return np.stack([(q[:, 0] / q[:, 3] * .5 + .5) * s.w - .5, (.5 - q[:, 1] / q[:, 3] * .5) * s.h - .5], -1).astype(np.float32)
 
     def __call__(s, t, w, h, i):
         k, r = divmod(i, s.step); quick = getattr(s.q, "quick", None)
         if s.step == 1 or (quick and quick(t)): return s.q.engine.draw(s.q, t, s.n)
         if r == 0: return s.key(k)
-        o = 0; me = s.seen(t)
-        for j, a in ((k, 1 - r / s.step), (k + 1, r / s.step)): o = o + a * cv2.warpPerspective(s.key(j), cv2.getPerspectiveTransform(me, s.seen(s.t0 + j * s.step / F.FPS)), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        o = 0; at = np.array(s.q.camera(t)["at"]); me = s.seen(t, at)
+        for j, a in ((k, 1 - r / s.step), (k + 1, r / s.step)): o = o + a * cv2.warpPerspective(s.key(j), cv2.getPerspectiveTransform(me, s.seen(s.t0 + j * s.step / F.FPS, at)), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         return np.maximum(o, 0)
 
 
-def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, ev=-1.0, glow=.03, **LOOK), t1 - t0, path, (w, h), t0)
+def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, ev=-1.0, glow=.03, grain=.010, **LOOK), t1 - t0, path, (w, h), t0)
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, **LOOK)
+def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, grain=.010, **LOOK)
 
 
 def main(a):

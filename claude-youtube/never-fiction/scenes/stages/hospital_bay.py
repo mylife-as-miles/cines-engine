@@ -10,7 +10,8 @@ Places for people are empties: student_spot, phone_spot, nurse_spot, officer_a_s
 give a figure of the cast the empty's location and rotation as they are.
 A camera's own things: curtain (x of its free edge; hospital_bay_set.draw), show (rail_up, rail_down, monitor, figure), time, hide, shade.
 Light groups: bay (the lamp over the trolley), phone (on him), glow (the phone on the curtain), exam (an examination lamp pushed aside
-behind the curtain), flicker (the near, unsteady tube), tubes (the two beyond it), night (blue night lamps low in the walls), hall (a dimmed
+behind the curtain), tubes (the corridor's tubes), dim (those between, at a third), flicker (the unsteady one, 11 m away), exit (the green sign
+over the end doors), night (blue lamps low in the walls: off in all the film's pictures), hall (a dimmed
 panel over the chairs and a desk behind us), yard (the window at the far end). States written beside a final: _dip, _low (the tube).
 
     heavy <bpy python> -I scenes/shoot.py -- hospital_bay him,nurse out/stages/hospital_bay/prev.png --res 960x540 --spp 24
@@ -54,14 +55,14 @@ def hands(c):
 
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
-QUIET = dict(phone=0.0, glow=0.0)                                                   # the cameras from before he sat there
-HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down", "student"), gains=dict(exam=0.25, phone=1.0, glow=0.5))
+QUIET = dict(phone=0.0, glow=0.0, night=0.0)                                                   # the cameras from before he sat there
+HIM = dict(focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down", "student"), skip=("night",), gains=dict(exam=0.25, phone=1.0, glow=0.5, night=0.0))
 # the clock, full frame: always the same size in the same place, so that another clock can take over in the cut
 CX, CZ, CK = hs.CLOCK["x"], hs.CLOCK["z"], hs.CLOCK["size"] / 0.40
 CLOSE = dict(loc=(CX + 0.266 * CK, hs.YK - 1.922 * CK, CZ - 0.247 * CK), aim=(CX, hs.YK, CZ), lens=85, focus="clock", fstop=4.0, before=hands, gains=QUIET)
 CAMERAS = {
-    "him": dict(HIM, loc=(0.80, 0.15, 1.22), shift=(0.0, -0.062)),
-    "him_far": dict(HIM, loc=(1.78, -1.98, 1.22), aim=(-1.20, 6.0, 1.22), shift=(0.0, -0.050)),
+    "him": dict(HIM, loc=(0.55, 0.15, 1.22), aim=(0.55 - 2.773, 10.15, 1.22), lens=50, fstop=4.0, shift=(0.0, 0.021), curtain=-1.11, exposure=-2.3),     # curtain, bay, a strip of the corridor with its end
+    "him_far": dict(HIM, loc=(2.10, -1.98, 1.22), aim=(-0.98, 6.0, 1.22), lens=33, curtain=-1.08, shift=(0.0, -0.050)),
     "nurse": dict(HIM, loc=(0.95, -0.10, 1.34), aim=(-1.515, 6.0, 1.34), lens=35, shift=(0.0, -0.070), show=("rail_down", "student", "nurse")),
     "clock": dict(CLOSE, time=3.35),
     "clock_342": dict(CLOSE, time=3.42, second=12),

@@ -52,6 +52,7 @@ uniform vec3 S0, Sj, Gd, Gc, Fc, Fd; uniform vec2 A; uniform mat2 I; uniform vec
 uniform vec3 Dd, Dc; uniform mat4 Ds; uniform sampler2DShadow Dm, Dq;                                                  // room
 uniform vec3 Tc, Tj, Tn, Qa, Qx, Qy; uniform mat4 Ts; uniform sampler2DShadow Tm; uniform float Ta;                                // a lit screen: its light
 uniform vec3 wall, ground; uniform vec4 pic;                                                                           // what a mirror sees: the room above, the table; pic: the window as an object in a wall 1.7 m behind the table (its middle x and z, half width, half height, m)
+uniform float thru, press, leak;                                                                                        // paper: how much light comes through it, how deep its letters are pressed in; leak: what a moving sheet lets through to what lies below
 uniform sampler2D ink; uniform vec4 inkbox;                                                                            // words that lie on a thing's own picture, in its uv
 float pane(vec3 from, vec3 dir){ float k=dot(Fc-from,Fd)/dot(dir,Fd); if(k<0.) return 0.; vec3 c=from+dir*k; vec3 q=S0+(c-S0)*(-S0.z/(c.z-S0.z)); vec2 u=I*(q.xy-A); vec2 e=max(G.zw*.16,vec2(.004));
   vec2 i=smoothstep(-e,e,u)*(1.-smoothstep(1.-e,1.+e,u)); if(G.z<=0.) return i.x*i.y; vec2 f=abs(fract(u*G.xy+.5)-.5)/G.xy; vec2 m=vec2(u.x*G.x<.5||u.x*G.x>G.x-.5?1.:smoothstep(G.z-e.x,G.z+e.x,f.x), u.y*G.y<.5||u.y*G.y>G.y-.5?1.:smoothstep(G.w-e.y,G.w+e.y,f.y)); return i.x*i.y*m.x*m.y; }
@@ -75,6 +76,13 @@ void main(){
   #if INKED
   vec2 kk=(UV-inkbox.xy)*inkbox.zw; if(all(greaterThan(kk,vec2(0.)))&&all(lessThan(kk,vec2(1.)))) al*=1.-texture(ink,kk,-.5).r;
   #endif
+  if(press>0.){ vec3 q=L0-P; q-=g*dot(q,g); q=normalize(q); vec3 px=dFdx(P), py=dFdy(P); float aa=dot(px,px), bb=dot(px,py), cc=dot(py,py), x=dot(q,px), y=dot(q,py), dd=max(aa*cc-bb*bb,1e-20); vec2 s_=(x*cc-y*bb)/dd*dFdx(UV)+(y*aa-x*bb)/dd*dFdy(UV); s_*=.00015;      // a place .15 mm nearer to the lamp, in uv
+    #if INKED
+    n=normalize(n+q*press*(texture(ink,kk+s_*inkbox.zw,-.5).r-texture(ink,kk-s_*inkbox.zw,-.5).r));
+    #else
+    n=normalize(n-q*press*dot(texture(tex,UV+s_,-.6).rgb-texture(tex,UV-s_,-.6).rgb,vec3(.33)));
+    #endif
+  }
   float lu=dot(al,vec3(.33)); R=mix(.62,rough,smoothstep(.02,.4,lu)); F0=mix(.006,.030,smoothstep(.02,.4,lu)); vec2 b=texture(tooth,UV*size/11.).rg-.5; n=normalize(n+(T*b.x+B*b.y)*.34*step(.2,lu));
 #elif KIND==2
   vec4 t=texture(tex,UV,-.5); al=t.rgb*base; R=max(t.a,.50); vec3 q_=texture(tex2,UV,.9).rgb*2.-1.; n=normalize(T*q_.x+B*q_.y+n*max(q_.z,.75)); F0=.030;
@@ -89,7 +97,8 @@ void main(){
 #elif KIND==9
   vec4 t=texture(tex,UV*size,-.3); float tl=dot(t.rgb,vec3(.33)); al=base*(.55+.9*tl); { float h=tl*.0005; vec3 px=dFdx(P), py=dFdy(P), rx=cross(py,g), ry=cross(g,px); float dt=dot(px,rx); n=normalize(abs(dt)*g-sign(dt)*(dFdx(h)*rx+dFdy(h)*ry)); }
 #elif KIND==7
-  float sw=sin(6.2832*(UV.x/metal+UV.y*2.)); al*=.70+.42*(.5+.5*sw); n=normalize(n+normalize(cross(g,V)+1e-5)*sw*.30); mt=0.;
+  { float q=UV.y*3.+UV.x/metal, f=fract(q)-.5, far=smoothstep(.22,.60,fwidth(q)), h=.00018*cos(2.9*f)*(1.-far); vec3 px=dFdx(P), py=dFdy(P), rx=cross(py,g), ry=cross(g,px); float dt=dot(px,rx); n=normalize(abs(dt)*g-sign(dt)*(dFdx(h)*rx+dFdy(h)*ry));
+    float ft=texture(tooth,vec2(UV.x*.055+.13*floor(q),q*.42)).r-.5, fi=texture(tooth,vec2(UV.x*.17,q*1.1)).r-.5; n=normalize(n+normalize(cross(g,V)+1e-5)*fi*.35*(1.-far)); al*=mix((1.-.62*smoothstep(.26,.50,abs(f)))*(1.+1.5*ft*.5+.7*fi),.84,far); mt=0.; }
 #endif
   vec3 r=reflect(-V,n); float nv=max(dot(n,V),0.), x5=1.-nv; x5*=x5*x5*x5*x5;
 #if KIND==4
@@ -104,18 +113,21 @@ void main(){
   vec3 l=L0-P; float d=length(l); l/=d; float v=smoothstep(Lk.x,Lk.y,dot(-l,Ld)), e, nl=dot(n,l), k;
   #if LMODE==0
   #if KIND==8
-  { vec3 j=vec3(fract(seed*7.31),fract(seed*3.17),fract(seed*5.53))-.5; float w=sh(Lm,Ls,P+g*.0007+l*.0022+j*.0032,.0006/d)/(d*d); vec3 k3=vec3(.34,.16,.10), q=clamp((nl+k3)/(1.+k3),0.,1.); c+=Lc*v*q*q*(1.5-.5*q)*w; k=nl>0.?nl*sh(Lm,Ls,P+g*.0004,.0003/d)/(d*d):0.; e=0.; }
+  { vec3 j=vec3(fract(seed*7.31),fract(seed*3.17),fract(seed*5.53))-.5; float w=sh(Lm,Ls,P+g*.0007+l*.0022+j*.0032,.0006/d)/(d*d); vec3 k3=vec3(.25,.15,.11), q=clamp((nl+k3)/(1.+k3),0.,1.); c+=Lc*v*q*q*(1.5-.5*q)*w; k=nl>0.?nl*sh(Lm,Ls,P+g*.0004,.0003/d)/(d*d):0.; e=0.; }
   #else
   e=dot(g,l)>0.&&nl>0.?nl*sh(Lm,Ls,P+g*.00016,.00013/d)/(d*d):0.; k=e;
   #endif
   #else
   { float q=max(dot(g,l),.05); k=lm.x;
     #if MOVING
-    k*=sh(Lq,Ls,P,.00010/d);
+    k*=mix(leak,1.,sh(Lq,Ls,P,.00010/d));
     #endif
     e=k*clamp(nl/q,0.,2.2); k=k/q*max(nl,0.); }
   #endif
   c+=Lc*e*v;
+  #if KIND==1&&LMODE==0
+  if(thru>0.) c+=Lc*v*max(-dot(g,l),0.)*sh(Lm,Ls,P-g*.0009,.0005/d)/(d*d)*thru*vec3(1.,.80,.52);                    // a leaf between the lamp and us
+  #endif
   #if KIND!=6
   sp+=Lc*ggx(n,V,l,clamp(a+Lr*.5/d,0.,1.),F0)*v*PI*(k/max(max(nl,0.),.02));
   #endif
@@ -293,7 +305,7 @@ class Engine:
             for k in "LGD":
                 if k in S: s.shade(k + "q", S[k], mv, seed)
         e, VP = s.lens(shot.camera(t), i, n); L = g["lamp"]; W = g.get("window"); T = g.get("screen"); ca = math.cos(math.radians(L["deg"] / 2)); moving = bool(mv)
-        U = dict(VP=VP, eye=e, seed=seed, Lp=V["Lp"], L0=L["at"], Ld=unit(np.array(L["to"]) - L["at"]), Lc=np.array(L["rgb"]) * L["power"], Lk=(ca, ca + (1 - ca) * L.get("blend", 1.0)), Lr=L["radius"], Ls=S["L"], Dd=V["Dd"], Dc=g["room"], Ds=S["D"], wall=g.get("wall", (.0045, .0042, .0042)), ground=g.get("ground", (.030, .017, .010)), pic=g.get("pic", (0, 0, 0, 0)))
+        U = dict(VP=VP, eye=e, seed=seed, Lp=V["Lp"], L0=L["at"], Ld=unit(np.array(L["to"]) - L["at"]), Lc=np.array(L["rgb"]) * L["power"], Lk=(ca, ca + (1 - ca) * L.get("blend", 1.0)), Lr=L["radius"], Ls=S["L"], Dd=V["Dd"], Dc=g["room"], Ds=S["D"], wall=g.get("wall", (.0045, .0042, .0042)), ground=g.get("ground", (.030, .017, .010)), pic=g.get("pic", (0, 0, 0, 0)), leak=g.get("leak", 0.0))
         if W is not None: U.update(S0=W.S, Sj=V["Sj"], Gd=unit(W.S - W.mid), Gc=np.array(g["gold"]) * W.k, Fc=W.c, Fd=W.d, A=W.A, I=W.I, G=W.G, Gsoft=W.src / 2.4, Gs=S["G"])
         if T: U.update(Tc=T["rgb"], Tj=V["Tj"], Tn=V["Tn"], Ts=S["T"], Ta=V["Ta"], Qa=T["at"], Qx=np.array(T["x"], float) / 2, Qy=np.array(T["y"], float) / 2)
         for j, q in enumerate(("L", "G", "D", "T", "Lq", "Gq", "Dq")): s.maps[q][0].use(8 + j)
@@ -308,7 +320,7 @@ class Engine:
             w(p, "M", it["M"])
             if mode == 1: s.lmap[j].use(3)
             elif mode == 2 and "base0" in p: p["base0"] = s.base0[j]
-            for k, v in (("base", (1, 1, 1)), ("rough", .8), ("metal", 0.0), ("spec", .04), ("glow", 0.0), ("size", (1, 1))): w(p, k, mt.get(k, v))
+            for k, v in (("base", (1, 1, 1)), ("rough", .8), ("metal", 0.0), ("spec", .04), ("glow", 0.0), ("size", (1, 1)), ("thru", 0.0), ("press", 0.0)): w(p, k, mt.get(k, v))
             if "tex" in mt: (s.pic(mt["tex"]) if isinstance(mt["tex"], str) else mt["tex"]).use(0)
             if "tex2" in mt or kd == 2: s.pic(mt.get("tex2", "oak2")).use(1)
             if "ink" in mt: (s.pic(mt["ink"]) if isinstance(mt["ink"], str) else mt["ink"]).use(5); w(p, "inkbox", mt["inkbox"])

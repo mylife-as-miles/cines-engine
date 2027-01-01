@@ -1,7 +1,7 @@
 """A metal door comes down: shot 2.08b, made from two pictures of the same camera, one with the door shut, one with it open.
 
     $GFXPY scenes/stages/lockers_door.py <shut.layers.npz> <open.layers.npz> <out.mp4> [--seconds 3.9] [--fps 24] [--deliver 1920x1080]
-            [--start 0.30] [--fall 1.05] [--gains "t1=1,t2=1"] [--still 0.9 out.png]
+            [--start 0.30] [--fall 1.05] [--up 1: it goes up instead] [--gains "t1=1,t2=1"] [--still 0.9 out.png]
 
 The door is a plane. Every pixel that looks at it knows where on the door's plane it looks, so the sheet is the shut picture's own,
 carried up by as much as the foot of the door is off the floor, lit by the light of the height where it is now, and smeared along its
@@ -48,11 +48,25 @@ def height(t, start, fall):
     return h
 
 
+def opens(t, start, rise):
+    """The same door pushed up by hand: heavy at first, then its spring takes it; it knocks at the top and hangs."""
+    if t <= start:
+        return 0.0
+    if t < start + rise:
+        u = (t - start) / rise
+        a, b = u ** 1.9, (1 - u) ** 1.55
+        return UP * a / (a + b)
+    at = t - start - rise
+    return UP - (0.016 * math.sin(math.pi * at / 0.16) if at < 0.16 else 0.004 * math.sin(math.pi * (at - 0.16) / 0.10) if at < 0.26 else 0.0)
+
+
 class Door:
     def __init__(self, shut, opened, gains):
         import cv2
         self.cv2 = cv2
-        self.A, self.B = rl.Plate(shut), rl.Plate(opened)
+        with open(shut.replace(".layers.npz", ".camera.json")) as f:
+            ev = json.load(f).get("exposure", -2.0)
+        self.A, self.B = rl.Plate(shut, ev), rl.Plate(opened, ev)
         self.h, self.w = self.A.h, self.A.w
         with open(shut.replace(".layers.npz", ".camera.json")) as f:
             cam = json.load(f)
@@ -76,6 +90,7 @@ class Door:
         P = self.loc + db[..., None] * d                                                   # what is behind the open door, in the room
         deep = np.maximum(P[..., 0] - PLANE, 0.0)
         self.cut = P[..., 2] + (LAMP[1] - P[..., 2]) * deep / (deep + PLANE - LAMP[0])      # the lamp reaches it while the foot is above this height
+        gains = {**cam.get("gains", {}), **gains}
         self.a, self.b = (self._sum(p, gains) for p in (self.A, self.B))
         self._profile()
         ys, xs = np.nonzero(self.hole > 0)
@@ -136,17 +151,18 @@ class Door:
         return out
 
 
-def make(shut, opened, out, seconds=3.9, fps=24.0, size=(1920, 1080), start=0.30, fall=1.05, gains=None, still=None):
+def make(shut, opened, out, seconds=3.9, fps=24.0, size=(1920, 1080), start=0.30, fall=1.05, gains=None, still=None, up=False):
     import cv2
     D = Door(shut, opened, gains or {})
     W, H = size
     grade = rl.grade_chain()
     n = int(round(seconds * fps))
-    print(f"DOOR strikes the floor at {start + fall:.2f} s (picture {int(round((start + fall) * fps))})", flush=True)
+    go = opens if up else height
+    print(f"DOOR " + ("knocks at the top" if up else "strikes the floor") + f" at {start + fall:.2f} s (picture {int(round((start + fall) * fps))})", flush=True)
 
     def frame(i):
         t = i / fps
-        a, b = height(t, start, fall), height(t + 0.5 / fps, start, fall)
+        a, b = go(t, start, fall), go(t + 0.5 / fps, start, fall)
         d = D.A.print(D.picture((a + b) / 2, abs(a - b)))
         return np.clip(cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4) if (W, H) != (D.w, D.h) else d, 0, 1)
     sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (D.w, D.h) else ""
@@ -155,7 +171,8 @@ def make(shut, opened, out, seconds=3.9, fps=24.0, size=(1920, 1080), start=0.30
             rl.write(frame(int(round(t * fps))), png, sharp + grade)
         return
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    rl.note(os.path.splitext(os.path.basename(out))[0], {"the door lets go": start, "strikes": round(start + fall, 3), "strikes again": round(start + fall + 0.150, 3), "touches last": round(start + fall + 0.235, 3)})
+    rl.note(os.path.splitext(os.path.basename(out))[0], {"the door starts up": start, "knocks at the top": round(start + fall, 3)} if up else
+            {"the door lets go": start, "strikes": round(start + fall, 3), "strikes again": round(start + fall + 0.150, 3), "touches last": round(start + fall + 0.235, 3)})
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade.replace("allf=u", "allf=t+u") + ",format=yuv420p",
                              "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     rest = None
@@ -175,4 +192,4 @@ if __name__ == "__main__":
     o = {a[i]: a[i + 1] for i in range(3, len(a) - 1) if a[i].startswith("--")}
     st = [(float(a[i + 1]), a[i + 2]) for i in range(len(a) - 2) if a[i] == "--still"]
     make(a[0], a[1], a[2], float(o.get("--seconds", 3.91)), float(o.get("--fps", 24)), tuple(int(v) for v in o.get("--deliver", "1920x1080").split("x")), float(o.get("--start", 0.30)),
-         float(o.get("--fall", 1.05)), rl.parse(o.get("--gains")), st or None)
+         float(o.get("--fall", 1.05)), rl.parse(o.get("--gains")), st or None, "--up" in o)

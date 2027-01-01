@@ -31,7 +31,10 @@ CAMERAS = {
 EXPOSURE = 0.0
 GROUPS = [("lamp", "lamp"), ("wall_gold", "bounce"), ("room_gold", "bounce"), ("sky", "sky"), ("far_home", "homes"), ("window_blue", "blue")]
 for _c in CAMERAS.values():
-    _c["gains"] = dict(_c.get("gains", {}))
+    _c["planes"] = (("out", "sky_night far_"), ("room", ""), ("sill", "f_aloe f_pot f_soil f_jar f_stalks f_coins f_mug"), ("curtains", "f_curtain_"), ("lamp", "f_lamp f_shade lamp_bulb_f"))
+    _c["sweep"] = ((X0 - 0.1, X1 + 0.1), (Y0 + 0.14, Y1 + 0.1), (-0.05, TOP + 0.1))
+    _c["sweep_window"] = dict(x0=-1.00, x1=0.55, z0=0.80, z1=2.10, y=Y0, bars=(3, 2), behind=True, last=Y1 + 0.03)      # the street is on that side
+    _c["gains"] = {"lamp": 1.5, "bounce": 1.9, "blue": 1.5, "homes": 1.0, **_c.get("gains", {})}
 
 
 # ---------------------------------------------------------------- materials
@@ -70,9 +73,9 @@ def night_sky():
 
 def materials():
     M.update({
-        "clay wall": kr.emulsion("clay emulsion", (0.500, 0.300, 0.185), 7.0), "room ceiling": kr.emulsion("room ceiling", (0.540, 0.490, 0.400), 8.0, False), "room gloss": rr.paint("window gloss", (0.560, 0.530, 0.440), (0.22, 0.15, 0.09), 0.30, 0.45),
+        "clay wall": kr.emulsion("clay emulsion", (0.580, 0.455, 0.325), 7.0), "room ceiling": kr.emulsion("room ceiling", (0.540, 0.490, 0.400), 8.0, False), "room gloss": rr.paint("window gloss", (0.560, 0.530, 0.440), (0.22, 0.15, 0.09), 0.30, 0.45),
         "room floor": ware.k_plain("room carpet", (0.150, 0.105, 0.070), 0.95, var=0.25, scale=220.0, bump=0.8, dist=0.004), "night pane": glass(), "night sky": night_sky(),
-        "curtain": rr.cloth("ochre curtain", (0.330, 0.165, 0.046), pitch=0.0013, sheen=0.55, rough=0.85, bump=0.4),
+        "curtain": rr.cloth("ochre curtain", (0.400, 0.225, 0.075), pitch=0.0013, sheen=0.55, rough=0.85, bump=0.4),
         "far home": k.glow_mat("far window", (1.0, 0.62, 0.27), 0.9), "aloe": soft.leaf("aloe", (0.045, 0.105, 0.060), (0.085, 0.150, 0.085), 0.45), "stalk": ware.k_plain("dry stalk", (0.210, 0.140, 0.075), 0.8, var=0.3), "pod": soft.leaf("honesty", (0.560, 0.480, 0.340), (0.660, 0.580, 0.440), 0.40),
         "blue jar": rr.glaze("blue jar", (0.050, 0.105, 0.190), (0.016, 0.040, 0.090), 0.12)})
     for i, rgb in enumerate(((0.300, 0.055, 0.040), (0.440, 0.300, 0.120), (0.055, 0.120, 0.115), (0.560, 0.500, 0.380), (0.090, 0.085, 0.140), (0.230, 0.110, 0.050), (0.380, 0.190, 0.110))):
@@ -103,17 +106,18 @@ def window():
     yo = Y1 + w["deep"]
     mid = (z0 + z1) / 2 + 0.02
     for xx in ((x0 - 0.002, x0 + 0.030), (x1 - 0.030, x1 + 0.002)):
-        k.span("f_box", xx, (Y1 - 0.004, yo), (z0, z1), M["room gloss"], 0.004)
+        k.span("f_box", xx, (Y1 - 0.004, yo), (z0, z1 - 0.029), M["room gloss"], 0.004)
     k.span("f_box_top", (x0, x1), (Y1 - 0.004, yo), (z1 - 0.030, z1 + 0.002), M["room gloss"], 0.004)
     for s, xx in ((-1, (x0 - 0.085, x0 - 0.002)), (1, (x1 + 0.002, x1 + 0.085))):
-        k.span("f_architrave", xx, (Y1 - 0.024, Y1 - 0.001), (z0 - 0.06, z1 + 0.085), M["room gloss"], 0.008)
+        k.span("f_architrave", xx, (Y1 - 0.024, Y1 - 0.001), (z0 - 0.06, z1 + 0.003), M["room gloss"], 0.004)
     k.span("f_architrave_top", (x0 - 0.085, x1 + 0.085), (Y1 - 0.024, Y1 - 0.001), (z1 + 0.002, z1 + 0.085), M["room gloss"], 0.008)
     k.span("f_sill", (x0 - 0.11, x1 + 0.11), (Y1 - 0.085, yo), (z0 - 0.026, z0), M["room gloss"], 0.008)
     a, b = x0 + 0.030, x1 - 0.030
     for n, y, c, d, foot in (("low", yo - 0.070, z0, mid, 0.075), ("up", yo - 0.030, mid - 0.036, z1 - 0.030, 0.036)):
         t = (y - 0.018, y + 0.018)
-        for xx, zz in (((a, a + 0.044), (c, d)), ((b - 0.044, b), (c, d)), ((a, b), (c, c + foot)), ((a, b), (d - 0.040, d)), (((a + b) / 2 - 0.010, (a + b) / 2 + 0.010), (c, d))):
-            k.span("f_sash_" + n, xx, t, zz, M["room gloss"], 0.005)
+        # stiles run through; the rails and the bar stand between them, a hair thinner, so that no two faces lie in one plane
+        for xx, zz, th in (((a, a + 0.044), (c, d), 0.0), ((b - 0.044, b), (c, d), 0.0), ((a + 0.042, b - 0.042), (c, c + foot), 0.0008), ((a + 0.042, b - 0.042), (d - 0.040, d), 0.0008), (((a + b) / 2 - 0.010, (a + b) / 2 + 0.010), (c + foot - 0.003, d - 0.037), 0.0016)):
+            k.span("f_sash_" + n, xx, (t[0] + th, t[1] - th), zz, M["room gloss"], 0.005)
         for p, q in ((a + 0.044, (a + b) / 2 - 0.010), ((a + b) / 2 + 0.010, b - 0.044)):
             g = k.mesh("f_pane_" + n, [(p, 0, c + foot), (q, 0, c + foot), (q, 0, d - 0.040), (p, 0, d - 0.040)], np.array([[0, 1, 2, 3]]), M["night pane"], False)
             g.location = (0, y, 0)
@@ -153,7 +157,7 @@ def outside():
     rng = np.random.default_rng(4)
     o = k.mesh("sky_night", [(-40, 34, -12), (40, 34, -12), (40, 34, 26), (-40, 34, 26)], np.array([[3, 2, 1, 0]]), M["night sky"], False)
     o.visible_diffuse = o.visible_shadow = False
-    for row, (y, ze, zr, w, x) in enumerate(((13.0, 0.10, 1.95, 6.2, -12.0), (24.0, 0.9, 3.1, 7.4, -19.0))):
+    for row, (y, ze, zr, w, x) in enumerate(((13.0, 0.72, 2.25, 6.2, -12.6), (24.0, 1.3, 3.4, 7.4, -19.0))):
         while x < 20:
             e, r = ze + rng.uniform(-0.25, 0.25), zr + rng.uniform(-0.3, 0.3)
             k.mesh("far_roof", [(x, y, e), (x + w, y, e), (x + w, y + 3, r), (x, y + 3, r)], np.array([[0, 1, 2, 3]]), M["slate"], False)
@@ -163,8 +167,8 @@ def outside():
             for i in range(3):
                 k.lathe("far_pot", [(0.10, 0.0), (0.085, 0.34), (0.10, 0.36)], M["brick"], 10).location = (c + 0.17 + 0.25 * i, y + 2.7, r + 0.75)
             for i in range(3):
-                xa, za = x + 0.7 + 1.9 * i, e - rng.uniform(1.25, 1.4)
-                lit = rng.random() < (0.20 if row == 0 else 0.30)
+                xa, za = x + 0.7 + 1.9 * i, e - rng.uniform(1.03, 1.10)
+                lit = min(abs(xa - q) for q in (-3.8, 0.5)) < 0.75 if row == 0 else rng.random() < 0.34      # two near ones and a few far off
                 k.span("far_home" if lit else "far_dark", (xa, xa + 0.72), (y + 0.06, y + 0.10), (za, za + 0.95), M["far home" if lit else "dark room"], 0)
                 if lit:                                            # a curtain half across it
                     k.span("far_blind", (xa + 0.34, xa + 0.38), (y + 0.03, y + 0.06), (za, za + 0.95), M["slate"], 0)

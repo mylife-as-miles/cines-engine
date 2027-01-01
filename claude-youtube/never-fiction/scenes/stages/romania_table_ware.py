@@ -115,6 +115,14 @@ def porcelain(name, pic="plate", size=0.26, rough=0.10, gold=True, soil=0.0):
         c = k.mix(nt, k.mul(nt, f, 0.62), c, (0.420, 0.140, 0.030))
         c = k.mix(nt, k.mul(nt, k.ramp(nt, s, 0.58, 0.64), 0.8 * soil), c, (0.640, 0.560, 0.420))
         ro = k.add(nt, ro, k.mul(nt, f, 0.06))
+    # years of use: a hairline from the rim inwards that has taken up tea, on most plates, each at its own place
+    w = k.rand(nt)
+    a = k.mul(nt, w, 62.8)
+    ca, sa = k.math_(nt, "COSINE", a), k.math_(nt, "SINE", a)
+    along, across = k.add(nt, k.mul(nt, x, ca), k.mul(nt, y, sa)), k.sub(nt, k.mul(nt, y, ca), k.mul(nt, x, sa))
+    way = k.add(nt, across, k.mul(nt, k.sub(nt, k.nz(nt, o, 34.0, 3, 0.6), 0.5), 0.020))
+    hair = k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", way), 0.00018, 0.00050, 1.0, 0.0), k.mul(nt, k.ramp(nt, along, 0.050, 0.074), k.ramp(nt, w, 0.30, 0.31)))
+    c = k.mix(nt, k.mul(nt, hair, 0.60), c, (0.230, 0.150, 0.085))
     k.put(nt, c, b.inputs["Base Color"])
     k.put(nt, ro, b.inputs["Roughness"])
     k.set_(b, spec=0.5, coat=0.5, coat_rough=0.05)
@@ -496,8 +504,9 @@ def alive(thing, path, rest, amount, period, phase):
             n.strength, n.scale, n.phase, n.depth = amount * 2, period, phase, 1
 
 
-def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0.0, 0.0), turn=0.0):
-    """A burning candle standing at x, y, z (its foot), some of it run down its side. Returns the flame's place."""
+def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0.0, 0.0), turn=0.0, low=0.0):
+    """A burning candle standing at x, y, z (its foot), some of it run down its side. Returns the flame's place. `low`: one more lamp so many metres
+    further down, for a shot in which it burns down (romania_table_move: burn)."""
     rng = np.random.default_rng(seed)
     n, rows = 64, 90
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
@@ -527,9 +536,10 @@ def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0
     k.tube(name + "_ember", w[-5:] + np.array((x, y, z + h)), 0.00078, M["wick glow"], 8)
     p = (x, y, z + h + 0.0052)
     flame(name + "_flame", p, size, lean, seed)                    # this one is for mirrors and glasses; the one we look at is drawn by romania_table_alive
-    la.moving("flame", name, at=p, size=size, lean=lean, seed=seed, light=name, wide=0.060 * size, low=0.007, high=0.066 * size)
-    li = k.light(name + "_light", "POINT", (x + lean[0] * 0.01, y + lean[1] * 0.01, z + h + 0.022 * size), CANDLE, watts, shadow_soft_size=0.0085)
-    alive(li.data, "energy", watts, 0.10 * watts, 13.0, seed * 7.1)
+    la.moving("flame", name, at=p, size=size, lean=lean, seed=seed, light=name, pair=True, wide=0.060 * size, low=0.007, high=0.066 * size)
+    for n, s, down in (("_light", 1, 0.0), ("_light2", -1, 0.0)) + ((("_light3", 0, low),) if low else ()):      # two places the flame leans to: shadows move when one gives way to the other
+        w_ = watts * (0.5 if s else 1.0)
+        li = k.light(name + n, "POINT", (x + lean[0] * 0.01 + s * 0.0075, y + lean[1] * 0.01 + s * 0.0045, z + h + 0.022 * size - down), CANDLE, w_, shadow_soft_size=0.0095)
     return (x, y, z + h + 0.020 * size)
 
 

@@ -160,7 +160,7 @@ def pane(name="window pane", frost=False):
     tr.inputs[0].default_value = (0.93, 0.95, 0.96, 1)
     gl.inputs["Roughness"].default_value = 0.02
     k.bump(nt, None, k.nz(nt, o, 7.0, 2), 0.25, 0.002)
-    df.inputs[0].default_value = (0.80, 0.86, 0.94, 1)
+    df.inputs[0].default_value = (0.56, 0.61, 0.68, 1)
     fr = k.node(nt, "ShaderNodeFresnel")
     fr.inputs["IOR"].default_value = 1.5
     k.put(nt, k.mul(nt, fr.outputs[0], 1.6), a.inputs[0])
@@ -171,7 +171,7 @@ def pane(name="window pane", frost=False):
         low, _ = k.image(nt, "frost", k.uvs(nt), data=True, extend="EXTEND")
         low = k.mul(nt, low, 0.97)
         front, both = k.node(nt, "ShaderNodeBsdfDiffuse"), k.node(nt, "ShaderNodeMixShader")       # what the candles see of it
-        front.inputs[0].default_value = (0.78, 0.83, 0.88, 1)
+        front.inputs[0].default_value = (0.56, 0.59, 0.62, 1)
         both.inputs[0].default_value = 0.30
         nt.links.new(df.outputs[0], both.inputs[1])
         nt.links.new(front.outputs[0], both.inputs[2])

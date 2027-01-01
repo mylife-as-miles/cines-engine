@@ -7,11 +7,11 @@
 
 The plan says "push 3%", "track left 6%", "rise 4%", "pull back 5%", "slide past 8%", "drift right", "still". On a telephone that is a still,
 so the film goes further than the plan's words (the lead, 1 January; measured against the last film with speed.py):
-  push, pull back     twice the percent, and the camera circles the thing it looks at, 0.85 degrees in every second: 3 in a shot of three and a half,
-                      never more than 5. A third less with a long lens (50 mm and up), a third more with a wide one (28 and down). So near things
+  push, pull back     twice the percent, and the camera circles the thing it looks at, 1.05 degrees in every second: 3.7 in a shot of three and a half,
+                      never more than 5.5. A third less with a long lens (50 mm and up), a third more with a wide one (28 and down). So near things
                       slide against far ones. Shorter than 2.6 seconds: the plan's own percent.
-  drift               the same way round it, to the side the plan says, and 2 % closer
-  rise                half as far again, and 2 % closer
+  drift               the same way round it, to the side the plan says, and 2.5 % closer
+  rise                half as far again, and 2.5 % closer
   track, slide        as the plan says
   still               1.5 % closer if nothing in the picture lives (light, mist, a flame come as finished clips and are left alone)
   her photograph      straight in, as the plan says: never round it, never with depth, never bent
@@ -39,9 +39,9 @@ ROOT = os.path.dirname(HERE)
 OLD = os.path.join(ROOT, "..", "521-days-missing", "tools")
 SLOW = 0.5                                                           # the speed at a cut, as a share of the speed in the middle
 MOST = dict(zoom=14.0, x=9.0, y=10.0, arc=6.0)                        # no shot goes further than this (percent, degrees)
-TURN, ROUND = 0.85, (2.0, 5.0)                                       # degrees round the subject in a second (as the last film), and at least and at most in a shot
-CLOSER, QUICK = 2.0, 2.6                                             # percent that go with a drift or a rise; a shot shorter than this is quick
-ROOM = 1.16                                                          # the picture is never made larger than this to keep its border out
+TURN, ROUND = 1.05, (2.0, 5.5)                                       # degrees round the subject in a second (a quarter more than the last film: its shots are shorter), and at least and at most in a shot
+CLOSER, QUICK = 2.5, 2.6                                             # percent that go with a drift or a rise; a shot shorter than this is quick
+ROOM = 1.20                                                          # the picture is never made larger than this to keep its border out
 MINE = ("_", "hold", "frame", "way", "arc", "push", "still", "straight")         # what the table says to this file; all the rest goes to dolly.py
 
 

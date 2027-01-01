@@ -28,9 +28,9 @@ def k(rgb, f):
 
 
 # ---------------------------------------------------------------- big surfaces
-def vinyl(name="floor vinyl", base=(0.150, 0.198, 0.222), box=(-2.7, -1.0, 5.4, 10.8), seams=((-1.72, "x"), (0.30, "x"), (2.32, "x"), (8.4, "y")), tex=("floor", 3)):
+def vinyl(name="floor vinyl", base=(0.150, 0.198, 0.222), box=(-2.7, -1.0, 5.4, 10.8), seams=((-1.72, "x"), (0.30, "x"), (2.32, "x"), (8.4, "y")), tex=("floor", 3), worn_off=0.0):
     """Chipped sheet vinyl, polished by machine and dulled by wheels: small chips of four tones, welded seams with dirt in
-    them, rubber, a mop's film, and a sub-floor that is not flat, so a tube's reflection wanders."""
+    them, rubber, a mop's film, and a sub-floor that is not flat, so a tube's reflection wanders. worn_off: how much of the polish is gone (1: lamps make a broad soft glow on it, no streaks)."""
     m = Mat(name, base, 0.25)
     p = m.world()
     x, y, _ = m.xyz(p)
@@ -55,9 +55,9 @@ def vinyl(name="floor vinyl", base=(0.150, 0.198, 0.222), box=(-2.7, -1.0, 5.4, 
         grime = m.hi(grime, m.mr(d, 0.0022, 0.012, 1.0, 0.0))
     col = m.mix(m.mul(grime, 0.55, m.mr(film, 0.35, 0.6, 0.2, 1.0)), col, (0.022, 0.028, 0.027))
     col = m.mix(m.mul(line, 0.7), col, k(base, 0.55))
-    rough = m.add(0.135, m.mul(dull, 0.30), m.mul(dark, 0.22), m.mul(m.sub(film, 0.5), 0.10), m.mul(scr, 0.10))
+    rough = m.add(0.135 + 0.20 * worn_off, m.mul(dull, 0.30), m.mul(dark, 0.22), m.mul(m.sub(film, 0.5), 0.10), m.mul(scr, 0.10))
     shine = m.clip(m.add(0.95, m.mul(dull, -0.85), m.mul(dark, -0.5)), 0.12, 1.0)                                        # what is left of the polish
-    m.set(base=col, rough=m.clip(rough, 0.09, 0.7), spec=0.5, coat=shine, coat_rough=m.clip(m.add(0.055, m.mul(dull, 0.16), m.mul(m.sub(film, 0.5), 0.07)), 0.03, 0.4))
+    m.set(base=col, rough=m.clip(rough, 0.09, 0.7), spec=0.5, coat=m.mul(shine, 1.0 - 0.72 * worn_off), coat_rough=m.clip(m.add(0.055 + 0.24 * worn_off, m.mul(dull, 0.16), m.mul(m.sub(film, 0.5), 0.07)), 0.03, 0.5))
     wave = m.add(m.mul(m.noise(p, 1.15, 2.0, 0.5), 1.0), m.mul(m.noise(p, 5.2, 2.0, 0.5), 0.14))
     n1 = m.bump(wave, 1.0, 0.0021, last=False)
     m.bump(m.add(m.mul(m.noise(p, 260.0, 2.0, 0.5), 0.5), m.mul(line, -1.0), m.mul(scr, -0.5), m.mul(dark, 0.15)), 0.16, 0.0005, normal=n1)
@@ -441,7 +441,7 @@ def screen_black(name="dark screen"):
 
 def build():
     """Everything the hospital uses, by name in M."""
-    vinyl()
+    vinyl(worn_off=0.8)
     cream = (0.640, 0.632, 0.535)                                                   # old cream eggshell: it gives the lamps' light back
     paint("wall bay back", cream, "x", 0.13, plume=(-1.20, 1.80, 0.60), rough=0.46)
     paint("wall bay side", k(cream, 0.97), "y", 0.37)

@@ -3,6 +3,9 @@ finds the joint angles for each person's own skeleton and writes them into cast_
 
 World axes: x to the person's left, facing -y, z up. Lengths grow with the person (k). Seats and tables are the sets' own.
 """
+import json
+import os
+
 import numpy as np
 
 from posefit import HANG, Pose, Seen, arms, flat_feet, near_angle, point, pointing, unit
@@ -24,6 +27,7 @@ def fingers(mcp, pip, dip, thumb=(8, 11), opposition=12, spread=-8, fan=(0.72, 0
 EASY = fingers(19, 30, 11)                                                       # hanging
 LYING = fingers(10, 17, 7, thumb=(4, 8), opposition=6, spread=0)                 # resting on something flat
 HOLDS_PHONE = fingers(30, 46, 20, fan=(0.95, 1.0, 1.04, 1.1), thumb=(14, 22), opposition=30, spread=-4)
+GRIPS = fingers(58, 72, 34, fan=(0.94, 1.0, 1.03, 1.06), thumb=(16, 24), opposition=40, spread=-6)      # closed round something as thick as a broomstick
 BOTH_PHONE = fingers(26, 40, 18, fan=(0.9, 1.0, 1.06, 1.12), thumb=(12, 20), opposition=10, spread=-4)
 AT_EAR = fingers(34, 44, 18, fan=(0.9, 1.0, 1.04, 1.1), thumb=(10, 16), opposition=34, spread=-2)
 PARTS_HAIR = fingers(24, 26, 10, fan=(0.9, 1.0, 1.0, 1.0), thumb=(2, 6), opposition=8, spread=2)
@@ -224,6 +228,21 @@ def phone_read(sk, sd="r", high=1.20, ahead=0.34, weight="l"):
                 note=phone_read.__doc__, more=dict(holds={"left" if sd == "l" else "right": "phone"}))
 
 
+def at_table(sk, seat=0.455, top=0.742):
+    """On a chair drawn to the long side of a table, seen from behind: forearms on the table, the head down."""
+    k = K(sk)
+    st = {"pelvis": (1, 1, -2), **spine(-26, 2, 3), "neck_01": (0, 0, -6), "neck_02": (0, 0, -4), "head": (4, 1, -6),
+          **leg(80, -84, 8, -6)("l"), **leg(80, -92, 8, -6)("r"),
+          **arms("l", clavicle=(0, 0, -7), upperarm=(6, 24, -26), lowerarm=(0, 0, -44), hand=(38, 0, 0)),
+          **arms("r", clavicle=(0, 0, -8), upperarm=(6, 24, -26), lowerarm=(0, 0, -46), hand=(38, 0, 0))}
+    want = [flat_feet((0.130 * k, -0.400 * k), (-0.120 * k, -0.320 * k), (10, 12)),
+            point(grip("l"), [0.060 * k, -0.400 * k, top + 0.034]), pointing(palm("l"), (-0.15, 0.10, -1), 10), pointing(along("l"), (-0.86, -0.50, 0), 14),
+            point(grip("r"), [-0.090 * k, -0.430 * k, top + 0.034]), pointing(palm("r"), (0.15, 0.10, -1), 10), pointing(along("r"), (0.80, -0.60, 0), 14),
+            point(place_of("lowerarm_l"), [0.300 * k, -0.260 * k, top + 0.055], 0.02), point(place_of("lowerarm_r"), [-0.310 * k, -0.270 * k, top + 0.055], 0.02)]
+    return Pose(st, ARM("l") + ARM("r") + LEG("l") + LEG("r") + BACK + ["head", "neck_01"], want, dict(left=LYING, right=LYING), seat, "floor", at_table.__doc__,
+                {"seat": [[-0.20, -0.22, seat - 0.04], [0.20, 0.20, seat]], "table": [[-0.60, -1.00, top - 0.03], [0.60, -0.235 * k, top]]})
+
+
 def frozen(sk):
     """At the foot of the stairs, stopped: weight on both feet, arms hanging, the face lifted up the stairs."""
     k, st, f, want = standing(sk, "l", free=(0.125, 0.010), own=(0.070, -0.015), soft=-7, tilt=1.0)
@@ -247,11 +266,20 @@ def looks_in(sk):
 
 
 def draws_curtain(sk):
-    """A nurse at the free edge of a curtain, drawing it: the right hand has the edge at the height of her shoulder."""
+    """A nurse at the free edge of a curtain she has just drawn: the right hand is closed on it, 1.40 m high, 0.38 m before her
+    and 0.31 m to her right; the other arm hangs."""
     k, st, f, want = standing(sk, "l", free=(0.165, -0.075), soft=-14)
-    st.update({**arms("r", clavicle=(0, -8, -9), upperarm=(-16, 6, -44), lowerarm=(0, 0, -42), hand=(-6, 0, 2)), **hanging("l", -8, 12, 8), "head": (-9, 1, 2)})
-    want += [point(grip("r"), [-0.085 * k, -0.355 * k, 1.395 * k], 0.012), pointing(palm("r"), (0.92, 0.25, 0.0), 14), pointing(along("r"), (0.12, -0.72, 0.68), 16)]
+    st.update({**arms("r", clavicle=(0, -8, -9), upperarm=(-26, -4, -36), lowerarm=(0, 0, -48), hand=(-6, 0, 2)), **hanging("l", -8, 12, 8), "head": (-9, 1, 2)})
+    want += [point(grip("r"), [-0.31, -0.38, 1.40], 0.010), pointing(palm("r"), (0.92, 0.25, 0.0), 16), pointing(along("r"), (0.02, -0.76, 0.64), 18)]
     return Pose(st, f + ARM("r"), want, dict(left=EASY, right=fingers(48, 62, 28, fan=(0.95, 1, 1.03, 1.06), thumb=(10, 18), opposition=46)), note=draws_curtain.__doc__)
+
+
+def torch_low(sk):
+    """An officer on a landing, waiting before a shut door: a torch in the right hand, low beside the thigh, its light on the
+    boards ahead."""
+    k, st, f, want = standing(sk, "l", free=(0.160, -0.040), soft=-11, tilt=2)
+    st.update({**hanging("l", -7, 16, 7), **arms("r", upperarm=(-7, 25, 9), lowerarm=(0, 0, 10), hand=(0, -14, 0)), "neck_01": (0, 0, -2), "head": (-4, 1, -6)})
+    return Pose(st, f, want, dict(left=EASY, right=GRIPS), note=torch_low.__doc__, more=dict(holds={"right": "torch"}))
 
 
 def walking(sk):
@@ -284,12 +312,114 @@ def reaches(sk, seat=0.455, top=0.742, edge=0.180, phone=(-0.100, -0.565)):
                 reaches.__doc__, {"seat": [[-0.19, -0.24, seat - 0.04], [0.19, 0.19, seat]], "table": [[-0.60, -1.20, top - 0.03], [0.60, -edge, top]]})
 
 
-OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall": hair_out, "window": worktop_cup, "table": reaches},
-      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "walk": walking},
-      "partner": {"window": worktop_lean, "phone": phone_ear},
-      "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r")},
+# ------------------------------------------------------------------------------------------------ second states
+# Small movements for the film: every one starts from the fitted first state and ends here; second.py moves the finished
+# clothes, the hair and the skin from one to the other. "shift": how far the whole figure goes in the room.
+def first(sk, cid, pose):
+    """The first state as it was fitted: its angles, its hands and fingers, and the body in it."""
+    spec = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cast_spec.json")))["characters"][cid]["poses"][pose]
+    a = {n: np.array(v, float) for n, v in spec["angles"].items()}
+    return spec, a, Seen(sk, a, spec["pelvis"] if spec.get("feet_off") else True)
+
+
+def moved(a, **by):
+    return {**{n: tuple(v) for n, v in a.items()}, **{n: tuple(np.array(a.get(n, (0, 0, 0)), float) + v) for n, v in by.items()}}
+
+
+def hands_stay(s0, sides="lr", up=0.0, tol=0.002):
+    """Both hands where they were, turned as they were."""
+    w = []
+    for sd in sides:
+        w += [point(grip(sd), s0.grip(sd) + [0, 0, up], tol), pointing(palm(sd), s0.palm(sd), 3), pointing(along(sd), s0.along(sd), 3)]
+    return w
+
+
+def breathes(sk):
+    """Breathing in on the trolley: chest and shoulders rise by some 7 mm, the head sinks by 8 degrees; the phone stays."""
+    spec, a, s0 = first(sk, "student", "trolley")
+    st = moved(a, spine_03=(0, 0, 0.4), spine_04=(0, 0, 0.7), spine_05=(0, 0, 0.9), clavicle_l=(0, -2.2, 0), clavicle_r=(0, -2.2, 0), neck_01=(0, 0, -2.5), neck_02=(0, 0, -2.5), head=(0, 0, -5.0))
+    return Pose(st, [f"{b}_{sd}" for b in ("upperarm", "lowerarm", "hand") for sd in "lr"], hands_stay(s0), spec["digits"], 0.80, "hang", breathes.__doc__, spec["props"],
+                {k: spec[k] for k in ("holds", "dressing") if k in spec})
+
+
+def leans_in(sk):
+    """In the easy chair, leaning forward a little toward the screen; the hands stay on the chair's arms."""
+    spec, a, s0 = first(sk, "student", "armchair")
+    st = moved(a, pelvis=(0, 0, -2), spine_01=(0, 0, -1.6), spine_02=(0, 0, -2.0), spine_03=(0, 0, -1.8), spine_04=(0, 0, -1.6), spine_05=(0, 0, -1.2), neck_01=(0, 0, 1.5), head=(0, 0, 3.0))
+    lg = [point(place_of(f"foot_{sd}"), s0.at(f"foot_{sd}"), 0.002) for sd in "lr"]
+    return Pose(st, [f"{b}_{sd}" for b in ("upperarm", "lowerarm", "hand", "thigh", "calf", "foot") for sd in "lr"], hands_stay(s0, tol=0.003) + lg, spec["digits"], 0.400, "floor", leans_in.__doc__, spec["props"])
+
+
+def lab_breath(sk):
+    """Breathing over his notes: the back rises a little, the hands stay on the bench."""
+    spec, a, s0 = first(sk, "student", "stool")
+    st = moved(a, spine_03=(0, 0, 0.5), spine_04=(0, 0, 0.7), spine_05=(0, 0, 0.8), clavicle_l=(0, -1.8, 0), clavicle_r=(0, -1.8, 0), head=(0, 0, -2.0))
+    return Pose(st, [f"{b}_{sd}" for b in ("upperarm", "lowerarm", "hand") for sd in "lr"], hands_stay(s0), spec["digits"], 0.62, "ring", lab_breath.__doc__, spec["props"])
+
+
+def other_foot(sk):
+    """Standing still: a breath, and a little of the weight goes to the other foot."""
+    spec, a, s0 = first(sk, "student", "stand")
+    go = np.array([0.028, -0.006, 0.0])
+    st = moved(a, pelvis=(1, 2.2, 0), spine_02=(0, -1.0, 0), spine_04=(0, -0.9, 0.5), spine_05=(0, 0, 0.6), clavicle_l=(0, -1.5, 0), clavicle_r=(0, -1.5, 0), head=(4, 0, -2))
+    want = []
+    for sd in "lr":
+        want += [point(place_of(f"foot_{sd}"), lambda s, sd=sd: np.r_[s0.at(f"foot_{sd}")[:2] - go[:2], s.at(f"foot_{sd}")[2]], 0.002), pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, -1, 0)), s0.turn(f"foot_{sd}", (0, -1, 0)), 1.5),
+                 pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, 0, 1)), s0.turn(f"foot_{sd}", (0, 0, 1)), 1.5)]
+    want += [lambda s: (s.at("foot_l")[2] - s.at("foot_r")[2] - s0.at("foot_l")[2] + s0.at("foot_r")[2]) / 0.002]
+    return Pose(st, LEG("l") + LEG("r"), want, spec["digits"], note=other_foot.__doc__, more=dict(shift=go.tolist()))
+
+
+def other_step(sk):
+    """The opposite step of walking: every angle of the left side on the right, and the other way round."""
+    spec, a, s0 = first(sk, "student", "walk")
+    flip = lambda n: n[:-1] + {"l": "r", "r": "l"}[n[-1]] if n[-2:] in ("_l", "_r") else n       # noqa: E731
+    st = {flip(n): (v if n[-2:] in ("_l", "_r") else v * [-1, -1, 1]) for n, v in a.items()}
+    return Pose({n: tuple(v) for n, v in st.items()}, [], [], spec["digits"], note=other_step.__doc__)
+
+
+def steps_off(sk):
+    """At the door, about to go: the weight comes on to the front foot, the head turns a little more to the door."""
+    spec, a, s0 = first(sk, "maria", "door")
+    go = np.array([0.045, -0.038, 0.0])
+    st = moved(a, pelvis=(1.5, 2.5, -1.5), spine_02=(0.5, -1.2, 0), spine_04=(0.5, -1.0, 0), neck_01=(2, 0, 0), head=(7, -1, 0), thigh_l=(0, 0, -6), calf_l=(0, 0, 9), upperarm_l=(0, 0, -2), upperarm_r=(0, 0, 3))
+    want = []
+    for sd in "lr":
+        want += [point(place_of(f"foot_{sd}"), lambda s, sd=sd: np.r_[s0.at(f"foot_{sd}")[:2] - go[:2], s.at(f"foot_{sd}")[2]], 0.002), pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, -1, 0)), s0.turn(f"foot_{sd}", (0, -1, 0)), 1.5),
+                 pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, 0, 1)), s0.turn(f"foot_{sd}", (0, 0, 1)), 1.5)]
+    want += [lambda s: (s.at("foot_l")[2] - s.at("foot_r")[2] - s0.at("foot_l")[2] + s0.at("foot_r")[2]) / 0.002]
+    return Pose(st, LEG("l") + LEG("r"), want, spec["digits"], note=steps_off.__doc__, more=dict(shift=go.tolist()))
+
+
+def torch_swings(sk):
+    """The torch arm swings forward by some 25 degrees: the light goes from the boards to the door."""
+    spec, a, s0 = first(sk, "officer_a", "stand")
+    return Pose(moved(a, upperarm_r=(0, 0, -15), lowerarm_r=(0, 0, -10), clavicle_r=(0, 0, -1), head=(-3, 0, 3)), [], [], spec["digits"], note=torch_swings.__doc__, more={"holds": spec["holds"]})
+
+
+def phone_down(sk):
+    """The moment before: the phone still a hand's breadth and a half from the ear. Play it from here to the first state."""
+    spec, a, s0 = first(sk, "friend", "phone")
+    return Pose(moved(a, lowerarm_r=(0, 0, 24), upperarm_r=(0, 2, -4), head=(-2, 1, 2)), [], [], spec["digits"], note=phone_down.__doc__, more={"holds": spec["holds"]})
+
+
+def steps_past(sk):
+    """One step past the curtain: the body goes 0.26 m forward over the left foot, the right foot comes through, the hand lets go."""
+    spec, a, s0 = first(sk, "nurse", "curtain")
+    go = np.array([-0.020, -0.260, 0.0])
+    l, rr = s0.at("foot_l")[:2] - go[:2], s0.at("foot_r")[:2] - go[:2] + [0, -0.50]
+    st = moved(a, pelvis=(-3, 0, -2), spine_03=(3, 0, 0), spine_05=(3, 0, 0), thigh_l=(0, 0, -16), calf_l=(0, 0, 0), thigh_r=(0, 0, 14), calf_r=(0, 0, 4), head=(5, 0, 0),
+               upperarm_r=(8, 18, 6), lowerarm_r=(0, 0, 6), upperarm_l=(0, 0, -9))
+    want = [point(lambda s: s.at("foot_l")[:2], l, 0.006), point(lambda s: s.at("foot_r")[:2], rr, 0.006), point(lambda s: s.at("foot_r")[2:3], s0.at("foot_r")[2:3], 0.006)]
+    return Pose(st, ["thigh_l", "calf_l", "foot_l", "thigh_r", "calf_r", "foot_r"], want, spec["digits"], note=steps_past.__doc__, more=dict(shift=go.tolist()))
+
+
+OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall": hair_out, "window": worktop_cup, "table": reaches, "door_b": steps_off},
+      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "stand": at_rest, "trolley_b": breathes, "armchair_b": leans_in, "stool_b": lab_breath, "stand_b": other_foot, "walk_b": other_step},
+      "partner": {"window": worktop_lean, "phone": phone_ear, "table": at_table},
+      "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r"), "phone_b": phone_down},
       "guest": {"stairs": frozen, "step": phone_read},
-      "officer_a": {"stand": at_rest, "car": looks_in}, "officer_b": {"stand": belt_hand},
-      "nurse": {"curtain": draws_curtain}}
+      "officer_a": {"stand": torch_low, "car": looks_in, "stand_b": torch_swings}, "officer_b": {"stand": belt_hand},
+      "nurse": {"curtain": draws_curtain, "curtain_b": steps_past}}
 OF = {who: {n: f for n, f in of.items() if f} for who, of in OF.items()}
 __all__ = ["OF", "HANG"]

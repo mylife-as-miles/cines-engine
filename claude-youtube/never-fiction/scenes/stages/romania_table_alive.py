@@ -17,6 +17,11 @@ try:
 except ImportError:
     cv2 = None
 
+try:
+    import romania_table_flame as body                             # needs numba; without it the older, simpler flame is drawn
+except ImportError:
+    body = None
+
 SHUTTER = 1 / 48
 
 
@@ -100,12 +105,21 @@ def seen(cam, item, layers):
 
 
 # ---------------------------------------------------------------- a candle's flame
+def flame_now(item, t):
+    """A flame in a quiet room at the time t. Its rhythm wanders, so that it never comes round again and no two candles keep step; now and then the air
+    moves a little. Its light rises and falls with it by three to five in a hundred."""
+    s = item["seed"]
+    p = 2 * math.pi * (t / 4.1 + 0.381 * s) + 1.1 * wander(t, 0.33, s)
+    air = 0.05 + 0.20 * max(0.0, wander(t, 0.23, s + 60)) ** 2
+    high = 1 + 0.036 * math.sin(3 * p) + 0.020 * math.cos(5 * p) + air * 0.060 * math.sin(5 * p) + 0.030 * wander(t, 0.5, s + 10)
+    strength = 1 + 0.022 * math.sin(4 * p) + air * 0.080 * math.sin(6 * p)
+    return dict(phase=p, draft=air, high=high, strength=strength, sway=0.060 * wander(t, 0.42, s + 20) + 0.26 * air * wander(t, 1.1, s + 30), gives=1 + 0.55 * (high - 1) + 0.80 * (strength - 1))
+
+
 def flame_state(item, t):
     """How this flame stands at the time t: its height, its lean, how much light it gives (1 = at rest)."""
-    s = item["seed"]
-    slow, quick = wander(t, 0.9, s), wander(t, 5.5, s + 50)
-    high = 1 + 0.085 * slow + 0.040 * quick
-    return high, 0.085 * wander(t, 0.55, s + 20) + 0.030 * wander(t, 3.2, s + 30), 1 + 0.050 * slow + 0.030 * quick
+    f = flame_now(item, t)
+    return f["high"], f["sway"], f["gives"]
 
 
 def flame(cam, item, layers, t, out, bright=1.0):
@@ -123,6 +137,12 @@ def flame(cam, item, layers, t, out, bright=1.0):
     S = max(1, int(math.ceil(5 / max(0.5, 2 * R * px)))) if r < 4 else 1
     S = min(S, 6)
     gx, gy = np.meshgrid(a + (np.arange((b - a) * S) + 0.5) / S, c + (np.arange((d - c) * S) + 0.5) / S)
+    if body is not None:
+        one = item["size"] * 0.0315 / 1.11                         # metres in one unit of the flame
+        I = body.look((gx - x0) / px / one, ((y0 - gy) / px + 0.0018) / one, cam, flame_now(item, t), item.get("lean", (0.0, 0.0)))
+        I = 1.35 * I.reshape(d - c, S, b - a, S, 3).mean((1, 3)).astype(np.float32)
+        out[c:d, a:b] += disc_blur(I, r) * see[..., None] * bright
+        return
     Z = (y0 - gy) / px / tilt + 0.0018
     T = Z / h
     tc = np.clip(T, 0, 1)
@@ -290,10 +310,21 @@ def add(lin, layers, meta, gains, t=0.0):
     return lin
 
 
+def gain_of(gains, n, d=1.0):
+    """The gain of a light group; "candle_her_2" listens to "candle_her" as long as it has none of its own."""
+    if n in gains:
+        return gains[n]
+    return gains.get(n[:-2], d) if n[-2:] in ("_1", "_2", "_3") else d
+
+
 def breath(meta, t):
-    """{light group: factor} at the time t: each candle's own light rises and falls with its flame."""
+    """{light group: factor} at the time t: each candle's own light rises and falls with its flame. A candle has two lamps side by side (<light> and
+    <light>_2, romania_table_ware.candle): the one the flame leans to is the stronger, and every shadow on the table moves with it."""
     out = {}
     for item in meta.get("alive", []):
         if item["kind"] == "flame" and item.get("light"):
-            out.setdefault(item["light"], []).append(flame_state(item, t)[2])
+            _, sway, gives = flame_state(item, t)
+            a = float(np.clip(7.0 * sway, -0.9, 0.9)) if item.get("pair") else 0.0
+            out.setdefault(item["light"], []).append(gives * (1 + a))
+            out.setdefault(item["light"] + "_2", []).append(gives * (1 - a))
     return {n: float(np.mean(v)) for n, v in out.items()}

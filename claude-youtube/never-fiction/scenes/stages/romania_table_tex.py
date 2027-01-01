@@ -401,10 +401,10 @@ def sweet_cut():
         rx, rz = wx - cx, (wy - cz) / sq
         r, a = np.hypot(rx, rz), np.arctan2(rz, rx) * tw + turn
         u, v = np.cos(a), np.sin(a)
-        pitch = 0.0083
-        q = r / pitch - a / (2 * np.pi) + 0.20 * noise(u * 1.5 + 7, v * 1.5 + r / 0.012, 53 + tw)
+        pitch = 0.0150 + 0.0020 * np.sin(a * 1.0 + 1.3 * tw)         # two thick turns to each strand, as an unhurried hand rolls them
+        q = r / pitch - a / (2 * np.pi) + 0.17 * noise(u * 1.5 + 7, v * 1.5 + r / 0.020, 53 + tw)
         f = q - np.floor(q)
-        thick = 0.185 + 0.12 * noise(u * 2.3 + 5, v * 2.3 + r / 0.007, 55 + tw)
+        thick = 0.170 + 0.10 * noise(u * 2.3 + 5, v * 2.3 + r / 0.012, 55 + tw)
         k = smooth((thick - np.abs(f - 0.5)) / 0.07)
         k = k * smooth((r - 0.0012) / 0.0012)
         fill = np.where(left == side, k, fill)
@@ -413,10 +413,10 @@ def sweet_cut():
     cell = np.maximum(0.85 * foam(x, y, 5, 0.00062, 0.55, 1.5), foam(x, y, 9, 0.00185, 0.7, 1.7) * smooth((noise(x / 0.008, y / 0.006, 50) - 0.1) / 0.3))
     grit = fractal(x / 0.0010, y / 0.0010, 57, 3)
     gaps = smooth((noise(x / 0.0052, y / 0.0034, 64) - 0.42) / 0.12) * smooth((fill - 0.2) / 0.3)                 # the filling shrinks from the dough
-    dough = tint((0, (0.640, 0.400, 0.130)), (0.5, (0.790, 0.580, 0.265)), (1, (0.850, 0.690, 0.390)))(np.clip(0.52 + 0.28 * fractal(x / 0.006, y / 0.004, 56, 3) + 0.20 * smooth(d / 0.018), 0, 1))
+    dough = tint((0, (0.700, 0.450, 0.145)), (0.5, (0.850, 0.620, 0.260)), (1, (0.900, 0.730, 0.390)))(np.clip(0.52 + 0.28 * fractal(x / 0.006, y / 0.004, 56, 3) + 0.20 * smooth(d / 0.018), 0, 1))
     nut = smooth((noise(x / 0.0023, y / 0.0020, 58) + 0.35 * grit - 0.34) / 0.14) * 0.85
-    filling = tint((0, (0.030, 0.0105, 0.0045)), (0.6, (0.078, 0.0290, 0.0115)), (1, (0.135, 0.056, 0.0225)))(np.clip(0.5 + 0.7 * grit, 0, 1))
-    filling = filling + (np.array((0.380, 0.205, 0.082), np.float32) * (0.9 + 0.3 * grit[..., None]) - filling) * nut[..., None]
+    filling = tint((0, (0.095, 0.0370, 0.0140)), (0.6, (0.175, 0.0730, 0.0280)), (1, (0.250, 0.115, 0.0460)))(np.clip(0.5 + 0.7 * grit, 0, 1))
+    filling = filling + (np.array((0.470, 0.270, 0.115), np.float32) * (0.9 + 0.3 * grit[..., None]) - filling) * nut[..., None]
     hole = np.maximum(cell * (1 - 0.75 * fill), gaps)
     dough = dough * (1.04 - np.array((0.20, 0.27, 0.36), np.float32) * cell[..., None])                          # a pore is a warm shade, not a black hole
     c = dough + (filling * (1 - 0.6 * gaps)[..., None] - dough) * np.clip(fill, 0, 1)[..., None]
@@ -921,7 +921,7 @@ def kitchen_dial():
 
 
 def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
-    """What a warm kitchen leaves on a cold window: a soft mist over the lower third, highest in the corners, beads that have grown too
+    """What a warm kitchen leaves on a cold window: a soft even mist, thicker towards the foot, beads that have grown too
     heavy and run, each leaving a clear lane with small drops standing in it, a row of fat ones along the foot.
     R: how thick the mist is, G: how high the water stands (drops as lenses), B: where there is a drop at all."""
     w, h = int(W * px), int(H * px)
@@ -930,8 +930,8 @@ def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
     x, y = X / px, Y / px                                          # metres, y = 0 at the foot of the pane
     u = np.abs(x / W - 0.5) * 2
     edge = 0.235 + 0.125 * u ** 3 + 0.050 * fractal(x * 7, y * 3.5, 801, 4, 0.55) + 0.020 * fractal(x * 30, y * 22, 802, 3)
-    mist = smooth((edge - y) / 0.170) * (0.90 + 0.10 * fractal(x * 60, y * 60, 803, 3))
-    mist = np.maximum(mist, 0.16 * smooth((u - 0.86) / 0.14) * smooth((0.60 - y) / 0.25))
+    veil = 0.40 + 0.60 * smooth((0.74 - y) / 0.72)                 # all over the pane, only thinner towards the top: no edge anywhere
+    mist = veil * (0.95 + 0.06 * fractal(x * 60, y * 60, 803, 3) + 0.13 * fractal(x * 4.5, y * 3.2, 804, 3, 0.5))
     water = np.zeros((h, w), np.float32)
 
     def drop(cx, cy, r, sx=1.0, sy=1.0, fat=1.0):

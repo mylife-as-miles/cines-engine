@@ -5,12 +5,21 @@ all the light there is, cold and grey-blue; only the judge's desk lamp burns, wa
 No people here, ever (`cast` is ignored). No arms, no crest, no flag, no name and no word: over the bench hangs a plain wooden shield.
 No particular court is meant.
 
-Cameras
-  wide    from the public seats at the back right, past the dock's glass, over counsel's rows to the bench and the windows
-  bench   the judge's empty chair, the shield and the lamp, from low in the well
-  dock    the dock with its glass and its empty seat, seen from beside the clerk's desk, the windows mirrored in it
+The sun is out, low and pale behind a thin sky: it comes through the windows, lies across counsel's rows and the front of the bench and
+reaches the judge's chair. The haze it is seen in is not rendered here but computed by gfx/court.py, free of noise, from the depth and from
+where the windows are (WINDOWS, SUN below), for every frame of the camera's move.
 
-    <bpy python> -I scenes/shoot.py -- court wide,bench,dock out/gfx/looks/court.png --res 960x540 --spp 24
+Cameras
+  wide     from the public seats at the back right, past the dock's glass, to the windows, counsel's rows and the bench
+  bench    the judge's empty chair, the shield, the clock and the lamp, from low in the well
+  dock     the dock with its glass and its empty seat, from beside the clerk's desk; written twice, with the sun and without (.dim)
+  door     past the dock's glass to the small door behind it, open on a dark stair
+  reports  two bound reports on the judge's desk, seen from the chair, the empty court behind them
+
+    <bpy python> -I scenes/shoot.py -- court all out/gfx/looks/court.png --res 960x540 --spp 24
+
+A camera rendered as final_<name>.png also gets its depth (final_<name>.depth.npz, glass looked through) and, where NEAR names what stands
+close, a second picture without that (final_<name>_bare.png, with its own depth): what the move of the camera uncovers.
 
 Metres, floor z = 0; the room runs along Y, the bench at +Y, the windows at -X.
 """
@@ -28,20 +37,26 @@ from mathutils import Matrix, Vector  # noqa: E402
 import setkit as sk  # noqa: E402
 import court_mats as mt  # noqa: E402
 
-EXPOSURE = -0.9
+EXPOSURE = 0.25
+SUN, SUN_ANGLE, SUN_W = (.80, .36, -.33), 2.6, 9.0                                # which way it shines; how wide its disc is behind the thin sky (degrees); W/m2
+DOOR = (-6.75, -5.90, 2.02)                                                 # the small door in the left wall behind the dock: y, y, height
 NOISE_THRESHOLD = .04
 X0, X1, Y0, Y1, H = -6.2, 6.2, -9.2, 7.6, 7.4
-WIN_Y, WIN_W, WIN_Z, WIN_H = (-3.9, .1, 4.1), 1.75, 2.35, 4.35             # windows: middles, width, sill, height to the top of the round head
+WIN_Y, WIN_W, WIN_Z, WIN_H = (-1.5, 1.6, 4.7), 1.75, 2.35, 4.35             # windows: middles, width, sill, height to the top of the round head
 DAIS, CAP = 1.05, 2.05                                                      # the judge's floor; the top of the bench's front
 BENCH_Y, BENCH_X = 4.75, 3.1
-DOCK = (-2.35, 2.35, -4.55, -2.35, .55, 1.62, 3.25)                         # x, x, y, y, floor, top of the panelling, top of the glass
+DOCK = (-2.35, 1.90, -5.00, -3.20, .55, 1.62, 3.25)                         # x, x, y, y, floor, top of the panelling, top of the glass
 COLD, WARM = (.66, .82, 1.0), (1.0, .80, .58)
 
 CAMERAS = {
-    "wide": dict(loc=(4.9, -7.9, 1.62), aim=(-1.1, 3.4, 2.15), lens=30, focus="fx_rows", fstop=5.6),
-    "bench": dict(loc=(2.05, .35, 1.32), aim=(-.55, 6.6, 2.72), lens=42, focus="fx_chair", fstop=3.5),
-    "dock": dict(loc=(-3.35, 2.9, 1.55), aim=(.35, -3.6, 1.95), lens=42, focus="fx_dock", fstop=4.0),
+    "wide": dict(loc=(4.6, -6.3, 2.05), aim=(-1.55, 3.9, 2.75), lens=26, focus="fx_rows", fstop=8.0),
+    "bench": dict(loc=(2.05, .35, 1.32), aim=(-.15, 6.6, 3.05), lens=38, focus="fx_chair", fstop=4.0),
+    "dock": dict(loc=(-3.35, 2.2, 1.60), aim=(.15, -4.2, 1.95), lens=42, focus="fx_dock", fstop=4.0),
+    "door": dict(loc=(-3.25, -1.15, 1.52), aim=(-5.55, -6.3, 1.22), lens=34, focus="fx_door", fstop=4.0),
+    "reports": dict(loc=(-.50, 6.12, 2.47), aim=(.06, 4.80, 1.95), lens=32, focus="fx_reports", fstop=5.6),
 }
+NEAR = {"wide": ("dock",), "door": ("dock",), "reports": ("report", "judge lamp", "bench cap", "blotter")}      # what stands close to these cameras (the beginnings of its names)
+WINDOWS = dict(x=X0, y=WIN_Y, wide=WIN_W, sill=WIN_Z, high=WIN_H)
 M = {}
 
 
@@ -149,17 +164,38 @@ def tree(name, at, height, seed):
 def room():
     bx("floor", X0, X1, Y0, Y1, -.1, 0, M["floor"], 0); bx("well carpet", -3.2, 3.9, -1.9, BENCH_Y - .1, 0, .010, M["carpet"], .004); bx("aisle carpet", 3.05, 4.25, Y0, 4.6, 0, .009, M["carpet"], .004)
     bx("ceiling", X0 - .5, X1, Y0, Y1, H, H + .1, M["ceiling"], 0); bx("wall right", X1, X1 + .2, Y0, Y1, 0, H, M["wall"], 0); bx("wall end", X0, X1, Y1, Y1 + .2, 0, H, M["wall"], 0); bx("wall back", X0, X1, Y0 - .2, Y0, 0, H, M["wall"], 0)
-    sheet("wall left", [[(Y0, 0), (Y1, 0), (Y1, H), (Y0, H)]] + [arch(c, WIN_W, WIN_Z, WIN_H) for c in WIN_Y], X0 - .21, .42, M["wall"])
+    sheet("wall left", [[(Y0, 0), (Y1, 0), (Y1, H), (Y0, H)]] + [arch(c, WIN_W, WIN_Z, WIN_H) for c in WIN_Y] + [[(DOOR[0], -.01), (DOOR[1], -.01), (DOOR[1], DOOR[2]), (DOOR[0], DOOR[2])]], X0 - .21, .42, M["wall"])
     for k, c in enumerate(WIN_Y):
         window(k, c); r = WIN_W / 2 + .05; n = 24; S = WIN_Z + WIN_H - WIN_W / 2; pts = [(c + r * math.cos(math.pi * i / n), S + r * math.sin(math.pi * i / n)) for i in range(n + 1)]                    # a plaster band round each head
         for i in range(n):
             (y0, z0), (y1, z1) = pts[i], pts[i + 1]; L = math.hypot(y1 - y0, z1 - z0) + .006; d = ((y1 - y0) / L, (z1 - z0) / L); slab(f"win{k} band{i}", [(-.06, 0), (.06, 0), (.06, L), (-.06, L)], .06, M["white"], Matrix.Translation((X0 + .02, y0, z0)) @ Matrix(((0, 1, 0, 0), (d[1], 0, d[0], 0), (-d[0], 0, d[1], 0), (0, 0, 0, 1))), .01, 2)
-    wall("dado left", "y", Y0, Y1, X0, 1, 0, 2.05, 14, M["oak"], M["panel"], cap=RAIL, rows=1); wall("dado right", "y", Y0, Y1, X1, -1, 0, 2.05, 14, M["oak"], M["panel"], cap=RAIL); wall("dado back", "x", X0, X1, Y0, 1, 0, 2.05, 10, M["oak"], M["panel"], cap=RAIL)
+    wall("dado left", "y", DOOR[1] + .09, Y1, X0, 1, 0, 2.05, 11, M["oak"], M["panel"], cap=RAIL, rows=1); wall("dado left back", "y", Y0, DOOR[0] - .09, X0, 1, 0, 2.05, 2, M["oak"], M["panel"], cap=RAIL, rows=1); stair(); wall("dado right", "y", Y0, Y1, X1, -1, 0, 2.05, 14, M["oak"], M["panel"], cap=RAIL); wall("dado back", "x", X0, X1, Y0, 1, 0, 2.05, 10, M["oak"], M["panel"], cap=RAIL)
     for s, a in ((-1, X0), (1, X1)): profile(f"cornice{s}", [(0, 0), (.05, 0), (.07, .06), (.16, .12), (.24, .20), (.26, .28), (0, .28)], Y0, Y1, M["white"], lambda q, o, u, a=a, s=s: (a - s * o, q, H - .28 + u))
     profile("cornice end", [(0, 0), (.05, 0), (.07, .06), (.16, .12), (.24, .20), (.26, .28), (0, .28)], X0, X1, M["white"], lambda q, o, u: (q, Y1 - o, H - .28 + u))
     for i, y in enumerate((-7.1, -3.1, .9, 4.9)): bx(f"beam{i}", X0, X1, y - .16, y + .16, H - .34, H, M["oak"], .02)
     s = bpy.data.objects.new("sky", bpy.data.meshes.new("sky")); bpy.data.objects.remove(s); bm = bmesh.new(); bm.faces.new([bm.verts.new(p) for p in ((-30, -50, -4), (-30, 50, -4), (-30, 50, 34), (-30, -50, 34))]); o = mesh("sky", bm, M["sky"]); o.visible_diffuse = o.visible_shadow = False
     for i, (x, y, h, q) in enumerate(((-13, 7.5, 9.5, 3), (-15, 15.5, 11, 8), (-12.5, 1.2, 8.5, 12), (-16, 24, 12, 21), (-14, -6, 9.5, 31))): tree(f"tree{i}", (x, y, -2.5), h, q)
+
+
+def stair():
+    """The small door behind the dock: an oak frame, the leaf open against the wall, and steps that go down into the dark."""
+    y0, y1, h = DOOR; X = X0
+    for n, a, b, c, d in (("l", y0 - .10, y0, 0, h + .10), ("r", y1, y1 + .10, 0, h + .10), ("t", y0, y1, h, h + .10)): bx(f"door frame {n}", X - .42, X + .05, a, b, c, d, M["oak2"], .010)
+    for s in (-1, 1): bx(f"stair wall{s}", X - 3.6, X - .40, (y0 if s < 0 else y1) + (-.12 if s < 0 else 0), (y0 if s < 0 else y1) + (0 if s < 0 else .12), -2.6, h + .6, M["stairwall"], 0)
+    bx("stair end", X - 3.7, X - 3.6, y0 - .1, y1 + .1, -2.6, h + .6, M["stairwall"], 0); bx("stair ceiling", X - 3.7, X - .40, y0 - .1, y1 + .1, h + .02, h + .1, M["stairwall"], 0); bx("stair landing", X - .75, X + .01, y0, y1, -.12, -.002, M["floor"], 0)
+    for i in range(12): bx(f"stair step{i}", X - .75 - .25 * (i + 1), X - .75 - .25 * i, y0, y1, -.19 * (i + 1) - .5, -.19 * (i + 1), M["stone"], .006)
+    cyl("stair rail", .019, (X - .55, y1 - .07, .92), (X - 3.4, y1 - .07, .92 - 2.85 * .76), M["steel"], 12); area("stair light", (X - 2.9, (y0 + y1) / 2, .5), (.25, .25), 1.6, (.86, .95, 1.0), (0, 0, 0), 170)
+    w = y1 - y0 - .012; R = Matrix.Translation((X + .052, y0 + .004, 0)) @ Matrix.Rotation(math.radians(101), 4, "Z").inverted(); k = w / 2                                     # hinged on its far side, folded back against the wall
+    for n, a, b, c, d, t, m in (("leaf", 0, w, .012, h - .008, .022, "oak"), ("top", .12, w - .12, h * .56, h - .14, .030, "panel"), ("foot", .12, w - .12, .22, h * .46, .030, "panel")): o = bx(f"door {n}", -t, t, a, b, c, d, M[m], .010); o.matrix_world = R @ Matrix.Translation((0, (a + b) / 2, (c + d) / 2))
+    for s in (-1, 1): o = cyl("door knob", .026, (0, 0, 0), (.055, 0, 0), M["brass"], 24, .030); o.matrix_world = R @ Matrix.Translation((.02 if s > 0 else -.02, w - .07, .98)) @ Matrix.Rotation(0 if s > 0 else math.pi, 4, "Z")
+
+
+def report(name, x, y, z, turn, m, thick=.021):
+    """A bound report, A4: plain card covers, a stack of paper between them, a black comb at its back. No word on it."""
+    R = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(turn), 4, "Z"); w, h = .210, .297
+    for n, x0, x1, y0, y1, z0, z1, q, b in (("back", 0, w + .003, 0, h + .003, 0, .0011, m, .0004), ("paper", .004, w, .0015, h + .0015, .0011, thick - .0011, "paper", .0006), ("front", 0, w + .003, 0, h + .003, thick - .0011, thick, m, .0004)): o = bx(f"{name} {n}", x0, x1, y0, y1, z0, z1, M[q], b); o.matrix_world = R @ Matrix.Translation(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
+    n = 21
+    for i in range(n): o = cyl(f"{name} comb{i}", thick * .56, (0, -.0034, 0), (0, .0034, 0), M["black"], 18); o.matrix_world = R @ Matrix.Translation((.006, .012 + (h - .024) * i / (n - 1), thick / 2))
 
 
 def chair(name, x, y, z, h=1.50, w=.62, turn=0.0, leather="red"):
@@ -192,7 +228,7 @@ def bench():
     for i, (x, h, t) in enumerate(((-1.75, 1.42, 6), (0, 1.72, -5), (1.75, 1.42, -3))): chair(f"judge chair{i}", x, y + 1.42, DAIS, h, .66 if i == 1 else .60, t)
     n = 20; w, h = .50, .62; S = [(-w / 2, h * .5), (w / 2, h * .5)] + [(w / 2 * math.cos(a) ** .8, h * .5 - h * .28 - h * .72 * math.sin(a) ** 1.25) for a in (math.pi / 2 * i / n for i in range(n + 1))] + [(-w / 2 * math.cos(a) ** .8, h * .5 - h * .28 - h * .72 * math.sin(a) ** 1.25) for a in (math.pi / 2 * (n - 1 - i) / n for i in range(n))]
     sc = lambda k: [(a * k, b * k) for a, b in S]; at = Matrix.Translation((0, Y1 - .66, 5.38)) @ Matrix.Rotation(math.radians(8), 4, "X"); slab("shield rim", sc(1.16), .07, M["oak2"], at, .018); slab("shield", sc(1.0), .05, M["gilt"], at @ Matrix.Translation((0, -.035, 0)), .020, 4)
-    lamp("judge lamp", .62, y + .42, CAP - .16, -18); bx("blotter", -.30, .22, y + .28, y + .66, CAP - .16, CAP - .153, M["green"], .003); bx("book a", -.98, -.74, y + .34, y + .68, CAP - .16, CAP - .10, M["red"], .006); bx("book b", -.97, -.75, y + .35, y + .66, CAP - .10, CAP - .055, M["green"], .006)
+    lamp("judge lamp", .62, y + .42, CAP - .16, -18); bx("blotter", -.30, .26, y + .36, y + .78, CAP - .16, CAP - .153, M["green"], .003); report("report a", -.20, y + .44, CAP - .153, 5.0, "blue"); report("report b", -.075, y + .405, CAP - .132, -11.0, "card")
 
 
 def clerk():
@@ -240,8 +276,8 @@ def witness():
 
 def gallery():
     """The public seats at the back, seen only as near, soft shapes."""
-    for k, y in enumerate((-6.15, -7.25)): bx(f"pew{k} seat", -3.4, 2.7, y - .42, y, .42, .46, M["top"], .012); bx(f"pew{k} back", -3.4, 2.7, y - .47, y - .43, .46, .95, M["oak2"], .012); bx(f"pew{k} cap", -3.4, 2.7, y - .50, y - .40, .94, .985, M["top"], .012)
-    for k, y in enumerate((-6.15, -7.25)):
+    for k, y in enumerate((-7.55, -8.45)): bx(f"pew{k} seat", -3.4, 2.7, y - .42, y, .42, .46, M["top"], .012); bx(f"pew{k} back", -3.4, 2.7, y - .47, y - .43, .46, .95, M["oak2"], .012); bx(f"pew{k} cap", -3.4, 2.7, y - .50, y - .40, .94, .985, M["top"], .012)
+    for k, y in enumerate((-7.55, -8.45)):
         for x in (-3.4, 2.7): slab(f"pew{k} end", [(0, 0), (-.50, 0), (-.54, .99), (-.40, 1.0), (-.36, .66), (-.02, .60), (.02, .50)], .06, M["oak2"], Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(90), 4, "Z"), .012)
 
 
@@ -257,12 +293,28 @@ def materials():
     V = dict(contrast=.62, rough=(.30, .48), coat=.28, tone_var=.14, figure=.032, stretch=20.0); M.clear()
     M.update(oak=mt.veneer("dark oak", (.118, .058, .026), "Z", **V), panel=mt.veneer("dark oak panels", (.138, .068, .030), "Z", **V), oak2=mt.veneer("oak", (.205, .108, .047), "X", **V), panel2=mt.veneer("oak panels", (.235, .126, .056), "Z", **V), top=mt.veneer("oak tops", (.250, .138, .062), "X", **dict(V, rough=(.24, .44), grain_rough=True, scratch=1.0, kick=0.0)),
              red=mt.leather("red leather", (.150, .016, .011), .46), green=mt.leather("green leather", (.020, .062, .034), .50), brass=mt.dark_metal("old brass"), gilt=mt.veneer("shield oak", (.33, .185, .075), "Z", **V), wall=mt.plaster("painted wall", (.50, .52, .40), bump=.05), white=mt.plaster("old white", (.66, .64, .56), grime=.25, bump=.03), ceiling=mt.plaster("ceiling", (.62, .60, .52), bump=.02),
-             floor=mt.boards("old boards"), carpet=mt.carpet("red carpet", (.075, .020, .018)), glass=mt.glass("dock glass", (.90, .955, .935), .045), pane=mt.glass("window pane", (.93, .96, .97), .02, .08), edge=mt.satin("glass edge", (.10, .34, .26), (.12, .2)), steel=mt.satin("steel", (.50, .51, .52), (.24, .36), 1.0), paper=mt.satin("paper", (.74, .71, .63), (.8, .9)),
+             stone=mt.plaster("worn stone", (.20, .20, .19), bump=.06), stairwall=mt.plaster("stair paint", (.21, .24, .22), bump=.05), blue=mt.satin("blue card", (.030, .050, .085), (.55, .75)), card=mt.satin("grey card", (.30, .31, .30), (.6, .8)), floor=mt.boards("old boards"), carpet=mt.carpet("red carpet", (.075, .020, .018)), glass=mt.glass("dock glass", (.90, .955, .935), .045), pane=mt.glass("window pane", (.93, .96, .97), .02, .08), edge=mt.satin("glass edge", (.10, .34, .26), (.12, .2)), steel=mt.satin("steel", (.50, .51, .52), (.24, .36), 1.0), paper=mt.satin("paper", (.74, .71, .63), (.8, .9)),
              shade=mt.satin("lamp shade", (.045, .050, .046), (.28, .40)), black=mt.satin("black", (.012, .012, .013), (.4, .6)), face=mt.satin("clock white", (.78, .77, .70), (.4, .5)), bulb=mt.glow("bulb", WARM, 30.0), sky=mt.sky("winter sky"), far=mt.matte("far trees", (.03, .035, .045), air=(.34, .42, .52)))
 
 
 def build(cast=True):
-    materials(); room(); bench(); clerk(); row(0, 1.95); row(1, .55); row(2, -.85); dock(); jury(); witness(); gallery(); clock(-4.55, Y1, 3.85)
-    area("bounce", (4.8, -2.0, 6.6), (5.0, 9.0), 70.0, (.90, .92, 1.0), (0, math.radians(28), 0))                                                  # the pale ceiling and far wall send the day back
-    for n, p in dict(fx_rows=(0, 1.6, 1.0), fx_chair=(0, BENCH_Y + 1.4, 2.4), fx_dock=(-.2, DOCK[3], 2.2)).items(): e = bpy.data.objects.new(n, None); bpy.context.scene.collection.objects.link(e); e.location = p
+    materials(); room(); bench(); clerk(); row(0, 1.95); row(1, .55); row(2, -.85); dock(); jury(); witness(); gallery(); clock(1.72, Y1, 5.42, r=.29)
+    l = bpy.data.lights.new("sun", "SUN"); l.energy, l.color, l.angle = SUN_W, (1.0, .955, .87), math.radians(SUN_ANGLE); o = bpy.data.objects.new("sun", l); bpy.context.scene.collection.objects.link(o); o.rotation_euler = Vector(SUN).to_track_quat("-Z", "Y").to_euler(); o.location = (X0 - 8, -3, 8)
+    area("bounce", (4.8, -2.0, 6.6), (5.0, 9.0), 110.0, (.93, .95, 1.0), (0, math.radians(28), 0))                                                  # the pale ceiling and far wall send the day back
+    for n, p in dict(fx_rows=(0, 1.6, 1.0), fx_chair=(0, BENCH_Y + 1.4, 2.4), fx_dock=(-.2, DOCK[3], 2.2), fx_door=(X0, (DOOR[0] + DOOR[1]) / 2, 1.2), fx_reports=(.02, BENCH_Y + .62, CAP - .10)).items(): e = bpy.data.objects.new(n, None); bpy.context.scene.collection.objects.link(e); e.location = p
     bpy.context.scene.cycles.transparent_max_bounces = 24
+
+
+def frame_metadata(name, sc, res):
+    """Beside a finished picture: its depth, what stands behind its near things, and the dock once more when the sun has gone."""
+    import setkit
+    import drive_night_depth as D
+    where = os.path.join(HERE, "..", "..", "out", "stages", "court"); stem = f"final_{name}"; spp = int(os.environ.get("COURT_SPP", 24)); rr = (sc.render.resolution_x, sc.render.resolution_y)
+    D.save(where, stem, "court")
+    near = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and o.name.startswith(NEAR.get(name, ("-",)))]
+    if near:
+        for o in near: o.hide_render = True
+        setkit.render(os.path.join(where, stem + "_bare.png"), max(8, spp // 2), rr, exposure=EXPOSURE, noise_threshold=NOISE_THRESHOLD * 1.5); D.save(where, stem + "_bare", "court")
+        for o in near: o.hide_render = False
+    if name == "dock": bpy.data.objects["sun"].hide_render = True; setkit.render(os.path.join(where, stem + ".dim.png"), spp, rr, exposure=EXPOSURE, noise_threshold=NOISE_THRESHOLD); bpy.data.objects["sun"].hide_render = False
+    return None

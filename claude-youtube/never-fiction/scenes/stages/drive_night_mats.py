@@ -27,7 +27,7 @@ def keep(name):
 
 
 # ---------------------------------------------------------------- weather
-DIALS = dict(wet=1.0, her_mist=0.55, red_mist=0.72, run=0.0)
+DIALS = dict(star_x=0.0, star_y=0.0, star_z=0.0, wet=1.0, her_mist=0.55, red_mist=0.72, run=0.0)
 _dials = {}
 
 
@@ -134,7 +134,7 @@ def mortar():
     T = Mat("mortar")
     P = T.pos()
     g = T.noise(P, 60, 4, 0.65)
-    col = T.stops(g, (0.25, (0.115, 0.105, 0.090)), (0.55, (0.20, 0.185, 0.160)), (0.8, (0.28, 0.262, 0.232)))
+    col = T.stops(g, (0.25, (0.24, 0.222, 0.192)), (0.55, (0.36, 0.336, 0.294)), (0.8, (0.46, 0.434, 0.386)))      # paler than any brick, wet or dry
     col = _wall_weather(T, col, T.xyz()[2], P)
     return finish(T, col, 0.95, None, T.bumped(g * 0.5 + T.noise(P, 260, 2, 0.7) * 0.5, 0.0040), sheen=0.12)
 
@@ -157,7 +157,7 @@ def brickwork(kind="red", seed=0.0):
     c = _brick_tone(T, r, kind)
     P = T.pos()
     c = T.times(c, T.noise(P, 55, 3, 0.65).ramp(0.25, 0.8, 0.68, 1.25))
-    c = T.mix(joint, c, (0.20, 0.185, 0.160))
+    c = T.mix(joint, c, (0.36, 0.336, 0.294))
     c = _wall_weather(T, c, z, P)
     return finish(T, c, 0.9, None, T.bumped(joint.inv() + T.noise(P, 130, 2, 0.6) * 0.4, 0.006), sheen=0.34)
 
@@ -218,7 +218,7 @@ def painted(hexa, rough=0.35, wear=0.25):
 
 
 @keep("concrete")
-def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete"):
+def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete", porous=1.0, sheen=0.30, stains=0.0):
     """Cast concrete: kerbs, copings, sills, slabs. Each part its own tone; fines worn to the stone, black lichen, moss."""
     T = Mat(name)
     P = T.pos()
@@ -233,7 +233,19 @@ def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete"):
     lich = T.noise(P, 24, 4, 0.66).ramp(0.60, 0.68)
     c = T.mix(lich * 0.55, c, (0.028, 0.028, 0.026))
     h = T.noise(P, 150, 3, 0.7) * 0.5 + (worn * stone.ramp(0.0, 0.5, 1.0, 0.0)) * 0.5
-    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15)
+    if stains:                                                                    # a pavement's years, all colour and no relief: sand in the cement, gum, rust and oil, and damp that has not dried
+        grit, gc = T.vor(P, 210, ("Distance", "Color"))
+        gr, gg, _ = T.sep(gc, rgb=True)
+        speck = T.stops(gr, (0.0, (0.21, 0.205, 0.20)), (0.45, (0.40, 0.39, 0.37)), (0.8, (0.62, 0.61, 0.58)), (1.0, (0.85, 0.84, 0.81)))
+        c = T.times(T.vec("MULTIPLY", c, T.mix(grit.ramp(0.10, 0.40, 1.0, 0.0) * 0.8 * stains, (0.5, 0.5, 0.5), speck)), 2.0)
+        wet_ = (T.noise(T.warp(P, 0.20, 2.4), 0.95, 5, 0.62) + (T.noise(P, 9, 4, 0.66) - 0.5) * 0.22).ramp(0.50, 0.60) * dial(T, "wet")
+        old = (T.noise(T.warp(P, 0.12, 5.0), 3.3, 5, 0.66) + (T.noise(P, 30, 3, 0.7) - 0.5) * 0.15).ramp(0.58, 0.72)
+        gum, kc = T.vor(P, 2.6, ("Distance", "Color"))
+        kr, _, _ = T.sep(kc, rgb=True)
+        c = T.times(c, 1.0 - wet_ * 0.42 * stains)
+        c = T.mix(old * 0.42 * stains, c, (0.060, 0.050, 0.038))
+        c = T.mix((gum * 0.385).ramp(0.011, 0.016, 1.0, 0.0) * kr.over(0.45) * 0.7 * stains, c, (0.045, 0.045, 0.045))
+    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15, porous=porous, sheen=sheen)
 
 
 # ---------------------------------------------------------------- the ground
@@ -254,25 +266,25 @@ def road():
     P = T.pos()
     x, y, z = T.xyz()
     F = T.comb(x, y, 0.0)
-    water = T.attr("water") + (T.noise(F, 7.0, 4, 0.62) - 0.5) * 0.009
+    water = T.attr("water") + (T.noise(F, 5.0, 3, 0.55) - 0.5) * 0.0035
     patch, track, w = T.attr("patch"), T.attr("track"), dial(T, "wet")
+    damp_ = w * 0.45                                                              # damp, not flooded: what stands as water, stands in the gutter and the wheel tracks
     h1, c1, r1 = _stones(T, F, 92.0, 1.0)
     h2, c2, r2 = _stones(T, T.vec("ADD", F, (3.3, 7.1, 0.0)), 190.0, 0.8)
     mac = T.noise(F, 1.4, 4, 0.6)
     h = T.fmix(patch.over(0.5), h1 * 0.72 + h2 * 0.28, h2 * 0.75)
     bit = T.times((0.0125, 0.0130, 0.0150), mac.ramp(0.2, 0.8, 0.6, 1.5))
     col = T.mix(h.ramp(0.30, 0.66) * T.fmix(patch.over(0.5), 1.0, 0.45), bit, T.mix(0.35, c1, c2))
-    col = T.times(col, T.fmix(track, 1.12, 0.74))
+    col = T.times(col, T.fmix(track, 1.00, 0.72))
     # everything is wet; wheels have pressed the film thin and smooth, the low places hold water
     soak = (T.noise(F, 0.9, 4, 0.6) * 0.55 + track * 0.42 + T.noise(F, 15, 3, 0.6) * 0.25).ramp(0.20, 0.72)
-    fill = (water + (1.0 - h) * 0.0045).ramp(0.0000, 0.0052) * w
-    col = T.times(col, T.fmix(w, 1.35, soak.ramp(0, 1, 0.86, 0.58, False)) * fill.ramp(0, 1, 1.0, 0.62, False))
-    rough = T.fmix(fill, T.fmix(w, 0.80, T.fmix(soak, 0.44, 0.24)), 0.035)
-    bump = T.bumped(h, 0.0052, T.fmix(fill, T.fmix(patch.over(0.5), 1.0, 0.6) * T.fmix(w * soak, 1.0, 0.55), 0.02))
-    bump = T.bumped(T.noise(F, 24, 3, 0.55), 0.0007, fill.inv() * 0.8, bump)
-    T.set(color=col, rough=rough, spec=0.5, coat=w * soak * 0.45, coat_rough=0.20, normal=bump)
+    fill = (water + (1.0 - h) * 0.0030).ramp(0.0012, 0.0062) * w
+    col = T.times(col, T.fmix(damp_, 1.20, soak.ramp(0, 1, 0.50, 0.30, False)) * fill.ramp(0, 1, 1.0, 0.62, False))
+    rough = T.fmix(fill, T.fmix(damp_, 0.86, T.fmix(soak, 0.62, 0.40)), 0.035)
+    bump = T.bumped(h, 0.0020, T.fmix(fill, T.fmix(patch.over(0.5), 1.0, 0.6), 0.02))                # chippings only: a slower wave in it reads as open water
+    T.set(color=col, rough=rough, spec=T.fmix(fill, h.ramp(0.25, 0.70, 0.05, 0.30), 0.5), coat=damp_ * soak * h.ramp(0.35, 0.75) * 0.40, coat_rough=0.30, normal=bump)      # only the tops of the stones shine: no sheet of light across the road
     T.put(T.b.inputs["Coat IOR"], 1.33)
-    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0016, 0.7, T.bumped(T.noise(F, 5, 2, 0.5), 0.0006)))
+    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0012, 0.7))
     return T.m
 
 
@@ -581,7 +593,7 @@ def _dirt(T, P, z):
     return (z.ramp(0.20, 0.78, 0.92, 0.10) + (n - 0.5) * 0.85 - run.ramp(0.52, 0.70) * 0.30).ramp(0.22, 0.95)
 
 
-def car_paint(name, hexa, metallic, dust=1.0, livery=False):
+def car_paint(name, hexa, metallic, dust=1.0, livery=False, shine=False):
     """Paint under lacquer, road film, and the rain on it: beads close together on what faces the sky, a few on the flanks,
     and the clean lines they have drawn running down."""
     T = Mat(name)
@@ -611,6 +623,16 @@ def car_paint(name, hexa, metallic, dust=1.0, livery=False):
     T.set(color=col, rough=T.fmix(d, 0.34, 0.62), metal=T.fmix(d, metallic, 0.05), coat=T.fmix(d, 1.0, T.fmix(w, 0.25, 0.80)),
           coat_rough=(T.fmix(d, 0.018, T.fmix(w, 0.30, 0.10)) + bloom * 0.22), spec=0.5, normal=nm)
     T.put(T.b.inputs["Coat Normal"], nm)
+    if shine:                                                                     # what the lacquer mirrors: a pale strip of sky along the shoulder, and one hard star of the lamp on the edge of the roof
+        R = S(T, T.once("tc", lambda: T.n("ShaderNodeTexCoord")).outputs["Reflection"])
+        rx, ry, rz = T.sep(R)
+        band = rz.ramp(0.26, 0.40) * rz.ramp(0.50, 0.68, 1.0, 0.0) * T.noise(P, 1.7, 2).ramp(0.25, 0.7, 0.55, 1.0) * (1.0 - d * 0.75).clamp()
+        star = (rx * dial(T, "star_x") + ry * dial(T, "star_y") + rz * dial(T, "star_z")).ramp(0.99990, 0.99998) * 90.0      # star_x..z: the way to the lamp, set for each camera (drive_night.star)
+        add = T.n("ShaderNodeAddShader")
+        T.nt.links.new(T.b.outputs[0], add.inputs[0])
+        T.nt.links.new(T.shader("ShaderNodeEmission", Color=(0.74, 0.87, 1.0), Strength=band * 0.085 + star), add.inputs[1])
+        T.surface(add.outputs[0])
+        T.m.cycles.emission_sampling = "NONE"
     return T.m
 
 
@@ -792,25 +814,26 @@ def _plate(name, ground=(0.54, 0.345, 0.016), mid=0.760, film=0.34):
 def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.045, 0.947)):
     """Everything a car of drive_night_car needs. feet: height of the lower edge of its side, rear and front glass."""
     own = "her" if tag == "her" else "red"                                       # every other car shares the red one's mist
-    def plain(name, c, rough, metal=0.0, spec=0.5, film=None, coat=0.0, beads=0.0):
+    def plain(name, c, rough, metal=0.0, spec=0.5, film=None, coat=0.0, beads=0.0, soil=0.5):
         T = Mat(f"{tag} {name}")
         P = T.obj()
         col = T.times(c, T.noise(P, 30, 3, 0.6).ramp(0.2, 0.8, 0.75, 1.25))
         if film is None and not beads:
             T.set(color=col, rough=rough, metal=metal, spec=spec, coat=coat, coat_rough=0.05)
             return T.m
-        return finish(T, T.mix(_dirt(T, P, T.oxyz()[2]) * 0.5 * dust, col, (0.050, 0.047, 0.042)), rough, damp(T, film or 0.3, P=P, lie=(0.3, 0.9), big=2.0, mid=9), None, porous=0.0, beads=beads, P=P, metal=metal, spec=spec)
-    paint = car_paint(f"{tag} paint", hexa, metallic, dust)
+        return finish(T, T.mix(_dirt(T, P, T.oxyz()[2]) * soil * dust, col, (0.050, 0.047, 0.042)), rough, damp(T, film or 0.3, P=P, lie=(0.3, 0.9), big=2.0, mid=9), None, porous=0.0, beads=beads, P=P, metal=metal, spec=spec)
+    paint = car_paint(f"{tag} paint", hexa, metallic, dust, shine=tag == "her")
+    k = (0.85, 0.88, 0.88) if tag == "her" else (0.36, 0.38, 0.39)                       # his lamps are off: clear glass over grey, a dull glint at most
     return dict(
         paint=paint, paint_low=paint, void=dark(0.003), black=plain("black", (0.016, 0.017, 0.018), 0.50, film=0.4, beads=0.8),
         black_gloss=plain("black gloss", (0.008, 0.008, 0.009), 0.12), rubber=plain("rubber", (0.012, 0.012, 0.013), 0.55),
         steel=plain("steel", (0.40, 0.40, 0.41), 0.4, 1.0), lamp_red=_tail(f"{tag} tail lens", 0.055 if tag == "her" else 0.0), lamp_high=_lens(f"{tag} high lens", [(0.66, (0.12, 0.005, 0.005)), (0.90, (0.16, 0.006, 0.006))]),
-        lamp_clear=_lens(f"{tag} head lens", [(0.60, (0.85, 0.88, 0.88)), (0.95, (0.85, 0.88, 0.88))], [(0.50, 0.700, 0.055), (0.66, 0.705, 0.040)]), lamp_bowl=plain("bowl", (0.55, 0.56, 0.57), 0.22, 1.0),
+        lamp_clear=_lens(f"{tag} head lens", [(0.60, k), (0.95, k)], [(0.50, 0.700, 0.055), (0.66, 0.705, 0.040)]), lamp_bowl=plain("bowl", (0.55, 0.56, 0.57) if tag == "her" else (0.13, 0.135, 0.14), 0.22 if tag == "her" else 0.42, 1.0),
         lamp_bowl_red=plain("tail bowl", (0.50, 0.50, 0.50), 0.30, 0.9),
         glass_side=car_glass(f"{tag} side glass", "side", (0.62, 0.72, 0.70), feet[0], own, 0.26),
         glass_rear=car_glass(f"{tag} rear glass", "rg", (0.55, 0.66, 0.64), feet[1], own, 0.24),
         glass_front=car_glass(f"{tag} windscreen", "ws", (0.70, 0.80, 0.77), feet[2], own, 0.27, ((-0.22, 1.300, 0.08, 0.42), (0.17, 1.255, 0.36, 0.30), (-0.03, 1.340, 0.62, 0.36)) if tag == "her" else ()),
-        plate_rear=_plate(f"{tag} plate"), plate_front=_plate(f"{tag} front plate", (0.62, 0.63, 0.60), 0.470, 0.26), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
-        mirror=plain("mirror", (0.80, 0.82, 0.84), 0.02, 1.0), tyre=plain("tyre", (0.017, 0.017, 0.018), 0.62, film=0.25),
-        trim=plain("wheel trim", lin(trim), 0.34, 0.35, film=0.2, beads=0.5), cloth=plain("seat cloth", (0.045, 0.050, 0.060), 0.95, spec=0.2),
+        plate_rear=_plate(f"{tag} plate"), plate_front=_plate(f"{tag} front plate", (0.62, 0.63, 0.60) if tag == "her" else (0.24, 0.245, 0.235), 0.470, 0.26), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
+        mirror=plain("mirror", (0.80, 0.82, 0.84), 0.02, 1.0), tyre=plain("tyre", (0.0048, 0.0048, 0.0052), 0.78, spec=0.22, film=0.04, soil=0.04),
+        trim=plain("wheel trim", lin(trim), 0.34, 0.35, film=0.2, beads=0.5, soil=0.25), cloth=plain("seat cloth", (0.045, 0.050, 0.060), 0.95, spec=0.2),
         cabin=plain("cabin plastic", (0.022, 0.023, 0.025), 0.62))

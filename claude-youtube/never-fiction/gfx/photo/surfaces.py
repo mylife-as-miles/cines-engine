@@ -17,9 +17,10 @@ from prints import fbm  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "out/gfx/cache"
 PHOTO = ROOT / "out/archive/photos/maria_released_wmp.jpg"
-WIDE, EDGE = 118.0, 6.0                                            # the picture's width and its white border, mm
+WIDE, EDGE = 118.0, 4.2                                            # the picture's width and its white border, mm
 REF = 3.60                                                         # light leaving pure white paper there (irradiance / pi)
 BOARD, WALL = (-.36, -.44, .72, .44), (-.42, -.01, .84, .42)       # x, y|z, width, height in metres
+BORDER = (.400, .333, .232)                                       # its paper, yellowed: less light than her face
 BR, WR = 6.0, 5.0                                                  # texels per mm
 
 
@@ -38,34 +39,38 @@ def unprint(rgb):
 
 def photo():
     a = cv2.imread(str(PHOTO))[..., ::-1].astype(np.float64) / 255; h, w = a.shape[:2]; res = w / WIDE; e = round(EDGE * res); L = unprint(a) / REF
-    print("picture", (w, h), "as paper: 99.9 %% below %.2f, brightest %.2f" % (np.percentile(L, 99.9), L.max())); o = np.empty((h + 2 * e, w + 2 * e, 3), np.float32); o[:] = (.925, .915, .890)
+    print("picture", (w, h), "as paper: 99.9 %% below %.2f, brightest %.2f" % (np.percentile(L, 99.9), L.max())); o = np.empty((h + 2 * e, w + 2 * e, 3), np.float32); o[:] = BORDER
     k = .90; o[e:e + h, e:e + w] = np.where(L > k, k + .70 * (1 - np.exp(-(L - k) / .70)), L);              # above white paper it bends off softly (on screen: .97 becomes .95)
     np.save(CACHE / "photo_print.npy", o.astype(np.float16)); print("print %.1f x %.1f mm" % (o.shape[1] / res, o.shape[0] / res), flush=True); return o.shape[1] / res, o.shape[0] / res
 
 
 def board():
-    """Three pale boards, scrubbed for years: soft early wood worn a little lower than the rings, dents, a cup's faint ring."""
+    """The top of an old cupboard: two wide boards under a brown varnish, darker in the grain, rubbed pale where hands and things have been."""
     w, h = round(BOARD[2] * 1000 * BR), round(BOARD[3] * 1000 * BR); X, Y = np.meshgrid((np.arange(w) + .5) / BR, (np.arange(h) + .5) / BR); r = np.random.default_rng(8)
-    col, hgt = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32); joint = np.ones((h, w), np.float32); y0 = -6.0
-    for k, wide in enumerate((150, 158, 162)):
+    col, hgt = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32); rough = np.zeros((h, w), np.float32); joint = np.ones((h, w), np.float32); y0 = -40.0
+    for k, wide in enumerate((268, 260)):
         m = (Y >= y0) & (Y < y0 + wide); ys = np.nonzero(m.any(1))[0]; a, b = ys[0], ys[-1] + 1; y = (Y[a:b] - y0 - wide / 2).astype(np.float32); x = X[a:b].astype(np.float32); n = b - a
-        wob = 5.5 * fbm(n, w, BR, 210, 20 + k, 2, (2.4, 1)) + 1.1 * fbm(n, w, BR, 40, 30 + k, 2, (5, 1)); yc, z0 = (-18, 34, -46)[k], (30, 21, 40)[k] + (x - 360) * (.030, -.022, .034)[k]
-        rad = np.sqrt((y - yc + wob) ** 2 + z0 ** 2) * (1, .94, 1.07)[k]; rg = rad / 4.3 + .30 * fbm(n, w, BR, 90, 40 + k, 2, (4, 1)); q = rg - np.floor(rg); years = np.random.default_rng(50 + k).uniform(.55, 1.15, 400)[np.clip(np.floor(rg).astype(int), 0, 399)]
-        late = np.clip((q - .42) / .50, 0, 1) ** 1.7 * (1 - np.clip((q - .955) / .045, 0, 1)) * years
-        f = fbm(n, w, BR, .55, 60 + k, 2, (70, 1)); f2 = fbm(n, w, BR, 2.6, 70 + k, 2, (34, 1)); pores = np.clip(fbm(n, w, BR, .30, 80 + k, 1, (16, 1)) - 1.55, 0, 1)
-        early, dark = np.array((.590, .385, .180)) * (1, .955, 1.03)[k], np.array((.370, .195, .068)); c = early[None, None] * (1 - late[..., None] * .62) + dark[None, None] * (late[..., None] * .62); c = c * (1 + .035 * f + .030 * f2 - .20 * pores)[..., None] * (1 + .035 * fbm(n, w, BR, 260, 90 + k, 2))[..., None]
-        col[a:b] = c; hgt[a:b] = .050 * late + .010 * f - .03 * pores + .05 * fbm(n, w, BR, 120, 95 + k, 2); e = np.minimum(Y[a:b] - y0, y0 + wide - Y[a:b]); joint[a:b] = np.clip((e - .12) / .55, 0, 1); hgt[a:b] -= .40 * np.exp(-e / .55); y0 += wide
-    for _ in range(120):                                                                                  # dents and scratches of use
-        x, y, L, a = r.uniform(0, w), r.uniform(0, h), r.uniform(2, 26) * BR, r.uniform(0, 6.28); cv2.line(hgt, (int(x), int(y)), (int(x + L * np.cos(a)), int(y + L * np.sin(a))), float(hgt[int(y), int(x)] - r.uniform(.008, .035)), 1, cv2.LINE_AA)
-    col *= (.25 + .75 * joint)[..., None]; cx, cy = (.118 - BOARD[0]) * 1000 * BR, (-.128 - BOARD[1]) * 1000 * BR; d = np.hypot(X * BR - cx, Y * BR - cy) / BR; ring = np.exp(-((d - 34.5) / .85) ** 2) + .35 * np.exp(-((d - 33.2) / 1.6) ** 2)
-    ring *= np.clip(.55 + .45 * fbm(h, w, BR, 22, 5, 2), 0, 1); col *= 1 - ring[..., None] * np.array((.10, .16, .22)); gloss = np.clip(.60 + .06 * fbm(h, w, BR, 30, 6, 3), .4, .9)
-    bake("board", col, hgt, BR, gloss)
+        wob = 9 * fbm(n, w, BR, 230, 20 + k, 2, (2.2, 1)) + 1.6 * fbm(n, w, BR, 46, 30 + k, 2, (5, 1)); rad = np.sqrt((y - (-30, 52)[k] + wob) ** 2 + ((24, 30)[k] + (x - 360) * (.034, -.026)[k]) ** 2); rg = rad / 5.6 + .30 * fbm(n, w, BR, 90, 40 + k, 2, (4, 1)); q = rg - np.floor(rg)
+        late = np.clip((q - .30) / .62, 0, 1) ** 1.5 * (1 - np.clip((q - .95) / .05, 0, 1)); f = fbm(n, w, BR, .55, 60 + k, 2, (70, 1)); f2 = fbm(n, w, BR, 2.6, 70 + k, 2, (34, 1)); pores = np.clip(fbm(n, w, BR, .32, 80 + k, 1, (18, 1)) - 1.25, 0, 1); rub = np.clip(.5 * fbm(n, w, BR, 95, 90 + k, 3) + .25 * fbm(n, w, BR, 12, 92 + k, 2, (6, 1)) + .18, 0, 1)
+        g = np.clip(.62 * late + .10 * f + .09 * f2 + .16, 0, 1)[..., None]; c = np.array((.054, .0245, .0100)) * (1, 1.10)[k] * (1 - g) + np.array((.0150, .0062, .0029)) * g; c = c * (1 - .45 * pores)[..., None]; c = c + (np.array((.072, .039, .0185)) - c) * (.42 * rub * (1 - .6 * g[..., 0]))[..., None]
+        col[a:b] = c; hgt[a:b] = .030 * late + .008 * f - .045 * pores + .05 * fbm(n, w, BR, 120, 95 + k, 2); rough[a:b] = .47 + .05 * f2 + .16 * rub + .10 * pores; e = np.minimum(Y[a:b] - y0, y0 + wide - Y[a:b]); joint[a:b] = np.clip((e - .15) / .7, 0, 1); hgt[a:b] -= .35 * np.exp(-e / .6); y0 += wide
+    for _ in range(170):                                                                                  # dents and scratches of use
+        x, y, L, a = r.uniform(0, w), r.uniform(0, h), r.uniform(2, 34) * BR, r.normal(0, .5) + (1.57 if r.random() < .2 else 0); d = (int(x), int(y)), (int(x + L * np.cos(a)), int(y + L * np.sin(a))); cv2.line(hgt, *d, float(hgt[int(y), int(x)] - r.uniform(.008, .03)), 1, cv2.LINE_AA); cv2.line(rough, *d, .62, 1, cv2.LINE_AA)
+    col *= (.18 + .82 * joint)[..., None] * (1 + .06 * fbm(h, w, BR, 150, 6, 3))[..., None]; bake("board", col, hgt, BR, np.clip(rough, .36, .8))
+
+
+def dots(w, h):
+    """The paper's pattern: small lozenges in a half drop, 17 mm apart. How much ink, 0..1. (No leaves: on this wall they look like shadows.)"""
+    X, Y = np.meshgrid((np.arange(w) + .5) / WR, (np.arange(h) + .5) / WR); a = np.zeros((h, w), np.float32)
+    for dx, dy in ((0, 0), (8.5, 11.0)): x, y = (X + dx) % 17 - 8.5, (Y + dy) % 22 - 11; d = np.abs(x) / 1.25 + np.abs(y) / 2.1; a = np.maximum(a, np.clip((1 - d) * 4, 0, 1)); a = np.maximum(a, .55 * np.clip(1.6 - np.hypot(x, np.abs(y) - 3.6) * 3.2, 0, 1))
+    return a.astype(np.float32)
 
 
 def wall():
-    """Limewashed plaster, many coats: cream, never quite flat, a few brush strokes."""
-    w, h = round(WALL[2] * 1000 * WR), round(WALL[3] * 1000 * WR); hgt = .55 * fbm(h, w, WR, 170, 1, 2) + .16 * fbm(h, w, WR, 38, 2, 3) + .045 * fbm(h, w, WR, 9, 3, 3) + .009 * fbm(h, w, WR, 1.6, 4, 2) + .018 * fbm(h, w, WR, 3.2, 5, 2, (11, 1))
-    c = np.array((.345, .190, .046), np.float32)[None, None] * (1 + .020 * fbm(h, w, WR, 130, 6, 3) + .010 * fbm(h, w, WR, 9, 7, 3))[..., None]; bake("wall", c, hgt, WR, np.full((h, w), .92, np.float32))
+    """The wall of the village room, close: dark green paper over uneven plaster, its small pattern worn thin long ago."""
+    w, h = round(WALL[2] * 1000 * WR), round(WALL[3] * 1000 * WR); slow, mid, fine = fbm(h, w, WR, 150, 6, 3), fbm(h, w, WR, 17, 7, 4), fbm(h, w, WR, 1.9, 8, 3); hgt = .70 * fbm(h, w, WR, 170, 1, 2) + .24 * fbm(h, w, WR, 38, 2, 3) + .060 * fbm(h, w, WR, 9, 3, 3) + .014 * fbm(h, w, WR, 1.6, 4, 2) + .024 * fbm(h, w, WR, 3.2, 5, 2, (11, 1))
+    c = np.array((.0118, .0203, .0143), np.float32)[None, None] * np.clip(1 + .09 * slow + .07 * mid + .05 * fine, .5, 1.6)[..., None]; thin = np.clip(.62 + .30 * mid + .34 * fine, 0, 1) * np.clip(.8 + .3 * slow, .3, 1); a = cv2.GaussianBlur(dots(w, h), (0, 0), .8) * np.clip(thin * 1.25, 0, 1) * .72
+    c = c + (np.array((.0300, .0365, .0205), np.float32) - c) * a[..., None]; bake("wall", c, hgt + .012 * a, WR, np.full((h, w), .90, np.float32))
 
 
 def bake(name, col, hgt, res, rough):

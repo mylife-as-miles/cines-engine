@@ -133,6 +133,37 @@ def between(rig):
     return M
 
 
+# ------------------------------------------------------------------------------------------------ the torch
+def torch(name, rig, sd):
+    """A plain black torch in a closed hand, its head past the index finger; and its beam, off until somebody gives it power."""
+    w, a, c, p, L = hand_frame(rig, sd)
+    at, z = w + a * L * 0.86 + p * 0.026, unit(c + 0.10 * a)        # across the palm, under the curled fingers
+    x = unit(np.cross(z, p))
+    y = np.cross(z, x)
+    prof = [(-0.082, 0.0), (-0.082, 0.0112), (-0.080, 0.0128), (-0.060, 0.0130), (-0.058, 0.0122), (0.040, 0.0122), (0.044, 0.0132), (0.060, 0.0168), (0.088, 0.0172), (0.090, 0.0160), (0.0895, 0.0140), (0.084, 0.0138), (0.084, 0.0)]
+    n = 40
+    t = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    V = np.vstack([at + z * h + r * (np.cos(t)[:, None] * x + np.sin(t)[:, None] * y) for h, r in prof])
+    F, which = [], []
+    for i in range(len(prof) - 1):
+        for j in range(n):
+            F.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
+            which.append(int(i == len(prof) - 2))
+    glass = material("torch glass", (0.6, 0.62, 0.62), 0.12)
+    b = glass.node_tree.nodes["Principled BSDF"]
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (1.0, 0.97, 0.90, 1), 0.0
+    o = add(name, V, F, [material("torch", (0.011, 0.011, 0.012), 0.42), glass], which)
+    from mathutils import Matrix
+    lamp = bpy.data.lights.new(f"{name}_beam", "SPOT")
+    lamp.energy, lamp.spot_size, lamp.spot_blend, lamp.shadow_soft_size, lamp.color = 0.0, np.radians(34), 0.7, 0.012, (1.0, 0.96, 0.88)
+    q = bpy.data.objects.new(lamp.name, lamp)
+    bpy.context.scene.collection.objects.link(q)
+    M = np.eye(4)
+    M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = y, x, -z, at + z * 0.093           # a lamp shines along its own -z
+    q.matrix_world = Matrix(M)
+    return [o, q]
+
+
 # ------------------------------------------------------------------------------------------------ the dressing
 def reach(Q, n):
     """Distance from the origin to the convex outline of flat points, in n directions."""
@@ -270,6 +301,9 @@ def give(cid, pose, spec, holder, rig, body):
     """Everything a pose of cast_spec.json puts in or on somebody's hands."""
     out = []
     for side, what in spec.get("holds", {}).items():
+        if what == "torch":
+            out += torch(f"{cid}_torch", rig, side[0])
+            continue
         out.append(phone(f"{cid}_phone", between(rig) if side == "both" else in_hand(rig, side[0], "ear" if what == "phone at the ear" else "read")))
     if spec.get("dressing"):
         out.append(dressing(rig, body, spec["dressing"][0]))

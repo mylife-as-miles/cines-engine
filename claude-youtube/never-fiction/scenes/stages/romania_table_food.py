@@ -167,7 +167,7 @@ def materials():
         "peel": peel(), "flesh": flesh(), "pith": k_plain("pith", (0.700, 0.600, 0.420), 0.75, var=0.08), "shell": nutshell(), "stalk": k_plain("stalk", (0.110, 0.130, 0.040), 0.7),
         "kernel": k_plain("walnut kernel", (0.400, 0.235, 0.095), 0.55, var=0.35, scale=160.0, bump=0.6, dist=0.0012), "roll": leafroll(), "polenta": polenta(),
         "sauce": wet("tomato sauce", (0.240, 0.030, 0.006), (0.400, 0.095, 0.015), 0.10), "cream": wet("sour cream", (0.780, 0.740, 0.640), (0.800, 0.765, 0.680), 0.24, 0.5, 18.0, 0.004),
-        "dill": k_plain("dill", (0.050, 0.105, 0.022), 0.6), "crumb": k_plain("crumb", (0.500, 0.350, 0.190), 0.85, var=0.3, scale=500.0), "sugar": k_plain("sugar", (0.800, 0.780, 0.740), 0.35),
+        "dill": k_plain("dill", (0.050, 0.105, 0.022), 0.6), "crumb": k_plain("crumb", (0.720, 0.540, 0.300), 0.85, var=0.3, scale=500.0), "sugar": k_plain("sugar", (0.800, 0.780, 0.740), 0.35),
         "crumb dark": k_plain("crumb dark", (0.190, 0.080, 0.028), 0.8, var=0.4, scale=500.0)})
 
 

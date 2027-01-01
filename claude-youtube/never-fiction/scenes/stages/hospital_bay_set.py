@@ -250,6 +250,46 @@ def bedhead(x=-1.30, z=1.70, L=1.20, strength=340.0):
     return cov
 
 
+def exit_sign(x, z, w=0.44, h=0.20):
+    """Over the doors at the far end: the lit green box with the running figure, a doorway and an arrow. No word on it."""
+    from hospital_bay_kit import Mat
+
+    def glow(name, rgb, k):
+        m = Mat(name)
+        e = m.n("ShaderNodeEmission")
+        m.put(e.inputs["Color"], rgb)
+        m.put(e.inputs["Strength"], k)
+        m.surface(e.outputs[0])
+        m.m.cycles.emission_sampling = "NONE"
+        return m.m
+    green, white = glow("exit green", (0.010, 0.420, 0.130), 2.6), glow("exit white", (0.80, 1.00, 0.88), 3.6)
+    o = holder("exit sign", (x, YE - 0.075, z))
+    rbox("exit box", (w + 0.024, 0.050, h + 0.024), (0, 0.027, 0), M["white enamel"], 0.006, 3, parent=o)
+    parts = [rbox("exit face", (w, 0.003, h), (0, 0, 0), green, 0, parent=o)]
+
+    def flat(name, pts):
+        q = prism(name, pts, 0.0015, white, 0, parent=o, rot=(math.pi / 2, 0, 0), loc=(0, -0.0018, 0))
+        parts.append(q)
+
+    def limb(pts, a, b):
+        for (x0, z0), (x1, z1), r0, r1 in zip(pts, pts[1:], np.linspace(a, b, len(pts)), np.linspace(a, b, len(pts))[1:]):
+            d = math.hypot(x1 - x0, z1 - z0)
+            n = (-(z1 - z0) / d, (x1 - x0) / d)
+            flat("exit limb", [(x0 + n[0] * r0, z0 + n[1] * r0), (x0 - n[0] * r0, z0 - n[1] * r0), (x1 - n[0] * r1, z1 - n[1] * r1), (x1 + n[0] * r1, z1 + n[1] * r1)])
+    flat("exit door", [(0.030, -0.082), (0.030, 0.082), (0.092, 0.082), (0.092, -0.082)])
+    cx = -0.022
+    flat("exit head", [(cx + 0.010 + 0.0135 * math.cos(q), 0.058 + 0.0135 * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 14, endpoint=False)])
+    limb([(cx + 0.002, 0.040), (cx - 0.012, -0.012)], 0.0130, 0.0105)
+    limb([(cx - 0.010, -0.008), (cx + 0.018, -0.034), (cx + 0.014, -0.074)], 0.0085, 0.0060)
+    limb([(cx - 0.014, -0.010), (cx - 0.026, -0.044), (cx - 0.062, -0.050)], 0.0085, 0.0060)
+    limb([(cx + 0.006, 0.034), (cx + 0.030, 0.014), (cx + 0.046, 0.024)], 0.0055, 0.0042)
+    limb([(cx - 0.004, 0.036), (cx - 0.034, 0.026), (cx - 0.046, -0.002)], 0.0055, 0.0042)
+    limb([(0.118, 0.0), (0.172, 0.0)], 0.0095, 0.0095)
+    flat("exit arrow", [(0.166, 0.034), (0.204, 0.0), (0.166, -0.034)])
+    li = light("exit light", "AREA", (x, YE - 0.16, z - 0.02), 5.0, (0.06, 1.00, 0.34), (w, h), aim=(x, YE - 3.0, 0.0), spread=170)
+    group("exit", li, *parts)
+
+
 def nightlight(name, x, y, side, power=5.5):
     """A louvred night lamp low in the wall: it lights the floor and nobody's eyes. side: +1 looks to +x, -1 to -x."""
     h = holder(name, (x, y, 0.365), 90 if side > 0 else -90)
@@ -263,8 +303,8 @@ def nightlight(name, x, y, side, power=5.5):
 def lamps():
     from hospital_bay_kit import Mat
     bedhead()
-    # one fitting in two is left on at night; the near one is the unsteady one
-    for k, (y, on, s, rgb) in enumerate(((5.2, None, 0, TUBE), (8.4, "flicker", 330.0, TUBE), (11.6, None, 0, TUBE), (14.8, "tubes", 240.0, TUBE), (18.0, None, 0, TUBE), (21.2, "tubes", 95.0, OLD))):
+    # one fitting in two burns in full, those between at a third: a ward at night, open and in use. The third is the unsteady one
+    for k, (y, on, s, rgb) in enumerate(((5.2, "dim", 110.0, TUBE), (8.4, "tubes", 330.0, TUBE), (11.6, "flicker", 330.0, TUBE), (14.8, "dim", 110.0, TUBE), (18.0, "dim", 110.0, TUBE), (21.2, "tubes", 260.0, TUBE))):
         batten(f"batten{k}", 1.41 + 0.004 * k, y, on, s, rgb, tilt=(0.4, -0.3, 0.8, 0.2, -0.5, 0.3)[k])
     m = Mat("night lamp")
     e = m.n("ShaderNodeEmission")
@@ -274,6 +314,7 @@ def lamps():
     m.m.cycles.emission_sampling = "NONE"
     for k, (x, y, sd) in enumerate(((X0, 1.75, 1), (PX1, 4.75, 1), (PX1, 9.6, 1), (PX1, 13.3, 1), (X1, 7.3, -1), (X1, 12.0, -1), (X1, 16.1, -1), (X1, 20.3, -1))):
         nightlight(f"night{k}", x, y, sd)
+    exit_sign(1.41, 2.335)
     # the hall: one of the new panels over the chairs, turned down; the screens of an empty desk behind us
     panel = light("hall panel", "AREA", (-0.67, 1.30, 2.585), 76.0, NIGHT, (0.56, 0.56), rot=(0, 0, 0), spread=150)
     panel.visible_glossy = True                                                     # the polish of floor and chairs shows it

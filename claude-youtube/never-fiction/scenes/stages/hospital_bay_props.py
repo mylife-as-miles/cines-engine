@@ -153,11 +153,11 @@ def bedding(p):
     q = cloth.pillow()
     a = math.radians(b["tilt"])
     h = holder("pillow place", (0, 0, 0), 0, p)
-    d = 0.485                                                                       # up the slope from the hinge
-    off = 0.085 + 0.006                                                             # the pillow's own underside is at -0.085; the sheet under it
+    d = 0.330                                                                       # up the slope from the hinge
+    off = 0.085 - 0.022                                                             # the pillow's own underside is at -0.085: it lies heavily, a little into the sheet and the mattress
     h.location = (0.022, b["hinge"] + d * math.cos(a) - off * math.sin(a), b["top"] + d * math.sin(a) + off * math.cos(a))
     h.rotation_euler = (a, 0, 0)
-    h2 = holder("pillow turn", (0, 0, 0), -7.5, h)
+    h2 = holder("pillow turn", (0, 0, 0), -4.0, h)
     o = mesh("pillow", q["V"], q["F"].astype(int), M["pillowcase"], smooth=179, uv=q["uv"], parent=h2)
     o.modifiers.new("sub", "SUBSURF").render_levels = 1
     k = cloth.blanket()
@@ -587,7 +587,7 @@ def extra_mats():
     from hospital_bay_kit import Mat
     mats.plastic("trolley grey", (0.300, 0.350, 0.352), 0.40, 0.35, 500.0, dirt=0.35)
     mats.metal("chair steel", (0.42, 0.44, 0.44), 0.30, dull=0.28)
-    mats.cotton("stand hoodie", (0.110, 0.145, 0.200), 1.5, 0.0)
+    mats.cotton("stand hoodie", (0.070, 0.082, 0.066), 1.5, 0.0)
     mats.cotton("stand jeans", (0.030, 0.045, 0.085), 0.8, 0.0)
     mats.plastic("stand hair", (0.018, 0.014, 0.011), 0.62, 0.9, 420.0, dirt=0.0)
     mats.plastic("stand skin", (0.420, 0.270, 0.200), 0.55, 0.15, 500.0, dirt=0.0)
@@ -614,12 +614,13 @@ def build():
     dispenser((0.0, 0.0, 0.0), 0, "gloves").location = (-0.20, 6.50, 1.30)
     g = dispenser((0, 0, 0), -90, "gel")
     g.location = (0.20, 4.30, 1.18)
+    dispenser((0.32, 4.72, 1.20), 90, "gel")                                         # and one on the corridor's side, where everybody passes
     pedal_bin((-0.10, 6.02, 0), -90)
     only("monitor", monitor((-2.12, 6.18, 1.70), 14))
     cabinet((-2.33, 5.60, 0), 90)
     kidney((-2.34, 5.52, 0.800), 62)
     stool((-0.02, 5.10, 0), 20)
-    drip_stand((0.66, 6.10, 0), 15)
+    drip_stand((2.16, 12.90, 0), 15)
     exam_lamp()
     sitter()
     people()

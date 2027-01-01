@@ -1,10 +1,11 @@
 """Stage: a student's room, lit by a television we never see. Its light moves over the wall; the picture is nobody's business.
 
 The screen is six lamps in two rows (groups tv1 .. tv6, left to right, upper row second), so one render holds every programme:
-any look of a shot is a colour for each of the six. With the set off a street lamp comes through the slatted blind (group "street",
-with the yard's teal sky); by day the blind is drawn up (group "day").
+any look of a shot is a colour for each of the six. With the set off a street lamp comes through the slatted blind (groups "street" and, what one sees between
+the slats, "out") and the corridor's tube past the door (group "hall"); by day the blind is drawn up (groups "day" and, seen, "sky").
 
-Cameras: wall (the light on a bare wall: room for the chapter's name), wall_day (the same wall by plain daylight, nothing on it), him
+Cameras: wall (the light on a wall with a jacket on a hook: room for the chapter's name on its left), wall_day (the same wall by plain
+daylight, the hooks empty), him
 (from behind, half the height of the picture: see student_spot), chair (the same chair, empty, the set off), arm (the arm of the chair),
 shelf (ordinary things), day (a mug, a duvet, a rucksack), wide, desk. him_size: `him` with a stand-in.
 States beside a final, the same picture under nine different shots: _night _day _white _room _sea _black _lab _face _red, and _off.
@@ -79,7 +80,7 @@ def build_mats():
     mats.metal("copper", (0.40, 0.20, 0.11), 0.34)
     mats.lens_glass("jar glass", 0.05, 0.02)
     things.build_mats()
-    mats.cotton("stand hoodie", (0.110, 0.145, 0.200), 1.5, 0.0)
+    mats.cotton("stand hoodie", (0.070, 0.082, 0.066), 1.5, 0.0)
     mats.cotton("stand jeans", (0.030, 0.045, 0.085), 0.8, 0.0)
     mats.plastic("stand hair", (0.018, 0.014, 0.011), 0.62, 0.9, 420.0, dirt=0.0)
     mats.plastic("stand skin", (0.420, 0.270, 0.200), 0.55, 0.15, 500.0, dirt=0.0)
@@ -195,9 +196,8 @@ def cover(name, rgb):
     m = Mat(name, rgb, 0.46)
     o = m.obj()
     a = m.noise(o, 16.0, 6.0, 0.68)
-    edge = m.mr(m.pointy(), 0.515, 0.57, 0.0, 1.0)
-    col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), mats.k(rgb, 0.84), mats.k(rgb, 1.15))
-    col = m.mix(m.mul(edge, m.mr(m.noise(o, 60.0, 5.0, 0.7), 0.44, 0.62, 0.0, 0.8)), col, (0.48, 0.48, 0.45))
+    col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), mats.k(rgb, 0.90), mats.k(rgb, 1.10))
+    col = m.mix(m.mr(m.noise(o, 110.0, 5.0, 0.7), 0.60, 0.72, 0.0, 0.30), col, (0.48, 0.48, 0.45))
     m.set(base=col, rough=m.add(0.40, m.mul(m.sub(a, 0.5), 0.3)))
     m.bump(m.noise(o, 420.0, 3.0, 0.6), 0.12, 0.0004)
     return m.m
@@ -257,6 +257,7 @@ def shell():
         b = lathe("putty", [(0, 0.0022), (0.004, 0.0018), (0.0065, 0.0006), (0.007, 0), (0, 0)], M["blu tack"], 9, loc=(W - 0.0002, y_ + rng.uniform(-.01, .01), z_), rot=(0, -math.pi / 2, rng.uniform(0, 3)))
         b.scale = (1.0, rng.uniform(0.6, 1.3), 1.0)
     tube("nail", [(W, 1.18, 1.93), (W - 0.016, 1.18, 1.934)], 0.0011, M["chrome"], seg=8)
+    only("jacket", things.hooks((W, 0.665, 1.865)))
 
 
 def shelf():
@@ -432,24 +433,33 @@ def lamps():
     yard = light("yard", "AREA", (1.73, D + 1.10, 1.75), 18.0, (0.30, 0.50, 0.74), (2.2, 1.6), aim=(1.73, D, 1.45))
     lamp = light("street lamp", "SUN", (-6.0, D + 9.0, 5.0), 3.8, (0.85, 0.95, 1.00), aim=(-6.0 + 0.56, D + 9.0 - 0.80, 5.0 - 0.215))
     lamp.data.angle = math.radians(0.42)
-    gap = light("door gap", "AREA", (1.35, 0.0, 0.02), 0.25, (0.80, 1.0, 0.86), (0.76, 0.02), aim=(1.2, 1.2, 0.0))
+    hall = light("door ajar", "AREA", (0.93, 0.02, 1.02), 28.0, (0.88, 1.00, 0.90), (0.10, 1.95), aim=(1.95, 2.60, 0.80), spread=130)     # the corridor's tube past a door that never shuts
     from hospital_bay_kit import Mat as Mt
-    for name, tag, lo, hi, k, grp in (("night outside", "blind_down", (0.018, 0.034, 0.064), (0.050, 0.084, 0.138), 1.0, "street"), ("day outside", "blind_up", (0.46, 0.60, 0.74), (0.80, 0.92, 1.00), 7.0, "day")):
+    from teaching_lab import image
+    for name, tag, k, grp in (("night outside", "blind_down", 1.0, "out"), ("day outside", "blind_up", 3.6, "sky")):
         m = Mt(name)
         e = m.n("ShaderNodeEmission")
-        z = m.xyz(m.world())[2]
-        m.put(e.inputs["Color"], m.mix(m.mr(z, 0.9, 2.4, 0.0, 1.0, soft=True), lo, hi))
+        if grp == "out":
+            x0, x1, y, z0, z1 = -2.5, 6.0, D + 2.6, -1.0, 5.0
+            m.put(e.inputs["Color"], m.mix(m.mr(m.xyz(m.world())[2], 0.9, 2.4, 0.0, 1.0, soft=True), (0.018, 0.034, 0.064), (0.050, 0.084, 0.138)))
+        else:                                                                       # by day the other houses of the same university, seen from one floor up
+            x0, x1, y, z0, z1 = -38.0, 52.0, D + 30.0, -3.1, 13.8
+            g = m.n("ShaderNodeGamma")
+            m.put(g.inputs["Color"], m.image(image("outside_wide"), m.uv(), color=True))
+            g.inputs["Gamma"].default_value = 2.2
+            m.put(e.inputs["Color"], g.outputs[0])
         m.put(e.inputs["Strength"], k)
         m.surface(e.outputs[0])
         m.m.cycles.emission_sampling = "NONE"
-        o = mesh(name, [(-2.5, D + 2.6, -1.0), (6.0, D + 2.6, -1.0), (6.0, D + 2.6, 5.0), (-2.5, D + 2.6, 5.0)], [(0, 1, 2, 3)], m.m, smooth=None)
+        o = mesh(name, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], [(0, 1, 2, 3)], m.m, smooth=None, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
         o.visible_shadow = False
         only(tag, o)
         ll.group(grp, o)
-    ll.group("street", yard, lamp, gap)
+    ll.group("street", yard, lamp)
+    ll.group("hall", hall)
     # by day an overcast sky fills the window; a pale wall across the yard gives some of it back from below
-    day = light("day sky", "AREA", (1.73, D + 0.62, 2.10), 165.0, (0.74, 0.88, 1.00), (1.9, 1.3), aim=(1.73, D - 0.6, 1.05))
-    low = light("day yard", "AREA", (1.73, D + 0.50, 0.90), 26.0, (0.90, 0.96, 0.92), (1.6, 0.6), aim=(1.73, D - 0.5, 1.9))
+    day = light("day sky", "AREA", (1.73, D + 0.62, 2.10), 600.0, (0.92, 0.96, 1.00), (1.9, 1.3), aim=(1.73, D - 0.6, 1.05))
+    low = light("day yard", "AREA", (1.73, D + 0.50, 0.90), 95.0, (0.96, 0.97, 0.94), (1.6, 0.6), aim=(1.73, D - 0.5, 1.9))
     ll.group("day", day, low)
 
 
@@ -490,9 +500,9 @@ def things_for(c):
             o.hide_render = o["only"] not in show
 
 
-NIGHT = dict(street=1.0, day=0.0)
-OFF = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=1.0, day=0.0)
-DAY = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=0.0, day=1.0)
+NIGHT = dict(street=1.0, out=1.0, hall=0.25, day=0.0, sky=0.0)
+OFF = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=2.2, out=1.5, hall=0.8, day=0.0, sky=0.0)
+DAY = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=0.0, out=0.0, hall=0.0, day=1.0, sky=1.0)
 STATES = dict({k: rl.tv_tiles(k) for k in rl.LOOKS}, off=OFF)
 UP = ("blind_up", "mug", "rucksack", "desk_mug")
 
@@ -502,13 +512,13 @@ def tv(look):
 
 
 BACK = dict(loc=(2.15, -0.65, 1.12), aim=(1.46, 3.00, 1.12), lens=37, focus="student_spot", fstop=3.2, shift=(0.0, -0.060), before=things_for)
-WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.20, 1.58), lens=35, focus=None, fstop=5.6, before=things_for)
+WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.08, 1.56), lens=35, focus=None, fstop=5.6, before=things_for)
 CAMERAS = {
-    "wall": dict(WALL, gains=tv("day"), states=STATES),
+    "wall": dict(WALL, gains=tv("day"), states=STATES, show=("blind_down", "desk_mug", "jacket")),
     "wall_day": dict(WALL, gains=DAY, show=UP),
-    "him": dict(BACK, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
+    "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
-    "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
+    "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
     "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, gains=tv("room"), states=STATES, before=things_for),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
@@ -516,4 +526,4 @@ CAMERAS = {
 }
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))
 for c_ in CAMERAS.values():                                                          # lamps that are dark in a picture cost it no time
-    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street",) if c_["gains"] is DAY else ("day",)
+    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall") if c_["gains"] is DAY else ("day", "sky")

@@ -92,11 +92,12 @@ def _array(path, res):
         im.pixels.foreach_get(px)
     finally:
         bpy.data.images.remove(im)
-    if (w, h) != tuple(res):
+    if (w, h) != tuple(res) and not bpy.context.scene.render.use_crop_to_border:
         raise RuntimeError(f"layer {path} is {w}x{h}, not {res}")
     return px.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
+LIVE = None                                                                         # a function that renders in the place of renderer(), when all is set
 LAST = {}                                                                           # depth of the last render, metres from the camera's plane
 
 
@@ -192,12 +193,12 @@ def in_focus():
     return float((dof.focus_object.matrix_world.translation - cam.matrix_world.translation).dot(fwd) if dof.use_dof and dof.focus_object else dof.focus_distance if dof.use_dof else np.median(LAST["depth"])), fwd
 
 
-def write_camera(path):
-    """Lens and shift as Blender has them, and the plane in focus."""
+def write_camera(path, **more):
+    """Lens and shift as Blender has them, and the plane in focus. more: the exposure and the gains this picture was developed with."""
     cam, (z, fwd) = bpy.context.scene.camera, in_focus()
     dof = cam.data.dof
     with open(os.path.splitext(path)[0] + ".camera.json", "w") as f:
-        json.dump(dict(lens=cam.data.lens, fstop=round(dof.aperture_fstop, 3) if dof.use_dof else 64.0, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd]), f)
+        json.dump(dict(lens=cam.data.lens, fstop=round(dof.aperture_fstop, 3) if dof.use_dof else 64.0, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd], **more), f)
 
 
 def render_layers(samples, res, skip=(), **kw):
@@ -516,6 +517,8 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         if b:
             sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b
         bpy.context.view_layer.update()
+        if LIVE:                                                                     # hospital_bay_living.py: only the people, over a picture that is there
+            return LIVE(out, samples, res)
         stem = os.path.splitext(os.path.basename(out))[0]
         final = stem.startswith(("final", "color"))
         deep = final or c.get("deep") or os.environ.get("DEEP")
@@ -541,7 +544,7 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
                     except Exception as e:                                          # the picture is worth more than its depth
                         print("DEPTH stays the picture's own, with its lens blur:", repr(e), flush=True)
                 write_depth(out)
-                write_camera(out)
+                write_camera(out, exposure=c.get("exposure", exposure), gains={n: [float(q) for q in np.atleast_1d(v)] for n, v in c.get("gains", {}).items()})
                 if c.get("deep"):
                     write_ids(out)
                 if deep and c.get("near") and LAST.get("ids") is not None:

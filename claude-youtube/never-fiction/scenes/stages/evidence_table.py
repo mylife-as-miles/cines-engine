@@ -2,17 +2,13 @@
 piece: paper with torn and cut edges, a plain watch, a phone without a maker, the judge's printed remarks. Real sizes, seen from
 a hand's breadth away. No people. Nothing on it is invented: times and words are the court record's (design/FACTS.md).
 
-THE TWO THREADS. The time of his arrest, 3.42am, is printed on a slip, and the slip is torn through the figures. One half is his,
-the other belongs to the people looking for her. His lies in the moving light of a television, theirs in the light of a window.
-Whenever the film comes back to the table the night is later and the halves are closer, in the white light of the lamp; at 3.42
-they meet and the time can be read. The tear stays visible. STATE holds the night: one entry per return.
+The film's table shots are made by gfx/table (see gfx/README.md), which takes its oak and its lamp from here (evidence_export.py).
+What is left in this stage are the three first sketches for the night as two threads, as stills.
 
 Cameras
-  threads   the torn time, the watch, the slips laid so far (state: TABLE_STATE, default "2.40")
-  record    a page of the judge's remarks, one sentence in focus
-  phone     the phone leaning on the papers, one message on it
-  wide      the table with its lamp
-  rows, dial   the two other ideas for the threads, kept as sketches
+  threads   the time 3.42am on a slip torn through the figures, each half in its own light (state: TABLE_STATE, default "2.40")
+  rows      two rows of time slips in the lamp's pool
+  dial      one clock face with two hands for two sides
 
     <bpy python> -I scenes/shoot.py -- evidence_table threads out/gfx/looks/x.png --res 960x540 --spp 24 --nograde
 """

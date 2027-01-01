@@ -16,7 +16,7 @@ Programmes
     pulse      the blue of a patrol car far off, in the glass of the hall (group blue), turning
 
 Gains of other groups are constant. The tone is Blender's own AgX Base Contrast through the table in out/stages/agx_base.npz
-(written once by hospital_bay_relight.py), then the film's grade out of scenes/shoot.py with its grain moving.
+(written once by hospital_bay_relight.py), then the glow of lamps and windows (edit/halo.py), the film's grade out of scenes/shoot.py and its moving grain (edit/grain.py).
 """
 import math
 import os
@@ -30,13 +30,50 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 TABLE = os.path.join(HERE, "..", "..", "out", "stages", "agx_base.npz")
 LO, HI = -13.0, 9.0                                                                        # log2 of scene light at the table's ends
-HALO = ((3, 0.045), (11, 0.040), (38, 0.030), (120, 0.018))                                 # as drive_night_light.develop
-HALL_HALO = ((4, 0.03), (16, 0.03), (60, 0.025))
+HALO = ((2.2, 0.03),)                                                                       # the lens alone: the glow of lamps and windows is the editor's (edit/halo.py)
+HALL_HALO = HALO
 
 
 def grade():
-    src = re.search(r"GRADE = \((.*?)\)\nCOLD", open(os.path.join(HERE, "..", "shoot.py")).read(), re.S).group(1)
-    return "".join(re.findall(r'"([^"]*)"', src)).replace("allf=u", "allf=t+u")
+    """The film's print as scenes/shoot.py has it, its grain at the end."""
+    return "".join(re.findall(r'"([^"]*)"', re.search(r"GRADE = \((.*?)\)\nCOLD", open(os.path.join(HERE, "..", "shoot.py")).read(), re.S).group(1)))
+
+
+def roll(pictures, size, out, camera, fps=24, deliver=(1920, 1080), graded=True):
+    """Print a clip the way the film is printed: the pictures (uint16 rgb, `size`) through `camera` (an ffmpeg filter: look, move,
+    size), then lamps and windows glow (edit/halo.py), then the print with moving grain (edit/grain.py)."""
+    import threading
+    sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
+    import grain
+    import halo
+    W, H = deliver
+    one = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb48le", "-s", f"{size[0]}x{size[1]}", "-r", f"{fps:g}", "-i", "-", "-vf", camera, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def feed():
+        for q in pictures:
+            one.stdin.write(q.tobytes())
+        one.stdin.close()
+    th = threading.Thread(target=feed, daemon=True)
+    th.start()
+    two, n = None, 0
+    while True:
+        raw = one.stdout.read(W * H * 3)
+        if len(raw) < W * H * 3:
+            break
+        rgb = halo.halo(np.frombuffer(raw, np.uint8).reshape(H, W, 3))
+        if two is None:
+            vf = grain.moving(grade(), sum(ord(c) * (i + 7) for i, c in enumerate(os.path.basename(out))) % 9973, grain.level(rgb)) if graded else "null"
+            os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+            two = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", f"{fps:g}", "-i", "-", "-filter_complex" if ";" in vf else "-vf", vf,
+                                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+        two.stdin.write(rgb.tobytes())
+        n += 1
+    th.join()
+    two.stdin.close()
+    if one.wait() or two.wait():
+        raise RuntimeError("ffmpeg failed")
+    return n
 
 
 def cube(path):
@@ -198,12 +235,7 @@ def main(a):
     n = int(round((T + float(o("--tail", 0))) * fps))
     z = "1" if push == 1.0 else f"1+({push}-1)*(1-cos(PI*min(on/{max(n - 1, 1)},1)))/2"
     big = f",scale={W * 2}:{H * 2}:flags=lanczos" if push != 1.0 else ""                     # a slow push must not step from pixel to pixel
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf + big + ready(z) + tail, "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for i in range(n):
-        p.stdin.write(enc(F.frame(PROGRAMMES[name](i / fps, T, **kw))).tobytes())
-    p.stdin.close()
-    if p.wait():
-        raise RuntimeError("ffmpeg failed")
+    roll((enc(F.frame(PROGRAMMES[name](i / fps, T, **kw))) for i in range(n)), (F.w, F.h), out, vf + big + ready(z), fps, (W, H), "--nograde" not in a)
     print(f"MOVE {out}: {n} pictures, {n / fps:g} s, {name}")
 
 

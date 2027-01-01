@@ -92,6 +92,20 @@ The workflow scripts that ran these rounds are kept in each film's `record/workf
 Cloth is the usual trap: a garment made for another body will not sit right, and no amount of patching fixes it. Use
 clothes made for the body, or sewing patterns with a cloth solver, and say early if neither is possible.
 
+### Light and surfaces from formulas (1 January 2027)
+
+The author's finds, all read and tried on our own pictures. We take methods and functions, never their pictures; no credits on screen; the notices stand in each production's `gfx/THIRD_PARTY.md`.
+
+| Source | What it gives us | Where it is used |
+| --- | --- | --- |
+| gokayfem/imprint-chroma (MIT) | Lamps and lit windows that spread a little and stay warm; grain that follows brightness | `never-fiction/edit/halo.py`, `edit/grain.py`, on every drawn shot, never on real photographs or footage |
+| gokayfem/glsl-studies (MIT) | Living flame, drops that run, paper that bends and lets light through, twisted yarn, letters pressed into paper, height maps for asphalt, slabs, plaster, brick | `tools/glsl_still.js` draws them here for free |
+| gokayfem/shader-skills (MIT) | The functions behind the studies, with explanations: mist, soft shadows, noise | Read when one of our own surfaces is written |
+| gokayfem/video-light-transfer (MIT) | One film's changing light drives a lamp in another | `never-fiction/scenes/tv_light.py`: a television's light measured from a film of our own |
+| gokayfem/imprint-glsl (the author's, used with their leave) and imprint-panels (MIT) | Small print that neither crawls nor shimmers on a moving surface | The record on the table. In our own sets the camera is known, so nothing has to be tracked |
+
+Distance fields (SDF) are for surfaces, mist and worn edges, and, with people, for the FIT of the clothes: cloth is pushed out of the body along the field. People themselves stay Beyond Engine's; a person built from formulas looks like clay.
+
 ## 5. How the author likes to work
 
 Read this before the first answer of a new production.

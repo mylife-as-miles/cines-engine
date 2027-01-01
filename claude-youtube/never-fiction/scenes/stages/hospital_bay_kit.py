@@ -63,6 +63,9 @@ def only(tag, *roots):
     return roots
 
 
+PEOPLE = {}                                                                         # who stands in the set: {name: cast_link.Person}
+
+
 def person(who, pose, at, cameras, tag=None):
     """Somebody of the cast on a marked place (scenes/cast_link.py), loaded only when a camera of this run has the tag (their name) in
     its `show`. None while they are not made yet; a final of such a camera is refused then."""
@@ -79,7 +82,7 @@ def person(who, pose, at, cameras, tag=None):
             raise SystemExit(f"{see}: {who} ({pose}) is not made yet, so no final of this camera")
         print(f"PERSON {who} ({pose}) is not made yet: {see} without them", flush=True)
         return None
-    p = cast_link.place(who, pose, at=at)
+    p = PEOPLE[who] = cast_link.place(who, pose, at=at)
     for o in p.objects:
         if not o.get("never_rendered"):
             o["only"] = tag

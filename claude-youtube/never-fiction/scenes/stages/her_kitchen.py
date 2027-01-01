@@ -25,13 +25,12 @@ from romania_table_kit import GOLD, SNOW
 
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 _cx, _cy, _cz, _cr = things.CLOCK
-_phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.440, -0.002, 0.711), lens=27, focus="phone_mark", fstop=2.8, state="night near", final_res=BIG)
+_phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.505, 0.055, 0.711), lens=27, focus="phone_mark", fstop=2.8, state="night near", final_res=BIG, gains={"lamp": 0.82, "bounce": 0.80, "shade": 0.58, "street": 0.5})
 CAMERAS = {
     # night
-    "phone": _phone,
+    "phone": dict(_phone, states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
     "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
     "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
-    "phone_lights": dict(_phone, gains={"phone": 1.0}),
     "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
     "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),
     "ceiling": dict(loc=(0.55, -1.35, 1.05), aim=(-0.85, 0.45, 2.05), lens=24, focus=None, fstop=8.0, state="night", frame=60, final_res=BIG),
@@ -41,7 +40,7 @@ CAMERAS = {
                            spots={"partner": ((-0.300, -0.450, 0.0), 42.0)}, pose={"partner": "phone"}, final_res=BIG),
     "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.500, 0.0), 0.0)}, final_res=BIG),
     # dusk
-    "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.930, -0.175, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
+    "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.963, -0.198, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
     "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
     "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=30, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
@@ -49,9 +48,18 @@ CAMERAS = {
     "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
 }
 EXPOSURE = 0.0
-for _n in ("phone", "wide", "ceiling", "place"):                   # a car may pass outside (her_kitchen_sweep)
+# the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
+_hers = " ".join("k_chair_hers_" + q for q in ("post", "slat", "seat", "rails", "leg", "rung"))
+_out, _room, _washing = ("out", "far_light pavement_ road terrace garden_wall t_ lamp_post lamp_box lamp_glass car_ night_back"), ("room", ""), ("washing", "clothes_line line_ pillowcase peg_ sock")
+_chair, _table = ("chair", _hers + " cardigan"), ("table", "k_table_top k_apron k_leg runner")
+_things = ("things", "dinner cover k_fork k_napkin mug_ k_knife phone k_bowl clementine salt pepper plate_his fork_his knife_his cup ash_saucer cigarette stub crumbs walnut k_shell steam smoke")
+for _n in ("phone", "cups", "cups_close", "place", "place_dusk"):
+    CAMERAS[_n].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other k_chair_hers_now pendant")))
+CAMERAS["wide"].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other"), ("lamp", "pendant")))
+CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}      # 3.01a, the camera stands still: day, dusk and night go over the same table
+for _n in ("ceiling", "day"):             # a light goes by outside, a car's or the sun's (her_kitchen_sweep)
     CAMERAS[_n]["sweep"] = ((-1.5, 1.5), (-2.1, 1.75), (-0.05, 2.45))
-GROUPS = [("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
+GROUPS = [("k_pane", "shade"), ("far_light_1", "street"), ("far_light_2", "homes"), ("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
           ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone", "phone")]
 GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "head": 0.0},
          "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "head": 0.0}}

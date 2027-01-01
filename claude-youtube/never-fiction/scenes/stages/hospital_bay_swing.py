@@ -51,7 +51,10 @@ class Cloth:
         import cv2
         self.cv2, self.force = cv2, force
         cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", 2)))
-        self.p = rl.Plate(full)                                                             # for its print and its scattering
+        with open(full.replace(".layers.npz", ".camera.json")) as f:
+            still = json.load(f)                                                            # as the still was developed, unless the call says otherwise
+        gains = gains or still.get("gains", {})
+        self.p = rl.Plate(full, still.get("exposure", -2.0))                                # for its print and its scattering
         A, C, B = (self._sum(f, gains) for f in (full, cloth, bare))
         self.h, self.w = A.shape[:2]
         with open(full.replace(".layers.npz", ".camera.json")) as f:

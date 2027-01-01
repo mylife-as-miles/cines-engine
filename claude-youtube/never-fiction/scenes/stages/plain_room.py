@@ -274,7 +274,7 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
         L = lt.layers(res, keep=f"plain_room_{n}_{t:g}")
         mix = dict(GAINS, **TRIM.get(n, {}))
         mix.update({a.split(":")[0]: float(a.split(":")[1]) for a in os.environ.get("MIX", "").split(",") if ":" in a})
-        lt.develop(L, mix, path if i == 0 else path.replace(".png", f"_t{t:g}.png"), exposure, halo=((3, 0.03), (14, 0.035), (60, 0.03)))
+        lt.develop(L, mix, path if i == 0 else path.replace(".png", f"_t{t:g}.png"), exposure, halo=((2.2, 0.03),))
         name = os.path.splitext(os.path.basename(path))[0]
         if name.startswith("final_") and i == 0:
             dp.save(os.path.dirname(os.path.abspath(path)), name, "plain_room", solid=("pane", "glass"))

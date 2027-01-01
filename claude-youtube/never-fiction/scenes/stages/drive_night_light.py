@@ -234,7 +234,7 @@ def write_png(path, d, seed=7):
                    input=np.clip(np.round(q), 0, 255).astype(np.uint8).tobytes(), check=True)
 
 
-def develop(L, gains, path, exposure=0.0, halo=((3, 0.045), (11, 0.040), (38, 0.030), (120, 0.018)), sat=1.0, lift=None, look="AgX - Base Contrast"):
+def develop(L, gains, path, exposure=0.0, halo=((2.2, 0.03),), sat=1.0, lift=None, look="AgX - Base Contrast"):
     """Mix the groups (a number or an rgb each), let the bright things bleed, view, write."""
     lin = None
     for n, a in L.items():

@@ -105,7 +105,7 @@ def _top(w, over=(), room=0.001, hollow=0.025, **k):
 def _hoodie(w, over=("trousers",), room=0.003, **k):
     """A hooded sweatshirt, closed in front: sewn with the hood up, which is then pushed back off the head."""
     g = top(w, **{"name": "hoodie", "spacing": 0.0135 * COARSE, "opening": None, "cloth": SWEAT, "hood": {}, **k})
-    return dict(pattern=g, pad=room + w.hollows(w.crotch + 0.03, w.armpit + 0.10), over=list(over), hand=hood_down)
+    return dict(pattern=g, pad=room + w.hollows(w.crotch + 0.03, w.armpit + 0.10), over=list(over))
 
 
 def _zipped(w, over=("trousers",), room=0.004, **k):
@@ -173,7 +173,7 @@ def _finish():
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,
-        ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, trim=("cuff_l", "cuff_r", "hem_band")),
+        ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, even_seams=True, trim=("cuff_l", "cuff_r", "hem_band")),
         ("partner", "trousers"): soft, ("friend", "trousers"): soft,
         ("partner", "top"): dict(key="top", kind="knit", thick=0.0026, smooth=2, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), prepare=f.ribbed),
         ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),

@@ -29,9 +29,9 @@ from romania_table_kit import M, CANDLE, GOLD, SNOW
 
 HER = (-0.10, 0.205)                                               # the middle of her plate
 FACING = (-0.165, -0.325)                                          # the other of the two, across the table from hers
-BLUE = {"window": (0.46, 0.50, 0.61), "small": (1.6, 1.45, 1.25)}         # the balance the lead approved on look_wide.png and look_chair.png
-EVENING = {"window": (0.34, 0.41, 0.56), "snow": 0.60, "small": (1.6, 1.45, 1.25), "lamp": 0.80, "candle_her": 0.75}
-NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "candle_a": 0.0, "lamp": 0.0, "stove": 0.25, "small": 0.8, "candle_her": 1.0}
+BLUE = {"window": (0.30, 0.33, 0.42), "snow": 0.50, "lamp": 1.25, "small": (1.9, 1.7, 1.5)}         # the balance the lead approved on look_wide.png and look_chair.png
+EVENING = {"window": (0.25, 0.30, 0.42), "snow": 0.42, "small": (1.6, 1.45, 1.25), "lamp": 0.80, "candle_her": 0.75}
+NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "steam": 0.0, "candle_a": 0.0, "lamp": 0.0, "stove": 0.25, "small": 0.8, "candle_her": 1.0}
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 CAMERAS = {
     "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="pane_mark", fstop=4.5, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
@@ -43,16 +43,21 @@ CAMERAS = {
     "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, state="two held", finals="evening", gains=EVENING, final_res=BIG),
 }
 # the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
+_lace, _front = ("lace", "curtain_"), ("front", "fir_ bauble foil_ sweet_thread star spray stool bucket pot cactus")      # the lace breathes; the fir and the cactus stand before it
 _out, _room, _hers, _table = ("out", "yard fence tree neighbour chimney sky_back snow"), ("room", ""), ("chair", "chair_her cushion"), ("table", "table_")
 THINGS = "her_ his_ p1_ p3_ p4_ sprig stick_ candle_ steam warm_bowl cover loaf_ sweet_loaf slice_ bread orange nut_bowl walnut crumbs"
-CAMERAS["wide"].update(planes=(_out, _room, ("chairs", "chair_her cushion chair_l chair_r"), _table, ("things", THINGS), ("near", "chair_nl")), back="near")
-CAMERAS["wide_two"].update(planes=(_out, _room, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
-CAMERAS["chair"].update(planes=(_out, _room, _hers, _table, ("near", "his_glass_held warm_bowl cover steam loaf_ sweet_loaf slice_ nut_bowl walnut"), ("things", THINGS)), back="near")
-CAMERAS["place"].update(planes=(_out, _room, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
-CAMERAS["candle"].update(planes=(_out, _room, _hers, _table, ("things", THINGS)), back="things")
+CAMERAS["wide"].update(planes=(_out, _room, _lace, _front, ("chairs", "chair_her cushion chair_l chair_r"), _table, ("things", THINGS), ("near", "chair_nl")), back="near")
+CAMERAS["wide_two"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("candle", "candle_her stick_her"), ("things", THINGS), ("near", "chair_his")), back="near")
+for _n in ("window", "window_evening"):
+    CAMERAS[_n].update(planes=(_out, _room, _lace, _front, ("chairs", "chair_ cushion"), _table, ("things", THINGS)))
+CAMERAS["chair"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("near", "his_glass_held warm_bowl cover steam loaf_ sweet_loaf slice_ nut_bowl walnut"), ("things", THINGS)), back="near")
+CAMERAS["place"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
+CAMERAS["candle"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("things", THINGS)), back="things")
+for _c in CAMERAS.values():                                        # the lamp of the burnt-down candle waits for its shot
+    _c["gains"] = dict(_c["gains"], candle_her_3=0.0)
 EXPOSURE = 0.0
 FLAMES = {}
-GROUPS = [("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("stove_side", "stove"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
+GROUPS = [("candle_her_light3", "candle_her_3"), ("candle_her_light2", "candle_her_2"), ("candle_a_light2", "candle_a_2"), ("candle_b_light2", "candle_b_2"), ("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("stove_side", "stove"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
 
 
 def light():
@@ -149,7 +154,7 @@ def table_things(on, flat):
     FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=3.2, size=1.0, lean=(0.05, -0.03))
     k.empty("candle_a_at", FLAMES["a"])
     z = o(0.158, 0.262)
-    FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=3.2, size=1.05, lean=(0.03, -0.05))
+    FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=3.2, size=1.05, lean=(0.03, -0.05), low=0.045)
     k.empty("her_candle", FLAMES["her"])
     # the hot dish, under its cloth
     x, y = 0.402, 0.118
@@ -158,13 +163,14 @@ def table_things(on, flat):
     soft.covered("cover", x, y, z, r=0.122, h=0.068, heap=0.032, turn=78.0)
     steam("steam", x, y, z + 0.085, 3)
     # the sweet loaf on its board, two slices cut so that the swirl shows
-    x, y = 0.412, -0.262
+    x, y = 0.385, -0.250
     z = o(x, y)
-    k.block("loaf_board", (0.290, 0.172, 0.017), (x, y, z + 0.0085), M["board"], 0.006, rot=(0, 0, math.radians(14)))
-    h = k.empty("loaf_at", (x + 0.030, y + 0.036, z + 0.0172), 33)
+    a = math.radians(37)                                           # its cut face looks to the candles
+    k.block("loaf_board", (0.290, 0.172, 0.017), (x, y, z + 0.0085), M["board"], 0.006, rot=(0, 0, a))
+    h = k.empty("loaf_at", (x - 0.028 * math.cos(a), y - 0.028 * math.sin(a), z + 0.0172), -53)
     food.sweet_loaf("sweet_loaf", h, 0.165)
-    h = k.empty("loaf_slice_a", (x - 0.090, y - 0.030, z + 0.0178), 101)
-    h.rotation_euler = (math.radians(-79), 0, math.radians(30))
+    h = k.empty("loaf_slice_a", (x - 0.118 * math.cos(a) + 0.012, y - 0.118 * math.sin(a) + 0.020, z + 0.0178), 101)
+    h.rotation_euler = (math.radians(-79), 0, math.radians(-62))
     food.slice_("slice_a", sh.loaf_outline(140), 0.016, 0.15, 0.14, "sweet cut", "sweet crust", h, seed=3)
     # the end of the house loaf, standing on its cut face to stay fresh
     x, y = -0.610, 0.262
@@ -182,7 +188,7 @@ def table_things(on, flat):
     # two walnuts that rolled away
     k.only("family two -held", lambda: food.walnuts([(0.235, 0.055, o(0.235, 0.055) + 0.0165), (0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=9))
     food.crumbs([(-0.520, 0.190, o(-0.52, 0.19), 0.05, 30)])
-    food.crumbs([(0.340, -0.290, o(0.412, -0.262) + 0.0172, 0.045, 90), (0.235, -0.320, o(0.235, -0.32), 0.04, 14)], seed=12, m="crumb dark")
+    food.crumbs([(0.318, -0.262, z + 0.0172, 0.042, 60), (0.205, -0.330, o(0.205, -0.33), 0.04, 12)], seed=12)
 
 
 def chairs():

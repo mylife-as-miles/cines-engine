@@ -92,7 +92,7 @@ def _direct(P, n, L, Z, T_, yw, x0, z0, dx, dz, power, taps):
                 continue
             s = (L[1] - yw) / vy
             u, v = (L[0] - vx * s - x0) / dx, (L[2] - vz * s - z0) / dz
-            if u < -40 or v < -40 or u > W + 40 or v > H + 40:
+            if not (-40 <= u <= W + 40 and -40 <= v <= H + 40):
                 continue
             g = (vy - (L[1] - yw)) / vy                            # how far a shift of the lamp moves its ray at the window
             e = 0.0
@@ -100,7 +100,7 @@ def _direct(P, n, L, Z, T_, yw, x0, z0, dx, dz, power, taps):
             ca, sa = math.cos(an), math.sin(an)
             for q in range(K):
                 a, b = int(u + (ca * taps[q, 0] - sa * taps[q, 1]) * g / dx), int(v + (sa * taps[q, 0] + ca * taps[q, 1]) * g / dz)
-                if 0 <= a < W and 0 <= b < H and 1.0 / Z[b, a] >= vy - 0.02 - 0.012 * vy * (1 - c):
+                if 0 <= a < W and 0 <= b < H and 1.0 / Z[b, a] >= vy - 0.02 - 0.012 * min(vy, vy - (L[1] - yw) + 3.0) * (1 - c):
                     e += T_[b, a]
             out[j, i] = power / (4 * math.pi * r2) * c * e / K
     return out
@@ -132,6 +132,7 @@ class Sweep:
             self.T = z["shapes"].astype(np.float64)
             dep, nor, alb = z["s_depth"][..., 0].astype(np.float32), z["s_normal"].astype(np.float32), z["s_albedo"].astype(np.float32)
         cam = dict(self.meta["cam"])
+        win = self.win = dict(WIN, **(self.meta.get("window") or {}))
         h, w = dep.shape
         if size and size[0] != w:
             dep = cv2.resize(np.minimum(dep, 400.0), tuple(size), interpolation=cv2.INTER_NEAREST)
@@ -146,13 +147,26 @@ class Sweep:
         nor = nor / np.maximum(np.linalg.norm(nor, axis=2, keepdims=True), 1e-6)
         self.n = np.where(((nor * ray).sum(2) > 0)[..., None], -nor, nor).astype(np.float32)
         self.a, self.dep = np.clip(alb, 0, 0.95), dep
+        if win.get("behind"):                                      # the window is at our back: the whole room is turned round, left stays left
+            win["y"] = -win["y"]
+            self.P[..., 1] *= -1
+            self.n[..., 1] *= -1
+            self.T[..., 1] *= -1
+            self.T = self.T[(self.T[..., 1].max(1) < win["y"] - 0.02) | (np.ptp(self.T[..., 1], axis=1) > 0.3)]      # not its own wall
+            self.a = np.where(self.P[..., 1:2] < -win["last"], 0, self.a).astype(np.float32)       # nor what lies past the other window
         W, H = MAP
-        self.x0, self.z0 = WIN["x0"] - 0.01, WIN["z0"] - 0.01
-        self.dx, self.dz = (WIN["x1"] - WIN["x0"] + 0.02) / W, (WIN["z1"] - WIN["z0"] + 0.02) / H
+        self.x0, self.z0 = win["x0"] - 0.01, win["z0"] - 0.01
+        self.dx, self.dz = (win["x1"] - win["x0"] + 0.02) / W, (win["z1"] - win["z0"] + 0.02) / H
         v = (np.arange(H) + 0.5)[:, None] / H
         u = (np.arange(W) + 0.5)[None] / W
         mist = live.fractal(u * 7 + 0 * v, v * 5 + 0 * u, 77, 4, 0.55)
         self.clear = (0.80 - 0.42 * np.clip((0.40 + 0.25 * mist - v) / 0.30, 0, 1)).astype(np.float32)     # two panes, and the breath of a warm kitchen on them
+        if win.get("bars"):                                        # a clear sash window: its frame and bars
+            n, m = win["bars"]
+            X, Y = (u[0] * W * self.dx)[None], (v[:, 0] * H * self.dz)[:, None]
+            a, b = W * self.dx, H * self.dz
+            d = np.minimum(np.min([np.abs(X - a * i / n) - (0.045 if i in (0, n) else 0.011) for i in range(n + 1)], 0), np.min([np.abs(Y - b * i / m) - (0.050 if i in (0, m) else 0.022) for i in range(m + 1)], 0))
+            self.clear = (0.85 * np.clip(d / 0.002, 0, 1)).astype(np.float32)
         k = np.arange(24)
         r, a = 0.055 * np.sqrt((k + 0.5) / 24), k * 2.39996
         self.taps = np.stack([r * np.cos(a), r * np.sin(a)], 1).astype(np.float32)
@@ -160,38 +174,39 @@ class Sweep:
         self.tn = E / np.maximum(np.linalg.norm(E, axis=1, keepdims=True), 1e-12)
         self.small = (cv2.resize(self.P, (w // 4, h // 4), interpolation=cv2.INTER_NEAREST), cv2.resize(self.n, (w // 4, h // 4), interpolation=cv2.INTER_NEAREST))
 
-    def at(self, q):
-        """The car's light in the picture (h, w, 3), scene linear, at the share q of its way."""
+    def at(self, q, ways=lamps, colour=COLOUR):
+        """The car's light in the picture (h, w, 3), scene linear, at the share q of its way. `ways`: another light than a car's, as `lamps`."""
         h, w = self.dep.shape
+        yw = self.win["y"]
         if q <= 0.0 or q >= 1.0:
             return None
         E = np.zeros((h, w), np.float32)
         vq, vn, vf = [], [], []
         W, H = MAP
-        for L, power in lamps(q):
+        for L, power in ways(q):
             if power < 1:
                 continue
             L = L.astype(np.float64)
-            Z, N = _map(self.T, L, WIN["y"], self.x0, self.z0, self.dx, self.dz, W, H, 30.0)
+            Z, N = _map(self.T, L, yw, self.x0, self.z0, self.dx, self.dz, W, H, 30.0)
             Z = np.maximum(Z, 1 / 60.0)
-            E += _direct(self.P, self.n, L, Z, self.clear, WIN["y"], self.x0, self.z0, self.dx, self.dz, power, self.taps)
+            E += _direct(self.P, self.n, L, Z, self.clear, yw, self.x0, self.z0, self.dx, self.dz, power, self.taps)
             s = 45                                                 # what comes back: one small lamp for every patch of the window
             for j in range(s // 2, H, s):
                 for i in range(s // 2, W, s):
                     t = N[j, i]
                     d = 1 / Z[j, i]
-                    if t < 0 or L[1] - d > WIN["y"] - 0.05:
+                    if t < 0 or L[1] - d > yw - 0.05:
                         continue
-                    pw = np.array((self.x0 + (i + 0.5) * self.dx, WIN["y"], self.z0 + (j + 0.5) * self.dz))
-                    ray = (pw - L) / (L[1] - WIN["y"])
+                    pw = np.array((self.x0 + (i + 0.5) * self.dx, yw, self.z0 + (j + 0.5) * self.dz))
+                    ray = (pw - L) / (L[1] - yw)
                     hit = L + ray * d
                     n = self.tn[t] if self.tn[t] @ ray < 0 else -self.tn[t]
-                    o = s * s * self.dx * self.dz / (L[1] - WIN["y"]) ** 2 / np.linalg.norm(ray) ** 3       # the solid angle of the patch
+                    o = s * s * self.dx * self.dz / (L[1] - yw) ** 2 / np.linalg.norm(ray) ** 3       # the solid angle of the patch
                     vq.append(hit + n * 0.01)
                     vn.append(n)
-                    vf.append(power / (4 * math.pi) * o * self.clear[j, i] * COLOUR * np.array((0.58, 0.47, 0.30)))
+                    vf.append(power / (4 * math.pi) * o * self.clear[j, i] * colour * np.array((0.58, 0.47, 0.30)))
         E = cv2.GaussianBlur(E, (0, 0), 0.0009 * w)
-        out = E[..., None] * COLOUR.astype(np.float32)
+        out = E[..., None] * colour.astype(np.float32)
         if vq:
             b = _bounce(self.small[0], self.small[1], np.array(vq, np.float32), np.array(vn, np.float32), np.array(vf, np.float32))
             out = out + cv2.resize(cv2.GaussianBlur(b, (0, 0), 1.2), (w, h), interpolation=cv2.INTER_LINEAR)
@@ -212,6 +227,39 @@ class Sweep:
             out = out * (1 - k) + b * k
             was = s
         return out
+
+
+def far_car(q):
+    """A car that comes up a street from far away, seen from one floor up (friend_room, turned round): its lamps climb the wall and cross the ceiling."""
+    out = []
+    for dx in (-0.66, 0.66):
+        far = 46.0 - 33.0 * q ** 0.8
+        at = np.array((9.5 - 14.5 * q ** 1.15 + dx, 2.30 + far, -2.45))
+        out.append((at, 32.0 * 4 * math.pi * far ** 1.55 * smooth(q / 0.14) * smooth((1 - q) / 0.14)))
+    return out
+
+
+def sun(q):
+    """The low sun of a short November day in the kitchen window, twelve metres away for the numbers' sake: it goes to the right and sinks,
+    so its patch climbs from the floor over the table to the wall."""
+    az, el = math.radians(20.0 + 33.0 * q), math.radians(25.0 - 14.5 * q ** 1.3)
+    c = np.array((0.17, WIN["y"], 1.55))
+    d = np.array((math.sin(az), math.cos(az), math.tan(el)))
+    return [(c + d / np.linalg.norm(d) * 12.0, 4 * math.pi * 144.0 * smooth(q / 0.06) * smooth((1 - q) / 0.25))]
+
+
+WAYS = {"": lamps, "far_car": far_car, "sun": sun}
+
+
+def passing(path, begins, lasts, much=1.0, way="", size=None, colour=COLOUR):
+    """f(seconds since the start of the shot) -> the passing light in the picture or None; f.depth: how far everything in it is."""
+    S = Sweep(path, size)
+
+    def f(s):
+        a = S.at((s - begins) / lasts, WAYS[way], np.asarray(colour(s) if callable(colour) else colour, float))
+        return None if a is None else a * np.float32(much)
+    f.depth = np.where(S.dep < 1e4, S.dep, 0)
+    return f
 
 
 if __name__ == "__main__":

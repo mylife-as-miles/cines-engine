@@ -29,7 +29,7 @@ import numpy as np  # noqa: E402
 SR, FPS = 48000, 24
 VOICE, FILM, PEAK = -18.0, -14.0, -1.5                               # LUFS, LUFS, dBTP
 PARTS = ("rooms", "effects", "music", "tune")
-VERSION = 2
+VERSION = 3
 P = lambda *a: os.path.join(ROOT, *a)
 
 
@@ -46,14 +46,28 @@ def loud(x):
     return O.measure(x)[0] + (3.01 if x.ndim == 1 else 0)
 
 
-def folder(cut): return os.environ.get("STEMS", P("out/score/stems_planned" if cut.get("as_planned") else "out/score/stems"))
+def elsewhere(cut, d):
+    """The rows that lie somewhere else in the cut that the parts in folder d were made for; None: no parts there."""
+    f = os.path.join(d, "stems.json")
+    if not os.path.exists(f): return None
+    was = {q[0]: q[1:] for q in json.load(open(f, encoding="utf8")).get("rows", [])}
+    return [r["id"] for r in cut["rows"] if r["id"] not in was or max(abs(a - b) for a, b in zip(was[r["id"]], (r["t"], r["said"], r["end"]))) > .021]
 
 
-def narrator(cut, n, say):
+def folder(cut):
+    """The parts that fit this cut best: out/score/stems, or another folder beside it (stems_voice: made for the recorded narrator)."""
+    if os.environ.get("STEMS"): return os.environ["STEMS"]
+    if cut.get("as_planned"): return P("out/score/stems_planned")
+    there = [(len(off), name) for name in ("stems", "stems_voice") for off in [elsewhere(cut, P("out/score", name))] if off is not None]
+    return P("out/score", min(there)[1] if there else "stems")
+
+
+def narrator(cut, n, say, without=()):
     """All takes on one mono track, or None."""
     x, had = np.zeros(n, np.float32), 0
     for r in cut["rows"]:
         if r.get("voice") != "take": continue
+        if r["id"] in without: say(f"{r['id']}: silent in this copy"); continue
         y = O.ff_read(P(r["file"]))
         if abs(len(y) / SR - (r["said"] - r["t"])) > .05: say(f"{r['id']}: the take is {len(y) / SR:.2f} s long, its list says {r['said'] - r['t']:.2f} s")
         O.put(x, O.edges(y), r["t"]); had += 1
@@ -70,9 +84,8 @@ def parts(cut, n, say):
     d, bus = folder(cut), np.zeros((n, 2), np.float32); f = os.path.join(d, "stems.json")
     made = json.load(open(f, encoding="utf8")) if os.path.exists(f) else None
     if made is None: say(f"no music, effects and rooms yet ({os.path.relpath(d, ROOT)})"); return bus
-    was = {q[0]: q[1:] for q in made.get("rows", [])}
-    off = [r["id"] for r in cut["rows"] if r["id"] not in was or max(abs(a - b) for a, b in zip(was[r["id"]], (r["t"], r["said"], r["end"]))) > .021]
-    if off: say(f"music, effects and rooms were made for an older cut: {len(off)} rows lie elsewhere now, the first is {off[0]}. Run audio/tools/parts.py")
+    off = elsewhere(cut, d)
+    if off: say(f"music, effects and rooms were made for an older cut: {len(off)} rows lie elsewhere now, the first is {off[0]}. Run audio/tools/parts.py --out out/score/stems_voice")
     for w in made.get("wrong", []): say("the sound lane's own check: " + w)
     if made.get("not_made_yet"): say("sounds that are not made yet: " + ", ".join(made["not_made_yet"]))
     for p in PARTS:
@@ -84,19 +97,19 @@ def parts(cut, n, say):
     return bus
 
 
-def key(cut):
+def key(cut, without=()):
     st = lambda f: [f, os.path.getsize(f), int(os.path.getmtime(f))] if os.path.exists(f) else [f]
     files = [P(r["file"]) for r in cut["rows"] if r.get("file")] + [P(r["clip"]["file"]) for r in cut["rows"] if r.get("clip")] + [os.path.join(folder(cut), x) for x in [p + ".wav" for p in PARTS] + ["stems.json"]]
-    return hashlib.sha1(json.dumps([VERSION, VOICE, FILM, PEAK, cut["frames"], [[r["id"], r["t"], r["said"], r.get("voice"), r.get("clip")] for r in cut["rows"]], [st(f) for f in files]], sort_keys=True).encode()).hexdigest()
+    return hashlib.sha1(json.dumps([VERSION, VOICE, FILM, PEAK, cut["frames"], [[r["id"], r["t"], r["said"], r.get("voice"), r.get("clip")] for r in cut["rows"]], [st(f) for f in files], sorted(without)], sort_keys=True).encode()).hexdigest()
 
 
-def whole(cut):
+def whole(cut, without=()):
     """The film's sound from its first to its last frame -> wav, and a report beside it. Made again only if something in it has changed."""
-    d = P("out/film/sound"); os.makedirs(d, exist_ok=True); name = "whole_planned" if cut.get("as_planned") else "whole"
-    wav, rep, k = os.path.join(d, name + ".wav"), os.path.join(d, name + ".json"), key(cut)
+    d = P("out/film/sound"); os.makedirs(d, exist_ok=True); name = ("whole_planned" if cut.get("as_planned") else "whole") + "".join("_without_" + i for i in sorted(without))
+    wav, rep, k = os.path.join(d, name + ".wav"), os.path.join(d, name + ".json"), key(cut, without)
     if os.path.exists(wav) and os.path.exists(rep) and json.load(open(rep)).get("key") == k: return wav, json.load(open(rep))
     notes = []; say = notes.append; n = cut["frames"] * SR // FPS
-    bus = parts(cut, n, say); v = narrator(cut, n, say); told = {"parts_lufs": round(O.measure(bus)[0], 1)}
+    bus = parts(cut, n, say); v = narrator(cut, n, say, without); told = {"parts_lufs": round(O.measure(bus)[0], 1)}
     speech = np.zeros((n, 2), np.float32)
     if v is not None: speech += v[:, None]; told["narrator_lufs"] = round(loud(v), 1)
     for r in cut["rows"]:
@@ -127,9 +140,9 @@ def whole(cut):
     return wav, told
 
 
-def make(cut, t0, t1, out):
+def make(cut, t0, t1, out, without=()):
     """The sound of the frames from t0 to t1 -> file, and what is not right about it yet."""
-    os.makedirs(os.path.dirname(out), exist_ok=True); src, told = whole(cut); n = round((t1 - t0) * FPS) * SR // FPS; a = round(t0 * FPS) * SR // FPS
+    os.makedirs(os.path.dirname(out), exist_ok=True); src, told = whole(cut, without); n = round((t1 - t0) * FPS) * SR // FPS; a = round(t0 * FPS) * SR // FPS
     print("sound: " + ", ".join(f"{k} {v}" for k, v in told.items() if k not in ("key", "notes")) + "".join(f"\n   {x}" for x in told["notes"]), flush=True)
     if a == 0 and n == cut["frames"] * SR // FPS: return src, told["notes"]
     f = out + ".wav"; fade = f"afade=t=in:d=0.01,afade=t=out:st={n / SR - .03:.4f}:d=0.03"

@@ -410,13 +410,16 @@ def shoe(name, at, turn, side, boot=True, size=0.262):
 # ---------------------------------------------------------------- light
 def set_sun(az=None, el=None):
     az, el = math.radians(SUN["az"] if az is None else az), math.radians(SUN["el"] if el is None else el)
-    d = k.Vector((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el)))
-    o = bpy.data.objects["sun"]
-    o.location, o.rotation_euler = k.Vector((0.0, Y1, 1.1)) - d * 9.0, d.to_track_quat("-Z", "Y").to_euler()
+    for n, s in (("sun", 0), ("sun_was", -1), ("sun_will", 1)):    # where it stands, and where it stood and will stand ten minutes away from now
+        a, b = az + math.radians(2.6 * s), el + math.radians(1.5 * s)
+        d = k.Vector((-math.sin(a) * math.cos(b), -math.cos(a) * math.cos(b), -math.sin(b)))
+        o = bpy.data.objects[n]
+        o.location, o.rotation_euler = k.Vector((0.0, Y1, 1.1)) - d * 9.0, d.to_track_quat("-Z", "Y").to_euler()
 
 
 def morning_light():
-    k.light("sun", "SUN", (0, 9, 3), (1.0, 0.655, 0.330), 9.0, (0, 0, 0), angle=math.radians(1.6))
+    for n in ("sun", "sun_was", "sun_will"):
+        k.light(n, "SUN", (0, 9, 3), (1.0, 0.655, 0.330), 9.0, (0, 0, 0), angle=math.radians(1.6))
     set_sun()
     # the sky's share of what comes in at the glass, and the strip under the door
     k.light("door_sky", "AREA", (0.0, Y1 + 0.16, 1.22), (1.0, 0.80, 0.56), 7.0, (0.0, 0.0, 0.85), shape="RECTANGLE", size=0.70, size_y=1.70)

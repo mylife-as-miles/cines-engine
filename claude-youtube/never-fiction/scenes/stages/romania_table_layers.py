@@ -100,7 +100,7 @@ def mix(layers, gains, meta=None, t=0.0):
     out = 0.0
     for n, a in layers.items():
         if not n.startswith("m_"):                                 # m_: mattes and the depth
-            out = out + a.astype(np.float32) * np.asarray(gains.get(n, 1.0), np.float32) * np.float32(flick.get(n, 1.0))
+            out = out + a.astype(np.float32) * np.asarray(live.gain_of(gains, n), np.float32) * np.float32(flick.get(n, 1.0))
     if meta:
         g = dict(gains)
         for it in meta.get("alive", []):                           # a flame is as bright as the light it gives
@@ -239,7 +239,8 @@ def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start
     """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot; or a function of the
     seconds since its start. `move(q)`: the camera's way at the share q of the shot, a function of the picture. `extra(s)`: more light in the
     picture s seconds after the start, or None."""
-    still = [n for n in layers if not n.startswith("m_") and n not in {i.get("light") for i in meta.get("alive", [])} and not isinstance(gains.get(n), dict) and not callable(gains.get(n))]
+    of = lambda n: live.gain_of(gains, n)
+    still = [n for n in layers if not n.startswith("m_") and n not in live.breath(meta, 0.0) and not isinstance(of(n), dict) and not callable(of(n))]
     fixed = mix({n: layers[n] for n in still}, gains)
     rest = {n: a for n, a in layers.items() if n not in still}
     h, w, _ = fixed.shape
@@ -646,6 +647,10 @@ def render_planes(plan, samples, res, tmp, threshold=None):
             z = _passes({"m_depth": "Depth"}, res, tmp)["m_depth"][..., 0]
             Z.append(np.where(z < 1.0e4, z, 0.0))
         BOX = boxes(lens(res), Z)
+        lead = next(i for i, b in enumerate(BOX) if b)             # the farthest plane has nothing behind it
+        PATCH = {n: [float(v) for v in q.split(",")] for n, q in (p.split("=") for p in os.environ.get("PATCH", "").split())}
+        if PATCH:                                                  # only these parts again, for a picture that is there already: "room=x0,y0,x1,y1 ..." in shares of the wide frame
+            BOX = [None if b is None or n not in PATCH else (max(b[0], int(PATCH[n][0] * res[0])), max(b[1], int(PATCH[n][1] * res[1])), min(b[2], int(PATCH[n][2] * res[0])), min(b[3], int(PATCH[n][3] * res[1]))) for (n, _), b in zip(plan, BOX)]
         d.dof.use_dof, c.max_bounces = was[2], was[4]
         c.samples, c.use_adaptive_sampling = samples, bool(threshold)
         if threshold:
@@ -657,7 +662,7 @@ def render_planes(plan, samples, res, tmp, threshold=None):
                 continue
             t = time.time()
             eye(i)
-            first = not out
+            first = i == lead
             r.film_transparent = not first
             r.use_border = r.use_crop_to_border = True
             r.border_min_x, r.border_max_x = (b[0] + 0.01) / res[0], (b[2] + 0.01) / res[0]
@@ -678,6 +683,43 @@ def render_planes(plan, samples, res, tmp, threshold=None):
     return out
 
 
+def keep_sweep(c, path, res, tmp, meta):
+    """What a passing light needs (her_kitchen_sweep.py), beside the picture; the picture goes on without it if that fails."""
+    import traceback
+    try:
+        np.savez_compressed(path.replace(".png", ".sweep.npz"), shapes=shapes(c["sweep"]), meta=np.array(json.dumps(dict(meta, window=c.get("sweep_window")))), **clean_passes(res, tmp))
+    except Exception:
+        print("BROKEN sweep: the picture goes on without it", flush=True)
+        traceback.print_exc(file=sys.stdout)
+
+
+def laid_in(kept_, P, edge=14):
+    """Freshly rendered parts laid into the planes of a finished picture, with a soft edge; everything else stays as it was."""
+    Z = np.load(kept_)
+    old = json.loads(str(Z["meta"]))["planes"]
+    R = []
+    for j, p in enumerate(old):
+        R.append(dict(name=p["name"], box=p["box"], alpha=Z[f"p{j}_m_alpha"].astype(np.float32) if f"p{j}_m_alpha" in Z.files else None, depth=Z[f"p{j}_m_depth"], light={n: Z[f"p{j}_{n}"].astype(np.float32) for n in p["groups"]}))
+    for p in P:
+        r = next(q for q in R if q["name"] == p["name"])
+        b, o = p["box"], r["box"]
+        x0, y0, x1, y1 = max(b[0], o[0]), max(b[1], o[1]), min(b[2], o[2]), min(b[3], o[3])
+        there, here = np.s_[y0 - o[1]:y1 - o[1], x0 - o[0]:x1 - o[0]], np.s_[y0 - b[1]:y1 - b[1], x0 - b[0]:x1 - b[0]]
+        Y, X = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        far = np.full(Y.shape, 1.0e3, np.float32)                  # no soft edge where the part ends with its plane
+        for d, inner in ((X - x0, x0 > o[0]), (x1 - 1 - X, x1 < o[2]), (Y - y0, y0 > o[1]), (y1 - 1 - Y, y1 < o[3])):
+            far = np.minimum(far, d) if inner else far
+        w = np.clip(far / edge, 0, 1)
+        for n, a in p["light"].items():
+            was = r["light"].setdefault(n, np.zeros((o[3] - o[1], o[2] - o[0], 3), np.float32))
+            was[there] = was[there] * (1 - w[..., None]) + a[here][..., :3] * w[..., None]
+        if r["alpha"] is not None and p["alpha"] is not None:
+            r["alpha"][there] = r["alpha"][there] * (1 - w) + p["alpha"][here] * w
+        r["depth"][there] = np.where(w > 0.5, p["depth"][here], r["depth"][there])
+        print(f"LAID IN {p['name']} {x1 - x0}x{y1 - y0}", flush=True)
+    return R
+
+
 def in_planes(c, path, samples, res, tmp, exposure, threshold=None):
     """A camera with `planes`: rendered a little wider than the picture (`over`), so that there is something at its edges when the camera goes by."""
     import bpy
@@ -696,10 +738,15 @@ def in_planes(c, path, samples, res, tmp, exposure, threshold=None):
         for it in items:
             it["plane"] = plan[pick(plan, it["name"])][0]
         P = render_planes(plan, samples, wide, tmp, threshold)
+        if c.get("sweep"):
+            keep_sweep(c, path, wide, tmp, dict(cam=cam, over=wide[0] / res[0]))
     finally:
         d.lens, d.dof.aperture_fstop = was
     meta = dict(cam=cam, over=wide[0] / res[0], alive=items, gains=c.get("gains", {}), states=c.get("states", {}), exposure=exposure, planes=[dict(name=p["name"], box=p["box"], groups=list(p["light"])) for p in P])
     A = {}
+    if os.environ.get("PATCH"):
+        P = laid_in(path.replace(".png", ".planes.npz"), P)
+        meta["planes"] = [dict(name=p["name"], box=p["box"], groups=list(p["light"])) for p in P]
     for j, p in enumerate(P):
         A.update({f"p{j}_{n}": np.minimum(a, 6.0e4).astype(np.float16) for n, a in p["light"].items()})
         A[f"p{j}_m_depth"] = p["depth"].astype(np.float32)
@@ -758,11 +805,7 @@ def install(cameras, grade=None, exposure=0.0):
             meta = dict(cam=cam, alive=items, gains=base, states=c.get("states", {}), exposure=exposure)
             L = render_layers(samples, res, tmp, kw.get("noise_threshold"))
             if c.get("sweep"):                                     # a passing light is drawn at the desk (her_kitchen_sweep.py)
-                try:
-                    np.savez_compressed(path.replace(".png", ".sweep.npz"), shapes=shapes(c["sweep"]), meta=np.array(json.dumps(meta)), **clean_passes(res, tmp))
-                except Exception:
-                    print("BROKEN sweep: the picture goes on without it", flush=True)
-                    traceback.print_exc(file=sys.stdout)
+                keep_sweep(c, path, res, tmp, meta)
             np.savez_compressed(path.replace(".png", ".layers.npz"), meta=np.array(json.dumps(meta)), **{n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in L.items()})
             if os.path.basename(path).startswith("final_"):        # for the editor: every state by its own name, at the film's size
                 kept_ = path.replace(".png", ".layers.npz")

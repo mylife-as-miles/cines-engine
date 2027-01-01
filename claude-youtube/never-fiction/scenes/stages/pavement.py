@@ -62,9 +62,9 @@ EMPTY = dict(before=look, show=(), skip=BAR + ("heads", "day sun"), gains=dict(N
 HEDGE = dict(loc=(3.15, 7.95, 1.02), aim=(7.70, 12.50, 1.02), lens=35, focus="gap mark", fstop=4.0, shift=(0.0, -0.010), clip_end=400, before=look)
 POLICE = dict(before=look, show=("patrol", "parked"), skip=("day sun",), gains={**NIGHT, **MAIN}, states=STATES, clip_end=400)
 CAMERAS = {
-    "empty": dict(EMPTY, loc=(0.55, -1.60, 1.12), aim=(3.30, 12.00, 1.12), lens=27, focus="gap mark", fstop=5.6, shift=(0.0, 0.085)),
-    "hedge": dict(HEDGE, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), air=AIR),
-    "hedge_day": dict(HEDGE, show=(), skip=BAR + ("heads", "homes", "lamp near", "lamp far", "lamp end", "lamp hedge"), gains={}, day=1),
+    "empty": dict(EMPTY, loc=(0.55, -1.60, 1.12), aim=(3.30, 12.00, 1.12), lens=27, focus="gap mark", fstop=5.6, shift=(0.0, 0.085), exposure=-1.85),
+    "hedge": dict(HEDGE, exposure=-1.65, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), air=AIR),
+    "hedge_day": dict(HEDGE, show=(), skip=BAR + ("heads", "homes", "lamp near", "lamp far", "lamp end", "lamp hedge"), exposure=-1.10, gains={"day sun": 1.5}, day=1),
     "police": dict(POLICE, loc=(2.60, 0.60, 0.74), aim=(-1.04, 10.60, 0.74), lens=28, focus="student_spot", fstop=5.6, shift=(0.0, 0.030)),
     "kerb": dict(POLICE, loc=(1.15, 1.70, 0.42), aim=(-0.73, 7.16, 0.30), lens=40, focus="student_spot", fstop=2.5),
     "light": dict(POLICE, loc=(0.90, 2.20, 1.45), aim=(ps.XL, 4.50, 1.86), lens=35, focus=None, fstop=5.6),

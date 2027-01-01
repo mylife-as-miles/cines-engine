@@ -13,6 +13,11 @@ him.root        the empty that carries them (already placed)          him.object
 him.show(False) hides them in the picture (and True shows them)       him.joint("hand_l")   where a joint is, in the world
 him.phone       the phone they hold, or None; him.glow(4.0) lights its screen, him.screen() gives its middle and the way it faces
 
+Some can move a little (scenes/cast/second.py: clothes, hair, skin and what they hold go from a first to a second state together):
+him.moves(1, 96)            from the first to the second state between two frames, easing in and out (moves(1, 96, 1, 0) goes back)
+him.breathes(1, 240)        there and back every 4.2 s, for somebody sitting still;  him.second(0.5) sets it by hand
+him.can_move                False where a file has no second state          officer.torch(25) gives an officer's torch its light, in watts
+
 Maria and the student are seen from behind only: call him.behind(camera location) for every camera that has them in the picture;
 it raises when a camera stands less than 100 degrees from the way they face. Poses there are: cast_link.poses().
 """
@@ -65,6 +70,46 @@ class Person:
         if SPEC[self.who].get("behind") and a < 100:
             raise ValueError(f"{self.who} is seen from behind only: this camera is {a:.0f} degrees from the way they face")
         return a
+
+    @property
+    def can_move(self):
+        return "second" in self.root.keys()
+
+    def second(self, t, frame=None):
+        """How far this person is between the two states (0 to 1); with a frame, a key there."""
+        if not self.can_move:
+            raise ValueError(f"{self.who} {self.pose} has no second state")
+        self.root["second"] = float(t)
+        if frame is not None:
+            self.root.keyframe_insert('["second"]', frame=frame)
+        self.root.update_tag()
+
+    def moves(self, start, end, a=0.0, b=1.0):
+        """One slow movement: slow out, slow in (eleven keys on a cosine, straight between them)."""
+        for i in range(11):
+            u = i / 10
+            self.second(a + (b - a) * (0.5 - 0.5 * math.cos(math.pi * u)), start + (end - start) * u)
+
+    def breathes(self, start, end, every=4.2, deep=1.0):
+        """Breathing: in a little quicker than out, never twice the same."""
+        fps = bpy.context.scene.render.fps
+        n, k = every * fps, 0
+        f = start
+        while f <= end + n:
+            long = n * (1 + 0.10 * math.sin(2.3 * k))
+            for u, v in ((0, 0), (0.10, 0.10), (0.25, 0.62), (0.38, 0.96), (0.44, 1.0), (0.52, 0.93), (0.68, 0.45), (0.84, 0.08), (0.94, 0.0)):
+                self.second(deep * v * (1 - 0.12 * (k % 2)), f + long * u)
+            f, k = f + long, k + 1
+
+    def torch(self, watts):
+        """Light in the torch this person holds: the beam, and its glass."""
+        for o in self.objects:
+            if o.type == "LIGHT" and "torch" in o.name:
+                o.data.energy = watts
+            if o.type == "MESH" and "torch" in o.name:
+                for s in o.material_slots:
+                    if s.material and s.material.name.startswith("torch glass"):
+                        s.material.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 40.0 if watts else 0.0
 
     def screen(self):
         """(middle, way it faces) of the phone's screen, in the world."""

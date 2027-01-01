@@ -1342,8 +1342,95 @@ def cuffs(G, body, joints, key="shirt", show=0.013, back=0.05, slack=0.006, past
 
 
 # ------------------------------------------------------------------------------------------------ one outfit
-def press_under(G, over, gap):
+def legs_apart(G, joints, gap=0.008, soft=0.007):
+    """Standing, the two trouser legs hang beside each other: what has crossed the middle between them goes back to its side."""
+    if joints["thigh_l"][2] - joints["calf_l"][2] < 0.30:
+        return
+    left = np.zeros(len(G.P), bool)
+    left[np.unique(G.T[np.isin(G.piece, [i for i, n in enumerate(G.names) if n.endswith("_l")])])] = True
+    z = np.arange(0.0, 0.80, 0.02)
+    c = [np.stack([np.interp(z, *(np.array([joints[f"{b}_{sd}"] for b in ("foot", "calf", "thigh")])[:, i] for i in (2, a))) for a in (0, 1)], 1) for sd in "lr"]
+    u, m = unit(c[0] - c[1]), (c[0] + c[1]) / 2
+    at = lambda v: np.stack([np.interp(G.P[:, 2], z, v[:, i]) for i in (0, 1)], 1)       # noqa: E731
+    U, sg = unit(at(u)), np.where(left, 1.0, -1.0)
+    d = ((G.P[:, :2] - at(m)) * U).sum(1) * sg
+    to = gap + soft * np.logaddexp(0, (d - gap) / soft)
+    w = np.clip((0.62 - G.P[:, 2]) / 0.12, 0, 1)
+    G.P[:, :2] += U * ((to - d) * w * sg)[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def gauss(C, step, sigma):
+    """A line of points made even: every point is a weighted mean of its neighbours, mirrored at the ends so that it does not shrink."""
+    n, m = len(C), int(3 * sigma / step) + 1
+    k = np.exp(-(np.arange(-m, m + 1) * step / sigma) ** 2 / 2)
+    i = np.arange(-m, n + m)
+    X = np.where((i < 0)[:, None], 2 * C[0] - C[np.clip(-i, 0, n - 1)], np.where((i >= n)[:, None], 2 * C[-1] - C[np.clip(2 * (n - 1) - i, 0, n - 1)], C[np.clip(i, 0, n - 1)]))
+    return np.stack([np.convolve(X[:, a], k / k.sum(), "valid") for a in range(3)], 1)
+
+
+def clean_seams(G, sigma=0.030, reach=0.040, which=("armhole", "shoulder"), log=print):
+    """A sewn seam runs as an even line over the shoulder: its small waves (the net's, not the cloth's) are taken out and
+    the cloth beside it goes along, less and less over `reach`."""
+    C, M, own = [], [], []
+    for name, L in G.info["cut"].items():
+        piece, line_ = name.split(":")
+        if not line_.startswith(which):
+            continue
+        L = resample(np.array(L), max(12, int(length(np.array(L)) / 0.004)))
+        X = G.at(piece, L)[0]
+        step = np.linalg.norm(np.diff(X, axis=0), axis=1).mean()
+        Y = gauss(X, step, sigma)
+        Y = Y + gauss(X - Y, step, sigma)                          # twice, so that the round of the armhole keeps its size
+        C.append(X)
+        M.append(Y - X)
+    C, M = np.vstack(C), np.vstack(M)
+    d, i = cKDTree(C).query(G.P, k=12)
+    k = np.exp(-((d - d[:, :1]) / 0.006) ** 2)
+    w = np.clip(1 - d[:, 0] / reach, 0, 1)
+    G.P = G.P + (M[i] * k[..., None]).sum(1) / k.sum(1)[:, None] * (w * w * (3 - 2 * w))[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+    log(f"  seams made even: they moved {1000 * np.percentile(np.linalg.norm(M, axis=1), [50, 95, 100])[0]:.1f} mm in the middle, {1000 * np.linalg.norm(M, axis=1).max():.1f} at most")
+
+
+def spikes(P, T):
+    """How far every point stands out of the middle of its neighbours."""
+    S, n = np.zeros_like(P), np.zeros(len(P))
+    for a, b in ((0, 1), (1, 2), (2, 0), (1, 0), (2, 1), (0, 2)):
+        np.add.at(S, T[:, a], P[T[:, b]])
+        np.add.at(n, T[:, a], 1)
+    return np.linalg.norm(P - S / np.maximum(n, 1)[:, None], axis=1)
+
+
+def even_press(G, was, most=0.022, rounds=40, log=print):
+    """What the press has done, made even: no point goes further than `most`, neighbours go together; what still stands
+    out as a point afterwards is smoothed into the cloth round it."""
+    d = G.P - was
+    far = np.linalg.norm(d, axis=1, keepdims=True)
+    d = d * np.minimum(1, most / np.maximum(far, 1e-9))
+    E = np.unique(np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1), axis=0)
+    n = np.bincount(E.ravel(), minlength=len(d))[:, None]
+    for _ in range(rounds):
+        s = np.zeros_like(d)
+        np.add.at(s, E[:, 0], d[E[:, 1]])
+        np.add.at(s, E[:, 1], d[E[:, 0]])
+        d = 0.5 * d + 0.5 * s / np.maximum(n, 1)
+    G.P = was + d
+    for _ in range(4):
+        k = spikes(G.P, G.T)
+        if not (k > 0.0035).any():
+            break
+        fair(G, G.P[k > 0.0035], 0.022, 40)
+    G.N = D.vertex_normals(G.P, G.T)
+    log(f"  pressed under, {1000 * np.linalg.norm(d, axis=1).max():.0f} mm at most; points standing out more than 4 mm: {int((spikes(G.P, G.T) > 0.004).sum())}")
+
+
+def press_under(G, over, gap, most=None):
+    was = G.P
     G.P = tuck(G.P, G.T, over, gap)
+    if most:                                                       # under a long coat a leg gives way a little; it is not pulled to shreds
+        far = np.linalg.norm(G.P - was, axis=1, keepdims=True)
+        G.P = was + (G.P - was) * np.minimum(1, most / np.maximum(far, 1e-9))
     G.N = D.vertex_normals(G.P, G.T)
 
 
@@ -1426,6 +1513,8 @@ def outfit(cid, pose, names, name=None, log=print):
     for n in names:
         if "prepare" in how[n]:
             how[n]["prepare"](G[n])
+        if how[n].get("even_seams"):
+            clean_seams(G[n], log=log)
         if "soft_heads" in how[n]:
             soft_heads(G[n], **how[n]["soft_heads"])
         if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin
@@ -1459,8 +1548,13 @@ def outfit(cid, pose, names, name=None, log=print):
     outer_ = [Solid(g["P"], outward(g["P"], g["T"], body_)) for g in outer]
     for n in names:                                                # a trouser leg breaks over the shoe, not into it
         if how[n]["key"] == "trousers":
+            standing = joints["thigh_l"][2] - joints["calf_l"][2] > 0.30
             for o in on_feet:
-                G[n].P = lift_off(G[n].P, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
+                was = G[n].P
+                G[n].P = lift_off(was, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
+                if standing:                                     # off the shoe itself; a boot's shaft is inside the leg and not seen
+                    G[n].P = was + (G[n].P - was) * np.clip((0.150 - was[:, 2:]) / 0.040, 0, 1)
+            legs_apart(G[n], joints)
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
     solids, parts = {}, []
     for k in range(len(names) - 1, -1, -1):                        # outermost first: what lies under gives way
@@ -1471,7 +1565,10 @@ def outfit(cid, pose, names, name=None, log=print):
             over_ = solids[o]
             if how[n]["key"] == "trousers":                      # not up into a sleeve that hangs beside the hip
                 over_ = Solid(G[o].P, G[o].T[~np.isin(G[o].piece, [i for i, q in enumerate(G[o].names) if q.startswith(("sleeve", "cuff"))])])
-            press_under(G[n], over_, how[o].get("thick", 0.0025) + how[n].get("under", 0.002))
+            was = G[n].P
+            press_under(G[n], over_, how[o].get("thick", 0.0025) + how[n].get("under", 0.002), 0.012 if o == "coat" and how[n]["key"] == "trousers" else None)
+            if how[n]["key"] == "trousers" and o != "coat":
+                even_press(G[n], was)
         solids[n] = Solid(G[n].P, G[n].T)
     for k, n in enumerate(names):
         h, g = how[n], G[n]
@@ -1482,6 +1579,20 @@ def outfit(cid, pose, names, name=None, log=print):
             drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
         for o in outer_:
             drop |= covered(g.P, g.T, o, deep=h.get("margin", 0.025))
+        banded = None                                            # a waistband that is under the top nearly all round is not seen: it goes as a whole
+        if how[n]["key"] == "trousers" and names[k + 1:] and "coat" not in names[k + 1:] and "band" in g.names:
+            banded = g.piece == g.names.index("band")
+            banded = banded if drop[banded].mean() > 0.55 else None
+            if banded is not None:
+                near_ = cKDTree(g.P[np.unique(g.T[banded])]).query(g.P)[0]
+                outer_hem = solids[names[-1]]
+                t_, _ = outer_hem.ray(g.P + g.N * 0.0005, g.N, 0.10)
+                i_, _ = outer_hem.ray(g.P - g.N * 0.0005, -g.N, 0.05)
+                drop |= banded | (((t_ >= 0) | (i_ >= 0)) & (near_ < 0.045))[g.T].all(1)
+        if how[n]["key"] == "trousers" and "coat" in names[k + 1:]:       # only what can be seen below a long coat
+            c = G["coat"]
+            low_ = c.P[np.isin(np.arange(len(c.P)), c.T[~np.isin(c.piece, [i for i, q in enumerate(c.names) if q.startswith(("sleeve", "cuff", "belt"))])]), 2]
+            drop |= g.P[g.T][..., 2].min(1) > np.percentile(low_, 0.5) + 0.16
         if n == "top" and "coat" in names[k + 1:]:
             drop |= ~out_of_coat(g)
         if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]) and not h.get("whole"):
@@ -1498,7 +1609,7 @@ def outfit(cid, pose, names, name=None, log=print):
             front = np.isin(g.piece, [i for i, q in enumerate(g.names) if q.startswith("front")])
             drop |= front & (g.K[:, :, 1].max(1) < cut)
         shell_ = g.part(n, h["key"], h["kind"], drop=drop if drop.any() else None, thick=h.get("thick", 0.0025))
-        extra, buttons = h["details"](g, dict(body=d["frames"][-1].astype(float) if "frames" in d.files else d["form"].astype(float), joints=joints, others=G)) if "details" in h else ([], [])
+        extra, buttons = h["details"](g, dict(body=d["frames"][-1].astype(float) if "frames" in d.files else d["form"].astype(float), joints=joints, others=G)) if "details" in h and banded is None else ([], [])
         same = [p for p in extra if p["key"] == h["key"] and p["kind"] == h["kind"]]
         rest = [p for p in extra if not (p["key"] == h["key"] and p["kind"] == h["kind"])]
         if cut is not None:

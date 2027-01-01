@@ -53,7 +53,7 @@ def gloss(hexa="#DAD5C4", wear=0.4):
     z = T.xyz()[2]
     c = T.times(lin(hexa), T.noise(P, 2.2, 3, 0.6).ramp(0.2, 0.8, 0.88, 1.04))
     edge = S(T, T.geo().outputs["Pointiness"]).ramp(0.52, 0.60)
-    chip = (T.noise(P, 62, 4, 0.66) + edge * 0.10 + z.ramp(0.0, 0.5, 0.09, 0.0)).ramp(0.69, 0.72) * wear
+    chip = (T.noise(P, 62, 4, 0.66) * 0.62 + edge * 0.26).ramp(0.66, 0.70) * wear              # only where an edge has been knocked: a fleck on an open face would read as a stain
     c = T.mix(chip, c, lin("#8A7C62"))
     dust = T.up().ramp(0.6, 0.95) * T.noise(P, 30, 3, 0.6).ramp(0.3, 0.8)
     c = T.mix(dust * 0.35, c, lin("#9C968A"))
@@ -68,7 +68,7 @@ def door_green(hexa="#1A3D33"):
     T = Mat("door green inside")
     P = T.pos()
     c = T.times(lin(hexa), T.noise(P, 5, 3, 0.6).ramp(0.2, 0.8, 0.82, 1.16))
-    chip = (T.noise(P, 55, 4, 0.66) + T.xyz()[2].ramp(0.05, 0.6, 0.08, 0.0)).ramp(0.70, 0.73) * 0.5
+    chip = (T.noise(P, 55, 4, 0.66) * 0.62 + S(T, T.geo().outputs["Pointiness"]).ramp(0.52, 0.60) * 0.26).ramp(0.66, 0.70) * 0.4
     c = T.mix(chip, c, lin("#B9AE95"))
     T.set(color=c, rough=T.noise(P, 8, 3, 0.6).ramp(0.3, 0.8, 0.22, 0.42))
     T.bump(T.noise(T.stretch(P, (70, 70, 4)), 1.0, 3, 0.6), 0.0006)
@@ -186,7 +186,7 @@ def metal(hexa="#9C9A92", rough=0.32, metal_=1.0):
     T = Mat(f"metal in {hexa}")
     P = T.pos()
     n = T.noise(P, 70, 4, 0.66)
-    T.set(color=T.times(lin(hexa), n.ramp(0.2, 0.8, 0.75, 1.12)), rough=n.ramp(0.3, 0.8, rough - 0.08, rough + 0.2), metal=metal_)
+    T.set(color=T.times(lin(hexa), n.ramp(0.2, 0.8, 0.88, 1.06)), rough=n.ramp(0.3, 0.8, rough - 0.05, rough + 0.10), metal=metal_)
     T.bump(T.noise(T.warp(P, 0.01, 90), 500, 2), 0.00012)
     return T.m
 

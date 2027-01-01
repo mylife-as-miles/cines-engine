@@ -2,11 +2,14 @@
 """The film: every shot of the cut -> out/film/shots/, joined with straight cuts, the sound under it.
 
     <gfx python> edit/film.py [--from 0.01] [--to 0.07] [--size 1920x1080] [--silent] [--phone] [--as-planned] [--only 0.05b,0.06a]
-                              [--again] [--out FILE] [--look sheet.png]
+                              [--again] [--out FILE] [--look sheet.png] [--final] [--without 0.06] [--lead-in 1.2]
 
 --from and --to take a row (0.07) or a shot (0.05b); without them it is the whole film. It cuts whatever is finished: cut.py says
 which picture every shot has today, and out/film/missing.txt lists what only stands in. A shot is made again only if its picture,
 its length, its move or its print has changed. --silent leaves the sound out, --phone adds the 720p copy for a telephone.
+--final joins nothing as long as a shot has no final picture (edit/waiting.json names pictures that are being made again): it makes the
+shots that are ready and says what it waits for. --without 0.06 leaves the narrator's line of that row out (a real voice that is there is heard).
+--lead-in 1.2 begins so many seconds earlier, with the end of the shot before, if that one is final.
 --look sheet.png makes no film: it puts the first, middle and last frame of every shot into one picture, in seconds.
 
 On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next turn):
@@ -14,6 +17,7 @@ On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next
 """
 import argparse
 import ast
+import calendar
 import hashlib
 import json
 import os
@@ -31,18 +35,21 @@ import numpy as np  # noqa: E402
 
 import cut as C  # noqa: E402
 import depth as D  # noqa: E402
+import grain as G  # noqa: E402
+import halo as H  # noqa: E402
 import moves as M  # noqa: E402
 
 FPS = C.FPS
 P = C.P
 OUT = P("out/film")
-VERSION = 5                                                          # another number makes every shot again
+VERSION = 7                                                          # another number makes every shot again
 START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))
 THREADS = os.environ.get("OMP_NUM_THREADS", "2")
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 STAGES = P("scenes/stages")
-GRAIN = "noise=all_seed={seed}:alls=8:allf=t+u"                       # for pictures that are printed already and stand still
+PHOTO_GRAIN = 8                                                      # for her photograph, if it comes without grain: it is never printed again
+REAL_IN = ("0.03a", "1.01a", "3.20a", "4.17a", "4.22a")              # a real photograph lies in these pictures: no halo on them, nor on anything of the place "real" or "photo"
 WORLD = dict(hospital_bay="screen", student_room="screen", lockers="screen", teaching_lab="screen", pavement="screen", shared_hall="screen", plain_room="screen", drive_night="screen",
              evidence_table="record", court="record", her_kitchen="home", suitcase_hall="home", romania_table="home", friend_room="home", photo="home")
 
@@ -70,7 +77,12 @@ def print_of(place):
     return (named(f) if os.path.exists(f) else None) or named(P("scenes/shoot.py"))
 
 
-def moving(grade, seed): return grade.replace("noise=alls", f"noise=all_seed={seed}:alls").replace("allf=u", "allf=t+u")
+moving = G.moving
+
+
+def drawn(s):
+    """Lamps, windows and flames may spread (halo.py) in what we drew ourselves, never on a real photograph or real footage."""
+    return s["picture"]["source"] in "bcd" and s["picture"]["source"] != "real" and not s["picture"].get("flat") and s["place"] not in ("photo", "real") and s["id"] not in REAL_IN
 
 
 # ------------------------------------------------------------------------------------------------ pictures
@@ -114,6 +126,7 @@ def recipe(s, spec, size, hold):
     if s.get("captions"): files += ["edit/real.json", "gfx/voice_rows.json", "gfx/voice_words.json", "gfx/voice.html"]
     st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
     grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
+    if drawn(s): files.append("edit/halo.py")
     return dict(v=VERSION, size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
 
 
@@ -121,9 +134,10 @@ def still(s, spec, size, hold):
     """The camera in front of a picture: a function that gives frame i (0..) of the shot, the print that goes over it, and a note."""
     p, n, (w, h), note = s["picture"], s["frames"], size, None
     seed = 1000 + zlib.crc32(s["id"].encode()) % 90000
-    if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), moving(print_of(s["place"]), seed)
-    elif p.get("printed") and not p.get("flat"): a, vf = see(p["file"], size), moving(print_of(s["place"]), seed)          # the picture before its print: so the grain moves
-    else: a, vf = see(p["file"], size), GRAIN.format(seed=seed)
+    if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), None
+    elif p.get("flat"): a, vf, note = see(p["file"], size), "null", "its grain is in the picture already and stands still: it needs the picture before its print, or a clip"     # never grain twice
+    elif s["place"] == "photo": a, vf = see(p["file"], size), G.grain(PHOTO_GRAIN, seed, G.level(see(p["file"], size)))
+    else: a, vf = see(p["file"], size), None                         # the picture before its print: so the grain moves
     a, goes = sixteen_nine(a), any(spec[k] for k in ("zoom", "x", "y", "arc"))
     u = M.curve(spec["n"], spec["soft_start"], spec["soft_end"])[spec["at"]:spec["at"] + n]
     more = {k: v for k, v in hold.items() if k not in M.MINE}
@@ -133,8 +147,10 @@ def still(s, spec, size, hold):
         k, turn = cam.share
         if min(k, turn) < .99: note = f"{turn:.0%} of the turn and {k:.0%} of the rest of its move: more would show the picture's border"
     else: cam = M.Flat(a, spec, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
-    first = None if goes else cam.frame(u[0])                         # a still is a still
-    return (lambda i: cam.frame(u[i]) if first is None else first), vf, note
+    lit = H.halo if drawn(s) else lambda x: x                         # after the camera, before the print and its grain
+    first = lit(cam.frame(u[0]))
+    if vf is None: vf = moving(print_of(s["place"]), seed, G.level(first))
+    return (lambda i: lit(cam.frame(u[i])) if goes and i else first), vf, note       # a still is a still
 
 
 def make(s, spec, size, f, hold):
@@ -194,6 +210,15 @@ def layers(vf, n, size):
     return g + f"[p{n}]{TO_YUV}[v]"
 
 
+def waits(s):
+    """Why a shot is not final yet, or nothing. edit/waiting.json: {shot: "YYYY-MM-DD HH:MM" (UTC)}: what is older than this is an old version."""
+    p, old = s["picture"], C.load(os.path.join(HERE, "waiting.json"), {}).get(s["id"])
+    if p["source"] == "real": return None
+    if p["source"] not in "ab": return "no final picture yet" + (f" (now: {p['file']})" if p.get("file") else "")
+    if old and os.path.getmtime(P(p["file"])) < calendar.timegm(time.strptime(old, "%Y-%m-%d %H:%M")): return f"{p['file']} is the old version"
+    if p["source"] == "b" and not p.get("depth") and s["place"] != "photo": return f"{p['file']} has no depth"
+
+
 def frames_in(f):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], capture_output=True, text=True, check=True)
     return int(r.stdout.strip().split(",")[0])
@@ -251,28 +276,39 @@ def phone(f, out, kbits=1600):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
-    for k in ("silent", "phone", "as-planned", "again"): a.add_argument("--" + k, action="store_true")
-    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a = a.parse_args()
+    for k in ("silent", "phone", "as-planned", "again", "final"): a.add_argument("--" + k, action="store_true")
+    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a = a.parse_args()
+    without = [x for x in a.without.split(",") if x]
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
     cut = C.load(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"))
     take = shots_of(cut, a.a, a.b, only)
     if a.look: look(cut, take, size, a.look); return
+    if a.final:
+        wait = {cut["shots"][k]["id"]: w for k in take for w in [waits(cut["shots"][k])] if w}; ready = [k for k in take if cut["shots"][k]["id"] not in wait]
+        if wait:
+            if ready: segments(cut, ready, size, a.again)
+            print(f"{len(ready)} of {len(take)} shots are final. Not joined; it waits for:\n" + "\n".join(f"  {i:7s} {w}" for i, w in wait.items())); sys.exit(4)
     files, notes = segments(cut, take, size, a.again)
     def note(head, lines):
         if lines: open(os.path.join(OUT, f"missing{'_planned' if a.as_planned else ''}.txt"), "a", encoding="utf8").write(f"\n{head}\n" + "\n".join(lines) + "\n")
     note("SEEN WHILE MAKING THE SHOTS", notes)
     if only: print(f"{len(files)} shots in {os.path.dirname(files[0])}"); return
     part = bool(a.a or a.b)
-    name = "never_fiction" + (f"_{a.a or 'start'}-{a.b or 'end'}" if part else "") + ("_planned" if a.as_planned else "") + ("" if size[1] == 1080 else f"_{size[1]}p") + ("_silent" if a.silent else "")
+    name = "never_fiction" + (f"_{a.a or 'start'}-{a.b or 'end'}" if part else "") + ("_planned" if a.as_planned else "") + ("" if size[1] == 1080 else f"_{size[1]}p") + ("_silent" if a.silent else "".join("_without_" + x for x in without))
     f = os.path.abspath(a.out) if a.out else os.path.join(OUT, name + ".mp4")
     t0, t1 = cut["shots"][take[0]]["start"] / FPS, cut["shots"][take[-1]]["end"] / FPS
-    sound = None
+    sound, extra = None, 0
+    if a.lead_in and take[0] and not (a.final and waits(cut["shots"][take[0] - 1])):
+        k = take[0] - 1; extra = min(round(a.lead_in * FPS), cut["shots"][k]["frames"]); g = segments(cut, [k], size)[0][0]; tail = g[:-4] + "_tail.mp4"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", g, "-vf", f"trim=start_frame={cut['shots'][k]['frames'] - extra},setpts=PTS-STARTPTS", *encoder(size), "-video_track_timescale", "12288", "-an", tail], check=True)
+        files.insert(0, tail); t0 -= extra / FPS
+    elif a.lead_in: print("no lead-in: the shot before is not final yet")
     if not a.silent:
         import mix
-        sound, heard = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name)); note("SOUND", ["  " + x for x in heard])
+        sound, heard = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name), without); note("SOUND", ["  " + x for x in heard])
     join(files, sound, f)
-    n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take)
+    n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take) + extra
     print(f"{f}: {n} frames, {n / FPS:.2f} s" + ("" if n == want else f"   WRONG: the cut has {want}"))
     if n != want: sys.exit(1)
     if a.phone: q = f[:-4] + "_phone.mp4"; phone(f, q); print(q, f"{os.path.getsize(q) / 1e6:.1f} MB")

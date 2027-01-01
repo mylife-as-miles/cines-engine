@@ -71,6 +71,7 @@ new production; add to it after one.
 | A real photograph stood in front of a sunny cream wall with leaf shadows, and five of five reviewers called it an advertisement | A photograph of a person who died gets a real, darker room, one plain light, and nothing decorative; her face is the brightest thing in it |
 | A wristwatch was used to show the time; it read as another hour, and as a watch advert | Time is shown by the clock on a wall or by plain figures, and only where the record gives it |
 | Dark corners were laid over the finished picture, so a lamp near the edge turned grey | Darken corners with the light of the scene; the print carries only a trace |
+| The narrator was recorded speaking a judge's and two officers' words in the first person, because the stand-in lines were taken from the script with the real voices, not from the script of the cut | Every recording starts from the script the cut was made with (`out/edit/script_now.json`); a line that waits for a real voice has its own reported wording there. `--also`, which reads a real speaker's row aloud, is for tests only |
 
 ## Protecting people
 

@@ -67,26 +67,92 @@ def tube(c, r, sides=7):
     n = a[:, None] * np.cos(g)[None, :, None] + b[:, None] * np.sin(g)[None, :, None]; X = (c[:, None] + n * r) * MM; v, i = grid(X, np.stack([np.repeat(L[:, None], sides + 1, 1), np.repeat(g[None] / (2 * np.pi), len(c), 0)], -1)); v[:, 3:6] = n.reshape(-1, 3); return v, i
 
 
-PIN = dict(head=3.1, stem=.42, top=12.5, hold=5.2)                      # mm: the head's radius, the needle's, how high the head sits, where the thread runs
+PIN = dict(head=1.6, stem=.36, top=10.0, hold=4.8)                      # mm: the head's radius, the needle's, how high the head sits, where the thread runs
 
 
 def pin():
-    return ball(PIN["head"], (0, 0, PIN["top"])), join(rod(PIN["stem"], PIN["stem"], 0, PIN["top"]), rod(.95, .8, PIN["top"] - PIN["head"] - .7, PIN["top"] - PIN["head"] + .6))
+    return ball(PIN["head"], (0, 0, PIN["top"])), join(rod(PIN["stem"], PIN["stem"], 0, PIN["top"]), rod(.62, .55, PIN["top"] - PIN["head"] - .5, PIN["top"] - PIN["head"] + .5))
 
 
-def thread(pins, tight, seed=1, slack=.20, r=.50, tails=(None, None), quiver=0.0, rest=1.0):
+def thread(pins, tight, seed=1, slack=.20, r=.50, tails=(None, None), quiver=0.0, rest=1.0, held=None, upto=1.0):
     """A thread from pin to pin (x, y in mm). tight[k] = 0 loose .. 1 taut for each way between two pins: loose it lies on the cloth in a
-    bow, taut it runs straight through the air. It goes once round every needle."""
+    bow, taut it runs straight through the air. It goes once round every needle. held[pin] = 0 as long as the pin is not there (the thread
+    lies flat where it will be); upto = how much of the whole length is laid by now."""
     rng = np.random.default_rng(seed); P_ = [np.array(p, float) for p in pins]; out = []; hold = PIN["hold"]
     ways = ([(np.array(tails[0], float), P_[0], tight[0])] if tails[0] is not None else []) + [(a, b, tight[k]) for k, (a, b) in enumerate(zip(P_, P_[1:]))] + ([(P_[-1], np.array(tails[1], float), tight[-1])] if tails[1] is not None else [])
     for k, (a, b, w) in enumerate(ways):
         d = b - a; L = np.linalg.norm(d); d = d / L; q = np.array([-d[1], d[0]]); n = max(24, int(L / .9)); u = np.linspace(0, 1, n); c1, c2, c3 = rng.uniform(.6, 1) * rng.choice([-1, 1]), rng.uniform(-.6, .6), rng.uniform(-.3, .3); ends = (k > 0 or tails[0] is None, k < len(ways) - 1 or tails[1] is None); m = (1 - w) ** 1.25
         side = L * slack * m * (c1 * np.sin(np.pi * u) ** 1.4 + c2 * np.sin(2 * np.pi * u) * np.sin(np.pi * u) + c3 * np.sin(3 * np.pi * u) * np.sin(np.pi * u) ** 2) + quiver * w * np.sin(np.pi * u); along = a[None] + d[None] * (u * L)[:, None] + q[None] * side[:, None]
-        e0, e1 = np.exp(-u * L / 5.5) if ends[0] else 0 * u, np.exp(-(1 - u) * L / 5.5) if ends[1] else 0 * u; low = rest + (hold - rest) * np.clip(e0 + e1, 0, 1); z = low * (1 - w ** 1.6) + hold * w ** 1.6
+        j = k - (tails[0] is not None); ha, hb = (1.0 if held is None or not 0 <= q_ < len(P_) else held[q_] for q_ in (j, j + 1))
+        e0, e1 = ha * np.exp(-u * L / 5.5) if ends[0] else 0 * u, hb * np.exp(-(1 - u) * L / 5.5) if ends[1] else 0 * u; low = rest + (hold - rest) * np.clip(e0 + e1, 0, 1); z = low * (1 - w ** 1.6) + hold * w ** 1.6
         if k and ends[0]:                                                # round the needle
-            g = np.linspace(0, 2 * np.pi, 16); a0 = math.atan2(-q[1], -q[0]); out.append(np.stack([a[0] + np.cos(a0 + g) * (PIN["stem"] + r), a[1] + np.sin(a0 + g) * (PIN["stem"] + r), hold - .6 + 1.2 * g / 6.2832], 1))
+            g = np.linspace(0, 2 * np.pi, 16); a0 = math.atan2(-q[1], -q[0]); out.append(np.stack([a[0] + np.cos(a0 + g) * (PIN["stem"] + r), a[1] + np.sin(a0 + g) * (PIN["stem"] + r), rest + (hold - .6 - rest + 1.2 * g / 6.2832) * ha], 1))
         out.append(np.concatenate([along - q[None] * (PIN["stem"] + r) * (1 if ends[0] else 0), z[:, None]], 1)[1:-1])
-    c = np.concatenate(out); return tube(c, r)
+    c = np.concatenate(out)
+    if upto < 1:
+        L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]); x = max(L[-1] * upto, 2.0); k = max(2, int(np.searchsorted(L, x))); f = (x - L[k - 1]) / max(L[k] - L[k - 1], 1e-6) if k < len(L) else 1; c = np.concatenate([c[:k], [c[k - 1] + (c[min(k, len(c) - 1)] - c[k - 1]) * f]])
+    return (*tube(c, r, 9), *fuzz(c, r, seed + 40))
+
+
+def fuzz(c, r, seed=1, every=.75, width=.020):
+    """The loose ends of a yarn's fibres: short fine hairs that stand off it, each bent its own way, always at the same place of the thread."""
+    c = np.asarray(c, float); t = np.gradient(c, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True) + 1e-9; L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]); n = max(1, int(L[-1] / every)); rng = np.random.default_rng(seed); q = rng.random((4000, 6))[:n]; n = len(q)
+    s = (np.arange(n) + q[:, 0]) * every; at = lambda a: np.stack([np.interp(s, L, a[:, k]) for k in range(3)], 1); o, T = at(c), at(t); A = np.cross(T, (0, 0, 1.0)); A /= np.linalg.norm(A, axis=1, keepdims=True) + 1e-9; B = np.cross(A, T); g = np.pi * (-.25 + 1.5 * q[:, 1]); N = A * np.cos(g)[:, None] + B * np.sin(g)[:, None]; side = np.cross(T, N)
+    far, run, bow = .25 + .85 * q[:, 2] ** 2, (q[:, 3] - .5) * 2.6, (q[:, 4] - .5) * .9; u = np.linspace(0, 1, 5)[None, :, None]; X = o[:, None] + N[:, None] * (r * .9 + far[:, None, None] * np.sin(u * (1.2 + 1.3 * q[:, 5])[:, None, None])) + T[:, None] * run[:, None, None] * u + side[:, None] * bow[:, None, None] * u * u
+    d = np.gradient(X, axis=1); W = np.cross(d, (0, 0, 1.0)); W /= np.linalg.norm(W, axis=2, keepdims=True) + 1e-9; w = width * (1 - .7 * u); v = np.stack([X - W * w, X + W * w], 2).reshape(n * 10, 3) * MM; m = np.zeros((n * 10, 8), np.float32); m[:, :3] = v; m[:, 3:6] = np.repeat(np.cross(W, d / (np.linalg.norm(d, axis=2, keepdims=True) + 1e-9)).reshape(-1, 3), 2, 0)
+    k = np.array([(0, 1, 2), (2, 1, 3)])[None] + 2 * np.arange(4)[:, None, None]; return m, (k.reshape(1, -1) + 10 * np.arange(n)[:, None]).ravel().astype(np.int32)
+
+
+def turning(p, w, h, lag=.9, skew=.16, nx=46, ny=26, thick=.07, wave_=0.0):
+    """A leaf (w x h mm) that is being turned about its left edge (x = 0, y about 0): p = 0 it lies to the right, face up, 1 to the left, on
+    its face. Its free edge goes first (lag), the corner that is nearest to us before the others (skew). Returns its face and its back."""
+    u, v = np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, 1, ny)); a = lambda u, v: np.pi * (lambda q: q * q * (3 - 2 * q))(np.clip(p * (1 + lag + skew) - lag * (1 - u) - skew * v, 0, 1)); m = a((u[:, 1:] + u[:, :-1]) / 2, v[:, 1:]); d = w / (nx - 1); x = np.pad(np.cumsum(np.cos(m) * d, 1), ((0, 0), (1, 0))); z = np.pad(np.cumsum(np.sin(m) * d, 1), ((0, 0), (1, 0)))
+    f, i = grid(np.stack([x, (v - .5) * h, z + .05 + wave_ * u * (wave(u, v, 71) + 1.6)], -1) * MM); b = f.copy(); b[:, :3] -= b[:, 3:6] * thick * MM; b[:, 3:6] *= -1; return (f, i), (b, i.copy())
+
+
+def slab(w, h, t):
+    """A flat piece (w x h mm, t thick), its middle at 0: its top, and the band of its edges."""
+    return plane(-w / 2, w / 2, -h / 2, h / 2, t), skirt(w, h, t)
+
+
+YEARS = [["25", "years"], ["and", "8", "months"]]
+
+
+def years(seen, res=12, size=24.5, lead=31.0, w=172.0, h=70.0):
+    """The sentence's number, set large: how much of every word is there (0..1, it comes from its left). Toner, as K.line has it."""
+    W, H = round(w * res), round(h * res); f = P.font("serif", size * res, 520); sp = f.measureText(" "); x = np.arange(W, dtype=np.float32); o = np.zeros((H, W), np.float32); k = 0
+    for i, q in enumerate(YEARS):
+        at = 2 * res
+        for s in q:
+            n = f.measureText(s)
+            if seen[k] > 0: m = P.mask(W, H, lambda c, p: c.drawString(s, at, (size * .78 + i * lead) * res, f, p)); e = 14.0 * res; o = np.maximum(o, m * np.clip((at - e + (n + 2 * e) * seen[k] - x) / e, 0, 1)[None])
+            at += n + sp; k += 1
+    global _toner
+    try: t = _toner
+    except NameError: t = _toner = np.clip(.95 + .05 * P.fbm(H, W, res, .5, 52, 3), .8, 1)
+    return o * t, (w, h)
+
+
+def own_title(res=24, w=116.0, h=12.0, size=5.05):
+    """A slip for this film's own title, as the other headlines have theirs."""
+    f = P.font("serif", size * res, 600); s = "THE MURDER THAT WAS NEVER FICTION"; W, H = round(w * res), round(h * res); tr = .10 * res; n = f.measureText(s) + tr * (len(s) - 1)
+    def d(c, p):
+        x = (W - n) / 2
+        for a, b in zip(s, s[1:] + " "): c.drawString(a, x, H * .5 + size * .335 * res, f, p); x += f.measureText(a + b) - f.measureText(b) + tr
+    P.save("slip_title", P.ink(P.sheet(w, h, res, 990, (.850, .828, .770)), P.mask(W, H, d), res, 991))
+
+
+def strokes(px, done):
+    """Pencil strokes through the days that are over: done[k] = how much of the stroke through day k + 1 is drawn."""
+    (W, H) = CAL["size"]; r = np.random.default_rng(23); p = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap, Color=0xFFFFFFFF); s = skia.Surface.MakeRasterN32Premul(round(W * px), round(H * px)); c = s.getCanvas(); c.clear(0)
+    for k, q in enumerate(done):
+        x, y = day(k + 1); a = np.array((x - 6.6, y - 5.0)) + r.uniform(-.9, .9, 2); b = np.array((x + 6.8, y + 5.4)) + r.uniform(-.9, .9, 2); m = (a + b) / 2 + r.uniform(-.9, .9, 2); wd = r.uniform(.50, .66); g = r.uniform(.80, .95)
+        if q <= 0: continue
+        u = np.linspace(0, min(q, 1), 14); P_ = (1 - u)[:, None] ** 2 * a + 2 * (u * (1 - u))[:, None] * m + (u ** 2)[:, None] * b; path = skia.Path(); path.moveTo((P_[0, 0] + W / 2) * px, (H / 2 - P_[0, 1]) * px); [path.lineTo((i + W / 2) * px, (H / 2 - j) * px) for i, j in P_[1:]]; p.setStrokeWidth(wd * px); p.setAlphaf(float(g)); c.drawPath(path, p)
+    global _lead
+    try: t = _lead
+    except NameError: t = _lead = np.clip(.80 + .22 * P.fbm(round(H * px), round(W * px), px, .35, 57, 3), .35, 1)
+    return s.toarray()[..., 3].astype(np.float32) / 255 * t
 
 
 # ---------------------------------------------------------------- pictures
@@ -197,11 +263,11 @@ def message(lines, seen, time_="", res=14, left=True, tall=1.0, size=7.0, lead=9
             for i, q in enumerate(lines):
                 x = (x0 + 4.2) * res
                 for s in q:
-                    if seen[k] > 0: p.setAlphaf(float(min(seen[k], 1))); c.drawString(s, x, (top + 2.7 + size * .80 + i * lead) * res, f, p)
+                    if seen[k] > 0: p.setAlphaf(float(min(seen[k], 1))); c.drawString(s, x, (top + 3.9 + size * .80 + i * lead) * res, f, p)
                     x += f.measureText(s) + space; k += 1
         k = P.mask(w, h, d)[..., None]; a = a * (1 - k) + np.array([.010, .014, .020], np.float32) * k
     return a
 
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["felt", "tags"]: globals()[k]()
+    for k in sys.argv[1:] or ["felt", "tags", "blank", "quotes", "calendar", "own_title"]: globals()[k]()

@@ -100,6 +100,9 @@ PUDDLES = (                                                # (x, y, half length,
     (-13.0, -27.8, 1.9, 0.5, 60, 0.011), (-15.8, -36.0, 1.6, 0.45, 60, 0.011), (-19.6, -40.6, 1.2, 0.35, 60, 0.010))
 
 
+GULLIES = (6.3, -14.0)                                     # where along the road its drains lie, house side
+
+
 def road(cam):
     """One mesh from end to end, finest where `cam` stands close."""
     c = np.array(cam[:2], float)
@@ -129,9 +132,17 @@ def road(cam):
         q = np.hypot(u / hl, v / hw) + 0.55 * (N3.fbm(x * 1.5 + 5, y * 1.5, 3) - 0.5)
         w = np.maximum(w, dep * (1 - q * q))
     w = np.maximum(w, -0.020)
+    low = np.maximum(smooth(0.46, 0.26, HALF - a), smooth(0.55, 0.95, track(S_, L_)))                        # water stays in the gutter and the wheel tracks
+    w = np.where(low > 0, np.minimum(w, -0.006 + 0.020 * low), -0.020)
     edge = smooth(0.95, 0.12, HALF - a)
     fr = 0.24 + 0.50 * edge + 0.22 * smooth(0.55, 0.0, np.abs(L_)) - 0.30 * track(S_, L_) + 0.55 * (N1.fbm(x * 0.20, y * 0.20, 2) - 0.5)
-    z = z - np.maximum(w, 0) * 0.35
+    z = z - np.maximum(w, 0) * 0.20
+    for s0 in GULLIES:                                                                     # the iron lies in the road, with its dark below it
+        q = at(s0, HALF - 0.23)
+        t = at(s0 + 0.01, HALF - 0.23) - q
+        t = t / np.linalg.norm(t)
+        u, v = (x - q[0]) * t[0] + (y - q[1]) * t[1], -(x - q[0]) * t[1] + (y - q[1]) * t[0]
+        z = np.where((np.abs(u) < 0.222) & (np.abs(v) < 0.185), z - 0.075, z)
     V = np.concatenate([P, z[..., None]], -1).reshape(-1, 3)
     me = g.mesh("road", V, g.grid_quads(*S_.shape)[:, ::-1], mats=mt.road(), shade=True,
                 attrs=dict(water=w.ravel(), frost=np.clip(fr, 0, 1).ravel(), patch=tr.ravel(), track=np.clip(track(S_, L_), 0, 1).ravel()))
@@ -161,7 +172,7 @@ def kerbs():
             step = L * (R / rad if curved else 1.0)
             a, b = s + 0.006, s + step - 0.006
             s += step
-            j = rs.normal(0, 0.004, 4)
+            j = np.clip(rs.normal(0, 0.0012, 4), -0.0025, 0.0025)                               # in line: the lamp grazes their faces, and a few millimetres would make every other stone black
             kt = 0.045 - 0.078 * crossing(np.array((a, b)), side) + j[:2]
             q = [at(a, side * (HALF + j[2])), at(b, side * (HALF + j[3])), at(b, side * (HALF + KERB + j[3])), at(a, side * (HALF + KERB + j[2]))]
             z = (kt[0], kt[1], kt[1] + 0.004, kt[0] + 0.004)
@@ -169,7 +180,7 @@ def kerbs():
             if side < 0:
                 P = P[::-1]
             B.slabs(P, 0.22, 0.013 + 0.004 * rs.uniform())
-    return B.obj("kerbs", mt.concrete("#96928A", 0.50, True, "kerb"), shade=False)
+    return B.obj("kerbs", mt.concrete("#96928A", 0.28, True, "kerb", 0.70, 0.12), shade=False)
 
 
 def footways(near):
@@ -190,14 +201,14 @@ def footways(near):
                 a, b = s + off + 0.005, s + off + step - 0.005
                 q = [at(a, side * l0), at(b, side * l0), at(b, side * l1), at(a, side * l1)]
                 z = [float(ground(*p)) for p in q]
-                tip = rs.normal(0, 0.0035, 2)
-                sink = -abs(rs.normal(0, 0.003)) - (0.012 if rs.uniform() > 0.955 else 0)
+                tip = np.clip(rs.normal(0, 0.0006, 2), -0.0012, 0.0012)                        # almost level: a step of 3 mm is a lot on a pavement
+                sink = -min(abs(rs.normal(0, 0.0008)) + (0.0015 if rs.uniform() > 0.955 else 0), 0.0022)
                 P = np.array([(*p, zz + sink + t) for p, zz, t in zip(q, z, (-tip[0] - tip[1], tip[0] - tip[1], tip[0] + tip[1], -tip[0] + tip[1]))])
                 if rs.uniform() > 0.94:                                                       # cracked across
                     t0, t1 = rs.uniform(0.3, 0.7, 2)
                     m0, m1 = P[0] + (P[1] - P[0]) * t0, P[3] + (P[2] - P[3]) * t1
                     e = (P[1] - P[0]) / np.linalg.norm(P[1] - P[0]) * 0.003
-                    dz = np.array((0, 0, rs.normal(0, 0.004)))
+                    dz = np.array((0, 0, rs.normal(0, 0.0008)))
                     r = rs.uniform(0, 1, (1, 4))
                     for q4 in ((P[0], m0 - e, m1 - e, P[3]), (m0 + e + dz, P[1] + dz, P[2] + dz, m1 + e + dz)):
                         q4 = np.array(q4)
@@ -205,7 +216,7 @@ def footways(near):
                 else:
                     B.slabs(P if side > 0 else P[::-1], 0.05, 0.0035 + 0.003 * rs.uniform())
             s += step
-    B.obj("flags", mt.concrete("#8F8A80", 0.50, True, "flags"), shade=False)
+    B.obj("flags", mt.concrete("#8F8A80", 0.24, True, "flags", 0.62, 0.10, stains=1.0), shade=False)
     # what shows in the joints, and the land beyond
     for side in (1, -1):
         ss = np.linspace(S0, S1, 420)
@@ -287,7 +298,9 @@ def gully(s, side=1):
     """A road gully in the channel: frame, bars, black water."""
     p, q = at(s, side * (HALF - 0.23)), at(s + 0.01, side * (HALF - 0.23))
     t = (q - p) / np.linalg.norm(q - p)
-    fr = Frame((*p, float(road_z(np.array(s), np.array(side * (HALF - 0.23)))) + 0.004), (t[0], t[1], 0), (-t[1] * side, t[0] * side, 0))
+    zz = lambda ds, dl: float(road_z(np.array(s + ds), np.array(side * (HALF - 0.23 + dl))))         # it lies in the plane of the road: along it, and with its fall
+    a, b = (zz(0.24, 0) - zz(-0.24, 0)) / 0.48, (zz(0, 0.20) - zz(0, -0.20)) / 0.40
+    fr = Frame((*p, zz(0, 0) - 0.001), (t[0], t[1], a), (-t[1] * side, t[0] * side, b))
     B = Parts(45)
     for a, b in (((-0.24, -0.20, -0.05), (0.24, -0.165, 0.0)), ((-0.24, 0.165, -0.05), (0.24, 0.20, 0.0)), ((-0.24, -0.165, -0.05), (-0.20, 0.165, 0.0)), ((0.20, -0.165, -0.05), (0.24, 0.165, 0.0))):
         B.box(a, b, 0, 0.004, fr)

@@ -233,6 +233,8 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         keep = ~(curled(X, S) & ~inside)
         log(f"  hair: {int((~keep).sum())} hairs that came to lie curled left out")
         X, R, C, S, hang, inside, need = (v[keep] for v in (X, R, C, S, hang, inside, need))
+        if not scarf:                                              # no scarf's end for hair to lie over
+            k = {**k, "veil": -9.0}
         X, S, keep, big, mid, end, loose = groom(X, S, hang, need, k, head, inside, after, bare, rng, log)
         X, R, C, q = cut(X, R, C, S, end)
         hang = np.stack([np.interp(b_, a_, h) for a_, b_, h in zip(S, q, hang)])
@@ -267,6 +269,29 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")
 
 
+def push(cid, pose, name, scarf=True, log=print):
+    """The finished hair as it is, only lifted out of clothes that were changed a little under it."""
+    path = os.path.join(OUT, "hair", f"{cid}-{name or pose}.npz")
+    d, a, q = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz")), np.load(os.path.join(OUT, "cloth", f"{cid}-a.npz")), np.load(path)
+    X = q["P"].astype(float)
+    mine = os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz")
+    now = triangles(mine) + (triangles(mine.replace("-parts", "-scarf-parts"), lambda n: n == "scarf") if scarf else [])
+    field = Field(now, [(d["skin"].astype(float), a["skin_faces"].astype(int))], X.min((0, 1)) - 0.10, X.max((0, 1)) + 0.10)
+    S = np.c_[np.zeros(len(X)), np.cumsum(np.linalg.norm(np.diff(X, axis=1), axis=-1), 1)]
+    free = smooth((S - 0.10) / 0.08)
+    total = np.zeros(X.shape[:2])
+    for _ in range(3):
+        h, g = field.at(X)
+        up = np.where(h > -0.045, np.clip(0.0016 - h, 0, 0.02), 0) * free
+        near = up.copy()
+        for _ in range(4):                                         # a hair gives way as a whole, not point by point
+            up[:, 1:-1] = np.maximum(near[:, 1:-1], 0.25 * up[:, :-2] + 0.5 * up[:, 1:-1] + 0.25 * up[:, 2:])
+        X = X + g * up[..., None]
+        total += up
+    np.savez(path, P=X.astype(np.float32), radius=q["radius"], colour=q["colour"])
+    log(f"  hair: {int((total.max(1) > 0.001).sum())} of {len(X)} hairs moved by more than 1 mm, {1000 * total.max():.0f} mm at most")
+
+
 def curled(X, S, step=3):
     """Hairs that came to rest with a length turned back up: straight hair does not. Small kinks are smoothed away later."""
     v = X[:, step:] - X[:, :-step]
@@ -295,6 +320,10 @@ if __name__ == "__main__":
     ap.add_argument("--wind", default="0,0")
     ap.add_argument("--again", action="store_true")
     ap.add_argument("--scarf", action="store_true", help="over the scarf that lay_scarf.py has laid")
+    ap.add_argument("--push", action="store_true", help="only lift the finished hair out of changed clothes")
     a = ap.parse_args()
+    if a.push:
+        push(a.cid, a.pose, a.name, a.scarf, log=lambda m: print(m, flush=True))
+        sys.exit(0)
     settle(a.cid, a.pose, a.name, a.samples, a.steps, a.many, tuple(float(v) for v in a.wind.split(",")), scarf=a.scarf, again=a.again, log=lambda m: print(m, flush=True))
     sys.exit(0)

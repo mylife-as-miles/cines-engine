@@ -64,6 +64,29 @@ def canvas(name, rgb):
     return m.m
 
 
+def drill(name, rgb):
+    """Cotton drill of a work jacket, washed pale on its edges: a zip under a placket, two flapped pockets, double seams. UV in metres, 0 the hook."""
+    m = Mat(name, rgb, 0.92, spec=0.15)
+    uv = m.uv()
+    u, v, _ = m.xyz(uv)
+    a = m.noise(uv, 7.0, 6.0, 0.64)
+    col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), mats.k(rgb, 0.78), mats.k(rgb, 1.30))
+    au = m.math("ABSOLUTE", u)
+    low, flap = m.mr(v, -0.716, -0.712, 1.0, 0.0), m.mul(m.band(au, 0.118, 0.066, 0.001), m.band(v, -0.455, 0.022, 0.001))
+    pocket = m.mul(m.band(au, 0.118, 0.063, 0.001), m.band(v, -0.535, 0.075, 0.001))
+    lines = m.hi(m.hi(m.band(au, 0.026, 0.0006, 0.0010), m.band(v, -0.706, 0.0006, 0.0010)), m.hi(m.band(v, -0.006, 0.0007, 0.0010), m.mul(m.band(au, 0.026, 0.0200, 0.001), m.band(v, -0.24, 0.0007, 0.0010))))
+    tw = m.sin(m.mul(m.add(m.mul(u, 0.7), v), 2 * math.pi / 0.0019))
+    col = m.mix(m.mul(m.mr(tw, -0.2, 0.9, 0.0, 1.0), 0.30), col, mats.k(rgb, 1.7))
+    col = m.mix(m.mul(lines, 0.55), col, mats.k(rgb, 0.45))
+    col = m.mix(m.band(au, 0.0, 0.0022, 0.0006), col, (0.30, 0.31, 0.30))                # the zip's teeth
+    col = m.mix(m.mr(v, -0.010, -0.006, 0.0, 1.0), col, (0.085, 0.052, 0.034))           # a corduroy collar
+    m.set(base=col, sheen=0.15, sheen_rough=0.5)
+    n0 = m.bump(m.add(m.mul(m.noise(uv, 16.0, 5.0, 0.6), 0.9), m.add(m.mul(flap, 0.9), m.add(m.mul(pocket, 0.5), m.mul(m.band(au, 0.0, 0.024, 0.001), 0.6)))), 0.55, 0.0036, last=False)
+    m.bump(m.add(m.mul(tw, 0.5), m.mul(lines, -2.0)), 0.35, 0.0006, normal=n0)
+    del low
+    return m.m
+
+
 def slat():
     """A painted aluminium slat with a season's dust on it; a little light comes through nowhere."""
     m = Mat("blind slat", (0.420, 0.470, 0.480), 0.42)
@@ -82,6 +105,7 @@ def build_mats():
     canvas("rucksack cloth", (0.030, 0.085, 0.075))
     canvas("rucksack dark", (0.016, 0.020, 0.024))
     slat()
+    drill("jacket drill", (0.118, 0.130, 0.098))
     mats.plastic("zip", (0.045, 0.050, 0.055), 0.35, 0.6, 1500.0, dirt=0.1)
     mats.plastic("strap", (0.022, 0.026, 0.030), 0.75, 0.8, 900.0, dirt=0.2)
     mats.plastic("leaf", (0.045, 0.145, 0.050), 0.40, 0.25, 260.0, dirt=0.15, through=0.15)
@@ -216,6 +240,28 @@ def slats(x0, x1, y, z0, z1, tilt=22.0, wide=0.050, pitch=0.044, up=False, seed=
 
 
 # ---------------------------------------------------------------- the rucksack
+def hooks(at, pitch=0.20):
+    """A painted board with two steel hooks on the wall at x = at[0]; the jacket hangs on the first. Returns the jacket."""
+    h = holder("coat hooks", at, -90)                                                # its x runs along the wall, to the right as one looks at it
+    span("hook board", (-0.125, pitch + 0.125), (-0.018, 0.0), (-0.052, 0.040), M["skirting white"], 0.004, 3, h)
+    for x in (0.0, pitch):
+        rbox("hook plate", (0.020, 0.003, 0.054), (x, -0.0195, -0.008), M["bed steel"], 0.001, 2, parent=h)
+        tube("hook", [(x, -0.020, -0.018), (x, -0.050, -0.030), (x, -0.066, -0.020), (x, -0.070, 0.006)], 0.0042, M["bed steel"], bend=0.014, parent=h, seg=12)
+        tube("hook", [(x, -0.020, 0.004), (x, -0.058, 0.014), (x, -0.078, 0.032)], 0.0040, M["bed steel"], bend=0.016, parent=h, seg=12)
+        for y, z in ((-0.070, 0.008), (-0.079, 0.034)):
+            lathe("hook ball", [(0, -0.0070), (0.0045, -0.0055), (0.0070, 0.0), (0.0045, 0.0055), (0, 0.0070)], M["bed steel"], 18, parent=h, loc=(x, y, z))
+        for z in (-0.028, 0.014):
+            lathe("hook screw", [(0, 0.0012), (0.0026, 0.0010), (0.0032, 0), (0, 0)], M["chrome"], 12, parent=h, loc=(x, -0.021, z), rot=(math.pi / 2, 0, 0))
+    import student_room_cloth as cloth
+    g = cloth.jacket()
+    o = mesh("jacket", g["V"].astype(float), g["F"].astype(int), M["jacket drill"], smooth=179, uv=g["uv"], parent=h)
+    o.location = (0.0, -0.006, 0.012)
+    o.modifiers.new("sub", "SUBSURF").render_levels = 1
+    md = o.modifiers.new("thick", "SOLIDIFY")
+    md.thickness, md.offset = 0.0018, 0.0
+    return o
+
+
 def rucksack(loc, rz, lean=10.0):
     """A plain day sack standing on its base, half full, one strap fallen forward. Its front looks to -y."""
     p = holder("rucksack", loc, rz)
@@ -341,4 +387,4 @@ def jar(loc):
 
 
 __all__ = ["build_mats", "easy_chair", "slats", "rucksack", "mug", "plant", "headphones", "jar", "CHAIR", "wood", "upholstery", "canvas"]
-del grid, smooth, span, sweep, cloth
+del grid, smooth, sweep, cloth

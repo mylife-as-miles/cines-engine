@@ -34,6 +34,7 @@ import depth  # noqa: E402
 ROOT = os.path.dirname(HERE)
 FPS = 24
 NONE = 0.6 / FPS                                                     # what lies so near to a cut lies on the other side of it
+LEAST, LONGEST = 0.34, 0.75                                          # how far a pause between two lines may give way to the music
 PAUSE = 0.45                                                         # after a line that names no pause of its own (script/tools/clock.py)
 HIS_VOICE = ("2.21", "2.24", "2.26", "4.03")                         # rows in which he himself is heard: 4.16 speaks of his voice
 AFTER_REAL = {"4.03": 0.5}                                           # half a second of nothing before the cut to gold; other recordings: PAUSE
@@ -95,6 +96,33 @@ def rows_now(script, takes, real, as_planned):
     return out, gone
 
 
+def settle(rows, keep):
+    """The pauses a little longer or shorter, so that the rows at which a piece of music starts keep the times it was written for (edit/keep.json).
+    Inside a stretch every pause after a line gets the same share; what that cannot carry goes to the holds (no words, or silence after the words).
+    Pauses stay between LEAST and LONGEST seconds, a hold loses at most a fifth, the title and the chapter cards nothing (their words have their own time); what is left over waits for the next stretch. The words never change."""
+    if not keep: return rows
+    at, moved = dict(keep["at"]), 0.0
+    marks = [i for i, r in enumerate(rows) if r["id"] in at] + [len(rows)]; a = 0
+    for b in marks:
+        seg = rows[a:b]
+        for r in seg: moved += (r["end"] - r["t"] - keep["instead"].get(r["id"], 0)) if r.get("voice") == "real" else 0
+        if not seg: continue
+        t0 = rows[a - 1]["end"] if a else 0.0
+        need = (at[rows[b]["id"]] if b < len(rows) else keep["end"]) + moved - t0 - sum(r["end"] - r["t"] for r in seg)
+        gap = {r["id"]: r["end"] - r["said"] for r in seg}; lines = [r["id"] for r in seg if r["said"] > r["t"] and .3 < gap[r["id"]] <= .7 and r["id"] not in AFTER_REAL]; holds = [r["id"] for r in seg if gap[r["id"]] > .7 and r["kind"] != "t" and not r.get("chapter")]
+        for who, lo, hi in ((lines, lambda g: LEAST, lambda g: LONGEST), (holds, lambda g: .8 * g, lambda g: 1.1 * g)):
+            was = {i: gap[i] for i in who}
+            for _ in range(6):
+                free = [i for i in who if (need > 1e-6 and gap[i] < hi(was[i]) - 1e-6) or (need < -1e-6 and gap[i] > lo(was[i]) + 1e-6)]
+                if not free: break
+                for i in free: gap[i] = min(max(gap[i] + need / len(free), lo(was[i])), hi(was[i]))
+                need = (at[rows[b]["id"]] if b < len(rows) else keep["end"]) + moved - t0 - sum(r["said"] - r["t"] + gap[r["id"]] for r in seg)
+        t = t0
+        for r in seg: said = r["said"] - r["t"]; r["t"], r["said"] = t, t + said; t = r["end"] = r["said"] + gap[r["id"]]
+        a = b
+    return rows
+
+
 def ready(real, i):
     """The entry of a real recording, if its file is there too."""
     c = real.get(i)
@@ -121,7 +149,7 @@ NEAR = {
 }
 ANY = r"^(final|color|look|proof|t|prev|test)(\d*)_(.+)$"
 RANK = dict(final=5, color=5, look=4, proof=3, t=2, test=2, prev=1)
-NOT = re.compile(r"\.(big|luma)\.|^(bench|mask|glass|back)|\.back\d|_size|layers")
+NOT = re.compile(r"\.(big|luma)\.|^(bench|mask|glass|back)|\.back\d|_size|layers|_depth(_|$|\.)")
 
 
 def slug(s): return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
@@ -209,6 +237,7 @@ def build(as_planned=False):
     plan, script = load(P("design/shotplan.json"))["shots"], load(P("script/script.json"))
     real = {k: v for k, v in (load(os.path.join(HERE, "real.json"), {}) or {}).items() if not k.startswith("_")}
     rows, gone = rows_now(script, takes_now(), real, as_planned)
+    if not as_planned: rows = settle(rows, load(os.path.join(HERE, "keep.json")))
     by = {}
     frame = lambda t: int(round(t * FPS + 1e-6))
     plan = [dict(q, **dict(zip(("place", "cam", "state"), INSTEAD[q["id"]]))) if q["id"] in INSTEAD else q for q in plan]

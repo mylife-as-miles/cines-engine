@@ -85,7 +85,7 @@ def main(a):
         mix = dict(mix0)
         if hall:
             mix["pane"] = mix.get("pane", 1.0) * max(0.12, 1.0 - door / 45.0)
-        lt.develop(L, mix, path, 0.0, halo=((2, 0.03), (8, 0.03), (30, 0.025)) if hall else ((2, 0.03), (7, 0.035), (30, 0.03)))
+        lt.develop(L, mix, path, 0.0, halo=((1.5, 0.03),))
 
     n, done, order = int(round(T * fps)), {}, []
     t0 = time.time()

@@ -36,8 +36,8 @@ ROOF = 3.35
 TUBES = [0.9 + 3.35 * k for k in range(8)]
 N_DOORS = int((Y1 - Y0) / PITCH)
 MOVES, UP = (1, 5), 1.38                                                            # the door that comes down: right wall, sixth from the near end; how far up it starts
-HIS, OPEN = (0.20, 24.72), (1, 22)                                                  # where he stands, under the last lamp, and his door beside him, open
-WHITE = (0.82, 1.00, 0.82)
+HIS, OPEN = (0.22, 13.80), (1, 13)                                                  # where he stands, by the fifth lamp, and his door before him, open
+WHITE = (0.93, 1.00, 0.95)                                                          # nearly white, so that doors, posts and floor keep three colours
 
 
 # ---------------------------------------------------------------- materials
@@ -52,7 +52,7 @@ def tex(kind, seed):
 
 def concrete_floor():
     """Power-floated, sealed, years of wheels: cloudy, green-grey, still glossy down the middle, dusty along the doors."""
-    base = (0.165, 0.190, 0.178)
+    base = (0.205, 0.196, 0.180)
     m = Mat("concrete floor", base, 0.5)
     p = m.world()
     x, y, _ = m.xyz(p)
@@ -60,8 +60,8 @@ def concrete_floor():
     dark, gloss, crack = m.xyz(m.image(tex("concrete", 4), uv, extend="REPEAT"))
     c1 = m.noise(p, 1.3, 7.0, 0.62, warp=0.6)
     c2 = m.noise(p, 6.5, 6.0, 0.66, warp=0.3)
-    col = m.ramp(c1, [(0.28, (0.098, 0.118, 0.112)), (0.48, base), (0.66, (0.235, 0.258, 0.240)), (0.80, (0.160, 0.182, 0.168))])
-    col = m.mix(m.mr(c2, 0.40, 0.72, 0.0, 0.50), col, (0.095, 0.110, 0.104))
+    col = m.ramp(c1, [(0.28, (0.126, 0.121, 0.112)), (0.48, base), (0.66, (0.276, 0.264, 0.242)), (0.80, (0.194, 0.186, 0.170))])
+    col = m.mix(m.mr(c2, 0.40, 0.72, 0.0, 0.50), col, (0.116, 0.111, 0.103))
     fleck = m.vor(p, 210.0)
     col = m.mix(m.mr(fleck, 0.10, 0.20, 0.40, 0.0), col, (0.30, 0.32, 0.30))
     col = m.mix(m.mr(m.noise(p, 90.0, 4.0, 0.7), 0.56, 0.72, 0.0, 0.45), col, (0.065, 0.075, 0.072))
@@ -77,11 +77,11 @@ def concrete_floor():
     m.set(base=col, rough=m.clip(rough, 0.11, 0.9), spec=0.5)
     n1 = m.bump(m.add(m.noise(p, 1.6, 3.0, 0.5), m.mul(m.noise(p, 9.0, 4.0, 0.6), 0.10)), 1.0, 0.0028, last=False)
     m.bump(m.add(m.mul(m.noise(p, 170.0, 4.0, 0.66), 0.5), m.mul(crack, -2.2), m.mul(cut, -2.5), m.mul(m.mr(fleck, 0.08, 0.16, -0.5, 0.0), 1.0)), 0.30, 0.0009, normal=n1)
-    return m.cheap((0.17, 0.195, 0.182)).m
+    return m.cheap((0.205, 0.196, 0.180)).m
 
 
-def door_paint(name="locker door", rgb=(0.030, 0.150, 0.150)):
-    """Powder-coated sheet steel, deep sea green. Each door takes its own quarter of the wear picture; the sheet is never flat."""
+def door_paint(name="locker door", rgb=(0.021, 0.108, 0.158)):
+    """Powder-coated sheet steel, petrol. Each door takes its own quarter of the wear picture; the sheet is never flat."""
     m = Mat(name, rgb, 0.40)
     uv = m.uv()
     dirt, scr, dent = m.xyz(m.image(tex("doors", 6), uv))
@@ -89,9 +89,9 @@ def door_paint(name="locker door", rgb=(0.030, 0.150, 0.150)):
     o = m.obj()
     a = m.noise(p, 2.1, 5.0, 0.62)
     col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), tuple(c * 0.86 for c in rgb), tuple(c * 1.14 for c in rgb))
-    col = m.mix(m.mul(m.sub(m.rnd(), 0.5), 0.30), col, (0.040, 0.165, 0.180))
+    col = m.mix(m.mul(m.sub(m.rnd(), 0.5), 0.30), col, (0.030, 0.128, 0.200))
     fade = m.mr(m.noise(p, 5.0, 6.0, 0.68), 0.44, 0.74, 0.0, 0.26)
-    col = m.mix(fade, col, (0.085, 0.205, 0.198))
+    col = m.mix(fade, col, (0.078, 0.178, 0.220))
     dirt = m.clip(m.mul(dirt, 1.35))
     col = m.mix(m.mul(dirt, 0.80), col, (0.016, 0.020, 0.019))
     col = m.mix(m.mul(scr, 0.85), col, (0.33, 0.37, 0.355))
@@ -102,7 +102,7 @@ def door_paint(name="locker door", rgb=(0.030, 0.150, 0.150)):
     return m.cheap(tuple(c * 1.1 for c in rgb)).m
 
 
-def steel(name, rgb=(0.420, 0.470, 0.440), rough=0.42, wobble=0.004):
+def steel(name, rgb=(0.470, 0.452, 0.415), rough=0.42, wobble=0.004):
     """White-grey coated steel between and above the doors, grimy at the foot and along its edges."""
     m = Mat(name, rgb, rough)
     p = m.world()
@@ -110,7 +110,7 @@ def steel(name, rgb=(0.420, 0.470, 0.440), rough=0.42, wobble=0.004):
     a = m.noise(p, 1.6, 6.0, 0.64)
     col = m.mix(m.mr(a, 0.3, 0.72, 0.0, 1.0), tuple(c * 0.86 for c in rgb), tuple(c * 1.08 for c in rgb))
     low = m.mul(m.mr(z, 0.0, 0.5, 1.0, 0.0, soft=True), m.mr(m.noise(p, 9.0, 6.0, 0.68), 0.36, 0.70, 0.0, 1.0))
-    col = m.mix(m.mul(low, 0.55), col, (0.085, 0.095, 0.088))
+    col = m.mix(m.mul(low, 0.55), col, (0.098, 0.093, 0.084))
     sm = m.mr(m.noise(p, 20.0, 6.0, 0.72, map=(1, 1, 0.35)), 0.60, 0.76, 0.0, 0.5)
     col = m.mix(sm, col, tuple(c * 0.55 for c in rgb))
     col = m.mix(m.mr(m.ao(0.05, 3), 0.3, 0.9, 0.45, 0.0), col, tuple(c * 0.3 for c in rgb))
@@ -127,7 +127,7 @@ def galvanised(name="galvanised", rough=0.36):
     c = m.vor(m.vadd(p, m.noise(p, 30.0, 3.0, 0.6, color=True), 0.012), 62.0, out="Color")
     r, g, b = m.xyz(c)
     dull = m.mr(m.noise(p, 7.0, 6.0, 0.68), 0.38, 0.70, 0.0, 1.0)
-    col = m.mix(r, (0.36, 0.39, 0.40), (0.58, 0.61, 0.60))
+    col = m.mix(r, (0.38, 0.39, 0.40), (0.60, 0.61, 0.61))
     m.set(base=m.mix(m.mul(dull, 0.45), col, (0.27, 0.29, 0.285)), rough=m.add(rough - 0.06, m.mul(g, 0.16), m.mul(dull, 0.22)))
     return m.m
 
@@ -136,7 +136,7 @@ def build_mats():
     concrete_floor()
     door_paint()
     steel("partition steel")
-    steel("header steel", (0.400, 0.450, 0.424), 0.46, 0.006)
+    steel("header steel", (0.445, 0.430, 0.396), 0.46, 0.006)
     galvanised()
     galvanised("galvanised bright", 0.26)
     mats.metal("padlock steel", (0.44, 0.46, 0.46), 0.30, 0.10, dull=0.3)
@@ -144,11 +144,12 @@ def build_mats():
     mats.metal("keyway", (0.30, 0.31, 0.31), 0.35)
     mats.black()
     mats.rubber()
-    mats.enamel("white enamel", (0.540, 0.590, 0.550), 0.36, 0.3)
+    mats.enamel("white enamel", (0.580, 0.590, 0.570), 0.36, 0.3)
     mats.plastic("grey plastic", (0.235, 0.270, 0.268), 0.46, 0.3)
     mats.plastic("white plastic", (0.565, 0.600, 0.545), 0.36, 0.12, age=0.4)
     mats.plastic("number plate", (0.46, 0.51, 0.49), 0.36, 0.08, dirt=0.25)
     mats.plastic("roof steel", (0.060, 0.078, 0.080), 0.6, 0.2, 60.0, dirt=0.5)
+    mats.enamel("extinguisher red", (0.360, 0.022, 0.018), 0.26, 0.3)
     mats.dead_cover("cover off y", along="y")
 
 
@@ -358,6 +359,23 @@ def shell():
     span("back wall", (-2.2, 2.2), (Y0 - 0.1, Y0), (0, ROOF), M["partition steel"], 0)
 
 
+def extinguisher(x, y, side):
+    """On its bracket on the steel between two doors: red, a black valve and hose, no label. The only red thing here."""
+    h = holder("extinguisher", (x, y, 0.62), 90 if side < 0 else -90)
+    r_ = 0.072
+    lathe("bottle", [(0, 0.0), (r_ * 0.80, 0.0), (r_ * 0.98, 0.012), (r_, 0.030), (r_, 0.395), (r_ * 0.94, 0.430), (r_ * 0.72, 0.458), (r_ * 0.36, 0.474), (0.020, 0.480), (0.020, 0.496), (0, 0.496)], M["extinguisher red"], 56, parent=h, loc=(0, -0.092, 0), smooth=50)
+    lathe("foot ring", [(r_ * 0.86, -0.008), (r_ * 1.02, -0.008), (r_ * 1.02, 0.018), (r_ * 0.86, 0.018)], M["black plastic"], 48, parent=h, loc=(0, -0.092, 0))
+    lathe("valve", [(0, 0.494), (0.019, 0.494), (0.021, 0.500), (0.021, 0.528), (0.014, 0.536), (0, 0.536)], M["shackle"], 28, parent=h, loc=(0, -0.092, 0))
+    for z, a in ((0.540, 4), (0.566, 13)):
+        o = rbox("lever", (0.022, 0.118, 0.006), (0, -0.118, z), M["black plastic"], 0.002, 2, parent=h)
+        o.rotation_euler.x = math.radians(a)
+    tube("hose", [(0.018, -0.092, 0.512), (0.055, -0.092, 0.520), (0.090, -0.095, 0.470), (0.093, -0.100, 0.300), (0.088, -0.105, 0.110)], 0.0085, M["black plastic"], bend=0.03, parent=h, seg=12)
+    lathe("nozzle", [(0, 0), (0.017, 0), (0.015, 0.060), (0.009, 0.075), (0, 0.075)], M["black plastic"], 24, parent=h, loc=(0.088, -0.105, 0.040))
+    for z in (0.10, 0.36):
+        tube("strap", [(-r_ - 0.004, -0.030, z), (-r_ - 0.004, -0.092, z), (-0.052, -0.146, z), (0, -0.168, z), (0.052, -0.146, z), (r_ + 0.004, -0.092, z), (r_ + 0.004, -0.030, z)], 0.0022, M["galvanised bright"], bend=0.02, parent=h, seg=8)
+    span("bracket", (-0.030, 0.030), (-0.022, -0.002), (0.02, 0.46), M["galvanised"], 0.002, 2, h)
+
+
 def batten(k, y):
     """A bare-looking fitting on two wires: white spine, ribbed cover, its own group; a motion sensor on the first and every second."""
     name = f"t{k}"
@@ -367,7 +385,7 @@ def batten(k, y):
     span("spine", (-w / 2, w / 2), (-L / 2, L / 2), (-0.030, 0.022), M["white enamel"], 0.004, 2, h)
     c = [(w / 2 * 0.90 * math.cos(q), -0.030 - 0.050 * math.sin(q) ** 0.8) for q in np.linspace(0.0, math.pi, 15)]
     P = np.array([[(a, yy, b) for a, b in c] for yy in np.linspace(-L / 2 + 0.03, L / 2 - 0.03, 9)])
-    m = mats.lit_tube(name + " cover", WHITE, 150.0, L / 2 - 0.03, "y", 0.34, end=0.13, dirt=0.5, ribs=0.010, seen=0.17)
+    m = mats.lit_tube(name + " cover", WHITE, 290.0, L / 2 - 0.03, "y", 0.34, end=0.13, dirt=0.5, ribs=0.010, seen=0.09)
     cov = mesh(name, P.reshape(-1, 3), quads(9, len(c))[:, ::-1], m, smooth=60, parent=h)
     for s in (-1, 1):
         pts = [(-w / 2, 0.022), (-w / 2, -0.030)] + [(w / 2 * 0.95 * math.cos(q), -0.030 - 0.053 * math.sin(q) ** 0.8) for q in np.linspace(math.pi, 0, 13)] + [(w / 2, -0.030), (w / 2, 0.022)]
@@ -381,6 +399,7 @@ def batten(k, y):
 def lamps():
     for k, y in enumerate(TUBES, 1):
         batten(k, y)
+    extinguisher(-HALF, Y0 + PITCH * 7, -1)
     yard = light("yard", "AREA", (0, Y1 + 0.9, 1.55), 150.0, (0.13, 0.42, 0.62), (1.5, 1.0), aim=(0, 14.0, 0.0))
     spill = light("office", "AREA", (-0.3, Y0 + 0.12, 2.2), 20.0, (0.10, 0.40, 0.54), (1.0, 0.7), aim=(0.1, 4.0, 0.4))
     pane = rbox("yard glow", (1.5, 0.01, 1.1), (0, Y1 + 0.02, 1.48), None, 0)
@@ -413,8 +432,8 @@ def look(c):
 STATES = {**{f"s{n}": lit(n) for n in range(1, 8)}, "out": lit(0)}
 Y_LOCK = Y0 + PITCH * 4.5
 Y_DOOR = Y0 + PITCH * (MOVES[1] + 0.5)
-WIDE = dict(loc=(-0.50, 0.62, 1.02), aim=(0.20, 8.0, 0.98), lens=26, focus="student_spot", fstop=5.6, shift=(0.0, -0.01))
-DOOR_CAM = dict(loc=(-0.72, Y_DOOR - 0.98, 0.60), aim=(0.80, Y_DOOR + 0.12, 0.60), lens=29, shift=(0.0, -0.075), focus="door mark", fstop=4.0, gains=lit(4), skip=("t6", "t7", "t8"))
+WIDE = dict(loc=(-0.50, 0.62, 1.08), aim=(1.444, 10.62, 1.04), lens=32, focus="student_spot", fstop=5.0, shift=(0.0, 0.01))
+DOOR_CAM = dict(loc=(-0.72, Y_DOOR - 0.98, 0.60), aim=(0.80, Y_DOOR + 0.12, 0.60), lens=29, shift=(0.0, -0.075), focus="door mark", fstop=4.0, exposure=-1.7, gains=lit(4), skip=("t6", "t7", "t8"))
 CAMERAS = {
     "wide": dict(WIDE, gains=dict(lit(8), yard=0.12), states=STATES, show=("down", "student")),
     "door": dict(DOOR_CAM),

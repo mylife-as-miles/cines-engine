@@ -66,8 +66,8 @@ def brick_wall(B, fr, u0, u1, z0, z1, holes=(), top=None, m=0, proud=0.0, seed=1
     B.boxes(C @ fr.M.T + fr.o, H, m, c=rs.uniform(0.0018, 0.0042, n), R=fr.M @ R)
 
 
-def backing(B, fr, u0, u1, z0, z1, holes=(), top=None, m=1, d=-0.0075):
-    """The mortar: one sheet a few millimetres behind the brick faces, open where the windows are."""
+def backing(B, fr, u0, u1, z0, z1, holes=(), top=None, m=1, d=-0.0034):
+    """The mortar: one sheet three millimetres behind the brick faces: pointed nearly flush, so it takes the light the brick takes, open where the windows are."""
     us = sorted({u0, u1, *[min(max(h[i], u0), u1) for h in holes for i in (0, 1)]} | (set(np.linspace(u0, u1, 30)) if top else set()))
     zs = sorted({z0, z1, *[min(max(h[i], z0), z1) for h in holes for i in (2, 3)]} | (set(np.linspace(z0, z1, 40)) if top else set()))
     V, Q = [], []

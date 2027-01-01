@@ -40,6 +40,9 @@ def runner_mat(L):
         al = k.mul(nt, al, k.mul(nt, k.math_(nt, "GREATER_THAN", y, 0.0), k.math_(nt, "LESS_THAN", y, 1.0)))
         c = k.mix(nt, al, c, col)
         h = k.add(nt, k.mul(nt, h, k.sub(nt, 1.0, al)), k.mul(nt, k.mul(nt, hb, al), 1.25))
+    for q, up in ((0.25, 1.5), (0.5, -1.9), (0.75, 1.4)):          # it lay folded in a drawer
+        d = k.math_(nt, "ABSOLUTE", k.sub(nt, k.add(nt, v, k.mul(nt, k.sub(nt, k.nz(nt, uv, 9.0, 2), 0.5), 0.004)), q * L))
+        h = k.add(nt, h, k.mul(nt, k.ramp(nt, d, 0.0, 0.0065, 1.0, 0.0, soft=True), up))
     k.put(nt, c, b.inputs["Base Color"])
     k.set_(b, rough=0.86, spec=0.22, sheen=0.12)
     k.bump(nt, b, h, 0.75, 0.0006)
@@ -68,8 +71,8 @@ def screen_mat():
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (0.0035, 0.0040, 0.0055, 1)
-    k.set_(b, spec=0.5)
+    b.inputs["Base Color"].default_value = (0.0030, 0.0032, 0.0040, 1)
+    k.set_(b, spec=0.22)
     o = k.obj(nt)
     x, y, _ = k.xyz(nt, o)
     smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.46, 0.66)
@@ -624,6 +627,25 @@ def pendant(watts=17.0):
 CARDIGAN = [(-0.262, 0.0), (0.262, 0.0), (0.258, 0.400), (0.452, 0.1425), (0.548, 0.1975), (0.232, 0.612), (0.085, 0.648), (0.050, 0.622), (0.0, 0.612), (-0.050, 0.622), (-0.085, 0.648), (-0.232, 0.612), (-0.548, 0.1975), (-0.452, 0.1425), (-0.258, 0.400)]
 
 
+def over_the_wood(P, F, L, high):
+    """The solver let the chair's back come through the wool in places. Push it out again, before and behind, and let its neighbours follow."""
+    P = np.array(P, float)
+    x, y, z = P.T
+    back = np.interp(z, (0.40, 0.66, 0.88, high - 0.016, high - 0.006), (-0.195, -0.222, -0.276, -0.314, -0.310)) - 0.026 * (1 - np.clip(x / 0.196, -1, 1) ** 2) * smooth((z - 0.45) / 0.1)
+    on = smooth((0.235 - np.abs(x)) / 0.030) * smooth((z - 0.47) / 0.02) * smooth((high - 0.004 - z) / 0.012)
+    front = L > 0.5
+    need = np.where(front, back + 0.034 + 0.0075 - y, y - (back - 0.0075)) * on
+    need = np.where(np.abs(L) < 0.5, 0.0, np.maximum(need, 0.0))
+    E = np.unique(np.sort(np.concatenate([F[:, [i, (i + 1) % F.shape[1]]] for i in range(F.shape[1])]), 1), axis=0)
+    n = np.bincount(E.ravel(), minlength=len(P)).clip(1)
+    d = need.copy()
+    for _ in range(14):
+        m = (np.bincount(E[:, 0], d[E[:, 1]], len(P)) + np.bincount(E[:, 1], d[E[:, 0]], len(P))) / n
+        d = np.maximum(need, 0.90 * m)
+    P[:, 1] += np.where(front, d, np.where(L < -0.5, -d, 0.0))
+    return P
+
+
 def cardigan(at, turn, high=0.93, seat_h=0.455):
     """Her cardigan, put over the back of her chair as over somebody's shoulders: the chair's back inside it, the front with its band and
     buttons toward the seat, the sleeves hanging. Sewn from two knitted pieces and let fall."""
@@ -652,6 +674,7 @@ def cardigan(at, turn, high=0.93, seat_h=0.455):
     P = k.drape("cardigan", c, F, [(bV, bF, 0.003, 9.0)], frames=95, pins=seam, pin_to=to,
                 cloth=dict(mass=0.48, tension_stiffness=14.0, compression_stiffness=14.0, shear_stiffness=5.0, bending_stiffness=1.3, air_damping=2.5, quality=9),
                 collide=dict(distance_min=0.003, use_self_collision=True, self_distance_min=0.005, collision_quality=4))
+    P = over_the_wood(P, F, L, high)
     W = k.place(P, (*at, 0), (0, 0, math.radians(turn)))
     vee = (L[F] > 0.5).all(1) & (y[F].mean(1) > 0.512) & (np.abs(x[F].mean(1)) < 0.006 + 0.074 * (y[F].mean(1) - 0.512) / 0.118)
     ob = k.mesh("cardigan", W, F[~vee], M["oat knit"], uv=np.stack([x + 1.3 * (L < 0), y], 1))

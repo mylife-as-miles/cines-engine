@@ -1,0 +1,44 @@
+{
+ "_": [
+  "Where the pieces of music start and end: the cut they were written for (1 January, 03:03). edit/cut.py gives the pauses a little more or less so that these rows keep their times, and no line is hurried.",
+  "at: row -> seconds. instead: how long a real recording's row was while the narrator stood in for it; when the recording comes, everything after it moves by the difference.",
+  "Written again when the music is written for another cut."
+ ],
+ "at": {
+  "0.07": 35.566,
+  "1.01": 42.066,
+  "2.00": 99.066,
+  "2.11": 167.766,
+  "2.18": 210.305,
+  "2.19": 214.805,
+  "2.22": 228.805,
+  "3.00": 275.334,
+  "3.01": 281.834,
+  "3.08b": 325.09,
+  "3.14": 361.69,
+  "3.15": 366.19,
+  "3.17": 380.59,
+  "3.19": 390.59,
+  "3.20": 397.829,
+  "4.00": 413.629,
+  "4.03": 487.529,
+  "4.12": 491.632,
+  "4.14": 508.132,
+  "4.21": 553.378,
+  "4.17": 559.678,
+  "4.23": 570.678
+ },
+ "end": 579.667,
+ "instead": {
+  "0.06": 5.766,
+  "2.11": 5.539,
+  "2.21": 0,
+  "2.24": 3.364,
+  "2.25": 9.665,
+  "2.26": 0,
+  "3.08": 9.656,
+  "3.19": 7.239,
+  "4.03": 4.103,
+  "4.19": 22.419
+ }
+}

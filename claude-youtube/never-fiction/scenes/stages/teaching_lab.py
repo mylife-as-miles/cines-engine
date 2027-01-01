@@ -90,8 +90,7 @@ def laminate(name, rgb, seed=0.0):
     col = m.mix(m.mul(low, 0.6), col, (0.055, 0.060, 0.060))
     gr = m.mul(m.mr(m.ao(0.05, 3), 0.25, 0.9, 0.5, 0.0), 1.0)
     col = m.mix(gr, col, tuple(0.3 * c for c in rgb))
-    edge = m.mr(m.pointy(), 0.52, 0.62, 0.0, 1.0)
-    col = m.mix(m.mul(edge, m.mr(m.noise(o, 40.0, 4.0), 0.5, 0.62, 0.0, 0.7)), col, (0.16, 0.13, 0.11))
+    col = m.mix(m.mr(m.noise(o, 9.0, 6.0, 0.7), 0.58, 0.80, 0.0, 0.22), col, tuple(0.55 * c for c in rgb))
     m.set(base=col, rough=m.add(0.36, m.mul(a, 0.10), m.mul(low, 0.2)))
     m.bump(m.noise(p, 300.0, 2.0), 0.08, 0.0004)
     return m.cheap(rgb).m
@@ -577,7 +576,7 @@ def lamps():
     for k, (a, b) in enumerate(WINS):
         li = light(f"window {k}", "AREA", (XL - 0.19, (a + b) / 2, (SILL + HEAD) / 2), 480.0, DAY, (HEAD - SILL, b - a), rot=(0, math.radians(-90), 0), spread=165)
         ll.group("day", li)
-    ll.group("day", bpy.data.objects["view"])
+    ll.group("sky", bpy.data.objects["view"])
 
 
 def look(c):
@@ -591,9 +590,9 @@ ON = [dict(t1=a, t2=b, t3=c, far=DOOR) for a, b, c in ((0.0, 0.0, 0.0), (0.0, 0.
 WAKE = {f"on{k}": g for k, g in enumerate(ON)}
 DAYLIGHT = ON[0]                                                                    # only the one by the door is on
 CAMERAS = {
-    "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), gains=DAYLIGHT, states=WAKE, show=("student",), before=look),
+    "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), exposure=-1.8, gains=DAYLIGHT, states=WAKE, show=("student",), before=look),
     "bench": dict(loc=(0.66, -0.80, 1.26), aim=(-0.26, 4.60, 1.26), lens=30, focus="scope b", fstop=3.5, shift=(0.0, 0.010), gains=DAYLIGHT, states=WAKE, before=look),
-    "stool": dict(loc=(2.40, 1.55, 1.10), aim=(0.72, 3.90, 0.74), lens=42, focus="student_spot", fstop=2.5, gains=DAYLIGHT, states=WAKE, before=look),
+    "stool": dict(loc=(2.40, 1.55, 1.10), aim=(0.72, 3.90, 0.74), lens=42, focus="student_spot", fstop=2.5, exposure=-1.65, gains=DAYLIGHT, states=WAKE, before=look),
     "wide": dict(loc=(1.45, -0.55, 1.36), aim=(-1.90, 5.75, 1.36), lens=35, focus="scope b", fstop=3.5, shift=(0.0, -0.030), states=WAKE, before=look),
     "scope": dict(loc=(0.78, 0.66, 1.18), aim=(-0.62, 1.86, 1.06), lens=50, focus="scope b", fstop=2.8, states=WAKE, before=look),
 }

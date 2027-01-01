@@ -204,5 +204,15 @@ def pages(res=24, which=(6, 12)):
         (tmp / f"p{n}.png").unlink()
 
 
+def soft(res=5, blur=1.5, which=(1, 2, 3, 4, 5, 6)):
+    """The judge's pages with their lines melted together (blur in mm: far more than a letter's height is wide), for leaves that only turn.
+    They carry private names and a street, so nothing of them can be read at any size."""
+    tmp = ROOT / "out/gfx/tex/.pdf"; tmp.mkdir(parents=True, exist_ok=True)
+    for n in which:
+        subprocess.run(["pdftoppm", "-r", str(round(res * 25.4)), "-gray", "-png", "-singlefile", "-f", str(n), "-l", str(n), REMARKS, str(tmp / f"s{n}")], check=True)
+        g = cv2.imread(str(tmp / f"s{n}.png"), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255; g = cv2.GaussianBlur(cv2.resize(g, (210 * res, 297 * res), interpolation=cv2.INTER_AREA), (0, 0), blur * res)
+        save(f"soft_{n}", sheet(210, 297, res, 560 + n, (.850, .830, .775)) * (1 - 1.15 * (1 - g))[..., None]); (tmp / f"s{n}.png").unlink()
+
+
 if __name__ == "__main__":
-    for k in sys.argv[1:] or ["halves", "slips", "dial", "card", "screens", "pages"]: globals()[k]()
+    for k in sys.argv[1:] or ["halves", "slips", "dial", "card", "screens", "pages", "soft"]: globals()[k]()

@@ -67,7 +67,7 @@ def one_piece_sleeve(g, w, side, armhole, bicep, wrist, total, ease=0.02, cuff=N
     return (n, "cap")
 
 
-def hood_panels(g, w, run, cloth, high=0.345, rise=0.012):
+def hood_panels(g, w, run, cloth, high=0.345, rise=0.012, down=True):
     """A hood of two halves with a seam over the middle of the head, sewn while it stands up round the head (hood_down lays
     it on the back). run: half the neck edge it is sewn to. In the flat x goes from the back (0) to the face, y up."""
     def halves(d):
@@ -94,14 +94,90 @@ def hood_panels(g, w, run, cloth, high=0.345, rise=0.012):
             fall = -0.072 * u * u * (3 - 2 * u)
             return np.stack([sg * np.maximum(wide, 0.003), back - x, w.neck + rise + fall * (1 - 0.4 * v) + y * 1.06], 1)
         return go
+    lay = lying(w, e, rise) if down else None
     for sd, sg in (("l", 1), ("r", -1)):
-        g.add(Piece(f"hood_{sd}", e, place(sg), **cloth))
+        g.add(Piece(f"hood_{sd}", e, (lambda P, sg=sg: lay(P) * [sg, 1, 1]) if down else place(sg), **cloth))
     g.pieces["front"].cut_edge("neck", [0.5])                      # both run from the wearer's left shoulder to the right one
     g.pieces["back"].cut_edge("neck", [0.5])
     g.sew_runs(("hood_l", "neck"), [("front", "neck.0", False), ("back", "neck.0", True)])
     g.sew_runs(("hood_r", "neck"), [("front", "neck.1", True), ("back", "neck.1", False)])
     g.sew(("hood_l", "seam"), ("hood_r", "seam"))
     g.info["hood"] = dict(deep=float(d), high=high)
+
+
+def lying(w, e, rise):
+    """Where a hood lies that has been pushed back: from the neck seam it stands up two fingers, falls over, runs down the
+    back to the crown, turns there and comes up again outside, its front edge a ring round the neck. For the left half."""
+    from scipy.spatial import cKDTree
+    neck, seam = np.asarray(e["neck"]), np.asarray(e["seam"])
+    F = neck[0]
+    # every point of the flat half by its turn about the throat (0: the neck edge, 90 degrees: the face edge), and how far
+    # out it is on the way to the seam down the middle
+    q = F - seam
+    th, far = np.arctan2(-q[:, 1], q[:, 0]), np.hypot(*q.T)
+    along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(seam, axis=0), axis=1))]
+    o = np.argsort(th)
+    th, far, along = th[o], far[o], along[o]
+    N = np.zeros_like(w.P)
+    f = np.cross(w.P[w.F[:, 1]] - w.P[w.F[:, 0]], w.P[w.F[:, 2]] - w.P[w.F[:, 0]])
+    for k in range(3):
+        np.add.at(N, w.F[:, k], f)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    m = (w.head < 0.3) & (w.arm < 0.9)
+    body, N = w.P[m], N[m]
+    tree = cKDTree(body)
+    C = np.array([0.0, float(w.J["neck_01"][1]) + 0.014])
+    turns = np.linspace(0, np.pi, 33)
+    lines, outs = [], []
+    for a in turns:                                                # down over the body from every place on the neck edge
+        d, t = np.array([np.sin(a), np.cos(a), 0.0]), a / np.pi
+        z = w.neck + rise - 0.072 * t * t * (3 - 2 * t)
+        v = w.P - [*C, 0]
+        m = (np.abs(w.P[:, 2] - z) < 0.012) & (v @ d > 0.97 * np.hypot(v[:, 0], v[:, 1])) & (np.hypot(v[:, 0], v[:, 1]) < 0.15)
+        p = np.array([*C, z]) + d * ((np.percentile(v[m] @ d, 80) if m.any() else 0.070) + 0.006)
+        L, n_ = [p], [d]
+        for _ in range(34):
+            n = N[tree.query(p, k=14)[1]].mean(0)
+            n /= np.linalg.norm(n)
+            g_ = 0.45 * d - [0, 0, 1.0]
+            g_ = g_ - n * (g_ @ n)
+            p = p + 0.01 * g_ / max(np.linalg.norm(g_), 1e-6)
+            p = p - n * ((p - body[tree.query(p, k=14)[1]].mean(0)) @ n - 0.005)
+            L.append(p)
+            n_.append(n)
+        lines.append(L)
+        outs.append(n_)
+    lines, outs = np.array(lines), np.array(outs)
+    for _ in range(6):                                             # one smooth surface
+        for A in (lines, outs):
+            A[1:-1] = 0.25 * A[:-2] + 0.5 * A[1:-1] + 0.25 * A[2:]
+    outs /= np.linalg.norm(outs, axis=2, keepdims=True)
+
+    def at(A, i, s):
+        i0, k = np.clip(int(i), 0, len(A) - 2), np.clip(s / 0.01, 0, A.shape[1] - 1.001)
+        k0 = int(k)
+        rows = A[i0:i0 + 2, k0] * (1 - k + k0) + A[i0:i0 + 2, k0 + 1] * (k - k0)
+        return rows[0] * (1 - i + i0) + rows[1] * (i - i0)
+
+    def go(P):
+        out = np.zeros((len(P), 3))
+        for j, (x, y) in enumerate(P):
+            dx, dy = F[0] - x, y - F[1]
+            t = np.arctan2(dy, dx)
+            a = np.clip(1 - np.hypot(dx, dy) / np.interp(t, th, far), 0, 1)        # 0 on the seam down the middle, 1 at the throat
+            whole = max((1 - a) * along[-1], 1e-4)
+            up = min(0.030, 0.16 * whole)
+            low = max((whole - 2 * up - 0.030) / 2, 0.0)
+            K = np.array([[0, 0.0], [-up, 0.004], [-up + 0.003, 0.014], [low, 0.014], [low + 0.007, 0.022], [low, 0.031], [0.0, 0.031]])
+            c = np.r_[0, np.cumsum(np.linalg.norm(np.diff(K, axis=0), axis=1))]
+            l = np.interp(t, th, along) / along[-1] * c[-1]
+            s_, o_ = np.interp(l, c, K[:, 0]), np.interp(l, c, K[:, 1])
+            i, d, b = a * (len(turns) - 1), np.array([np.sin(a * np.pi), np.cos(a * np.pi), 0.0]), np.clip(s_ / 0.05, 0, 1)
+            n = (1 - b) * d + b * at(outs, i, max(s_, 0))
+            out[j] = at(lines, i, max(s_, 0)) + [0, 0, max(-s_, 0)] + n * o_
+            out[j, 0] = max(out[j, 0], 0.0)
+        return out
+    return go
 
 
 def hood_down(s, x, w, frames=29, grip=0.055):

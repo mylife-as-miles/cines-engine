@@ -5,15 +5,15 @@
   "Neighbours go opposite ways unless a move goes on over the cut. Every shot has a fixed side here, so that nothing flips when a real recording comes or goes.",
   "straight: in or out without turning (the camera backs out of a door).",
   "still: nothing moves but the grain, although nothing in the picture lives (two clocks that match in a cut, the clock of 3.42, a page number).",
-  "places, cameras, shots: {\"hold\": [x, y] what the camera looks at, \"arc\": degrees instead of the rule, \"push\": percent instead of the plan's, \"frame\": enlargement in %} and everything that ../521-days-missing/tools/dolly.py knows: near, melt, wires, slats, wall, mirror, plain, calm, depth."
+  "places, cameras, shots: {\"hold\": [x, y] what the camera looks at, \"arc\": degrees instead of the rule, \"push\": percent instead of the plan's, \"frame\": enlargement in %} and everything that ../521-days-missing/tools/dolly.py knows: near, melt, wires, slats, wall (from so many metres on everything is one plane: the twigs, roofs and mist of a street), mirror, plain, calm, depth."
  ],
  "right": "0.02a 0.05b 1.02a 1.04a 1.05c 1.07a 2.02a 2.02b 2.04a 2.11a 2.14b 2.15b 2.22a 2.23b 2.24a 3.00a 3.03a 3.05a 3.06a 3.08b 3.08ba 3.13a 3.17a 3.20a 3.22b 4.00a 4.04a 4.05a 4.07a 4.08a 4.12a 4.19a 4.19d 4.21a",
  "left": "0.01a 0.07a 1.02b 1.05a 1.06a 1.08a 2.01a 2.05a 2.12b 2.15a 2.17a 2.20a 2.23a 2.23c 2.27b 3.02a 3.04a 3.07a 3.08c 3.10a 3.15a 3.16ba 3.17b 3.19a 3.23a 4.02a 4.04b 4.05b 4.08b 4.15a 4.19c 4.20a",
  "still": "2.29b 2.29c 3.18a 4.18a",
  "straight": "2.13a",
  "places": {
-  "drive_night": {"wires": 2.5},
-  "pavement": {"wires": 2.5}
+  "drive_night": {"wires": 2.5, "wall": 11},
+  "pavement": {"wires": 2.5, "wall": 11}
  },
  "cameras": {
  },

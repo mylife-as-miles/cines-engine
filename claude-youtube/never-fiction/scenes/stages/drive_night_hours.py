@@ -68,6 +68,30 @@ def breath(core, wide, k=0.30, seed=0.0):
     return f
 
 
+def window(half, bar=0.022, soft=0.021, dist=5.0, seed=0.0, lean=0.0):
+    """The mirror image of one lit house window lying in breathed-on glass: upright, two panes and a top light with dark bars
+    between them, its edges soft; drops and the tracks they have run break it up. half: half width and height on the glass (m)."""
+    hw, hh = half
+    def f(T, a, b):
+        p = T.comb(a * dist, b * dist, seed)
+        x = a * dist + b * dist * lean + (T.noise(p, 11.0, 3, 0.6) - 0.5) * 0.012
+        y = b * dist + (T.noise(T.vec("ADD", p, (3.1, 7.7, 0.0)), 11.0, 3, 0.6) - 0.5) * 0.012
+        edge = lambda q, h: (h - q.abs()).ramp(-soft, soft)
+        line = lambda q: 1.0 - q.abs().ramp(bar * 0.5 - soft * 0.55, bar * 0.5 + soft * 0.55, 1.0, 0.0) * 0.94
+        lit = edge(x, hw) * edge(y, hh) * line(x) * line(y - hh * 0.34)
+        tone = (y / hh).ramp(-1.0, 1.0, 1.0, 0.74, False) * T.noise(p, 7.0, 3, 0.6).ramp(0.2, 0.8, 0.80, 1.12)         # the room is lit from a table, not from its ceiling
+        run = None                                                                            # three drops have run down through it, each its own way
+        for x0, top, wide in ((-0.60, 0.72, 0.0052), (0.22, 1.20, 0.0060), (0.71, 0.10, 0.0046)):
+            way = (T.noise(T.comb(y * 9.0, x0 * 7.0, seed), 1.0, 2, 0.5) - 0.5) * 0.030 + (T.noise(T.comb(y * 46.0, x0 * 5.0, seed), 1.0, 1, 0.5) - 0.5) * 0.007
+            q = (a * dist - x0 * hw - way).abs().ramp(wide * 0.45, wide * 1.35, 1.0, 0.0) * (y / hh).ramp(top - 0.10, top, 1.0, 0.0)
+            run = q if run is None else run.max(q)
+        d, c = T.vor(p, 95.0, ("Distance", "Color"))
+        r, g_, _ = T.sep(c, rgb=True)
+        bead = d.ramp(0.20, 0.34, 1.0, 0.0) * g_.under(0.34) * r.ramp(0, 1, 0.5, 1.0, False)
+        return lit * tone * (1.0 - run * 0.86) * (1.0 - bead * 0.55) * 1.15
+    return f
+
+
 def turning(T, a, b):
     """A rotating lamp caught at one moment: a tall bright blade of light, soft at its sides."""
     u, v = a / 0.42, (b + 0.02) / 0.34

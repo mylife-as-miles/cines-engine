@@ -1,0 +1,79 @@
+"""The chapters' names in the two rooms where a chapter begins, painted on the wall of the room itself: 2.00 "A Student" on the wall that the
+television lights, 3.00 "The Same Night" in her kitchen under the lamp. ("Maria" stands beside her photograph, photo/photo.py; "Twelve Pages"
+on the last sheet, table/record.py.)
+
+    <gfx python> gfx/chapter.py final 2.00a [3.00a]                 # out/clips/<id>.mp4, as long as the cut says and one second more
+    <gfx python> gfx/chapter.py still 2.00a SECOND out.png
+
+Both rooms keep the light of every lamp apart. The name is taken out of each of these lights, as dark paint on a wall takes it: so it is as bright,
+as blue or as gold as the wall is at that moment, what stands before the wall covers it, and the camera sees it from the side. Then the rooms' own
+tools make the clip (scenes/stages/hospital_bay_relight.py, romania_table_move.py), so it joins its neighbours in the cut: the same programme on
+the television, the same print, the same grain. Nothing of theirs is changed: a painted copy of their file goes to CACHE.
+"""
+import json
+import math
+import os
+import sys
+from pathlib import Path
+import cv2
+import numpy as np
+import skia
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
+sys.dont_write_bytecode = True
+sys.path[:0] = [str(HERE), str(HERE / "table"), str(ROOT / "edit"), str(ROOT / "scenes/stages")]
+from prints import font  # noqa: E402
+
+CACHE = Path("/tmp/claude-0/s/649034347245/scratchpad/gfx/chapter")
+PAINT = np.array((.085, .080, .078), np.float32)                     # how much light the paint gives back, as a part of what the wall gives back
+# at: where the name's foot begins (picture, 0..1); flat: a piece of bare wall there (x0, y0, x1, y1), from which the wall's plane is taken; cap: metres
+NAMES = {"2.00a": dict(text="A Student", at=(.300, .435), flat=(.12, .20, .58, .46), cap=.066), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
+
+
+def painted(name, z, f, up, over=1.0):
+    """How much of each sample is paint (0..1), for a picture with this depth (metres along the axis), lens (pixels) and the world's up as the camera
+    has it (right, up, ahead). over: how much wider this picture is than the frame it was planned for."""
+    h, w = z.shape; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); ray = np.dstack([(xx + .5 - w / 2) / f, -(yy + .5 - h / 2) / f, np.ones_like(z)]); into = lambda x, y: ((x - .5) / over + .5, (y - .5) / over + .5)
+    a, b = into(*name["flat"][:2]), into(*name["flat"][2:]); q = np.s_[round(a[1] * h):round(b[1] * h):3, round(a[0] * w):round(b[0] * w):3]; P = (ray * z[..., None])[q].reshape(-1, 3); P = P[z[q].ravel() > 0]; ok = np.ones(len(P), bool)
+    for _ in range(6): c = P[ok].mean(0); n = np.linalg.svd(P[ok] - c, full_matrices=False)[2][2]; d = np.abs((P - c) @ n); ok = d < max(.012, 1.5 * np.median(d))
+    n = n * -np.sign(n[2]); up = np.array(up, float); v = up - n * (up @ n); v /= np.linalg.norm(v); u = np.cross(v, n); u *= np.sign(u[0]); x, y = into(*name["at"]); r = np.array([(x - .5) * w / f, -(y - .5) * h / f, 1.0]); O = r * (c @ n) / (r @ n)
+    px = 240; t = font("serif", 100, 500); cap = -t.getBounds([t.unicharToGlyph(ord("H"))])[0].top(); t = font("serif", 100 * px / cap, 500); W, H = math.ceil(t.measureText(name["text"]) + .04 * px * len(name["text"])) + px, 2 * px; s = skia.Surface.MakeRasterN32Premul(W, H); k = s.getCanvas(); k.clear(0); X = px * .3
+    for i, ch in enumerate(name["text"]): k.drawString(ch, X, px * 1.4, t, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); X += t.measureText(name["text"][:i + 1]) - t.measureText(name["text"][:i]) + .04 * px
+    a = s.toarray()[..., 3].astype(np.float32) / 255; wear = cv2.GaussianBlur(np.random.default_rng(5).standard_normal((H, W)).astype(np.float32), (0, 0), 5); a *= np.clip(.95 + .9 * wear / wear.std() * .06, 0, 1)
+    m = name["cap"] / px; to = lambda i, j: (lambda p: (p[0] / p[2] * f + w / 2, -p[1] / p[2] * f + h / 2))(O + u * (i - px * .3) * m + v * (px * 1.4 - j) * m); dst = np.array([to(i, j) for i, j in ((0, 0), (W, 0), (W, H), (0, H))]); S = 4
+    big = cv2.GaussianBlur(a, (0, 0), max(.3, .32 * W / np.linalg.norm(dst[1] - dst[0]))); M = cv2.getPerspectiveTransform(np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32) - .5, (dst * S - .5).astype(np.float32)); o = cv2.resize(cv2.warpPerspective(big, M, (w * S, h * S), flags=cv2.INTER_LINEAR), (w, h), interpolation=cv2.INTER_AREA)
+    on = np.abs((ray * z[..., None] - c) @ n) < .05; print(f"name: wall {c[2]:.2f} m off, capitals {np.linalg.norm(dst[3] - dst[0]) / 2 * 1080 / h * over:.0f} px of 1080, from {(dst[0][0] - w / 2) * over / w + .5:.3f} to {(dst[1][0] - w / 2) * over / w + .5:.3f}", flush=True)
+    return o * cv2.GaussianBlur(on.astype(np.float32), (0, 0), .7)
+
+
+def paint(a, m): return (a.astype(np.float32) * (1 - m[..., None] * (1 - PAINT))).astype(a.dtype)
+
+
+def student(shot, still=None, out=None):
+    import hospital_bay_relight as R
+    npz, sec, o = R.ready(shot, {}); base = npz.replace(".layers.npz", ""); cam = json.loads(Path(base + ".camera.json").read_text()); L = dict(np.load(npz)); h, w = next(iter(L.values())).shape[:2]
+    z = cv2.resize(cv2.imread(base + "_depth.png", cv2.IMREAD_UNCHANGED).astype(np.float32) / 1000, (w, h), interpolation=cv2.INTER_NEAREST); f = np.array(cam["looks"], float) if "looks" in cam else np.array((0, 1.0, 0)); r = np.cross(f, (0, 0, 1.0)); r /= np.linalg.norm(r); up = (0.0, float(np.cross(r, f)[2]), float(f[2]))
+    m = painted(NAMES[shot], z, float(cam.get("lens", 35)) / 36 * w, up); CACHE.mkdir(parents=True, exist_ok=True); mine = CACHE / Path(npz).name; np.savez(mine, **{k: paint(v, m) for k, v in L.items()})
+    for q in (".camera.json", "_depth.png"):
+        t = CACHE / (Path(base).name + q); t.unlink(missing_ok=True); t.symlink_to(base + q)
+    o.pop("--move", None)
+    if still is None: tmp = CACHE / f"{shot}.mp4"; R.clip(str(mine), str(tmp), o); os.replace(tmp, out); return
+    t = np.array([still]); g = R.programme("tv", t, int(o.get("--seed", 1)), o)[0]; p = R.Plate(str(mine), float(cam.get("exposure", -2.0))); d = p.print(R.Mix(p, {k: v for k, v in cam.get("gains", {}).items() if k not in g})(g)); R.write(np.clip(cv2.resize(d, (1920, 1080), interpolation=cv2.INTER_LANCZOS4), 0, 1), str(out), R.grade_chain())
+
+
+def kitchen(shot, still=None, out=None):
+    import moves as V
+    import romania_table_layers as lay
+    import romania_table_move as R
+    cut = json.loads((ROOT / "edit/cut.json").read_text())["shots"]; i = next(k for k, v in enumerate(cut) if v["id"] == shot); sec = cut[i]["frames"] / 24; go = V.spec(cut, i); longer = (sec + 1) / sec; src = ROOT / "out/stages/her_kitchen/final_wide.planes.npz"
+    P = R.Planes(str(src)); q = next(p for p in P.planes if p["name"] == "room"); c = P.meta["cam"]; x0, y0, x1, y1 = q["box"]; w, h = c["res"]; z = np.zeros((h, w), np.float32); z[y0:y1, x0:x1] = cv2.resize(q["depth"], (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+    m = painted(NAMES[shot], z, c["f"], (c["right"][2], c["up"][2], c["fwd"][2]), float(P.meta.get("over", 1.0)))[y0:y1, x0:x1]; q["light"] = {k: paint(v, m) for k, v in q["light"].items()}
+    W = R.Way(P, (1920, 1080), dict(push=go["zoom"] / 100 * longer, arc=go["arc"] * longer * 4 / 3), {**P.meta.get("gains", {}), **P.meta.get("states", {}).get("night", {})}); ev = float(P.meta.get("exposure", 0.0))
+    if still is None: tmp = CACHE / f"{shot}.mp4"; CACHE.mkdir(parents=True, exist_ok=True); R.film(W, str(tmp), sec + 1, exposure=ev, ends=(True, False)); os.replace(tmp, out); return
+    u = float(R.curve(round((sec + 1) * 24), True, False)[round(still * 24)]); lay.write(lay.sharp(lay.picture(W.frame(u, 1 + still, None, still / (sec + 1), still), ev)), str(out)); lay.graded(str(out))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]; make = lambda i: student if i == "2.00a" else kitchen
+    if a[0] == "still": make(a[1])(a[1], float(a[2]), a[3])
+    else:
+        for i in a[1:]: make(i)(i, None, str(ROOT / f"out/clips/{i}.mp4"))

@@ -11,7 +11,12 @@ Flames, steam and snow are drawn between the planes, where they stand.
 
 push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right). A still is
 the picture as it was rendered (the middle of the way), or the one at `u`. `but` leaves planes out (what stands behind them is really there).
-`lamp=1>0.4` travels over the shot, `homes=1>0@2.0+0.15` 2 s after its start within 0.15 s. A shot cut in two runs from..to of one way.
+`lamp=1>0.4` travels over the shot, `homes=1>0@2.0+0.15` 2 s after its start within 0.15 s, `phone=0>1@0.7+0.1>0@2.6+0.4` comes and goes. A shot
+cut in two runs from..to of one way.
+
+What else may move: [sway=lace:0.022] a plane that hangs breathes, its foot by so many metres; [burn=candle_her:0.05] a candle grows shorter by so
+much over the shot and its light comes from lower down; [slide=sun] the light goes from <sun>_1 over <sun> to <sun>_3; [car=0.4 car_for=3 car_gain=1]
+a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz).
 """
 import json
 import math
@@ -108,13 +113,22 @@ class Planes:
 
 
 class Way:
-    def __init__(s, P, size, move=None, gains=None, vary=(), but=()):
-        """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out."""
+    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None):
+        """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out; sway {plane: metres};
+        burn {candle: metres}; slide: lamps that wander from <n>_1 to <n>_3; passing(seconds since the start): more light, seen from the picture's own
+        place (h, w, 3) or None, with passing.depth."""
         s.meta, s.size, s.move = P.meta, tuple(size), dict(move or {})
+        s.sway, s.burn, s.slide, s.passing = dict(sway or {}), dict(burn or {}), tuple(slide), passing
         c = s.meta["cam"]
         s.gains = {**s.meta.get("gains", {}), **(gains or {})}
+        for n in s.slide:                                          # all its places are kept as bright as the lamp itself
+            s.gains.update({n + q: s.gains.get(n, 1.0) for q in ("_1", "_3")})
+            vary = (*vary, n, n + "_1", n + "_3")
+        for n in s.burn:
+            s.gains[n + "_3"] = s.gains.get(n, 1.0)
+            vary = (*vary, n + "_3")
         flick = set(live.breath(s.meta, 0.0))
-        g = lambda n: np.broadcast_to(np.asarray(s.gains.get(n, 1.0), np.float32), (3,))
+        g = lambda n: np.broadcast_to(np.asarray(live.gain_of(s.gains, n), np.float32), (3,))
         s.over = float(s.meta.get("over", 1.0))
         s.fs, (s.ws, s.hs) = c["f"], c["res"]                      # the lens in pixels of the render
         s.fo = s.fs * s.over * s.size[0] / s.ws                    # and of the frame: the picture as it was planned, its margin kept for the way
@@ -145,6 +159,10 @@ class Way:
             W = spread_depth(d, co, 0.8 * apart, s.ws / 1920)
             s.P.append(dict(name=p["name"], box=(x0, y0, x1, y1), S=S, V=V, vary=vary_, a=np.ones(S.shape[:2], np.float32) if a is None else np.clip(a, 0, 1), W=W, z=d, whole=a is None,
                             items=[it for it in s.meta.get("alive", []) if it.get("plane") == p["name"]], code=None))
+        if s.passing is not None:
+            d = s.passing.depth
+            W = spread_depth(d, co, 2.0, s.ws / 1920)
+            s.cross = dict(name="passing", box=(0, 0, d.shape[1], d.shape[0]), W=W, whole=True)
         s.ones = np.ones((s.size[1], s.size[0]), np.float32)
         s.ones3 = np.repeat(s.ones[..., None], 3, 2)
 
@@ -203,12 +221,48 @@ class Way:
             return up(sx), up(sy), (X0, Y0, X1, Y1)
         return up(sx), up(sy), (X0, Y0, X1, Y1)
 
+    # ------------------------------------------------------------ what moves by itself
+    def breathe(s, p, mx, my, t):
+        """Cloth that hangs from a rail in the draught of an old window: still at the top, its foot goes out and comes back, and a slow fold runs down it."""
+        r = np.nonzero((p["a"] > 0.4).any(1))[0]
+        top, foot = float(r[0]), float(r[-1]) + 1
+        if p["box"][1] <= 0:                                       # its rail is above the picture
+            top = foot - max(foot - top, 2.0 * s.fs / float(np.median(p["z"][p["z"] > 0])))
+        v = np.clip((my - top) / (foot - top), 0, 1.1)
+        x = mx / max(1, p["a"].shape[1])
+        px = s.sway[p["name"]] * s.fs / float(np.median(p["z"][p["z"] > 0]))
+        g = v ** 1.5 * px
+        a = 0.62 * np.sin(2 * math.pi * t / 4.4 - 1.5 * v + 1.4 * x) + 0.30 * np.sin(2 * math.pi * t / 2.3 - 3.6 * v + 5.0 * x) + 0.12 * np.sin(2 * math.pi * t / 1.3 - 6.0 * v + 11.0 * x)
+        return mx - (g * a).astype(np.float32), my + (0.22 * g * np.abs(a)).astype(np.float32)
+
+    def shorter(s, p, mx, my, down):
+        """The candle of this plane, `down` {name: metres} shorter: its top comes down along the rest of it."""
+        for it in p["items"]:
+            d = down.get(it["name"])
+            if not d:
+                continue
+            c = s.meta["cam"]
+            _, y0, z = (float(q[0]) for q in live.project(c, it["at"]))
+            cut, px = y0 - p["box"][1] + 0.016 * s.fs / z, d * s.fs / z
+            k = np.clip((cut + px - my) / 1.5 + 0.5, 0, 1)         # above this line the picture is the top of the candle, lowered
+            my = np.where(k > 0.5, my - np.float32(px), my).astype(np.float32)
+        return mx, my
+
     # ------------------------------------------------------------ a frame
-    def frame(s, u=0.5, t=1.0, gains=None):
-        """Scene light (h, w, 3) at u along the way and t seconds."""
+    def frame(s, u=0.5, t=1.0, gains=None, x=0.0, since=None):
+        """Scene light (h, w, 3) at u along the way and t seconds; x: the share of the shot that is over; since: seconds since its start."""
         coded, over = kernels()
         now = {**s.gains, **(gains or {})}
         flick = live.breath(s.meta, t)
+        was_ = lambda n: np.broadcast_to(np.asarray(live.gain_of(s.gains, n), np.float32), (3,))
+        for n in s.slide:
+            for q, at in (("_1", 0.0), ("", 0.5), ("_3", 1.0)):
+                now[n + q] = was_(n) * max(0.0, 1 - abs(x - at) / 0.5)
+        down = {}
+        for n, d in s.burn.items():
+            down[n] = d * x
+            flick[n + "_3"] = 0.5 * (flick.get(n, 1.0) + flick.get(n + "_2", 1.0)) * x
+            flick[n], flick[n + "_2"] = flick.get(n, 1.0) * (1 - x), flick.get(n + "_2", 1.0) * (1 - x)
         R, T = s.pose(u)
         still = abs(u - 0.5) < 1e-9 or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
         out = np.zeros((s.size[1], s.size[0], 3), np.float32)
@@ -225,17 +279,29 @@ class Way:
             if m is not None:
                 f = np.ones((len(p["vary"]), 3), np.float32)
                 for i, n in enumerate(p["vary"]):
-                    was = np.broadcast_to(np.asarray(s.gains.get(n, 1.0), np.float32), (3,))
-                    f[i] = np.broadcast_to(np.asarray(now.get(n, 1.0), np.float32), (3,)) / np.maximum(was, 1e-9) * np.float32(flick.get(n, 1.0))
+                    was = was_(n)
+                    f[i] = np.broadcast_to(np.asarray(live.gain_of(now, n), np.float32), (3,)) / np.maximum(was, 1e-9) * np.float32(flick.get(n, 1.0))
                 if p["code"] is None or not np.array_equal(p["code"][0], f):
                     p["code"] = (f, coded(p["S"], p["V"], f, p["a"], np.float32(K)))
                 mx, my, (X0, Y0, X1, Y1) = m
+                if p["name"] in s.sway:
+                    mx, my = s.breathe(p, mx, my, t)
+                if down:
+                    mx, my = s.shorter(p, mx, my, down)
                 q = cv2.remap(p["code"][1], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 over(out[Y0:Y1, X0:X1], q, np.float32(K))
             for it in p["items"]:
                 b = g.get(it["name"], 1.0)
                 if b:
+                    if down.get(it["name"]):
+                        lower = lambda q: [q[0], q[1], q[2] - down[it["name"]]]
+                        it = dict(it, at=lower(it["at"]), pane=[lower(q) for q in it["pane"]])
                     live.DRAW[it["kind"]](cam, it, L, t, out, float(b))
+        if s.passing is not None and since is not None:
+            a = s.passing(since)
+            if a is not None:
+                mx, my, _ = s.maps(s.cross, R, T, still)
+                out += np.maximum(cv2.remap(a, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0)
         return out
 
     def depth(s):
@@ -269,12 +335,34 @@ def film(W, path, seconds, fps=24, t0=1.0, first=0.0, last=1.0, gains=None, expo
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", g + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
                           "-threads", os.environ.get("OMP_NUM_THREADS", "2"), *ENCODE, path], stdin=subprocess.PIPE)
     for i in range(n):
-        lin = W.frame(float(u[i]), t0 + i / fps, gains(i / fps, i / max(1, n - 1)) if gains else None)
+        lin = W.frame(float(u[i]), t0 + i / fps, gains(i / fps, i / max(1, n - 1)) if gains else None, i / max(1, n - 1), i / fps)
         p.stdin.write(lay.sharp(lay.picture(lin, exposure, seed=i)).tobytes())
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg failed")
     print(f"FILM {path} {n} frames {w}x{h}", flush=True)
+
+
+def travels(v):
+    """"0>1@0.7+0.1>0@2.6+0.4" -> (what it is at (seconds, share of the shot), its greatest value)."""
+    num = lambda q: np.asarray([float(w) for w in q.split(",")] if "," in q else float(q), float)
+    first, *legs = v.split(">")
+    at, top = num(first), num(first)
+    steps = []
+    for leg in legs:
+        q, _, when = leg.partition("@")
+        s0, _, d = when.partition("+")
+        steps.append((at, num(q), float(s0) if when else None, float(d or 0.1)))
+        at = num(q)
+        top = np.maximum(top, at)                                  # the picture is kept at its brightest, the shot takes away
+
+    def f(s, x):
+        y = steps[0][0]
+        for a, b, s0, d in steps:
+            k = x if s0 is None else live.smooth((s - s0) / max(1e-3, d))
+            y = y + (b - a) * k
+        return y
+    return f, top.tolist()
 
 
 def main(argv):
@@ -294,25 +382,26 @@ def main(argv):
     secs, fps, t, u, a0, a1, ex = take("seconds", 4.0), take("fps", 24), take("t", 1.0), take("u", 0.5), take("from", 0.0), take("to", 1.0), take("exposure", float(P.meta.get("exposure", 0.0)))
     but, deep = tuple(q for q in arg.pop("but", "").split(",") if q), arg.pop("depth", None)
     ends = tuple(q == "soft" for q in arg.pop("ends", "soft,soft").split(","))
+    pairs = lambda n: {a: float(b) for a, b in (q.split(":") for q in arg.pop(n, "").split(",") if q)}
+    sway, burn, slide = pairs("sway"), pairs("burn"), tuple(q for q in arg.pop("slide", "").split(",") if q)
+    passing = None
+    if "car" in arg:
+        import her_kitchen_sweep as sweep
+        passing = sweep.passing(src.replace(".planes.npz", ".sweep.npz"), float(arg.pop("car")), take("car_for", 3.4), take("car_gain", 0.5), arg.pop("car_way", ""))
     timed, base = {}, {}
     for n, v in arg.items():
         if ">" in v:
-            v, _, when = v.partition("@")
-            p, q = (np.asarray(num(w), float) for w in v.split(">"))
-            base[n] = np.maximum(p, q).tolist()                    # the picture is kept at its brightest, the shot takes away
-            if when:
-                s0, _, d = when.partition("+")
-                timed[n] = lambda s, x, p=p, q=q, s0=float(s0), d=float(d or 0.1): p + (q - p) * live.smooth((s - s0) / max(1e-3, d))
-            else:
-                timed[n] = lambda s, x, p=p, q=q: p + (q - p) * x
+            timed[n], base[n] = travels(v)
         else:
             base[n] = num(v)
-    W = Way(P, size, move, {**gains, **base}, tuple(timed), but)
+    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing)
     at = (lambda s, x: {n: f(s, x) for n, f in timed.items()}) if timed else None
     if dst.endswith(".mp4"):
         film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends)
         return
-    px = lay.sharp(lay.picture(W.frame(u, t, at(t, u) if at else None), ex))
+    since = t - float(os.environ.get("T0", "1"))                   # a single picture out of a shot that begins at 1 s
+    x = float(np.clip(since / secs, 0, 1))
+    px = lay.sharp(lay.picture(W.frame(u, t, at(since, x) if at else None, x, since), ex))
     lay.write(px, dst)
     lay.luma(lay.graded(dst))
     if deep:                                                       # for the editor: how far everything in this still is, and the lens as planned

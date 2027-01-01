@@ -1,6 +1,6 @@
 """The film's title, 0.07: letters standing in the mist behind the hedge, in the light of the street lamp beside them. The near tree is their
 axis: THE and THAT end at its trunk, MURDER, WAS NEVER and FICTION begin there, so it covers none of them. Mist lies round their feet; at first
-it covers them, then it moves off.
+it covers them, then it lets them go, one row after another, on the three beats the music has there (BEATS).
 
     <gfx python> gfx/title.py final 0.07a                       # out/clips/0.07a.mp4, graded, as long as design/shotplan.json says and one second more
     <gfx python> gfx/title.py still SECOND out.png [--size 960x540]
@@ -31,13 +31,14 @@ ROWS = [("THE", "MURDER", .050), ("THAT", "WAS NEVER", .085), ("", "FICTION", .0
 # where the block stands: the foot of its last row at the trunk's axis (picture, 0..1), how far off (m), how far it turns away (degrees, its
 # right end further off), the height of the small capitals left of the trunk (m) and the space between them (of their height), from the axis to
 # the small words and to the big ones (m), how wide the big ones are, all three alike (m), the air between two rows (m), the letters' depth (m)
-PUT = dict(at=(.6716, .5648), far=17.0, turn=13.0, cap=.356, track=.040, left=.262, right=.222, wide=4.00, air=.142, thick=.058, weight=650)
+PUT = dict(at=(.6716, .5596), far=17.0, turn=13.0, cap=.356, track=.040, left=.262, right=.222, wide=4.00, air=.142, thick=.058, weight=650)
 LAMP = (6.1, 4.95, 12.9)                                                    # the street lamp's light: metres right of the camera, above it, before it
 COLD, SHADE, MIST = np.array((.775, .905, 1.0), np.float32), np.array((.060, .078, .092), np.float32), np.array((.300, .368, .405), np.float32)
 SHIFT = .090                                                                # the camera's lens is shifted up by this much of its width
 MOVE = {"truck": -.56, "hold": [.45, .55], "wall": 48.0}                     # the camera goes this far to the left (m): the trunk slides about 20 pixels against the letters; the sky stands 48 m off
 CROWN = (1046, 1672, 405)                                                   # where the bare crowns are, of 1920: from, to, down to
-OFF = (.25, 2.3)                                                           # when the mist moves off them (s)
+BEATS = (.50, 2.25, 4.07)                                                  # when a row comes out of the mist (s): the bowed metal, then the clock's two strokes (audio/score/score.py, cue "maria")
+OPEN = .95                                                                  # how long that takes
 SECONDS = next(q["sec"] for q in json.loads((ROOT / "design/shotplan.json").read_text())["shots"] if q["id"] == "0.07a")
 
 
@@ -62,7 +63,7 @@ def setting(px=200):
         foot += high + PUT["air"] * u
     pad = px * .6; x0, x1 = min(q[2] for q in rows) - pad, (PUT["right"] + PUT["wide"]) * u + pad; y0, y1 = -(foot - PUT["air"] * u) - pad, pad; W, H = round(x1 - x0), round(y1 - y0); s = skia.Surface.MakeRasterN32Premul(W, H); c = s.getCanvas(); c.clear(0); k = skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)
     for f, ch, x, y in rows: c.drawString(ch, x - x0, y - y0, f, k)
-    return s.toarray()[..., 3].astype(np.float32) / 255, px, (-x0, -y0), block[::-1]
+    feet = [-y0 - sum(q + PUT["air"] * u for q in [b * u for b in block[:k]]) for k in range(3)][::-1]; return s.toarray()[..., 3].astype(np.float32) / 255, px, (-x0, -y0), block[::-1], feet
 
 
 def calm(z):
@@ -88,7 +89,7 @@ class Title:
         import depth as E
         import dolly as D
         s.w, s.h = size; a = cv2.imread(str(PLATE))[..., ::-1]; s.plate = a = cv2.resize(a, size, interpolation=cv2.INTER_AREA) if a.shape[1] > s.w else a.copy(); found = E.find(str(PLATE), "title"); assert found or still, "the depth of the street is not there yet"
-        s.f = 35 / 36 * s.w; s.ink, s.px, s.o, s.rows = setting(); z = None
+        s.f = 35 / 36 * s.w; s.ink, s.px, s.o, s.rows, s.feet = setting(); z = None; gap = PUT["air"] * s.px / PUT["cap"]; yy = np.arange(s.ink.shape[0], dtype=np.float32); s.band = np.stack([np.clip((yy - (s.feet[k - 1] + gap / 2 if k else -9e9)) / gap + .5, 0, 1) * np.clip(((s.feet[k] + gap / 2 if k < 2 else 9e9) - yy) / gap + .5, 0, 1) for k in range(3)])
         if found: z, meta = E.load(found, size); s.f = meta["lens_mm"] / meta["sensor_mm"] * s.w
         x, y = PUT["at"]; s.P0 = s.true(x * s.w, y * s.h, PUT["far"]); t = math.radians(PUT["turn"]); s.along, s.up, s.n = np.array((math.cos(t), 0, math.sin(t))), np.array((0, 1.0, 0)), np.array((math.sin(t), 0, -math.cos(t)))
         s.lamp = np.array(LAMP); s.face = s.light(); s.a = s.m = None; s.mask = s.before(z)
@@ -127,7 +128,9 @@ class Title:
     def frame(s, t, seconds=None):
         """The finished frame at second t, before the print (8 bit RGB)."""
         u_ = t / (seconds or SECONDS + 1.0); o = (s.a.frame(u_) if s.a else s.plate).astype(np.float32) / 255; cover = s.m.frame(u_)[..., 0].astype(np.float32) / 255 if s.m else s.mask; yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); K = s.w / 1920
-        lx, ly = s.w * .945, -s.h * .06; near = np.exp(-np.hypot(xx - lx, (yy - ly) * .8) / (s.w * .34)); haze = MIST * (.42 + 1.15 * near)[..., None]                      # the mist is as bright as the lamp makes it there
+        lx, ly = s.w * .945, -s.h * .06; near = np.exp(-np.hypot(xx - lx, (yy - ly) * .8) / (s.w * .34)); near_ = cover; haze = MIST * (.42 + 1.15 * near)[..., None]                      # the mist is as bright as the lamp makes it there
+        fl = lambda c, v0, sx, sy, oy: cv2.remap(c, np.mod((xx / s.w * sx + v0 * t) * c.shape[1], c.shape[1] - 1), np.clip((yy / s.h * sy + oy), 0, 1) * (c.shape[0] - 1), cv2.INTER_LINEAR); n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2
+        p = np.array([F.ease(b - .12, b - .12 + OPEN, t) for b in BEATS], np.float32); out = s.lay(np.repeat((p @ s.band)[:, None], s.ink.shape[1], 1).astype(np.float32), u_); out = np.clip(1.7 * out - .7 * np.clip(.5 + 1.6 * (cl - .5), 0, 1), 0, 1); out = out * out * (3 - 2 * out); cover = 1 - (1 - cover) * out      # a row that is not out yet is mist
         a = s.lay(s.ink, u_); face = s.lay(np.dstack([s.face * s.ink[..., None], s.ink]), u_); face = face[..., :3] / np.maximum(face[..., 3:], 1e-3)
         # their own shadow in the lit mist, away from the lamp
         q = cv2.resize(a, (s.w // 2, s.h // 2), interpolation=cv2.INTER_AREA); c = np.array((lx, ly)) / 2; sh = 0
@@ -138,9 +141,9 @@ class Title:
         for i in range(n, 0, -1): b = (s.lay(s.ink, u_, PUT["thick"] * i / n) * .96)[..., None] * v; o = o * (1 - b) + b * (SHADE * keep + haze * .30 * (1 - keep))
         b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .62 * face) * 1.36 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.10 * cv2.GaussianBlur(glow, (0, 0), 7 * K) + .07 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
         # mist in front of them: a low pool round their feet, and at first a bank that covers them
-        foot = s.spot(0, 0, 0, u_)[0]; cap = PUT["cap"] / s.P0[2] * s.f; low = (yy - foot[1]) / cap; fl = lambda c, v0, sx, sy, oy: cv2.remap(c, np.mod((xx / s.w * sx + v0 * t) * c.shape[1], c.shape[1] - 1), np.clip((yy / s.h * sy + oy), 0, 1) * (c.shape[0] - 1), cv2.INTER_LINEAR)
-        n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2; side_ = np.clip((xx / s.w - .490 + .16 * (cl - .5)) / .15, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
-        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = F.ease(*OFF, t); bank = (1 - g) * np.clip((low + 9.4 + 3.6 * (cl - .5)) / 4.2, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - cover))[..., None]
+        foot = s.spot(0, 0, 0, u_)[0]; cap = PUT["cap"] / s.P0[2] * s.f; low = (yy - foot[1]) / cap
+        side_ = np.clip((xx / s.w - .490 + .16 * (cl - .5)) / .15, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
+        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = float(p.mean()); bank = (1 - g) * np.clip((low + 9.4 + 3.6 * (cl - .5)) / 4.2, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - near_))[..., None]
         o = o * (1 - m) + m * haze * (1.42 + 1.3 * (cl[..., None] - .45))
         return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
 

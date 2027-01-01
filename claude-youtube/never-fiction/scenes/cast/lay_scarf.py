@@ -127,7 +127,7 @@ def pattern(S, J, k, spacing):
     return g
 
 
-def fringe(G, S, seed=3, long=0.082, every=0.0085, rad=0.00105):
+def fringe(G, S, coat=None, way=None, seed=3, long=0.082, every=0.0085, rad=0.00105):
     """Twisted tassels on both ends: two strands round each other, hanging and lying on what is under them."""
     rng = np.random.default_rng(seed)
     W, L = G.info["width"], G.info["length"]
@@ -147,6 +147,14 @@ def fringe(G, S, seed=3, long=0.082, every=0.0085, rad=0.00105):
                 h, m = S.at(C)
                 C[1:] += (m * np.clip(0.0060 - h, 0, 0.01)[:, None])[1:]
                 C[1:-1] = 0.2 * C[:-2] + 0.6 * C[1:-1] + 0.2 * C[2:]
+            if coat is not None:                                   # and off the coat as it was finished
+                w_ = np.broadcast_to(way[np.linalg.norm(G.P - C[0], axis=1).argmin()], C.shape)
+                for _ in range(2):
+                    up = depth(coat, C, w_, np.full(len(C), 0.09), 0.0045)
+                    up[0] = 0
+                    for i in range(1, len(C)):
+                        up[i] = max(up[i], 0.9 * up[i - 1], *(up[i + 1:i + 4] * 0.8 if i + 1 < len(C) else [0]))
+                    C = C + w_ * np.convolve(np.r_[up[0], up, up[-1]], [0.25, 0.5, 0.25], "valid")[:, None]
             Q = resample(C, 34)
             t = unit(np.gradient(Q, axis=0))
             u = unit(np.cross(t, [0.3, 0.5, 0.1]))
@@ -159,24 +167,53 @@ def fringe(G, S, seed=3, long=0.082, every=0.0085, rad=0.00105):
     return F_.stack("fringe", "scarf", "scarf_yarn", cords)
 
 
-def off_the_coat(G, coat, S, gap=0.0055, high=0.035, rounds=40):
-    """The scarf clear of the coat as it was finished: the solid it was laid on is coarser than the cloth, and a fold of
-    the sleeve could come through. Every point looks down at the coat from outside; what is too near rises, and the cloth
-    round it a little with it."""
-    _, n = S.at(G.P)
-    t, _ = coat.ray(G.P + n * high, -n, high + gap)
-    need = np.where(t >= 0, high - t + gap, 0.0)
-    E = np.unique(np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1), axis=0)
-    cnt = np.maximum(np.bincount(E.ravel(), minlength=len(G.P)), 1)
+def spread(T, n, need, rounds, keep=0.96):
+    """A lift handed on to the neighbours, falling slowly: never less than each point needs."""
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.maximum(np.bincount(E.ravel(), minlength=n), 1)
     up = need.copy()
     for _ in range(rounds):
-        m = np.zeros(len(up))
+        m = np.zeros(n)
         np.add.at(m, E[:, 0], up[E[:, 1]])
         np.add.at(m, E[:, 1], up[E[:, 0]])
-        up = np.maximum(need, 0.96 * m / cnt)
-    G.P = G.P + n * up[:, None]
+        up = np.maximum(need, keep * m / cnt)
+    return up
+
+
+def depth(coat, P, d, high, gap):
+    """How far each point has to go along d to lie `gap` outside the outermost coat there (looked for from `high` above it)."""
+    t, _ = coat.ray(P + d * high[:, None], -d, float(high.max() + gap))
+    return np.where((t >= 0) & (t < high + gap), high - t + gap, 0.0)
+
+
+def off_the_coat(G, coat, S, J, gap=0.0068, rounds=60):
+    """The scarf clear of the coat as it was finished: the solid it was laid on is coarser than the cloth, and the sleeve
+    came through its hanging end. Every point looks down at the coat from outside, along the way its own cloth faces; what is
+    too near rises, and the cloth round it with it. Returns the way out at every point as well, for the fringe."""
+    _, n = S.at(G.P)
+    N = D.vertex_normals(G.P, G.T)
+    N *= np.sign((N * n).sum(1).mean())
+    E = np.unique(np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.maximum(np.bincount(E.ravel(), minlength=len(G.P)), 1)[:, None]
+    d = N + 0.5 * n
+    for _ in range(150):                                           # the way a hanging end faces as a whole, pleats apart
+        m = np.zeros_like(d)
+        np.add.at(m, E[:, 0], d[E[:, 1]])
+        np.add.at(m, E[:, 1], d[E[:, 0]])
+        d = unit(0.3 * d + 0.7 * m / cnt)
+    nk = np.array(J["neck_01"])
+    ends = smooth((nk[2] - 0.035 - G.P[:, 2]) / 0.05)              # the two ends hang free; what goes round the neck stays near it
+    way = unit(n * (1 - ends[:, None]) + d * ends[:, None])
+    high = 0.035 + 0.065 * ends
+    first = 0.0
+    for r in range(3):
+        need = depth(coat, G.P, way, high, gap)
+        if r == 0:
+            low, first = int((need > gap).sum()), float(need.max())
+        G.P = G.P + way * spread(G.T, len(G.P), need, rounds)[:, None]
+    left = int((depth(coat, G.P, way, high, 0.0) > 0).sum())
     G.N = D.vertex_normals(G.P, G.T)
-    return int((need > gap).sum()), float(need.max())
+    return way, low, first - gap, left
 
 
 def lay(cid, pose, name=None, spacing=0.0085, steps=480, again=False, log=print):
@@ -203,9 +240,10 @@ def lay(cid, pose, name=None, spacing=0.0085, steps=480, again=False, log=print)
     G = F_.Draped(path, smooth=1, ironing=2)
     made = triangles(os.path.join(folder, f"{cid}-{name or pose}-parts.npz"), lambda n: n.startswith("coat"))
     of = np.cumsum([0] + [len(P) for P, _ in made])
-    low, most = off_the_coat(G, F_.Solid(np.vstack([P for P, _ in made]), np.vstack([T + o for (_, T), o in zip(made, of)])), S)
-    log(f"  scarf: {low} points lay under the coat's surface, by {1000 * most - 5.5:.0f} mm at most; lifted clear")
-    parts = [G.part("scarf", "scarf", "scarf", thick=0.0030), fringe(G, S)]
+    coat = F_.Solid(np.vstack([P for P, _ in made]), np.vstack([T + o for (_, T), o in zip(made, of)]))
+    way, low, most, left = off_the_coat(G, coat, S, J)
+    log(f"  scarf: {low} points lay under the coat's surface, by {1000 * most:.0f} mm at most; lifted clear, {left} still under it")
+    parts = [G.part("scarf", "scarf", "scarf", thick=0.0030), fringe(G, S, coat, way)]
     arr = {"index": json.dumps([{q: p[q] for q in ("name", "key", "kind")} for p in parts])}
     for i, p in enumerate(parts):
         for q in ("P", "T", "uv", "seam", "edge", "trim"):

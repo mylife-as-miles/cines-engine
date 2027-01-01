@@ -1,6 +1,7 @@
-"""Her photograph. A real print, a white border round it, a little curled, leans on the wall behind a pale wooden board beside a window.
-Low winter sun comes through the gap of a lace curtain and lies on it; the lace's own shadow moves on the wall on either side, never on
-her. The camera comes slowly closer until her face is large. Nothing else of the film is ever here.
+"""Her photograph. A real print with a narrow yellowed border, a little curled, leans on the dark green wall of the village room
+(romania_table), on the top of an old brown cupboard beside the window. Low winter sun comes through the gap of a plain curtain and lies on
+it, one low patch; the curtain's folds are soft upright shadows on the wall on either side, never on her. Nothing shines or glows on the
+print: its blacks stay the file's blacks. The camera comes slowly closer until her face is large. Nothing else of the film is ever here.
 
     <gfx python> gfx/photo/photo.py final 0.03a [1.01a 4.17a 4.22a]                 # out/clips/<id>.mp4, as long as the plan says and one second more
     <gfx python> gfx/photo/photo.py still [first|name|tune] T out.png [--size 1920x1080] [--n 64]
@@ -25,27 +26,25 @@ import film as F  # noqa: E402
 import surfaces as S  # noqa: E402
 from gl3 import halton, unit, side, view, persp, ortho  # noqa: E402
 
-PW, PH, THICK = .1300, .1505, .00030                                # the print
+PW, PH, THICK = (S.WIDE + 2 * S.EDGE) / 1000, (S.WIDE * 2165 / 1845 + 2 * S.EDGE) / 1000, .00030                                # the print
 FOOT, LEAN, CURL = -.034, 12.6, .0042                               # its foot stands this far before the wall; degrees; the sides come forward
 X0 = -.42                                                           # the window's plane
-LACE = 1.08                                                         # one drawn millimetre of lace in real ones
 SHM = 2048
-WALL_LESS = .80                                                     # the wall takes this much of its own paint's light: about a tenth darker to the eye
 NAME = dict(text="Maria", size=.0086, at=(.1040, .0655))            # the name on the wall: height of its capital, where its foot begins (x, z)
 SHOTS = dict(
-    first=dict(seconds=9.1, sun=(58.0, 17.0), sunrgb=(1.075, 1.0, .825), sune=.95, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.400, open=(.145, .505), sway=.0042, drift=.010, gap=.016,
-               eye=((.0378, -.4699, .1229), (.034, -.446, .120)), at=((.002, -.0198, .0745), (.0, -.020, .0742)), mug=1),
-    tune=dict(seconds=11.0, sun=(63.0, 9.5), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.268, open=(.120, .302), sway=.0035, drift=-.012, gap=.014,
+    first=dict(seconds=9.1, sun=(39.0, 25.0), sunrgb=(1.075, 1.0, .825), sune=.95, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.525, open=(.30, .86), sway=.0042, drift=.010, gap=.026, cloth=(.02, .20), amb=(.215, .210, .190),
+               eye=((.0378, -.4699, .1229), (.034, -.446, .120)), at=((.002, -.0198, .0745), (.0, -.020, .0742)), mug=0),
+    tune=dict(seconds=11.0, sun=(44.0, 17.0), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.385, open=(.25, .62), sway=.0035, drift=-.012, gap=.024, cloth=(.02, .18), amb=(.200, .195, .185),
                eye=((-.030, -.452, .096), (-.030, -.452, .096)), at=((.0, -.020, .0752), (.0, -.020, .0752)), mug=0))
-SHOTS["name"] = dict(SHOTS["first"], seconds=4.7, eye=((.039, -.430, .111), (.053, -.430, .111)), at=((.035, -.020, .0755), (.049, -.020, .0755)), mug=0, name=1, drift=.006)
+SHOTS["name"] = dict(SHOTS["first"], seconds=4.7, eye=((.0466, -.4423, .1121), (.0465, -.4300, .1110)), at=((.0425, -.020, .0755), (.0425, -.020, .0755)), mug=0, name=1, drift=.006)
 IDS = {"0.03a": ("first", 0.0), "1.01a": ("name", 0.0), "4.17a": ("tune", 0.0), "4.22a": ("tune", 3.0)}
 
 VERT = """#version 450
 in vec3 p, n; in vec2 uv; uniform mat4 VP; uniform vec3 off; out vec3 P, N; out vec2 UV; void main(){ P=p+off; N=n; UV=uv; gl_Position=VP*vec4(P,1.); }"""
 NONE = "#version 450\nvoid main(){}"
 FRAG = """#version 450
-in vec3 P, N; in vec2 UV; out vec4 o; uniform vec3 eye; uniform int kind; uniform sampler2D tex, nrm, lace; uniform vec3 base; uniform float rough;
-uniform vec3 Sd, Sc; uniform mat4 Sm; uniform sampler2DShadow Smap; uniform vec4 win, cur; uniform vec3 wave; uniform float X0, scale; uniform sampler2D ink; uniform vec4 inkbox;   // win: u0 u1 v0 v1; cur: the gap's two sides, sway, drift
+in vec3 P, N; in vec2 UV; out vec4 o; uniform vec3 eye; uniform int kind; uniform sampler2D tex, nrm; uniform vec3 base; uniform float rough;
+uniform vec3 Sd, Sc; uniform mat4 Sm; uniform sampler2DShadow Smap; uniform vec4 win, cur; uniform vec3 wave; uniform float X0; uniform vec2 cloth; uniform vec4 foot; uniform vec3 amb; uniform sampler2D ink; uniform vec4 inkbox;   // win: u0 u1 v0 v1; cur: the gap's two sides, sway, drift
 uniform vec3 Kp, Kc; uniform mat4 Km; uniform sampler2DShadow Kmap;
 uniform vec3 Dd, Dc, Bw, Bb; uniform mat4 Dm; uniform sampler2DShadow Dmap;
 const float PI=3.14159265;
@@ -54,14 +53,12 @@ float sh(sampler2DShadow m, mat4 S, float bias){ vec4 q=S*vec4(P,1.); vec3 c=q.x
 float bar(float x, float w){ return 1.-smoothstep(w*.5,w*.5+.0008,abs(x)); }
 float curtain(vec3 from, vec3 d){                                                          // how much of the sun comes through the window on the way from here
   float k=(X0-from.x)/d.x; if(k<0.) return 0.; float u=-(from.y+k*d.y), v=from.z+k*d.z; float w=step(win.x,u)*step(u,win.y)*step(win.z,v)*step(v,win.w); if(w<=0.) return 0.;
-  w*=1.-bar(u-win.x-.004,.010); w*=1.-bar(v-win.w+.004,.012);
-  float hang=clamp(1.15-v*1.6,0.,1.), du=cur.z*hang*(sin(wave.x+v*5.)+.5*sin(wave.y+v*9.+u*6.)); float side=u<.5*(cur.x+cur.y)?-1.:1.; float e=side<0.?cur.x-u:u-cur.y; e+=du*side*-1.+.0035*sin(v*21.+wave.z)*hang; if(e<0.) return w;
-  float uu=u+du+cur.w+.0065*sin(e*6.2832/.046+1.3*side+wave.z*.4)+.0022*sin(e*6.2832/.019); vec2 q=vec2(uu/(.300*scale),(v-win.z-.012)/(.459*scale)); float c=textureLod(lace,q,3.6).r; float fold=.5+.5*cos(e*6.2832/.046+1.3*side+wave.z*.4); c=max(c,(e<.0035?1.:0.)); float back=textureLod(lace,q+vec2(.37,.013),3.6).r*smoothstep(.80,.97,fold);
-  return w*(1.-c*.90)*(1.-back*.80)*(1.-.10*fold); }
+  float hang=clamp(1.15-v*1.6,0.,1.), du=cur.z*hang*(sin(wave.x+v*5.)+.5*sin(wave.y+v*9.+u*6.)); float side=u<.5*(cur.x+cur.y)?-1.:1.; float e=(side<0.?cur.x-u:u-cur.y)-du*side; if(e<0.) return w;      // a plain cloth, hanging in folds
+  float q=e*6.2832/.050+1.1*side+wave.z*.35+.55*sin(e*6.2832/.137+side), fold=.5+.5*cos(q); return w*mix(1.,mix(cloth.x,cloth.y,fold*fold*(3.-2.*fold)),smoothstep(0.,.006,e)); }
 float ggx(vec3 n, vec3 v, vec3 l, float a, float f0){ vec3 h=normalize(v+l); float nh=max(dot(n,h),0.), nv=max(dot(n,v),1e-3), nl=max(dot(n,l),0.), a2=a*a; float d=nh*nh*(a2-1.)+1.; float k=a*.5; return a2/(PI*d*d)/((nv*(1.-k)+k)*(nl*(1.-k)+k)*4.)*(f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.))*nl; }
 void main(){
   vec3 V=normalize(eye-P), n=normalize(N); if(dot(n,V)<0.) n=-n; vec3 g=n; vec3 al=base; float R=rough, F0=.04;
-  if(kind==1){ vec4 t=texture(tex,UV,-.4); al=pow(t.rgb,vec3(2.2))*base; vec2 iq=(P.xz-inkbox.xy)/(inkbox.zw-inkbox.xy); if(inkbox.z>inkbox.x&&all(greaterThan(iq,vec2(0.)))&&all(lessThan(iq,vec2(1.)))) al*=mix(vec3(1.),vec3(.105,.072,.050),texture(ink,iq).r); R=t.a; vec3 q=texture(nrm,UV,-.4).rgb*2.-1.; n=abs(g.z)>.5?normalize(vec3(q.x,q.y,q.z)):normalize(vec3(q.x,-q.z,q.y)); }
+  if(kind==1){ vec4 t=texture(tex,UV,-.4); al=pow(t.rgb,vec3(2.2))*base; vec2 iq=(P.xz-inkbox.xy)/(inkbox.zw-inkbox.xy); if(inkbox.z>inkbox.x&&all(greaterThan(iq,vec2(0.)))&&all(lessThan(iq,vec2(1.)))) al=mix(al,vec3(.215,.170,.098),texture(ink,iq).r*.94); R=t.a; vec3 q=texture(nrm,UV,-.4).rgb*2.-1.; n=abs(g.z)>.5?normalize(vec3(q.x,q.y,q.z)):normalize(vec3(q.x,-q.z,q.y)); }
   else if(kind==2){ al=texture(tex,UV,-.7).rgb; F0=.006; }
   else if(kind==4){ float r=smoothstep(.0727,.0731,P.z); al=mix(base,vec3(.300,.190,.100),r); R=mix(R,.6,r); }
   float a=max(R*R,.003); vec3 c=vec3(0.), s=vec3(0.); float nl=dot(n,Sd);
@@ -69,6 +66,9 @@ void main(){
   vec3 l=Kp-P; float d2=dot(l,l); l/=sqrt(d2); nl=dot(n,l); float wl=max(-l.x,0.); if(nl>0.){ float v=sh(Kmap,Km,.0006)*wl/d2; c+=Kc*nl*v; s+=Kc*ggx(n,V,l,min(a+.20,1.),F0)*v; }
   nl=dot(n,Dd); if(nl>0.) c+=Dc*nl*sh(Dmap,Dm,.003);
   float h=max(P.z,0.), y=max(-P.y,0.); c+=Bb*clamp(.5-.5*n.z,0.,1.)*(1.-h/sqrt(h*h+.06))*smoothstep(-.002,.03,h); c+=Bw*clamp(.5+.5*n.y,0.,1.)*(1.-y/sqrt(y*y+.09))*smoothstep(-.002,.05,y);
+  if(kind==1) c+=amb;                                                                      // the room's own light: no shadow here is black
+  if(kind==1&&abs(g.z)>.5){ float q=2.*P.x/foot.y, d=abs(P.y-foot.x+foot.z*pow(abs(q),2.1)*(1.+.22*q)*.80*.976), i=1.-smoothstep(.97,1.05,abs(q)); c*=1.-i*(.62*exp(-d/.0022)+.30*exp(-d/.011)); s*=1.-i*exp(-d/.004); }      // under its foot no light gets in
+  if(kind==2) s=vec3(0.);                                                                   // no shine on her
   o=vec4(al*c/PI+s,1.); }"""
 
 
@@ -111,13 +111,13 @@ class Scene:
     def __init__(s, w, h, mug=(.232, -.050)):
         os.environ.setdefault("LP_NUM_THREADS", os.environ.get("OMP_NUM_THREADS", "2")); s.c = c = moderngl.create_standalone_context(backend="egl"); s.w, s.h = w, h; s.p = c.program(vertex_shader=VERT, fragment_shader=FRAG); s.q = c.program(vertex_shader=VERT, fragment_shader=NONE); s.obj = {}
         def add(name, mesh, **m): v, i = c.buffer(mesh[0].tobytes()), c.buffer(mesh[1].tobytes()); s.obj[name] = (c.vertex_array(s.p, [(v, "3f 3f 2f", "p", "n", "uv")], i), c.vertex_array(s.q, [(v, "3f 20x", "p")], i), m)
-        x, y, W, H = S.WALL; u, v = np.meshgrid((0, 1.0), (0, 1.0)); add("wall", tri(np.stack([x + u * W, u * 0, y + v * H], -1), np.stack([u, v], -1), False), kind=1, tex="wall", base=(WALL_LESS,) * 3)
+        x, y, W, H = S.WALL; u, v = np.meshgrid((0, 1.0), (0, 1.0)); add("wall", tri(np.stack([x + u * W, u * 0, y + v * H], -1), np.stack([u, v], -1), False), kind=1, tex="wall", base=(1, 1, 1))
         x, y, W, H = S.BOARD; add("board", tri(np.stack([x + u * W, y + v * H, u * 0], -1), np.stack([u, v], -1)), kind=1, tex="board")
         f, b, e = sheet(); add("print", f, kind=2, tex="print", rough=.52); add("back", b, kind=0, base=(.80, .79, .76), rough=.7); add("edge", e, kind=0, base=(.86, .85, .82), rough=.7)
         if mug: add("mug", lathe(MUG, mug), kind=4, base=(.105, .046, .019), rough=.24); add("ear", handle(mug, -28), kind=4, base=(.105, .046, .019), rough=.24); add("tea", lathe(TEA, mug), kind=0, base=(.060, .018, .006), rough=.12)
         s.tx = {}; c.pack_alignment = 1
         for n in ("wall", "board"): s.tx[n] = s.tex(np.load(S.CACHE / f"photo_{n}.npy")); s.tx[n + "_n"] = s.tex(np.load(S.CACHE / f"photo_{n}_n.npy"))
-        s.tx["print"] = s.tex(np.load(S.CACHE / "photo_print.npy")); s.tx["lace"] = s.tex(cv2.imread(str(S.ROOT / "out/gfx/tex/lace.png"), 0)[::-1, :, None].copy(), True); s.maps = {}; s.tx["ink"], s.ink = s.name()
+        s.tx["print"] = s.tex(np.load(S.CACHE / "photo_print.npy")); s.maps = {}; s.tx["ink"], s.ink = s.name()
         for k in "SKD": d = c.depth_texture((SHM, SHM)); d.compare_func = "<="; d.filter = (moderngl.LINEAR, moderngl.LINEAR); d.repeat_x = d.repeat_y = False; s.maps[k] = (d, c.framebuffer(depth_attachment=d))
         s.one = c.framebuffer([c.texture((w, h), 4, dtype="f2")], c.depth_renderbuffer((w, h))); s.sum = c.framebuffer([c.texture((w, h), 4, dtype="f4")])
         s.add = c.program(vertex_shader="#version 450\nvoid main(){vec2 u=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(u*2.-1.,0.,1.);}", fragment_shader="#version 450\nout vec4 o;uniform sampler2D a;uniform float k,lim;void main(){vec4 q=texelFetch(a,ivec2(gl_FragCoord.xy),0);o=q*k*min(1.,lim/max(max(q.r,max(q.g,q.b)),1e-6));}"); s.va = c.vertex_array(s.add, [])
@@ -152,7 +152,7 @@ class Scene:
 
     def moment(s, q, t, i, n, seed):
         c, p = s.c, s.p; H = lambda b: halton(i + 1 + seed * n, b); disc = lambda a, b: (math.sqrt(a) * math.cos(6.2831853 * b), math.sqrt(a) * math.sin(6.2831853 * b)); put = lambda o, k, v: o[k].write(np.asarray(v, "f4").T.tobytes() if np.ndim(v) == 2 else np.asarray(v, "f4").tobytes()) if k in o else None
-        d = s.sunward(q); r, up = side(-d); x, y = disc(H(2), H(3)); d = unit(d + (r * x + up * y) * .0056); mid = np.array([.03, -.05, .05]); M = dict(S=ortho(.30, -.5, .5) @ view(mid, -d)); g0, g1, v0, v1 = s.gap(q)
+        d = s.sunward(q); r, up = side(-d); x, y = disc(H(2), H(3)); d = unit(d + (r * x + up * y) * .030); mid = np.array([.03, -.05, .05]); M = dict(S=ortho(.30, -.5, .5) @ view(mid, -d)); g0, g1, v0, v1 = s.gap(q)
         K = np.array([X0 - .005, -.06 - 1.0 * H(5), .06 + .95 * H(7)]); M["K"] = persp(.85, 1, .12, 2.2) @ view(K, unit(np.array([.05, -.08, .03]) - K))
         z = .04 + .96 * H(11); a = math.pi * (1 + H(13)); k = math.sqrt(1 - z * z); D = np.array([math.cos(a) * k, math.sin(a) * k, z]); M["D"] = ortho(.42, -.7, .7) @ view(np.array([.0, -.08, .05]), -D)
         c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND | moderngl.CULL_FACE)
@@ -162,10 +162,10 @@ class Scene:
                 if q["mug"] or k_ not in ("mug", "ear", "tea"): o[1].render()
         e, VP = s.camera(q, t, disc(H(17), (H(19) + i * .618) % 1.0), ((H(23) - .5) * 2 / s.w, (H(29) - .5) * 2 / s.h)); paper = S.REF * math.pi                                    # what the print must get in all to show her colours
         sky, room = np.array(q["sky"]) * q["skye"], np.array(q["room"]) * q["roome"]; sun = np.array(q["sunrgb"]) * q["sune"]; nl = s.facing(q)
-        put(p, "VP", VP); put(p, "eye", e); put(p, "X0", X0); put(p, "scale", LACE); put(p, "Sd", d); put(p, "Sc", paper * sun / nl * (1 - q["skye"] - q["roome"] - .05)); put(p, "Sm", M["S"]); put(p, "win", (q["open"][0], q["open"][1], .020, q["top"])); put(p, "cur", (g0, g1, q["sway"], q["drift"] * t / q["seconds"])); put(p, "wave", (t * .85, t * 1.37 + 1, t * .31))
+        put(p, "VP", VP); put(p, "eye", e); put(p, "X0", X0); put(p, "cloth", q["cloth"]); put(p, "foot", (FOOT, PW, CURL, 0)); put(p, "amb", paper * np.array(q["amb"])); put(p, "Sd", d); put(p, "Sc", paper * sun / nl * (1 - q["skye"] - q["roome"] - .05)); put(p, "Sm", M["S"]); put(p, "win", (q["open"][0], q["open"][1], .020, q["top"])); put(p, "cur", (g0, g1, q["sway"], q["drift"] * t / q["seconds"])); put(p, "wave", (t * .85, t * 1.37 + 1, t * .31))
         put(p, "Kp", K); put(p, "Kc", paper * sky * .95 * 1.0 * 1.55); put(p, "Km", M["K"]); put(p, "Dd", D); put(p, "Dc", paper * room * 2.4); put(p, "Dm", M["D"]); put(p, "Bb", paper * sun * np.array((.62, .46, .28)) * .17); put(p, "Bw", paper * sun * np.array((.60, .47, .28)) * .10)
         for j, k in enumerate("SKD"): s.maps[k][0].use(4 + j); p[k + "map"] = 4 + j
-        s.tx["lace"].use(2); p["lace"] = 2; p["tex"] = 0; p["nrm"] = 1 if "nrm" in p else 0; s.tx["ink"].use(3); p["ink"] = 3; s.one.use(); s.one.clear(.02, .02, .025, 1, 1.0)
+        p["tex"] = 0; p["nrm"] = 1 if "nrm" in p else 0; s.tx["ink"].use(3); p["ink"] = 3; s.one.use(); s.one.clear(.02, .02, .025, 1, 1.0)
         for k_, o in s.obj.items():
             if k_ in ("mug", "ear", "tea") and not q["mug"]: continue
             m = o[2]; p["kind"] = m["kind"]; put(p, "base", m.get("base", (1, 1, 1))); put(p, "rough", m.get("rough", .8)); put(p, "inkbox", s.ink if k_ == "wall" and q.get("name") else (0, 0, 0, 0))
@@ -197,7 +197,7 @@ def scene(w, h):
     return _s[w, h]
 
 
-PRINT = dict(sat=1.0, lift=0.0, glow=.025, vig=.12, grain=.006)
+PRINT = dict(sat=1.0, lift=0.0, glow=0, vig=.10, grain=.010)
 
 
 def draw(name, t, w=1920, h=1080, frame=0, n=32): return F.finish(scene(w, h).draw(name, t, n), frame, **PRINT)
