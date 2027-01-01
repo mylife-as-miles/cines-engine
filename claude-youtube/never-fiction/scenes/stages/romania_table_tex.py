@@ -140,10 +140,31 @@ def line_grid():
     return g
 
 
+def border_grid():
+    """The narrow border of her cushion: 15 rows, 16 columns. Hollow stepped lozenges with a black heart, small black crosses between them, a
+    black line on either side."""
+    g = np.zeros((15, 16), np.uint8)
+    for j in range(15):
+        for i in range(16):
+            R, C = abs(j - 7), abs(i - 8)
+            D = 8 - C
+            if R == 7:
+                g[j, i] = 2
+            elif C + R in (4, 5):
+                g[j, i] = 1
+            elif C + R <= 2:
+                g[j, i] = 2 if C + R <= 1 else 1
+            elif D + R <= 1:
+                g[j, i] = 2
+            elif R == 5 and D == 0:
+                g[j, i] = 1
+    return g
+
+
 RED, BLACK = np.array((0.400, 0.0140, 0.0160), np.float32), np.array((0.0115, 0.0095, 0.0115), np.float32)
 
 
-def weave_grid(name, g, cell=(16, 14), repeats=6, seed=1):
+def weave_grid(name, g, cell=(16, 14), repeats=6, seed=1, red=None):
     """The grid in yarn: every stitch two soft threads lying over the cloth, the dye uneven from skein to skein."""
     rng = np.random.default_rng(seed)
     g = np.tile(g, (1, repeats))
@@ -164,7 +185,7 @@ def weave_grid(name, g, cell=(16, 14), repeats=6, seed=1):
     fibre = noise(xx / 2.1 + yy * 0.55, yy / 1.5, 11) * 0.5 + noise(xx / 5.0 + yy * 1.1, yy / 2.4, 12) * 0.5
     dye = rng.normal(0, 1, (rows * 2, 1)).repeat(cols, 1) * 0.09 + rng.normal(0, 1, (rows * 2, cols)) * 0.06
     dd = dye[np.clip((yy / ch * 2).astype(int), 0, rows * 2 - 1), i]
-    col = np.where((v == 1)[..., None], RED, BLACK)
+    col = np.where((v == 1)[..., None], RED if red is None else np.array(red, np.float32), BLACK)
     fade = 0.5 + 0.5 * fractal(x / 380.0, y / 190.0, 15, 3)
     k = np.clip(0.52 + 0.46 * hgt + 0.22 * fibre + dd, 0.16, 1.35)
     col = col * k[..., None]
@@ -183,6 +204,10 @@ def band():
 
 def line():
     weave_grid("line", line_grid(), seed=2)
+
+
+def border():
+    weave_grid("border", border_grid(), seed=3, red=(0.235, 0.0100, 0.0125))
 
 
 def linen():
@@ -376,19 +401,21 @@ def sweet_cut():
     cell = np.maximum(0.85 * foam(x, y, 5, 0.00062, 0.55, 1.5), foam(x, y, 9, 0.00185, 0.7, 1.7) * smooth((noise(x / 0.008, y / 0.006, 50) - 0.1) / 0.3))
     grit = fractal(x / 0.0010, y / 0.0010, 57, 3)
     gaps = smooth((noise(x / 0.0052, y / 0.0034, 64) - 0.42) / 0.12) * smooth((fill - 0.2) / 0.3)                 # the filling shrinks from the dough
-    dough = tint((0, (0.430, 0.245, 0.070)), (0.5, (0.610, 0.405, 0.150)), (1, (0.710, 0.515, 0.225)))(np.clip(0.58 + 0.30 * fractal(x / 0.006, y / 0.004, 56, 3) + 0.10 * smooth(d / 0.02), 0, 1))
+    dough = tint((0, (0.640, 0.400, 0.130)), (0.5, (0.790, 0.580, 0.265)), (1, (0.850, 0.690, 0.390)))(np.clip(0.52 + 0.28 * fractal(x / 0.006, y / 0.004, 56, 3) + 0.20 * smooth(d / 0.018), 0, 1))
     nut = smooth((noise(x / 0.0023, y / 0.0020, 58) + 0.35 * grit - 0.34) / 0.14) * 0.85
-    filling = tint((0, (0.016, 0.0060, 0.0032)), (0.6, (0.050, 0.0200, 0.0090)), (1, (0.095, 0.041, 0.019)))(np.clip(0.5 + 0.7 * grit, 0, 1))
-    filling = filling + (np.array((0.330, 0.185, 0.080), np.float32) * (0.9 + 0.3 * grit[..., None]) - filling) * nut[..., None]
+    filling = tint((0, (0.030, 0.0105, 0.0045)), (0.6, (0.078, 0.0290, 0.0115)), (1, (0.135, 0.056, 0.0225)))(np.clip(0.5 + 0.7 * grit, 0, 1))
+    filling = filling + (np.array((0.380, 0.205, 0.082), np.float32) * (0.9 + 0.3 * grit[..., None]) - filling) * nut[..., None]
     hole = np.maximum(cell * (1 - 0.75 * fill), gaps)
-    dough = dough * (1.06 - 0.50 * cell)[..., None]
+    dough = dough * (1.04 - np.array((0.20, 0.27, 0.36), np.float32) * cell[..., None])                          # a pore is a warm shade, not a black hole
     c = dough + (filling * (1 - 0.6 * gaps)[..., None] - dough) * np.clip(fill, 0, 1)[..., None]
     stain = smooth((cv2.GaussianBlur(fill, (0, 0), 0.0008 / px) - 0.04) / 0.5) * (1 - fill)
     c = c * (1 - 0.30 * stain)[..., None]
     crust = smooth((0.0024 + 0.0008 * noise(x / 0.006, y / 0.006, 59) - d) / 0.0012)
-    c = c + (np.array((0.120, 0.042, 0.0130), np.float32) * (0.9 + 0.3 * grit[..., None]) - c) * (0.94 * crust)[..., None]
+    gold = smooth((0.0075 - d) / 0.0055)[..., None]                                                             # it browned from the outside in
+    c = c * (1 - gold * np.array((0.16, 0.34, 0.58), np.float32))
+    c = c + (np.array((0.165, 0.058, 0.0165), np.float32) * (0.9 + 0.3 * grit[..., None]) - c) * (0.94 * crust)[..., None]
     save_colour("sweet_cut", c)
-    save_data("sweet_cut_h", np.clip(0.80 - 0.60 * hole + 0.10 * grit * fill, 0, 1))
+    save_data("sweet_cut_h", np.clip(cv2.GaussianBlur((0.80 - 0.46 * hole + 0.10 * grit * fill).astype(np.float32), (0, 0), 1.6), 0, 1))
 
 
 def bread_cut():
@@ -404,13 +431,16 @@ def bread_cut():
     open_ = noise(x / 0.014, y / 0.010, 65)
     hole = np.maximum(0.62 * small, 0.85 * mid * smooth((open_ + 0.25) / 0.5))
     hole = np.maximum(hole, big * smooth((noise(x / 0.011, y / 0.009, 66) - 0.25) / 0.2)) * smooth((d - 0.0030) / 0.002)
-    c = tint((0, (0.400, 0.290, 0.165)), (0.5, (0.560, 0.440, 0.280)), (1, (0.660, 0.550, 0.380)))(np.clip(0.58 + 0.30 * fractal(x / 0.012, y / 0.010, 61, 4) - 0.25 * smooth((0.012 - y) / 0.012), 0, 1))
-    c = c * (1.06 - 0.55 * hole)[..., None]
+    c = tint((0, (0.640, 0.490, 0.290)), (0.5, (0.770, 0.645, 0.445)), (1, (0.830, 0.735, 0.555)))(np.clip(0.58 + 0.30 * fractal(x / 0.012, y / 0.010, 61, 4) - 0.25 * smooth((0.012 - y) / 0.012), 0, 1))
+    hole = cv2.GaussianBlur(hole.astype(np.float32), (0, 0), 1.9)                                                  # torn by the knife, soft at their rims
+    c = c * (1.03 - np.array((0.21, 0.28, 0.37), np.float32) * hole[..., None])
+    gold = smooth((0.0120 + 0.003 * noise(x / 0.012, y / 0.012, 63) - d) / 0.0085)[..., None]
+    c = c * (1 - gold * np.array((0.15, 0.33, 0.56), np.float32))
     fine = fractal(x / 0.0009, y / 0.0009, 67, 2)
     crust = smooth((0.0042 + 0.0012 * noise(x / 0.010, y / 0.010, 62) + 0.0016 * (y < 0.01) - d) / 0.0024)
-    c = c + (np.array((0.155, 0.064, 0.0205), np.float32) * (0.9 + 0.35 * fine[..., None]) - c) * (0.95 * crust)[..., None]
+    c = c + (np.array((0.190, 0.078, 0.0240), np.float32) * (0.9 + 0.35 * fine[..., None]) - c) * (0.95 * crust)[..., None]
     save_colour("bread_cut", c)
-    save_data("bread_cut_h", np.clip(0.82 - 0.66 * hole + 0.05 * fine, 0, 1))
+    save_data("bread_cut_h", np.clip(0.82 - 0.55 * hole + 0.03 * fine, 0, 1))
 
 
 # ---------------------------------------------------------------- the lace curtain
@@ -740,8 +770,104 @@ def tile():
     save_data("tile", np.clip(hgt, 0, 1), bits=16)
 
 
+def hall_tiles():
+    """Four by four stars of an old clay floor, 0.30 m each: a terracotta lozenge in four black points, buff between, chocolate in the corners.
+    Every tile with its own fire, its own chips and its own tilt. Second picture: R height, G dirt, B the tile's own number."""
+    n = 2000
+    size, mod = 1.2, 0.30
+    px = size / n
+    x, y = plane(size, size, px)
+    wx, wy = x + 0.0009 * noise(x / 0.11, y / 0.11, 801), y + 0.0009 * noise(x / 0.11, y / 0.11, 802)
+    i, j = np.floor(wx / mod).astype(int), np.floor(wy / mod).astype(int)
+    u, v = wx - (i + 0.5) * mod, wy - (j + 0.5) * mod
+    a, b = np.abs(u), np.abs(v)
+    d, m = a + b, np.maximum(a, b)
+    h = mod / 2
+    k = np.full(x.shape, 3)                                        # the corners
+    k[(d < h)] = 2
+    k[(m < h / 2)] = 1
+    k[(d < h / 2)] = 0
+    part = (u > 0) * 1 + (v > 0) * 2
+    side = np.where(a > b, (u > 0) * 1, 2 + (v > 0) * 1)
+    own = np.where(k == 0, 0, np.where(k == 1, 1 + part, np.where(k == 2, 5 + side, 9 + part)))
+    ident = ((i % 4) * 4 + (j % 4)) * 13 + own
+    r2 = math.sqrt(2)
+    e = np.minimum.reduce([np.abs(d - h / 2) / r2, np.where(d > h / 2, np.abs(m - h / 2), 1.0), np.where(m > h / 2, np.abs(d - h) / r2, 1.0), np.where(k == 1, np.minimum(a, b) * 0 + 1.0, 1.0), np.where(k == 3, np.minimum(h - a, h - b), 1.0)])
+    rng = np.random.default_rng(31)
+    tone = rng.normal(0, 1, 16 * 13).astype(np.float32)[ident]
+    hue = rng.normal(0, 1, (16 * 13, 3)).astype(np.float32)[ident] * 0.035
+    cols = np.array(((0.270, 0.082, 0.036), (0.0200, 0.0185, 0.0205), (0.440, 0.335, 0.190), (0.125, 0.058, 0.030)), np.float32)
+    c = cols[k] * (1 + 0.13 * tone[..., None] + hue)
+    speck = fractal(x / 0.0016, y / 0.0016, 803, 2)
+    c = c * (1 + 0.16 * speck[..., None] + 0.12 * fractal(x / 0.02, y / 0.02, 804, 3)[..., None])
+    chip = smooth((0.0026 + 0.0030 * fractal(x / 0.012, y / 0.012, 805, 3) - e) / 0.0008) * smooth((fractal(x / 0.05, y / 0.05, 806, 3) - 0.18) / 0.12)
+    crack = np.abs(fractal(x / 0.09 + tone * 7, y / 0.09 + tone * 3, 807, 2))
+    crack = smooth((0.0055 - crack) / 0.0035) * (np.abs(tone) > 1.55)
+    joint = smooth((0.00105 + 0.00035 * noise(x / 0.02, y / 0.02, 808) - e) / 0.0006)
+    dirt = np.clip(smooth((0.0045 - e) / 0.0045) * (0.45 + 0.5 * fractal(x / 0.03, y / 0.03, 809, 3)), 0, 1)
+    c = c + (np.array((0.300, 0.205, 0.125), np.float32) * (0.8 + 0.3 * speck[..., None]) - c) * (0.85 * chip)[..., None]
+    c = c + (np.array((0.045, 0.034, 0.025), np.float32) - c) * np.clip(joint + 0.85 * crack + 0.45 * dirt, 0, 1)[..., None]
+    tilt = rng.normal(0, 1, (16 * 13, 2)).astype(np.float32)[ident]
+    hg = 0.72 + 0.10 * (tilt[..., 0] * u + tilt[..., 1] * v) / 0.05 - 0.40 * np.maximum(joint, 0.6 * chip) - 0.20 * crack - 0.06 * smooth((0.006 - e) / 0.005)
+    save_colour("hall_tiles", c)
+    save_data("hall_tiles_h", np.clip(hg, 0, 1), np.clip(np.maximum(joint, dirt * 0.6), 0, 1), np.clip(0.5 + 0.2 * tone, 0, 1))
+
+
+def snowflake():
+    """A flake cut from a sheet of paper folded in twelve, as children do it: the cuts a little clumsy, no two arms quite the same. Mask."""
+    n = 700
+    y, x = np.mgrid[0:n, 0:n].astype(np.float32)
+    x, y = (x + 0.5) / n * 2 - 1, (y + 0.5) / n * 2 - 1
+    x, y = x + 0.010 * fractal(x * 3, y * 3, 701, 3), y + 0.010 * fractal(x * 3 + 7, y * 3, 702, 3)
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    t = np.abs(np.mod(a, math.pi / 3) - math.pi / 6)               # the angle from the fold, 0 .. 30 degrees
+    u, v = r * np.cos(t), r * np.sin(t)                            # along the fold, away from it
+    edge = 0.93 - 0.55 * np.maximum(0, v - 0.05) - 0.10 * np.abs(np.sin(t * 14))
+    on = u < edge
+    for cu, half, depth in ((0.30, 0.050, 0.060), (0.50, 0.062, 0.105), (0.70, 0.055, 0.120), (0.86, 0.035, 0.060)):   # notches cut from the fold
+        on &= ~(np.abs(u - cu) < half * np.clip(1 - v / depth, 0, 1))
+    w = r * np.sin(math.pi / 6 - t)                                # away from the other fold
+    q = r * np.cos(math.pi / 6 - t)
+    for cu, half, depth in ((0.24, 0.045, 0.060), (0.44, 0.060, 0.090), (0.63, 0.050, 0.075)):
+        on &= ~(np.abs(q - cu) < half * np.clip(1 - w / depth, 0, 1))
+    on &= ~((r < 0.085) & (r > 0.0) & (np.cos(6 * a) < 0.2) & (r > 0.03))
+    save_data("snowflake", cv2.GaussianBlur(on.astype(np.float32), (0, 0), 0.9))
+
+
+def hills():
+    """A picture postcard with no word on it: hills under snow, firs, a low sun. Painted in six flat planes, a little faded."""
+    w, h = 740, 525
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    x, y = x / w, y / h
+    c = tint((0.0, (0.70, 0.50, 0.30)), (0.35, (0.62, 0.48, 0.38)), (1.0, (0.16, 0.28, 0.46)))((y - 0.45) / 0.55)
+    sun = np.exp(-(((x - 0.70) * w) ** 2 + ((y - 0.60) * h) ** 2) / 60 ** 2)[..., None]
+    c = c + sun * np.array((0.30, 0.20, 0.08), np.float32)
+    for i, (base, amp, f, near, far) in enumerate(((0.60, 0.17, 3.1, (0.36, 0.44, 0.56), (0.62, 0.60, 0.58)), (0.50, 0.15, 4.2, (0.26, 0.35, 0.48), (0.60, 0.62, 0.66)), (0.38, 0.12, 3.0, (0.36, 0.46, 0.60), (0.72, 0.74, 0.76)), (0.24, 0.09, 2.2, (0.55, 0.62, 0.72), (0.80, 0.80, 0.78)))):
+        ridge = base + amp * fractal(x[0] * f + 11 * i, np.zeros(w, np.float32) + i, 710 + i, 5, 0.55) * 1.6
+        d = ridge[None] - y
+        lit = np.clip(0.5 + 2.2 * fractal(x * f * 3 + i, (y - ridge[None]) * 6, 720 + i, 4, 0.6) + 0.3 * (x - 0.3), 0, 1)[..., None]
+        col = np.array(near, np.float32) * (1 - lit) + np.array(far, np.float32) * lit
+        m = np.clip(d * h / 1.5 + 0.5, 0, 1)[..., None]
+        c = c * (1 - m) + col * m
+    rng = np.random.default_rng(12)
+    firs = []
+    for _ in range(85):
+        fx, fy = rng.random(), rng.uniform(0.02, 0.30)
+        firs.append((fy, fx, 0.050 * (1.25 - 2.6 * fy) * rng.uniform(0.7, 1.3) + 0.02))
+    for fy, fx, s in sorted(firs, reverse=True):
+        t = (y - fy) / s
+        wd = s * 0.50 * (1 - t) * (0.72 + 0.28 * np.abs(np.sin(t * 15)))
+        m = np.clip((wd - np.abs(x - fx) * w / h) * h / 1.2 + 0.5, 0, 1) * (t > 0) * (t < 1)
+        snow = np.clip(np.sin(t * 15 + 0.9) * 1.6 - 0.5, 0, 0.75)[..., None]
+        c = c * (1 - m[..., None]) + m[..., None] * ((1 - snow) * np.array((0.020, 0.050, 0.045), np.float32) + snow * np.array((0.60, 0.66, 0.74), np.float32))
+    c = c * 0.86 + 0.035
+    e = np.minimum(np.minimum(x * w, (1 - x) * w), np.minimum(y * h, (1 - y) * h))
+    c = np.where((e < 17)[..., None], np.array((0.66, 0.63, 0.54), np.float32), c)
+    save_colour("hills", c * (1 + 0.05 * fractal(x * 30, y * 30, 730, 3))[..., None])
+
+
 ALL = dict(band=band, line=line, linen=linen, cloth_low=cloth_low, pottery=pottery, plate=plate, sweet_cut=sweet_cut, bread_cut=bread_cut,
-           lace=lace, rug=rug, rag_rug=rag_rug, roller=roller, tile=tile)
+           lace=lace, rug=rug, rag_rug=rag_rug, roller=roller, tile=tile, snowflake=snowflake, hills=hills, border=border, hall_tiles=hall_tiles)
 
 if __name__ == "__main__":
     OUT = sys.argv[1]

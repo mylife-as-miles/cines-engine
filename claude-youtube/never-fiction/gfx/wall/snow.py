@@ -11,8 +11,8 @@ import relief as R  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "out/gfx/cache"
-GOLD = np.array([1.0, .555, .165], np.float32)
-SKY = np.array([.045, .085, .150], np.float32)
+GOLD = np.array([1.0, .50, .125], np.float32)
+SKY = np.array([.034, .080, .160], np.float32)
 WHITE = np.array([.90, .92, .93], np.float32)
 
 
@@ -23,8 +23,8 @@ def drift(h, w, cell, seed=9):
 
 
 class Snow:
-    def __init__(s, lines, size=.205, lead=.345, at=(-1.06, -.16), cell=.0021, field=(5.6, 4.9), depth=.040, lamp=(.30, 4.95, 2.05), window=None, **type_):
-        s.cell, (w, h) = cell, (round(field[0] / cell), round(field[1] / cell)); s.lamp = np.array(lamp, float); s.window = window or dict(y=2.75, x0=-.44, x1=.70, z0=.88, z1=1.52, cols=3, rows=2, bar=.034)
+    def __init__(s, lines, size=.205, lead=.345, at=(-1.10, -.22), cell=.0021, field=(5.6, 5.2), depth=.052, lamp=(.30, 4.95, 2.05), window=None, **type_):
+        s.cell, (w, h) = cell, (round(field[0] / cell), round(field[1] / cell)); s.lamp = np.array(lamp, float); s.window = window or dict(y=2.75, x0=-.47, x1=.86, z0=.80, z1=1.50, cols=3, rows=2, bar=.030)
         key = hashlib.sha1(repr((lines, size, lead, at, cell, field, depth, lamp, type_, Path(__file__).read_text()[:3600], Path(R.__file__).read_text())).encode()).hexdigest()[:16]; f = CACHE / f"snow_{key}.npz"
         if f.exists(): z = np.load(f); s.H, s.T, s.S, s.A = z["H"], z["T"], z["S"], z["A"]
         else:

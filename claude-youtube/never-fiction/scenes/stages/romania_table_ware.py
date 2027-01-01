@@ -12,7 +12,6 @@ import romania_table_shape as sh
 from romania_table_kit import M, CANDLE, smooth, fractal, noise
 
 TABLE = dict(at=(0.04, -0.06), l=1.56, w=0.86, h=0.752)
-PLUM = (0.088, 0.0125, 0.060)                                      # her colour: the coat in the hall, one cushion here
 
 
 # ---------------------------------------------------------------- materials
@@ -140,14 +139,14 @@ def clear(name, tint=(1.0, 1.0, 1.0), ior=1.5, rough=0.0, smear=0.06, shadow=0.8
 def metal(name, rgb, rough=0.25, tarnish=(0.10, 0.06, 0.03), age=0.5, scratch=True):
     m, nt, b = k.new(name)
     o = k.obj(nt)
-    s, f = k.nz(nt, o, 18.0, 5, 0.65), k.nz(nt, o, 260.0, 3, 0.6, stretch=(0.15, 1, 1) if scratch else None)
+    s, f = k.nz(nt, o, 18.0, 5, 0.65), k.nz(nt, o, 900.0, 3, 0.6, stretch=(1, 0.06, 1) if scratch else None)
     old = k.mul(nt, k.ramp(nt, s, 0.44, 0.70), age)
     c = k.mix(nt, old, rgb, tarnish)
     c = k.mix(nt, k.ramp(nt, k.ao(nt, 0.006), 0.4, 0.95, 0.75, 0.0), c, tuple(q * 0.3 for q in tarnish))
     k.put(nt, c, b.inputs["Base Color"])
-    k.put(nt, k.add(nt, k.ramp(nt, f, 0.3, 0.7, rough - 0.07, rough + 0.10), k.mul(nt, old, 0.28)), b.inputs["Roughness"])
+    k.put(nt, k.add(nt, k.ramp(nt, f, 0.3, 0.7, rough - 0.05, rough + 0.06), k.mul(nt, old, 0.28)), b.inputs["Roughness"])
     k.set_(b, metal=1.0)
-    k.bump(nt, b, f, 0.12, 0.0004)
+    k.bump(nt, b, f, 0.06, 0.0002)
     return m
 
 
@@ -157,38 +156,39 @@ def wax():
     o = k.obj(nt)
     _, _, z = k.xyz(nt, o)                                         # a candle's own z = 0 is its top
     n = k.nz(nt, o, 30.0, 3)
-    k.put(nt, k.mix(nt, n, (0.740, 0.590, 0.370), (0.800, 0.680, 0.480)), b.inputs["Base Color"])
+    k.put(nt, k.mix(nt, n, (0.690, 0.490, 0.255), (0.760, 0.580, 0.340)), b.inputs["Base Color"])
     k.set_(b, rough=0.38, spec=0.4, sss=0.85, sss_scale=0.006)
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.55, 0.26)
-    k.put(nt, k.mix(nt, k.ramp(nt, z, -0.030, 0.002), (1.0, 0.30, 0.060), (1.0, 0.50, 0.16)), b.inputs["Emission Color"])
-    g = k.math_(nt, "POWER", k.ramp(nt, z, -0.062, 0.0), 2.6)
-    k.put(nt, k.mul(nt, g, 1.9), b.inputs["Emission Strength"])
+    k.put(nt, k.mix(nt, k.ramp(nt, z, -0.034, 0.002), (1.0, 0.22, 0.030), (1.0, 0.44, 0.115)), b.inputs["Emission Color"])
+    g = k.math_(nt, "POWER", k.ramp(nt, z, -0.052, 0.0), 2.2)
+    k.put(nt, k.mul(nt, g, 1.35), b.inputs["Emission Strength"])
     k.bump(nt, b, n, 0.15, 0.002)
     m.cycles.emission_sampling = "NONE"
     return m
 
 
 def flame_mat():
-    """A candle flame: almost clear and blue at its foot, a dull zone about the wick, then a body too bright to look at whose edge is
-    soft and orange. Own z: 0 at the wick .. 1 at the tip."""
+    """A candle flame is a gas that gives light and hides nothing: as bright as it is deep along the line of sight, so its edge is soft. Blue
+    and nearly clear at its foot, a dull core about the wick, pale gold in the body, orange where it thins. Own tone: 0 at the foot .. 1 at
+    the tip. Every line of sight crosses the skin twice, so the strengths here are half of what is seen."""
     m = bpy.data.materials.new("flame")
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
     z = k.tone(nt)
-    f = k.facing(nt, 0.5)                                          # 0 where it faces us, 1 at the rim
-    body = k.ramp(nt, f, 0.92, 0.25, soft=True)
-    c = k.mix(nt, k.ramp(nt, z, 0.16, 0.42), (0.95, 0.36, 0.085), (1.0, 0.71, 0.32))
-    c = k.mix(nt, k.ramp(nt, z, 0.72, 1.0), c, (1.0, 0.47, 0.115))
-    c = k.mix(nt, k.ramp(nt, z, 0.14, 0.02), c, (0.10, 0.20, 1.0))
-    c = k.mix(nt, k.ramp(nt, f, 0.55, 0.95), c, (1.0, 0.36, 0.06))
-    s = k.mul(nt, k.add(nt, k.ramp(nt, z, 0.10, 0.40, 0.06, 1.0, soft=True), 0.0), k.ramp(nt, z, 1.02, 0.72, 0.30, 1.0, soft=True))
-    em, tr, mx = k.node(nt, "ShaderNodeEmission"), k.node(nt, "ShaderNodeBsdfTransparent"), k.node(nt, "ShaderNodeMixShader")
+    deep = k.sub(nt, 1.0, k.facing(nt, 0.5))                       # 1 where we look through the middle, 0 at the rim
+    c = k.mix(nt, k.ramp(nt, deep, 0.20, 0.90), (1.0, 0.25, 0.028), (1.0, 0.56, 0.175))
+    c = k.mix(nt, k.ramp(nt, z, 0.66, 1.0), c, (1.0, 0.34, 0.050))
+    core = k.mul(nt, k.ramp(nt, deep, 0.62, 0.97, soft=True), k.ramp(nt, z, 0.46, 0.20, soft=True))
+    c = k.mix(nt, k.mul(nt, core, 0.7), c, (0.80, 0.22, 0.040))
+    c = k.mix(nt, k.ramp(nt, z, 0.24, 0.07), c, (0.080, 0.180, 1.0))
+    s = k.mul(nt, k.ramp(nt, z, 0.10, 0.52, 0.085, 1.0, soft=True), k.ramp(nt, z, 1.03, 0.60, 0.10, 1.0, soft=True))
+    s = k.mul(nt, k.mul(nt, s, k.sub(nt, 1.0, k.mul(nt, core, 0.62))), k.math_(nt, "POWER", deep, 1.35))
+    em, tr, mx = k.node(nt, "ShaderNodeEmission"), k.node(nt, "ShaderNodeBsdfTransparent"), k.node(nt, "ShaderNodeAddShader")
     k.put(nt, c, em.inputs["Color"])
-    k.put(nt, k.mul(nt, s, 62.0), em.inputs["Strength"])
-    k.put(nt, k.mul(nt, body, k.ramp(nt, z, 0.0, 0.22, 0.25, 1.0)), mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1])
-    nt.links.new(em.outputs[0], mx.inputs[2])
+    k.put(nt, k.mul(nt, s, 2.9), em.inputs["Strength"])
+    nt.links.new(tr.outputs[0], mx.inputs[0])
+    nt.links.new(em.outputs[0], mx.inputs[1])
     nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     m.cycles.emission_sampling = "NONE"
     return m
@@ -201,7 +201,7 @@ def materials():
         "board": varnish("bread board lie", (0.390, 0.215, 0.100), (0.190, 0.085, 0.036), 0.62, (0.470, 0.300, 0.165), wear=1.5),
         "plate": porcelain("plate"), "plate used": porcelain("plate used", soil=1.0), "plain white": porcelain("plain white", rough=0.14),
         "pottery": porcelain("pottery", "pottery", 0.36, 0.13, gold=False),
-        "glass": clear("glass"), "green glass": clear("bottle glass", (0.62, 0.80, 0.62), smear=0.10), "water": clear("water", (0.97, 0.985, 1.0), 1.33, smear=0.0, shadow=0.95), "wine": clear("wine", (0.300, 0.0085, 0.0165), 1.34, smear=0.0, shadow=0.75),
+        "glass": clear("glass"), "green glass": clear("bottle glass", (0.330, 0.560, 0.290), smear=0.10), "water": clear("water", (0.97, 0.985, 1.0), 1.33, smear=0.0, shadow=0.95), "wine": clear("wine", (0.300, 0.0085, 0.0165), 1.34, smear=0.0, shadow=0.75),
         "steel": metal("old cutlery", (0.560, 0.540, 0.510), 0.24, (0.220, 0.190, 0.160), 0.35), "brass": metal("old brass", (0.640, 0.400, 0.140), 0.27, (0.160, 0.085, 0.035), 0.75, False),
         "wax": wax(), "wick": k_plain("wick", (0.012, 0.009, 0.008), 0.9), "flame": flame_mat(), "wick glow": k.glow_mat("wick glow", (1.0, 0.16, 0.02), 9.0),
         "cork": k_plain("cork", (0.300, 0.180, 0.090), 0.9)})
@@ -362,11 +362,12 @@ def plate(name, x, y, z, m="plate", r=0.125, turn=0.0, deep=0.0):
 
 
 def _fill(P, level):
-    """What a glass holds: its inner side up to a level, with a meniscus."""
+    """What a glass holds: its inner side up to a level, with a meniscus. It reaches a hair into the glass, so that no film of air shines
+    between the two."""
     P = np.array(P)
     keep = P[P[:, 1] < level]
     r = np.interp(level, P[:, 1], P[:, 0])
-    return [(max(0.0, q[0] - 0.0004), q[1] + 0.0003) for q in keep] + [(r - 0.0003, level + 0.0009), (r - 0.0022, level), (r * 0.5, level - 0.0002), (0.0, level - 0.0002)]
+    return [(q[0] + 0.0003 if q[0] > 1e-6 else 0.0, q[1] - 0.0003) for q in keep] + [(r + 0.0003, level + 0.0009), (r - 0.0022, level), (r * 0.5, level - 0.0002), (0.0, level - 0.0002)]
 
 
 def stem_glass(name, x, y, z, wine=0.0):
@@ -406,10 +407,10 @@ def bottle(name, x, y, z, fill=0.55):
 
 def flame(name, p, size=1.0, lean=(0.0, 0.0), seed=1):
     """One flame, its foot at p (the wick's shoulder). It moves with the scene's frame: three slow shape keys, each on its own noise."""
-    h, n = 0.0365 * size, 40
-    t = np.linspace(0, 1, 34)
-    r = 0.0054 * size * np.sin(np.pi * np.clip(t, 0, 1) ** 0.60) ** 0.78 * (1 - 0.52 * t) * 1.33 + 0.0004
-    r[0], r[-1] = 0.0011, 0.0
+    h, n = 0.0300 * size, 40
+    t = np.linspace(0, 1, 44)
+    r = 0.0043 * size * np.sin(np.pi * t ** 0.55) ** 0.80 * (1 - 0.42 * t) * 1.30 + 0.0003
+    r[0], r[-1] = 0.0010, 0.0
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     V, F = k.lathe_geo([(q, z * h - 0.0035) for q, z in zip(r, t)], n)
     tn = np.clip((V[:, 2] + 0.0035) / h, 0, 1)
@@ -427,7 +428,7 @@ def flame(name, p, size=1.0, lean=(0.0, 0.0), seed=1):
         q[:, 2] += dz * h * tn ** 1.4
         key.data.foreach_set("co", q.astype(np.float32).ravel())
         key.slider_min, key.slider_max = -1.0, 1.0
-        alive(key, "value", 0.0, (0.42, 0.34, 0.55)[i], (21.0, 27.0, 9.0)[i], seed * 13.7 + i * 91)
+        alive(key, "value", 0.0, (0.16, 0.13, 0.26)[i], (21.0, 27.0, 9.0)[i], seed * 13.7 + i * 91)
     return ob
 
 
@@ -475,7 +476,7 @@ def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0
     k.tube(name + "_ember", w[-5:] + np.array((x, y, z + h)), 0.00078, M["wick glow"], 8)
     p = (x, y, z + h + 0.0052)
     flame(name + "_flame", p, size, lean, seed)
-    li = k.light(name + "_light", "POINT", (x + lean[0] * 0.01, y + lean[1] * 0.01, z + h + 0.024 * size), CANDLE, watts, shadow_soft_size=0.0085)
+    li = k.light(name + "_light", "POINT", (x + lean[0] * 0.01, y + lean[1] * 0.01, z + h + 0.022 * size), CANDLE, watts, shadow_soft_size=0.0085)
     alive(li.data, "energy", watts, 0.10 * watts, 13.0, seed * 7.1)
     return (x, y, z + h + 0.020 * size)
 
@@ -565,3 +566,25 @@ def bowl(name, x, y, z, r=0.155, h=0.080, m="pottery", turn=0.0, foot=0.45, lip=
     ob = k.lathe(name, [(max(0.0, q[0]), q[1]) for q in np.concatenate([inner, outer])], M[m], 110, jitter=lambda a, z_: 1 + 0.004 * np.sin(2 * a + 1) + 0.002 * np.sin(5 * a))
     ob.location, ob.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
     return ob
+
+
+def spectacles(name, x, y, z, turn, m="brass"):
+    """Somebody's reading glasses, folded and laid down on their rims."""
+    h = k.empty(name + "_at", (x, y, z), turn)
+    a = np.linspace(0, 2 * np.pi, 48, endpoint=False)
+    for s in (-1, 1):
+        c, q = np.cos(a), np.sin(a)
+        P = np.stack([s * 0.0335 + 0.0245 * np.sign(c) * np.abs(c) ** 0.82, np.full(48, 0.0), 0.0195 + 0.0185 * np.sign(q) * np.abs(q) ** 0.86], 1)
+        P[:, 1] = 0.0016 * (1 - ((P[:, 0] - s * 0.0335) / 0.0245) ** 2)
+        k.tube(f"{name}_rim{s}", P, 0.00085, M[m], 8, parent=h, closed=True)
+        c0 = P.mean(0)
+        V = np.concatenate([P * 1.0, c0[None], P + (0, 0.0016, 0), (c0 + (0, 0.0016, 0))[None]])
+        i = np.arange(48)
+        j = (i + 1) % 48
+        F = [np.concatenate([np.stack([i, j, np.full(48, 48)], 1), np.stack([j + 49, i + 49, np.full(48, 97)], 1)]), np.stack([j, i, i + 49, j + 49], 1)]
+        k.mesh(f"{name}_lens{s}", V, F, M["glass"], parent=h)
+        arm = k.curve([(s * 0.0585, 0.0006, 0.0265), (s * 0.0612, 0.0050, 0.0265), (s * 0.0560, 0.0088 + 0.0022 * (s > 0), 0.0255), (s * 0.0100, 0.0102 + 0.0026 * (s > 0), 0.0200), (-s * 0.0420, 0.0108 + 0.0026 * (s > 0), 0.0130), (-s * 0.0600, 0.0110 + 0.0026 * (s > 0), 0.0040)], 8)
+        k.tube(f"{name}_arm{s}", arm, np.interp(np.linspace(0, 1, len(arm)), (0, 0.6, 0.72, 1), (0.0008, 0.0008, 0.0016, 0.0018)), M[m], 8, parent=h)
+    b = np.linspace(-1, 1, 12)
+    k.tube(name + "_bridge", np.stack([b * 0.0095, 0.0012 * (1 - b * b), 0.0235 + 0.0042 * (1 - b * b)], 1), 0.0009, M[m], 8, parent=h)
+    return h

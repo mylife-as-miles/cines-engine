@@ -14,4 +14,14 @@ for(const [file,name,constant] of [['hair/long_black.js','long-black.js','longBl
     fs.writeFileSync(index,s)
   }
 }
-console.log('our hairstyles are in',to)
+// Our own foot placement for the editor's standing and walking poses: [side, ahead, pitch, toe-out, knee] for each foot,
+// in leg lengths and degrees. The editor has one fixed pair of numbers for each; the page sets ours (see pose()).
+const legs=path.join(editor,'src/posing/legs.js')
+let l=fs.readFileSync(legs,'utf8')
+if(!l.includes('castFeet')){
+  const swap=(a,b)=>{if(!l.includes(a))throw Error('legs.js has changed: '+a);l=l.replace(a,b)}
+  swap('?s>0?[-.074,-.026,0,-5,5]:[.10,.156,0,10,7]',"?globalThis.castFeet?.[s>0?'left':'right']??(s>0?[-.074,-.026,0,-5,5]:[.10,.156,0,10,7])")
+  swap(':s>0?[.018,.313,-4,-7,13]:[.027,-.376,26,-5,16]',":globalThis.castFeet?.[s>0?'left':'right']??(s>0?[.018,.313,-4,-7,13]:[.027,-.376,26,-5,16])")
+  fs.writeFileSync(legs,l)
+}
+console.log('our hairstyles and foot placement are in',editor)

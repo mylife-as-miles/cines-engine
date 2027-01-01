@@ -72,7 +72,7 @@ def sheet(w_mm, h_mm, res, seed, tone=(.865, .835, .760)):
     return a[None, None] * (v * g)[..., None]
 
 
-def ink(a, cover, res, seed, depth=.026):
+def ink(a, cover, res, seed, depth=.012):
     """Lay black toner on the paper: its black a little uneven, a few pinholes where a hair stood up, edges a hair's breadth ragged."""
     h, w = cover.shape
     c = np.clip(cover + (cover * (1 - cover)) * .9 * fbm(h, w, res, .09, seed + 2, 2), 0, 1)

@@ -39,7 +39,7 @@ BANKS = {
     "piano": ("vcsl/Chordophones/Zithers/Upright Piano, Knight/Sustains",
               r"(?P<l>vl1|vl2)_rr1_(?P<n>[A-G]#?)(?P<o>-?\d)", 1, "key"),
 }
-MATCH = {"violin": 0.75, "cello": 0.6, "celli": 0.5, "viole": 0.5, "violini": 0.5, "bass": 0.0, "metal": 0.0, "piano": 0.0}
+MATCH = {"violin": 0.8, "cello": 0.85, "celli": 0.5, "viole": 0.5, "violini": 0.5, "bass": 0.0, "metal": 0.0, "piano": 0.0}
 
 
 def m(p):
@@ -136,6 +136,8 @@ def fir_gain(x, freqs, gains_db):
     return np.fft.irfft(np.fft.rfft(x, n, axis=0) * amp(g)[:, None], n, axis=0)[:len(x)].astype(np.float32)
 
 
+# how wide each recording stays (0: one microphone, the nearer one; the room gives the width back)
+WIDTH = {"violin": 0.0, "cello": 0.0, "bass": 0.0, "celli": 0.75, "viole": 0.8, "violini": 0.8, "metal": 0.7, "piano": 0.65}
 HOP = 48                                                                    # envelopes run at 1 kHz
 
 
@@ -146,9 +148,14 @@ def envelope(mono, sigma):
 
 
 @functools.lru_cache(None)
-def raw(path):
-    """A recording from the moment it starts to sound."""
+def raw(path, width):
+    """A recording from the moment it starts to sound, made narrower before it is measured."""
     x = read(path)
+    if width == 0:
+        x = np.repeat(x[:, [int(np.argmax((x.astype(np.float64) ** 2).sum(0)))]], 2, 1)
+    else:
+        mid, side = x.mean(1), (x[:, 0] - x[:, 1]) / 2 * width
+        x = np.stack([mid + side, mid - side], 1)
     e = envelope(x.mean(1).astype(np.float64), 0.006)
     return x[max(0, int(np.argmax(e > 0.03 * e.max())) * HOP - int(0.012 * SR)):]
 
@@ -156,8 +163,8 @@ def raw(path):
 class Sample:
     """One recorded note, tuned, evened out and measured."""
 
-    def __init__(self, path, pitch, kind):
-        x = raw(path).astype(np.float64)
+    def __init__(self, path, pitch, kind, width):
+        x = raw(path, width).astype(np.float64)
         mono = x.mean(1)
         self.pitch, self.kind, self.path = pitch, kind, path
         f0 = hz(pitch)
@@ -179,8 +186,7 @@ class Sample:
         else:
             self.a, self.z = int(0.01 * SR), len(x)
             core = x[int(0.03 * SR):int(0.9 * SR)]
-        k = kweight(core)
-        self.x = (x / (np.sqrt((k ** 2).mean()) + 1e-12) * 0.1).astype(np.float32)   # every note equally loud: -20 dB, K-weighted
+        self.x = (x / loudness_of(x, self.a, self.z, kind) * 0.1).astype(np.float32)   # every note equally loud: -20 dB, K-weighted
         self.tilt = tilt(core)
 
     @staticmethod
@@ -202,6 +208,13 @@ class Sample:
         return float(top / tot) if tot else 0.0
 
 
+def loudness_of(x, a, z, kind):
+    """K-weighted RMS of the part of a note that is really played: its first seconds (a bowed note), its first second (a key)."""
+    k = kweight(x[:min(len(x), a + 4 * SR)].astype(np.float64))
+    k = k[a + int(0.12 * SR):min(z, a + int(2.6 * SR))] if kind == "bow" else k[int(0.03 * SR):int(0.9 * SR)]
+    return np.sqrt((k ** 2).mean()) + 1e-12
+
+
 def tilt(x):
     """How much of a note lies in the octaves from 1, 2, 4 and 8 kHz (dB of the whole)."""
     f, P = sg.welch(x.mean(1), SR, nperseg=8192)
@@ -210,8 +223,8 @@ def tilt(x):
 
 
 @functools.lru_cache(None)
-def raw_tilt(path):
-    x = raw(path)
+def raw_tilt(path, width):
+    x = raw(path, width)
     return tilt(x[int(0.5 * SR):max(SR, len(x) - SR)].astype(np.float64))
 
 
@@ -236,14 +249,13 @@ def sample(name, path):
     """The sample, with its upper tone pulled towards the middle of its neighbours so that no note of a tune stands out."""
     b = bank(name)
     me = next(s for s in b if s["path"] == path)
-    s = Sample(path, me["pitch"], me["kind"])
+    s = Sample(path, me["pitch"], me["kind"], WIDTH[name])
     if MATCH[name]:
-        near = [raw_tilt(o["path"]) for o in b if o["layer"] == me["layer"] and abs(o["pitch"] - me["pitch"]) <= 7]
-        want = np.median(np.array(near), 0) - raw_tilt(path)
+        near = [raw_tilt(o["path"], WIDTH[name]) for o in b if o["layer"] == me["layer"] and abs(o["pitch"] - me["pitch"]) <= 7]
+        want = np.median(np.array(near), 0) - raw_tilt(path, WIDTH[name])
         g = np.clip(want * MATCH[name], -6, 6)
         y = fir_gain(s.x, [20, 900, 1400, 2800, 5600, 11000, 20000], [0, 0, *g, g[-1]])
-        k = kweight(y[s.a + int(0.1 * SR):s.z].astype(np.float64))
-        s.x = (y / (np.sqrt((k ** 2).mean()) + 1e-12) * 0.1).astype(np.float32)
+        s.x = (y / loudness_of(y, s.a, s.z, s.kind) * 0.1).astype(np.float32)
     return s
 
 
@@ -444,7 +456,7 @@ def font(bnk, prog, notes, cc=()):
 # ---------------------------------------------------------------------------------------------------- the room
 @functools.lru_cache(None)
 def room(seed=21, size=1.0):
-    """A small stone church with wooden pews: early reflections, then a tail that loses its top first. Energy 1."""
+    """A small stone church with wooden pews: early reflections, then a tail that loses its top first."""
     rng = np.random.default_rng(seed)
     bands = [(0, 180, 2.5), (180, 360, 2.5), (360, 720, 2.35), (720, 1440, 2.1), (1440, 2880, 1.75), (2880, 5760, 1.25), (5760, 20000, 0.75)]
     n = int(3.4 * size * SR)
@@ -452,7 +464,9 @@ def room(seed=21, size=1.0):
     f = np.fft.rfftfreq(n, 1 / SR)
     late = np.zeros((n, 2))
     for lo, hi, rt in bands:
-        w = rng.standard_normal((n, 2))
+        w = rng.standard_normal((n, 3))                                   # the two ears share the low notes of the tail
+        c2 = {0: 0.95, 180: 0.8, 360: 0.5, 720: 0.3, 1440: 0.2, 2880: 0.15, 5760: 0.15}[lo]
+        w = w[:, :2] * np.sqrt(1 - c2) + w[:, 2:] * np.sqrt(c2)
         W = np.fft.rfft(w, axis=0)
         c = np.sqrt(max(lo, 40) * hi)
         mask = np.exp(-0.5 * (np.log2(np.maximum(f, 1) / c) / 0.55) ** 2) if lo else 1 / (1 + (f / hi) ** 6)
@@ -460,10 +474,6 @@ def room(seed=21, size=1.0):
         y /= np.sqrt((y ** 2).mean())
         late += y * (10 ** (-3 * t / (rt * size)))[:, None] * {0: 0.55, 180: 0.8, 360: 1.0, 720: 1.0, 1440: 0.8, 2880: 0.5, 5760: 0.22}[lo]
     late *= (ease((t - 0.012) / 0.05))[:, None]
-    side = (late[:, 0] - late[:, 1]) / 2                                   # low notes stay in the middle
-    lows = sg.sosfilt(sg.butter(2, 220, fs=SR, output="sos"), side)
-    late[:, 0] -= lows
-    late[:, 1] += lows
     late /= np.sqrt((late ** 2).sum() / 2)
     early = np.zeros((n, 2))
     for k in range(22):
@@ -474,7 +484,17 @@ def room(seed=21, size=1.0):
     early = sg.sosfilt(sg.butter(1, 5200, fs=SR, output="sos"), early, axis=0)
     early /= np.sqrt((early ** 2).sum() / 2)
     ir = 0.5 * early + 0.87 * late
-    return (ir / np.sqrt((ir ** 2).sum() / 2)).astype(np.float32)
+    u = np.log2(np.maximum(f, 20) / 20)                                    # no note of the scale may ring louder than its neighbours:
+    grid = np.arange(0, 10, 1 / 120)                                       # the energy is evened out to a twelfth of an octave, twice
+    for _ in range(3):
+        H = np.fft.rfft(ir, axis=0)
+        e = np.interp(grid, u[1:], ndi.gaussian_filter1d((np.abs(H[1:]) ** 2).sum(1), 3))
+        e = np.log(ndi.gaussian_filter1d(e, 4, mode="nearest") + 1e-12)
+        want = ndi.gaussian_filter1d(e, 80, mode="nearest")
+        ir = np.fft.irfft(H * np.exp(0.5 * np.interp(u, grid, np.clip(want - e, -2.3, 2.3)))[:, None], n, axis=0)
+        ir *= ease((3.35 * size - t) / 0.2)[:, None]
+    H = np.abs(np.fft.rfft(ir, axis=0)) ** 2                               # a held note in the middle comes back as loud as it went in
+    return (ir / np.sqrt(H[(f > 150) & (f < 2000)].mean())).astype(np.float32)
 
 
 def reverb(x, ir):
@@ -489,7 +509,7 @@ class Bus:
         self.dry = np.zeros((self.n, 2), np.float32)
         self.wet = np.zeros((self.n, 2), np.float32)
 
-    def add(self, part, gain=0.0, pan=0.0, wet=0.35, lo=None, hi=None, width=0.6, at=None):
+    def add(self, part, gain=0.0, pan=0.0, wet=0.35, lo=None, hi=None, width=1.0):
         t0, x = part
         x = x.astype(np.float32)
         if lo:

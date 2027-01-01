@@ -191,7 +191,7 @@ If the film uses one line, use the first. **Give no share killed by strangers:**
 | Police found her by her car, or were looking for the car | No source says so. The owner's call brought them | [Judge, 30–31](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf) | Court document |
 | "Convicted on 4 December", or "the jury found him guilty" | He pleaded guilty on 6 October and was sentenced on 4 December. Even the CPS text says "verdict" | [Judge, 1](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf), [CPS](https://www.cps.gov.uk/west-midlands/news/cps-statement-benjamin-william-days-guilty-plea-murder-maria-saceanu) | Court document |
 | "2.20pm" or "Saturday 21 December" | A misprint for 2.20am; the 21st was a Sunday | [ITV](https://uk.news.yahoo.com/forensic-science-student-jailed-dexter-121908505.html), [Birmingham Live](https://uk.news.yahoo.com/midlands-student-no-criminal-record-053200918.html) | Two or more outlets for 2.20am |
-| Maria was expecting a child | The cousin who missed the call was. Machine-made summaries blur it | [Click †](https://click.ro/actualitate/national/ultimul-telefon-al-mariei-saceanu-romanca-ucisa-2563553.html) | Two or more outlets (one interview) |
+| Anything about a pregnancy | No source says it of Maria. Machine-made summaries mix her up with somebody else | The Romanian press, read through searches | Two or more outlets (one interview) |
 | "Maria's brother", or "her mother told the court" | She is reported to be an only child, and her mother died in 2023 | [BoomAround †](https://boomaround.com/2026/10/12/benjamin-day-guilty-plea-dexter-kill-room-murder-maria-saceanu/) | Two or more outlets (one interview) |
 | The star of the programme called this murder "horrifying" | He said it in 2012, about a case in Canada | [People](https://uk.news.yahoo.com/dexter-obsessed-man-stabbed-woman-181612542.html) | One outlet |
 | He ran a football account online | Not verified by anyone | [IBTimes UK †](https://www.ibtimes.co.uk/unverified-claims-link-benjamin-day-football-account-1840125) | One outlet, which says so itself |
@@ -235,3 +235,60 @@ the sister of Maria's partner and her statement was read to the court (the BBC r
 missed a call at about 8pm that night; Maria was an only child from Alexandria whose mother died in 2023. The figure of
 180 people murdered from 1990 to 2016, 110 of them while working, is confirmed from the paper's own abstract. Not
 confirmed a second time: that she was packing to travel. The film says what the judge says: she went home every year.
+(Later the same day it was confirmed: section 15.)
+
+## 15. Read on the page later, 1 January 2027, by the lead
+
+The author opened the Irish Times to this session, and its report (from the Guardian) was read whole. The † falls away from
+these five:
+
+| Fact | Exact words on the page |
+| --- | --- |
+| Ina Suci's statement was **read out in court**, so no one has a recording of her saying it there | "In a statement read out in court, the victim's sister-in-law, Ina Suci, said" |
+| Her family called her Emi (another outlet spells it Emy, and says friends did; it sounds the same) | "who her family knew as Emi" |
+| "real person who was loved", "unimaginable pain" | both printed in quotation marks |
+| **She was going home.** | "At the time of her murder, Saceanu was getting ready to return to Romania to visit her father for Christmas." Another outlet (IBTimes UK, search) gives it as part of the family's statement. So: two outlets, and it may be said as what her family told the court |
+| His barrister on his parents | "utterly bereft and at a loss when seeking to explain and understand the nature of his offending". Leave his family out unless fairness needs it |
+
+**Her words are not printed the same everywhere.** CBS and the Guardian agree on "came to the UK to have a better life. She was
+a survivor.": safe to quote. They differ on the next sentence (CBS: "She came to try to have all the things she never had when she
+was growing up. He took that away from her." Guardian: "She wanted to have all the things she didn't have when she was growing up.
+All that was taken away from her."): **tell it in our own words** and do not put it in quotation marks, in the voice or on a page.
+
+**How the two women were together** † (one outlet, AOL; the same sentence came back in separate searches): "She said she was known
+as Emy to her friends adding that the pair were like sisters. They would talk about holidays and share recipes over coffee and a
+cigarette." It is the only picture of an ordinary day in her life that anyone has printed.
+
+**How he chose** (Guardian): he looked through the site "filtering availability by postcode". He did not choose her. He chose an area.
+
+The detective's "Is it funny?" and the criminologist's "red herring" did not come back in new searches: take the first from the
+clip itself when it arrives, and do not build anything on the second.
+
+## 16. Twenty headlines, counted on 1 January 2027
+
+Every news report about the case that this session could open and read whole, each headline once (one of them runs on two
+pages). Counted by script, not by eye: **twenty headlines; 17 have the name of the TV show in them, 1 has Maria's name, 2 have
+neither.** Count again if reports are added before release.
+
+| Headline | Name in it | Where |
+| --- | --- | --- |
+| Benjamin Day jailed for murder of Maria Saceanu | **Maria** | [page](https://uk.news.yahoo.com/benjamin-day-jailed-murder-maria-145512053.html) |
+| Chilling footage shows moment Dexter-obsessed killer arrested by cops | the show | [page](https://uk.news.yahoo.com/chilling-footage-shows-moment-dexter-093653254.html) |
+| Chilling moment Benjamin Day smirks when asked about the TV show Dexter | the show | [page](https://uk.news.yahoo.com/chilling-moment-benjamin-day-smirks-150737794.html) |
+| Copycat Dexter killer jailed for life after luring innocent victim to her death | the show | [page](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html) |
+| “Dexter”-Obsessed Man Stabbed Woman 78 Times in ‘Kill Room’ Airbnb — Footage Shows What He Said on Arrest | the show | [page](https://uk.news.yahoo.com/dexter-obsessed-man-stabbed-woman-181612542.html) |
+| Forensic science student jailed for Dexter-inspired murder | the show | [page](https://uk.news.yahoo.com/forensic-science-student-jailed-dexter-121908505.html) |
+| Forensics student admits 'Dexter-style' murder in 'kill room' | the show | [page](https://uk.news.yahoo.com/forensic-student-admits-dexter-style-061600078.html) |
+| Forensics student stabbed sex worker 78 times in Dexter-style ‘kill room’ | the show | [page](https://uk.news.yahoo.com/forensics-student-admits-murder-sex-144531801.html) |
+| The real killers drawn to TV show Dexter - as copycat starts life sentence | the show | [page](https://uk.news.yahoo.com/real-killers-drawn-tv-show-145633773.html) |
+| Watch Dexter-obsessed killer smirk to police after horror Airbnb murder | the show | [page](https://uk.news.yahoo.com/watch-dexter-obsessed-killer-smirk-150756251.html) |
+| Killer obsessed with Dexter ‘showed no remorse and smirked in police interview’ | the show | [page](https://uk.news.yahoo.com/killer-obsessed-dexter-showed-no-122831248.html) |
+| Dexter copycat killer smirked and stifled laughter during police interview | the show | [page](https://uk.news.yahoo.com/dexter-copycat-killer-smirked-stifled-171630546.html) |
+| Dexter-obsessed forensics student jailed for 25 years for murdering woman in ‘kill room’ | the show | [page](https://uk.news.yahoo.com/dexter-obsessed-forensics-student-jailed-123141684.html) |
+| Killer obsessed with Dexter smiles during police interview | the show | [page](https://uk.news.yahoo.com/killer-obsessed-dexter-smiles-during-162644596.html) |
+| Student obsessed with TV show Dexter jailed for murder of woman | the show | [page](https://www.irishtimes.com/world/uk/2026/12/05/student-obsessed-with-tv-show-dexter-jailed-for-murder-of-woman/) |
+| Forensics student jailed for life for killing woman in murder plot inspired by TV series "Dexter" | the show | [page](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) |
+| Moment Dexter-obsessed killer calmly lies to police after Airbnb murder | the show | [page](https://discover.swns.com/2026/10/moment-dexter-obsessed-killer-calmly-lies-to-police-after-airbnb-murder/) |
+| Forensics student jailed for murder inspired by TV serial killer Dexter | the show | NBC News |
+| How Midlands student with no criminal record turned a TV serial killer into reality | neither | [page](https://uk.news.yahoo.com/midlands-student-no-criminal-record-053200918.html) |
+| Man charged with woman's murder in Oldbury as police remain at scene 72 hours on | neither | [page](https://uk.news.yahoo.com/man-charged-womans-murder-oldbury-123245926.html) |

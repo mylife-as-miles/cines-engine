@@ -114,8 +114,7 @@ def trolley(name, loc, rz=0.0, made=True, rails=(True, False), iv=True):
     tube("push bar", [(-0.30, 0.985, 0.672), (-0.30, 1.045, 0.690), (-0.30, 1.065, 0.965), (0.30, 1.065, 0.965), (0.30, 1.045, 0.690), (0.30, 0.985, 0.672)], 0.0145, M["stainless"], bend=0.05, parent=p, seg=14)
     for sx in (-1, 1):
         tube("grip", [(sx * 0.10, 1.065, 0.965), (sx * 0.235, 1.065, 0.965)], 0.019, M["dark plastic"], parent=p, seg=18)
-    tube("foot bar", [(-0.30, -0.985, 0.672), (-0.30, -1.035, 0.676), (0.30, -1.035, 0.676), (0.30, -0.985, 0.672)], 0.0145, M["stainless"], bend=0.045, parent=p, seg=14)
-    span("foot board", (-0.285, 0.285), (-1.016, -1.004), (0.690, 0.842), M["trolley grey"], 0.006, 3, p)
+    tube("end bar", [(-0.30, -0.985, 0.672), (-0.30, -1.035, 0.676), (0.30, -1.035, 0.676), (0.30, -0.985, 0.672)], 0.0145, M["stainless"], bend=0.045, parent=p, seg=14)
     for sx in (-1, 1):
         for sy in (-1, 1):
             lathe("buffer", [(0, -0.020), (0.040, -0.019), (0.046, -0.012), (0.046, 0.012), (0.040, 0.019), (0, 0.020)], M["dark plastic"], 32, parent=p, loc=(sx * 0.345, sy * 1.005, 0.672))
@@ -171,27 +170,40 @@ def chair(name, loc, rz, tint="chair blue"):
     key = [(-0.235, 0.398), (-0.228, 0.425), (-0.205, 0.442), (-0.150, 0.447), (-0.050, 0.438), (0.050, 0.428), (0.120, 0.430), (0.168, 0.452), (0.196, 0.500), (0.212, 0.560), (0.232, 0.650), (0.258, 0.745), (0.276, 0.795), (0.292, 0.812), (0.304, 0.806)]
     P = np.array(key)
     d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P, axis=0).T))])
-    t = np.linspace(0, d[-1], 64)
-    from numpy import interp
-    yc, zc = interp(t, d, P[:, 0]), interp(t, d, P[:, 1])
+    n = 78
+    e = np.linspace(0, 1, n)
+    t = d[-1] * (e + 0.055 * np.sin(2 * np.pi * e) * -1.0)                          # rows closer together at the front edge and the top
+    yc, zc = np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 1])
     for _ in range(3):
         yc[1:-1], zc[1:-1] = (yc[:-2] + 2 * yc[1:-1] + yc[2:]) / 4, (zc[:-2] + 2 * zc[1:-1] + zc[2:]) / 4
     T = np.stack([np.gradient(yc), np.gradient(zc)], 1)
     T /= np.linalg.norm(T, axis=1, keepdims=True)
     nrm = np.stack([-T[:, 1], T[:, 0]], 1)                                          # away from the sitter's side: up from the seat
     f = t / t[-1]
-    half = np.interp(f, [0, 0.06, 0.20, 0.45, 0.55, 0.75, 0.93, 1.0], [0.188, 0.206, 0.216, 0.214, 0.212, 0.218, 0.206, 0.186])
-    curl = np.interp(f, [0, 0.10, 0.30, 0.48, 0.62, 0.85, 1.0], [0.000, 0.010, 0.026, 0.044, 0.050, 0.034, 0.014])
-    u = np.linspace(-1, 1, 41)
-    G = np.zeros((64, 41, 3))
-    for i in range(64):
-        x = half[i] * np.sign(u) * (1 - (1 - np.abs(u)) ** 1.05)
+    half = np.interp(f, [0, 0.20, 0.45, 0.55, 0.75, 1.0], [0.212, 0.220, 0.214, 0.212, 0.220, 0.212])
+    for edge_, r in ((t, 0.060), (t[-1] - t, 0.075)):                               # the corners are rounded off generously
+        q = np.clip(r - edge_, 0, r)
+        half = half - (r - np.sqrt(np.maximum(r * r - q * q, 0)))
+    curl = np.interp(f, [0, 0.10, 0.30, 0.48, 0.62, 0.85, 1.0], [0.000, 0.010, 0.026, 0.044, 0.050, 0.036, 0.018])
+    nu = 45
+    u = np.linspace(-1, 1, nu)
+    G = np.zeros((n, nu, 3))
+    for i in range(n):
         lift = curl[i] * np.abs(u) ** 3.2 - 0.008 * np.exp(-((np.abs(u) - 0.45) / 0.26) ** 2) * (f[i] < 0.5)
-        G[i, :, 0] = x
+        G[i, :, 0] = half[i] * u
         G[i, :, 1] = yc[i] + nrm[i, 0] * lift
         G[i, :, 2] = zc[i] + nrm[i, 1] * lift
-    sh = grid("shell", G, M[tint], thick=0.0046, parent=p, offset=-1.0, sub=1)
-    sh.modifiers["thick"].use_rim = True
+    Q = quads(n, nu)
+    mid = G.reshape(-1, 3)[Q].mean(1)
+    row = Q[:, 0] // nu
+    top_d = (t[-1] - t)[row]
+    Q = Q[~((np.abs(mid[:, 0]) < 0.056) & (top_d > 0.050) & (top_d < 0.084))]       # the slot a hand lifts it by
+    uu, vv = np.meshgrid(u, f)
+    sh = mesh("shell", G.reshape(-1, 3), Q, M[tint], smooth=179, uv=np.stack([uu, vv], -1).reshape(-1, 2), parent=p)
+    md = sh.modifiers.new("sub", "SUBSURF")
+    md.levels = md.render_levels = 1
+    md = sh.modifiers.new("thick", "SOLIDIFY")
+    md.thickness, md.offset, md.use_rim = 0.0046, -1.0, True
     for sx in (-1, 1):
         x = sx * 0.185
         tube("leg", [(sx * 0.232, -0.205, 0.0), (x, -0.160, 0.418), (x * 0.94, 0.125, 0.408), (sx * 0.228, 0.235, 0.0)], 0.0110, M["chair steel"], bend=0.055, parent=p, seg=16, n=9)
@@ -307,6 +319,77 @@ def drip_stand(loc, rz=0.0, top=1.95, bag=False):
     return p
 
 
+EXAM = dict(loc=(-2.30, 4.78), head=(-2.24, 4.74, 1.16), aim=(-2.02, 3.22, 1.10), power=30.0)   # the lamp pushed aside behind the curtain
+SHADE = dict(loc=(-2.27, 3.74, 0.46), faces=(1.0, 0.0), room=(0.80, 0.55, 1.60))                 # hips of a seated shape: its shadow falls on the cloth
+
+
+def exam_lamp(at=EXAM):
+    """An examination lamp on castors, pushed out of the way and left on: it lights the inner side of the curtain, and would throw
+    the shadow of anybody between on the cloth. The curtain hides it from `wide` and `bay`."""
+    from hospital_bay_layers import group
+    from hospital_bay_kit import light
+    from mathutils import Vector
+    x, y = at["loc"]
+    p = drip_stand((x, y, 0), 40, top=0.98)
+    for o in [o for o in p.children if o.name.startswith("stand hook")]:
+        bpy.data.objects.remove(o)
+    h, a = Vector(at["head"]), Vector(at["aim"])
+    d = (a - h).normalized()
+    tube("lamp neck", [(x, y, 0.96), (x - 0.01, y + 0.03, 1.10), (x + 0.005, y + 0.10, 1.24), tuple(h - d * 0.14 + Vector((0, 0, 0.05))), tuple(h - d * 0.045)], 0.0085, M["dark plastic"], bend=0.06, seg=12)
+    c = holder("exam head", tuple(h))
+    c.rotation_mode = "QUATERNION"
+    c.rotation_quaternion = d.to_track_quat("Z", "Y")
+    lathe("exam shell", [(0, -0.052), (0.020, -0.050), (0.040, -0.040), (0.062, -0.018), (0.068, 0.004), (0.066, 0.010), (0.060, 0.008), (0.058, -0.004), (0, -0.006)], M["white enamel"], 56, parent=c, smooth=40)
+    lathe("exam lens", [(0, 0.000), (0.056, -0.001), (0.058, -0.004)], M["exam glow"], 48, parent=c, smooth=60)
+    li = light("exam light", "AREA", tuple(h + d * 0.012), at["power"], (0.80, 1.00, 0.88), (0.105, 0.105), aim=tuple(a), spread=150)
+    li.data.shape = "DISK"
+    group("exam", li, *[o for o in c.children if o.name.startswith("exam lens")])
+
+
+def sitter(at=SHADE):
+    """A stand-in for whoever will sit behind the curtain: a clothed shape on a chair, bent forward, elbows on the knees, a hood down on
+    its back. Only its shadow exists: no lens and no mirror sees it. Hidden unless a camera asks (shade="sit")."""
+    from hospital_bay_kit import loft as lo
+    p = holder("sitter", at["loc"], math.degrees(math.atan2(at["faces"][1], at["faces"][0])))
+    made = []
+
+    def body(name, path, rad, n=20, flat=1.0):
+        rings = []
+        for i, (q, r) in enumerate(zip(path, rad)):
+            a, b = path[max(i - 1, 0)], path[min(i + 1, len(path) - 1)]
+            t = np.array(b, float) - np.array(a, float)
+            t /= np.linalg.norm(t)
+            s_ = np.array([0.0, 1.0, 0.0])
+            s_ = s_ - t * s_.dot(t)
+            s_ /= np.linalg.norm(s_)
+            u_ = np.cross(s_, t)
+            rings.append([tuple(np.array(q, float) + s_ * (r * flat * math.cos(w)) + u_ * (r * math.sin(w))) for w in np.linspace(0, 2 * math.pi, n, endpoint=False)])
+        made.append(lo(name, rings, M["dark plastic"], parent=p, smooth=179))
+    body("coat", [(-0.10, 0, -0.06), (-0.10, 0, 0.06), (-0.04, 0, 0.22), (0.05, 0, 0.37), (0.15, 0, 0.49), (0.21, 0, 0.545), (0.235, 0, 0.56)], [0.125, 0.165, 0.158, 0.160, 0.140, 0.095, 0.05], flat=1.28)
+    body("hood", [(0.06, 0, 0.50), (0.12, 0, 0.58), (0.19, 0, 0.60)], [0.045, 0.072, 0.05], flat=1.5)
+    body("head", [(0.205, 0, 0.545), (0.235, 0, 0.60), (0.262, 0, 0.655), (0.285, 0, 0.705), (0.292, 0, 0.745), (0.290, 0, 0.768)], [0.056, 0.064, 0.094, 0.103, 0.082, 0.030], flat=0.82)
+    body("hair", [(0.235, 0, 0.645), (0.252, 0, 0.705), (0.275, 0, 0.762), (0.285, 0, 0.785)], [0.070, 0.104, 0.082, 0.025], flat=0.9)
+    for sy in (-1, 1):
+        y_ = sy * 0.105
+        body("leg", [(-0.08, y_, 0.02), (0.18, y_ * 1.1, 0.06), (0.40, y_ * 1.3, 0.055), (0.455, y_ * 1.3, 0.00), (0.43, y_ * 1.3, -0.16), (0.40, y_ * 1.3, -0.40)], [0.105, 0.092, 0.078, 0.072, 0.066, 0.060])
+        body("shoe", [(0.34, y_ * 1.3, -0.425), (0.42, y_ * 1.3, -0.415), (0.56, y_ * 1.35, -0.435)], [0.030, 0.048, 0.026])
+        body("arm", [(0.13, sy * 0.20, 0.44), (0.19, sy * 0.23, 0.30), (0.30, sy * 0.19, 0.165), (0.40, sy * 0.10, 0.20), (0.475, sy * 0.03, 0.225)], [0.070, 0.064, 0.058, 0.046, 0.034])
+    seat = at["loc"]
+    made.append(rbox("shade seat", (0.42, 0.42, 0.03), (-0.02, 0, -0.085), M["dark plastic"], 0.01, 2, parent=p))
+    made.append(rbox("shade back", (0.03, 0.40, 0.34), (-0.235, 0, 0.16), M["dark plastic"], 0.01, 2, rot=(0, math.radians(-8), 0), parent=p))
+    del seat
+    for o in made:
+        o.visible_camera = o.visible_glossy = o.visible_diffuse = False
+        o.hide_render = True
+    return made
+
+
+def shade(on):
+    """Put the stand-in behind the curtain, or take it away."""
+    for o in bpy.data.objects["sitter"].children:
+        o.hide_render = not on
+
+
 def monitor(loc, rz=0.0):
     """A patient monitor on a wall arm, switched off. Faces -y."""
     p = holder("monitor", loc, rz)
@@ -385,6 +468,12 @@ def extra_mats():
     mats.metal("chair steel", (0.42, 0.44, 0.44), 0.30, dull=0.28)
     mats.plastic("glove", (0.16, 0.30, 0.52), 0.55, 0.2, through=0.2, dirt=0.0)
     mats.plastic("bin bag", (0.55, 0.50, 0.035), 0.30, 0.15, 60.0, dirt=0.05)
+    g = Mat("exam glow")
+    e = g.n("ShaderNodeEmission")
+    g.put(e.inputs["Color"], (0.80, 1.00, 0.88))
+    g.put(e.inputs["Strength"], 12.0)
+    g.surface(e.outputs[0])
+    g.m.cycles.emission_sampling = "NONE"
     m = Mat("standby", (0.0, 0.0, 0.0), 0.4)
     m.set(emit=(1.0, 0.10, 0.02), emit_k=0.9)
     m.m.cycles.emission_sampling = "NONE"
@@ -406,4 +495,6 @@ def build():
     kidney((-2.34, 5.52, 0.800), 62)
     stool((-0.02, 5.10, 0), 20)
     drip_stand((0.66, 6.10, 0), 15)
+    exam_lamp()
+    sitter()
     # a lamp somebody left on standby is the only red thing here: the monitor's; it belongs to the cool group by default

@@ -325,6 +325,17 @@ def bark():
     return finish(T, c, 0.9, frost(T, 0.62, lie=(0.1, 0.75), big=1.4), T.bumped(n, 0.010), 0.0)
 
 
+@keep("twig")
+def twig():
+    """Twigs, drawn as hair: dark, furred with frost on their upper side."""
+    T = Mat("twig")
+    tone = T.attr("tone")
+    c = T.stops(tone, (0.0, lin("#241C1A")), (0.5, lin("#40322B")), (1.0, lin("#5A4A3F")))
+    m = (T.up().ramp(-0.25, 0.75) * 0.95 + (T.noise(T.pos(), 3.0, 3, 0.6) - 0.5) * 0.9).clamp()
+    T.set(color=T.mix(m * 0.82, c, FROST), rough=0.75, spec=0.3)
+    return T.m
+
+
 @keep("plastic")
 def plastic(hexa="#20352A", rough=0.48, amount=0.66):
     """Moulded plastic: scuffs, sun-bleach, muck in the grain. Wheelie bins, lids, flowerpots."""

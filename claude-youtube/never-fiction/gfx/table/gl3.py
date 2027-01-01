@@ -34,18 +34,18 @@ uniform vec3 eye; uniform float seed;
 uniform int kind; uniform sampler2D tex, tex2, tooth; uniform int hasalpha; uniform vec3 base; uniform float rough, metal, spec, glow; uniform vec2 size;
 // lamp
 uniform vec3 Lp, Ld, Lc; uniform vec2 Lk; uniform float Lr; uniform mat4 Ls; uniform sampler2DShadow Lm;
-// window: S0 middle of the source, Sj this moment's point of it, c a point of the frame, d its normal, A corner on the table, I inverse of its sides
-uniform vec3 S0, Sj, Fc, Fd, Gc; uniform vec2 A; uniform mat2 I; uniform vec4 G; uniform mat4 Gs; uniform sampler2DShadow Gm; uniform float Gon, Gsoft;
-// television: Tj this moment's point, its colour, the screen's own frame
+// two shaped lights (a window, a door ajar): S0 middle of the source, Sj this moment's point of it, Fc a point of the frame, Fd its normal, A corner on the table, I inverse of its sides
+uniform vec3 S0[2], Sj[2], Fc[2], Fd[2], Gc[2]; uniform vec2 A[2]; uniform mat2 I[2]; uniform vec4 G[2]; uniform mat4 Gs[2]; uniform sampler2DShadow Gm[2]; uniform float Gsoft[2];
+// a lit screen on the table: Tj this moment's point, its colour, the screen's own frame
 uniform vec3 Tj, Tc, T0, Tu, Tv, Tn; uniform vec3 Tm[8]; uniform vec2 Tk; uniform mat4 Ts; uniform sampler2DShadow Tsm;
 // room
 uniform vec3 Dd, Dc; uniform mat4 Ds; uniform sampler2DShadow Dm;
 const float PI=3.14159265;
 float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 float shadow(sampler2DShadow m, mat4 S, float bias){ vec4 q=S*vec4(P,1.); vec3 c=q.xyz/q.w*.5+.5; if(any(lessThan(c.xy,vec2(.002)))||any(greaterThan(c.xy,vec2(.998)))) return 1.; return texture(m,vec3(c.xy,c.z-bias)); }
-float pane(vec3 from, vec3 dir){                                      // is the way from a place in a direction free through the window?
-  float k=dot(Fc-from,Fd)/dot(dir,Fd); if(k<0.) return 0.; vec3 c=from+dir*k; vec3 q=S0+(c-S0)*(-S0.z/(c.z-S0.z)); vec2 u=I*(q.xy-A); vec2 e=G.zw*.16;
-  vec2 i=smoothstep(-e,e,u)*(1.-smoothstep(1.-e,1.+e,u)); float g=i.x*i.y; vec2 f=abs(fract(u*G.xy+.5)-.5)/G.xy; vec2 m=vec2(u.x*G.x<.5||u.x*G.x>G.x-.5?1.:smoothstep(G.z-e.x,G.z+e.x,f.x), u.y*G.y<.5||u.y*G.y>G.y-.5?1.:smoothstep(G.w-e.y,G.w+e.y,f.y)); return g*m.x*m.y; }
+float pane(int w, vec3 from, vec3 dir){                               // is the way from a place in a direction free through the opening?
+  float k=dot(Fc[w]-from,Fd[w])/dot(dir,Fd[w]); if(k<0.) return 0.; vec3 c=from+dir*k; vec3 q=S0[w]+(c-S0[w])*(-S0[w].z/(c.z-S0[w].z)); vec2 u=I[w]*(q.xy-A[w]); vec4 g=G[w]; vec2 e=max(g.zw*.16,vec2(.004));
+  vec2 i=smoothstep(-e,e,u)*(1.-smoothstep(1.-e,1.+e,u)); if(g.z<=0.) return i.x*i.y; vec2 f=abs(fract(u*g.xy+.5)-.5)/g.xy; vec2 m=vec2(u.x*g.x<.5||u.x*g.x>g.x-.5?1.:smoothstep(g.z-e.x,g.z+e.x,f.x), u.y*g.y<.5||u.y*g.y>g.y-.5?1.:smoothstep(g.w-e.y,g.w+e.y,f.y)); return i.x*i.y*m.x*m.y; }
 float ggx(vec3 n, vec3 v, vec3 l, float a, float f0){ vec3 h=normalize(v+l); float nh=max(dot(n,h),0.), nv=max(dot(n,v),1e-3), nl=max(dot(n,l),0.), a2=a*a; float d=nh*nh*(a2-1.)+1.; float D=a2/(PI*d*d);
   float k=a*.5; float V=1./((nv*(1.-k)+k)*(nl*(1.-k)+k)*4.); float fr=f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.); return D*V*fr*nl; }
 vec3 env(vec3 r){                                                     // what a mirror would see from here
@@ -63,11 +63,11 @@ void main(){
   else if(kind==3){ vec2 b=texture(tooth,UV*size+P.xz*40.).rg-.5; R=clamp(R+b.x*.10,.05,1.); }
   float a=max(R*R,.0025); vec3 c=vec3(0.), sp=vec3(0.);
   vec3 l=Lp-P; float d=length(l); l/=d; float nl=dot(n,l); float v=smoothstep(Lk.x,Lk.y,dot(-l,Ld)); if(nl>0.&&v>0.&&dot(N,l)*sign(dot(N,V))>0.){ v*=shadow(Lm,Ls,.00016/d)/(d*d); c+=Lc*nl*v; sp+=Lc*ggx(n,V,l,clamp(a+Lr*.5/d,0.,1.),F0)*v*PI; }
-  if(Gon>0.){ l=normalize(Sj-P); nl=dot(n,l); if(nl>0.){ v=pane(P,Sj-P); if(v>0.){ v*=shadow(Gm,Gs,.00045); c+=Gc*nl*v; sp+=Gc*ggx(n,V,l,clamp(a+Gsoft,0.,1.),F0)*v*PI; } } }
+  for(int w=0;w<2;w++) if(Gc[w].b+Gc[w].r>0.){ l=normalize(Sj[w]-P); nl=dot(n,l); if(nl>0.){ v=pane(w,P,Sj[w]-P); if(v>0.){ v*=w==0?shadow(Gm[0],Gs[0],.00045):shadow(Gm[1],Gs[1],.00045); c+=Gc[w]*nl*v; sp+=Gc[w]*ggx(n,V,l,clamp(a+Gsoft[w],0.,1.),F0)*v*PI; } } }
   l=Tj-P; d=length(l); l/=d; nl=dot(n,l); v=max(dot(-l,Tn),0.); v=v*smoothstep(Tk.x,Tk.y,v); if(nl>0.&&v>0.){ v*=shadow(Tsm,Ts,.0009)/(d*d); c+=Tc*nl*v; sp+=Tc*ggx(n,V,l,clamp(a+.06/d*.3,0.,1.),F0)*v*PI; }
   nl=dot(n,Dd); if(nl>0.) c+=Dc*nl*2.*shadow(Dm,Ds,.0016);
   vec3 r=reflect(-V,n); float nv=max(dot(n,V),0.), fr=F0+(1.-F0)*pow(1.-nv,5.);
-  if(kind==4){ vec3 e=env(r); float k=min(1.,(.04+.96*pow(1.-nv,5.))*1.7); if(k<fract(ign(gl_FragCoord.xy+17.)+seed*1.7)) discard; o=vec4(e,1.); return; }   // glass: now and then the mirror, else what lies behind
+  if(kind==4){ vec3 e=env(r); float k=min(1.,(.04+.96*pow(1.-nv,5.))*1.7); o=vec4(e*k,k); return; }   // glass: the mirror over what lies behind
   vec3 dif=al*c*(1.-mt)/PI, s=sp/PI*mix(vec3(1.),al/max(F0,.02),mt);
   s+=env(r)*mix(vec3(fr),al*mix(1.,1.3,fr),mt)*(1.-smoothstep(.25,.75,R))*(mt>.5?1.:1.);
   o=vec4(dif+s+em,1.); }"""
@@ -101,11 +101,11 @@ def ortho(s, n, f): return np.array([[1 / s, 0, 0, 0], [0, 1 / s, 0, 0], [0, 0, 
 
 
 class Window:
-    """The same window as evidence_table.window: a patch drawn on the table (mm) and the direction its light comes from."""
+    """The same as evidence_table.window: a patch drawn on the table (mm) and the direction its light comes from. power() in the stage's watts."""
     def __init__(s, at, along, up, cols, rows, azim, elev, bar=3.4, dist=.45, far=2.4, src=.022):
         a, e = math.radians(azim), math.radians(elev); s.d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)]); s.A, U, V = (np.array(q, float) * MM for q in (at, along, up)); s.mid = np.append(s.A + U / 2 + V / 2, 0.0)
         s.S, s.c, s.src = s.mid + s.d * far, s.mid + s.d * dist, src; s.I = np.linalg.inv(np.stack([U, V], 1)); s.G = (cols, rows, bar * MM / np.linalg.norm(U) / 2, bar * MM / np.linalg.norm(V) / 2)
-        q = -s.d; s.r, s.u = side(q); s.size = max(np.linalg.norm(U), np.linalg.norm(V)) * .75 + .04
+        q = -s.d; s.r, s.u = side(q); s.size = max(np.linalg.norm(U), np.linalg.norm(V)) * .75 + .04; h = math.radians(12); s.k = math.tan(h) / (math.tan(h) - h) / (math.pi * far * far)
 
 
 class Table:
@@ -113,7 +113,7 @@ class Table:
         os.environ.setdefault("LP_NUM_THREADS", os.environ.get("OMP_NUM_THREADS", "2")); s.c = c = moderngl.create_standalone_context(backend="egl"); s.w, s.h = w, h
         s.pm, s.ps = c.program(vertex_shader=VERT, fragment_shader=FRAG), c.program(vertex_shader=VERT, fragment_shader=SHADE)
         t = c.texture((w, h), 4, dtype="f4"); s.sum = c.framebuffer([t], c.depth_renderbuffer((w, h))); s.maps = {}
-        for k in ("L", "G", "T", "D"): d = c.depth_texture((SH, SH)); d.compare_func = "<="; d.filter = (moderngl.LINEAR, moderngl.LINEAR); d.repeat_x = d.repeat_y = False; s.maps[k] = (d, c.framebuffer(depth_attachment=d))
+        for k in ("L", "G", "B", "T", "D"): d = c.depth_texture((SH, SH)); d.compare_func = "<="; d.filter = (moderngl.LINEAR, moderngl.LINEAR); d.repeat_x = d.repeat_y = False; s.maps[k] = (d, c.framebuffer(depth_attachment=d))
         z = np.load(CACHE / "table.npz"); s.mesh = {}; s.M0 = {}; s.mat = {}; s.stand = z["stand"]
         for k in z.files:
             if k.endswith(".v"):
@@ -143,9 +143,11 @@ class Table:
     def moment(s, g, H, seed, i, n):
         c, p = s.c, s.pm; disc = lambda a, b, r: (r * math.sqrt(a) * math.cos(6.2831853 * b), r * math.sqrt(a) * math.sin(6.2831853 * b)); S = {}
         L = g["lamp"]; f = unit(np.array(L["to"]) - L["at"]); r, u = side(f); x, y = disc(H(2), H(3), L["radius"]); Lp = np.array(L["at"], float) + r * x + u * y; S["L"] = persp(1 / math.tan(math.radians(L["deg"] / 2 + 3)), 1, .05, 1.2) @ view(Lp, unit(np.array(L["to"]) - Lp))
-        W = g.get("gold"); on = W is not None and g["gold_power"] > 0
-        if on: x, y = (H(5) - .5) * W.src, (H(7) - .5) * W.src; Sj = W.S + W.r * x + W.u * y; dj = unit(W.mid - Sj); S["G"] = ortho(W.size, -.25, .25) @ view(W.mid, dj)
-        V = g["tv"]; f = unit(np.array(V["to"]) - V["at"]); r, u = side(f); a, b = H(11), H(13); q = int(a * 4) + 4 * int(b * 2); tu, tv = -r * V["size"][0], u * V["size"][1]; Tj = np.array(V["at"], float) + tu * (a - .5) + tv * (b - .5); S["T"] = persp(1 / math.tan(math.radians(50)), 1, .02, 1.2) @ view(Tj, unit(np.array(V["to"]) - Tj))
+        ws = []                                                                                                      # (window, colour x watts [or its parts' colours], name of its shadow map)
+        for W, col, nm in ((g["window"], g["gold"], "G"), (g["door"], g["blue"], "B")):
+            if W is None: ws.append(None); continue
+            a, b = (H(5), H(7)) if nm == "G" else (H(7), (H(5) + .37) % 1.0); Sj = W.S + W.r * (a - .5) * W.src + W.u * (b - .5) * W.src; col = np.asarray(col, float); col = col[int(a * 4) + 4 * int(b * 2)] if col.ndim == 2 else col; S[nm] = ortho(W.size, -.25, .25) @ view(W.mid, unit(W.mid - Sj)); ws.append((W, Sj, col * W.k, nm))
+        V = g.get("screen") or dict(at=(0, 0, 1), to=(0, 0, 0), size=(.1, .1), spread=150, power=0.0, parts=np.zeros((8, 3))); f = unit(np.array(V["to"]) - V["at"]); r, u = side(f); a, b = H(11), H(13); q = int(a * 4) + 4 * int(b * 2); tu, tv = -r * V["size"][0], u * V["size"][1]; Tj = np.array(V["at"], float) + tu * (a - .5) + tv * (b - .5); S["T"] = persp(1 / math.tan(math.radians(50)), 1, .02, 1.2) @ view(Tj, unit(np.array(V["to"]) - Tj))
         z = .06 + .94 * H(17); a = 6.2831853 * ((H(19) + i / n) % 1.0); D = np.array([math.cos(a) * math.sqrt(1 - z * z), math.sin(a) * math.sqrt(1 - z * z), z]); S["D"] = ortho(.30, -.35, .35) @ view(np.array(g.get("mid", (.02, .01, 0.0))), -D)
         put = lambda q, k, v: q[k].write(np.asarray(v, "f4").T.tobytes() if np.ndim(v) == 2 else np.asarray(v, "f4").tobytes()) if k in q else None
         items = g["items"]; c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND | moderngl.CULL_FACE)
@@ -162,16 +164,19 @@ class Table:
         ax, ay = disc(H(23), (H(29) + i * .618) % 1.0, C["mm"] / 2000 / C["fstop"]); fd = C.get("focus") or float(np.linalg.norm(at - eye)); e = eye + r * ax + u * ay; m = np.eye(4); m[0, :3], m[1, :3], m[2, :3] = r, u, -f; m[:3, 3] = -m[:3, :3] @ e
         jx, jy = (H(31) - .5) * 2 / s.w, (H(37) - .5) * 2 / s.h; VP = persp(lens, s.w / s.h, .02, 4.0, -(lens / (s.w / s.h) * ax / fd) - jx, -(lens * ay / fd) - jy) @ m
         put(p, "VP", VP); put(p, "eye", e); put(p, "seed", seed); put(p, "Lp", Lp); put(p, "Ld", unit(np.array(L["to"]) - L["at"])); put(p, "Lc", np.array(L["rgb"]) * L["power"]); ca = math.cos(math.radians(L["deg"] / 2)); put(p, "Lk", (ca, ca + (1 - ca) * L.get("blend", 1.0))); put(p, "Lr", L["radius"]); put(p, "Ls", S["L"])
-        put(p, "Gon", float(on))
-        if on: put(p, "S0", W.S); put(p, "Sj", Sj); put(p, "Fc", W.c); put(p, "Fd", W.d); put(p, "A", W.A); put(p, "I", W.I); put(p, "G", W.G); put(p, "Gs", S["G"]); put(p, "Gc", np.array(g["gold_rgb"]) * g["gold_power"]); put(p, "Gsoft", .012)
+        z3, arr = np.zeros(3), lambda fn, d: np.concatenate([np.asarray(fn(*q) if q else d, "f4").ravel() for q in ws])
+        for k, fn, d in (("S0", lambda W, Sj, c_, nm: W.S, z3), ("Sj", lambda W, Sj, c_, nm: Sj, z3), ("Fc", lambda W, Sj, c_, nm: W.c, z3), ("Fd", lambda W, Sj, c_, nm: W.d, z3), ("Gc", lambda W, Sj, c_, nm: c_, z3), ("A", lambda W, Sj, c_, nm: W.A, np.zeros(2)), ("I", lambda W, Sj, c_, nm: W.I.T, np.zeros(4)), ("G", lambda W, Sj, c_, nm: W.G, np.zeros(4)), ("Gs", lambda W, Sj, c_, nm: S[nm].T, np.zeros(16)), ("Gsoft", lambda W, Sj, c_, nm: np.array([W.src / 2.4]), np.zeros(1))):
+            if k in p: p[k].write(arr(fn, d).astype("f4").tobytes())
         tc = np.asarray(V["parts"], float) * V["power"]; put(p, "Tj", Tj); put(p, "Tc", tc[q] * V["size"][0] * V["size"][1]); put(p, "T0", V["at"]); put(p, "Tu", tu); put(p, "Tv", tv); put(p, "Tn", unit(np.array(V["to"]) - V["at"])); put(p, "Tm", tc); ca = math.cos(math.radians(V["spread"] / 2)); put(p, "Tk", (ca, 1.0)); put(p, "Ts", S["T"])
         put(p, "Dd", D); put(p, "Dc", g["room"]); put(p, "Ds", S["D"])
-        for j, k in enumerate(("L", "G", "T", "D")): s.maps[k][0].use(4 + j)
-        for nme, j in (("Lm", 4), ("Gm", 5), ("Tsm", 6), ("Dm", 7), ("tex", 0), ("tex2", 1), ("tooth", 2)):
+        for j, k in enumerate(("L", "G", "B", "T", "D")): s.maps[k][0].use(4 + j)
+        for nme, j in (("Lm", 4), ("Gm", (5, 6)), ("Tsm", 7), ("Dm", 8), ("tex", 0), ("tex2", 1), ("tooth", 2)):
             if nme in p: p[nme] = j
         s.tx["tooth"].use(2); s.one.use(); s.one.clear(0, 0, 0, 1, 1.0)
         for it in sorted(items, key=lambda q: q["mat"]["kind"] == 4):
             mt = it["mat"]; put(p, "M", it["M"]); p["kind"] = mt["kind"]; p["hasalpha"] = int(mt.get("alpha", 0)); put(p, "base", mt.get("base", (1, 1, 1))); put(p, "rough", mt.get("rough", .8)); put(p, "metal", mt.get("metal", 0.0)); put(p, "spec", mt.get("spec", .04)); put(p, "glow", mt.get("glow", 0.0)); put(p, "size", mt.get("size", (1, 1)))
             if "tex" in mt: s.pic(mt["tex"]).use(0)
             if mt["kind"] == 2: s.tx["oak2"].use(1)
+            if mt["kind"] == 4: c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; s.one.depth_mask = False
             s.mesh[it["mesh"]][0].render()
+            if mt["kind"] == 4: c.disable(moderngl.BLEND); s.one.depth_mask = True

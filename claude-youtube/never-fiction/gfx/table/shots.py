@@ -17,7 +17,7 @@ import film as F  # noqa: E402
 import gl3 as G  # noqa: E402
 from gl3 import put, Rz, Rx, T3, S3  # noqa: E402
 
-LAMP, GOLD, TV = (1.0, .865, .70), (1.0, .55, .16), (.12, .40, 1.0)
+LAMP, GOLD = (1.0, .865, .70), (1.0, .55, .16)
 PAPER = dict(kind=1, rough=.84, alpha=1)
 MATS = {"steel": dict(kind=3, base=(.56, .555, .54), metal=1.0, rough=.27, size=(30, 30)), "hand": dict(kind=0, base=(.010, .010, .012), rough=.32), "leather": dict(kind=0, base=(.022, .014, .011), rough=.5), "glass": dict(kind=4),
         "dial": dict(kind=1, tex="dial", rough=.5, size=(30, 30)), "enamel": dict(kind=3, base=(.018, .024, .023), rough=.36, size=(30, 30)), "phone": dict(kind=0, base=(.018, .020, .023), rough=.38), "black_glass": dict(kind=0, base=(.0025, .0026, .003), rough=.10)}
@@ -57,10 +57,12 @@ def clock(tb, hours, root, sec=None):
     return things(tb, "clock", root, over)
 
 
-def lights(t, lamp=2.3, gold=7.0, tv=1.15, seed=11, **k):
-    """The three lights. Powers as in the Blender stage, turned into this renderer's units."""
-    return dict(lamp=dict(at=(-.190, .120, .350), to=(.022, .008, .004), deg=27, blend=1.0, radius=.028, rgb=LAMP, power=lamp * .0796 * (1 + .006 * math.sin(t * 3.1) + .004 * math.sin(t * 7.7))),
-                gold=k.get("window"), gold_rgb=GOLD, gold_power=gold * .55, tv=dict(at=(-.170, -.175, .062), to=(-.020, -.040, .002), size=(.14, .08), spread=100, power=tv * 30.0, parts=F.television(t, 4, 2, seed)), room=(.010, .011, .013))
+def lights(t, window=None, door=None, lamp=11.0, gold=3.7, blue=.85, seed=11, room=(.030, .032, .037)):
+    """The three lights, in the Blender stage's watts. The television's band carries the colours of its screen's parts; the lamp is
+    steady but for the breath of a real bulb."""
+    tv = F.television(t, 4, 2, seed); tv = tv * .55 + tv.mean(0) * .45
+    return dict(lamp=dict(at=(-.170, -.055, .365), to=(.030, .004, .008), deg=27, blend=1.0, radius=.028, rgb=LAMP, power=lamp * .0796 * (1 + .006 * math.sin(t * 3.1) + .004 * math.sin(t * 7.7))),
+                window=window, gold=np.array(GOLD) * gold, door=door, blue=tv * blue * 1.15, room=room)
 
 
 def threads(tb, t, a="2.20", b="2.40", seconds=8.0):
@@ -70,15 +72,15 @@ def threads(tb, t, a="2.20", b="2.40", seconds=8.0):
     for where, sg in ((HIS, -1), (THEIRS, 1)):
         for n, (x, y, r, when) in where.items():
             if STATE[b][0] + 1e-6 >= when: I.append(dict(mesh="slip_" + n, M=put(x, y + sg * (gap - 12.5) / 2, r), mat=dict(PAPER, tex="slip_" + n, size=(33, 11.5))))
-    I += clock(tb, hr + (t / 3600 if a == b else 0), put(97, 24, -20) @ S3(.80)); W = G.Window((-27 + 5 * (s - .5), 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33); eye, at = orbit((22 + 1.5 * s, 14, 0), .362 - .016 * s, 41 - .6 * s, -5 + 4 * s)
-    return dict(items=I, cam=dict(eye=eye, at=at, mm=60, fstop=11.0), **lights(t, window=W))
+    I += clock(tb, hr + (t / 3600 if a == b else 0), put(97, 24, -20) @ S3(.80)); W = G.Window((-27 + 5 * (s - .5), 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33); D = G.Window((-118, -63), (236, 9), (10, 47), 1, 1, -118, 30, bar=0, dist=.36, far=1.2, src=.055); eye, at = orbit((22 + 1.5 * s, 14, 0), .362 - .016 * s, 41 - .6 * s, -5 + 4 * s)
+    return dict(items=I, cam=dict(eye=eye, at=at, mm=60, fstop=11.0), **lights(t, W, D))
 
 
 def scene(name, tb, t):
     k, *q = name.split(":"); return globals()[k](tb, t, *q)
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=32, ev=-.35):
+def draw(name, t, w=1920, h=1080, frame=0, n=32, ev=-1.0):
     tb = table(w, h); return F.finish(tb.draw(lambda x: scene(name, tb, x), t, n, seed=frame % 7), frame, ev=ev)
 
 

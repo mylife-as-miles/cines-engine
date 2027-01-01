@@ -2,9 +2,9 @@
 
          y 26  double doors, a cool window light in their panes
          |     |
-         |cor- |   x 0.3 .. 2.5, tubes at 5.2, 8.4, 11.6 (unsteady), 14.8, 18.0 (old, lit), 21.2
+         |cor- |   x 0.3 .. 2.5, tubes at 5.2, 8.4 (lit, unsteady), 11.6, 14.8 (lit), 18.0, 21.2 (lit, old); night lamps low in the walls
   y 6.5 ----+  |
-  | bay     |  |   x -2.6 .. 0.2, bedhead lamp on the back wall, rail and curtain at y 3.2
+  | bay     |  |   x -2.6 .. 0.2, bedhead lamp on the back wall, rail and curtain at y 3.2, an examination lamp behind the curtain
   y 3.2 - - +  |
   |  hall      |   x -2.6 .. 2.5, back to y -4.4
 """
@@ -23,9 +23,10 @@ from hospital_bay_layers import group
 X0, X1, YB, YF, YK, PX0, PX1, YE, H = -2.6, 2.5, -4.4, 3.2, 6.5, 0.2, 0.32, 26.0, 2.6
 CLAD = 1.06                                         # top of the wall vinyl
 RAIL_Z = 2.215
-TUBE = (0.80, 1.00, 0.80)                           # a tired 4000 K tube: white with green in it
-OLD = (0.74, 1.00, 0.70)
-COOL = (0.10, 0.42, 0.56)
+TUBE = (0.84, 1.00, 0.82)                           # a tired 4000 K tube: white with green in it
+OLD = (0.78, 1.00, 0.72)
+COOL = (0.10, 0.36, 0.66)                           # screens, a yard at night
+NIGHT = (0.30, 0.58, 1.00)                          # the new lamps of the hall, turned down for the night: blue beside the old tubes
 
 
 # ---------------------------------------------------------------- walls
@@ -199,7 +200,7 @@ def louvre(x, y):
 
 
 # ---------------------------------------------------------------- lamps
-def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0):
+def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0, seen=0.10):
     """A surface fitting along the corridor: white tray, ribbed cover, grey ends. `on` = its light group."""
     h = holder(name, (x, y, H), 0)
     h.rotation_euler.y = math.radians(tilt)
@@ -209,7 +210,7 @@ def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0):
     c = [(w / 2 * 0.93 * math.cos(q), -0.036 - 0.052 * math.sin(q) ** 0.8) for q in np.linspace(0.0, math.pi, 15)]
     c = [(a, b) for a, b in c]
     rings = [[(a, y_, b) for a, b in c] for y_ in np.linspace(-L / 2 + 0.03, L / 2 - 0.03, 9)]
-    m = M["cover off y"] if on is None else mats.lit_tube(name + " cover", rgb, strength, L / 2 - 0.03, "y", 0.34, end=0.16, dirt=0.55, ribs=0.011)
+    m = M["cover off y"] if on is None else mats.lit_tube(name + " cover", rgb, strength, L / 2 - 0.03, "y", 0.34, end=0.16, dirt=0.55, ribs=0.011, seen=seen)
     k, n = len(rings), len(c)
     from hospital_bay_kit import quads
     cov = mesh(name + " cover", np.array(rings).reshape(-1, 3), quads(k, n)[:, ::-1], m, smooth=60, parent=h)
@@ -223,7 +224,7 @@ def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0):
     return h
 
 
-def bedhead(x=-1.20, z=1.70, L=1.20, strength=34.0):
+def bedhead(x=-1.20, z=1.70, L=1.20, strength=340.0):
     """The lamp over the trolley: a long wall fitting, one tube up and one down behind a ribbed cover. The light of the room."""
     h = holder("bedhead lamp", (x, YK, z))
     d = 0.088
@@ -233,7 +234,7 @@ def bedhead(x=-1.20, z=1.70, L=1.20, strength=34.0):
     xs = np.linspace(-L / 2 + 0.022, L / 2 - 0.022, 9)
     from hospital_bay_kit import quads
     P = np.array([[(x_, a, b) for a, b in sec] for x_ in xs])
-    m = mats.lit_tube("bedhead cover", TUBE, strength, L / 2 - 0.022, "x", 0.30, end=0.11, dirt=0.35, ribs=0.008)
+    m = mats.lit_tube("bedhead cover", TUBE, strength, L / 2 - 0.022, "x", 0.30, end=0.11, dirt=0.35, ribs=0.008, seen=0.125)
     cov = mesh("bedhead glow", P.reshape(-1, 3), quads(len(xs), len(sec)), m, smooth=60, parent=h)
     for s in (-1, 1):
         pts = [(0.0, -0.056), (-0.034, -0.060)] + [(-0.032 - (d - 0.026) * math.sin(q) ** 0.72, -0.054 * math.cos(q)) for q in np.linspace(0.2, math.pi - 0.2, 13)] + [(-0.034, 0.060), (0.0, 0.056)]
@@ -246,28 +247,49 @@ def bedhead(x=-1.20, z=1.70, L=1.20, strength=34.0):
     return cov
 
 
+def nightlight(name, x, y, side, power=5.5):
+    """A louvred night lamp low in the wall: it lights the floor and nobody's eyes. side: +1 looks to +x, -1 to -x."""
+    h = holder(name, (x, y, 0.365), 90 if side > 0 else -90)
+    span("night plate", (-0.120, 0.120), (-0.0085, 0.0), (-0.050, 0.050), M["stainless"], 0.003, 2, h)
+    span("night hood", (-0.100, 0.100), (-0.024, -0.006), (0.020, 0.032), M["stainless"], 0.002, 2, h)
+    glow = span("night slot", (-0.096, 0.096), (-0.0135, -0.0080), (-0.030, 0.018), M["night lamp"], 0, parent=h)
+    li = light(name + " light", "AREA", (x + side * 0.040, y, 0.375), power, NIGHT, (0.19, 0.030), aim=(x + side * 0.42, y, 0.0), spread=150)
+    group("night", glow, li)
+
+
 def lamps():
-    bedhead()
-    for k, (y, on, s, rgb) in enumerate(((5.2, None, 0, TUBE), (8.4, None, 0, TUBE), (11.6, "flicker", 30.0, TUBE), (14.8, None, 0, TUBE), (18.0, "far", 13.0, OLD), (21.2, None, 0, TUBE))):
-        batten(f"batten{k}", 1.41 + 0.004 * k, y, on, s, rgb, tilt=(0.4, -0.3, 0.8, 0.2, -0.5, 0.3)[k])
-    # the cool of the place: screens of an empty desk behind us, and the window of a yard beyond the far doors
-    desk = light("desk screens", "AREA", (1.7, -3.6, 1.25), 9.0, COOL, (1.5, 0.45), aim=(-0.4, 3.0, 0.9))
-    desk2 = light("hall window", "AREA", (-1.4, -4.2, 2.0), 7.0, (0.08, 0.34, 0.50), (1.6, 0.9), aim=(0.2, 3.0, 0.6))
-    yard = light("yard", "AREA", (1.41, YE + 1.2, 1.5), 30.0, (0.14, 0.42, 0.62), (1.9, 1.4), aim=(1.41, 20.0, 0.3))
-    group("cool", desk, desk2)
-    group("far", yard)
-    bg = rbox("yard glow", (2.4, 0.02, 2.2), (1.41, YE + 1.35, 1.2), None, 0)
     from hospital_bay_kit import Mat
+    bedhead()
+    # one fitting in two is left on at night; the near one is the unsteady one
+    for k, (y, on, s, rgb) in enumerate(((5.2, None, 0, TUBE), (8.4, "flicker", 330.0, TUBE), (11.6, None, 0, TUBE), (14.8, "tubes", 240.0, TUBE), (18.0, None, 0, TUBE), (21.2, "tubes", 95.0, OLD))):
+        batten(f"batten{k}", 1.41 + 0.004 * k, y, on, s, rgb, tilt=(0.4, -0.3, 0.8, 0.2, -0.5, 0.3)[k])
+    m = Mat("night lamp")
+    e = m.n("ShaderNodeEmission")
+    m.put(e.inputs["Color"], NIGHT)
+    m.put(e.inputs["Strength"], 9.0)
+    m.surface(e.outputs[0])
+    m.m.cycles.emission_sampling = "NONE"
+    for k, (x, y, sd) in enumerate(((X0, 1.75, 1), (PX1, 4.75, 1), (PX1, 9.6, 1), (PX1, 13.3, 1), (X1, 7.3, -1), (X1, 12.0, -1), (X1, 16.1, -1), (X1, 20.3, -1))):
+        nightlight(f"night{k}", x, y, sd)
+    # the hall: one of the new panels over the chairs, turned down; the screens of an empty desk behind us
+    panel = light("hall panel", "AREA", (-0.67, 1.30, 2.585), 76.0, NIGHT, (0.56, 0.56), rot=(0, 0, 0), spread=150)
+    panel.visible_glossy = True                                                     # the polish of floor and chairs shows it
+    desk = light("desk screens", "AREA", (1.7, -3.6, 1.25), 58.0, COOL, (1.5, 0.45), aim=(-0.4, 3.0, 0.9))
+    desk.visible_glossy = True
+    group("hall", panel, desk)
+    yard = light("yard", "AREA", (1.41, YE + 1.2, 1.5), 210.0, COOL, (1.9, 1.4), aim=(1.41, 20.0, 0.3))
+    group("yard", yard)
+    bg = rbox("yard glow", (2.4, 0.02, 2.2), (1.41, YE + 1.35, 1.2), None, 0)
     m = Mat("yard light")
     e = m.n("ShaderNodeEmission")
     z = m.xyz(m.obj())[2]
-    m.put(e.inputs["Color"], (0.16, 0.46, 0.66))
-    m.put(e.inputs["Strength"], m.mr(z, -1.0, 1.0, 0.25, 1.5))
+    m.put(e.inputs["Color"], (0.14, 0.42, 0.74))
+    m.put(e.inputs["Strength"], m.mr(z, -1.0, 1.0, 1.2, 5.6))
     m.surface(e.outputs[0])
     m.m.cycles.emission_sampling = "NONE"
     bg.data.materials.clear()
     bg.data.materials.append(m.m)
-    group("far", bg)
+    group("yard", bg)
 
 
 # ---------------------------------------------------------------- the bay's wall
@@ -356,24 +378,25 @@ def clock(x=-1.13, z=2.135, r=0.158, when=3.35):
     lathe("clock case", [(0, 0.004), (r - 0.010, 0.004), (r - 0.004, 0.006), (r, 0.012), (r + 0.0015, 0.024), (r, 0.036), (r - 0.005, 0.042), (r - 0.011, 0.0425), (r - 0.0155, 0.039), (r - 0.0165, 0.030), (r - 0.0165, 0.016), (0, 0.016)],
           M["clock rim"], 128, parent=face, smooth=50)
     lathe("clock dial plate", [(0, 0.0185), (r * 0.70, 0.0183), (r - 0.0168, 0.0175)], M["clock dial"], 128, parent=face, smooth=60)
-    lathe("clock pane", [(0, 0.0465), (r * 0.35, 0.0460), (r * 0.65, 0.0440), (r * 0.84, 0.0415), (r - 0.0150, 0.0375)], M["clock glass"], 128, parent=face, smooth=80)
+    pane = lathe("clock pane", [(0, 0.0465), (r * 0.35, 0.0460), (r * 0.65, 0.0440), (r * 0.84, 0.0415), (r - 0.0150, 0.0375)], M["clock glass"], 128, parent=face, smooth=80)
+    pane.visible_shadow = False                                                     # the lamp under it grazes: glass would keep its light off the dial
     R = r - 0.0168
     for k in range(60):
         a = math.radians(90 - 6 * k)
         big = k % 5 == 0
-        L, w = (0.0105, 0.0030) if big else (0.0060, 0.0011)
+        L, w = (0.0120, 0.0038) if big else (0.0065, 0.0013)
         c = R - 0.0075 - L / 2
         t = rbox("tick", (L, w, 0.0003), (c * math.cos(a), c * math.sin(a), 0.01795), M["clock black"], 0, rot=(0, 0, a), parent=face)
         del t
     for n in range(1, 13):
         a = math.radians(90 - 30 * n)
-        text(f"numeral {n}", str(n), 0.0305, M["clock black"], parent=face, loc=((R - 0.0385) * math.cos(a), (R - 0.0385) * math.sin(a), 0.0186), depth=0.0001)
+        text(f"numeral {n}", str(n), 0.0330, M["clock black"], parent=face, loc=((R - 0.0400) * math.cos(a), (R - 0.0400) * math.sin(a), 0.0186), depth=0.0001)
 
     def hand(name, outline, z_, m, t=0.0009):
         o = prism(name, outline, t, m, 0.0002, 1, parent=face, loc=(0, 0, z_))
         return o
-    hand("hour hand", [(-0.0042, -0.020), (0.0042, -0.020), (0.0034, 0.072), (0.0, 0.0765), (-0.0034, 0.072)], 0.0235, M["clock black"])
-    hand("minute hand", [(-0.0034, -0.024), (0.0034, -0.024), (0.0022, 0.112), (0.0, 0.1160), (-0.0022, 0.112)], 0.0272, M["clock black"])
+    hand("hour hand", [(-0.0056, -0.022), (0.0056, -0.022), (0.0046, 0.071), (0.0, 0.0765), (-0.0046, 0.071)], 0.0235, M["clock black"])
+    hand("minute hand", [(-0.0042, -0.026), (0.0042, -0.026), (0.0031, 0.111), (0.0, 0.1160), (-0.0031, 0.111)], 0.0272, M["clock black"])
     hand("second hand", [(-0.0026, -0.034), (0.0026, -0.034), (0.0009, -0.010), (0.0005, 0.120), (-0.0005, 0.120), (-0.0009, -0.010)], 0.0306, M["clock red"], 0.0006)
     lathe("clock boss", [(0, 0.0335), (0.0050, 0.0332), (0.0062, 0.0318), (0.0062, 0.0235), (0, 0.0235)], M["clock black"], 32, parent=face)
     set_clock(when)

@@ -1,4 +1,4 @@
-"""romania_table's cloth things and small furniture: napkins, the plum cushion, a shawl left on a chair, an apron, the rolled towel that stops
+"""romania_table's cloth things and small furniture: napkins, the cloth over the warm bowl, the cream cushion, a shawl left on a chair, an apron, the rolled towel that stops
 the draught, the Christmas cactus on the sill, the lamp and its low cupboard. Whatever hangs was hung by the cloth solver.
 """
 import math
@@ -12,29 +12,43 @@ import romania_table_ware as ware
 from romania_table_kit import M, GOLD, fractal, smooth
 
 
+CUSHION, COVER = 0.345, 0.44                                     # the sides of her cushion and of the cloth over the bowl
+
+
 # ---------------------------------------------------------------- materials
-def napkin_mat():
-    """The same homespun as the cloth, one narrow woven band near the edge. Its own flat metres; the band runs along x at v = 0.030."""
-    m, nt, b = k.new("napkin")
+def homespun(name, size=None, band="line", at=0.030, deep=11 * sh.BAND_DEPTH / 45, repeat=sh.BAND_REPEAT * sh.BAND_REPEATS, white=((0.770, 0.735, 0.655), (0.700, 0.660, 0.575)), coarse=1.0, sheen=0.12, hem=True):
+    """The same homespun as the cloth, in its own flat metres. `size` (w, h): a woven band runs round all four sides `at` from the edge, its
+    corners mitred; without a size one band runs along x at v = `at`; `band` None: plain."""
+    m, nt, b = k.new(name)
     uv = k.uvs(nt)
     u, v, _ = k.xyz(nt, uv)
-    t = sh.LINEN_TILE
+    t = sh.LINEN_TILE * coarse
     lin, _ = k.image(nt, "linen", k.moved(nt, uv, scale=(1 / t, 1 / t, 1), loc=(0.2, 0.7, 0)), data=True)
     tone, lh, _ = k.xyz(nt, lin)
-    c = k.shade(nt, k.mix(nt, k.ramp(nt, k.nz(nt, uv, 6.0, 3), 0.35, 0.7), (0.770, 0.735, 0.655), (0.700, 0.660, 0.575)), k.ramp(nt, tone, 0.55, 1.0, 0.74, 1.06))
+    c = k.shade(nt, k.mix(nt, k.ramp(nt, k.nz(nt, uv, 6.0, 3), 0.35, 0.7), *white), k.ramp(nt, tone, 0.55, 1.0, 0.74, 1.06))
     h = k.mul(nt, lh, 0.55)
-    d = 11 * sh.BAND_DEPTH / 45
-    for at in (0.030,):
-        y = k.math_(nt, "DIVIDE", k.sub(nt, v, at), d)
-        p = k.vec(nt, k.math_(nt, "DIVIDE", u, sh.BAND_REPEAT * sh.BAND_REPEATS), y)
-        col, al = k.image(nt, "line", p)
-        hb, _ = k.image(nt, "line_h", p, data=True)
+    if size:
+        W, H = size
+        du, dv = k.math_(nt, "MINIMUM", u, k.sub(nt, W, u)), k.math_(nt, "MINIMUM", v, k.sub(nt, H, v))
+        e = k.math_(nt, "MINIMUM", du, dv)
+        short = k.math_(nt, "LESS_THAN", du, dv)
+        along = k.add(nt, k.mul(nt, short, k.sub(nt, v, H / 2)), k.mul(nt, k.sub(nt, 1.0, short), k.sub(nt, u, W / 2)))
+    else:
+        e, along = v, u
+    if band:
+        y = k.math_(nt, "DIVIDE", k.sub(nt, e, at), deep)
+        p = k.vec(nt, k.math_(nt, "DIVIDE", along, repeat), y)
+        col, al = k.image(nt, band, p)
+        hb, _ = k.image(nt, band + "_h", p, data=True)
         al = k.mul(nt, al, k.mul(nt, k.math_(nt, "GREATER_THAN", y, 0.0), k.math_(nt, "LESS_THAN", y, 1.0)))
         c = k.mix(nt, al, c, col)
         h = k.add(nt, k.mul(nt, h, k.sub(nt, 1.0, al)), k.mul(nt, k.mul(nt, hb, al), 1.25))
+    if size and hem:
+        c = k.mix(nt, k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, e, 0.0090)), 0.0010, 0.0004), 0.35), c, (0.30, 0.26, 0.20))
+        h = k.add(nt, h, k.mul(nt, k.ramp(nt, e, 0.0098, 0.0090), 1.2))
     k.put(nt, c, b.inputs["Base Color"])
-    k.set_(b, rough=0.86, spec=0.22, sheen=0.12)
-    k.bump(nt, b, h, 0.7, 0.00060)
+    k.set_(b, rough=0.86, spec=0.22, sheen=sheen, sheen_rough=0.45)
+    k.bump(nt, b, h, 0.7, 0.00060 * coarse)
     return m
 
 
@@ -101,19 +115,21 @@ def leaf(name, rgb, rgb2, rough=0.4):
 
 def materials():
     import romania_table_room as room
+    k.textures(["linen", "line", "border"])
     M.update({
-        "napkin": napkin_mat(), "shawl": knit("shawl", (0.330, 0.245, 0.150), (0.430, 0.330, 0.215)), "plum wool": wool("plum wool", ware.PLUM),
+        "napkin": homespun("napkin"), "napkin plain": homespun("napkin plain", band=None), "cover": homespun("cover", (COVER, COVER), at=0.026),
+        "cream wool": homespun("cream wool", (CUSHION, CUSHION), "border", 0.017, 0.0345, 6 * 0.0432, ((0.760, 0.675, 0.520), (0.690, 0.595, 0.440)), 1.9, 0.35, hem=False), "shawl": knit("shawl", (0.330, 0.245, 0.150), (0.430, 0.330, 0.215)), 
         "apron": room.cloth("apron", (0.165, 0.215, 0.270), (0.560, 0.540, 0.480), ((0.020, 0.024), (0.030, 0.034)), pitch=0.0014, sheen=0.1),
-        "sill towel": room.cloth("sill towel", (0.420, 0.320, 0.200), (0.240, 0.060, 0.040), ((0.10, 0.14),), pitch=0.0030, bump=0.8), "shade": shade_mat(),
+        "sill towel": room.cloth("sill towel", (0.420, 0.320, 0.200), (0.240, 0.060, 0.040), ((0.10, 0.14),), pitch=0.0030, bump=0.8), "shade": shade_mat(), "piping": wool("piping", (0.690, 0.590, 0.430)),
         "cactus": leaf("christmas cactus", (0.030, 0.085, 0.022), (0.060, 0.130, 0.035)), "bloom": leaf("cactus flower", (0.620, 0.045, 0.110), (0.720, 0.130, 0.190), 0.5),
         "pot": room.iron("plant pot", (0.330, 0.130, 0.065), 0.8), "soil": ware.k_plain("soil", (0.022, 0.015, 0.010), 0.95, scale=120.0, bump=0.9, dist=0.004),
-        "cupboard": room.paint("cupboard paint", (0.088, 0.150, 0.155), (0.24, 0.15, 0.085), 0.36, 0.9), "enamel": room.glaze("enamel", (0.620, 0.600, 0.520), (0.520, 0.500, 0.420), 0.16),
+        "cupboard": room.paint("cupboard paint", (0.088, 0.150, 0.155), (0.24, 0.15, 0.085), 0.36, 0.25), "enamel": room.glaze("enamel", (0.620, 0.600, 0.520), (0.520, 0.500, 0.420), 0.16),
         "lamp base": room.glaze("lamp base", (0.060, 0.150, 0.130), (0.020, 0.062, 0.056), 0.12), "lamp bulb": k.glow_mat("lamp bulb", GOLD, 30.0)})
     M["pot"].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value = 0.0
 
 
 # ---------------------------------------------------------------- napkins
-def folded_napkin(name, loc, turn, w=0.150, d=0.098, parent=None, lift=0.0):
+def folded_napkin(name, loc, turn, w=0.150, d=0.098, parent=None, lift=0.0, m="napkin"):
     """Folded in four and laid down with care: a sheet carried back and forth over itself, its folds round, the top layer with a little air
     under it. The band lies along the front edge."""
     t, gap = 0.00085, 0.0010
@@ -142,7 +158,7 @@ def folded_napkin(name, loc, turn, w=0.150, d=0.098, parent=None, lift=0.0):
     Y = Y + 0.0009 * np.sin(X * 40 + Z * 900)
     V = np.stack([X * (1 + 0.006 * np.sin(S * 50)), Y, Z], -1).reshape(-1, 3)
     vv = s[-1] - S                                                 # the free edge with the band ends up on top, at the front
-    ob = k.mesh(name, V, k.grid_faces(nx, len(s)), M["napkin"], uv=np.stack([X + 0.3, vv], -1).reshape(-1, 2), parent=parent)
+    ob = k.mesh(name, V, k.grid_faces(nx, len(s)), M[m], uv=np.stack([X + 0.3, vv], -1).reshape(-1, 2), parent=parent)
     k.solid(ob, t, 0.0)
     k.subdiv(ob)
     ob.location, ob.rotation_euler = loc, (0, 0, math.radians(turn))
@@ -174,29 +190,47 @@ def dropped_napkin(name, loc, turn, seed=1, size=0.36, tight=0.52, z_table=0.0):
 
 
 # ---------------------------------------------------------------- on the chairs
-def cushion(parent, seat_h=0.455, size=0.36, h=0.052, m="plum wool"):
-    """The plum cushion on her chair, plumped up, tied at the back with two tapes; nobody has sat on it today."""
-    n = 64
-    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n))
-    c = np.abs(u) ** 5 + np.abs(v) ** 5
-    dome = np.clip(1 - np.abs(u) ** 3.2, 0, 1) ** 0.62 * np.clip(1 - np.abs(v) ** 3.2, 0, 1) ** 0.62
-    pull = 1 + 0.035 * (np.abs(u) * np.abs(v)) ** 3 - 0.030 * ((1 - v * v) * np.abs(u) ** 4 + (1 - u * u) * np.abs(v) ** 4)
-    x, y = u * pull * size / 2, v * pull * size / 2
+def cushion(parent, seat_h=0.455, h=0.085):
+    """Her cushion, undyed cream wool with a narrow woven border: stood up on the seat against the back, where the whole room sees it. Nobody
+    has leaned on it today."""
+    size, n = CUSHION, 90
+    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n))    # v = -1 is the upper edge when it stands
+    dome = np.clip(1 - np.abs(u) ** 2.9, 0, 1) ** 0.62 * np.clip(1 - np.abs(v) ** 2.9, 0, 1) ** 0.62
+    full = h * (1.0 + 0.16 * v)                                    # the feathers have sunk a little
+    pull = 1 + 0.035 * (np.abs(u) * np.abs(v)) ** 3 - 0.040 * ((1 - v * v) * np.abs(u) ** 4 + (1 - u * u) * np.abs(v) ** 4)
+    x, y = u * pull * size / 2, v * pull * size / 2 + 0.010 * (1 - u * u) * smooth(-v)
     r = np.hypot(np.abs(u) - 1, np.abs(v) - 1)
     a = np.arctan2(1 - np.abs(v), 1 - np.abs(u))
-    wr = 0.0045 * np.sin(a * 13 + 2.0 * np.sign(u) + np.sign(v)) * np.exp(-r / 0.35) * smooth(r / 0.10) + 0.0030 * fractal(u * 2.1, v * 2.1, 521, 3) * dome
-    button = np.exp(-(np.hypot(u, v) / 0.10) ** 2)
-    zt = h * 0.62 * dome + wr - 0.011 * button * 0
-    zb = -h * 0.38 * dome
-    z0 = seat_h + 0.014 + h * 0.38
-    V = np.concatenate([np.stack([x, y, zt + z0], -1).reshape(-1, 3), np.stack([x, y, np.maximum(zb, -h * 0.34) + z0], -1).reshape(-1, 3)])
+    wr = 0.0060 * np.sin(a * 11 + 2.0 * np.sign(u) + np.sign(v)) * np.exp(-r / 0.42) * smooth(r / 0.10) + 0.0050 * fractal(u * 1.7, v * 1.7, 521, 3) * dome
+    wr = wr - 0.0055 * np.exp(-((u - 0.25 * v - 0.1) / 0.10) ** 2) * np.exp(-((v + 0.35) / 0.5) ** 2) * dome      # one soft crease from the top
+    V = np.concatenate([np.stack([x, y, full * 0.58 * dome + wr], -1).reshape(-1, 3), np.stack([x, y, -full * 0.34 * dome], -1).reshape(-1, 3)])
     f = k.grid_faces(n, n)
-    k.mesh("cushion", V, [np.concatenate([f, f[:, ::-1] + n * n])], M[m], parent=parent)
+    uv = np.tile(np.stack([(u + 1) * size / 2, (v + 1) * size / 2], -1).reshape(-1, 2), (2, 1))
+    at = k.empty("cushion_at", (0.006, -0.158, seat_h + 0.018 + 0.165), 0.0, parent=parent)
+    at.rotation_euler = (math.radians(-73), 0, math.radians(1.5))
+    k.mesh("cushion", V, [np.concatenate([f, f[:, ::-1] + n * n])], M["cream wool"], uv=uv, parent=at)
     e = np.concatenate([np.arange(n), np.arange(2, n + 1) * n - 1, np.arange(n * n - 2, (n - 1) * n - 1, -1), np.arange((n - 2) * n, 0, -n)])
-    k.sweep("cushion_piping", V[e], k.ring(0.0034, 8), M[m], closed=True, parent=parent)
-    for s in (-1, 1):
-        p = k.curve([(s * 0.160, -0.165, z0), (s * 0.172, -0.190, z0 + 0.006), (s * 0.196, -0.200, z0 - 0.002), (s * 0.190, -0.225, z0 - 0.018), (s * 0.168, -0.226, z0 - 0.060), (s * 0.160, -0.230, z0 - 0.105)], 6)
-        k.sweep("cushion_tape", p, k.rrect(0.011, 0.0014, 0.0005, 2), M[m], parent=parent)
+    k.sweep("cushion_piping", V[e], k.ring(0.0036, 8), M["piping"], closed=True, parent=at)
+
+
+def covered(name, x, y, z, r=0.140, h=0.072, heap=0.036, turn=32.0, lumps=7):
+    """A cloth laid over a full bowl to keep it warm for somebody who is late: it follows the heap, goes over the rim and falls in folds."""
+    V, F, uv, nu, nv = k.sheet(COVER, COVER, 0.0082, (0.006, -0.004, h + heap + 0.030), shake=0.004, seed=31)
+    a = math.radians(turn)
+    R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    V[:, :2] = V[:, :2] @ R.T
+    prof = k.curve([(r * 0.46, 0.0), (r * 0.66, h * 0.26), (r * 0.87, h * 0.62), (r, h - 0.003), (r * 0.985, h + 0.001), (r * 0.90, h + heap * 0.20), (r * 0.66, h + heap * 0.66), (r * 0.34, h + heap * 0.95), (0.0, h + heap)], 5)
+    S, G = k.lathe_geo([(max(0.0, q[0]), q[1]) for q in prof], 72)
+    top = smooth((S[:, 2] - h) / (0.5 * heap))
+    S[:, 2] += top * 0.011 * fractal(S[:, 0] / 0.040, S[:, 1] / 0.040, 540 + lumps, 2)
+    P = k.drape("cover_" + name, V, F, [(S, G, 0.0022, 20.0), (*k.block_geo((1.2, 1.2, 0.05), (0, 0, -0.025)), 0.0022, 25.0)], frames=70,
+                cloth=dict(mass=0.22, tension_stiffness=16.0, compression_stiffness=16.0, shear_stiffness=5.0, bending_stiffness=0.55, air_damping=2.0, quality=9),
+                collide=dict(distance_min=0.0022, use_self_collision=True, self_distance_min=0.0028, collision_quality=4))
+    ob = k.mesh(name, P - (0, 0, 0.0012), F, M["cover"], uv=uv)
+    k.solid(ob, 0.0009, 0.0)
+    k.subdiv(ob)
+    ob.location = (x, y, z)
+    return ob
 
 
 def over_chair(name, at, turn, w, h, m, slip=0.0, front=0.5, seed=1, high=1.03, seat_h=0.455, step=0.013, skew=0.0, t=0.0022, mass=0.35, bend=0.5, frames=75):

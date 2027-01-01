@@ -1,7 +1,7 @@
 """Bring one character's finished clothes (finish.py's parts) into Blender: meshes, fabric materials, hidden skin.
 
     import dress
-    objs = dress.dress(cid, pose, holder, body)
+    objs = dress.dress(cid, pose, holder, body, ["trousers", "top", "coat"])
 
 Materials are named "<cid> <key>" (jacket, trousers, shirt, tie, ...) so sheet.py's stone look finds them. Weave,
 seams and stitch lines are bumps drawn in metres on the cloth itself, so they keep their true size in any shot.
@@ -9,13 +9,12 @@ seams and stitch lines are bumps drawn in metres on the cloth itself, so they ke
 import json
 import os
 
-import bmesh
 import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
-OUT = os.environ.get("CAST_OUT", "/home/user/BeyondEngine/Projects/521-cast")
+OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 
 # weave: (kind, threads' spacing in metres, bump depth in metres); slub: slow unevenness of the cloth (size, depth)
 FABRIC = {
@@ -25,7 +24,9 @@ FABRIC = {
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
     "rib": dict(weave=("rib", 0.0034, 0.00090), slub=(0.015, 0.00015), rough=0.92, sheen=0.35, stitch=None, fleck=0.08, seam=0.0008),
-    "coat": dict(weave=("melton", 0.0016, 0.00018), slub=(0.007, 0.00016), rough=0.93, sheen=0.45, stitch=0.008, fleck=0.12, seam=0.0014),
+    "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.55, stitch=0.008, fleck=0.0, seam=0.0016, nap=True),
+    "flannel": dict(weave=("twill", 0.00085, 0.00010), slub=(0.005, 0.00007), rough=0.90, sheen=0.35, stitch=None, fleck=0.16, seam=0.0010, melange=0.16),
+    "denim": dict(weave=("twill", 0.00100, 0.00014), slub=(0.004, 0.00008), rough=0.86, sheen=0.06, stitch=0.0065, fleck=0.12, seam=0.0016, melange=0.10),
     "silk": dict(weave=("twill", 0.00070, 0.00010), slub=(0.02, 0.00004), rough=0.48, sheen=0.15, stitch=None, fleck=0.03, seam=0.0005),
     "leather": dict(weave=("grain", 0.0016, 0.00012), slub=(0.02, 0.0001), rough=0.45, sheen=0.0, stitch=0.0035, fleck=0.04, seam=0.0006),
     "button": dict(weave=None, slub=None, rough=0.32, sheen=0.0, stitch=None, fleck=0.0, seam=0.0),
@@ -65,7 +66,7 @@ def fabric(name, colour, kind):
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = f["rough"]
     b.inputs["Metallic"].default_value = f.get("metal", 0.0)
-    b.inputs["Specular IOR Level"].default_value = 0.3
+    b.inputs["Specular IOR Level"].default_value = 0.18 if f.get("nap") else 0.3
     if f["sheen"]:
         b.inputs["Sheen Weight"].default_value = f["sheen"]
         b.inputs["Sheen Roughness"].default_value = 0.45
@@ -136,6 +137,51 @@ def fabric(name, colour, kind):
             r.inputs["Color"].default_value = (*rgb, 1)
             nt.links.new(math("MULTIPLY_ADD", n2.outputs[0], f["fleck"] * 4, 1 - f["fleck"] * 2), r.inputs["Value"])
             nt.links.new(r.outputs[0], b.inputs["Base Color"])
+    if f.get("melange"):                                         # light and dark fibres spun together
+        n3 = nt.nodes.new("ShaderNodeTexNoise")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / 0.0011, 1 / 0.0060, 1)
+        nt.links.new(uv.outputs[0], mp.inputs["Vector"])
+        nt.links.new(mp.outputs[0], n3.inputs["Vector"])
+        n3.inputs["Detail"].default_value = 2
+        r = nt.nodes.new("ShaderNodeHueSaturation")
+        src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+        if src:
+            nt.links.new(src, r.inputs["Color"])
+        else:
+            r.inputs["Color"].default_value = (*rgb, 1)
+        nt.links.new(math("MULTIPLY_ADD", n3.outputs[0], f["melange"] * 4, 1 - f["melange"] * 2), r.inputs["Value"])
+        nt.links.new(r.outputs[0], b.inputs["Base Color"])
+    if f.get("nap"):                                             # milled wool, brushed one way: short fibres lying along it
+        def noise(sx, sy, detail=2.0, turn=0.0, rough=0.5):
+            n = nt.nodes.new("ShaderNodeTexNoise")
+            mp = nt.nodes.new("ShaderNodeMapping")
+            mp.vector_type = "TEXTURE"
+            mp.inputs["Scale"].default_value = (sx, sy, 1)
+            mp.inputs["Rotation"].default_value = (0, 0, np.radians(turn))
+            nt.links.new(uv.outputs[0], mp.inputs["Vector"])
+            nt.links.new(mp.outputs[0], n.inputs["Vector"])
+            n.inputs["Scale"].default_value = 1.0
+            n.inputs["Detail"].default_value = detail
+            n.inputs["Roughness"].default_value = rough
+            return n.outputs[0]
+        fine, cross = noise(0.00055, 0.0065), noise(0.00070, 0.0050, turn=23)
+        felt, patches = noise(0.0045, 0.0070), noise(0.055, 0.085, 3.0)
+        c = lambda v, k: math("MULTIPLY", math("SUBTRACT", v, 0.5), k)          # noqa: E731
+        shade = math("ADD", math("ADD", c(fine, 1.5), c(cross, 1.1)), math("ADD", c(felt, 0.45), c(patches, 0.55)))
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        e = ramp.color_ramp.elements
+        e[0].position, e[1].position = 0.0, 1.0
+        lo = tuple(v * k for v, k in zip(rgb, (0.66, 0.60, 0.55)))
+        hi = tuple(min(1.0, v * k) for v, k in zip(rgb, (1.42, 1.48, 1.55)))
+        e[0].color, e[1].color = (*lo, 1), (*hi, 1)
+        mid = ramp.color_ramp.elements.new(0.5)
+        mid.color = (*rgb, 1)
+        nt.links.new(math("ADD", math("MULTIPLY", shade, 0.5), 0.5, clamp=True), ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs[0], b.inputs["Base Color"])
+        add(math("ADD", math("MULTIPLY", fine, 0.00030), math("MULTIPLY", cross, 0.00022)))
+        add(math("MULTIPLY", felt, 0.00055))
+        b.inputs["Sheen Roughness"].default_value = 0.52
     if f["seam"]:
         d = attr("seam").outputs["Fac"]
         g = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", d, 0.0012), 2), -1))
@@ -180,56 +226,13 @@ def mesh_object(name, P, T, uv, seam, edge, trim, material):
     return ob
 
 
-EDITOR = {"cargo": "Cargo_jeans", "hoodie": "Washed_hoodie", "boots": "Lace-up_boots"}
-EDITOR_KEY = {"cargo": "trousers", "hoodie": "top", "boots": "shoes"}
-
-
-def editor_pieces(cid, pose):
-    """The editor's own garments with their seams, stitching and fabrics, put where the solver (carry_editor.py) or the
-    rig (the boots) has them in this pose."""
-    want = [g["preset"] for g in json.load(open(os.path.join(HERE, "patterns", "wardrobe.json")))[cid]["editor"]]
-    if not want:
-        return []
-    import beyond_rig as br
+def dress(cid, pose, holder=None, body=None, wear=()):
+    """Our own garments on one person: every part of finish.py's outfit as an object; skin under them is hidden."""
     d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-parts.npz"))
-    points = {g: d[f"worn_{g}"] for g in want}
-    was = set(bpy.data.objects)
-    holder, arm, meshes = br.load(os.path.join(OUT, "editor", f"{cid}-a.glb"), "worn")
-    out = []
-    for g in want:
-        ob = bpy.data.objects[f"worn_{EDITOR[g]}"]
-        ob.modifiers.clear()
-        ob.vertex_groups.clear()
-        ob.parent = None
-        ob.matrix_world.identity()
-        ob.shape_key_clear()
-        P = points[g]
-        assert len(P) == len(ob.data.vertices), (g, len(P), len(ob.data.vertices))
-        ob.data.vertices.foreach_set("co", P.astype(np.float32).ravel())
-        ob.data.update()
-        ob.name = f"{cid}_{ {'cargo': 'trousers', 'hoodie': 'hoodie', 'boots': 'shoes'}[g] }"
-        for s in ob.material_slots:
-            s.material = s.material.copy()
-            s.material.name = f"{cid} {EDITOR_KEY[g]} {s.material.name.split('.')[0]}"
-        if g == "cargo":                                         # plain clothes: without its straps, studs and tapes
-            off = d["cargo_off"]
-            bm = bmesh.new()
-            bm.from_mesh(ob.data)
-            bmesh.ops.delete(bm, geom=[v for v in bm.verts if off[v.index]], context="VERTS")
-            bm.to_mesh(ob.data)
-            bm.free()
-        out.append(ob)
-    for o in [o for o in bpy.data.objects if o not in was and o not in out]:
-        bpy.data.objects.remove(o, do_unlink=True)
-    return out
-
-
-def dress(cid, pose, holder=None, body=None):
-    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-parts.npz"))
-    objs = editor_pieces(cid, pose)
+    objs = []
     for i, p in enumerate(json.loads(str(d["index"]))):
         g = lambda k: d[f"{i}_{k}"]  # noqa: E731, B023
-        m = fabric(f"{cid} {p['key']}", tone(cid, p["key"]), p["kind"])
+        m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"])
         objs.append(mesh_object(f"{cid}_{p['name']}", g("P"), g("T"), g("uv"), g("seam"), g("edge"), g("trim"), m))
     if body is not None:
         hid = np.flatnonzero(d["hidden"])

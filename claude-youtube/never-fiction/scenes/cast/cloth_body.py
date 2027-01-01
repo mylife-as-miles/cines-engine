@@ -3,6 +3,9 @@ sewn), and the same body carried frame by frame from there into a film pose, wit
 
     $BPY -I cloth_body.py -- <character> [pose ...]
 
+Both poses come from the editor itself (editor.cjs package <character>:a,<pose>): one package holds the body in the A
+pose, the other the same body in the film pose with the editor's own corrective shapes and soft tissue.
+
 Writes $CAST_OUT/cloth/<character>-a.npz (form, landmarks) and <character>-<pose>.npz (frames, props). These hold
 Epic-derived geometry: they stay outside Git.
 
@@ -24,8 +27,7 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import beyond_rig as br  # noqa: E402
 
-SPEC = json.load(open(os.path.join(HERE, "cast_spec.json")))["characters"]
-OUT = os.environ.get("CAST_OUT", "/home/user/BeyondEngine/Projects/521-cast")
+OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 FRAMES = 48
 VOXEL = 0.009
 SPREAD = 6.0
@@ -159,17 +161,106 @@ def spread_legs(M, parents, deg=SPREAD):
     return out
 
 
+def package(cid, pose):
+    """The character as the editor wrote it in one pose: that pose is the rig's rest pose."""
+    holder, arm, meshes = br.load(os.path.join(OUT, "pkg", f"{cid}-{pose}", "character.glb"), cid)
+    body = next(o for o in meshes if any(m and m.name.split(".")[0] == "Character surface" for m in o.data.materials))
+    return holder, arm, body, worn(cid, pose, [o for o in meshes if o is not body])
+
+
+def garment_of(o):
+    """What the editor says a mesh belongs to: {id, type, name}, or None for the body, eyes and hair."""
+    g = o.get("ultrahumanGarment")
+    return {k: str(g[k]) for k in ("id", "type", "name") if k in g.keys()} if g is not None else None
+
+
+def outline(q):
+    """Convex outline of flat points, counter-clockwise."""
+    q = np.unique(np.round(q, 6), axis=0)
+    q = q[np.lexsort((q[:, 1], q[:, 0]))]
+
+    def half(r):
+        h = []
+        for p in r:
+            while len(h) > 1 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0:
+                h.pop()
+            h.append(p)
+        return h[:-1]
+    return np.array(half(q) + half(q[::-1]))
+
+
+def last(P, step=0.007, n=72):
+    """One shoe's outer form as a closed solid: its outline at every height, from the sole to its top edge."""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    u = np.stack([np.cos(a), np.sin(a)], 1)
+    rings = []
+    for z in np.linspace(P[:, 2].min(), P[:, 2].max(), int(np.ptp(P[:, 2]) / step) + 2):
+        h = P[np.abs(P[:, 2] - z) < 0.9 * step, :2]
+        if len(h) < 10:
+            continue
+        h = outline(h)
+        c = (h.min(0) + h.max(0)) / 2
+        e = np.roll(h, -1, 0) - h
+        m = np.stack([e[:, 1], -e[:, 0]], 1) / np.maximum(np.linalg.norm(e, axis=1, keepdims=True), 1e-9)
+        away, d = m @ u.T, ((h - c) * m).sum(1)[:, None]
+        r = np.where(away > 1e-6, d / np.maximum(away, 1e-6), np.inf).min(0)
+        rings.append(np.c_[c + u * r[:, None], np.full(n, z)])
+    R = np.array(rings)
+    k = len(R)
+    i, j = np.meshgrid(np.arange(k - 1), np.arange(n), indexing="ij")
+    q = (i * n + j).ravel()
+    w = (i * n + (j + 1) % n).ravel()
+    T = np.vstack([np.stack([q, w, w + n], 1), np.stack([q, w + n, q + n], 1)])
+    lo, hi, r = k * n, k * n + 1, np.arange(n)
+    T = np.vstack([T, np.stack([np.full(n, lo), (r + 1) % n, r], 1), np.stack([np.full(n, hi), (k - 1) * n + r, (k - 1) * n + (r + 1) % n], 1)])
+    return np.vstack([R.reshape(-1, 3), R[0].mean(0), R[-1].mean(0)]), T
+
+
+def worn(cid, pose, meshes):
+    """What the editor dressed them in for this pose, as plain triangles; and its shoes once more as closed solids,
+    for a trouser leg to break on."""
+    out, index = {}, []
+    for o in meshes:
+        g = garment_of(o)
+        if o.type != "MESH" or g is None:
+            continue
+        P = posed_points(o)
+        o.data.calc_loop_triangles()
+        T = np.empty(3 * len(o.data.loop_triangles), np.int64)
+        o.data.loop_triangles.foreach_get("vertices", T)
+        k = str(len(index))
+        out[f"{k}:P"], out[f"{k}:T"] = P.astype(np.float32), T.reshape(-1, 3).astype(np.int32)
+        index.append(dict(g, mesh=o.name.split(".")[0].removeprefix(cid + "_"), material=[m.name for m in o.data.materials if m],
+                          shoe=bool(P[:, 2].max() < 0.45 and P[:, 2].min() < 0.08)))
+        print("WORN", index[-1], len(P), "z %.3f to %.3f" % (P[:, 2].min(), P[:, 2].max()))
+    feet = [out[f"{i}:P"] for i, g in enumerate(index) if g["shoe"]]
+    if feet:
+        Q = np.vstack(feet).astype(float)
+        for sd, sg in (("l", 1), ("r", -1)):
+            out[f"last_{sd}:P"], out[f"last_{sd}:T"] = last(Q[Q[:, 0] * sg > 0])
+    path = os.path.join(OUT, "cloth", f"{cid}-{pose}-worn.npz")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    np.savez_compressed(path, index=json.dumps(index), **out)
+    return out
+
+
 def a_pose(cid):
     fresh()
-    holder, arm, meshes = br.load(os.path.join(OUT, "editor", f"{cid}-a.glb"), cid)
-    body = bpy.data.objects[f"{cid}_Fitted_body"]
+    holder, arm, body, on = package(cid, "a")
     P, T, names, W = raw_mesh(body)
     E = posed_points(body)
     print("A pose: raw against evaluated, max mm", np.abs(P - E).max() * 1000)
     M0, parents = bone_worlds(arm)
     M = spread_legs(M0, parents)
     E = skinned(E, W, names, M, {n: m.inverted() for n, m in M0.items()})
-    Q, F = form(E, T)
+    A, B = [E], [T]                                                # the body stands in its shoes: cloth meets those
+    for sd in "lr":
+        if f"last_{sd}:P" in on:
+            D = np.array(M[f"foot_{sd}"] @ M0[f"foot_{sd}"].inverted())
+            B.append(on[f"last_{sd}:T"] + sum(len(q) for q in A))
+            A.append(on[f"last_{sd}:P"] @ D[:3, :3].T + D[:3, 3])
+    Q, F = form(np.vstack(A), np.vstack(B))
+    print("FORM stands from %.3f to %.3f, bare sole %.3f" % (Q[:, 2].min(), Q[:, 2].max(), E[:, 2].min()))
     ids, bary = bind(Q, E, T)
     wq = np.einsum("ij,ijk->ik", bary, W[ids])
     dom = {}
@@ -185,7 +276,7 @@ def a_pose(cid):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez_compressed(path, form=Q.astype(np.float32), faces=F.astype(np.int32), arm=arm_w.astype(np.float32),
                         head=head_w.astype(np.float32), leg=leg_w.astype(np.float32), left=side_l,
-                        joints=json.dumps(J), skin=E.astype(np.float32), skin_faces=T.astype(np.int32))
+                        joints=json.dumps(J), skin=E.astype(np.float32), skin_faces=T.astype(np.int32), shod=len(A) > 1)
     print("FORM", cid, len(Q), "verts", path)
     return dict(P=E, T=T, names=names, W=W, M=M, parents=parents, Q=Q, F=F, ids=ids, bary=bary, wq=wq)
 
@@ -200,11 +291,8 @@ def mix(A, B, t):
 
 
 def frames(cid, pose, a):
-    import assemble
     fresh()
-    holder, arm, body = assemble.load(cid, pose)
-    import poses
-    poses.apply(cid, pose, holder, arm, type("B", (), {"obj": body}), [])
+    holder, arm, body, _ = package(cid, pose)
     bpy.context.view_layer.update()
     Mb, parents = bone_worlds(arm)
     final = posed_points(body)
@@ -222,16 +310,16 @@ def frames(cid, pose, a):
     inv = {n: a["M"][n].inverted() for n in order}
     # the pelvis stays where the film pose has it; the A pose is brought there
     shift = Mb["pelvis"].translation - a["M"]["pelvis"].translation
-    A = {n: Matrix.Translation(shift) @ m for n, m in a["M"].items()}
+    At = {n: Matrix.Translation(shift) @ m for n, m in a["M"].items()}
 
     def pose_at(t):
         w = {}
         for n in order:
             p = parents[n]
             if p in w:
-                w[n] = w[p] @ mix(A[p].inverted() @ A[n], Mb[p].inverted() @ Mb[n], t)
+                w[n] = w[p] @ mix(At[p].inverted() @ At[n], Mb[p].inverted() @ Mb[n], t)
             else:
-                w[n] = mix(A[n], Mb[n], t)
+                w[n] = mix(At[n], Mb[n], t)
         return w
 
     skin = lambda P, W, w: skinned(P, W, names, w, inv)  # noqa: E731
@@ -252,15 +340,6 @@ def frames(cid, pose, a):
             lo = [min(p[i] for p in c) for i in range(3)]
             hi = [max(p[i] for p in c) for i in range(3)]
             props[o.name] = (lo, hi)
-    if "floor" in pose:                                          # sitting on it: the seat is pressed flat against it
-        pel = J["pelvis"]
-        z = poses.floor_under(final, pel)
-        final = poses.press_seat(final, pel, z)
-        for k in range(FRAMES + 1):
-            t = k / FRAMES
-            on = np.clip((t - 0.6) / 0.4, 0, 1)
-            seq[k] = seq[k] + on * (poses.press_seat(seq[k], pel, z) - seq[k])
-        props["floor"] = ([-1.2, -1.6, z - 0.06], [1.2, 1.0, z])
     path = os.path.join(OUT, "cloth", f"{cid}-{pose}.npz")
     np.savez_compressed(path, frames=np.array(seq, np.float32), shift=np.array(shift), joints=json.dumps(J),
                         props=json.dumps(props), skin=final.astype(np.float32))

@@ -14,8 +14,8 @@ gives it its meaning in the judge's words: what she walked into was the stuff of
 | 1 | The Student Who Copied Dexter to Murder a Stranger | 50 | How far the copy went. Chapters 2 and 3. The only one with the name people will search for |
 | 2 | What He Left Out of His Plan to Murder a Stranger | 49 | An answer. It is the question of the hook, and it is answered at 8:16 |
 | 3 | He Murdered a Stranger, Then Booked the Room Again | 50 | The message sent at 3.35 in the morning. It is the first thing the film says |
-| 4 | He Murdered a Stranger, Then Told Police a Dog Bit Him | 54 | The lie, on the police's own camera, from 4:35 |
-| 5 | He Studied Forensics, Then Planned to Murder a Stranger | 55 | The irony: three phone calls are enough to catch him, at 8:04 |
+| 4 | He Murdered a Stranger, Then Told Police a Dog Bit Him | 54 | The lie, on the police's own camera, from 4:56 |
+| 5 | He Studied Forensics, Then Planned to Murder a Stranger | 55 | The irony: it comes down to three phone calls, at 8:04 |
 
 All five say “a Stranger” on purpose. Row 05.11 says “It calls her a stranger”, and that has to be true of the title the
 viewer pressed. With any other title the row becomes “She isn't in it.” I would publish with 1 or 3.
@@ -25,11 +25,11 @@ viewer pressed. With any other title the row becomes “She isn't in it.” I wo
 1. A student copies a killer from a television series, and in weeks of planning he leaves out other people.
 2. For its first half the film does what a programme does: he is in nearly every scene, up to the moment he books the
    room again with the police already inside it.
-3. Then his television clicks off and the same hours start again from Maria's kitchen, where the two things he doesn't
-   know are on their way: someone has raised the alarm, and another guest has come back to the house.
+3. Then his television clicks off and the same hours start again from Maria's kitchen, and we learn the two things he
+   doesn't know: someone has raised the alarm, and another guest has come back to the house.
 4. His plan needed a stranger, and there was no such person.
 5. When her family says “this is not entertainment, a headline”, the film admits that it has a headline too, gives Maria
-   its last minutes, and ends on something it isn't allowed to know: what her father wrote to the judge.
+   its last minute, and ends on something it doesn't know: what her father said in his statement to the judge.
 
 ## Chapters
 
@@ -37,9 +37,9 @@ viewer pressed. With any other title the row becomes “She isn't in it.” I wo
 | --- | --- | --- | --- | --- | --- |
 | 01 | The Keys | 0:00 | 0:40 | He books the room again. She is in it. So are the police | What did he leave out? |
 | 02 | The Programme | 0:40 | 2:03 | What he watched, what he bought, and what he still needed | “All he needed now was a person.” |
-| 03 | The Copy | 2:44 | 3:13 | His night, told the way he would have wanted it, until it falls apart | “Here are the same hours again, without him.” |
-| 04 | Home | 5:57 | 2:53 | The same night from her kitchen. The answer. His arrest | “Detectives asked him about the programme.” |
-| 05 | The Headline | 8:50 | 3:07 | His excuses, the judge, her family, and our own headline | Nothing. It stays with an empty chair |
+| 03 | The Copy | 2:44 | 3:13 | His night, with him in nearly every scene, until it falls apart | “Here are the same hours again, without him.” |
+| 04 | Home | 5:57 | 2:53 | The same night from her kitchen. The answer. His arrest | “Two days later, detectives asked him about the programme.” |
+| 05 | The Headline | 8:50 | 3:08 | His excuses, the judge, her family, and our own headline | Nothing. It stays with an empty chair |
 
 The first chapter has no card of its own, and the title card stands in for the card of the second.
 
@@ -49,11 +49,11 @@ after the turn, each time we say “stranger” we cut to her photograph.
 
 ## The script
 
-**1,291 narrated words, 11:57.** If the detective's and Ina Suci's words exist only in print and the narrator reads them, it
-is 1,388 words in the same time. Seconds are counted at the pace of the last film, gaps included.
+**1,296 narrated words, 11:59.** If the detective's and Ina Suci's words exist only in print and the narrator reads them, it
+is 1,393 words in about the same time. Seconds are counted at the pace of the last film, gaps included.
 
 - **Real voices** are marked and keep the published words, whole sentences, in their own order. Captions and a sound wave go
-  with them, and the caption may name the speaker.
+  with them. A caption may name the speaker, but none names him before 04.18.
 - **Light** is the brief's: Screen is his world, Record is the evidence table and the court, Home is gold and hers.
 - **CHECK** means the line needs a source opened before it is recorded.
 
@@ -82,9 +82,9 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 02.07 | The court heard what was on it. You don't need to. It was a list of things, and he needed somewhere to keep them. | `detective`'s hand, dark sleeve, turns the phone face down. Hold on the back of it. | Record | 9.5 |
 | 02.08 | Three days later he rented a storage locker. He told the staff it was for university, and he gave them his own phone number and his home address. This is the man who wasn't going to get caught. | `lockers`: plain doors, one tube unsteady, `student` from behind stopping at one of them. If it is cleared, the police still of him outside the storage unit, as released, the firm's sign out of frame. | Screen | 14.5 |
 | 02.09 | There's one part of the programme he didn't copy. The killer on television thinks he has a reason. | `student_room`: the light on the wall stops dead, as if someone had pressed pause. | Screen | 7 |
-| 02.10 | [REAL VOICE: Mr Justice Bryan, sentencing, “You then meticulously planned such a murder, before carrying your murderous plan into effect, inflicted not upon anyone who had done anything wrong, but upon an innocent stranger.”, remarks, J 5] [CHECK: the court film against the printed words; the same for 03.23, 05.06 and 05.15] | `court`: the judge himself if the film is cleared, otherwise the empty bench under tall cold windows. Captions and sound wave. | Record | 11.5 |
-| 02.11 | On the sixteenth of December he booked one bedroom for that Saturday night, in a shared house in Tividale, in the West Midlands. He'd looked up whether you stay with the host. | `evidence_table`: a paper calendar, the edge of the lamplight moving from the 16th to the 20th; the 25th is just outside it. Then the invented house in flat winter daylight: a bin, a wet drive. | Record, then Screen | 12 |
-| 02.12 | Maria lived a few minutes' drive away, with her partner. She'd come to England from Romania in 2021. Ina Suci, her partner's sister, said this about her. | `her_kitchen` in low winter sun: two cups on the draining board, `maria` from behind at the window. | Home | 10.5 |
+| 02.10 | [REAL VOICE: Mr Justice Bryan, “You then meticulously planned such a murder, before carrying your murderous plan into effect, inflicted not upon anyone who had done anything wrong, but upon an innocent stranger.”, sentencing remarks, paragraph 5] [CHECK: the court film against the printed words; the same for 03.23, 05.06 and 05.15] | `court`: the judge himself if the film is cleared, otherwise the empty bench under tall cold windows. Captions and sound wave. | Record | 11.5 |
+| 02.11 | On the sixteenth of December he booked one bedroom for that Saturday night, in a shared house in Tividale, in the West Midlands. He'd looked up whether the host stays there too. | `evidence_table`: a paper calendar, the edge of the lamplight moving from the 16th to the 20th; the 25th is just outside it. Then the invented house in flat winter daylight: a bin, a wet drive. | Record, then Screen | 12 |
+| 02.12 | Maria lived a few minutes' drive away, with her partner. She'd come to England from Romania in 2021. Ina Suci, her partner's sister, said this about her. [CHECK: her partner's sister is best supported; CBS says her brother's partner] | `her_kitchen` in low winter sun: two cups on the draining board, `maria` from behind at the window. | Home | 10.5 |
 | 02.13 | [REAL VOICE: Ina Suci, statement to the court, “[She] came to the UK to have a better life. She was a survivor.”, CBS News, 4 Dec 2026] Probably print only: then the narrator reads the same words. | `maria` from behind takes her scarf from a hook by the door. The words in quiet type, or captions and sound wave. | Home | 6 |
 | 02.14 | He had the things on his list. All he needed now was a person. | `lockers`: one door standing open, the locker empty. The bad tube steadies. | Screen | 5.5 |
 
@@ -99,7 +99,7 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 03.04 | At about eight o'clock, Maria rings her cousin, who isn't well and doesn't pick up. [CHECK: one interview with the cousin, repeated by others; the row can be lifted out whole] | `her_kitchen`: `maria` from behind, a phone at her ear. She waits, and lowers it. | Home | 6 |
 | 03.05 | When the room's ready, just after half past nine, he gets in touch with Maria. | `evidence_table`: a small clock at half past nine. A phone lights up beside it, nothing on it we can read. | Record | 6 |
 | 03.06 | She advertised as a sex worker. That's how he found her. The judge said it left her uniquely vulnerable, and that she had done nothing wrong. | `her_kitchen`: her phone lights up on the table, the one cold light in a gold room. `maria` from behind reaches for it. | Home | 10 |
-| 03.07 | At about quarter past ten she leaves home, in her own car. | `suitcase_hall`: `maria` from behind, plum coat, past a packed suitcase and out of the door. | Home | 5 |
+| 03.07 | At about quarter past ten she leaves home, in her own car. | `suitcase_hall`: `maria` from behind, camel coat, past a packed suitcase and out of the door. | Home | 5 |
 | 03.08 | He's spent thirty-two days on the things. He's been talking to her for less than an hour. | `evidence_table`: the calendar, a pencil line from 18 November to 20 December. Then the small clock again, not yet an hour on. | Record | 7 |
 | 03.09 | By ten twenty-two, her car is on the drive. | `drive_night`: her small car, nobody near it. 10.22 in quiet type. | Screen, gold on the car | 4 |
 | 03.10 | The judge said what she walked into was the stuff of nightmares, except that it was real. | Close on the car: frost starting on the roof, gold in the glass, the house soft behind it. | Screen, gold on the car | 7 |
@@ -115,7 +115,7 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 03.20 | The officer was very nearly right. | `pavement`: the kerb, empty now, blue light going round on it. | Screen | 3.5 |
 | 03.21 | At the hospital he finally admits to a nurse that he did it himself, with a knife. He doesn't say how. | `hospital_bay`: a curtain rail, a trolley wheel, `nurse` from behind, writing. The pen stops. | Screen | 8 |
 | 03.22 | And at three thirty-five he books the room again, and says thank you. | The first shot of the film again, on purpose: the clock, his back, the light on the curtain. | Screen | 5.5 |
-| 03.23 | [REAL VOICE: Mr Justice Bryan, sentencing, “However, you were wrong to believe that you would be able to go back and finish the job.”, remarks, J 30] | `court`: the judge, or the empty bench. We stop at the full stop: the next sentence has a private name in it. | Record | 7.5 |
+| 03.23 | [REAL VOICE: Mr Justice Bryan, “However, you were wrong to believe that you would be able to go back and finish the job.”, sentencing remarks, paragraph 30] | `court`: the judge, or the empty bench. We stop at the full stop: the next sentence has a private name in it. | Record | 7.5 |
 | 03.24 | That's his night. He's in nearly every scene of it. The main character usually is. | `student_room`: the light on the wall, an empty chair. After “usually is” it clicks off. An ordinary dark room. His television is finished. | Screen | 8 |
 | 03.25 | Here are the same hours again, without him. | Match cut: the hospital clock, 3.35; a kitchen clock, 10.15, in the same place in the frame. | Screen, then Home | 4 |
 
@@ -133,7 +133,7 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 04.07 | [REAL VOICE: Det Ch Insp Samantha Lewis, “It's really sad for her friend and her partner to know that whilst they were reporting her missing to the police, whilst they were making those inquiries to try and locate her, that she had been killed at that location.”, PA, 4 Dec 2026] If there is no recording, the narrator reads the same words. | The phone on the kitchen table, still dark. On “killed at that location”, her car on the drive, frost on the roof, gold in the glass. Two seconds of silence after it. | Home, then Screen with gold on the car | 17 |
 | 04.08 | The student doesn't know any of this. And there's something else he doesn't know. The other guest has come back. | `shared_hall` from inside, empty. On “the other guest”, a key turns in the front door: `guest` from behind, coat on. | Screen | 8 |
 | 04.09 | There's blood in the hall and on the stairs, and one of the bedroom doors has been left ajar. | `guest` stops at the foot of the stairs. We see his back, never what he sees. Then the landing: the door open a hand's width, plain dark behind it. We don't go nearer. | Screen | 7.5 |
-| 04.10 | The guest sees enough to ring his girlfriend to come and get him. At about twenty past two he sends the owner some photographs. Then he posts his key back through the door. | `guest` from behind out on the kerb, breath in the cold, a phone in his hand. Then the front door from inside: a key drops through the letterbox on to the mat. | Screen | 12.5 |
+| 04.10 | The guest sees enough to ring his girlfriend and ask her to fetch him. At about twenty past two he sends the owner some photographs. Then he posts his key back through the door. | `guest` from behind out on the kerb, breath in the cold, a phone in his hand. Then the front door from inside: a key drops through the letterbox on to the mat. | Screen | 13 |
 | 04.11 | The owner calls the police. At about twenty to three, officers go into the room and find her. | `officer_a` and `officer_b` from behind, in at the front door and up. The camera stays in the hall with the key on the mat. | Screen | 7 |
 | 04.12 | (no words) | Her car from the front. Blue light turns across it. The gold in the glass stays where it is. | Screen, gold on the car | 4 |
 | 04.13 | They soon know who she is. She has a tattoo, and it's her number on the car outside. | `officer_b` from behind beside the car, a torch on the ground, the plate out of frame. | Screen, gold on the car | 7 |
@@ -152,11 +152,11 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 05.00 | (breath, no words) | `evidence_table`, wide: lamp, papers, the small monitor. The interview room's own hum comes up. Chapter name. | Record | 4 |
 | 05.01 | [REAL VOICE: Benjamin Day and a detective, police interview. Asked if he knows the programme he smiles and says “no comment”. The detective: “Is it funny? No it's not funny.” PA, 4 Dec 2026] [CHECK: the detective's words are in one report, seen only in search; take them from the clip] | The released clip as it is, on the monitor, never more than a third of the frame. The screen is a thing on a table now. We leave it on the detective's words, not on his face. | Record | 13 |
 | 05.02 | He was charged on Christmas Eve. By the time of his trial he had another story: he'd been making a tribute to the programme, a video to post online, and Maria had attacked him. The judge called it untrue. | The camera goes on down the table, past the papers, to a window that is still dark. Then `court`, empty: the dock glass, the clock, tall cold windows. | Record | 15 |
-| 05.03 | On the second day he pleaded guilty. Later he told a psychiatrist he'd been there “to try and get away with homicide”. | The dock door. Then the judge's page, only this line in frame, the lamp on it. | Record | 8.5 |
+| 05.03 | On the second day of the trial he pleaded guilty. Later he told a psychiatrist he'd been there “to try and get away with homicide”. | The dock door. Then the judge's page, only this line in frame, the lamp on it. | Record | 9.5 |
 | 05.04 | A criminologist told the BBC that the link to the programme was “a bit of a red herring”. The judge was sure he'd set out to copy it. They could both be right. The room came from television. The decision was his own. [CHECK: the criminologist's words, seen only in search; spare line A if they fail] | `student_room` by ordinary daylight: the bare wall where the light used to be. Nothing on it. | Screen | 16 |
 | 05.05 | Two psychiatrists found that he's autistic. The judge said that could explain the obsession. It couldn't explain the decision. For autistic people to commit murder, he said, is vanishingly rare. | `court`: the bench, two bound reports on it with plain covers. Then the page, the lamp on “the decision to translate this into a fatal act was his own”. | Record | 11.5 |
-| 05.06 | [REAL VOICE: Mr Justice Bryan, sentencing, “You made a conscious and deliberate decision to commit what you knew was murder, and that murder was both premeditated and meticulously planned.”, remarks, J 38, where the page misprints “premediated”] | The judge, or the bench from below in one slow move. Captions and sound wave. | Record | 9.5 |
-| 05.07 | In December he was given a life sentence. He'll serve at least twenty-four years and two hundred and sixty-four days. | The dock from behind its glass: an empty chair. The door at the back of it closes. | Record | 8 |
+| 05.06 | [REAL VOICE: Mr Justice Bryan, “You made a conscious and deliberate decision to commit what you knew was murder, and that murder was both premeditated and meticulously planned.”, sentencing remarks, paragraph 38, where the page misprints “premediated”] | The judge, or the bench from below in one slow move. Captions and sound wave. | Record | 9.5 |
+| 05.07 | The following December, he was given a life sentence. He'll serve at least twenty-four years and two hundred and sixty-four days. | The dock from behind its glass: an empty chair. The door at the back of it closes. | Record | 8 |
 | 05.08 | The judge had statements from the people who loved Maria. This is what Ina Suci said in hers. | The judge's page, the lamp on “real people who miss her”. Gold has reached the edge of the paper. | Record, turning to Home | 7 |
 | 05.09 | [REAL VOICE: Ina Suci, statement to the court, “For my family this is not entertainment, a headline. We are the ones who must continue living with the consequences.”, CBS News, 4 Dec 2026] Probably print only: then the narrator reads the same words, and has to answer them. | `suitcase_hall`: the hook where her coat was, a wrapped parcel, the suitcase. Nobody. A breath between the two sentences, two seconds of silence after them. | Home | 12 |
 | 05.10 | This film has a headline too. We wrote it so that you'd press play, and you did. | A living room at night, anybody's (`student_room` redressed: sofa, blanket, mug), from behind the sofa. On the screen is the first shot of this film. | Screen (ours) | 7 |
@@ -164,7 +164,7 @@ is 1,388 words in the same time. Seconds are counted at the pace of the last fil
 | 05.12 | And we started with him, because that's what people stay for. So we'll finish with Maria. | The living room. The screen goes off. In the black glass there is a gold window. | Screen, then Home | 7.5 |
 | 05.13 | [REAL VOICE: Ina Suci, statement to the court, “She came to try to have all the things she never had when she was growing up. He took that away from her.”, CBS News, 4 Dec 2026] Probably print only: then the narrator says “She came to try to have all the things she never had when she was growing up,” Ina Suci said. “He took that away from her.” | `her_kitchen`, early sun: her cup, a plant on the sill, `maria` from behind going out into the light. | Home | 9.5 |
 | 05.14 | The judge's remarks run to twelve pages. They're about him, and what he did. They have to be. Christmas comes up once. | `evidence_table`: twelve pages under the lamp, the window behind them going gold. A hand from a dark sleeve draws one out. | Record, turning to Home | 8.5 |
-| 05.15 | [REAL VOICE: Mr Justice Bryan, sentencing, “What is all the more poignant is that it was at the present time of year that Maria travelled every year to be with her family in Romania, and she will never again be able to return home for Christmas, she will never have the possibility of getting married and having children, and her father will never have the possibility of becoming a grandfather.”, remarks, J 32] | The page, only this passage in frame, the lamp on “return home for Christmas”. The lamp clicks off and the page is still lit, in gold. Match cut, white page to folded white napkin: `romania_table`. Candles, snow at the window, `father` from behind. | Record, then Home | 25 |
+| 05.15 | [REAL VOICE: Mr Justice Bryan, “What is all the more poignant is that it was at the present time of year that Maria travelled every year to be with her family in Romania, and she will never again be able to return home for Christmas, she will never have the possibility of getting married and having children, and her father will never have the possibility of becoming a grandfather.”, sentencing remarks, paragraph 32] | The page, only this passage in frame, the lamp on “return home for Christmas”. The lamp clicks off and the page is still lit, in gold. Match cut, white page to folded white napkin: `romania_table`. Candles, snow at the window, `father` from behind. | Record, then Home | 25 |
 | 05.16 | Her father gave the judge a statement as well. He asked for it not to be read in public. [CHECK: in two outlets, seen only in search; spare line F if it fails] | `father` from behind at the table, snow going past the window. The camera stays where it is. | Home | 9 |
 | 05.17 | We don't know what it says. | The empty chair, a place laid in front of it. | Home | 4 |
 | 05.18 | (no words) | Candle flame, snow, the house door beyond the chair. Room sound only. Calm space for the end screen. | Home | 8 |
@@ -200,8 +200,8 @@ Ready to record, for a check that fails or a minute to fill.
    starts. Try it on someone who doesn't know the case.
 4. **Chapter 4 may have only one real voice in it, the arrest.** If the detective's words exist only in print, the narrator
    carries two and a half minutes alone over quiet rooms. The hardest edit in the film is there.
-5. **A man may have to read a woman's words three times.** For 05.09 I think that helps, because he says the accusation and then
-   has to answer it. 05.13 would suffer. If the BBC clip turns out to have Ina Suci's own voice, its words are different ones,
+5. **A man may have to read two women's words.** For 05.09 I think that helps, because he says the accusation and then has to
+   answer it. 05.13 would suffer. If the BBC clip turns out to have Ina Suci's own voice, its words are different ones,
    and I would put them at 05.13.
 6. **The best scene depends on permission.** Rows 03.15 to 03.19, 04.18 and 05.01 are police material, and no published terms
    cover us. Without it, chapter 3 needs writing again, not just new pictures.

@@ -32,7 +32,7 @@ import evidence_mats as mt  # noqa: E402
 import tear as T  # noqa: E402
 
 MM = .001
-EXPOSURE = -.35
+EXPOSURE = -1.0
 NOISE_THRESHOLD = .02
 LAMP_RGB, GOLD_RGB, TV_RGB = (1.0, .865, .70), (1.0, .55, .16), (.12, .40, 1.0)
 # the film's print for this table: a soft shoulder, blue-black shade, fine grain; the lamp stays white, the gold stays gold
@@ -229,14 +229,14 @@ def window(name, at, along, up, cols, rows, azim, elev, watts, rgb, group, bar=4
     a, e = math.radians(azim), math.radians(elev); d = Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e))); A, U, V = (Vector((*q, 0)) * MM for q in (at, along, up)); mid = A + U / 2 + V / 2
     S = mid + d * far; area(name, S, mid, (src, src), watts, rgb, group, 24); c = mid + d * dist
     hit = lambda u, v: (lambda p: S + (p - S) * ((c - S).dot(d) / (p - S).dot(d)))(A + U * u + V * v)
-    bu, bv = bar * MM / U.length / 2, bar * MM / V.length / 2; R = 9.0; q = [(-R, 0, -R, R), (1, R, -R, R), (0, 1, -R, 0), (0, 1, 1, R)]
+    bu, bv = bar * MM / U.length / 2, bar * MM / V.length / 2; a, b = .30 * far / U.length, .30 * far / V.length; q = [(-a, 0, -b, b), (1, 1 + a, -b, b), (0, 1, -b, 0), (0, 1, 1, 1 + b)]
     q += [(i / cols - bu, i / cols + bu, 0, 1) for i in range(1, cols)] + [(0, 1, i / rows - bv, i / rows + bv) for i in range(1, rows)]
     v = [hit(*p) for u0, u1, v0, v1 in q for p in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
     g = mesh(name + "_frame", v, np.arange(len(v)).reshape(-1, 4), M["black"], smooth=False); g.visible_camera = g.visible_diffuse = g.visible_glossy = g.visible_transmission = False
     put(group, g); LIGHTS[name + "_frame"] = g; return g
 
 
-def only(light, blockers, things):
+def only(light, blockers):
     """Light linking: `blockers` throw a shadow in the named light alone."""
     for o in bpy.data.objects:
         if o.type == "LIGHT" and o.name != light:
@@ -291,13 +291,15 @@ def dial():
 
 
 def lights():
-    LIGHTS["lamp"] = spot("lamp", (-.175, .060, .360), (.030, .008, .008), 3.2, LAMP_RGB, 27, 1.0, .028, "always")
-    w = window("gold", (-27, 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33, 5.6, GOLD_RGB, "gold", bar=3.4)
-    area("tv", (-.125, -.175, .165), (-.014, -.043, 0), (.10, .06), 1.05, TV_RGB, "tv", 36)
+    """The lamp's white pool in the middle; the searchers' half in the light of a window; his half in a band of television light, as it
+    would come through a door left ajar. What each puts on the table (W/m2, measured): lamp about 4, window about 5, television about 5."""
+    LIGHTS["lamp"] = spot("lamp", (-.170, -.055, .365), (.030, .004, .008), 11.0, LAMP_RGB, 27, 1.0, .028, "always")
+    w = window("gold", (-27, 1.0), (88, 2.5), (-20, 70), 3, 2, 17, 33, 3.7, GOLD_RGB, "gold", bar=3.4)
+    v = window("tv", (-118, -63), (236, 9), (10, 47), 1, 1, -118, 30, .85, TV_RGB, "tv", bar=0, dist=.36, far=1.2, src=.055)
     a = lambda az, el, d: Vector((math.sin(math.radians(az)) * math.cos(math.radians(el)), math.cos(math.radians(az)) * math.cos(math.radians(el)), math.sin(math.radians(el)))) * d
     spot("pool", (-.10, .12, .38), (.060, 0, 0), 4.2, LAMP_RGB, 19, .9, .022, "pool")
     spot("two_gold", a(52, 31, .6), (0, 0, 0), 9.5, GOLD_RGB, 30, .9, .008, "two"); spot("two_tv", a(-64, 31, .6), (0, 0, 0), 9.5, TV_RGB, 30, .9, .008, "two")
-    only("gold", [w], None)
+    only("gold", [w]); only("tv", [v])
 
 
 def hook():

@@ -6,7 +6,7 @@ import os
 import numpy as np
 from scipy.spatial import ConvexHull
 
-OUT = os.environ.get("CAST_OUT", "/home/user/BeyondEngine/Projects/521-cast")
+OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 
 
 def hull(P):
@@ -27,6 +27,7 @@ class Wearer:
         self.cid = cid
         self.P, self.F = d["form"].astype(float), d["faces"].astype(int)
         self.arm, self.leg, self.head = d["arm"], d["leg"], d["head"]
+        self.shod = bool(d["shod"]) if "shod" in d.files else False          # the form already stands in its shoes
         self.J = {k: np.array(v) for k, v in json.loads(str(d["joints"])).items()}
         J, P = self.J, self.P
         self.shoulder = J["upperarm_l"]
@@ -252,6 +253,8 @@ class Wearer:
     def shoe_pads(self, thick=0.011):
         """Room for shoes: the hem of a trouser leg breaks on these, not on bare feet."""
         d = np.zeros(len(self.P))
+        if self.shod:
+            return d + 0.0
         for sd, sg in (("l", 1), ("r", -1)):
             a = self.J[f"foot_{sd}"]
             q = self.P - a

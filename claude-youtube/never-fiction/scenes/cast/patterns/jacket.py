@@ -36,8 +36,9 @@ def sleeve_place(w, side, perim, ch, top=0.045, gap=0.0):
     return at
 
 
-def two_piece_sleeve(g, w, side, armhole, total, wrist, bicep, ease=0.025, shift=0.024, cloth=SUITING):
-    """Top and under sleeve drawn folded flat (x forward, y up the arm, 0 at the underarm line)."""
+def two_piece_sleeve(g, w, side, armhole, total, wrist, bicep, ease=0.025, shift=0.024, cloth=SUITING, top_at=0.045):
+    """Top and under sleeve drawn folded flat (x forward, y up the arm, 0 at the underarm line). top_at: how far above
+    the shoulder joint the cap's top lies (below it: negative, a dropped shoulder)."""
     b = bicep / 4                                              # half the folded width
     want = armhole * (1 + ease)
     wr = wrist / 4
@@ -58,7 +59,7 @@ def two_piece_sleeve(g, w, side, armhole, total, wrist, bicep, ease=0.025, shift
                          (b + sh - 0.010, (ye + yw) / 2), (b + sh + 0.008, yw))
     k = curve((-b, 0.5 * ch), (-b - 0.001, 0.0), (-b + 0.006, ye), (b + 0.008 - 2 * wr - 0.012, (ye + yw) / 2),
               (b + 0.008 - 2 * wr, yw - 0.006))
-    at = sleeve_place(w, side, bicep, ch)
+    at = sleeve_place(w, side, bicep, ch, top=top_at)
     width = lambda y: np.interp(y, [yw, ye, 0], [2 * wr, (2 * wr + 2 * b) / 2 + 0.01, 2 * b])  # noqa: E731
     mid = lambda y: np.interp(y, [yw, ye, 0], [b + 0.008 - wr, (b - 0.02 - b + 0.006) / 2, 0])  # noqa: E731
 

@@ -66,7 +66,7 @@ Generic adults, no likeness of anyone. Real clothes, real hair. Mostly from behi
 
 | id | Who | Clothes |
 | --- | --- | --- |
-| `maria` | a young woman, long dark hair, from behind only | long wool winter coat in deep plum, scarf, jeans, boots |
+| `maria` | a young woman, long dark hair, from behind only | long camel wool coat with a tied belt, soft cream scarf, pale rib jumper, grey wool trousers, dark leather shoes; long straight black hair. Cloth and hair follow the real photographs the author was shown (`DECISIONS.md`, "Her clothes"), never the people in them |
 | `student` | a young man, ordinary, from behind only | plain grey-blue hooded sweatshirt, dark jeans, trainers without marks |
 | `partner` | a man in his twenties, at home late, from behind | soft jumper, joggers, socks |
 | `friend` | a woman in her twenties, phone at her ear, from behind or three-quarter back | big cardigan, leggings or soft trousers |

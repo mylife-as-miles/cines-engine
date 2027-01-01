@@ -46,9 +46,11 @@ def sweet_crust():
     c = k.mix(nt, k.ramp(nt, q, 0.45, 0.95), c, (0.095, 0.027, 0.0085))
     c = k.mix(nt, k.ramp(nt, f, 0.58, 0.72, 0.0, 0.35), c, (0.060, 0.018, 0.007))
     k.put(nt, c, b.inputs["Base Color"])
-    k.put(nt, k.ramp(nt, n, 0.3, 0.7, 0.24, 0.44), b.inputs["Roughness"])
-    k.set_(b, spec=0.5, coat=0.45, coat_rough=0.16)
-    k.bump(nt, b, k.add(nt, n, k.mul(nt, f, 0.25)), 0.5, 0.0022)
+    wash = k.ramp(nt, t, 0.42, 0.78, soft=True)                    # the egg wash is on the crown only; the tin's side is dull and porous
+    k.put(nt, k.add(nt, k.ramp(nt, n, 0.3, 0.7, 0.27, 0.44), k.mul(nt, k.sub(nt, 1.0, wash), 0.30)), b.inputs["Roughness"])
+    k.put(nt, k.mul(nt, wash, 0.36), b.inputs["Coat Weight"])
+    k.set_(b, spec=0.42, coat_rough=0.18)
+    k.bump(nt, b, k.add(nt, n, k.mul(nt, f, 0.45)), 0.55, 0.0024)
     return m
 
 
@@ -59,9 +61,9 @@ def cut(name, pic, w, h):
     c, _ = k.image(nt, pic, uv, extend="EXTEND")
     g, _ = k.image(nt, pic + "_h", uv, data=True, extend="EXTEND")
     k.put(nt, c, b.inputs["Base Color"])
-    k.set_(b, rough=0.82, spec=0.25, sss=0.25, sss_scale=0.004)
+    k.set_(b, rough=0.84, spec=0.20, sss=0.30, sss_scale=0.004)
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.6, 0.3)
-    k.bump(nt, b, g, 0.9, 0.0016)
+    k.bump(nt, b, g, 0.65, 0.0014)
     return m
 
 
@@ -75,27 +77,31 @@ def peel():
     c = k.mix(nt, k.ramp(nt, slow, 0.3, 0.7), (0.700, 0.185, 0.0125), (0.800, 0.270, 0.022))
     c = k.mix(nt, k.ramp(nt, r, 0.0, 1.0, 0.0, 0.35), c, (0.780, 0.330, 0.030))
     c = k.mix(nt, k.ramp(nt, k.add(nt, z, k.mul(nt, k.sub(nt, slow, 0.5), 0.012)), 0.0290, 0.0365, 0.0, 0.5), c, (0.420, 0.300, 0.040))
-    pit = k.cells(nt, o, 560.0)
+    pit = k.cells(nt, o, 780.0)
     c = k.mix(nt, k.ramp(nt, pit, 0.28, 0.05, 0.0, 0.35), c, (0.560, 0.130, 0.008))
     k.put(nt, c, b.inputs["Base Color"])
     k.put(nt, k.ramp(nt, slow, 0.3, 0.7, 0.30, 0.42), b.inputs["Roughness"])
     k.set_(b, spec=0.5, sss=0.35, sss_scale=0.006)
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.08)
     w = k.bump(nt, None, slow, 0.35, 0.004)
-    k.bump(nt, b, k.ramp(nt, pit, 0.0, 0.42, soft=True), 0.55, 0.00055, under=w)
+    k.bump(nt, b, k.ramp(nt, pit, 0.0, 0.40, soft=True), 0.45, 0.00045, under=w)
     return m
 
 
 def flesh():
+    """A segment in its skin: the juice shows through, white threads of pith along the back."""
     m, nt, b = k.new("orange flesh")
     o = k.obj(nt)
-    n = k.nz(nt, o, 90.0, 4, 0.62, stretch=(1, 1, 0.35))
-    c = k.mix(nt, k.ramp(nt, n, 0.35, 0.65), (0.740, 0.260, 0.025), (0.800, 0.400, 0.085))
-    c = k.mix(nt, k.ramp(nt, n, 0.60, 0.70, 0.0, 0.75), c, (0.800, 0.640, 0.420))
+    n, th = k.nz(nt, o, 150.0, 4, 0.62, stretch=(1, 1, 0.30)), k.nz(nt, o, 260.0, 3, 0.7, stretch=(1, 1, 0.10))
+    x, y, _ = k.xyz(nt, o)
+    r = k.math_(nt, "SQRT", k.add(nt, k.mul(nt, x, x), k.mul(nt, y, y)))
+    c = k.mix(nt, k.ramp(nt, n, 0.35, 0.65), (0.640, 0.145, 0.0085), (0.780, 0.270, 0.026))
+    c = k.mix(nt, k.mul(nt, k.ramp(nt, th, 0.57, 0.66), k.ramp(nt, r, 0.008, 0.024, 0.15, 0.75)), c, (0.800, 0.620, 0.400))
     k.put(nt, c, b.inputs["Base Color"])
-    k.set_(b, rough=0.36, spec=0.45, sss=0.6, sss_scale=0.008)
-    b.inputs["Subsurface Radius"].default_value = (1.0, 0.42, 0.10)
-    k.bump(nt, b, n, 0.4, 0.0012)
+    k.put(nt, k.ramp(nt, n, 0.3, 0.7, 0.28, 0.46), b.inputs["Roughness"])
+    k.set_(b, spec=0.45, sss=0.35, sss_scale=0.005)
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.25, 0.04)
+    k.bump(nt, b, k.add(nt, n, k.mul(nt, th, 0.6)), 0.55, 0.0011)
     return m
 
 
@@ -210,9 +216,9 @@ def bread_half(name, parent):
         V.append(P)
         T.append(np.clip(0.25 + 0.75 * up, 0, 1) * (1 - 0.75 * (1 - crack) ** 2) * (1 - 0.8 * slash))
     n = len(O)
-    k.mesh(name, np.concatenate(V), k.grid_faces(n, rows, wrap=True), M["crust"], parent=parent, tone=np.concatenate(T))
+    k.mesh(name, np.concatenate(V), k.grid_faces(n, rows, wrap=True)[:, ::-1], M["crust"], parent=parent, tone=np.concatenate(T))
     Vd, Fd, Td = _disc(V[0], _pic(O, 0.26, 0.13))
-    k.mesh(name + "_cut", Vd, _flip(Fd), M["bread cut"], uv=Td, parent=parent)
+    k.mesh(name + "_cut", Vd, Fd, M["bread cut"], uv=Td, parent=parent)
 
 
 def slice_(name, outline, t, w, h, cut_m, crust_m, parent, bend=0.0, seed=1, bite=None):
@@ -230,13 +236,13 @@ def slice_(name, outline, t, w, h, cut_m, crust_m, parent, bend=0.0, seed=1, bit
     for r in rows:
         r[:, 1] += bend * (r[:, 2] / 0.1) ** 2 + 0.0008 * fractal(r[:, 0] / 0.03, r[:, 2] / 0.03, seed, 2)
     tone = np.tile(smooth((O[:, 1] - 0.02) / 0.06), 5)
-    k.mesh(name, np.concatenate(rows), k.grid_faces(n, 5, wrap=True), M[crust_m], parent=parent, tone=tone)
+    k.mesh(name, np.concatenate(rows), k.grid_faces(n, 5, wrap=True)[:, ::-1], M[crust_m], parent=parent, tone=tone)
     uv = _pic(O, w, h)
     for s, r in ((0, rows[0]), (1, rows[-1])):
         V, F, T = _disc(r, uv)
         if s:
             T = np.stack([1 - T[:, 0], T[:, 1]], 1)
-        k.mesh(f"{name}_face{s}", V, _flip(F) if s == 0 else F, M[cut_m], uv=T, parent=parent)
+        k.mesh(f"{name}_face{s}", V, F if s == 0 else _flip(F), M[cut_m], uv=T, parent=parent)
 
 
 def sweet_loaf(name, parent, L=0.205):
@@ -265,12 +271,12 @@ def sweet_loaf(name, parent, L=0.205):
         P = np.stack([x * (0.90 + 0.10 * end ** 0.5) * (1 + 0.006 * fractal(y / 0.03, z / 0.02, 412, 2)), np.full(n, y), zt * (0.84 + 0.16 * end ** 0.5)], 1)
         V.append(P)
         T.append(np.where(top > 0.3, 0.10 + 0.95 * tn, 0.30 + 0.25 * smooth(z / 0.05)) * (0.7 + 0.3 * end))
-    k.mesh(name, np.concatenate(V), k.grid_faces(n, rows, wrap=True), M["sweet crust"], parent=parent, tone=np.concatenate(T))
+    k.mesh(name, np.concatenate(V), k.grid_faces(n, rows, wrap=True)[:, ::-1], M["sweet crust"], parent=parent, tone=np.concatenate(T))
     Vd, Fd, Td = _disc(V[0], _pic(O, 0.15, 0.14), 8)
-    k.mesh(name + "_cut", Vd, _flip(Fd), M["sweet cut"], uv=Td, parent=parent)
+    k.mesh(name + "_cut", Vd, Fd, M["sweet cut"], uv=Td, parent=parent)
     c = V[-1].mean(0) + (0, 0.004, 0)
     i = np.arange(n)
-    k.mesh(name + "_end", np.concatenate([V[-1], c[None]]), [np.stack([i, (i + 1) % n, np.full(n, n)], 1).astype(np.int32)], M["sweet crust"], parent=parent, tone=np.full(n + 1, 0.5))
+    k.mesh(name + "_end", np.concatenate([V[-1], c[None]]), [np.stack([(i + 1) % n, i, np.full(n, n)], 1).astype(np.int32)], M["sweet crust"], parent=parent, tone=np.full(n + 1, 0.5))
     # coarse sugar and chopped walnuts that stayed on the crust
     rng = np.random.default_rng(3)
     A = np.array(V)

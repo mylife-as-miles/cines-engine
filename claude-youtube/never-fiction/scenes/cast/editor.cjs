@@ -20,7 +20,7 @@ const log=(...a)=>console.log(new Date().toISOString().slice(11,19),...a)
 fs.mkdirSync(OUT,{recursive:true});fs.mkdirSync(SHOTS,{recursive:true})
 
 // Opens on a preset adult who is already dressed.
-async function session(opening='noa',size={width:1440,height:900}){
+async function session(opening='noa',size={width:1100,height:760}){
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
   const page=await browser.newPage({viewport:size,acceptDownloads:true})
   page.setDefaultTimeout(1500000)
@@ -64,9 +64,22 @@ async function person(s,id,{outfit}={}){
     await forma.replace(state,{id:forma.saveId,fit:true,keep:true,resetFace:true})
   },record)
   await s.settle(2500)
+  await fit(s,id)
   const o=await s.cmd('list_outfit')
   log(id,'in',Math.round((Date.now()-t0)/1000),'s, wearing',o.layers.map(l=>l.preset||l.name).join(', '))
   return o
+}
+
+// Fit of a library garment, from the spec: "fit":{"hoodie":{"ease":-3,"length":112}}.
+async function fit(s,id){
+  for(const [preset,values] of Object.entries(spec.characters[id].fit||{})){
+    let o=await s.cmd('list_outfit')
+    const layer=o.layers.find(l=>l.preset===preset||l.type===preset)
+    if(!layer)throw Error(preset+' is not worn by '+id)
+    await s.cmd('adjust_garment',{version:o.version,id:layer.id,region:'whole',changes:Object.entries(values).map(([key,value])=>({group:'fit',key,value}))})
+    await s.settle(1500)
+    log('fitted',preset,JSON.stringify(values))
+  }
 }
 
 // What is worn and visible, and whether that is enough to take a picture.
@@ -99,15 +112,16 @@ async function capture(s,file,{angle='back',turn=0,focus='full',width=900,height
 }
 
 // The editor's pose: one of its own, with our joint and finger angles on top (cast_spec.json, poses.<name>).
-//   {"base":"contrapposto","angles":{"head":[x,y,z]},"digits":{"left":{...},"right":{...}}}
+//   {"base":"contrapposto","angles":{"head":[x,y,z]},"digits":{"left":{...},"right":{...}},"feet":{"left":[side,ahead,pitch,out,knee],"right":[...]}}
+// angles are added to the base pose, in degrees about each bone's own axes: x runs down the limb, y lowers the arm, z bends.
 async function pose(s,id,name){
   const p=name==='a'?{base:'a'}:spec.characters[id].poses?.[name]
   if(!p)throw Error('no pose '+name+' for '+id)
+  await s.page.evaluate(f=>{globalThis.castFeet=f},p.feet||null)
   await s.page.evaluate(p=>forma.edit(st=>{
     st.pose=p.base
     st.angles=p.angles?structuredClone(p.angles):{}
-    if(p.digits)st.digits=structuredClone(p.digits)
-    if(p.feet)st.feet=structuredClone(p.feet)
+    for(const side of ['left','right'])if(p.digits)Object.assign(st.digits[side]??={},p.digits[side]??p.digits.both)
   },'commit'),p)
   await s.settle(4000)
 }

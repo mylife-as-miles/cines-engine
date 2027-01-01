@@ -513,7 +513,7 @@ def turned(d, r_fold, lay):
     return inn, up
 
 
-def lapels(G, key, kind="suit", h=0.005, notch=0.50, thick=0.0028, roll=0.0034):
+def lapels(G, key, kind="suit", h=0.005, notch=0.50, thick=0.0028, roll=0.0034, lay=0.0042, soft=0.0030):
     """The jacket's lapels: cut past the roll line, turned back flat over the chest."""
     L = G.info["lapel"]
     B0, u, n = (np.array(L[k]) for k in ("start", "up", "out"))
@@ -527,8 +527,8 @@ def lapels(G, key, kind="suit", h=0.005, notch=0.50, thick=0.0028, roll=0.0034):
         x, t = flat_piece([outer, line(tip, corner), line(corner, (top, 0)), line((top, 0), (0.004, 0))], h)
         s, d = x[:, 0], x[:, 1]
         # softer roll toward the button, pressed flat at the chest
-        r = roll + 0.0030 * np.clip(1 - s / (0.55 * top), 0, 1)
-        inn, up = turned(d, r, 0.0042)
+        r = roll + soft * np.clip(1 - s / (0.55 * top), 0, 1)
+        inn, up = turned(d, r, lay)
         P, N, _, _ = G.at(f"front_{sd}", q(s, -inn), up)
         for _ in range(5):                                        # one even roll, whatever the cloth's mesh does there
             P = Draped.iron(P, t, 0.55)
@@ -575,7 +575,7 @@ def neck_run(G, sd):
 
 
 def turned_collar(G, name, key, kind, back_drop, side_drop, leaf, end=None, step=0.0055, rows=13, thick=0.0026, roll=0.0032, lay=0.0042,
-                  smooth=60, seam=True):
+                  smooth=60, seam=True, off=None):
     """A collar's fall, turned over the stand all round the neck.
 
     back_drop, side_drop: how far it reaches past the neck seam at the middle back and at the shoulder.
@@ -617,6 +617,8 @@ def turned_collar(G, name, key, kind, back_drop, side_drop, leaf, end=None, step
             D_ = ry + e + np.pi * roll * 0.5
             d = fr * D_
             inn, up = turned(d, roll, lay)
+            if off is not None:                                # heavy cloth does not cling: its edge stands off a little
+                up = up + off(sg * a / L) * np.clip((fr - 0.35) / 0.65, 0, 1) ** 1.5
             inn = inn * (ry + e) / max(inn[-1], 1e-9) if inn[-1] > 0 else inn
             on = inn <= ry
             X = np.zeros((rows, 3))
@@ -656,7 +658,7 @@ def turned_collar(G, name, key, kind, back_drop, side_drop, leaf, end=None, step
     return sheet(name, key, kind, x2, t, P, thick, offset=(0.9, 0))
 
 
-def jacket_collar(G, key, kind="suit", notch=0.50, leaf_up=0.012, leaf_out=0.026, **k):
+def jacket_collar(G, key, kind="suit", notch=0.50, leaf_up=0.012, leaf_out=0.026, back_drop=0.016, side_drop=0.022, **k):
     """The collar that meets the lapels in a notch."""
     L = G.info["lapel"]
     B0, u, n = (np.array(L[q]) for q in ("start", "up", "out"))
@@ -664,7 +666,7 @@ def jacket_collar(G, key, kind="suit", notch=0.50, leaf_up=0.012, leaf_out=0.026
     q = lambda s, d: B0 + s * u - d * n                                       # noqa: E731  folded back over the chest
     corner = q(top - 0.016, notch * W)
     tip = q(top - 0.016 + leaf_up, notch * W + leaf_out)
-    return turned_collar(G, "collar", key, kind, 0.016, 0.022, lambda sd: tip, end=lambda sd: np.vstack([line(q(top, 0), corner), line(corner, tip)[1:]]), **k)
+    return turned_collar(G, "collar", key, kind, back_drop, side_drop, lambda sd: tip, end=lambda sd: np.vstack([line(q(top, 0), corner), line(corner, tip)[1:]]), **k)
 
 
 def shirt_collar(G, key, kind="shirt", point=(0.040, 0.056), back_drop=0.011, side_drop=0.014, **k):
@@ -828,6 +830,100 @@ def finish_jacket(G, key="jacket", womens=False, coat=False, cuff_buttons=3):
             P, N, U, _ = G.at(n, lo + up * (0.034 + 0.0165 * k) + inw * 0.012, 0.0008)
             btn += button(P[0], N[0], U[0], 0.0075, 0.0028)
     return out, btn
+
+
+def wrap_ready(G, out=0.0036):
+    """A belt lies on the coat with its whole thickness, and is not half sunk into it."""
+    if "belt" in G.names:
+        v = np.unique(G.T[G.piece == G.names.index("belt")])
+        G.P[v] += G.N[v] * out
+        G.N = D.vertex_normals(G.P, G.T)
+
+
+def flat_x(G, edge, y):
+    """Where a pattern edge lies at a height, in the flat."""
+    e = np.array(G.info["cut"][edge])
+    e = e[np.argsort(e[:, 1], kind="stable")]
+    return float(np.interp(y, e[:, 1], e[:, 0]))
+
+
+def finish_wrap(G, x=None, key="coat", thick=0.0038):
+    """The belted coat: broad lapels and collar, the pleat down the middle of its back, slanted welts, thread loops for
+    the belt, and the belt's knot with its two ends."""
+    i, K = G.info, "coat"
+    zb, h = i["waist"], i["half"]
+    wave = lambda a: 0.0035 + 0.0022 * np.sin(5.1 * a + 0.9) + 0.0016 * np.sin(11.3 * a + 2.2)      # noqa: E731
+    out = lapels(G, key, K, h=0.0062, notch=0.42, thick=thick, roll=0.0052, lay=thick + 0.0012, soft=0.006)
+    out.append(jacket_collar(G, key, K, notch=0.42, leaf_up=0.020, leaf_out=0.042, back_drop=0.056, side_drop=0.062, thick=thick, roll=0.0056,
+                             lay=thick + 0.0014, step=0.0065, rows=23, smooth=70, off=wave))
+    # the pleat: the left half of the back folds over the right, open under the collar, caught by a tack between the blades
+    top, tack = i["back_neck"] + 0.001, i["back_neck"] - 0.215
+    cb = lambda y: flat_x(G, "back_l:cb", y)                                                       # noqa: E731
+    ys = np.linspace(tack, top, 30)
+    t = (ys - tack) / (top - tack)
+    fold = np.stack([[cb(y) for y in ys] - 0.015 * t ** 1.3 - 0.0012, ys], 1)
+    far = fold + np.stack([0.030 + 0.012 * t, np.zeros(len(t))], 1)
+    o = [fold, line(fold[-1], far[-1]), far[::-1], line(far[0], fold[0])]
+
+    def rise(q):
+        d = q[:, 0] - np.interp(q[:, 1], fold[:, 1], fold[:, 0])
+        k = np.clip(d / 0.026, 0, 1)
+        lift = (0.0030 + 0.0035 * np.clip((q[:, 1] - tack) / 0.10, 0, 1))
+        return lift * (1 - k * k * (3 - 2 * k)) - 0.0012 * k
+    out.append(patch(G, "pleat", key, K, "back_l", o, rise, 0.0026, h=0.006, stitched=False))
+    P, N, U, V = G.at("back_l", (cb(tack), tack), 0.0040)            # the tack: a short satin-stitched bar
+    out.append(part("tack", key, K, *tube(np.linspace(P[0] - U[0] * 0.006, P[0] + U[0] * 0.006, 7), 0.0011, 8)))
+    # slanted welts, in the side front
+    a = np.radians(20)
+    R = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    for sd in "lr":
+        c = np.array([i["side_f"] + 0.062, zb - 0.165])
+        o = [q @ R + c for q in rounded(-0.021, 0.021, -0.080, 0.080, 0.003, top=False)]
+        out.append(patch(G, f"welt_{sd}", key, K, f"front_{sd}", o, lambda q: 0.0026 + 0.0 * q[:, 0], 0.0026, h=0.007))
+    if "belt" not in G.names:
+        return out, []
+    b2, L1 = i["belt"]["width"] / 2, float(np.ptp(G.K[G.piece == G.names.index("belt")][:, :, 0]))
+    W = flat_x(G, "back_l:side", zb) - cb(zb)
+    whole = W + flat_x(G, "side_l:front", zb) - i["side_x"] + h - i["side_f"]
+    thread = []
+    for sd, sg in (("l", 1), ("r", -1)):
+        u = sg * W / whole * L1 / 2
+        y = zb + b2 + 0.007
+        A = G.at(f"back_{sd}", (flat_x(G, f"back_{sd}:side", y), y), 0.0004)[0]
+        M = G.at("belt", [(u, v) for v in np.linspace(b2 - 0.002, -b2 + 0.002, 7)], 0.0018)[0]
+        y = zb - b2 - 0.007
+        B = G.at(f"back_{sd}", (flat_x(G, f"back_{sd}:side", y), y), 0.0004)[0]
+        C = np.vstack([A, M, B])
+        for _ in range(3):
+            C[1:-1] = 0.25 * C[:-2] + 0.5 * C[1:-1] + 0.25 * C[2:]
+        thread.append(tube(resample(C, 24), 0.00115, 8))
+    out.append(stack("loops", key, K, thread))
+    # the knot in front: one turn of the belt drawn tight over itself, and two long ends
+    P, N, U, V = G.at("belt", [(-L1 / 2 + 0.001, 0.0)], 0.0)
+    P, N = P[0], unit(N[0])
+    up = unit(V[0] if V[0][2] > 0 else -V[0])
+    sdw = np.cross(up, N)
+    na, nr = 40, 17
+    an = np.linspace(0, 2 * np.pi, na, endpoint=False)
+    rows = np.linspace(-1, 1, nr)
+    sq = lambda c, p=3.0: np.sign(c) * np.abs(c) ** (2 / p)                                        # noqa: E731
+    ring = []
+    for r in rows:
+        wd, dp = b2 * 1.06 + 0.004, 0.0105 + 0.0035 * np.cos(r * np.pi / 2)
+        c = P + N * 0.006 + sdw * (r * 0.021 * (1 + 0.12 * r)) + up * (0.004 * r)
+        ring.append(c + np.outer(wd * sq(np.cos(an)), up) + np.outer(dp * sq(np.sin(an)), N))
+    Q = np.vstack(ring)
+    F = grid_tris(nr, na, closed=True)
+    F = facing(Q, F, unit(Q - (P + N * 0.006)))
+    uv = np.stack([np.tile(np.linspace(0, 0.18, na), nr), np.repeat(rows * 0.021, na)], 1)
+    KK = np.concatenate([uv[F], np.full((len(F), 3, 1), FAR), np.repeat(np.abs(np.abs(rows) - 1) * 0.021, na)[F][..., None], np.zeros((len(F), 3, 1))], 2)
+    V_, F_, K_ = shell(Q, F, KK, thick)
+    out.append(part("knot", key, K, V_, F_, K_))
+    for k, (piece, dx, ln, lean) in enumerate((("front_r", -0.020, 0.66, 0.10), ("front_r", 0.030, 0.58, -0.04))):
+        o = [q + np.stack([lean * (zb - b2 - q[:, 1]), np.zeros(len(q))], 1) for q in
+             rounded(h + dx - b2, h + dx + b2, zb - b2 - ln, zb + 0.004, 0.003)]
+        out.append(patch(G, f"end_{k}", key, K, piece, o, lambda q, k=k: 0.0075 + 0.0050 * k + 0.004 * np.clip((q[:, 1] - zb + 0.10) / 0.10, 0, 1), thick, h=0.009))
+    return out, []
 
 
 def finish_trousers(G, key="trousers", belt=None, casual=False):
@@ -1065,25 +1161,39 @@ def press_under(G, over, gap):
 
 
 def editor_worn(cid, pose):
-    """The editor's own pieces this character wears, as posed by carry_editor.py (cloth) or the rig (boots): {name: (P, T)}."""
+    """What the editor dressed them in for this pose (cloth_body.py): a list of {id, type, name, mesh, shoe, P, T}, and
+    its shoes once more as closed solids."""
     import os
 
     from patterns.wearer import OUT
-    here = os.path.dirname(os.path.abspath(__file__))
-    want = [g["preset"] for g in json.load(open(os.path.join(here, "patterns", "wardrobe.json")))[cid]["editor"]]
-    if not want:
-        return {}
-    d = np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz"))
-    out = {}
-    for n in want:
-        f = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-{'boots' if n == 'boots' else 'carried'}.npz"))
-        out[n] = [f["P" if n == "boots" else n].astype(float), d[f"{n}_T"].astype(int)]
-    if "floor" in pose:                                            # sat on: nothing goes through the floor, layers keep their order
-        z = json.loads(str(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["props"]))["floor"][1][2]
-        for n in out:
-            if n != "boots":
-                out[n][0][:, 2] = z + 0.0012 * np.logaddexp(0, (out[n][0][:, 2] - z) / 0.0012)
-    return out
+    d = np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}-worn.npz"))
+    items = json.loads(str(d["index"]))
+    for i, g in enumerate(items):
+        g["P"], g["T"] = d[f"{i}:P"].astype(float), d[f"{i}:T"].astype(int)
+    return items, [Solid(d[f"last_{s}:P"], d[f"last_{s}:T"]) for s in "lr" if f"last_{s}:P" in d.files]
+
+
+def outward(P, T, body):
+    """The sheet of a garment that faces away from the body: its lining and its turned edges left out."""
+    a, b, c = (P[T[:, k]] for k in range(3))
+    _, m, _, ok = body.closest((a + b + c) / 3, 0.4)
+    return T[ok & ((unit(np.cross(b - a, c - a)) * m).sum(1) > 0.15)]
+
+
+def lies_under(P, body, solids, margin=0.03, reach=0.12):
+    """Points of an inner piece that the given clothes cover, with a margin left inside every opening; and every point
+    that has come out through them."""
+    _, m, _, ok = body.closest(P, 0.5)
+    under, out = np.zeros(len(P), bool), np.zeros(len(P), bool)
+    for s in solids:
+        t, _ = s.ray(P - m * 0.003, m, reach)
+        under |= ok & (t >= 0)
+        t, _ = s.ray(P + m * 0.0005, -m, 0.035)
+        out |= ok & (t >= 0)
+    seen = ~(under | out)
+    if seen.any():
+        under &= cKDTree(P[seen]).query(P)[0] > margin
+    return under | out
 
 
 def finish_top(G, key="shirt", kind="shirt", width=0.014):
@@ -1113,41 +1223,6 @@ def soft_heads(G, radius=0.030, rounds=50):
     fair(G, np.vstack(P), radius, rounds)
 
 
-def plain_jeans(d):
-    """Points of the editor's cargo jeans that are only trimmings: the pouches on its legs with their flaps and
-    stitching, its straps, the studs down its sides and the loose tapes. Plain clothes go without: the leg under them is
-    one whole piece of cloth."""
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import connected_components
-    P, T = d["cargo_P"].astype(float), d["cargo_T"].astype(int)
-    kind = np.array([str(m).split(".")[0] for m in d["cargo_names"]])[d["cargo_mat"]]
-    _, weld = np.unique(np.round(P * 1e5).astype(np.int64), axis=0, return_inverse=True)
-    W = weld.ravel()[T]
-    n = W.max() + 1
-    _, of = connected_components(coo_matrix((np.ones(2 * len(W)), (np.r_[W[:, 0], W[:, 1]], np.r_[W[:, 1], W[:, 2]])), (n, n)), False)
-    of = of[weld.ravel()]
-    lo, hi = np.full((of.max() + 1, 3), np.inf), np.full((of.max() + 1, 3), -np.inf)
-    np.minimum.at(lo, of, P)
-    np.maximum.at(hi, of, P)
-    size = hi - lo
-    tape = (size[:, 1] < 0.025) & (size[:, 2] > 0.14) & (hi[:, 2] < 0.64)
-    out = np.zeros(len(P), bool)
-    for k, where in (("straps", hi[:, 2] < 0.93), ("hardware", (hi[:, 2] < 0.93) & (np.abs(lo + hi)[:, 0] > 0.04)), ("seams", tape), ("stitches", tape)):
-        v = np.unique(T[kind == k])
-        out[v[where[of[v]]]] = True
-    pouch = (hi[:, 2] < 0.70) & (np.abs(lo + hi)[:, 0] > 0.30)
-    v = np.unique(T[kind == "pockets"])
-    v = v[pouch[of[v]]]
-    out[v] = True
-    near = cKDTree(P[v]).query(P)[0] < 0.012
-    for k in ("seams", "stitches", "hardware"):                    # what is sewn to the pouches
-        q = np.unique(T[kind == k])
-        share = np.bincount(of[q], near[q], of.max() + 1) / np.maximum(np.bincount(of[q], minlength=of.max() + 1), 1)
-        out[q[(share > 0.8)[of[q]] & (hi[of[q], 2] < 0.72)]] = True
-    loose = cKDTree(P[np.unique(T[kind == "whole"])]).query(P)[0]    # and what hung on them, clear of the leg
-    return out | ((np.bincount(of, loose) / np.bincount(of))[of] > 0.018)
-
-
 def outfit(cid, pose, names, log=print):
     """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide."""
     import os
@@ -1161,6 +1236,8 @@ def outfit(cid, pose, names, log=print):
     how = {n: FINISH[cid, n] for n in names}
     G = {n: Draped(os.path.join(folder, f"{cid}-{pose}-{n}.npz"), trim=how[n].get("trim", ()), smooth=how[n].get("smooth", 1)) for n in names}
     for n in names:
+        if "prepare" in how[n]:
+            how[n]["prepare"](G[n])
         if "soft_heads" in how[n]:
             soft_heads(G[n], **how[n]["soft_heads"])
         if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin
@@ -1177,22 +1254,21 @@ def outfit(cid, pose, names, log=print):
             L = G[n].info["lapel"]
             top_ = np.array(L["start"]) + np.array(L["up"]) * L["gorge"]
             fair(G[n], np.vstack([G[n].at(f"front_{sd}", top_)[0] for sd in "lr"]), 0.075, 140)
+            if not how[n].get("snug", True):                     # a coat that stands away from what is under it
+                continue
             u = [o for o in ("shirt", "top") if o in names]
             ps, ts = [skin] + [G[o].P for o in u], [skin_t] + [G[o].T for o in u]
             off = np.cumsum([0] + [len(q) for q in ps])
             snug(G[n], Solid(np.vstack(ps), np.vstack([t + o for t, o in zip(ts, off)])))
-    import shoes as sh
-    from patterns.wardrobe import SHOES
+    from patterns.wardrobe import OUTSIDE, replaced
     from patterns.wearer import Wearer
     w = Wearer(cid)
     skin_a = np.load(os.path.join(folder, f"{cid}-a.npz"))["skin"].astype(float)
-    worn = editor_worn(cid, pose)
-    shoe_parts = {}
-    if cid in SHOES:
-        pr, floor = sh.shoes(w, skin_a, skin_t, skin, **SHOES[cid])
-        shoe_parts = {k: q for k in ("shoes", "socks") if (q := [p for p in pr if p["key"] == k])}
-        log(f"  shoes: soles at {floor:.3f}")
-    on_feet = [Solid(p["P"], p["T"]) for p in shoe_parts.get("shoes", [])]
+    body_ = Solid(skin, skin_t)
+    worn, on_feet = editor_worn(cid, pose)
+    worn = [dict(g, no=i) for i, g in enumerate(worn) if not replaced(g, names)]
+    outer = [g for g in worn if g["type"] in OUTSIDE or g["id"] in OUTSIDE]      # the editor's own pieces worn over ours
+    outer_ = [Solid(g["P"], outward(g["P"], g["T"], body_)) for g in outer]
     for n in names:                                                # a trouser leg breaks over the shoe, not into it
         if how[n]["key"] == "trousers":
             for o in on_feet:
@@ -1201,6 +1277,8 @@ def outfit(cid, pose, names, log=print):
     solids, parts = {}, []
     for k in range(len(names) - 1, -1, -1):                        # outermost first: what lies under gives way
         n = names[k]
+        for o in outer_:
+            press_under(G[n], o, 0.003 + how[n].get("under", 0.002))
         for o in names[k + 1:][::-1]:
             over_ = solids[o]
             if how[n]["key"] == "trousers":                      # not up into a sleeve that hangs beside the hip
@@ -1214,7 +1292,9 @@ def outfit(cid, pose, names, log=print):
             if n == "shirt" and how[o]["key"] == "trousers" and names[-1] == o:
                 continue                                         # a shirt worn without a jacket: tucked in, kept whole
             drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
-        if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]):
+        for o in outer_:
+            drop |= covered(g.P, g.T, o, deep=h.get("margin", 0.025))
+        if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]) and not h.get("whole"):
             drop |= ~in_opening(g)
         elif n == "top" and "cardigan" in names[k + 1:]:           # under an open cardigan: all but the middle of its back
             i = g.names.index("back")
@@ -1223,7 +1303,7 @@ def outfit(cid, pose, names, log=print):
             drop |= (g.piece == i) & (nk > 0.085) & (q[:, 1] > g.info["hem"] + 0.12)
         if names[k + 1:] and not any(q.startswith("sleeve") for q in g.names):
             drop |= by_armhole(g, 0.05 if any(G[o].info.get("lapel") for o in names[k + 1:]) else 0.010)    # no sleeves of its own
-        cut = min([G[o].info["button_y"][0] + h.get("cut", -0.03) for o in names[k + 1:] if G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
+        cut = min([G[o].info["button_y"][0] + h.get("cut", -0.03) for o in names[k + 1:] if G[o].info.get("button_y") and G[o].info.get("lapel")], default=None) if n in ("shirt", "top") else None
         if cut is not None:                                      # below its top button a jacket is closed over the shirt
             front = np.isin(g.piece, [i for i, q in enumerate(g.names) if q.startswith("front")])
             drop |= front & (g.K[:, :, 1].max(1) < cut)
@@ -1247,38 +1327,15 @@ def outfit(cid, pose, names, log=print):
             for key in dict.fromkeys(b["key"] for b in buttons):
                 parts.append(merge([b for b in buttons if b["key"] == key], f"{n}_{key.replace(' ', '_')}s"))
         log(f"  {n}: {int(drop.sum())} of {len(drop)} triangles hidden under other layers, {len(extra)} details, {len(buttons)} button parts")
-    over = [solids["trousers"]] if "trousers" in solids else []
-    for k in ("hoodie", "cargo", "boots"):                        # outermost first, each inside what covers it
-        if k in worn:
-            p = worn[k][0]
-            for o in over:
-                p = tuck(p, worn[k][1], o, 0.003, rounds=8)
-            if k == "cargo":                                     # its waist only, and gently: a thigh carries the hoodie's hem
-                z = np.load(os.path.join(folder, f"{cid}-editor.npz"))["cargo_P"][:, 2]
-                v = p - worn[k][0]
-                size = np.linalg.norm(v, axis=1)
-                p = worn[k][0] + v * (np.clip((z - w.crotch - 0.05) / 0.05, 0, 1) * np.minimum(1, 0.010 / np.maximum(size, 1e-9)))[:, None]
-            if k == "boots" and "floor" in pose:                  # their soles stay flat on the floor
-                z0 = worn[k][0][:, 2]
-                p[:, 2] += (z0 - p[:, 2]) * np.clip((z0.min() + 0.06 - z0) / 0.03, 0, 1)
-            worn[k][0] = p
-            solids[k] = Solid(*worn[k])
-            if k == "hoodie":                                    # what lies under it goes by its sheet: the mesh itself has a lining
-                f = np.load(os.path.join(folder, f"{cid}-{pose}-carried.npz"))
-                over.append(Solid(f["hoodie_sheet"], f["hoodie_sheet_T"]))
-            else:
-                over.append(solids[k])
-    for k in shoe_parts:
-        q = shoe_parts[k]
-        if k == "socks" and "trousers" in solids:
-            for p in q:
-                p["P"] = tuck(p["P"].astype(float), p["T"], solids["trousers"], 0.004).astype(np.float32)
-        parts.append(merge(q, k))
-        solids[k] = Solid(parts[-1]["P"], parts[-1]["T"])
+    hide = {}
+    for g in worn:                                                 # and what the editor's pieces show of themselves under ours
+        if g not in outer:
+            hide[g["no"]] = lies_under(g["P"], body_, list(solids.values()) + outer_)
+            log(f"  {g['name']} ({g['mesh']}): {int(hide[g['no']].sum())} of {len(g['P'])} points hidden under our clothes")
     # skin under cloth is hidden, except a margin inside every opening
     N = D.vertex_normals(skin, skin_t)
     hid = np.zeros(len(skin), bool)
-    for s in solids.values():
+    for s in [*solids.values(), *outer_]:
         t, _ = s.ray(skin - N * 0.014, N, 0.10)
         hid |= t >= 0
     hid &= cKDTree(skin[~hid]).query(skin)[0] > 0.032
@@ -1302,24 +1359,17 @@ def outfit(cid, pose, names, log=print):
                 hid |= (w.arm[near] > 0.6) & (skin_a[:, 0] * sg > 0) & (((skin - W) @ d_ < t1 - 0.03) | (np.linalg.norm(skin - E, axis=1) < 0.09))
         if how[n]["key"] == "trousers":
             hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < G[n].info["top"] - 0.02)
-    if "socks" in shoe_parts or "boots" in worn:
-        hid |= skin_a[:, 2] < 0.21
-    if "cargo" in worn:
-        hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < (w.armpit - 0.03 if "hoodie" in worn else w.waist - 0.06))
-    if cid in SHOES:                                               # the foot is inside its shoe whatever the rays say
-        for sd, (Q, foot, an) in sh.flat_feet(w, skin_a, skin_t).items():
-            low = Q[:, 2] - Q[foot, 2].min()
-            hid |= foot & ((low < 0.045) | ((Q[:, 1] < an[1] - 0.075) & (low < 0.09)))
+    for o in on_feet:                                              # a foot is inside its shoe whatever the rays say
+        _, _, h_, ok = o.closest(skin, 0.3)
+        hid |= ok & (h_ < 0.004) & (skin[:, 2] < o.P[:, 2].max() - 0.025)
     log(f"  skin: {int(hid.sum())} of {len(hid)} points hidden")
     path = os.path.join(folder, f"{cid}-{pose}-parts.npz")
     arr = {"hidden": hid, "skin": skin.astype(np.float32), "skin_T": skin_t.astype(np.int32), "index": json.dumps([{k: p[k] for k in ("name", "key", "kind")} for p in parts])}
     for i, p in enumerate(parts):
         for k in ("P", "T", "uv", "seam", "edge", "trim"):
             arr[f"{i}_{k}"] = p[k]
-    for k, (P, _) in worn.items():
-        arr[f"worn_{k}"] = P.astype(np.float32)
-        if k == "cargo":
-            arr["cargo_off"] = plain_jeans(np.load(os.path.join(OUT, "cloth", f"{cid}-editor.npz")))
+    for k, v in hide.items():
+        arr[f"hide_{k}"] = v
     np.savez_compressed(path, **arr)
     log(f"  {path}")
     return parts

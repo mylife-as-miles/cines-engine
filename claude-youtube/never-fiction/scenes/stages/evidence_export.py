@@ -1,7 +1,7 @@
 """Hands the evidence table to the moving renderer (gfx/table): every mesh as triangles with its own matrix, and the oak's colour,
 roughness and relief baked from the Cycles material, so that both renderers show one table.
 
-    <bpy python> -I scenes/stages/evidence_export.py [--wood 7168x4096] [--no-wood]     # writes out/gfx/cache/table.npz, out/gfx/tex/oak_*.png
+    <bpy python> -I scenes/stages/evidence_export.py [--wood 6144x3511] [--no-wood]     # writes out/gfx/cache/table.npz, out/gfx/tex/oak_*.png
 """
 import os
 import sys
@@ -40,11 +40,11 @@ def main():
     bpy.context.view_layer.update(); v, i = tri(T); v[:, 6:8] = (v[:, :2] - np.array(AREA[:2])) / np.array(AREA[2:]); o["table.v"], o["table.i"], o["table.m"], o["table.mat"] = v, i, np.array(T.matrix_world), np.array("oak")
     o["stand"] = np.array(E.stand_matrix()); os.makedirs(os.path.join(OUT, "cache"), exist_ok=True); np.savez(os.path.join(OUT, "cache", "table.npz"), **o); print("meshes", len([k for k in o if k.endswith(".v")]), flush=True)
     if "--no-wood" in a: return
-    w, h = (int(q) for q in (a[a.index("--wood") + 1] if "--wood" in a else "7168x4096").split("x"))
+    w, h = (int(q) for q in (a[a.index("--wood") + 1] if "--wood" in a else "6144x3511").split("x"))
     x, y, W, Hh = AREA; me = bpy.data.meshes.new("bake"); me.from_pydata([(x, y, 0), (x + W, y, 0), (x + W, y + Hh, 0), (x, y + Hh, 0)], [], [(0, 1, 2, 3)]); u = me.uv_layers.new(name="uv")
     for l, c in zip(u.data, ((0, 0), (1, 0), (1, 1), (0, 1))): l.uv = c
     ob = bpy.data.objects.new("bake", me); bpy.context.scene.collection.objects.link(ob); ob.location = (0, 0, 2.0); m = mt.oak("oak bake"); me.materials.append(m); nt = m.node_tree
-    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 4; sc.cycles.use_denoising = False; sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ.get("OMP_NUM_THREADS", 2))
+    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = 1; sc.cycles.use_denoising = False; sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ.get("OMP_NUM_THREADS", 2))
     for x_ in bpy.context.selected_objects: x_.select_set(False)
     ob.select_set(True); bpy.context.view_layer.objects.active = ob
     for kind, name, kw in (("DIFFUSE", "oak_colour", dict(pass_filter={"COLOR"})), ("ROUGHNESS", "oak_rough", {}), ("NORMAL", "oak_normal", dict(normal_space="OBJECT"))):

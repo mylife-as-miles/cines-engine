@@ -49,13 +49,13 @@ TUNE = {
 # how each bar is sung: (beat, dB) inside the bar
 SHAPE = {
     "carol": [[(0, -4), (1, -1.5), (3, -2.5), (4.9, -6)], [(0, -4.5), (1, -2), (3, -4), (4.9, -8)],
-              [(0, -3.5), (2, 0), (3, -1), (4.9, -4.5)], [(0, -3), (1, -2), (3, -4), (4.9, -8)],
-              [(0, -2.5), (2, 1.5), (3, 0), (4.9, -3)], [(0, -1.5), (1, -1), (3, -3), (4.9, -7)],
+              [(0, -4.5), (2, -1.5), (3, -2.2), (4.9, -5.5)], [(0, -3.5), (1, -2.5), (3, -4), (4.9, -8)],
+              [(0, -4), (2, -1.8), (3, -2.3), (4.9, -4.5)], [(0, -2.8), (1, -2.3), (3, -3.5), (4.9, -7)],
               [(0, -4), (1, -2), (3, -4), (4.9, -7)], [(0, -5), (1, -6), (2, -5), (3.2, -5.5), (6.2, -15)]],
-    "lullaby": [[(0, -4), (1, -2), (2.5, -3), (3.6, -2), (4.9, -6)], [(0, -3.5), (1, -2.5), (3.4, -4), (4.9, -9)],
-                [(0, -3.5), (1, -1.5), (2.5, -2.5), (3.6, -1), (4.9, -4)], [(0, -2), (1, 0), (3, -1.5), (4.9, -6)],
-                [(0, -1), (1, 1.5), (2.5, 0), (4.9, -4)], [(0, -3), (1, -2), (3, -3.5), (4.9, -7)],
-                [(0, -4), (1, -3), (3.5, -2), (4.9, -4)], [(0, -4.5), (1, -4), (3, -5), (4, -5), (6.4, -16)]],
+    "lullaby": [[(0, -4), (1, -2), (2.5, -3), (3.6, -2), (4.9, -6)], [(0, -5), (1, -4), (3.4, -5), (4.9, -9.5)],
+                [(0, -3.5), (1, -1.5), (2.5, -2.5), (3.6, -1), (4.9, -4)], [(0, -3.5), (1, -2), (3, -3), (4.9, -6.5)],
+                [(0, -3), (1, -1), (2.5, -1.5), (4.9, -5)], [(0, -3), (1, -2), (3, -3.5), (4.9, -7)],
+                [(0, -4), (1, -3), (3.5, -2), (4.9, -4)], [(0, -6.5), (1, -6), (3, -7.5), (4, -7.5), (6.4, -18)]],
 }
 # the strings under it: (bar, beat, beats, bass, [upper voices]). In the first half they hold bare fifths, so the only third in
 # the room is the tune's; from the fifth bar the chords fill up. The bass comes down by step: A, F, E, D, C, D / A, G, F, E, D.
@@ -96,6 +96,7 @@ HANDS = {
 }
 VOICE = {"carol": dict(bank="violin", layer="p", pan=-0.14, vib=None, slide=0.35, lp=2600),
          "lullaby": dict(bank="cello", layer="p", pan=0.12, vib=(5.1, 12.0, 0.28), slide=0.45, lp=1700)}
+LEAN = {"carol": {1: -0.015, 2: 0.012, 3: 0.04}, "lullaby": {2: 0.045, 3: 0.02}}   # beats: no singer is a clock
 ANSWER = [("A2", "E4"), ("Bb2", "D4"), ("A2", "E4"), ("G2", "D4")]        # the second stroke of the clock, four bars round
 
 
@@ -165,10 +166,10 @@ def pulse(sc, ck, bars, level=0.0, second=True, strings=True, colour=True, tag="
                 pn.append((t + 0.03, ck.d(b, 2, 2.8), up, v - 17))
             st += [(t - 0.06, ck.d(b, 2, 2.1), a, v - 6)]
             sc.note("clock", t, ck.d(b, 2, 3), a)
-    sc.add("pulse", "keys" + tag, lambda r: E.keys([(t + r.normal(0, 0.006), d, p, g + r.normal(0, 0.5)) for t, d, p, g in pn], r, soft=0.8),
-           gain=0.0, pan=-0.06, wet=0.30, lo=45, width=0.7)
+    sc.add("pulse", "keys" + tag, lambda r: E.keys([(t + r.normal(0, 0.006), d, p, g + r.normal(0, 0.5)) for t, d, p, g in pn], r, soft=1.15),
+           gain=0.0, pan=-0.10, wet=0.36, lo=45)
     if strings:
-        sc.add("pulse", "breath" + tag, lambda r: E.held("celli", st, r, "v1", a=0.42, r=1.15), gain=-3.5, pan=0.10, wet=0.42, lo=50, hi=2600, width=0.8)
+        sc.add("pulse", "breath" + tag, lambda r: E.held("celli", st, r, "v1", a=0.42, r=1.15), gain=-3.5, pan=0.16, wet=0.50, lo=52, hi=3000)
 
 
 def metal(sc, ck, hits, tag="", gain=0.0):
@@ -176,7 +177,7 @@ def metal(sc, ck, hits, tag="", gain=0.0):
     for i, (b, q, n, p, v, pan) in enumerate(hits):
         sc.note("metal", ck.t(b, q), ck.d(b, q, n), p)
         sc.add("pad", f"metal{tag}{i}", lambda r, b=b, q=q, n=n, p=p, v=v: E.held("metal", [(ck.t(b, q), ck.d(b, q, n), p, v)], r, None, a=1.3, r=2.4, turn=9),
-               gain=gain, pan=pan, wet=0.62, lo=180, hi=6500, width=0.5)
+               gain=gain, pan=pan, wet=0.72, lo=180, hi=7500)
 
 
 def breathing(b0, b1, pitch, v, step=10, lap=4.5, swing=2.5):
@@ -196,12 +197,12 @@ def drone(sc, ck, spans, tag="", gain=0.0, a=1.6, r=2.2):
     lows = [(ck.t(b, q), ck.d(b, q, n), p, v) for b, q, n, p, v in spans if E.m(p) < 41]
     mids = [(ck.t(b, q), ck.d(b, q, n), p, v) for b, q, n, p, v in spans if E.m(p) >= 41]
     if lows:
-        sc.add("low", "bass" + tag, lambda q: E.held("bass", lows, q, "v1", a=a, r=r, turn=7), gain=gain - 1, pan=0.0, wet=0.28, lo=42, hi=900, width=0.3)
+        sc.add("low", "bass" + tag, lambda q: E.held("bass", lows, q, "v1", a=a, r=r, turn=7), gain=gain - 1, pan=0.0, wet=0.28, lo=42, hi=900)
     if mids:
-        sc.add("low", "celli" + tag, lambda q: E.held("celli", mids, q, "v1", a=a, r=r), gain=gain, pan=0.08, wet=0.40, lo=52, hi=1800, width=0.7)
+        sc.add("low", "celli" + tag, lambda q: E.held("celli", mids, q, "v1", a=a, r=r), gain=gain, pan=0.08, wet=0.40, lo=52, hi=1800)
 
 
-def strings(sc, ck, chords, tag="", gain=0.0, a=1.3, r=1.9, wet=0.5, lap=0.5):
+def strings(sc, ck, chords, tag="", gain=0.0, a=1.3, r=1.9, wet=0.58, lap=0.5):
     """Held strings in the middle: (bar, beat, beats, [pitches], dB); violas to A4, violins above, cellos below F3."""
     by = {"celli": [], "viole": [], "violini": []}
     for b, q, n, ps, v in chords:
@@ -211,13 +212,13 @@ def strings(sc, ck, chords, tag="", gain=0.0, a=1.3, r=1.9, wet=0.5, lap=0.5):
             by["celli" if k < 53 else "viole" if k < 68 else "violini"].append((ck.t(b, q) - 0.25, ck.d(b, q, n) + lap, p, v))
     for name, pan, g, hi in (("celli", 0.14, 0, 2500), ("viole", 0.22, 0, 4200), ("violini", -0.3, -1.5, 6000)):
         if by[name]:
-            sc.add("pad", name + tag, lambda rr, name=name: E.held(name, by[name], rr, "v1", a=a, r=r), gain=gain + g, pan=pan, wet=wet, lo=90, hi=hi, width=0.8)
+            sc.add("pad", name + tag, lambda rr, name=name: E.held(name, by[name], rr, "v1", a=a, r=r), gain=gain + g, pan=pan, wet=wet, lo=90, hi=hi)
 
 
 # ------------------------------------------------------------------------------------------------ Maria
-def sung(ck, which, bars, at, level=0.0, late=0.03, cut=None, last=None):
+def sung(ck, which, bars, at, level=0.0, late=0.03, cut=None, last=None, enter=0.0):
     """Bars of the tune as notes and a level curve. at: the bar of the piece on which the first of them falls.
-    cut: stop after so many notes of the last bar; last: beats the last note is held."""
+    cut: stop after so many notes of the last bar; last: beats the last note is held; enter: dB under which the first note begins."""
     notes, lev = [], []
     for i, b in enumerate(bars):
         src = TUNE[which][b]
@@ -225,29 +226,31 @@ def sung(ck, which, bars, at, level=0.0, late=0.03, cut=None, last=None):
             src = src[:cut]
         for j, (q, n, p, how) in enumerate(src):
             end = i == len(bars) - 1 and j == len(src) - 1
-            t = ck.t(at + i, q) + late * (1.6 if q == 0 else 1.0)
+            t = ck.t(at + i, q + LEAN[which].get(q, 0)) + late * (1.6 if q == 0 else 1.0)
             n = last if (end and last) else n
-            d = ck.t(at + i, q + n) + late - t
+            nq = src[j + 1][0] if j + 1 < len(src) and not end else q + n
+            d = ck.t(at + i, nq + LEAN[which].get(nq, 0)) + late - t
             if not end and q + n >= 5 - 1e-6:                              # the bow turns between bars, the line does not stop
                 d -= 0.05 if b % 2 == 0 else 0.16
             notes.append((t, d, p, how))
-        lev += [(ck.t(at + i, q) + late, v + level) for q, v in SHAPE[which][b] if not (cut and i == len(bars) - 1 and q > src[-1][0] + 1)]
+        lev += [(ck.t(at + i, q) + late, v + level - (enter * max(0, 1 - q / 3.5) if i == 0 else 0)) for q, v in SHAPE[which][b]
+                if not (cut and i == len(bars) - 1 and q > src[-1][0] + 1)]
     if cut or last:
         t, d = notes[-1][0], notes[-1][1]
         lev = [x for x in lev if x[0] < t + 0.4] + [(t + 0.4 * d, lev[-1][1]), (t + d, lev[-1][1] - 9)]
     return notes, sorted(lev)
 
 
-def tune(sc, ck, which, bars, at, level=0.0, far=0.0, tag="", cut=None, last=None, up=0, voice=None, gain=0.0):
+def tune(sc, ck, which, bars, at, level=0.0, far=0.0, tag="", cut=None, last=None, up=0, voice=None, gain=0.0, enter=0.0):
     """Maria's tune by the solo instrument. far: 0 in the room with us, 1 somewhere else in the house."""
     v = dict(VOICE[which], **(voice or {}))
-    ns, lv = sung(ck, which, bars, at, level, cut=cut, last=last)
+    ns, lv = sung(ck, which, bars, at, level, cut=cut, last=last, enter=enter)
     ns = [(t, d, E.m(p) + up, how) for t, d, p, how in ns]
     for t, d, p, _ in ns:
         sc.note("tune", t, d, p)
     sc.add("melody", "tune" + tag, lambda r: E.line(v["bank"], ns, lv, sc.dur, r, v["layer"], v["vib"], v["slide"], lp=v["lp"]),
-           gain=gain - 5 * far, pan=v["pan"] * (1 + far), wet=0.30 + 0.42 * far, lo=120 if v["bank"] == "violin" else 60,
-           hi=9000 - 5200 * far, width=0.5)
+           gain=gain - 5 * far, pan=v["pan"] * (1 + far), wet=0.34 + 0.5 * far, lo=120 if v["bank"] == "violin" else 60,
+           hi=9000 - 5200 * far)
 
 
 def hands(sc, ck, which, at, bars=range(8), level=0.0, tag="", bass_from=0):
@@ -262,7 +265,7 @@ def hands(sc, ck, which, at, bars=range(8), level=0.0, tag="", bass_from=0):
     for t, d, p, _ in ns:
         sc.note("hands", t, d, p)
     sc.add("melody", "hands" + tag, lambda r: E.keys([(t + r.normal(0.004, 0.009), d, p, g + r.normal(0, 0.7)) for t, d, p, g in ns], r, soft=1.1),
-           gain=0.0, pan=-0.02, wet=0.34, lo=42, width=0.8)
+           gain=0.0, pan=-0.08, wet=0.38, lo=42)
 
 
 def accordion(sc, ck, notes, tag="", gain=0.0):
@@ -270,7 +273,7 @@ def accordion(sc, ck, notes, tag="", gain=0.0):
     ns = [(ck.t(b, q), ck.d(b, q, n), p, v) for b, q, n, p, v in notes]
     t0, t1 = min(x[0] for x in ns), max(x[0] + x[1] for x in ns)
     cc = [(t0, 20)] + [(t0 + 0.05 * k, 20 + 82 * float(E.ease(min(1, 0.05 * k / 1.6) * min(1, max(0, (t1 - t0 - 0.05 * k) / 1.8))))) for k in range(int((t1 - t0) / 0.05))]
-    sc.add("pad", "accordion" + tag, lambda r: E.font(0, 21, ns, cc), gain=gain, pan=-0.42, wet=0.74, lo=170, hi=2300, width=0.3)
+    sc.add("pad", "accordion" + tag, lambda r: E.font(0, 21, ns, cc), gain=gain, pan=-0.42, wet=0.74, lo=170, hi=2300)
 
 
 def cimbalom(sc, ck, rolls, tag="", gain=0.0):
@@ -286,4 +289,4 @@ def cimbalom(sc, ck, rolls, tag="", gain=0.0):
                 s += r.normal(0.088, 0.006)
                 k += 1
         return E.font(0, 15, ns)
-    sc.add("pad", "cimbalom" + tag, part, gain=gain, pan=0.45, wet=0.72, lo=200, hi=3200, width=0.3)
+    sc.add("pad", "cimbalom" + tag, part, gain=gain, pan=0.45, wet=0.72, lo=200, hi=3200)

@@ -14,6 +14,7 @@ if __name__ == "__main__":
     H_ = os.path.dirname(os.path.abspath(__file__))
     sys.path[:0] = [H_, os.path.join(H_, "..", "..", "..", "noir-kit")]
 
+import bpy  # noqa: F401  (mathutils comes with it)
 import numpy as np
 from mathutils import Vector
 from mathutils.geometry import delaunay_2d_cdt
@@ -25,19 +26,15 @@ STAGE = "student_room"
 BED = dict(L=1.90, W=0.90, top=0.0, thick=0.17, r=0.05)
 
 
-def slab(L, W, t, r, n=10):
-    """A mattress as a closed skin with round edges: (V, F), top at 0."""
+def slab(L, W, t, r, n=10, corner=0.09):
+    """A mattress as a closed skin with round edges: (V, F), its top at 0."""
     from hospital_bay_kit import round_rect
+    ang = [(-math.pi / 2 * (1 - k / 5), -t + r) for k in range(6)] + [(math.pi / 2 * k / 6, -r) for k in range(7)]
     rings = []
-    for q in np.linspace(0, math.pi / 2, 6):
-        k = r * (1 - math.sin(q))
-        rings.append([(x, y, -t + r * (1 - math.cos(q)) * 1.0 if False else -t + r - r * math.sin(q) * 1.0 + 0.0) for x, y in round_rect(L - 2 * r * (1 - math.cos(q)) if False else L - 2 * (r - r * math.cos(math.pi / 2 - q)), W - 2 * (r - r * math.cos(math.pi / 2 - q)), 0.09, n)])
-    rings = rings[::-1]
-    up = []
-    for q in np.linspace(0, math.pi / 2, 7):
+    for q, z0 in ang:
         i = r - r * math.cos(q)
-        up.append([(x, y, -r + r * math.sin(q)) for x, y in round_rect(L - 2 * i, W - 2 * i, 0.09, n)])
-    R = np.array(rings + up, np.float32)
+        rings.append([(x, y, z0 + r * math.sin(q)) for x, y in round_rect(L - 2 * i, W - 2 * i, min(corner, 0.45 * min(L, W)) - i * 0.5, n)])
+    R = np.array(rings, np.float32)
     k, m, _ = R.shape
     F = [tuple(int(a) for a in f) for f in quads(k, m, wrap_u=True)] + [tuple(reversed(range(m))), tuple(range((k - 1) * m, k * m))]
     return R.reshape(-1, 3), F
@@ -89,11 +86,9 @@ def _duvet(seed, w, h, cell, press):
     grab(0.05, 0.50, 0.13, (0.10, -0.24, 0.07))
     grab(0.55, -0.20, 0.13, (-0.14, 0.09, 0.04))
     mv, mf = slab(BED["L"], BED["W"], BED["thick"], BED["r"])
-    wall = [(-1.3, -0.49, -0.6), (1.3, -0.49, -0.6), (1.3, -0.49, 1.0), (-1.3, -0.49, 1.0)]
     fl = [(-2, -2, -0.48), (2, -2, -0.48), (2, 2, -0.48), (-2, 2, -0.48)]
     V1 = simulate(P, F, frames=64, pins=pins, end=end, move=(3, 20), release=25, rest=flat, colliders=[(mv, mf), (fl, [(0, 1, 2, 3)])], mass=0.0022, tension=7.0, shear=2.4, bend=0.045,
                   damping=2.5, bend_damp=0.15, air=1.2, quality=8, dist=0.006, self_dist=0.005, friction=20.0, self_friction=10.0, pressure=press)
-    del wall
     return dict(V=V1.astype(np.float32), F=F.astype(np.int32), uv=uv.astype(np.float32))
 
 
@@ -195,10 +190,7 @@ def cut(outline, sewn, cell, seed=0):
 
 def chair_solids():
     """What the clothes fall over: the seat, the back and a strip of floor, as closed boxes with a little roundness."""
-    def box(x0, x1, y0, y1, z0, z1):
-        V = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
-        return V, [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
-    V, F = slab(0.42, 0.042, 0.34, 0.019, 6)                                        # the back's top edge, round
+    V, F = slab(0.42, 0.042, 0.34, 0.019, 6, 0.019)                                        # the back's top edge, round
     V = np.array(V)
     lean = math.radians(-9)
     c, s = math.cos(lean), math.sin(lean)
@@ -206,7 +198,6 @@ def chair_solids():
     seat, sf = slab(0.43, 0.41, 0.05, 0.02, 6)
     seat = np.array(seat) + (0, 0, 0.47)
     fl = ([(-1, -1, 0.0), (1, -1, 0.0), (1, 1, 0.0), (-1, 1, 0.0)], [(0, 1, 2, 3)])
-    del box
     return [(V, F), (seat, sf), fl]
 
 

@@ -10,6 +10,7 @@ In a camera dict, beside what shoot.py knows:
     gains={group: gain}     this camera's own picture; a gain is a number or an (r, g, b); what is not named is 1
     states={suffix: {...}}  more pictures beside it, <out>_<suffix>.png and _graded.png, each `gains` with these changes
     before=callable         run before the render (a clock's hands, things to hide)
+A stage with a sky of its own marks that world with world["own"] = True and gives it a light group; else the world is black.
 
 Written beside a final_*.png: <name>.layers.npz (half floats, one array a group) for relight.py-style mixing later
 (hospital_bay_relight.py). Dials: ONLY=main,dip develops only these pictures; LAYERS=1 keeps the layers of a preview too;
@@ -31,6 +32,7 @@ import numpy as np
 GRADE = ("curves=r='0/0.006 0.25/0.218 0.5/0.490 0.78/0.800 1/0.972':g='0/0.017 0.25/0.252 0.5/0.520 0.78/0.816 1/0.990':"
          "b='0/0.030 0.25/0.262 0.5/0.500 0.78/0.776 1/0.950',"
          "eq=saturation=1.12,format=rgb24,vignette=angle=PI/6,noise=alls=4:allf=u")
+TMP = os.environ.get("LAYERS_TMP", "/tmp/claude-0/s/649034347245/scratchpad/hisworld")
 BLOOM = ((3.0, 0.05), (11.0, 0.035), (42.0, 0.030), (150.0, 0.018))             # (sigma in 1080p pixels, share): light scattered in a real lens
 
 
@@ -87,7 +89,7 @@ def render_layers(samples, res, **kw):
     names = groups()
     sc.render.engine = "CYCLES"
     vl.cycles.denoising_store_passes = True
-    tmp = tempfile.mkdtemp(prefix="layers_", dir=os.environ.get("LAYERS_TMP") or None)
+    tmp = tempfile.mkdtemp(prefix="layers_", dir=TMP if os.path.isdir(TMP) else None)
     tree = bpy.data.node_groups.new("light layers", "CompositorNodeTree")
     before = sc.compositing_node_group
     try:
@@ -211,12 +213,12 @@ def write(path, d, seed=7):
 
 
 def luma(path, stamp=""):
-    """Mean, p90, p99 of an 8-bit picture."""
+    """Mean, median, p95, p99 and the black share of an 8-bit picture."""
     raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], check=True, capture_output=True).stdout
     a = np.frombuffer(raw, np.uint8).reshape(-1, 3).astype(np.float32) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    r = (float(a.mean()), float(np.percentile(a, 90)), float(np.percentile(a, 99)))
-    print(f"LUMA {os.path.basename(path)} {stamp}mean {r[0]:.1f} p90 {r[1]:.0f} p99 {r[2]:.0f} under12 {100 * float((a < 12).mean()):.0f}%", flush=True)
-    return r
+    m, (p50, p95, p99) = float(a.mean()), np.percentile(a, (50, 95, 99))
+    print(f"LUMA {os.path.basename(path)} {stamp}mean {m:.1f} median {p50:.0f} p95 {p95:.0f} p99 {p99:.0f} under12 {100 * float((a < 12).mean()):.0f}%", flush=True)
+    return m, p50, p95, p99
 
 
 def finish(path, grade):
@@ -254,7 +256,7 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         sc = bpy.context.scene
         name = sc.camera.get("stage_camera") or next(iter(cameras))
         c = cameras[name]
-        if sc.world is None or sc.world.name != "dark":
+        if sc.world is None or not (sc.world.get("own") or sc.world.name == "dark"):
             w = bpy.data.worlds.get("dark") or bpy.data.worlds.new("dark")
             w.use_nodes = True
             w.node_tree.nodes["Background"].inputs[1].default_value = 0.0

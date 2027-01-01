@@ -1,7 +1,7 @@
 """Cut, sew and drape one character's clothes for one pose. Runs in the editor's solver environment (no Blender):
 
-    BE=/home/user/BeyondEngine/Runtimes/cloth-bake
-    PYTHONPATH=$BE/source:$BE/metal/src nice -n 15 $BE/venv/bin/python -B make_clothes.py <character> <pose|a> [garment ...]
+    BE=/home/user/cast/be-home/Runtimes/cloth-bake
+    PYTHONPATH=$BE/source:$BE/metal/src $BE/venv/bin/python -B make_clothes.py <character> <pose|a> [garment ...]
 
 Needs cloth_body.py's exports. Each garment is sewn on the A-pose body, settles there, rides the body into the film
 pose, and settles again on its seat and table. Writes $CAST_OUT/cloth/<character>-<pose>-<garment>.npz, which dress.py
@@ -100,6 +100,25 @@ def layer(w, cid, pose, body, under, gap=0.003, most=0.028):
     return w.smooth(out, 5)
 
 
+def spot(s, piece, x, y):
+    """The sewn garment's point nearest to a flat point of one of its pieces."""
+    m = s.piece == s.names.index(piece)
+    T, Q = s.tri[m].ravel(), s.flat[m].reshape(-1, 2)
+    return int(T[np.argmin(np.hypot(Q[:, 0] - x, Q[:, 1] - y))])
+
+
+def tighten(s, piece, length, body, log=print, stages=10, steps=36):
+    """Draw a belt in round the sewn garment, a little at a time, so that the cloth under it gathers as it would."""
+    m = s.piece == s.names.index(piece)
+    full = s.flat.copy()
+    L0 = float(np.ptp(full[m][..., 0]))
+    for k in np.geomspace(1, length / L0, stages + 1)[1:]:
+        s.flat = full.copy()
+        s.flat[m, :, 0] *= k
+        s.x = s.cloth(damping=3.0).run([body], steps, label=f"{piece} drawn in to {k * L0:.2f} m")
+    return s.x
+
+
 def drape(w, cid, pose, name, log=print, seconds=1.4, settle=300, save=True):
     r = garment(w, name)
     if r.get("over"):
@@ -109,12 +128,21 @@ def drape(w, cid, pose, name, log=print, seconds=1.4, settle=300, save=True):
     s = D.Sewn(r["pattern"], body, w.F, near=r.get("near", ()), log=log, **r.get("sew", {}))
     path = os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz")
     sewn = s.x.copy()
+    belt = r.get("belt")                                         # (its piece, its length once tied)
+    if belt:                                                     # it lay still while the rest was sewn: let it go
+        s.pins = np.setdiff1d(s.pins, np.unique(s.tri[s.piece == s.names.index(belt[0])]))
+        more = [(spot(s, *p), spot(s, *q), d, k) for p, q, d, k in r.get("loops", ())]
+        s.tacks = (s.tacks or []) + more or None
     if pose == "a":
+        if belt:
+            tighten(s, *belt, body, log)
         C = s.cloth()
         x = C.run([body], settle, label=f"{name} settles", quiet=r.get("quiet", 2.0))
     else:
         B, F, shift = moving(w, cid, pose, r["pad"])
         s.body, s.faces, s.x = B[0], F, s.x + shift
+        if belt:
+            tighten(s, *belt, B[0], log)
         led = len(s.guided) > 0
         C = s.cloth(guided=led)
         still = D.follow(s.x[C.pins], B[0][:len(w.P)], w.F, [b[:len(w.P)] for b in B]) if len(C.pins) else None

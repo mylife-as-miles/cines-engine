@@ -1,7 +1,7 @@
 """An ordinary plastered wall in an unlit room, with words in its plaster under many coats of paint.
 
-Two lights can fall on it. A television somewhere to the left: eight parts of its screen, each with its own colour, changing with
-the cuts of a programme nobody sees. And low winter sun through a window to the right, with its glazing bars and a bare branch
+Two lights can fall on it. A television in the next room, through a door left ajar: a band of blue that moves with every cut of a
+programme nobody sees (eight parts of its screen, each with its own colour and its own way through the gap). And low winter sun through a window to the right, with its glazing bars and a bare branch
 outside moving a little. The television only ever shows pieces of the words; the sun, lying almost along the wall, shows them all.
 
     from wall import Wall; w = Wall(lines=[...]); frame = w.draw(t, tv=1.0, sun=0.0, ...)
@@ -16,17 +16,17 @@ import relief as R  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "out/gfx/cache"
-GOLD = np.array([1.0, .56, .175], np.float32)
-NIGHT = np.array([.050, .085, .125], np.float32)
+GOLD = np.array([1.0, .50, .115], np.float32)
+NIGHT = np.array([.040, .085, .145], np.float32)
 PAINT = np.array([.72, .70, .65], np.float32)
-TV_AT = dict(x0=-1.92, x1=-1.50, y0=-.86, y1=-.36, z0=.34, z1=1.02)
+TV_AT, TV_SIDE, TV_UP, DOOR = np.array([-2.55, -.28, 1.75]), np.array([.566, 0, .825]) * .95, np.array([0, .55, 0]), .62      # the screen; the door's edge stands DOOR m before the wall
 
 
 def plaster(h, w, cell, seed=5):
     """The wall itself: a skim coat that was never quite flat, trowel strokes, roller stipple, knocks, one hairline crack."""
     res = 1 / cell / 1000; r = np.random.default_rng(seed)                                       # cells per mm
     H = .0016 * R.fbm(h, w, res, 620, seed, 2) + .00042 * R.fbm(h, w, res, 130, seed + 1, 3, (1.8, 1))
-    H += .00016 * R.fbm(h, w, res, 24, seed + 2, 3, (2.6, 1)) + .000060 * R.fbm(h, w, res, 3.4, seed + 3, 3)
+    H += .00015 * R.fbm(h, w, res, 30, seed + 2, 3, (2.6, 1)) + .000030 * R.fbm(h, w, res, 4.5, seed + 3, 3)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); X, Y = (xx - w / 2) * cell, (h / 2 - yy) * cell
     for _ in range(34):                                                                          # edges the trowel left
         cx, cy, a, L = r.uniform(-1.5, 1.5), r.uniform(-.9, .9), r.normal(.25, .5), r.uniform(.12, .5); u = (X - cx) * np.cos(a) + (Y - cy) * np.sin(a); v = -(X - cx) * np.sin(a) + (Y - cy) * np.cos(a) + u * u * r.uniform(-.5, .5)
@@ -54,8 +54,8 @@ def fixtures(H, cell, x0=.985, switch=(.80, -.155)):
     r = np.random.default_rng(6); H = H + m * .00005 * R.fbm(h, w, 1 / cell / 1000, 2.2, 31, 2)                                          # brush marks in the gloss paint
     n = round(.20 / cell / 2) * 2; cx, cy = round(switch[0] / cell + w / 2), round(h / 2 - switch[1] / cell); yy, xx = np.mgrid[0:n, 0:n].astype(np.float32); a, b = (xx - n / 2) * cell, (n / 2 - yy) * cell
     box = lambda hw, hh, rr: np.hypot(np.maximum(np.abs(a) - hw + rr, 0), np.maximum(np.abs(b) - hh + rr, 0)) - rr
-    d = -box(.0435, .0435, .006); s = np.clip(d / .004, 0, 1); plate = .0088 * np.sqrt(np.maximum(1 - (1 - s) ** 2, 0)) * (d > 0); q = -box(.0105, .0175, .0015); rock = (q > 0) * (.0016 + .0042 * np.clip(.5 + b / .035, 0, 1)); groove = np.exp(-(q / .0007) ** 2) * .0022
-    for sx in (-1, 1): plate = plate - .0016 * (np.hypot(a - sx * .0302, b) < .0031) * (1 - .6 * (np.abs(b * .8 + a * .6 * sx - .0302 * .6) < .0006))
+    d = -box(.0435, .0435, .006); s = np.clip(d / .004, 0, 1); plate = .0088 * np.sqrt(np.maximum(1 - (1 - s) ** 2, 0)) * (d > 0); q = -box(.0165, .0270, .0015); rock = (q > 0) * (.0008 + .0042 * np.clip(.5 + b / .054, 0, 1)); groove = np.exp(-(q / .0008) ** 2) * .0020
+    for sx in (-1, 1): plate = plate - .0016 * (np.hypot(a - sx * .0302, b) < .0028)
     i, j = cy - n // 2, cx - n // 2; H[i:i + n, j:j + n] = np.where(d > 0, H[cy, cx - n // 2 - 3] + plate + rock - groove, H[i:i + n, j:j + n]); return H.astype(np.float32)
 
 
@@ -68,11 +68,10 @@ class Wall:
             z = np.load(f); s.H, s.T, s.S, s.A = z["H"], z["T"], z["S"], z["A"]
         else:
             m = R.words(lines, size, lead, cell, (h, w), at, **type_); H = crack(plaster(h, w, cell), cell, [(.52, .92), (.60, .55), (.50, .40)]); k = R.raised(m, cell, depth, .0034, .0017)
-            u = np.clip(k / depth, 0, 1); H = (H * (1 - .55 * u) + k).astype(np.float32); s.H = fixtures(H, cell) if place else H; p = TV_AT; T = []
+            u = np.clip(k / depth, 0, 1); H = (H * (1 - .55 * u) + k).astype(np.float32); s.H = fixtures(H, cell) if place else H; T = []
             for b in range(2):
                 for a in range(4):                                                                 # the screen's eight parts
-                    x = [p["x0"] + (p["x1"] - p["x0"]) * (a + q) / 4 for q in (0, 1)]; y = [p["y0"] + (p["y1"] - p["y0"]) * (b + q) / 2 for q in (0, 1)]; z = [p["z0"] + (p["z1"] - p["z0"]) * (a + q) / 4 for q in (0, 1)]
-                    P = R.patch(*x, *y, *z, 2, 3); T.append(R.light(s.H, cell, P, np.full(len(P), 1 / 8 / len(P)), .5, .0005))
+                    P = np.stack([TV_AT + TV_SIDE * ((a + (i + .5) / 2) / 4 - .5) + TV_UP * ((b + (j + .5) / 2) / 2 - .5) for i in range(2) for j in range(2)]); T.append(R.light(s.H, cell, P, np.full(4, 1 / 32), .5, .0005))
             s.T = np.stack(T); s.S = R.light(s.H, cell, *R.sun(s.sun, 9, .0055), .5, .0004)
             A = np.ones((h, w), np.float32)
             for q, g in ((.006, 32), (.018, 14), (.05, 4)): A -= np.clip((R.blur(s.H, q / cell) - s.H) * g, -.10, .45)
@@ -98,11 +97,21 @@ class Wall:
             b = np.maximum(b, k * np.exp(-(v / wd) ** 2) * np.exp(-(u / .5) ** 4))
         return b
 
-    def radiance(s, t, tv, sun, night=1.0, branch=1.0, shift=0.0):
-        """Light leaving the wall: tv = eight colours (8 x 3) or None, sun = strength."""
+    def ajar(s, lo, hi):
+        """What of each part of the screen comes through the door's gap (lo..hi, m) to each column of the wall."""
+        x = s.X[0]; g = []
+        for b in range(2):
+            for a in range(4): p = TV_AT + TV_SIDE * ((a + .5) / 4 - .5); q = x + (p[0] - x) * DOOR / p[2]; g.append(np.clip((q - lo) / .15 + .5, 0, 1) * np.clip((hi - q) / .15 + .5, 0, 1))
+        return np.stack(g)
+
+    def radiance(s, t, tv, sun, night=1.0, branch=1.0, shift=0.0, gap=(-1.04, -.74)):
+        """Light leaving the wall: tv = eight colours (8 x 3) or None, sun = strength, gap = how the door stands."""
         L = np.multiply.outer(s.A * night, NIGHT * .16)
-        if tv is not None: L += np.tensordot(np.moveaxis(s.T, 0, -1), np.asarray(tv, np.float32), 1)
+        if tv is not None:
+            g = s.ajar(*gap)
+            for k in range(8): L += (s.T[k] * g[k][None])[..., None] * np.asarray(tv[k], np.float32)
+            L += s.A[..., None] * (np.asarray(tv).mean(0) * .0032).astype(np.float32)
         if sun > 0:
             g = s.gobo(t, branch, shift); back = R.blur(cv2.resize(g, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), .34 / s.cell / 8); back = cv2.resize(back, (g.shape[1], g.shape[0]))
-            L += (s.S * g * sun)[..., None] * GOLD + (s.A * (.020 + .060 * back) * sun * .26)[..., None] * (GOLD ** 1.35)
+            L += (s.S * g * sun)[..., None] * GOLD + (s.A * (.010 + .050 * back) * sun * .26)[..., None] * (GOLD ** 1.25)
         return (L * s.stain).astype(np.float32)

@@ -305,7 +305,7 @@ def batten(k, y):
     span("spine", (-w / 2, w / 2), (-L / 2, L / 2), (-0.030, 0.022), M["white enamel"], 0.004, 2, h)
     c = [(w / 2 * 0.90 * math.cos(q), -0.030 - 0.050 * math.sin(q) ** 0.8) for q in np.linspace(0.0, math.pi, 15)]
     P = np.array([[(a, yy, b) for a, b in c] for yy in np.linspace(-L / 2 + 0.03, L / 2 - 0.03, 9)])
-    m = mats.lit_tube(name + " cover", WHITE, 30.0, L / 2 - 0.03, "y", 0.34, end=0.13, dirt=0.5, ribs=0.010)
+    m = mats.lit_tube(name + " cover", WHITE, 150.0, L / 2 - 0.03, "y", 0.34, end=0.13, dirt=0.5, ribs=0.010, seen=0.17)
     cov = mesh(name, P.reshape(-1, 3), quads(9, len(c))[:, ::-1], m, smooth=60, parent=h)
     for s in (-1, 1):
         pts = [(-w / 2, 0.022), (-w / 2, -0.030)] + [(w / 2 * 0.95 * math.cos(q), -0.030 - 0.053 * math.sin(q) ** 0.8) for q in np.linspace(math.pi, 0, 13)] + [(w / 2, -0.030), (w / 2, 0.022)]
@@ -319,8 +319,8 @@ def batten(k, y):
 def lamps():
     for k, y in enumerate(TUBES, 1):
         batten(k, y)
-    yard = light("yard", "AREA", (0, Y1 + 0.9, 1.55), 46.0, (0.13, 0.42, 0.62), (1.5, 1.0), aim=(0, 14.0, 0.0))
-    spill = light("office", "AREA", (-0.3, Y0 + 0.12, 2.2), 5.0, (0.10, 0.40, 0.54), (1.0, 0.7), aim=(0.1, 4.0, 0.4))
+    yard = light("yard", "AREA", (0, Y1 + 0.9, 1.55), 150.0, (0.13, 0.42, 0.62), (1.5, 1.0), aim=(0, 14.0, 0.0))
+    spill = light("office", "AREA", (-0.3, Y0 + 0.12, 2.2), 20.0, (0.10, 0.40, 0.54), (1.0, 0.7), aim=(0.1, 4.0, 0.4))
     pane = rbox("yard glow", (1.5, 0.01, 1.1), (0, Y1 + 0.02, 1.48), None, 0)
     m = Mat("yard pane")
     e = m.n("ShaderNodeEmission")
@@ -328,7 +328,7 @@ def lamps():
     x, _, _ = m.xyz(m.obj())
     wire = m.hi(m.band(m.fract(m.mul(x, 78.0)), 0.5, 0.05, 0.04), m.band(m.fract(m.mul(z, 78.0)), 0.5, 0.05, 0.04))
     m.put(e.inputs["Color"], (0.15, 0.46, 0.66))
-    m.put(e.inputs["Strength"], m.mul(m.mr(z, -0.5, 0.5, 0.5, 1.7), m.mr(wire, 0, 1, 1.0, 0.45)))
+    m.put(e.inputs["Strength"], m.mul(m.mr(z, -0.5, 0.5, 1.4, 4.6), m.mr(wire, 0, 1, 1.0, 0.45)))
     m.surface(e.outputs[0])
     m.m.cycles.emission_sampling = "NONE"
     pane.data.materials.clear()

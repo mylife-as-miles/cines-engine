@@ -121,6 +121,9 @@ def lathe_geo(P, n=96, jitter=None):
                 F3.append(np.stack([np.full(n, last[0]), ring[0] + i1, ring[0] + i], 1))
         last = ring
     F = ([np.concatenate(F4)] if F4 else []) + ([np.concatenate(F3)] if F3 else [])
+    q = np.asarray(P, float)
+    if q[0, 0] < 1e-7 and q[-1, 0] < 1e-7 and np.sum((q[1:, 0] ** 2 + q[:-1, 0] ** 2) * np.diff(q[:, 1])) < 0:
+        F = [f[:, ::-1] for f in F]                                 # a solid drawn from the inside out: its outside must be outside, or glass turns to chrome
     return np.concatenate(V), F
 
 
@@ -213,6 +216,10 @@ def join(parts):
 def place(V, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
     R = np.array(Matrix.Identity(3) if rot == (0, 0, 0) else (Matrix.Rotation(rot[2], 3, "Z") @ Matrix.Rotation(rot[1], 3, "Y") @ Matrix.Rotation(rot[0], 3, "X")))
     return (np.asarray(V, float) * np.asarray(scale)) @ R.T + np.asarray(loc, float)
+
+
+def place_all(V, F, loc=(0, 0, 0), rot=(0, 0, 0), scale=1.0):
+    return place(V, loc, rot, scale), F
 
 
 def block_geo(size, loc=(0, 0, 0), rot=(0, 0, 0)):
@@ -517,6 +524,21 @@ def light(name, kind, loc, rgb, watts, aim=None, **kw):
     return o
 
 
+def glow_round_lights(threshold=1.3, strength=0.35, size=0.45):
+    """What a lens does to a flame: a faint halo round whatever is brighter than the cloth can be."""
+    sc = bpy.context.scene
+    tree = bpy.data.node_groups.new("halo", "CompositorNodeTree")
+    tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    rl, gl, out = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("CompositorNodeGlare"), tree.nodes.new("NodeGroupOutput")
+    rl.scene = sc
+    tree.links.new(rl.outputs["Image"], gl.inputs["Image"])
+    tree.links.new(gl.outputs[0], out.inputs["Image"])
+    for s, v in (("Type", "Fog Glow"), ("Quality", "High"), ("Threshold", threshold), ("Strength", strength), ("Size", size), ("Saturation", 1.0)):
+        gl.inputs[s].default_value = v
+    sc.compositing_node_group = tree
+    sc.render.use_compositing = True
+
+
 # ---------------------------------------------------------------- cloth
 def drape(key, V, F, colliders, frames=60, pins=None, pin_to=None, cloth=None, collide=None, sew=None, gravity=(0, 0, -9.81), wind=None, rest=None, quiet=False, keep_every=None):
     """Let a cloth fall or hang until it is still, with Blender's own solver, and return its points. The result is kept by a hash of
@@ -650,6 +672,21 @@ def sheet(w, h, step, loc=(0, 0, 0), shake=0.0, seed=1):
     z = shake * fractal(u / 0.18, v / 0.18, seed, 2) if shake else np.zeros_like(u)
     V = np.stack([u - w / 2 + loc[0], v - h / 2 + loc[1], z + loc[2]], -1).reshape(-1, 3)
     return V, grid_faces(nu, nv), np.stack([u, v], -1).reshape(-1, 2), nu, nv
+
+
+def ribbon(name, path, across, w, m, parent=None, nu=7, t=0.0012, v0=0.0):
+    """A strip `w` wide along a path, its weave in flat metres (u across, v along). `across`: one direction, or one for every point."""
+    P = np.asarray(path, float)
+    A = np.broadcast_to(np.asarray(across, float), P.shape)
+    T = np.gradient(P, axis=0)
+    T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-12
+    A = A - (A * T).sum(1, keepdims=True) * T
+    A = A / (np.linalg.norm(A, axis=1, keepdims=True) + 1e-12)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]) + v0
+    u = np.linspace(0, 1, nu)
+    V = P[:, None] + A[:, None] * ((u - 0.5) * w)[None, :, None]
+    ob = mesh(name, V.reshape(-1, 3), grid_faces(nu, len(P)), m, uv=np.stack([np.tile(u * w, (len(P), 1)), np.repeat(s[:, None], nu, 1)], -1).reshape(-1, 2), parent=parent)
+    return solid(ob, t, 0.0)
 
 
 # ---------------------------------------------------------------- garments cut from flat pieces

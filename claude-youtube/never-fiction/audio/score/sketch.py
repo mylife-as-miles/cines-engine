@@ -31,38 +31,39 @@ TARGET, CEILING = -16.0, -1.5
 
 
 def build(which, only=None):
-    bars = [0.25] + [M.BAR] * 16 + [M.BAR * 1.035, M.BAR * 1.12, M.BAR]
+    bars = [0.25] + [M.BAR] * 14 + [M.BAR * f for f in (0.985, 1.035, 1.0, 1.14, 1.0)]   # once the clock has gone the tune may breathe
     ck = M.Clock(np.cumsum(bars))
     sc = M.Score(ck.t(18) + 6.2, only=only)
     S = 10                                                                # the bar where the whole tune begins
     # --- the title: strings and metal from nothing, two strokes of the clock, and back down
-    M.strings(sc, ck, [(0, 0.2, 7.4, ["D3", "A3", "D4"], -15.5), (0, 2.0, 6.0, ["A4"], -20)], "title", a=3.6, r=3.6)
+    M.strings(sc, ck, [(0, 0.2, 8.6, ["D3", "A3", "D4"], -15.5), (0, 2.0, 6.0, ["A4"], -20)], "title", a=3.6, r=5.0)
     M.metal(sc, ck, [(0, 0.4, 6.4, "D5", -17, 0.35), (0, 3.4, 6.4, "A5", -22, -0.35)], "title")
-    M.drone(sc, ck, M.breathing(0, 10, "D2", -13.5), "ison", a=3.0, r=3.4)
+    M.drone(sc, ck, M.breathing(0, 10, "D2", -17, swing=5), "ison", a=3.0, r=3.4)
     M.pulse(sc, ck, [0, 1], [-60, -6.5], tag="title", colour=False, answers=[("A2", "E4")])
     sc.add("pulse", "first", lambda r: E.keys([(ck.t(0, 2), ck.d(0, 2, 2.9), "A2", -17), (ck.t(0, 2) + 0.02, ck.d(0, 2, 2.5), "A3", -22)], r, soft=0.8),
-           pan=-0.06, wet=0.34, lo=45, width=0.7)
+           pan=-0.10, wet=0.36, lo=45)
     # --- the clock alone
-    M.pulse(sc, ck, list(range(2, 10)), [-5.5, -5.5, -5, -5, -5.5, -5, -6, -8], tag="a")
-    M.metal(sc, ck, [(2, 2.2, 6.2, "E6", -27, -0.4), (3, 2, 7, "A5", -21, 0.3), (5, 0.5, 6.5, "D5", -18.5, 0.35), (7, 1.5, 7, "E6", -26, -0.35),
-                     (8, 3, 6.5, "A5", -22, 0.3)], "a")
-    M.strings(sc, ck, [(2, 2, 9, ["D3", "A3"], -22), (4, 0, 10.5, ["A3", "E4"], -22), (6, 0, 9.5, ["D3", "A3"], -21), (7, 4, 11, ["A3", "D4"], -20)], "a", a=2.4, r=3.0)
+    M.pulse(sc, ck, list(range(2, 10)), [-6, -5.5, -5, -5.5, -5.5, -5, -6, -8.5], tag="a")
+    M.metal(sc, ck, [(1, 4.2, 7, "E6", -26, -0.4), (3, 2, 7, "A5", -20, 0.3), (5, 0.5, 6.5, "D5", -18, 0.35), (7, 1.5, 7, "E6", -25, -0.35),
+                     (8, 3, 8.5, "A5", -21, 0.3)], "a")
+    M.strings(sc, ck, [(1, 1, 15, ["A3", "D4"], -20), (3, 4, 14, ["A3", "E4"], -20), (5, 4, 13, ["G3", "D4"], -19.5), (7, 3, 16, ["A3", "D4"], -17.5)],
+              "a", a=3.0, r=3.2)
     # --- the tune in pieces, from another room
     M.tune(sc, ck, which, [0], 6, level=-1.5, far=0.7, tag="f1", last=3.2)
     M.tune(sc, ck, which, [1], 8, level=-1.5, far=0.55, tag="f2", cut=3 if which == "carol" else 2, last=2.6 if which == "carol" else 2.2)
     # --- the whole tune
-    M.pulse(sc, ck, [S, S + 1, S + 2], [-8.5, -9.5, -11.5], tag="b", colour=False, answers=[("A2", "E4")])
-    M.tune(sc, ck, which, list(range(8)), S, tag="all", gain=2.5)
+    M.pulse(sc, ck, [S, S + 1, S + 2], [-11, -10.5, -12.5], tag="b", colour=False, answers=[("A2", "E4")])
+    M.tune(sc, ck, which, list(range(8)), S, tag="all", gain=2.5, enter=8.0)
     M.hands(sc, ck, which, S, level=-1.0, tag="all", bass_from=3)
     last = 3.0 if which == "lullaby" else 2.0
     roll = [("D2", -11), ("A2", -14), ("D3", -15), ("F#3", -15), ("A3", -17)]
     for i, (p, g) in enumerate(roll):
         sc.note("hands", ck.t(S + 7, last), 8, p)
     sc.add("melody", "hands-last", lambda r: E.keys([(ck.t(S + 7, last) + 0.085 * i, 8.0, p, g) for i, (p, g) in enumerate(roll)], r, soft=1.0),
-           pan=-0.02, wet=0.40, lo=42, width=0.8)
-    M.strings(sc, ck, [(S + b, q, n, up, -17 if b < 3 else -15.5 if b == 3 else -13.5 if b < 6 else -17 if b < 7 else -20) for b, q, n, lo, up in M.CHORDS[which]],
+           pan=-0.08, wet=0.44, lo=42)
+    M.strings(sc, ck, [(S + b, q, n, up, -17 if b < 3 else -15.5 if b == 3 else -14 if b < 6 else -20 if b < 7 else -22) for b, q, n, lo, up in M.CHORDS[which] if (b, q) != (7, 0)],
               "all", a=1.1, r=1.5)
-    M.drone(sc, ck, [(S + b, q, n + 0.35, lo, -14.5 if b < 6 else -17) for b, q, n, lo, up in M.CHORDS[which]], "all")
+    M.drone(sc, ck, [(S + b, q, n + 0.35, lo, -16 if b < 6 else -19) for b, q, n, lo, up in M.CHORDS[which] if (b, q) != (7, 0)], "all")
     if which == "carol":                                                  # an accordion two rooms away has the same tune in its fingers
         M.accordion(sc, ck, [(S + 4 + i, q, n, E.m(p) - 12, 62) for i in range(2) for q, n, p, _ in M.TUNE["carol"][4 + i]], "all", gain=-17)
     else:

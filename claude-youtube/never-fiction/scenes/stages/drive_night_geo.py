@@ -231,6 +231,44 @@ class Parts:
         rn = self.rs.uniform(0, 1, (1, 4)) if rnd is None else np.atleast_2d(rnd)
         self._add(V, np.asarray(Q), None, np.repeat(rn, len(V), 0) if len(rn) == 1 else rn, m, m, uv)
 
+    def fan(self, ring, m=0, flip=False, tip=None):
+        """Close a ring of points with a fan (to `tip`, or its middle)."""
+        r = np.asarray(ring, float)
+        k = len(r)
+        i, j = np.arange(k), (np.arange(k) + 1) % k
+        V = np.concatenate([r, (r.mean(0) if tip is None else np.asarray(tip, float))[None]])
+        T = np.stack([j, i, np.full(k, k)] if flip else [i, j, np.full(k, k)], 1)
+        self._add(V, None, T, np.repeat(self.rs.uniform(0, 1, (1, 4)), k + 1, 0), m, m)
+
+    def loft(self, rings, m=0, caps=(True, True)):
+        """A skin through closed rings of equal length."""
+        k = len(rings[0])
+        V = np.concatenate([np.asarray(r, float) for r in rings])
+        i, j = np.meshgrid(np.arange(len(rings) - 1), np.arange(k), indexing="ij")
+        jn = (j + 1) % k
+        self.sheet(V, np.stack([i * k + j, i * k + jn, (i + 1) * k + jn, (i + 1) * k + j], -1).reshape(-1, 4), m)
+        if caps[0]:
+            self.fan(rings[0], m, True)
+        if caps[1]:
+            self.fan(rings[-1], m)
+
+    def slabs(self, P, t, c=0.006, m=0, rnd=None):
+        """n six-sided stones from the four corners of their tops (n, 4, 3), thickness t, worn upper edges of width c."""
+        P = np.asarray(P, float).reshape(-1, 4, 3)
+        n = len(P)
+        ctr = P.mean(1, keepdims=True)
+        d = ctr - P
+        d = d / np.maximum(np.linalg.norm(d, axis=2, keepdims=True), 1e-9)
+        c = np.broadcast_to(np.asarray(c, float), n)[:, None, None]
+        top = P + d * c * 1.4
+        mid = P - np.array((0, 0, 1.0)) * c * 0.8
+        low = P - np.array((0, 0, 1.0)) * t
+        V = np.concatenate([top, mid, low], 1)                                # n, 12, 3
+        Q = [(0, 1, 2, 3)] + [(4 + i, 4 + (i + 1) % 4, (i + 1) % 4, i) for i in range(4)] + [(8 + i, 8 + (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)]
+        Q = (np.array(Q)[None] + (np.arange(n) * 12)[:, None, None]).reshape(-1, 4)
+        rn = self.rs.uniform(0, 1, (n, 4)) if rnd is None else rnd
+        self._add(V.reshape(-1, 3), Q, None, np.repeat(rn, 12, 0), m, m)
+
     def obj(self, name, mats, shade=False, sharp=30, parent=None, extra=None):
         V = np.concatenate(self.V)
         Q = np.concatenate(self.Q) if self.Q else None

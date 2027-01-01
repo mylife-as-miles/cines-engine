@@ -28,7 +28,7 @@ def k(rgb, f):
 
 
 # ---------------------------------------------------------------- big surfaces
-def vinyl(name="floor vinyl", base=(0.128, 0.182, 0.182), box=(-2.7, -1.0, 5.4, 10.8), seams=((-1.72, "x"), (0.30, "x"), (2.32, "x"), (8.4, "y")), tex=("floor", 3)):
+def vinyl(name="floor vinyl", base=(0.150, 0.198, 0.222), box=(-2.7, -1.0, 5.4, 10.8), seams=((-1.72, "x"), (0.30, "x"), (2.32, "x"), (8.4, "y")), tex=("floor", 3)):
     """Chipped sheet vinyl, polished by machine and dulled by wheels: small chips of four tones, welded seams with dirt in
     them, rubber, a mop's film, and a sub-floor that is not flat, so a tube's reflection wanders."""
     m = Mat(name, base, 0.25)
@@ -36,7 +36,7 @@ def vinyl(name="floor vinyl", base=(0.128, 0.182, 0.182), box=(-2.7, -1.0, 5.4, 
     x, y, _ = m.xyz(p)
     r, g, b = m.xyz(m.vor(p, 410.0, out="Color"))
     r2, _, _ = m.xyz(m.vor(p, 950.0, out="Color"))
-    col = m.ramp(r, [(0.0, k(base, 0.82)), (0.50, base), (0.60, k(base, 1.22)), (0.80, (0.235, 0.300, 0.290)), (0.92, (0.040, 0.082, 0.090)), (1.0, (0.030, 0.060, 0.070))], "CONSTANT")
+    col = m.ramp(r, [(0.0, k(base, 0.82)), (0.50, base), (0.60, k(base, 1.22)), (0.80, (0.270, 0.325, 0.335)), (0.92, (0.046, 0.084, 0.110)), (1.0, (0.034, 0.062, 0.084))], "CONSTANT")
     col = m.mix(m.mr(r2, 0.72, 0.74, 0.0, 0.55), col, k(base, 1.35))
     col = m.mix(m.mr(m.noise(p, 0.9, 4.0, 0.6), 0.34, 0.68, 0.0, 0.34), col, k(base, 0.66))
     w = m.comb(m.mr(x, box[0], box[0] + box[2], 0, 1), m.mr(y, box[1], box[1] + box[3], 0, 1), 0)
@@ -56,7 +56,8 @@ def vinyl(name="floor vinyl", base=(0.128, 0.182, 0.182), box=(-2.7, -1.0, 5.4, 
     col = m.mix(m.mul(grime, 0.55, m.mr(film, 0.35, 0.6, 0.2, 1.0)), col, (0.022, 0.028, 0.027))
     col = m.mix(m.mul(line, 0.7), col, k(base, 0.55))
     rough = m.add(0.135, m.mul(dull, 0.30), m.mul(dark, 0.22), m.mul(m.sub(film, 0.5), 0.10), m.mul(scr, 0.10))
-    m.set(base=col, rough=m.clip(rough, 0.09, 0.7), spec=0.5)
+    shine = m.clip(m.add(0.95, m.mul(dull, -0.85), m.mul(dark, -0.5)), 0.12, 1.0)                                        # what is left of the polish
+    m.set(base=col, rough=m.clip(rough, 0.09, 0.7), spec=0.5, coat=shine, coat_rough=m.clip(m.add(0.055, m.mul(dull, 0.16), m.mul(m.sub(film, 0.5), 0.07)), 0.03, 0.4))
     wave = m.add(m.mul(m.noise(p, 1.15, 2.0, 0.5), 1.0), m.mul(m.noise(p, 5.2, 2.0, 0.5), 0.14))
     n1 = m.bump(wave, 1.0, 0.0021, last=False)
     m.bump(m.add(m.mul(m.noise(p, 260.0, 2.0, 0.5), 0.5), m.mul(line, -1.0), m.mul(scr, -0.5), m.mul(dark, 0.15)), 0.16, 0.0005, normal=n1)
@@ -101,7 +102,7 @@ def paint(name, rgb, axis="x", off=0.0, tex=("wall", 5), rough=0.50, plume=None,
     return m.cheap(k(rgb, 0.98)).m
 
 
-def cladding(name="wall vinyl", rgb=(0.030, 0.128, 0.132), axis="x", off=0.0, tex=("wall", 5)):
+def cladding(name="wall vinyl", rgb=(0.046, 0.172, 0.190), axis="x", off=0.0, tex=("wall", 5)):
     """Teal sheet vinyl over the lower wall, welded every 1.3 m, skinned by trolleys."""
     m = Mat(name, rgb, 0.36)
     p = m.world()
@@ -125,7 +126,7 @@ def cladding(name="wall vinyl", rgb=(0.030, 0.128, 0.132), axis="x", off=0.0, te
     return m.cheap(k(rgb, 1.1)).m
 
 
-def ceiling_tile(name="ceiling tile", rgb=(0.560, 0.595, 0.535)):
+def ceiling_tile(name="ceiling tile", rgb=(0.640, 0.650, 0.590)):
     """Mineral fibre, pin-holed and fissured, each tile its own age ("tone"), a few with an old brown water mark ("wet")."""
     m = Mat(name, rgb, 0.92, spec=0.2)
     p = m.world()
@@ -195,6 +196,35 @@ def plastic(name, rgb, rough=0.42, grain=0.25, scale=700.0, dirt=0.3, age=0.0, t
     return m.m
 
 
+def shell_blue(name="chair blue", rgb=(0.045, 0.135, 0.390)):
+    """A stacking chair's polypropylene after ten years of corridor: a fine pebble grain polished away where people sit, pale scratches
+    from being stacked, black heel marks at the front edge, the dull ghost of a sticker. UV: u across -1 .. 1, v from front edge to top."""
+    m = Mat(name, rgb, 0.40)
+    uv, o = m.uv(), m.obj()
+    u, v, _ = m.xyz(uv)
+    a = m.noise(o, 5.0, 6.0, 0.66)
+    col = m.mix(m.mr(a, 0.30, 0.70, 0.0, 1.0), k(rgb, 0.76), k(rgb, 1.14))
+    sat = m.mul(m.mr(m.abs(u), 0.25, 0.85, 1.0, 0.0, soft=True), m.hi(m.band(v, 0.24, 0.12, 0.10), m.band(v, 0.74, 0.07, 0.10)))
+    worn_ = m.mul(sat, m.mr(m.noise(o, 16.0, 5.0, 0.66), 0.34, 0.62, 0.35, 1.0))
+    col = m.mix(m.mul(worn_, 0.30), col, (0.085, 0.190, 0.440))
+    q = m.vadd(o, m.noise(o, 3.0, 2.0, 0.5, color=True), 0.10)
+    hair = m.hi(m.mr(m.noise(q, 1.0, 4.0, 0.62, map=(26.0, 620.0, 120.0)), 0.655, 0.70, 0.0, 1.0), m.mr(m.noise(q, 1.0, 4.0, 0.62, map=(520.0, 34.0, 90.0), at=(3, 1, 0)), 0.665, 0.71, 0.0, 0.8))
+    hair = m.mul(hair, m.mr(m.noise(o, 7.0, 3.0), 0.42, 0.62, 0.15, 1.0))
+    col = m.mix(m.mul(hair, 0.52), col, (0.26, 0.36, 0.55))
+    rim = m.hi(m.mr(m.abs(u), 0.93, 0.995, 0.0, 1.0), m.hi(m.mr(v, 0.0, 0.035, 1.0, 0.0), m.mr(v, 0.975, 1.0, 0.0, 1.0)))
+    rub = m.mul(rim, m.mr(m.noise(o, 42.0, 5.0, 0.7), 0.46, 0.60, 0.0, 1.0))
+    col = m.mix(m.mul(rub, 0.60), col, (0.20, 0.30, 0.50))
+    heel = m.mul(m.mr(v, 0.0, 0.16, 1.0, 0.0), m.mr(m.noise(o, 1.0, 4.0, 0.66, map=(14.0, 60.0, 60.0)), 0.56, 0.68, 0.0, 1.0))
+    col = m.mix(m.mul(heel, 0.75), col, (0.012, 0.014, 0.020))
+    dust = m.mr(m.noise(o, 60.0, 6.0, 0.74), 0.58, 0.72, 0.0, 0.30)
+    col = m.mix(dust, col, (0.030, 0.060, 0.130))
+    tag = m.mul(m.band(u, 0.42, 0.13, 0.01), m.band(v, 0.905, 0.017, 0.002), m.mr(m.noise(o, 70.0, 4.0, 0.7), 0.40, 0.52, 0.2, 1.0))
+    col = m.mix(m.mul(tag, 0.35), col, (0.22, 0.27, 0.33))
+    m.set(base=col, rough=m.clip(m.add(0.42, m.mul(worn_, -0.17), m.mul(m.sub(a, 0.5), 0.20), m.mul(hair, 0.12), m.mul(tag, 0.3)), 0.16, 0.8), spec=0.55)
+    m.bump(m.add(m.mul(m.noise(o, 620.0, 2.0, 0.6), m.lerp(worn_, 1.0, 0.25)), m.mul(hair, -0.5)), 0.45, 0.0005)
+    return m.m
+
+
 def rubber(name="tyre rubber", rgb=(0.085, 0.092, 0.092)):
     m = Mat(name, rgb, 0.72, spec=0.3)
     o = m.obj()
@@ -247,7 +277,7 @@ def curtain(name="curtain", rgb=(0.400, 0.640, 0.455), through=(0.360, 0.700, 0.
     n1 = m.bump(m.add(weave, m.mul(double, 0.6), m.mul(st, -0.6)), 0.35, 0.0006, normal=n0, last=False)
     for s in (df, tr):
         m.nt.links.new(n1, s.inputs["Normal"])
-    gl, add = m.n("ShaderNodeBsdfSheen") if False else m.n("ShaderNodeBsdfGlossy"), m.n("ShaderNodeMixShader")
+    gl, add = m.n("ShaderNodeBsdfGlossy"), m.n("ShaderNodeMixShader")
     gl.inputs["Roughness"].default_value = 0.55
     gl.inputs["Color"].default_value = (0.8, 0.95, 0.85, 1)
     fr = m.n("ShaderNodeFresnel")
@@ -288,7 +318,7 @@ def cotton(name, rgb=(0.640, 0.690, 0.665), crumple=1.0, share=0.18, pitch=1.0):
     return m.m
 
 
-def cellular(name="blanket", rgb=(0.062, 0.168, 0.330), pitch=0.0072):
+def cellular(name="blanket", rgb=(0.070, 0.205, 0.460), pitch=0.0072):
     """The cellular cotton blanket of every ward: rows of small open cells, washed soft. UV in metres."""
     m = Mat(name, rgb, 0.95, spec=0.1)
     uv = m.uv()
@@ -326,9 +356,10 @@ def wipe_clean(name="mattress vinyl", rgb=(0.010, 0.020, 0.042)):
 
 
 # ---------------------------------------------------------------- lamps, glass
-def lit_tube(name, rgb, strength, half, along="x", tube=0.28, twin=False, end=0.07, dirt=0.35, ribs=0.0):
+def lit_tube(name, rgb, strength, half, along="x", tube=0.28, twin=False, end=0.07, dirt=0.35, ribs=0.0, seen=0.22):
     """A lamp's cover with its tube burning behind it, in the lamp's own space: the long way is `along`, `half` = half its length.
-    Brightest over the tube, greyer at the blackened ends, old flies and dust lying in the bottom of the cover."""
+    Brightest over the tube, greyer at the blackened ends, old flies and dust lying in the bottom of the cover. The lens sees
+    `seen` of what it gives to the room, as a night exposure that keeps the lamp from burning a hole in the picture."""
     m = Mat(name)
     o = m.obj()
     x, y, z = m.xyz(o)
@@ -350,7 +381,8 @@ def lit_tube(name, rgb, strength, half, along="x", tube=0.28, twin=False, end=0.
     gain = m.n("ShaderNodeValue")
     gain.name = "gain"
     gain.outputs[0].default_value = strength
-    m.put(em.inputs["Strength"], m.mul(s, gain.outputs[0]))
+    eye = m.n("ShaderNodeLightPath").outputs["Is Camera Ray"]
+    m.put(em.inputs["Strength"], m.mul(s, gain.outputs[0], m.mr(eye, 0.0, 1.0, 1.0, seen)))
     m.surface(em.outputs[0])
     m.m.cycles.emission_sampling = "FRONT"
     return m.m
@@ -391,7 +423,7 @@ def lens_glass(name="clock glass", dust=0.022, rough=0.015):
     return m.m
 
 
-def dial(name="clock dial", rgb=(0.66, 0.70, 0.655)):
+def dial(name="clock dial", rgb=(0.84, 0.86, 0.82)):
     m = Mat(name, rgb, 0.55)
     o = m.obj()
     a = m.noise(o, 9.0, 5.0, 0.6)
@@ -410,11 +442,12 @@ def screen_black(name="dark screen"):
 def build():
     """Everything the hospital uses, by name in M."""
     vinyl()
-    paint("wall bay back", (0.395, 0.520, 0.430), "x", 0.13, plume=(-1.20, 1.80, 0.60), rough=0.46)
-    paint("wall bay side", (0.380, 0.505, 0.420), "y", 0.37)
-    paint("wall hall", (0.350, 0.480, 0.420), "y", 0.62, tex=("wall", 8))
-    paint("wall right", (0.345, 0.470, 0.415), "y", 0.08, tex=("wall", 8))
-    paint("wall end", (0.340, 0.465, 0.410), "x", 0.44, tex=("wall", 8))
+    cream = (0.640, 0.632, 0.535)                                                   # old cream eggshell: it gives the lamps' light back
+    paint("wall bay back", cream, "x", 0.13, plume=(-1.20, 1.80, 0.60), rough=0.46)
+    paint("wall bay side", k(cream, 0.97), "y", 0.37)
+    paint("wall hall", k(cream, 0.93), "y", 0.62, tex=("wall", 8))
+    paint("wall right", k(cream, 0.92), "y", 0.08, tex=("wall", 8))
+    paint("wall end", k(cream, 0.88), "x", 0.44, tex=("wall", 8))
     cladding("vinyl x", axis="x", off=0.21)
     cladding("vinyl y", axis="y", off=0.55, tex=("wall", 8))
     ceiling_tile()
@@ -432,7 +465,7 @@ def build():
     plastic("skirting", (0.022, 0.066, 0.072), 0.38, 0.2, dirt=0.5)
     plastic("sharps yellow", (0.720, 0.690, 0.030), 0.34, 0.12, through=0.25, dirt=0.16)
     plastic("sharps lid", (0.760, 0.700, 0.040), 0.30, 0.10, dirt=0.12)
-    plastic("chair blue", (0.040, 0.115, 0.285), 0.44, 0.45, 520.0, dirt=0.35)
+    shell_blue()
     plastic("call red", (0.52, 0.040, 0.030), 0.35, 0.1)
     plastic("switch green", (0.05, 0.24, 0.12), 0.35, 0.1)
     plastic("gas white", (0.60, 0.63, 0.60), 0.3, 0.1)

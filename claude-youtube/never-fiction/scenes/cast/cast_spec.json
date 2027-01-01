@@ -1,11 +1,253 @@
 {
  "about": "The people of 'The Murder That Was Never Fiction'. Each record has the form of Beyond Engine's own preset adults (src/content/characters/cast.js): a seed and plain settings for the character generator, a hairstyle of its original library and an outfit. Generic adults, no likeness of anyone. behind: may only ever be seen from behind (never within 100 degrees of the front).",
  "characters": {
-  "maria": {"behind": true, "record": {"name": "Cast maria", "sex": "female", "age": 24, "height": 167, "build": {"fat": -0.25, "muscle": -0.1, "frame": -0.2}, "tone": 0.3, "eyes": "brown",
-    "hair": "long-layers", "hairColor": "#241812", "brows": "natural", "lashes": "natural",
-    "outfit": ["cargo", "oxfordKnit", "boots", {"id": "oxfordCoat", "color": "#4a1f3d"}, {"id": "oxfordScarf", "color": "#8c7a68"}]}},
-  "student": {"behind": true, "record": {"name": "Cast student", "sex": "male", "age": 20, "height": 179, "build": {"fat": -0.3, "muscle": 0.05, "frame": 0.0}, "tone": 0.16, "eyes": "hazel",
-    "hair": "wavy-crop", "hairColor": "#4a3526", "brows": "natural", "lashes": "shortNatural",
-    "outfit": [{"id": "cargo", "color": "#2b303a"}, {"id": "hoodie", "color": "#66788a"}, "oxfordCourt"]}}
+  "maria": {
+   "behind": true,
+   "record": {
+    "name": "Cast maria",
+    "sex": "female",
+    "age": 24,
+    "height": 167,
+    "build": {
+     "fat": -0.25,
+     "muscle": -0.1,
+     "frame": -0.2
+    },
+    "tone": 0.3,
+    "eyes": "brown",
+    "hair": "long-black",
+    "hairColor": "#0c0a0b",
+    "brows": "natural",
+    "lashes": "natural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#6c7074"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#dedfd8"
+     },
+     "boots"
+    ]
+   },
+   "poses": {
+    "stand": {
+     "base": "contrapposto",
+     "feet": {
+      "left": [-0.06, -0.02, 0, -6, 4],
+      "right": [0.085, 0.085, 0, 13, 10]
+     },
+     "angles": {
+      "upperarm_l": [0, 11, 3],
+      "lowerarm_l": [0, 0, 13],
+      "upperarm_r": [0, 9, 2],
+      "lowerarm_r": [0, 0, 8]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 11,
+       "indexPip": 19,
+       "indexDip": 7,
+       "middleMcp": 16,
+       "middlePip": 25,
+       "middleDip": 9,
+       "ringMcp": 20,
+       "ringPip": 28,
+       "ringDip": 10,
+       "pinkyMcp": 23,
+       "pinkyPip": 29,
+       "pinkyDip": 10,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      },
+      "right": {
+       "indexMcp": 13,
+       "indexPip": 22,
+       "indexDip": 8,
+       "middleMcp": 18,
+       "middlePip": 29,
+       "middleDip": 10,
+       "ringMcp": 23,
+       "ringPip": 32,
+       "ringDip": 12,
+       "pinkyMcp": 26,
+       "pinkyPip": 33,
+       "pinkyDip": 12,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      }
+     }
+    },
+    "walk": {
+     "base": "stride",
+     "feet": {
+      "left": [0.02, 0.235, -3, -6, 10],
+      "right": [0.03, -0.275, 20, -5, 16]
+     },
+     "angles": {
+      "upperarm_l": [0, 11, -5],
+      "lowerarm_l": [0, 0, 8],
+      "upperarm_r": [0, 9, 5],
+      "lowerarm_r": [0, 0, 12]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 12,
+       "indexPip": 21,
+       "indexDip": 8,
+       "middleMcp": 18,
+       "middlePip": 28,
+       "middleDip": 10,
+       "ringMcp": 22,
+       "ringPip": 31,
+       "ringDip": 11,
+       "pinkyMcp": 25,
+       "pinkyPip": 32,
+       "pinkyDip": 11,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      },
+      "right": {
+       "indexMcp": 11,
+       "indexPip": 19,
+       "indexDip": 7,
+       "middleMcp": 16,
+       "middlePip": 25,
+       "middleDip": 9,
+       "ringMcp": 20,
+       "ringPip": 28,
+       "ringDip": 10,
+       "pinkyMcp": 23,
+       "pinkyPip": 29,
+       "pinkyDip": 10,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      }
+     }
+    }
+   },
+   "blender": {
+    "coat": {
+     "tone": "#966C46"
+    },
+    "top": {
+     "tone": "#DDE0D9"
+    },
+    "trousers": {
+     "tone": "#74787B"
+    },
+    "scarf": {
+     "tone": "#E4DFD2"
+    }
+   }
+  },
+  "student": {
+   "behind": true,
+   "record": {
+    "name": "Cast student",
+    "sex": "male",
+    "age": 20,
+    "height": 179,
+    "build": {
+     "fat": -0.3,
+     "muscle": 0.05,
+     "frame": 0.0
+    },
+    "tone": 0.16,
+    "eyes": "hazel",
+    "hair": "wavy-crop",
+    "hairColor": "#4a3526",
+    "brows": "natural",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#2b303a"
+     },
+     {
+      "id": "hoodie",
+      "color": "#66788a"
+     },
+     {
+      "id": "berryCourt",
+      "color": "#c9ccce"
+     }
+    ]
+   },
+   "fit": {
+    "hoodie": {
+     "ease": -3,
+     "length": 113
+    }
+   },
+   "poses": {
+    "stand": {
+     "base": "contrapposto",
+     "feet": {
+      "left": [-0.06, -0.02, 0, -6, 4],
+      "right": [0.09, 0.07, 0, 12, 9]
+     },
+     "angles": {
+      "upperarm_l": [0, 12, 0],
+      "lowerarm_l": [0, 0, 4],
+      "upperarm_r": [0, 10, -2],
+      "head": [4, 0, -6],
+      "neck_01": [0, 0, -3]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 12,
+       "indexPip": 21,
+       "indexDip": 8,
+       "middleMcp": 18,
+       "middlePip": 28,
+       "middleDip": 10,
+       "ringMcp": 22,
+       "ringPip": 31,
+       "ringDip": 11,
+       "pinkyMcp": 25,
+       "pinkyPip": 32,
+       "pinkyDip": 11,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      },
+      "right": {
+       "indexMcp": 13,
+       "indexPip": 23,
+       "indexDip": 8,
+       "middleMcp": 19,
+       "middlePip": 30,
+       "middleDip": 11,
+       "ringMcp": 24,
+       "ringPip": 34,
+       "ringDip": 12,
+       "pinkyMcp": 28,
+       "pinkyPip": 35,
+       "pinkyDip": 12,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      }
+     }
+    }
+   },
+   "blender": {
+    "trousers": {
+     "tone": "#232a38"
+    }
+   }
+  }
  }
 }
