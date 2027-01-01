@@ -483,10 +483,13 @@
    },
    "blender": {
     "hair": {
-     "longer": 0.15
+     "longer": 0.15,
+     "tone": [0.015, 0.0102, 0.0076],
+     "lift": 0.013,
+     "hem": 1.165
     },
     "coat": {
-     "tone": "#966C46"
+     "tone": "#B18154"
     },
     "top": {
      "tone": "#DDE0D9"

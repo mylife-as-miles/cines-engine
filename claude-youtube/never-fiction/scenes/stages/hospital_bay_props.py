@@ -398,7 +398,7 @@ def shade(on):
 
 # ---------------------------------------------------------------- places for people
 SEAT = dict(loc=(-1.455, 5.055, 0.803), faces=(-0.819, 0.574))                                  # on the trolley's far edge, his back to the gap
-NURSE = dict(loc=(-1.02, 2.90, 0.0), faces=(-0.20, 0.98))                                       # at the curtain's free edge
+NURSE = dict(loc=(-1.25, 2.86, 0.0), faces=(0.12, 0.99))                                        # she has just drawn the curtain: its edge is in her right hand, (-0.90, 3.20, 1.40)
 OFFICERS = (dict(loc=(1.02, 6.55, 0.0), faces=(-0.62, 0.78)), dict(loc=(1.66, 7.05, 0.0), faces=(-0.95, 0.30)))
 
 
@@ -426,6 +426,16 @@ def people():
 
 
 PHONE = (0.58, 0.79, 1.00)
+
+
+def phone_light(him):
+    """The cast's own student holds a phone: the lamp goes to its screen and shines the way the screen does."""
+    from hospital_bay_layers import group
+    at, way = him.screen()
+    a = bpy.data.objects["phone"]
+    a.location, a.rotation_euler = at + way * 0.006, way.to_track_quat("-Z", "Y").to_euler()
+    him.glow(5.0, PHONE)
+    group("phone", him.phone)
 
 
 def figure(at=SEAT, phone=True):

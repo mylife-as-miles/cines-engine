@@ -15,6 +15,7 @@ The first, middle and last frame of every shot go to <film>_sheet_1.jpg, _2.jpg 
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -91,10 +92,10 @@ def pictures(film, info, cut, take, bad, see):
         if l.min() < 6: bad(f"{s['id']} is black from {(a + int(np.argmax(l < 6))) / FPS:.2f} s")
         elif l.mean() < 30: bad(f"{s['id']} is too dark: mean luma {l.mean():.0f}")
         elif l.mean() > 140: bad(f"{s['id']} is too bright: mean luma {l.mean():.0f}")
-        still, run = m < .02, 0
-        for i, q in enumerate(still):
+        same, run, most = m < .02, 0, 3 if H >= 1080 else 1e9 if re.match("still|$", s["move"]) else 16       # a small test loses its grain in the encoder: there a slow move may rest a while
+        for i, q in enumerate(same):
             run = run + 1 if q else 0
-            if run == 3: bad(f"{s['id']} stands still from {(a + i - 1) / FPS:.2f} s"); break
+            if run == most: bad(f"{s['id']} stands still from {(a + i + 2 - most) / FPS:.2f} s"); break
         if len(m) > 4:
             usual = np.median(m); j = int(m.argmax())
             if m[j] > 4 * usual + 3: see(f"{s['id']}: a jump inside the shot at {(a + 1 + j) / FPS:.2f} s" + (f" (its moments: {s['marks']})" if s.get("marks") else ""))

@@ -37,6 +37,9 @@ new production; add to it after one.
 | A real private house stood where the narration says "the house" | A real building must never appear to be a place it may not be |
 | Glossy, clean, floating graphics read as an advertisement | Real places, one visible light, a slow camera, small quiet type |
 | Thumbnails made from preview frames looked bad | Thumbnails get their own high-resolution pictures |
+| A street in England went out with grey number plates at the back of the cars; there they are yellow | Things that differ from country to country (number plates, sockets, road paint, door locks, uniforms) are checked against real photographs before a picture leaves |
+| A new shot plan asked for camera moves of 2 to 3 %, half of the last film's, in straight lines; on a phone that is a still picture | Measure against the last film before the first picture is rendered: about 6 % closer and 3 degrees round the subject. Nothing important in the outer 7 % of a picture, and what a near thing hides must exist |
+| Hair made of evenly spread strands shone in level bands and read as a wig | Hair comes in locks of different length, each with its own slow wave. Put the test beside a real photograph at the same angle before the expensive picture |
 
 ## Pace and sound
 
@@ -61,6 +64,8 @@ new production; add to it after one.
 | The start time of a borrowed footage excerpt was never written down | Record every excerpt's source and in-point as it is cut |
 | The privacy check skipped two words of its list, because their lines lacked "kind =", and still said "0 hits" | A guard stops when it cannot read something. The tool now refuses such a line. And a check that finds nothing is tried once on a text that must fail |
 | Jobs waited in line while a quarter of the processor stood idle | Watch the real load, not a fixed number of places; short jobs that draw nothing get a lane of their own |
+| Free memory was counted against the machine, not against the lower limit all our commands share; then the file cache was counted as used, and good jobs were held back | Count against the shared limit, and count file cache as free |
+| A render died "out of memory" with five gigabytes free: the script had set itself a limit of four | Look for a job's own limit before blaming the machine |
 | The YouTube and reference sites could not be reached at first | Check network access at the start and ask for files |
 
 ## Protecting people

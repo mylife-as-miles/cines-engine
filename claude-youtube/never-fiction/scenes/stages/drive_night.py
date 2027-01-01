@@ -3,7 +3,8 @@ house with a short drive; on the drive a small pale-blue hatchback, empty, its l
 lies in its misted window glass, from somewhere that is not that house. Nothing else here is ever gold. Close behind it
 his hired car, small, dark red, never sharp, never gold: it stood there before she came.
 
-There is no number, no street name, no sign; the plates are blank; no make of car, no real street.
+There is no number, no street name, no sign; no make of car, no real street. The plates are British, yellow behind and white
+in front, with road film and seven smears on them: nothing to read at any size.
 
 One build, every hour. A camera names the state it is meant for; STATE=<name> in the environment takes another:
     cold        the night, her windows almost clear (she has just come)
@@ -23,6 +24,20 @@ SPOTS says who stands where in which shot; stand(camera) puts the empties guest_
 at floor height, turned the way the person faces (-y of the empty is the person's front).
 
     DN_SKIP=street,plants,far (for quick looks), LAYERS_DIR (keep the layers), DN_BOUNCES
+
+How a night picture of this street is lit (the title picture is the measure: graded mean 43, 4 % under 12, lit brick 29, her
+car's side 34, the gold found at once at 480 pixels):
+    1. One street lamp in front, in the picture or just out of it: groups lamp (the street) and brick (the same lamp on the
+       house alone). It makes the wet pavement, the mist and the outlines, and leaves what faces the camera dark.
+    2. A second lamp of the same kind behind the camera, to the left, out of every frame: second_lamp(). It is four lights in one
+       place, each falling on one family of things and each its own group: near_wall, near_car, near_glass, near_floor. The
+       road, the pavement and the mist are left out, so the lamp in front keeps them.
+    3. All groups are rendered once and kept (LAYERS_DIR); GAINS mixes them, TRIM holds what one camera needs. Another mix costs
+       seconds: drive_night_mix.py. A part of the picture can be rendered again by itself: PASSES, laid over by the same tool.
+    Aim: the brick 25 to 32 and falling off towards the far top corner, her car's side 33 to 38, under 10 % of the picture below 12
+    (Rec.709 luma of the graded picture); the gold is the warmest thing there, and it is gone before the edge of its pane.
+    GHOST=her makes the picture behind her car (its shadow stays), for a camera that moves past it: final_title_mist_back.
+    LEASH (GB, 5.5) stops this job before it takes a neighbour's memory; DEPTH_ONLY=<dir> writes only a picture's depth.
 """
 import math
 import os
@@ -52,6 +67,7 @@ EXPOSURE = 0.0
 SKIP = set(filter(None, os.environ.get("DN_SKIP", "").split(",")))
 ONLY = tuple(filter(None, os.environ.get("ONLY", "").split(",")))                          # a pass of a few light groups, to be mixed into kept layers
 PASSES = [(tuple(q.split("@")[0].split(",")), tuple(float(v) for v in q.split("@")[1].split(",")) if "@" in q else None) for q in filter(None, os.environ.get("PASSES", "").split(";"))]
+GHOST = tuple(filter(None, os.environ.get("GHOST", "").split(",")))                        # cars the camera looks through (her, red)
 GOLD = (1.0, 0.56, 0.17)
 COLD = (0.74, 0.87, 1.0)
 HER_AT, RED_AT = (-0.60, -3.90), (1.75, -2.95)
@@ -169,7 +185,7 @@ ALSO = {"arrive": tuple(f"head{i}" for i in range(6)), "step": ("porch",), "far_
 ALIAS = {"frost": "mist", "day": "afternoon"}
 
 # strengths of the light groups in the mix (linear); a state, then a camera, may have its own
-GAINS = dict(tail=0.10, gold=1.5, near_wall=2.6, near_car=1.10, near_glass=0.25, near_floor=0.45)
+GAINS = dict(tail=0.10, gold=1.6, near_wall=2.7, near_car=0.98, near_glass=0.25, near_floor=0.45)
 STATE_GAINS = {
     "blue": {f"blue{i}": k for i, k in enumerate((1.0, 0.25, 0.0, 0.0, 0.0, 0.25))},
     "lit": {f"blue{i}": k for i, k in enumerate((0.6, 1.0, 0.25, 0.0, 0.0, 0.0))},
@@ -236,7 +252,7 @@ XMAS = ((1.0, 0.030, 0.040), (0.040, 0.80, 0.16), (0.050, 0.16, 1.0), (1.0, 0.10
 def build(cast=True):
     """Everything; `cast` is ignored: there is nobody here."""
     t0 = time.time()
-    lt.leash(float(os.environ.get("LEASH", 4.0)))
+    lt.leash(float(os.environ.get("LEASH", 5.5)))
     told = lambda s: print(f"  {s} {time.time() - t0:.0f} s, {lt.rss()[0]:.2f} GB", flush=True)
     # ---- the ground
     st.road(CAMERAS["wide"]["loc"])
@@ -249,7 +265,7 @@ def build(cast=True):
     st.manhole(9.4, 0.15)
     told("ground")
     # ---- the two cars
-    her = cars.car("her", cars.HERS, mt.car_mats("her", "#86A8C4", 0.50, 1.30))
+    her = cars.car("her", cars.HERS, mt.car_mats("her", "#88A7C0", 0.50, 1.30))
     cars.place(her, *HER_AT, 90.0, st.ground)
     red = cars.car("red", cars.RED, mt.car_mats("red", "#5E1517", 0.20, 1.15))
     cars.place(red, *RED_AT, 90.6, st.ground)
@@ -508,6 +524,10 @@ def prepare(res):
     for o in bpy.data.objects:
         if "pane" in o:
             o.hide_render = o["pane"] not in cfg["gold"] or "gold" not in lt.groups()
+            o.visible_camera = "her" not in GHOST
+    for tag in GHOST:                                                                      # what is behind a car, with its shadow still there: for a camera that moves past it
+        for o in SET["parts"][tag]:
+            o.visible_camera = False
     bpy.context.view_layer.update()
     return n, state_of(n, cfg.get("state"))
 
@@ -540,6 +560,11 @@ def some(path, spp, res, noise_threshold):
 
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
     """PROOF=1 first makes a small quick picture beside the real one; MIX="sky:1.6,gold:0.8" overrides the mix."""
+    if os.environ.get("DEPTH_ONLY"):                                                       # the depth of a picture that is there already
+        n, k = prepare(res)
+        lt.write_png(path, np.zeros((8, 8, 3), np.float32))
+        deep(os.environ["DEPTH_ONLY"], f"{n}_{k}" + ("_back" if GHOST else ""))
+        return
     if PASSES:
         some(path, spp, res, noise_threshold)
         lt.write_png(path, np.zeros((8, 8, 3), np.float32))

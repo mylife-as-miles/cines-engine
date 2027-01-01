@@ -39,6 +39,7 @@
   ["2.10a", "the television stops", 1.25, "amb_tv_wall"],
   ["2.29a", "the television goes off", 0.75, "amb_tv_wall"]
  ],
+ "effects_peak": -14,
  "effects": [
   ["[shot, mark in the cut, seconds from the start of the shot if there is no mark, sound, level of its loudest moment, what lies on that time: start or peak]"],
   ["0.02a", "wakes", 0.15, "sfx_phone_wood", -29, "start"],

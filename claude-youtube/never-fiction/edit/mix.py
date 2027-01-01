@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """The sound of the film: the narrator and the real voices over the four parts that audio/tools/parts.py makes, one last gain, the limiter.
 
-    import mix; wav = mix.make(cut, t0, t1, "out/film/sound/name")     48 kHz, 24 bit, exactly as long as the frames from t0 to t1
+    import mix; wav, notes = mix.make(cut, t0, t1, "out/film/sound/name")   48 kHz, 24 bit, exactly as long as the frames from t0 to t1
     <gfx python> edit/mix.py [--as-planned]                            only the sound of the whole film -> out/film/sound/whole.m4a
 
-The narrator      his takes where edit/cut.json puts them: 70 Hz high-pass, the de-esser of audio/vo/tools, one gain for all lines (-18 LUFS).
+The narrator      his takes where edit/cut.json puts them: 70 Hz high-pass, the de-esser of audio/vo/tools, one gain for all lines (-18 LUFS, from
+                  both speakers).
                   Never stretched, compressed or equalised. A line that is not recorded yet is silence of its length.
 Real recordings   as they are: one gain each (-18 LUFS), a soft start and end.
 The parts         out/score/stems/{music,tune,effects,rooms}.wav, laid at their own levels. The dips under the voices, the silences and the
@@ -28,7 +29,7 @@ import numpy as np  # noqa: E402
 SR, FPS = 48000, 24
 VOICE, FILM, PEAK = -18.0, -14.0, -1.5                               # LUFS, LUFS, dBTP
 PARTS = ("rooms", "effects", "music", "tune")
-VERSION = 1
+VERSION = 2
 P = lambda *a: os.path.join(ROOT, *a)
 
 
@@ -38,6 +39,11 @@ def earlier():
 
 
 O = earlier()
+
+
+def loud(x):
+    """LUFS as it is heard: a mono voice comes out of both speakers, 3 dB more than ffmpeg gives one channel."""
+    return O.measure(x)[0] + (3.01 if x.ndim == 1 else 0)
 
 
 def folder(cut): return os.environ.get("STEMS", P("out/score/stems_planned" if cut.get("as_planned") else "out/score/stems"))
@@ -56,7 +62,7 @@ def narrator(cut, n, say):
     sys.path.insert(0, P("audio/vo/tools"))
     from deess import deess
     x = deess(x, SR)[0].astype(np.float32)
-    return x * O.db2(VOICE - O.measure(x)[0])
+    return x * O.db2(VOICE - loud(x))
 
 
 def parts(cut, n, say):
@@ -67,6 +73,8 @@ def parts(cut, n, say):
     was = {q[0]: q[1:] for q in made.get("rows", [])}
     off = [r["id"] for r in cut["rows"] if r["id"] not in was or max(abs(a - b) for a, b in zip(was[r["id"]], (r["t"], r["said"], r["end"]))) > .021]
     if off: say(f"music, effects and rooms were made for an older cut: {len(off)} rows lie elsewhere now, the first is {off[0]}. Run audio/tools/parts.py")
+    for w in made.get("wrong", []): say("the sound lane's own check: " + w)
+    if made.get("not_made_yet"): say("sounds that are not made yet: " + ", ".join(made["not_made_yet"]))
     for p in PARTS:
         f = os.path.join(d, p + ".wav")
         if not os.path.exists(f): say(f"no {p}.wav"); continue
@@ -90,10 +98,10 @@ def whole(cut):
     notes = []; say = notes.append; n = cut["frames"] * SR // FPS
     bus = parts(cut, n, say); v = narrator(cut, n, say); told = {"parts_lufs": round(O.measure(bus)[0], 1)}
     speech = np.zeros((n, 2), np.float32)
-    if v is not None: speech += v[:, None]; told["narrator_lufs"] = round(O.measure(v)[0], 1)
+    if v is not None: speech += v[:, None]; told["narrator_lufs"] = round(loud(v), 1)
     for r in cut["rows"]:
         if r.get("voice") != "real": continue
-        c = r["clip"]; x = O.edges(O.ff_read(P(c["file"]), c["from"], c["to"] - c["from"], ch=2), .012, .045); l = O.measure(x)[0]; g = VOICE - l
+        c = r["clip"]; x = O.edges(O.ff_read(P(c["file"]), c["from"], c["to"] - c["from"], ch=2), .012, .045); l = loud(x); g = VOICE - l
         if g > 20: say(f"{r['id']}: the recording is very quiet ({l:.0f} LUFS); raised by 20 dB, not {g:.0f}"); g = 20.0
         O.put(speech, x * O.db2(g), r["t"])
     missing = [r["id"] for r in cut["rows"] if r["kind"] in "nqv" and r.get("voice") not in ("take", "real")]
@@ -105,7 +113,7 @@ def whole(cut):
     tmp = wav + ".f32"; bus.tofile(tmp); before = O.measure(bus)[0]; del bus
     gain, lim = (FILM - VOICE) if missing else FILM - before, .79
     for again in range(8):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp, "-af", f"volume={gain:.2f}dB,alimiter=limit={lim}:attack=3:release=60:level=false:asc=true,aresample=192000,alimiter=limit={lim}:attack=1:release=30:level=false,aresample={SR}", "-c:a", "pcm_s24le", wav], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp, "-af", f"volume={gain:.2f}dB,alimiter=limit={lim}:attack=3:release=60:level=false:asc=true:latency=true,aresample=192000,alimiter=limit={lim}:attack=1:release=30:level=false:latency=true,aresample={SR}", "-c:a", "pcm_s24le", wav], check=True)
         i, lra, tp = O.measure_file(wav)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "aac", "-b:a", "256k", "-ar", str(SR), "-movflags", "+faststart", wav[:-3] + "m4a"], check=True)
         _, _, ta = O.measure_file(wav[:-3] + "m4a"); good = missing or abs(i - FILM) <= .2
@@ -120,17 +128,17 @@ def whole(cut):
 
 
 def make(cut, t0, t1, out):
-    """The sound of the frames from t0 to t1."""
+    """The sound of the frames from t0 to t1 -> file, and what is not right about it yet."""
     os.makedirs(os.path.dirname(out), exist_ok=True); src, told = whole(cut); n = round((t1 - t0) * FPS) * SR // FPS; a = round(t0 * FPS) * SR // FPS
     print("sound: " + ", ".join(f"{k} {v}" for k, v in told.items() if k not in ("key", "notes")) + "".join(f"\n   {x}" for x in told["notes"]), flush=True)
-    if a == 0 and n == cut["frames"] * SR // FPS: return src
+    if a == 0 and n == cut["frames"] * SR // FPS: return src, told["notes"]
     f = out + ".wav"; fade = f"afade=t=in:d=0.01,afade=t=out:st={n / SR - .03:.4f}:d=0.03"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"atrim=start_sample={a}:end_sample={a + n},asetpts=PTS-STARTPTS,{fade}", "-c:a", "pcm_s24le", f], check=True)
-    return f
+    return f, told["notes"]
 
 
 if __name__ == "__main__":
     planned = "--as-planned" in sys.argv
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if planned else []), check=True)
     c = json.load(open(P("out/edit/cut_planned.json") if planned else os.path.join(HERE, "cut.json")))
-    print(make(c, 0, c["frames"] / FPS, P("out/film/sound/whole")))
+    print(make(c, 0, c["frames"] / FPS, P("out/film/sound/whole"))[0])

@@ -10,6 +10,8 @@ A gain is a number or r/g/b. Programs:
     hold    nothing moves but the camera
     tube    hospital_bay: the unsteady tube: long steady spells, a dip, a stutter, it catches again
     walk    lockers, teaching_lab: lamps t1, t2 ... wake one after the other (--step seconds a lamp; --from first lit; --names t1,t2,..)
+    wake    lockers: a dark corridor whose lamps come on one after the other, away from us, each with its own flicker; the last one has
+            caught --found seconds (1.0) before the cut. Times of every lamp: wakes(), and out/clips/marks.json for the sound
     tv      student_room: a programme nobody can see: shots of one to three seconds, each its own light, drifting inside (--list shows the
             looks). --offset: where in the programme this clip begins, so that cuts of the film don't jump in it; --stop: from this second
             the light stands still, a pause; --off: at this second the set is switched off
@@ -193,6 +195,32 @@ def walk(t, k, first, step, last=None, wait=0.5):
     return g
 
 
+# the level of a tube in each picture between its click and the moment it catches: a strike or two, dark between them, every lamp its own way.
+# The near ones strike once only: a flicker that fills the screen more than three times a second can hurt people
+STRIKES = ([0.50, 0.04, 0.02, 0.02, 0.02, 0.10], [0.34, 0.05, 0.02, 0.02, 0.02, 0.02, 0.12], [0.58, 0.06, 0.02, 0.02, 0.09], [0.30, 0.03, 0.02, 0.02, 0.66, 0.05, 0.02, 0.08],
+           [0.52, 0.04, 0.02, 0.02, 0.02, 0.11], [0.44, 0.03, 0.02, 0.60, 0.05, 0.02, 0.02, 0.07], [0.36, 0.05, 0.02, 0.02, 0.02, 0.10],
+           [0.50, 0.04, 0.02, 0.02, 0.02, 0.74, 0.06, 0.02, 0.02, 0.02, 0.88, 0.10, 0.03, 0.03])
+
+
+def wakes(over, n=8, first=0.17, found=1.0, fps=24.0):
+    """[(click, catches)] of each lamp in seconds from the first picture of a shot that lasts `over` seconds: an even walk, not a clock."""
+    a = [len(STRIKES[k % len(STRIKES)]) / fps for k in range(n)]
+    c = np.linspace(first + a[0], over - found, n)
+    gap = (c[-1] - c[0]) / (n - 1)
+    c[1:-1] += gap * np.array([0.07, -0.05, 0.04, -0.08, 0.06, -0.03, 0.05, -0.06])[: n - 2]
+    return [(round(round((q - d) * fps) / fps, 4), round(round(q * fps) / fps, 4)) for q, d in zip(c, a)]
+
+
+def wake(t, over, names, first=0.17, found=1.0, fps=24.0):
+    """Gains of every lamp at every moment."""
+    out = {}
+    for k, (q, (click, catch)) in enumerate(zip(names, wakes(over, len(names), first, found, fps))):
+        s, i = np.array(STRIKES[k % len(STRIKES)]), np.round((np.asarray(t) - click) * fps).astype(int)
+        v = np.maximum(np.asarray(t) - catch, 0.0)
+        out[q] = np.where(i < 0, 0.0, np.where(i < len(s), s[np.clip(i, 0, len(s) - 1)], 0.80 + 0.20 * (1 - np.exp(-v / 0.45))))
+    return out
+
+
 LOOKS = {                                                                           # the light of a shot on the screen: mean colour, its tilt across and up, its level
     "night": ((0.10, 0.22, 0.62), (0.35, -0.2), 0.45), "day": ((0.72, 0.86, 1.00), (-0.25, 0.35), 1.15), "white": ((0.90, 0.96, 1.00), (0.0, 0.1), 1.55),
     "room": ((0.22, 0.34, 0.52), (-0.5, 0.1), 0.50), "sea": ((0.16, 0.52, 0.80), (0.1, 0.55), 0.95), "black": ((0.05, 0.07, 0.12), (0.0, 0.0), 0.10),
@@ -258,6 +286,9 @@ def programme(name, t, seed, args):
     if name == "tube":
         g = tube(t, rng, {})
         return [{"flicker": float(v)} for v in g]
+    if name == "wake":
+        K = wake(t, float(args.get("--over", t[-1])), args.get("--names", "t1,t2,t3,t4,t5,t6,t7,t8").split(","), found=float(args.get("--found", 1.0)))
+        return [{q: float(K[q][i]) for q in K} for i in range(n)]
     if name == "walk":
         first, step, last = int(args.get("--from", 1)), float(args.get("--step", 0.9)), int(args.get("--last", 0)) or None
         names = args.get("--names", "t1,t2,t3,t4,t5,t6,t7,t8").split(",")
@@ -543,6 +574,7 @@ SHOTS = {
     "2.00a": dict(ROOM, seed=5, offset=0.0), "2.01a": dict(ROOM, seed=5, offset=6.5, move="push:3"),
     "2.02a": dict(ROOM, seed=5, offset=12.4, move="drift:2.5+push:1"), "2.02b": dict(ROOM, seed=5, offset=16.0, move="drift:2.5+push:1"),
     "2.04b": dict(npz="teaching_lab/final_{cam}_day.layers.npz", program="walk", names="t3,t2,t1", step=0.95, wait=0.55, move="drift:4.9", soft="0/1"),
+    "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", gains="yard=0.12"),
     "2.10a": dict(ROOM, seed=5, offset=60.0, stop=1.25),
     "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", seed=5, offset=80.0, off=0.75),
     "2.20a": dict(STREET, move="push:3"), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", gains="", move="push:3", force=0.8),
@@ -563,7 +595,29 @@ def shot(i, extra):
         o.update({"--lens": cam["lens"], "--shift": "/".join(str(v) for v in cam["shift"]), "--plane": o.get("--plane", cam["focus"])})
         o.setdefault("--move", "hold")
     o.update(extra)
+    marks(i, sec, o)
     clip(npz, o.get("--out", os.path.join(OUT, "..", "clips", i + ".mp4")), o)
+
+
+def marks(i, sec, o):
+    """out/clips/marks.json: what happens when in a clip, in seconds from its first picture, for the sound and the cut."""
+    m = dict(shot=round(sec, 3))
+    if o.get("--program") == "wake":
+        m["lamps"] = [dict(click=a, hum=b) for a, b in wakes(sec, found=float(o.get("--found", 1.0)))]
+    if o.get("--program") == "walk":
+        m["lamps"] = [dict(lamp=q, click=round(float(o.get("--wait", 0.5)) + (k - int(o.get("--from", 1))) * float(o.get("--step", 0.9)) + 0.11 * math.sin(k * 2.4), 3)) for k, q in enumerate(o["--names"].split(","), 1)]
+    for k, w in (("--stop", "the television light stands still"), ("--off", "the television goes off")):
+        if k in o:
+            m[w] = float(o[k])
+    note(i, m)
+
+
+def note(i, m):
+    f = os.path.join(OUT, "..", "clips", "marks.json")
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    d = json.load(open(f)) if os.path.exists(f) else {}
+    d[i] = m
+    json.dump(dict(sorted(d.items())), open(f, "w"), indent=1)
 
 
 def main():

@@ -178,6 +178,8 @@ def rooms(C, cues, talk, lack):
     own = gate(n, C.nothing + [(C.start(s["id"]), C.end(s["id"])) for s in C.c["shots"] if s["place"] == "real"], 0.04, 0.01)
     for i in range(0, C.n, len(air)):
         put(part, times(air[:C.n - i].copy(), own, i), i)
+    for e in (slice(0, SR // 8), slice(C.n - 1, C.n - 1 - SR // 4, -1)):  # the film's first and last moment
+        part[e] *= ease(np.linspace(0, 1, len(part[e]))).astype(np.float32)[:, None]
     return part, used
 
 
@@ -190,6 +192,7 @@ def effects(C, cues, talk, lack):
             continue
         pad = np.concatenate([x, np.zeros((max(0, SR // 2 - len(x)), 2), x.dtype)])
         x = x * np.float32(E.amp(db - float(E.lufs(pad)[1].max())))
+        x = E.limiter(x, cues["effects_peak"])[0].astype(np.float32)      # a strike is heard by its body, not by its first sample
         i = int(round(t * SR)) - (int(np.argmax(np.abs(x).max(1))) if lies == "peak" else 0)
         hit = [(round(a, 2), round(b, 2)) for a, b in C.room_only if i / SR < b and (i + len(x)) / SR > a + 0.02]
         put(part, times(x.copy(), g, i), i)

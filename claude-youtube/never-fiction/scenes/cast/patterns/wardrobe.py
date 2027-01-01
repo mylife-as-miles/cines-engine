@@ -6,7 +6,7 @@ import os
 import numpy as np
 
 from .jacket import jacket
-from .top import JERSEY, KNIT, RIB, top
+from .top import JERSEY, KNIT, RIB, hood_down, top
 from .trousers import COTTON, trousers
 from .wrapcoat import MELTON, wrap_coat
 
@@ -15,6 +15,7 @@ FLANNEL = dict(weight=300, warp=78, weft=74, shear=50, bend=7.5, stretch=1.4)   
 LAMBSWOOL = dict(weight=340, warp=34, weft=26, shear=16, bend=2.6, stretch=0.7)     # a close rib jumper
 
 FLEECE = dict(weight=300, warp=52, weft=44, shear=30, bend=4.6, stretch=0.9)        # joggers
+SWEAT = dict(weight=340, warp=54, weft=46, shear=31, bend=6.5, stretch=0.9)         # a brushed sweatshirt
 WOOLKNIT = dict(weight=420, warp=30, weft=22, shear=14, bend=4.2, stretch=0.7)      # a big soft cardigan
 SHELL = dict(weight=250, warp=88, weft=86, shear=62, bend=9, stretch=1.3)           # a lined rain jacket
 PADDED = dict(weight=420, warp=80, weft=78, shear=56, bend=24, stretch=1.4)         # wadding between two nylons
@@ -25,7 +26,7 @@ COARSE = float(os.environ.get("COARSE", "1"))                   # a quick look: 
 # innermost first; "over" (below) says what each garment is draped over
 WEARS = {
     "maria": ["trousers", "top", "coat"],
-    "student": ["trousers"],
+    "student": ["trousers", "hoodie"],
     "partner": ["trousers", "top"],
     "friend": ["trousers", "top", "cardigan"],
     "guest": ["trousers", "jacket"],
@@ -101,6 +102,12 @@ def _top(w, over=(), room=0.001, hollow=0.025, **k):
     return dict(pattern=g, pad=room + w.hollows(w.crotch, w.armpit + 0.08, hollow), over=list(over))
 
 
+def _hoodie(w, over=("trousers",), room=0.003, **k):
+    """A hooded sweatshirt, closed in front: sewn with the hood up, which is then pushed back off the head."""
+    g = top(w, **{"name": "hoodie", "spacing": 0.0135 * COARSE, "opening": None, "cloth": SWEAT, "hood": {}, **k})
+    return dict(pattern=g, pad=room + w.hollows(w.crotch + 0.03, w.armpit + 0.10), over=list(over), hand=hood_down)
+
+
 def _zipped(w, over=("trousers",), room=0.004, **k):
     """A jacket closed with a zip up to its stand collar."""
     g = top(w, **{"name": "jacket", "spacing": 0.0135 * COARSE, "opening": 0.008, "stand": 0.055, "stand_fit": 1.0, "front_low": 0.012, **k})
@@ -141,6 +148,8 @@ CUT = {
     ("nurse", "trousers"): lambda w: _trousers(w, crease=False, cloth=SCRUBS, hem=0.030, hem_width=0.225, knee_width=0.235, seat_ease=0.12),
     ("nurse", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=SCRUBS, chest_ease=0.16, waist_ease=0.24, hip_ease=0.13, hem=w.crotch - 0.020,
                                      front_low=0.020, shoulder=0.006, arm_ease=0.12, wrist=0.40, sleeve_length=0.245),
+    ("student", "hoodie"): lambda w: _hoodie(w, chest_ease=0.19, waist_ease=0.27, hip_ease=0.13, hem=w.crotch + 0.075, hem_band=(0.86, 0.062), front_low=0.022,
+                                             shoulder=0.026, arm_drop=0.034, arm_ease=0.13, wrist=0.262, cuff=(0.198, 0.066), past=0.030, neck_stays=True),
     ("student", "trousers"): lambda w: _trousers(w, crease=False, cloth=DENIM, hem=0.032, hem_width=0.198, knee_width=0.212, seat_ease=0.065),
 }
 

@@ -19,6 +19,9 @@ import drape as D  # noqa: E402
 from patterns.wardrobe import garment, WEARS  # noqa: E402
 from patterns.wearer import OUT, Wearer  # noqa: E402
 
+with open(os.path.join(HERE, "cast_spec.json")) as fh:
+    SPEC = json.load(fh)["characters"]
+
 
 def ease(t):
     t = np.clip(t, 0, 1)
@@ -119,6 +122,24 @@ def tighten(s, piece, length, body, log=print, stages=10, steps=36):
     return s.x
 
 
+def by_hand(s, r, C, body, still, led, w, name):
+    """Something done to a sewn garment before its wearer moves: a hood pushed back off the head. r["hand"] says which
+    points are held and where they go."""
+    s.x = D.to_world(C.x)
+    ids, path = r["hand"](s, s.x, w)
+    C = s.cloth(guided=led, also=ids)
+    at = np.zeros((len(path), len(C.pins), 3))
+    kept = ~np.isin(C.pins, ids)
+    if kept.any():
+        at[:, kept] = still[0]
+    at[:, np.searchsorted(C.pins, ids)] = path
+    C.run([body] * len(path), r.get("hand_steps", 340), targets=at, label=f"{name}: the hood goes back")
+    s.x = D.to_world(C.x)
+    C = s.cloth(guided=led)
+    C.run([body], 150, targets=None if still is None else still[:1], label=f"{name}: let go", quiet=3.0)
+    return C
+
+
 def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
     """seconds: how long the body takes from the A pose into this one; if not given, longer the further it has to go."""
     r = garment(w, name)
@@ -126,6 +147,10 @@ def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
         last = w.P if pose == "a" else np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["frames"][-1].astype(float)
         r["pad"] = np.maximum(r["pad"], layer(w, cid, pose, last, r["over"]))
     body = w.P + D.vertex_normals(w.P, w.F) * r["pad"][:, None]
+    seated = pose != "a" and bool(SPEC[cid]["poses"].get(pose, {}).get("props", {}).get("seat"))
+    if seated and name == "trousers":                            # the legs go along with the shins while the knees bend
+        low = r["pattern"].info["hem"] + 0.20
+        r["pattern"].guides = [(p, lambda P: P[:, 1] < low) for p in ("front_l", "front_r", "back_l", "back_r")]
     s = D.Sewn(r["pattern"], body, w.F, near=r.get("near", ()), log=log, **r.get("sew", {}))
     path = os.path.join(OUT, "cloth", f"{cid}-{pose}-{name}.npz")
     sewn = s.x.copy()
@@ -138,13 +163,16 @@ def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
         if belt:
             tighten(s, *belt, body, log)
         C = s.cloth()
+        if r.get("hand"):
+            C.run([body], 60, label=f"{name} settles")
+            C = by_hand(s, r, C, body, D.to_world(C.x)[C.pins][None] if len(C.pins) else None, False, w, name)
         x = C.run([body], settle, label=f"{name} settles", quiet=r.get("quiet", 2.0))
     else:
         B, F, shift = moving(w, cid, pose, r["pad"])
         if seconds is None:
             m = w.arm < 0.5 if name == "trousers" else np.ones(len(w.P), bool)
             far = np.linalg.norm(B[-1][:len(w.P)] - B[0][:len(w.P)], axis=1)[m].max()
-            seconds = float(np.clip(0.35 + 1.5 * far, 0.5, 1.5))
+            seconds = float(np.clip(0.35 + 1.5 * far, 0.5, 2.2 if seated else 1.5))
             log(f"  {name}: the body goes {far:.2f} m, in {seconds:.1f} s")
         s.body, s.faces, s.x = B[0], F, s.x + shift
         if belt:
@@ -153,6 +181,8 @@ def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
         C = s.cloth(guided=led)
         still = D.follow(s.x[C.pins], B[0][:len(w.P)], w.F, [b[:len(w.P)] for b in B]) if len(C.pins) else None
         C.run([B[0]], 60, targets=None if still is None else still[:1], label=f"{name} settles")
+        if r.get("hand"):
+            C = by_hand(s, r, C, B[0], still, led, w, name)
         fine = r.get("fine")                                     # the last of the way with a finer net, where the folds are to be soft
         k = int(round((len(B) - 1) * (fine.get("at", 0.7) if fine else 1)))
         C.run(B[:k + 1], int(300 * seconds * k / (len(B) - 1)), targets=None if still is None else still[:k + 1], label=f"{name} into {pose}")

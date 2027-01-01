@@ -54,23 +54,25 @@ def blur(a, s):
 
 def over(files, feather=10):
     """Kept layers of several files as one set: a later file's groups replace those of the same name, inside its box if it has
-    one, with a soft border."""
+    one, with a soft border (a wide one where there was nothing of that group before)."""
     L = {}
     for f in files:
         z = np.load(f)
-        m = None
+        m = {}
         for n in z.files:
             if n == "BOX":
                 continue
             a = z[n].astype(np.float32)
-            if "BOX" in z.files and n in L:
-                if m is None:
+            if "BOX" in z.files:
+                wide = n not in L
+                if wide not in m:
                     h, w = a.shape[:2]
                     x0, y0, x1, y1 = z["BOX"] * (w, h, w, h)
-                    e = lambda q, lo, hi, top: np.clip(np.minimum((q - lo) / feather if lo > 1 else 1.0, (hi - q) / feather if hi < top - 1 else 1.0), 0, 1)
-                    m = (e(np.arange(h) + 0.5, y0 + 2, y1 - 2, h)[:, None] * e(np.arange(w) + 0.5, x0 + 2, x1 - 2, w)[None])[..., None].astype(np.float32)
-                    m = m * m * (3 - 2 * m)
-                a = L[n] * (1 - m) + a * m
+                    f_ = h / 9.0 if wide else feather
+                    e = lambda q, lo, hi, top: np.clip(np.minimum((q - lo - 2) / f_ if lo > 1 else 1.0, (hi - 2 - q) / f_ if hi < top - 1 else 1.0), 0, 1)     # not where the box ends with the picture
+                    k = (e(np.arange(h) + 0.5, y0, y1, h)[:, None] * e(np.arange(w) + 0.5, x0, x1, w)[None])[..., None].astype(np.float32)
+                    m[wide] = k * k * (3 - 2 * k)
+                a = a * m[True] if wide else L[n] * (1 - m[False]) + a * m[False]
             L[n] = a
     return L
 

@@ -637,7 +637,7 @@ def mat_coir(x0, x1, y0, y1):
 
 
 def small(B):
-    """Switch, thermostat, smoke alarm, sockets, the cable clipped along the skirting."""
+    """Switch, thermostat, smoke alarm, switched sockets, the cable clipped along the skirting."""
     w = W
     B.box((w - 0.010, 1.20, 1.06), (w, 1.286, 1.146), 0, 0.003)                                # the switch by the front room's door
     B.box((w - 0.0145, 1.231, 1.090), (w - 0.009, 1.255, 1.116), 0, 0.002)
@@ -647,6 +647,7 @@ def small(B):
     for y in (2.175, 2.25):
         for dy, dz, a, b in ((0.0, 0.018, 0.0016, 0.004), (-0.011, -0.006, 0.0032, 0.0016), (0.011, -0.006, 0.0032, 0.0016)):
             B.box((0.0085, y + dy - a, 0.285 + dz - b), (0.0094, y + dy + a, 0.285 + dz + b), 1, 0.0002)
+        B.box((0.0085, y + (0.0155 if y < 2.2 else -0.0155) - 0.0052, 0.3095), (0.0128, y + (0.0155 if y < 2.2 else -0.0155) + 0.0052, 0.3275), 0, 0.0012)     # each has its rocker switch, as they do here
     B.rod((0.52, 4.35, H - 0.034), (0.52, 4.35, H), 0.052, 0.056, 0, 36)                          # smoke alarm
     B.rod((0.52, 4.35, H - 0.040), (0.52, 4.35, H - 0.034), 0.030, 0.034, 0, 30)
 

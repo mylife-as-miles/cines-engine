@@ -33,6 +33,15 @@ def leash(gb=4.0):
     resource.setrlimit(resource.RLIMIT_DATA, (b, b))
 
 
+def give_back():
+    """Hand freed memory back to the machine: what Cycles lets go stays counted as ours otherwise, and the next render adds to it."""
+    import ctypes
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
+
+
 def rss():
     """Memory in use now and the most so far, in GB."""
     d = dict(x.split(":", 1) for x in open("/proc/self/status").read().splitlines() if ":" in x)
@@ -167,6 +176,7 @@ def layers(res, keep=None, box=None):
         os.makedirs(where, exist_ok=True)
         np.savez(os.path.join(where, keep + ".npz"), **{n: np.minimum(a, 6e4).astype(np.float16) for n, a in L.items()}, **(dict(BOX=np.array(box, np.float32)) if box else {}))
     r.use_border = False
+    give_back()
     return L
 
 

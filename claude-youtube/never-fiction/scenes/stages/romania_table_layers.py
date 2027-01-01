@@ -16,10 +16,10 @@ Outside Blender, with the graphics Python:
 
     <gfx python> -I romania_table_layers.py <x.layers.npz> <out.png> [exposure] [t=2.5] [lamp=1.3 window=2,2,2.4 ...]
     <gfx python> -I romania_table_layers.py <x.layers.npz> <out.mp4> [exposure] [seconds=12] [fps=24] [lamp=1.3>0.9 ...]
-                                            [size=1920x1080] [push=0.04 | drift=-0.03,0,0] [from=0.0 to=1.0] [state=dusk]
+                                            [size=1920x1080] [push=0.04 | drift=-0.03,0,0] [from=0.0 to=1.0] [state=dusk] [car=0.4 car_for=3.4 car_gain=0.5]
 
 develops a kept render with other gains, grades it as shoot.py does and prints its luma; an .mp4 is the shot with everything that moves in
-it, and `lamp=1.3>0.9` lets a gain travel from its first to its last frame. Blender's AgX is worked out here in numpy from its own table, so
+it, and `lamp=1.3>0.9` lets a gain travel from its first to its last frame (`phone=0>1@0.7+0.12`: 0.7 s after the start, within 0.12 s). Blender's AgX is worked out here in numpy from its own table, so
 both ways give the same picture.
 """
 import glob
@@ -235,9 +235,10 @@ def develop(layers, gains, exposure, path, meta=None, t=0.0):
     write(picture(mix(layers, gains, meta, t), exposure), path)
 
 
-def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0, move=None, crisp=False):
+def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0, move=None, crisp=False, extra=None):
     """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot; or a function of the
-    seconds since its start. `move(q)`: the camera's way at the share q of the shot, a function of the picture."""
+    seconds since its start. `move(q)`: the camera's way at the share q of the shot, a function of the picture. `extra(s)`: more light in the
+    picture s seconds after the start, or None."""
     still = [n for n in layers if not n.startswith("m_") and n not in {i.get("light") for i in meta.get("alive", [])} and not isinstance(gains.get(n), dict) and not callable(gains.get(n))]
     fixed = mix({n: layers[n] for n in still}, gains)
     rest = {n: a for n, a in layers.items() if n not in still}
@@ -248,7 +249,9 @@ def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start
     for i in range(N):
         q = i / max(1, N - 1)
         g = {n: (np.asarray(v["from"], float) * (1 - q) + np.asarray(v["to"], float) * q if isinstance(v, dict) else v(i / fps) if callable(v) else v) for n, v in gains.items()}
-        px = picture(fixed + mix(rest, g, meta, start + i / fps), exposure, seed=i, move=move and move(q))
+        lin = fixed + mix(rest, g, meta, start + i / fps)
+        more = extra(i / fps) if extra else None
+        px = picture(lin if more is None else lin + more, exposure, seed=i, move=move and move(q))
         p.stdin.write((sharp(px) if crisp else px).tobytes())
     p.stdin.close()
     if p.wait():
@@ -606,13 +609,35 @@ if __name__ == "__main__":
     big = size[0] > next(iter(Z.values())).shape[1]
     if size[0]:
         Z, meta = enlarge(Z, meta, size)
+    car = None
+    if "car" in arg:                                               # a car goes by: it comes so many seconds after the start
+        import her_kitchen_sweep as sweep
+        at, lasts, much = float(arg.pop("car")), float(arg.pop("car_for", 3.4)), float(arg.pop("car_gain", 0.5))
+        S = sweep.Sweep(src.replace(".layers.npz", ".sweep.npz"), size if size[0] else None)
+
+        def car(s):
+            a = S.at((s - at) / lasts)
+            return None if a is None else a * np.float32(much)
     push, drift, a0, a1 = float(arg.pop("push", 0)), [float(q) for q in arg.pop("drift", "0,0,0").split(",")], float(arg.pop("from", 0)), float(arg.pop("to", 1))
-    gn.update({n: dict(zip(("from", "to"), map(num, v.split(">")))) if ">" in v else num(v) for n, v in arg.items()})
+
+    def timed(v):
+        """lamp=2, lamp=1,0.9,0.8, lamp=1>0.4 (over the whole shot), lamp=0>1@0.7+0.12 (from 0.7 s on, within 0.12 s)."""
+        if ">" not in v:
+            return num(v)
+        v, _, when = v.partition("@")
+        p, q = (np.asarray(num(s), float) for s in v.split(">"))
+        if not when:
+            return {"from": p, "to": q}
+        s0, _, d = when.partition("+")
+        return lambda s: p + (q - p) * live.smooth((s - float(s0)) / max(1e-3, float(d or 0.1)))
+    gn.update({n: timed(v) for n, v in arg.items()})
     print("groups:", ", ".join(f"{n} {a.mean():.4f}" for n, a in Z.items()))
     if dst.endswith(".mp4"):
         move = way(Z, meta, push, drift, a0, a1) if push or any(drift) else None
-        film(Z, gn, ex, dst, meta or {}, secs, fps, start=t, move=move, crisp=big)
+        film(Z, gn, ex, dst, meta or {}, secs, fps, start=t, move=move, crisp=big, extra=car)
     else:
-        px = picture(mix(Z, gn, meta, t), ex)
+        lin = mix(Z, gn, meta, t)
+        more = car(t) if car else None                             # in a still: t seconds after the start
+        px = picture(lin if more is None else lin + more, ex)
         write(sharp(px) if big else px, dst)
         luma(graded(dst))

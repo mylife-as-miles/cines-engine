@@ -155,6 +155,7 @@ def make(shut, opened, out, seconds=3.9, fps=24.0, size=(1920, 1080), start=0.30
             rl.write(frame(int(round(t * fps))), png, sharp + grade)
         return
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    rl.note(os.path.splitext(os.path.basename(out))[0], {"the door lets go": start, "strikes": round(start + fall, 3), "strikes again": round(start + fall + 0.150, 3), "touches last": round(start + fall + 0.235, 3)})
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade.replace("allf=u", "allf=t+u") + ",format=yuv420p",
                              "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     rest = None

@@ -67,16 +67,80 @@ def one_piece_sleeve(g, w, side, armhole, bicep, wrist, total, ease=0.02, cuff=N
     return (n, "cap")
 
 
+def hood_panels(g, w, run, cloth, high=0.345, rise=0.012):
+    """A hood of two halves with a seam over the middle of the head, sewn while it stands up round the head (hood_down lays
+    it on the back). run: half the neck edge it is sewn to. In the flat x goes from the back (0) to the face, y up."""
+    def halves(d):
+        F, A, T = np.array([d, -0.010]), np.array([0.012, 0.0]), np.array([d - 0.012, high])
+        neck = curve(F, (0.55 * d, -0.021), A)
+        seam = curve(A, (-0.004, 0.25 * high), (-0.006, 0.50 * high), (0.016, 0.76 * high), (0.070, 0.945 * high), (0.140, 1.003 * high), T,
+                     start=(-0.10, 1), end=(1, -0.02))
+        return dict(neck=neck, seam=seam, face=curve(T, (d - 0.004, 0.5 * high), F))
+    lo, hi = 0.15, 0.45
+    for _ in range(40):
+        d = (lo + hi) / 2
+        lo, hi = (d, hi) if length(halves(d)["neck"]) < run else (lo, d)
+    e = halves(d)
+    skull = w.P[w.head > 0.6]
+    yh, yn = float(np.percentile(skull[:, 1], 99.5)), float(w.J["neck_01"][1]) + 0.052
+
+    def place(sg):
+        def go(P):
+            x, y = P[:, 0], P[:, 1]
+            u, v = np.clip(x / d, 0, 1), np.clip(y / high, 0, 1)
+            wide = np.interp(y, [0, 0.08, 0.18, 0.30], [0.074, 0.096, 0.114, 0.114])
+            wide = wide * np.sqrt(1 - (1 - np.clip(u / 0.42, 0, 1)) ** 2.4) * np.sqrt(1 - np.clip((v - 0.62) / 0.42, 0, 0.985) ** 2.4)
+            back = np.interp(y, [0, 0.10, 0.20, high], [yn + 0.018, yh + 0.032, yh + 0.038, yh + 0.005])
+            fall = -0.072 * u * u * (3 - 2 * u)
+            return np.stack([sg * np.maximum(wide, 0.003), back - x, w.neck + rise + fall * (1 - 0.4 * v) + y * 1.06], 1)
+        return go
+    for sd, sg in (("l", 1), ("r", -1)):
+        g.add(Piece(f"hood_{sd}", e, place(sg), **cloth))
+    g.pieces["front"].cut_edge("neck", [0.5])                      # both run from the wearer's left shoulder to the right one
+    g.pieces["back"].cut_edge("neck", [0.5])
+    g.sew_runs(("hood_l", "neck"), [("front", "neck.0", False), ("back", "neck.0", True)])
+    g.sew_runs(("hood_r", "neck"), [("front", "neck.1", True), ("back", "neck.1", False)])
+    g.sew(("hood_l", "seam"), ("hood_r", "seam"))
+    g.info["hood"] = dict(deep=float(d), high=high)
+
+
+def hood_down(s, x, w, frames=29, grip=0.055):
+    """The hand that pushes the hood back: it takes the middle of its front edge, draws it up over the head and lets it go
+    a hand's breadth behind the neck, so that the crown hangs down the back as a bag and the front edge is its rim.
+    s: the sewn garment, x: where it is now. Returns the points held and their path, frames x points x 3."""
+    h = s.g.info["hood"]
+    T = np.array([h["deep"] - 0.012, h["high"]])
+    m = np.isin(s.vert_piece, [s.names.index("hood_l"), s.names.index("hood_r")])
+    ids = np.flatnonzero(m & (np.linalg.norm(s.vert_uv - T, axis=1) < grip))
+    P0 = x[ids]
+    G0, C = P0.mean(0), np.array([0.0, float(w.J["neck_01"][1]) + 0.030, w.neck + 0.065])
+    v = G0 - C
+    r0, a0 = float(np.hypot(v[1], v[2])), float(np.degrees(np.arctan2(v[2], v[1])))
+    out = []
+    for t in np.linspace(0, 1, frames):
+        e = t * t * (3 - 2 * t)
+        a = a0 + (-16 - a0) * e
+        up = np.clip((a + 10) / 75, 0, 1)                          # clear of the crown while it passes over it, close to the back at the end
+        up = up * up * (3 - 2 * up)
+        r = 0.205 * (1 - up) + max(r0, 0.325) * up
+        r = r0 + (r - r0) * np.clip((a0 - a) / 15, 0, 1)
+        q = np.radians(a - a0)
+        R = np.array([[1, 0, 0], [0, np.cos(q), -np.sin(q)], [0, np.sin(q), np.cos(q)]])
+        out.append(C + r * np.array([0, np.cos(np.radians(a)), np.sin(np.radians(a))]) + [G0[0], 0, 0] + (P0 - G0) @ R.T)
+    return ids, np.array(out)
+
+
 def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease=0.10, hem=None, neck=None, collar=None, front_low=0.0, back_drop=0.018,
         stand=0.0, stand_fit=1.0, opening=None, vneck=None, arm_ease=0.07, arm_drop=0.012, shoulder=0.0, wrist=0.22, cuff=None, hem_band=None, rib=RIB,
         sleeve_length=None, pad=0.005, gather=0.02, cloth=POPLIN, stand_cloth=None, tuck=False, sleeves=True, neck_stays=False,
-        neck_seat=None, round_front=0.0):
+        neck_seat=None, round_front=0.0, hood=None, past=0.055):
     """neck: half the neck opening at the shoulder. front_low: how far the front neck lies under the pit of the
     neck; or collar: dict(off, low, lean, apart) for a stiff collar stand,
     which is set round the neck (Wearer.neck_ring) and not left to the solver; apart: how far its ends stand open. stand: height of a band sewn to the neck (a shirt's collar stand, a T-shirt's rib), stand_fit: its length
     against the neck edge. sleeves=False leaves the armholes open, for a shirt whose sleeves a jacket hides. opening: None (closed front) or the overlap past the middle front (negative: a gap).
     neck_seat: the back neck edge is set round the base of the neck this far off it, and stays there. round_front: radius
-    of an open front's lower corner. vneck: height where a V begins, for a cardigan. hem_band: (girth against the hem, height)."""
+    of an open front's lower corner. vneck: height where a V begins, for a cardigan. hood: measures for
+    hood_panels. past: how far a long sleeve goes past the wrist joint. hem_band: (girth against the hem, height)."""
     g = Garment(name, spacing)
     g.info = {}
     ng = neck_girth(w)
@@ -200,7 +264,7 @@ def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease
     # --- sleeves
     arm = length(arm_b) + length(arm_f)
     S, E, W = (w.J[f"{k}_l"] for k in ("upperarm", "lowerarm", "hand"))
-    total = (np.linalg.norm(E - S) + np.linalg.norm(W - E) + 0.055 if sleeve_length is None else sleeve_length) - shoulder
+    total = (np.linalg.norm(E - S) + np.linalg.norm(W - E) + past if sleeve_length is None else sleeve_length) - shoulder
     bic = w.limb("upperarm_l", "lowerarm_l", 0.45) + arm_ease
     for sd in "lr" if sleeves else "":
         cp = one_piece_sleeve(g, w, sd, arm, bic, wrist, total, ease=gather, cuff=cuff, cloth=cloth, cuff_cloth=rib if hem_band else None)
@@ -242,21 +306,26 @@ def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease
             g.sew(("stand", "start"), ("stand", "end", False))
         else:
             g.sew_runs(("stand", "foot"), [("front_r", "neck", True), ("back", "neck", False), ("front_l", "neck", False)])
+    if hood is not None:
+        hood_panels(g, w, length(neck_b) + length(nf), cloth, **hood)
     # --- a ribbed hem band
     if hem_band:
         fac, bh = hem_band
         lb = 2 * sb[-1][0]
-        if opening is None:
-            raise NotImplementedError("a band on a closed hem")
-        lf = ex - sf[-1][0]
+        lf = (half if opening is None else ex) - sf[-1][0]
         Lb = (lb / 2 + lf) * fac
         bd = dict(top=line((Lb, 0), (-Lb, 0), n=160), start=line((-Lb, 0), (-Lb, -bh)), hem=line((-Lb, -bh), (Lb, -bh), n=160), end=line((Lb, -bh), (Lb, 0)))
 
         def band_place(P):
-            xy = ring(P[:, 0] / fac, 0.004)
+            xy = ring(P[:, 0] / fac if opening is not None else P[:, 0] / Lb * half * 0.985, 0.004)
             return np.stack([xy[:, 0], xy[:, 1], zh + P[:, 1]], 1)
         g.add(Piece("hem_band", bd, band_place, **rib))
-        g.sew_runs(("hem_band", "top"), [("front_l", "hem", False), ("back", "hem", False), ("front_r", "hem", True)])
+        if opening is None:                                        # a ring, closed at the middle front
+            g.pieces["front"].cut_edge("hem", [0.5])
+            g.sew_runs(("hem_band", "top"), [("front", "hem.1", True), ("back", "hem", False), ("front", "hem.0", True)])
+            g.sew(("hem_band", "start"), ("hem_band", "end", False))
+        else:
+            g.sew_runs(("hem_band", "top"), [("front_l", "hem", False), ("back", "hem", False), ("front_r", "hem", True)])
     g.pins = [(p, "hem") for p in g.pieces if p in ("back", "front", "front_l", "front_r")] if tuck else []
     if neck_seat is not None:
         g.hold = [("back", on_neck)]

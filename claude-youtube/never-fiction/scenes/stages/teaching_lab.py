@@ -27,7 +27,7 @@ import hospital_bay_layers as ll  # noqa: E402
 import hospital_bay_mats as mats  # noqa: E402
 import setkit as sk  # noqa: E402
 import teaching_lab_scope as sc  # noqa: E402
-from hospital_bay_kit import M, OUT, Mat, Noise, grid, holder, lathe, light, loft, mesh, only, picture, rbox, round_rect, span, spot, tube  # noqa: E402
+from hospital_bay_kit import M, OUT, Mat, Noise, grid, holder, lathe, light, loft, mesh, only, person, picture, rbox, round_rect, span, spot, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -590,7 +590,7 @@ ON = [dict(t1=0.0, t2=0.0, t3=0.0, far=0.0), dict(t1=1.0, t2=0.0, t3=0.0, far=0.
 WAKE = {f"on{k}": g for k, g in enumerate(ON)}
 DAYLIGHT = dict(t1=0.0, t2=0.0, t3=0.0, far=1.0)                                     # only the one by the door is on
 CAMERAS = {
-    "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), gains=DAYLIGHT, states=WAKE, before=look),
+    "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), gains=DAYLIGHT, states=WAKE, show=("student",), before=look),
     "bench": dict(loc=(0.66, -0.80, 1.26), aim=(-0.26, 4.60, 1.26), lens=30, focus="scope b", fstop=3.5, shift=(0.0, 0.010), states=WAKE, before=look),
     "stool": dict(loc=(2.40, 1.55, 1.10), aim=(0.72, 3.90, 0.74), lens=42, focus="student_spot", fstop=2.5, gains=DAYLIGHT, states=WAKE, before=look),
     "wide": dict(loc=(1.45, -0.55, 1.36), aim=(-1.90, 5.75, 1.36), lens=35, focus="scope b", fstop=3.5, shift=(0.0, -0.030), states=WAKE, before=look),
@@ -619,4 +619,5 @@ def build(cast=True):
     f = (-0.90, 0.44)                                                               # to the bench and a little away from us
     spot("student_spot", (*HIS, 0.625), f)
     only("figure", hp.figure(dict(loc=(*HIS, 0.640), faces=f), phone=False))
+    person("student", "stool", "student_spot", CAMERAS)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

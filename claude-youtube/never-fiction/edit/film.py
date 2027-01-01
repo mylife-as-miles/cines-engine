@@ -36,7 +36,7 @@ import moves as M  # noqa: E402
 FPS = C.FPS
 P = C.P
 OUT = P("out/film")
-VERSION = 3                                                          # another number makes every shot again
+VERSION = 4                                                          # another number makes every shot again
 START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))
 THREADS = os.environ.get("OMP_NUM_THREADS", "2")
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
@@ -48,9 +48,11 @@ WORLD = dict(hospital_bay="screen", student_room="screen", lockers="screen", tea
 
 
 def encoder(size):
+    """Key frames only where a shot begins: between them fine grain settles and wakes with a jerk at each one. psy-rd's second number keeps the grain
+    moving (three times as much of it as without), aq-mode 3 gives the dark parts their share."""
     full = size[1] >= 1080
-    return ["-c:v", "libx264", "-preset", "medium" if full else "veryfast", "-crf", "16" if full else "19", *(["-maxrate", "20M", "-bufsize", "40M"] if full else []),
-            "-pix_fmt", "yuv420p", "-g", "48", "-threads", THREADS, *TAGS]
+    return ["-c:v", "libx264", "-preset", "medium" if full else "veryfast", "-crf", "16" if full else "17", "-aq-mode", "3", *(["-psy-rd", "1.0:0.3", "-maxrate", "24M", "-bufsize", "48M"] if full else []),
+            "-pix_fmt", "yuv420p", "-g", "500", "-threads", THREADS, *TAGS]
 
 
 # ------------------------------------------------------------------------------------------------ the print
@@ -256,7 +258,9 @@ def main():
     take = shots_of(cut, a.a, a.b, only)
     if a.look: look(cut, take, size, a.look); return
     files, notes = segments(cut, take, size, a.again)
-    if notes: open(os.path.join(OUT, f"missing{'_planned' if a.as_planned else ''}.txt"), "a", encoding="utf8").write("\nSEEN WHILE MAKING THE SHOTS\n" + "\n".join(notes) + "\n")
+    def note(head, lines):
+        if lines: open(os.path.join(OUT, f"missing{'_planned' if a.as_planned else ''}.txt"), "a", encoding="utf8").write(f"\n{head}\n" + "\n".join(lines) + "\n")
+    note("SEEN WHILE MAKING THE SHOTS", notes)
     if only: print(f"{len(files)} shots in {os.path.dirname(files[0])}"); return
     part = bool(a.a or a.b)
     name = "never_fiction" + (f"_{a.a or 'start'}-{a.b or 'end'}" if part else "") + ("_planned" if a.as_planned else "") + ("" if size[1] == 1080 else f"_{size[1]}p") + ("_silent" if a.silent else "")
@@ -265,7 +269,7 @@ def main():
     sound = None
     if not a.silent:
         import mix
-        sound = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name))
+        sound, heard = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name)); note("SOUND", ["  " + x for x in heard])
     join(files, sound, f)
     n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take)
     print(f"{f}: {n} frames, {n / FPS:.2f} s" + ("" if n == want else f"   WRONG: the cut has {want}"))

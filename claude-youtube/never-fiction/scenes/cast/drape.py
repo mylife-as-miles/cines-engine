@@ -582,9 +582,10 @@ class Sewn:
         self.mid = {**getattr(self, "mid", {}), **mid}
         self.log(f"  finer: {n0} -> {len(self.x)} points, {len(T)} triangles")
 
-    def cloth(self, damping=1.0, folds=True, guided=False):
+    def cloth(self, damping=1.0, folds=True, guided=False, also=()):
         f = dict(self.tri_cloth, bend=self.vert_cloth[:, 0], stretch=self.vert_cloth[:, 1], damping=damping)
-        return Cloth(self.x, self.tri, self.flat, self.body, self.faces, f, pins=np.union1d(self.pins, self.guided).astype(int) if guided else self.pins,
+        pins = np.union1d(np.union1d(self.pins, self.guided) if guided else self.pins, also).astype(int)
+        return Cloth(self.x, self.tri, self.flat, self.body, self.faces, f, pins=pins,
                      folds=self.folds if folds else None, tacks=self.tacks, log=self.log)
 
     def edge(self, piece, name):

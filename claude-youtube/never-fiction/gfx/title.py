@@ -1,114 +1,140 @@
-"""The film's title, 0.07: small letters standing low on the wet pavement beside her car. At first they are only dark shapes on the ground.
-Then a window lights somewhere across the road, the one whose gold lies in her car's glass: it falls on the slabs and on the words in it.
+"""The film's title, 0.07: letters standing in the mist behind the hedge, in the light of the street lamp beside them. The near tree is their
+axis: THE and THAT end at its trunk, MURDER, WAS NEVER and FICTION begin there, so it covers none of them. Mist lies round their feet; at first
+it covers them, then it moves off.
 
-    <gfx python> gfx/title.py still PLATE.png DEPTH_DIR SECOND out.png [--cam title] [--size 1920x1080]
-    <gfx python> gfx/title.py clip  PLATE.png DEPTH_DIR out.mp4 [--seconds 6.5] [--move '{"truck": -0.4, "hold": [0.3, 0.6]}'] [--size 1920x1080]
+    <gfx python> gfx/title.py final 0.07a                       # out/clips/0.07a.mp4, graded, as long as design/shotplan.json says and one second more
+    <gfx python> gfx/title.py still SECOND out.png [--size 960x540]
+    <gfx python> gfx/title.py clip  out.mp4 [--size 960x540] [--from 0] [--to 6.5]
 
-PLATE.png is the finished street without words, as Blender writes it (not the graded copy: the film's grade and grain go on here, over
-picture and letters together). DEPTH_DIR holds <cam>.depth.json and the depth beside it (the last film's scenes/depth.py makes them).
-The camera is the one of tools/dolly.py: the letters are drawn with the same camera in every frame, so they stand on the ground.
+It works on the finished street without words, as Blender writes it (PLATE: the film's print and grain go on here, over picture and letters
+together), and on its depth, which stands beside it (edit/depth.py reads it). The camera is the one of the earlier film's tools/dolly.py. The
+letters are drawn with that same camera in every frame, at their own place in the street: what stands nearer covers them.
 """
 import ast
 import json
 import math
+import os
+import subprocess
 import sys
 from pathlib import Path
 import cv2
 import numpy as np
 import skia
-HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE / "table"), str(HERE.parents[1] / "521-days-missing" / "tools")]
-import dolly as D  # noqa: E402
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
+sys.dont_write_bytecode = True
+sys.path[:0] = [str(HERE), str(HERE / "table"), str(ROOT / "edit"), str(ROOT.parent / "521-days-missing" / "tools")]
 import film as F  # noqa: E402
 from prints import font  # noqa: E402
 
-TEXT = "THE MURDER THAT WAS NEVER FICTION"
-# the row: where its first letter stands (picture, 0..1), how high a capital is (m), how far the row turns away from the picture (degrees,
-# its right end further off), the space between letters (of the cap height)
-ROW = dict(at=(.085, .890), cap=.092, turn=7.0, track=.085, thick=.014, weight=640)
-LIT = (.55, 1.9)                                             # when the window lights, and when it is all there (s)
-GOLD, COLD, DARK = np.array((1.0, .735, .430), np.float32), np.array((.46, .56, .62), np.float32), np.array((.060, .074, .084), np.float32)
-SECONDS = 6.5
-MOVE = {"truck": -.40, "hold": [.30, .60]}
+PLATE = ROOT / "out/stages/drive_night/final_title_mist.png"
+ROWS = [("THE", "MURDER"), ("THAT", "WAS NEVER"), ("", "FICTION")]        # left of the trunk, right of it
+# where the block stands: the foot of its last row at the trunk (picture, 0..1), how far off (m), a capital's height (m), how far it turns
+# away (degrees, its right end further off), the free strip for the trunk (half of it, of a capital), from row to row, between letters
+PUT = dict(at=(.6712, .5510), far=17.5, cap=.370, turn=13.0, gap=.50, lead=1.56, track=.086, thick=.060, weight=650)
+LAMP = dict(post=(.9047, .7175), high=5.45)                                # the foot of the lamp post in the picture; its light over the camera's height (m)
+COLD, SHADE, MIST = np.array((.835, .935, 1.0), np.float32), np.array((.060, .078, .092), np.float32), np.array((.300, .368, .405), np.float32)
+SHIFT = .090                                                                # the camera's lens is shifted up by this much of its width
+MOVE = {"truck": -.40, "hold": [.45, .55]}
+OFF = (.25, 2.3)                                                           # when the mist moves off them (s)
+SECONDS = next(q["sec"] for q in json.loads((ROOT / "design/shotplan.json").read_text())["shots"] if q["id"] == "0.07a")
 
 
 def grade():
     """The film's print, read from scenes/shoot.py (which only Blender can import); its grain moves here."""
-    t = ast.parse((HERE.parent / "scenes" / "shoot.py").read_text()); g = next(ast.literal_eval(n.value) for n in t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "GRADE")
+    t = ast.parse((ROOT / "scenes" / "shoot.py").read_text()); g = next(ast.literal_eval(n.value) for n in t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "GRADE")
     return g.replace("noise=alls", "noise=all_seed={seed}:alls").replace("allf=u", "allf=t+u")
 
 
-def raster(text, track, weight, px=220):
-    """The row of letters as a picture: how much of each sample is letter. Cap height = px. Returns it, the width of a cap height, the foot."""
-    f = font("serif", 100, weight); cap = -f.getBounds([f.unicharToGlyph(ord("H"))])[0].top(); f = font("serif", 100 * px / cap, weight); x, place = 0.0, []
-    for a, b in zip(text, text[1:] + " "):
-        place.append(x); x += f.measureText(a + b) - f.measureText(b) + track * px
-    pad = round(px * .5); W, H = round(x - track * px) + 2 * pad, px + 2 * pad; s = skia.Surface.MakeRasterN32Premul(W, H); c = s.getCanvas(); c.clear(0); k = skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)
-    for ch, q in zip(text, place): c.drawString(ch, pad + q, pad + px, f, k)
-    return s.toarray()[..., 3].astype(np.float32) / 255, px, pad
+def setting(px=200):
+    """The rows as a picture: how much of each sample is letter. px = a capital's height. Returns it and where the block's origin lies in it
+    (the trunk's axis, the foot of the last row)."""
+    f = font("serif", 100, PUT["weight"]); cap = -f.getBounds([f.unicharToGlyph(ord("H"))])[0].top(); f = font("serif", 100 * px / cap, PUT["weight"]); tr = PUT["track"] * px; rows = []
+    def line(text):
+        x, o = 0.0, []
+        for a, b in zip(text, text[1:] + " "): o.append((a, x)); x += f.measureText(a + b) - f.measureText(b) + tr
+        return o, x - tr
+    for i, (a, b) in enumerate(ROWS):
+        y = -(len(ROWS) - 1 - i) * PUT["lead"] * px; (A, wa), (B, wb) = line(a) if a else ([], 0.0), line(b); rows += [(c, x - wa - PUT["gap"] * px, y) for c, x in A] + [(c, x + PUT["gap"] * px, y) for c, x in B]
+    pad = px * .6; x0, x1 = min(x for _, x, _ in rows) - pad, max(x for _, x, _ in rows) + px * 1.1 + pad; y0, y1 = min(y for *_, y in rows) - px - pad, pad; W, H = round(x1 - x0), round(y1 - y0); s = skia.Surface.MakeRasterN32Premul(W, H); c = s.getCanvas(); c.clear(0); k = skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)
+    for ch, x, y in rows: c.drawString(ch, x - x0, y - y0, f, k)
+    return s.toarray()[..., 3].astype(np.float32) / 255, px, (-x0, -y0)
+
+
+def drift(w, h, seed):
+    """Soft cloud, 0..1, that joins at its right and left ends."""
+    r = np.random.default_rng(seed); o = np.zeros((h, w), np.float32); s = 0
+    for k, a in ((3, 1.0), (6, .55), (13, .28), (27, .13)):
+        q = r.standard_normal((max(3, round(k * h / w * 1.9) + 2), k)).astype(np.float32); m = cv2.resize(np.tile(q, (1, 3)), (w * 3, h), interpolation=cv2.INTER_CUBIC)[:, w:2 * w]; o += a * m; s += a * a
+    return np.clip(.5 + .4 * o / math.sqrt(s), 0, 1)
 
 
 class Title:
-    def __init__(s, plate, where, cam="title", move=None, size=(1920, 1080), text=TEXT, row=None):
-        s.w, s.h = size; a = cv2.imread(str(plate))[..., ::-1]; s.row = {**ROW, **(row or {})}
-        if a.shape[1] != s.w: a = cv2.resize(a, size, interpolation=cv2.INTER_AREA if a.shape[1] > s.w else cv2.INTER_CUBIC)
-        z, meta = D.load(where, cam)
-        if z.shape[1] != s.w * D.SS: w = cv2.resize(D.inv(z), (s.w * D.SS, s.h * D.SS), interpolation=cv2.INTER_NEAREST); z = np.where(w > 2e-6, 1 / w, 0).astype(np.float32)
-        s.z, s.meta, s.f = z, meta, meta["lens_mm"] / meta["sensor_mm"] * s.w; s.plate = a.copy(); s.ink, s.px, s.pad = raster(text, s.row["track"], s.row["weight"])
-        s.stand(); s.near = s.window(a); mv = {**MOVE, **(move or {})}; s.a = D.Dolly(a, z, meta, mv); s.b = D.Dolly(s.near, z, meta, mv, gl=s.a.c, first=s.a)
-        blur = meta.get("fstop") and meta.get("focus_m"); fl = meta["lens_mm"] / 1000; zm = float(np.mean([s.corner(0, 0)[2], s.corner(1, 0)[2]])); s.soft = (fl * fl / meta["fstop"] / max(meta["focus_m"] - fl, 1e-3) / (meta["sensor_mm"] / 1000) * s.w / 4 * abs(1 - meta["focus_m"] / zm)) if blur else 0.0
-        print(f"title: a capital {s.row['cap'] * s.f / zm:.0f} px, {zm:.2f} m away, row {np.linalg.norm(s.corner(1, 0) - s.corner(0, 0)):.2f} m long, lens blur {s.soft:.2f} px, zoom {s.a.zoom:.3f}", flush=True)
+    def __init__(s, size=(1920, 1080), still=False):
+        import depth as E
+        import dolly as D
+        s.w, s.h = size; a = cv2.imread(str(PLATE))[..., ::-1]; s.plate = a = cv2.resize(a, size, interpolation=cv2.INTER_AREA) if a.shape[1] > s.w else a.copy(); found = E.find(str(PLATE), "title"); assert found or still, "the depth of the street is not there yet"
+        s.f = 35 / 36 * s.w; s.ink, s.px, s.o = setting(); z = None
+        if found: z, meta = E.load(found, size); s.f = meta["lens_mm"] / meta["sensor_mm"] * s.w
+        x, y = PUT["at"]; s.P0 = s.true(x * s.w, y * s.h, PUT["far"]); t = math.radians(PUT["turn"]); s.along, s.up, s.n = np.array((math.cos(t), 0, math.sin(t))), np.array((0, 1.0, 0)), np.array((math.sin(t), 0, -math.cos(t)))
+        gx, gy = LAMP["post"][0] * s.w, LAMP["post"][1] * s.h; far = .55 / ((gy - s.h / 2) / s.f - SHIFT * s.w / s.f); s.lamp = np.array(((gx - s.w / 2) / s.f * far, LAMP["high"], far)); s.face = s.light(); s.a = s.m = None; s.mask = s.before(z)
+        if z is not None: s.a = D.Dolly(a, z, meta, MOVE); s.m = D.Dolly(np.ascontiguousarray(np.repeat((s.mask * 255 + .5).astype(np.uint8)[..., None], 3, -1)), z, meta, MOVE, gl=s.a.c, first=s.a)
+        s.cloud = [drift(1024, 400, k) for k in (11, 12)]; q = s.spot(0, 0)[0], s.spot(0, 1)[0]; print(f"title: lamp {far:.1f} m off, a capital {np.linalg.norm(q[1] - q[0]) * 1920 / s.w:.0f} px of 1920 at the trunk, {s.ink.shape}, depth {'yes' if found else 'not yet'}", flush=True)
 
-    def ray(s, x, y): return np.array([(x - s.w / 2) / s.f, (y - s.h / 2) / s.f, 1.0])
+    # ---- places: right, up, forward from the camera, metres
+    def true(s, x, y, z): return np.array(((x - s.w / 2) / s.f * z, -((y - s.h / 2) / s.f - SHIFT * s.w / s.f) * z, z))
+    def where(s, u, v, back=0.0): return s.P0 + s.along * (u * PUT["cap"]) + s.up * (v * PUT["cap"]) - s.n * back
 
-    def stand(s):
-        """The ground under the row, from the set's own depth: a plane through the pavement there."""
-        x0, y0 = s.row["at"][0] * s.w, s.row["at"][1] * s.h; xs, ys = np.meshgrid(np.linspace(x0, s.w * .72, 60), np.linspace(y0 - .035 * s.h, y0 + .05 * s.h, 14)); z = s.z[(ys * D.SS).astype(int).clip(0, s.z.shape[0] - 1), (xs * D.SS).astype(int).clip(0, s.z.shape[1] - 1)]
-        ok = z > 0; P = np.stack([(xs - s.w / 2) / s.f, (ys - s.h / 2) / s.f, np.ones_like(xs)], -1)[ok] * z[ok][:, None]; A = np.c_[P[:, 0], P[:, 2], np.ones(len(P))]; k = np.ones(len(P), bool)
-        for _ in range(6): c = np.linalg.lstsq(A[k], P[k, 1], rcond=None)[0]; r = np.abs(A @ c - P[:, 1]); k = r < max(2.5 * np.median(r[k]), .004)
-        s.ground = c; d = s.ray(x0, y0); t = c[2] / (d[1] - c[0] * d[0] - c[1] * d[2]); s.at = d * t; a = math.radians(s.row["turn"]); q = np.array([math.cos(a), 0, math.sin(a)]); q[1] = c[0] * q[0] + c[1] * q[2]; s.along = q / np.linalg.norm(q); s.up = np.array([0, -1.0, 0]); s.off = np.cross(s.along, s.up)
-        if s.off[2] < 0: s.off = -s.off                      # away from the camera
-        s.long = (s.ink.shape[1] - 2 * s.pad) / s.px * s.row["cap"]; print(f"ground: {k.mean() * 100:.0f}% of the samples lie in one plane, slope {c[0]:+.3f} {c[1]:+.3f}", flush=True)
+    def spot(s, u, v, back=0.0, at=.5):
+        """Where a place of the block (u along it, v up it, in capitals) is in the picture at moment `at` of the move."""
+        P = s.where(u, v, back); xy = np.array([[P[0] / P[2] * s.f + s.w / 2, -P[1] / P[2] * s.f + SHIFT * s.w + s.h / 2]]); return s.a.points(at, xy, np.array([P[2]]))[0] if getattr(s, "a", None) else xy[0], P[2]
 
-    def corner(s, u, v, back=0.0, flip=False):
-        """A place of the row (u along it, v up, in cap heights) as right, down, forward from the first camera (m)."""
-        return s.at + s.along * (u * s.long) + s.up * (v * s.row["cap"] * (-1 if flip else 1)) + s.off * back
+    def light(s):
+        """The letters' fronts under the street lamp: round edges, each part as far from the lamp as it is."""
+        H, W = s.ink.shape; m = (s.ink > .5).astype(np.uint8); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); b = s.px * .034; k = np.clip(d / b, 0, 1); z = cv2.GaussianBlur(b * .95 * np.sqrt(1 - (1 - k) ** 2), (0, 0), s.px * .008); gy, gx = np.gradient(z); q = 1 / np.sqrt(gx * gx + gy * gy + 1)
+        N = (-gx * q)[..., None] * s.along + (gy * q)[..., None] * s.up + q[..., None] * s.n; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); P = s.P0 + ((xx - s.o[0]) / s.px * PUT["cap"])[..., None] * s.along + ((s.o[1] - yy) / s.px * PUT["cap"])[..., None] * s.up
+        L = s.lamp - P; r = np.linalg.norm(L, axis=-1); L = L / r[..., None]; e = np.clip((N * L).sum(-1), 0, 1); base = np.clip(L @ s.n, 0, 1); near = np.linalg.norm(s.lamp - s.where(7.5, 3.6)); fall = (near / r) ** .75
+        V = -P / np.linalg.norm(P, axis=-1, keepdims=True); h = L + V; h /= np.linalg.norm(h, axis=-1, keepdims=True); gl = np.clip((N * h).sum(-1), 0, 1) ** 30; old = .5 + (cv2.GaussianBlur(np.random.default_rng(7).standard_normal((H, W)).astype(np.float32), (0, 0), s.px * .16) * s.px * .16 * 3.5).clip(-1, 1) * .5
+        return ((.10 + (.42 * e + 1.02 * base) * fall) * (.93 + .12 * old) + .08 * gl * fall).astype(np.float32)[..., None] * COLD
 
-    def window(s, a):
-        """The same pavement with the window's light on it: it falls where the words stand, long and soft-edged, on the ground only."""
-        yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); z = cv2.resize(s.z, (s.w, s.h), interpolation=cv2.INTER_AREA); P = np.stack([(xx - s.w / 2) / s.f * z, (yy - s.h / 2) / s.f * z, z], -1); c = s.ground
-        floor = np.exp(-(np.abs(P[..., 1] - (c[0] * P[..., 0] + c[1] * P[..., 2] + c[2])) / .035) ** 2) * (z > 0); d = P - s.at; u = d @ s.along / s.long; v = d @ s.off; edge = lambda x, lo, hi, e: np.clip((x - lo) / e, 0, 1) * np.clip((hi - x) / e, 0, 1)
-        m = edge(u, -.16, 1.14, .22) * edge(v, -.95, 1.55, .75); m = m * m * (3 - 2 * m); bar = 1 - .55 * np.exp(-((u - .50 + .06 * v) / .022) ** 2); m = m * bar * floor
-        L = F.untone(a.astype(np.float32) / 255, sat=1.0, lift=0.0); g = cv2.GaussianBlur(L.mean(-1), (0, 0), s.w * .012); tex = np.clip(L.mean(-1) / np.maximum(g, 1e-3), .35, 2.2)[..., None]; s.pool = m
-        return (np.clip(F.tone((L + .052 * tex * GOLD ** 2.2 * m[..., None]).astype(np.float32), sat=1.0, lift=0.0), 0, 1) * 255 + .5).astype(np.uint8)
+    def before(s, z):
+        """What of the street stands nearer than the letters: 1 where it covers them."""
+        if z is None:                                       # only until the depth is there: the trunk and the hedge, by hand
+            m = np.zeros((1080, 1920), np.uint8); cv2.fillPoly(m, [np.array([(1281, 0), (1292, 0), (1292, 400), (1300, 712), (1279, 712), (1278, 420)])], 255); cv2.fillPoly(m, [np.array([(1112, 620), (1240, 616), (1420, 612), (1695, 610), (1700, 780), (1100, 800)])], 255); return cv2.resize(cv2.GaussianBlur(m, (0, 0), .8), (s.w, s.h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        H, W = z.shape; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dx = ((xx + .5) / W * s.w - s.w / 2) / s.f; t = math.tan(math.radians(PUT["turn"])); own = (s.P0[2] - t * s.P0[0]) / (1 - t * dx); return cv2.resize(((z > 0) & (z < own - .25)).astype(np.float32), (s.w, s.h), interpolation=cv2.INTER_AREA)
 
-    def lay(s, u_, back, flip, pic):
-        """A picture of the row (same size as the raster) put where the row stands, seen by the camera at u_. Twice the size, then halved."""
-        W, H = s.ink.shape[1], s.ink.shape[0]; e = s.pad / s.px; lx = e * s.row["cap"] / s.long; P = np.array([s.corner(-lx, 1 + e, back, flip), s.corner(1 + lx, 1 + e, back, flip), s.corner(1 + lx, -e, back, flip), s.corner(-lx, -e, back, flip)])
-        xy = P[:, :2] / P[:, 2:] * s.f + np.array([s.w, s.h]) / 2; q = s.a.points(u_, xy, P[:, 2]); k = 2; src = np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32) - .5
-        scale = max(1.0, np.linalg.norm(src[1] - src[0]) / np.linalg.norm(q[1] - q[0]) / k); pic = cv2.GaussianBlur(pic, (0, 0), .42 * scale) if scale > 1.1 else pic
+    def lay(s, pic, at, back=0.0, k=2):
+        """A picture of the block put where the block stands."""
+        H, W = s.ink.shape; c = [(-s.o[0], s.o[1]), (W - s.o[0], s.o[1]), (W - s.o[0], s.o[1] - H), (-s.o[0], s.o[1] - H)]; q = np.array([s.spot(u / s.px, v / s.px, back, at)[0] for u, v in c]); src = np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32) - .5; scale = np.linalg.norm(src[3] - src[0]) / np.linalg.norm(q[3] - q[0]) / k
+        if scale > 1.2: pic = cv2.GaussianBlur(pic, (0, 0), .40 * scale)
         return cv2.resize(cv2.warpPerspective(pic, cv2.getPerspectiveTransform(src, (q * k - .5).astype(np.float32)), (s.w * k, s.h * k), flags=cv2.INTER_LINEAR), (s.w, s.h), interpolation=cv2.INTER_AREA)
 
-    def frame(s, t, seconds=SECONDS):
-        """The finished frame at second t, before the grade (8 bit RGB)."""
-        u_ = t / seconds; g = F.ease(*LIT, t) * (1 + .012 * math.sin(t * 5.3)); A = s.a.frame(u_).astype(np.float32); B = s.b.frame(u_).astype(np.float32) if g > 0 else A; o = (A + (B - A) * g) / 255; th = s.row["thick"]; n = 5
-        H, W = s.ink.shape; x = np.linspace(-s.pad, W - s.pad, W, dtype=np.float32) / (W - 2 * s.pad); fall = np.clip(.80 + .30 * np.exp(-((x - .46) / .42) ** 2), 0, 1.06)[None]; rise = np.linspace(1 + s.pad / s.px, -s.pad / s.px, H, dtype=np.float32)[:, None]
-        # the wet ground gives the row back, upside down, longer and softer the further it is from the foot
-        m = s.ink * np.clip(1 - .62 * rise, 0, 1); m = .5 * cv2.GaussianBlur(m, (0, 0), sigmaX=s.px * .030, sigmaY=s.px * .10) + .5 * cv2.GaussianBlur(m, (0, 0), sigmaX=s.px * .05, sigmaY=s.px * .30); m = s.lay(u_, 0.0, True, m)
-        wet = np.clip((o.mean(-1) - .03) / .16, .35, 1.0); k = (m * .50 * (.20 + .80 * g) * cv2.GaussianBlur(wet, (0, 0), 2.0))[..., None]; o = o * (1 - k * .6) + k * (DARK * 1.6 * (1 - g) + GOLD * .62 * g)
-        foot = s.lay(u_, 0.0, False, cv2.GaussianBlur(s.ink * (rise < .10) * (rise > -.02), (0, 0), sigmaX=s.px * .10, sigmaY=s.px * .05)); o *= 1 - .55 * np.clip(foot * 1.6, 0, 1)[..., None]      # where they touch it, it is dark
-        for i in range(n, -1, -1):                            # from the back of the letters to their face
-            a = s.lay(u_, th * i / n, False, s.ink); a = cv2.GaussianBlur(a, (0, 0), s.soft) if s.soft > .35 else a; a = a[..., None]
-            if i: c = COLD * .58 * (1 + .25 * g)
-            else: l = s.lay(u_, 0.0, False, np.repeat(fall, H, 0) * (.90 + .10 * np.clip(rise, 0, 1))); c = DARK * (1 - g) + GOLD * .80 * g * np.clip(l, 0, 1.1)[..., None]
-            o = o * (1 - a) + c * a
+    def frame(s, t, seconds=None):
+        """The finished frame at second t, before the print (8 bit RGB)."""
+        u_ = t / (seconds or SECONDS + 1.0); o = (s.a.frame(u_) if s.a else s.plate).astype(np.float32) / 255; cover = s.m.frame(u_)[..., 0].astype(np.float32) / 255 if s.m else s.mask; yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); K = s.w / 1920
+        lx, ly = s.w * .945, -s.h * .06; near = np.exp(-np.hypot(xx - lx, (yy - ly) * .8) / (s.w * .34)); haze = MIST * (.42 + 1.15 * near)[..., None]                      # the mist is as bright as the lamp makes it there
+        a = s.lay(s.ink, u_); face = s.lay(np.dstack([s.face * s.ink[..., None], s.ink]), u_); face = face[..., :3] / np.maximum(face[..., 3:], 1e-3)
+        # their own shadow in the lit mist, away from the lamp
+        q = cv2.resize(a, (s.w // 2, s.h // 2), interpolation=cv2.INTER_AREA); c = np.array((lx, ly)) / 2; sh = 0
+        for i in range(14): g = 1 + .020 * (i + 1); sh = sh + cv2.warpAffine(q, np.array([[g, 0, c[0] * (1 - g)], [0, g, c[1] * (1 - g)]], np.float32), (s.w // 2, s.h // 2)) * (1 - i / 14)
+        sh = cv2.resize(cv2.GaussianBlur(sh / 7.5, (0, 0), 3.0 * K), (s.w, s.h)); o = o * (1 - (.20 * np.clip(sh, 0, 1) * (1 - a) * (1 - cover))[..., None])
+        # the letters, from their backs to their fronts
+        v = (1 - cover)[..., None]; n = 6; keep = .80                                                                                              # how much of them comes through the mist between us
+        for i in range(n, 0, -1): b = (s.lay(s.ink, u_, PUT["thick"] * i / n) * .96)[..., None] * v; o = o * (1 - b) + b * (SHADE * keep + haze * .30 * (1 - keep))
+        b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .45 * face) * 1.55 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.10 * cv2.GaussianBlur(glow, (0, 0), 7 * K) + .07 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
+        # mist in front of them: a low pool round their feet, and at first a bank that covers them
+        foot = s.spot(0, 0, 0, u_)[0]; cap = PUT["cap"] / s.P0[2] * s.f; low = (yy - foot[1]) / cap; fl = lambda c, v0, sx, sy, oy: cv2.remap(c, np.mod((xx / s.w * sx + v0 * t) * c.shape[1], c.shape[1] - 1), np.clip((yy / s.h * sy + oy), 0, 1) * (c.shape[0] - 1), cv2.INTER_LINEAR)
+        n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2; side_ = np.clip((xx / s.w - .525) / .07, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
+        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = F.ease(*OFF, t); bank = (1 - g) * np.clip((low + 5.6) / 1.6, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - cover))[..., None]
+        o = o * (1 - m) + m * haze * (1.42 + 1.3 * (cl[..., None] - .45))
         return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
 
 
+def printed(a, path, seed=1):
+    raw = str(path) + ".raw.png"; Path(path).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(raw, a[..., ::-1]); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf", grade().format(seed=seed), str(path)], check=True); os.remove(raw); print("wrote", path)
+
+
 if __name__ == "__main__":
-    import os
-    import subprocess
-    a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; size = tuple(int(q) for q in opt("--size", "1920x1080").split("x")); sec = float(opt("--seconds", SECONDS)); T = Title(a[1], a[2], opt("--cam", "title"), json.loads(opt("--move", "{}")), size, row=json.loads(opt("--row", "{}")))
-    if a[0] == "still":
-        raw = a[4] + ".raw.png"; Path(a[4]).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(raw, T.frame(float(a[3]), sec)[..., ::-1]); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf", grade().format(seed=1), a[4]], check=True); os.remove(raw); print("wrote", a[4])
-    else: F.clip(lambda t, w, h, i: T.frame(t, sec), sec, a[3], size, vf=grade())
+    a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; size = tuple(int(q) for q in opt("--size", "1920x1080").split("x"))
+    if a[0] == "still": printed(Title(size, True).frame(float(a[1])), a[2])
+    elif a[0] == "final": T = Title(); F.clip(lambda t, w, h, i: T.frame(t), SECONDS + 1.0, ROOT / "out/clips/0.07a.mp4", size, vf=grade())
+    else: T = Title(size); t0, t1 = float(opt("--from", 0)), float(opt("--to", SECONDS)); F.clip(lambda t, w, h, i: T.frame(t), t1 - t0, a[1], size, t0, vf=grade())

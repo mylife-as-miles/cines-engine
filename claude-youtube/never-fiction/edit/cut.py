@@ -33,6 +33,7 @@ import depth  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 FPS = 24
+NONE = 0.6 / FPS                                                     # what lies so near to a cut lies on the other side of it
 PAUSE = 0.45                                                         # after a line that names no pause of its own (script/tools/clock.py)
 HIS_VOICE = ("2.21", "2.24", "2.26", "4.03")                         # rows in which he himself is heard: 4.16 speaks of his voice
 AFTER_REAL = {"4.03": 0.5}                                           # half a second of nothing before the cut to gold; other recordings: PAUSE
@@ -244,8 +245,8 @@ def build(as_planned=False):
             s["goes_on"] = "same camera" if (a["place"], a["cam"], a["state"]) == (s["place"], s["cam"], s["state"]) else "next camera"
     for s in shots:
         a, b = s["start"] / FPS, s["end"] / FPS
-        s["voice"] = [dict(row=r["id"], kind=r["kind"], at=round(r["t"] - a, 3), to=round(r["said"] - a, 3)) for r in rows if r["kind"] in "nqv" and r["t"] < b - .01 and r["said"] > a + .01]
-        c = [r["id"] for r in rows if r["kind"] == "v" and r.get("clip") and r["t"] < b - .01 and r["said"] > a + .01]
+        s["voice"] = [dict(row=r["id"], kind=r["kind"], at=round(r["t"] - a, 3), to=round(r["said"] - a, 3)) for r in rows if r["kind"] in "nqv" and r["t"] < b - NONE and r["said"] > a + NONE]
+        c = [r["id"] for r in rows if r["kind"] == "v" and r.get("clip") and r["t"] < b - NONE and r["said"] > a + NONE]
         if c: s["captions"] = c
     cut = dict(film=script["title"], fps=FPS, frames=shots[-1]["end"], seconds=round(shots[-1]["end"] / FPS, 3), as_planned=as_planned, rows=[tidy(r) for r in rows],
                left_out=gone, silences=silences(rows), shots=shots)

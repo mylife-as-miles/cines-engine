@@ -49,6 +49,8 @@ CAMERAS = {
     "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
 }
 EXPOSURE = 0.0
+for _n in ("phone", "wide", "ceiling", "place"):                   # a car may pass outside (her_kitchen_sweep)
+    CAMERAS[_n]["sweep"] = ((-1.5, 1.5), (-2.1, 1.75), (-0.05, 2.45))
 GROUPS = [("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
           ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone", "phone")]
 GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "head": 0.0},

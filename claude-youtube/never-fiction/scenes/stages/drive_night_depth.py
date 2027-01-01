@@ -16,6 +16,7 @@ import bpy
 import numpy as np
 
 import setkit as sk
+from drive_night_light import give_back
 
 
 def _only_volume(o):
@@ -77,7 +78,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
     lamps = [(l, l.energy) for l in bpy.data.lights]
     keep = [(o, k, getattr(o, k)) for o, ks in (
         (cy, ("samples", "use_adaptive_sampling", "max_bounces", "diffuse_bounces", "glossy_bounces", "transmission_bounces", "volume_bounces", "pixel_filter_type", "filter_width")),
-        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing", "use_border", "use_crop_to_border")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z",)), (vl.cycles, ("denoising_store_passes",))) for k in ks]
+        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing", "use_border", "use_crop_to_border", "use_persistent_data")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z",)), (vl.cycles, ("denoising_store_passes",))) for k in ks]
     groups = [q.name for q in vl.lightgroups]
     tmp = tempfile.mkdtemp(prefix="depth_")
     tree = bpy.data.node_groups.new("depth", "CompositorNodeTree")
@@ -94,6 +95,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
         cy.max_bounces = cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = cy.volume_bounces = 0
         cy.pixel_filter_type, cy.filter_width = "BOX", 0.01
         r.resolution_x, r.resolution_y, r.use_compositing, r.filepath = res[0], res[1], True, os.path.join(tmp, "plate.png")
+        r.use_persistent_data = True                                                         # the set is read in once, not four times
         r.use_border = r.use_crop_to_border = True                                           # in four quarters: a whole one at this size takes a gigabyte
         tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
         rl, out, wr = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("NodeGroupOutput"), tree.nodes.new("CompositorNodeOutputFile")
@@ -105,6 +107,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
         it = wr.file_output_items.new("RGBA", "depth")
         tree.links.new({s.name: s for s in rl.outputs}["Depth"], wr.inputs[it.name])
         sc.compositing_node_group = tree
+        give_back()
         w, h = res[0] // 2, res[1] // 2
         z = np.zeros((res[1], res[0]), np.float32)
         for i in range(4):
@@ -122,6 +125,7 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
             px = np.empty(w * h * 4, np.float32)
             img.pixels.foreach_get(px)
             bpy.data.images.remove(img)
+            give_back()
             z[y * h:(y + 1) * h, x * w:(x + 1) * w] = px.reshape(h, w, 4)[::-1, :, 0]
     finally:
         sc.compositing_node_group = None

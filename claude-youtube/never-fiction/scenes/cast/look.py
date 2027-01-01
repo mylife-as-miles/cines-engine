@@ -93,7 +93,9 @@ def place(light):
         m = e.new(0.28)
         m.color = (0.30, 0.34, 0.35, 1)
         nt.links.new(r.outputs[0], nt.nodes["Background"].inputs[0])
-        plane("ground", (30, 30), (0, 0, 0), (0, 0, 0), paint("ground", (0.80, 0.84, 0.88)))
+        nt.nodes["Background"].inputs[1].default_value = 0.30
+        plane("ground", (60, 60), (0, 0, 0), (0, 0, 0), paint("ground", (0.085, 0.088, 0.082), 0.8))
+        area("sky", (1.3, 3.2, 3.5), (0, 0, 1.05), (1.3, 1.3), 260, (1.0, 0.955, 0.89))      # one light, high, behind her and to her left; little comes back
     elif light == "window":                                        # a room by day: one tall window on the person's left
         world((0.55, 0.62, 0.72), 0.03)
         plane("floor", (8, 8), (0, 0, 0), (0, 0, 0), paint("boards", (0.16, 0.105, 0.066), 0.45))

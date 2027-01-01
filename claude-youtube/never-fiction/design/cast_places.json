@@ -29,26 +29,25 @@
   {
    "place": "hospital_bay",
    "spot": "nurse_spot",
-   "x": -1.02,
-   "y": 2.9,
+   "x": -1.25,
+   "y": 2.86,
    "height": 0.0,
    "looks": [
-    -0.2,
-    0.98
+    0.12,
+    0.993
    ],
-   "turn": -168.5,
+   "turn": 173.1,
    "who": "nurse",
-   "pose": null,
+   "pose": "curtain",
    "looks_at": [
-    -1.1,
+    -0.9,
     3.2,
-    1.35
+    1.45
    ],
    "cameras": [
     "nurse"
    ],
-   "note": "Stands at the curtain's free edge, x -1.10 at y 3.20, and draws it. The rail is at y 3.20; the cloth hangs from 2.18 m down to 0.26 m, folds up to 0.20 m deep behind the rail (away from us).",
-   "wish": "2.27a shows her drawing the curtain. Wanted: three poses with the feet in the same place and the same clothes (draw_0, draw_1, draw_2), so that they can be blended: her right or left hand, closed on the edge of the cloth at 1.40 m height, goes from x -1.40 to x -0.93 at y 3.18; seen from her own spot that is from 0.38 m to her left to 0.09 m to her right, 0.28 m in front of her. She leans a little with it. The curtain follows the hand."
+   "note": "From behind, she has just drawn the curtain and stands still. Her right hand is closed on the edge of the cloth at x -0.90, y 3.20, 1.40 m high: from her own place that is 0.38 m in front of her and 0.31 m to her right. The other arm hangs. The cloth swings and settles by itself. Past her, his back is seen in the gap."
   },
   {
    "place": "hospital_bay",
@@ -146,49 +145,25 @@
   {
    "place": "lockers",
    "spot": "student_spot",
-   "x": 0.1,
-   "y": 23.474,
+   "x": 0.2,
+   "y": 24.72,
    "height": 0.0,
    "looks": [
-    0.0,
-    1.0
+    0.498,
+    0.867
    ],
-   "turn": 180.0,
+   "turn": 150.1,
    "who": "student",
-   "pose": "walk",
+   "pose": "stand",
    "looks_at": [
-    0.1,
-    27.4,
-    1.5
+    0.8,
+    25.76,
+    1.3
    ],
    "cameras": [
     "wide"
    ],
-   "note": "Where he is a tenth of the picture high. He walks here from student_from while the lamps wake over him.",
-   "wish": "2.08a shows him walking for 6.2 to 6.7 s, 110 to 155 pixels high, from behind. One draped pose can't walk. Wanted: eight poses of one walking cycle, evenly spaced in time (walk_0 .. walk_7, walk_0 = right heel touches the floor), in the same clothes, so the same points in the same order: the places helper blends from one to the next and moves him along the corridor. Calm walk: 1.18 m a second, a cycle (two steps) of 1.08 s is 1.28 m. Written on the spot: the hips stay over x 0, y 0. Hands at his sides or one in a pocket, nothing in them."
-  },
-  {
-   "place": "lockers",
-   "spot": "student_from",
-   "x": 0.1,
-   "y": 16.174,
-   "height": 0.0,
-   "looks": [
-    0.0,
-    1.0
-   ],
-   "turn": 180.0,
-   "who": "student",
-   "pose": "walk",
-   "looks_at": [
-    0.1,
-    27.4,
-    1.5
-   ],
-   "cameras": [
-    "wide"
-   ],
-   "note": "Where he is when 2.08a begins: 7.3 m in 6.2 s."
+   "note": "Stands still, his back to us, in front of his own door, which is open, turned 30 degrees to it. A tenth of the picture high, 24 m away. The corridor is dark, the lamps wake one after the other away from us, and the last one, over his head, finds him. He does not walk."
   },
   {
    "place": "pavement",

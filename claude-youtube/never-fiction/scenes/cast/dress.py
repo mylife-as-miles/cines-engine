@@ -24,7 +24,7 @@ FABRIC = {
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
     "rib": dict(weave=("rib", 0.0034, 0.00090), slub=(0.015, 0.00015), rough=0.92, sheen=0.35, stitch=None, fleck=0.08, seam=0.0008),
-    "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.55, stitch=0.008, fleck=0.0, seam=0.0010, nap=True),
+    "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.80, stitch=0.008, fleck=0.0, seam=0.0010, nap=True),
     "scarf": dict(weave=("open", 0.0026, 0.00110), slub=(0.006, 0.00030), rough=0.95, sheen=0.45, stitch=None, fleck=0.10, seam=0.0),
     "scarf_yarn": dict(weave=None, slub=None, rough=0.95, sheen=0.45, stitch=None, fleck=0.0, seam=0.0),
     "flannel": dict(weave=("twill", 0.00085, 0.00010), slub=(0.005, 0.00007), rough=0.90, sheen=0.35, stitch=None, fleck=0.16, seam=0.0010, melange=0.16),
@@ -189,7 +189,16 @@ def fabric(name, colour, kind):
         mid = ramp.color_ramp.elements.new(0.5)
         mid.color = (*rgb, 1)
         nt.links.new(math("ADD", math("MULTIPLY", shade, 0.5), 0.5, clamp=True), ramp.inputs["Fac"])
-        nt.links.new(ramp.outputs[0], b.inputs["Base Color"])
+        # fibres standing up catch the light where the cloth turns away from us, and along its edges
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.5
+        rim = math("MULTIPLY", math("POWER", lw.outputs["Facing"], 2.6), 0.50)
+        brim = math("MULTIPLY", math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", attr("edge").outputs["Fac"], 0.0045), 2), -1)), 0.22)
+        mx = nt.nodes.new("ShaderNodeMixRGB")
+        mx.inputs[2].default_value = (*(min(1.0, v * k) for v, k in zip(rgb, (1.65, 1.80, 2.05))), 1)
+        nt.links.new(math("ADD", rim, brim, clamp=True), mx.inputs[0])
+        nt.links.new(ramp.outputs[0], mx.inputs[1])
+        nt.links.new(mx.outputs[0], b.inputs["Base Color"])
         add(math("ADD", math("MULTIPLY", fine, 0.00030), math("MULTIPLY", cross, 0.00022)))
         add(math("MULTIPLY", felt, 0.00055))
         b.inputs["Sheen Roughness"].default_value = 0.52

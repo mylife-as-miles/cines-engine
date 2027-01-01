@@ -10,6 +10,8 @@ In a camera dict, beside what shoot.py knows:
     gains={group: gain}     this camera's own picture; a gain is a number or an (r, g, b); what is not named is 1
     states={suffix: {...}}  more pictures beside it, <out>_<suffix>.png and _graded.png, each `gains` with these changes
     before=callable         run before the render (a clock's hands, things to hide)
+    deep=True               write the clean depth (and who is where) for a test or a plate too, as every final does
+    part=(l, r, b, t)       render only this part of the picture (0 .. 1), black around it: a plate for a moving thing
 A stage with a sky of its own marks that world with world["own"] = True and gives it a light group; else the world is black.
 
 Written beside a final_*.png: <name>.layers.npz (half floats, one array a group) for mixing later (hospital_bay_relight.py),
@@ -94,13 +96,16 @@ LAST = {}                                                                       
 
 def clean_depth(size=(1920, 1080)):
     """The set's own depth for a camera that will move through the picture: one ray through the middle of every pixel, without the lens
-    blur (which makes the picture's own depth a coin toss at every soft edge); what one can see through counts as solid."""
+    blur (which makes the picture's own depth a coin toss at every soft edge); what one can see through counts as solid. Objects with a
+    pass_index over 0 are named in LAST["ids"] the same way."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
     cy, r, cam = sc.cycles, sc.render, sc.camera.data
     names, before, t0 = groups(), sc.compositing_node_group, time.time()
     was = [(o, k, getattr(o, k)) for o, ks in (
         (cy, ("samples", "use_adaptive_sampling", "max_bounces", "diffuse_bounces", "glossy_bounces", "transmission_bounces", "volume_bounces", "pixel_filter_type", "filter_width")),
-        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z", "material_override")), (vl.cycles, ("denoising_store_passes",))) for k in ks]
+        (r, ("resolution_x", "resolution_y", "filepath", "use_compositing")), (cam.dof, ("use_dof",)), (vl, ("use_pass_z", "use_pass_object_index", "material_override")), (vl.cycles, ("denoising_store_passes",)), (r, ("use_border",))) for k in ks]
+    named = any(o.pass_index for o in bpy.data.objects if o.type in ("MESH", "CURVES"))
+    LAST.pop("ids", None)
     flat = bpy.data.materials.new("depth only")
     flat.use_nodes = True
     nt = flat.node_tree
@@ -113,7 +118,7 @@ def clean_depth(size=(1920, 1080)):
         for n in names:
             vl.lightgroups.remove(vl.lightgroups[n])
         vl.material_override, cam.dof.use_dof = flat, False
-        vl.use_pass_z, vl.cycles.denoising_store_passes = True, False
+        vl.use_pass_z, vl.cycles.denoising_store_passes, vl.use_pass_object_index, r.use_border = True, False, named, False
         cy.samples, cy.use_adaptive_sampling = 1, False
         cy.max_bounces = cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = cy.volume_bounces = 0
         cy.pixel_filter_type, cy.filter_width = "BOX", 0.01
@@ -126,11 +131,19 @@ def clean_depth(size=(1920, 1080)):
         wr.format.color_mode, wr.format.color_depth, wr.format.exr_codec = "RGB", "32", "ZIP"
         wr.file_output_items.clear()
         wr.directory, wr.file_name = tmp, "z_"
-        item = wr.file_output_items.new("FLOAT", "depth")
-        tree.links.new({q.name: q for q in rl.outputs}["Depth"], wr.inputs[item.name])
+        socks = {q.name: q for q in rl.outputs}
+        want = {"depth": "Depth"}
+        if named:
+            want["ids"] = next(q for q in ("Object Index", "IndexOB") if q in socks)
+        for k, q in want.items():
+            item = wr.file_output_items.new("FLOAT", k)
+            tree.links.new(socks[q], wr.inputs[item.name])
         sc.compositing_node_group = tree
         bpy.ops.render.render(write_still=True)
-        z = _array(next(os.path.join(d, f) for d, _, fs in os.walk(tmp) for f in fs if f.endswith(".exr")), size)[..., 0]
+        files = [os.path.join(d, f) for d, _, fs in os.walk(tmp) for f in fs if f.endswith(".exr")]
+        z = _array(next(f for f in files if "depth" in os.path.basename(f)), size)[..., 0]
+        if named:
+            LAST["ids"] = np.round(_array(next(f for f in files if "ids" in os.path.basename(f)), size)[..., 0]).astype(np.uint8)
     finally:
         sc.compositing_node_group = before
         bpy.data.node_groups.remove(tree)
@@ -155,6 +168,16 @@ def write_depth(path, size=(1920, 1080)):
     print(f"DEPTH {os.path.basename(p)}: {np.percentile(d, 1):.2f} .. {np.percentile(d, 50):.2f} .. {min(np.percentile(d, 95), 9999):.1f} m", flush=True)
 
 
+def write_ids(path):
+    """<name>_ids.png: the pass_index of the thing each pixel shows (1920x1080, 8 bit)."""
+    a = LAST.get("ids")
+    if a is None:
+        return
+    h, w = a.shape
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{w}x{h}", "-i", "-", os.path.splitext(path)[0] + "_ids.png"], input=a.tobytes(), check=True)
+    print("IDS", {int(k): int((a == k).sum()) for k in np.unique(a)}, flush=True)
+
+
 def write_camera(path):
     """Lens and shift as Blender has them; focus: metres to the plane in focus, or to what the camera looks at."""
     cam = bpy.context.scene.camera
@@ -169,6 +192,7 @@ def render_layers(samples, res, skip=(), **kw):
     """{group: (h, w, 3) scene linear}, each group denoised with the shared albedo and normal passes. skip: groups dark in this picture."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
     names = [n for n in groups() if n not in skip]
+    LAST.pop("ids", None)
     sc.render.engine = "CYCLES"
     vl.cycles.denoising_store_passes = True
     vl.use_pass_z = True
@@ -354,6 +378,10 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
             cam.dof.aperture_blades = c["blades"]
         if c.get("before"):
             c["before"](c)
+        b = c.get("part")                                                           # only this part of the picture: (left, right, bottom, top), 0 .. 1
+        sc.render.use_border, sc.render.use_crop_to_border = bool(b), False
+        if b:
+            sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = b
         bpy.context.view_layer.update()
         stem = os.path.splitext(os.path.basename(out))[0]
         final = stem.startswith(("final", "color"))
@@ -364,13 +392,14 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
             layers = render_layers(samples, res, c.get("skip", ()), noise=None if c.get("even") else noise_threshold, **cy)
             if final or os.environ.get("LAYERS"):
                 keep(npz, layers)
-                if final:
+                if final or c.get("deep"):
                     try:
                         LAST["depth"] = clean_depth()
                     except Exception as e:                                          # the picture is worth more than its depth
                         print("DEPTH stays the picture's own, with its lens blur:", repr(e), flush=True)
                 write_depth(out)
                 write_camera(out)
+                write_ids(out)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]
         base = c.get("gains", {})
         ex = c.get("exposure", exposure)

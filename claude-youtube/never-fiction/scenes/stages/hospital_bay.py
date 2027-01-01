@@ -29,6 +29,7 @@ import hospital_bay_mats as mats  # noqa: E402
 import hospital_bay_props as props  # noqa: E402
 import hospital_bay_set as hs  # noqa: E402
 import setkit as sk  # noqa: E402
+from hospital_bay_kit import person  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -46,20 +47,22 @@ def hands(c):
     for o in bpy.data.objects:
         if o.get("hid"):
             o.visible_camera, o["hid"] = True, False
-        if c.get("hide") and o.name.startswith(c["hide"]):
+        if (c.get("hide") and o.name.startswith(c["hide"])) or o.get("only") in c.get("unseen", ()):     # still there for the light, not for us
             o.visible_camera, o["hid"] = False, True
+        if o.type in ("MESH", "CURVES"):
+            o.pass_index = 2 if o.get("only") == "nurse" else 1 if o.name == "curtain" else 0
 
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
 QUIET = dict(phone=0.0, glow=0.0)                                                   # the cameras from before he sat there
-HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down",), gains=dict(exam=0.25, phone=0.0, glow=0.0))
+HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down", "student"), gains=dict(exam=0.25, phone=1.0, glow=0.5))
 # the clock, full frame: always the same size in the same place, so that another clock can take over in the cut
 CX, CZ, CK = hs.CLOCK["x"], hs.CLOCK["z"], hs.CLOCK["size"] / 0.40
 CLOSE = dict(loc=(CX + 0.266 * CK, hs.YK - 1.922 * CK, CZ - 0.247 * CK), aim=(CX, hs.YK, CZ), lens=85, focus="clock", fstop=4.0, before=hands, gains=QUIET)
 CAMERAS = {
     "him": dict(HIM, loc=(0.80, 0.15, 1.22), shift=(0.0, -0.062)),
     "him_far": dict(HIM, loc=(1.78, -1.98, 1.22), aim=(-1.20, 6.0, 1.22), shift=(0.0, -0.050)),
-    "nurse": dict(HIM, loc=(0.58, -0.20, 1.34), aim=(-1.42, 6.0, 1.34), lens=35, shift=(0.0, -0.070), curtain=-1.10),
+    "nurse": dict(HIM, loc=(0.95, -0.10, 1.34), aim=(-1.515, 6.0, 1.34), lens=35, shift=(0.0, -0.070), show=("rail_down", "student", "nurse")),
     "clock": dict(CLOSE, time=3.35),
     "clock_342": dict(CLOSE, time=3.42, second=12),
     "corridor_police": dict(loc=(2.12, 0.90, 1.18), aim=(1.02, 9.0, 1.18), lens=32, focus="officer_a_spot", fstop=3.2, before=hands, states=DIP, shift=(0.0, -0.020), gains=QUIET),
@@ -68,6 +71,11 @@ CAMERAS = {
     "chairs": dict(loc=(0.55, 1.05, 0.86), aim=(-1.72, 2.90, 0.56), lens=40, focus="chair b", fstop=2.8, before=hands, states=DIP, gains=QUIET),
 }
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("rail_down", "figure"))
+# three plates of the nurse's picture, so that the cloth in her hand can swing and settle (hospital_bay_swing.py): as it is, without her, without her
+# and the cloth. They are gone for the camera only: the light and the shadows stay those of the picture
+CAMERAS["nurse"]["deep"] = True
+CAMERAS["nurse_cloth"] = dict(CAMERAS["nurse"], unseen=("nurse",), part=(0.0, 0.52, 0.0, 1.0))
+CAMERAS["nurse_bare"] = dict(CAMERAS["nurse_cloth"], hide=("curtain",), deep=False)
 CAMERAS["shade"] = dict(CAMERAS["wide"], shade="sit")
 
 
@@ -75,4 +83,8 @@ def build(cast=True):
     mats.build()
     hs.build()
     props.build()
+    him = person("student", "trolley", "student_spot", CAMERAS)
+    if him:
+        props.phone_light(him)
+    person("nurse", "curtain", "nurse_spot", CAMERAS)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

@@ -2,7 +2,7 @@
 pipeline reads it, in the solver's environment and in Blender's."""
 
 REPLACES = {"trousers": ("oxfordTrousers", "cargo", "berryFlares", "paddockFlares"), "top": ("knitCrew", "longTee", "tourTee"),
-            "coat": ("oxfordCoat",), "shirt": ("checkShirt",), "jacket": ("motoJacket",)}
+            "coat": ("oxfordCoat",), "hoodie": ("hoodie",), "shirt": ("checkShirt",), "jacket": ("motoJacket",)}
 OUTSIDE = ("hoodie",)
 
 

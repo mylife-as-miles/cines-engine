@@ -31,7 +31,7 @@ import hospital_bay_relight as rl  # noqa: E402
 import setkit as sk  # noqa: E402
 import student_room_cloth as cloth  # noqa: E402
 import student_room_things as things  # noqa: E402
-from hospital_bay_kit import M, Mat, Noise, grid, holder, lathe, light, mesh, only, prism, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
+from hospital_bay_kit import M, Mat, Noise, grid, holder, lathe, light, mesh, only, person, prism, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -478,6 +478,7 @@ def build(cast=True):
     chair()
     easy_chair()
     lamps()
+    person("student", "armchair", "student_spot", CAMERAS)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)
 
 
@@ -505,9 +506,9 @@ WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.20, 1.58), lens=35, focus=None, fs
 CAMERAS = {
     "wall": dict(WALL, gains=tv("day"), states=STATES),
     "wall_day": dict(WALL, gains=DAY, show=UP),
-    "him": dict(BACK, gains=tv("sea"), states=STATES),
+    "him": dict(BACK, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
-    "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, gains=tv("sea"), states=STATES, before=things_for),
+    "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
     "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, gains=tv("room"), states=STATES, before=things_for),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
