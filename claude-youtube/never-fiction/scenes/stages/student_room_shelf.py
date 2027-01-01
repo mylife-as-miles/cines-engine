@@ -27,7 +27,8 @@ def build_mats():
     pages("pages lying", (3.0, 3.0, 620.0))
     mats.plastic("coin copper", (0.62, 0.27, 0.13), 0.30, 0.3, dirt=0.25, spec=0.9)      # worn bronze in a dark room: its colour, and a light on the rim; bare metal would only mirror the dark
     mats.plastic("coin dull", (0.34, 0.16, 0.085), 0.42, 0.4, dirt=0.3, spec=0.7)
-    mats.metal("bracket steel", (0.34, 0.37, 0.38), 0.42, dull=0.25)
+    mats.plastic("coin nickel", (0.52, 0.53, 0.50), 0.26, 0.3, dirt=0.25, spec=0.9)
+    mats.enamel("bracket steel", (0.58, 0.55, 0.48), 0.5, chips=0.8, base=(0.16, 0.15, 0.14), scale=1.4, dirt=0.25)      # painted over together with the wall, the steel looks through
     mats.plastic("book band", (0.52, 0.50, 0.42), 0.6, 0.2)
     mats.plastic("crease", (0.46, 0.44, 0.38), 0.9, 0.3)
 
@@ -63,8 +64,21 @@ def book(n, t, h, d, at, lean=0.0, kind="hard", band=None, slip=False, out=False
         z0, z1 = band
         prism("book band", [*back(d, t, 0.0003), *[(x + 0.0009, y) for x, y in back(d, t)[::-1]]][::-1], (z1 - z0) * h, M["book band"], 0, parent=p, loc=(0, 0, z0 * h))
     if slip:
-        q = rbox("book slip", (0.019, 0.0004, 0.060), (-d * 0.62, t * 0.55, h + 0.003), M["paper"], 0, parent=p)
-        q.rotation_euler = (math.radians(-3), math.radians(7), 0)
+        V, F, nu, nv, w, up = [], [], 13, 21, 0.036, 0.078                            # a strip torn from a pad; the corner nearest to us has bent over
+        for j in range(nv):
+            for i in range(nu):
+                a, z = w * i / (nu - 1), up * j / (nv - 1)
+                e = max(0.0, 0.013 - (a + (up - z))) / math.sqrt(2)                       # how far beyond the fold
+                q = min(e / 0.0045, 1.9)
+                r = 0.0045
+                fold = r * math.sin(q) + max(0.0, e - 1.9 * r) * math.cos(1.9), r * (1 - math.cos(q)) + max(0.0, e - 1.9 * r) * math.sin(1.9)
+                n = (fold[0] - e) / math.sqrt(2)                                      # back along the corner's own line
+                V.append((a - n, -fold[1] - 0.0016 * (z / up) ** 2 * math.sin(2.2 * a / w), z + n))
+        for j in range(nv - 1):
+            for i in range(nu - 1):
+                F.append((j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i))
+        q = mesh("book slip", V, F, M["paper"], smooth=180, parent=p, loc=(-d * 0.80, t * 0.55, h - 0.050))
+        q.rotation_euler = (math.radians(3), math.radians(5), 0)
     return o
 
 
@@ -94,16 +108,19 @@ def jar(loc):
     for k, (n, r, turn) in enumerate(((5, 0.0188, 20), (4, 0.0178, 62), (5, 0.0186, 5), (4, 0.0172, 70), (5, 0.0180, 31), (4, 0.0165, 8), (3, 0.0150, 50), (3, 0.0130, 100))):
         for i in range(n):
             a = math.radians(turn + 360 * i / n + rng.uniform(-6, 6))
-            coin(large if (i + k) % 3 == 0 and k else small, (r * math.cos(a), r * math.sin(a), z + 0.0023 * k), (rng.uniform(-5, 5), rng.uniform(-5, 5), 0), "coin dull" if (i + 2 * k) % 4 == 1 else "coin copper")
+            coin(large if (i + k) % 3 == 0 and k else small, (r * math.cos(a), r * math.sin(a), z + 0.0023 * k), (rng.uniform(-5, 5), rng.uniform(-5, 5), 0), ("coin copper", "coin dull", "coin copper", "coin nickel", "coin copper")[(2 * i + 3 * k) % 5])
     coin(large, (-0.0205, -0.0085, 0.0335), (0, -62, 24))                            # on its edge against the glass, its face to the room and to the light
+    coin(small, (0.0030, -0.0225, 0.0330), (64, 0, 8), "coin nickel")
+    coin(large, (-0.040, -0.038, 0.0002), (0, 0, 40))                                 # two that were counted out
+    coin(small, (-0.020, -0.056, 0.0002), (0, 0, 10), "coin nickel")
     return p
 
 
 def bracket(y, z, W):
     """Flat steel bent to an L, two screws in the wall and one from below in the board."""
-    L = [(0, 0), (0.172, 0), (0.172, -0.003), (0.009, -0.003), (0.0048, -0.0048), (0.003, -0.009), (0.003, -0.142), (0, -0.142)]
-    prism("bracket", L, 0.022, M["bracket steel"], 0.0005, 1, loc=(W, y + 0.011, z), rot=(math.pi / 2, 0, math.pi))
-    for q in (0.048, 0.118):
+    L = [(0, 0), (0.172, 0), (0.172, -0.003), (0.009, -0.003), (0.0048, -0.0048), (0.003, -0.009), (0.003, -0.178), (0, -0.178)]
+    prism("bracket", L, 0.022, M["bracket steel"], 0.0005, 1, loc=(W, y - 0.011, z), rot=(math.pi / 2, 0, math.pi))
+    for q in (0.098, 0.156):                                                         # from above, the board hides what is higher
         lathe("bracket screw", [(0, 0.0024), (0.0022, 0.0022), (0.0040, 0.0008), (0.0044, 0), (0, 0)], M["chrome"], 20, loc=(W - 0.003, y, z - q), rot=(0, -math.pi / 2, 0))
         rbox("screw slot", (0.0006, 0.0064, 0.0010), (W - 0.0053, y, z - q), M["black plastic"], 0).rotation_euler.x = 0.5 + 9 * q
 

@@ -187,7 +187,8 @@ def table_things(on, flat):
     ware.bowl("nut_bowl", x, y, z, 0.072, 0.040, turn=80)
     food.walnuts([(x + 0.040 * math.cos(a), y + 0.040 * math.sin(a), z + 0.030) for a in np.linspace(0, 5.4, 6)] + [(x, y - 0.001, z + 0.028), (x - 0.015, y + 0.005, z + 0.052), (x + 0.017, y - 0.009, z + 0.053)])
     # two walnuts that rolled away
-    k.only("family two -held", lambda: food.walnuts([(0.235, 0.055, o(0.235, 0.055) + 0.0165), (0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=9))
+    k.only("family", lambda: food.walnuts([(0.235, 0.055, o(0.235, 0.055) + 0.0165), (0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=9))
+    k.only("two -held", lambda: food.walnuts([(0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=10))      # in the soft pictures of the evening one alone by the empty place could be taken for a stain
     food.crumbs([(-0.520, 0.190, o(-0.52, 0.19), 0.05, 30)])
     food.crumbs([(0.318, -0.262, z + 0.0172, 0.042, 60), (0.205, -0.330, o(0.205, -0.33), 0.04, 12)], seed=12)
 
@@ -220,6 +221,12 @@ def no_fire_in_the_yard():
         q.light_linking.link_state = "EXCLUDE"
     for n in ("lamp_light", "lamp_shade", "lamp_bulb"):
         bpy.data.objects[n].light_linking.receiver_collection = c
+    if "stove_side" in bpy.data.objects and "stove_towel" in bpy.data.objects:       # so near, it cut the hanging towel with a torn, glaring edge
+        c = bpy.data.collections.new("not lit from the side")
+        c.objects.link(bpy.data.objects["stove_towel"])
+        for q in c.collection_objects:
+            q.light_linking.link_state = "EXCLUDE"
+        bpy.data.objects["stove_side"].light_linking.receiver_collection = c
 
 
 def by_lamp():

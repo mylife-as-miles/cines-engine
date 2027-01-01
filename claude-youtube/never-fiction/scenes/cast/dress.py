@@ -62,11 +62,11 @@ def tone(cid, key):
     return FIXED[key]
 
 
-def fabric(name, colour, kind):
+def fabric(name, colour, kind, melange=None):
     m = bpy.data.materials.get(name)
     if m:
         return m
-    f = FABRIC[kind]
+    f = dict(FABRIC[kind], melange=melange) if melange else FABRIC[kind]
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -313,7 +313,8 @@ def dress(cid, pose, holder=None, body=None, wear=(), name=None):
         q = d if s == "parts" else np.load(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-{s}.npz"))
         for i, p in enumerate(json.loads(str(q["index"]))):
             g = lambda k: q[f"{i}_{k}"]  # noqa: E731, B023
-            m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather", "scarf_yarn") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"])
+            m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather", "scarf_yarn") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"],
+                       SPEC[cid]["blender"].get(p["key"], {}).get("melange"))
             objs.append(mesh_object(f"{cid}_{p['name']}", g("P"), g("T"), g("uv"), g("seam"), g("edge"), g("trim"), m))
             if FABRIC[p["kind"]].get("crumple"):
                 J = json.loads(str(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["joints"]))

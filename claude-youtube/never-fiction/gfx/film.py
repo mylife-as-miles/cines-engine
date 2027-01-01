@@ -3,6 +3,7 @@ unseen television, and the writer that turns draw(t) into a clip. Linear HDR in,
 import math
 import re
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -108,5 +109,6 @@ def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12, vf=None, lit=1.
         for i in range(a, min(a + part, n)): p.stdin.write(draw(t0 + i / FPS, w, h, i).tobytes())
         p.stdin.close(); assert p.wait() == 0; os.replace(str(f) + ".tmp.mp4", f); print(f"{path.stem} {min(a + part, n)}/{n}", flush=True)
     (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in names)); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(tmp / "whole.mp4")], check=True); os.replace(tmp / "whole.mp4", path)      # the film never sees half a clip
-    for f in tmp.iterdir(): f.unlink()
-    tmp.rmdir(); print("wrote", path, flush=True)
+    done = tmp.with_name("done_" + tmp.name)                                                # the pieces stay until the clip is approved: finals.sh PIECES=a-b draws some of them anew
+    if done.exists(): shutil.rmtree(done)
+    os.replace(tmp, done); print("wrote", path, flush=True)

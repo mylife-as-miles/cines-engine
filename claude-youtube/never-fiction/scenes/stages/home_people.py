@@ -22,6 +22,8 @@ def come(name, c):
             p = HERE[who, pose] = cast_link.place(who, pose, at=f"{who}_spot.{name}")
             for o in p.objects:                                    # one name to hold them by, for the planes
                 o.name = f"cast_{who}_{o.name}"
+                if who == "maria":
+                    o.visible_glossy = False                       # nobody finds her face in a window pane
     for (who, pose), p in HERE.items():
         on = want.get(who) == pose
         p.show(on)

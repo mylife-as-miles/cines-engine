@@ -28,7 +28,8 @@ _cx, _cy, _cz, _cr = things.CLOCK
 _phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.505, 0.055, 0.711), lens=27, focus="phone_mark", fstop=2.8, state="night near", final_res=BIG, gains={"lamp": 0.82, "bounce": 0.80, "shade": 0.58, "street": 0.5})
 CAMERAS = {
     # night
-    "phone": dict(_phone, states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "pool": 1.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
+    # one way in three parts (2.23, 3.02, 3.16): each begins where the last one stopped and comes closer; the camera stands in the middle of that way
+    "phone": dict(_phone, loc=(-1.2978, -0.9107, 0.9070), over=1.23, final_res=(1600, 900), states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "pool": 1.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
     # 2.14: it wakes. Close, so that what is on the glass can be read on a telephone too; the way in is long, so the picture has a wide margin
     "phone_lights": dict(_phone, loc=(-1.0844, -0.6886, 0.8892), aim=(-0.727, 0.1143, 0.4121), lens=28, fstop=7.0, over=1.24, final_res=(1600, 900), gains={"lamp": 0.27, "bounce": 0.27, "shade": 0.30, "street": 0.5},
                          states={"lit": {"phone": 18.0, "pool": 2.4, "phone_picture": 5.0, "lamp": 0.24, "bounce": 0.24}}),
@@ -41,12 +42,14 @@ CAMERAS = {
                           spots={"maria": ((-1.030, -0.960, 0.0), 0.0)}, pose={"maria": "sit reach"}, final_res=BIG),
     "partner_stands": dict(loc=(0.35, -2.35, 1.45), aim=(-0.75, 0.0, 1.05), lens=30, focus="partner_back", fstop=3.5, state="night up", hide=("k_wall_near",),
                            spots={"partner": ((-0.300, -0.450, 0.0), 42.0)}, pose={"partner": "phone"}, cast={"partner": "phone"}, final_res=BIG),
-    "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.440, 0.0), 0.0)}, cast={"partner": "window"}, final_res=BIG),
+    "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", over=1.12, spots={"partner": ((0.550, 0.440, 0.0), 0.0)}, cast={"partner": "window"}, final_res=BIG),
     # dusk
     "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.963, -0.198, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
     "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, over=1.23, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
-    "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=30, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
+    # 1.04: from behind her, out of the corner by the table: the lit shade on the left, she a third from the right edge, in front of the last blue of the window
+    "maria_window": dict(loc=(-1.200, -2.200, 1.440), aim=(-0.418, 0.406, 1.447), lens=58, focus="maria_back", fstop=3.5, state="dusk", over=1.10, hide=("k_wall_near", "m_flower", "m_lemon", "m_house", "m_bird"),      # so small and in this light the other magnets were dark spots
+                         spots={"maria": ((-0.080, 0.445, 0.0), 0.0)}, cast={"maria": "window"}, final_res=BIG),
     # the same night from the road
     "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, cast={"partner": "phone"}, final_res=BIG),
 }
@@ -61,6 +64,7 @@ for _n in ("phone", "phone_lights", "cups", "cups_close", "place", "place_dusk")
 CAMERAS["wide"].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other"), ("lamp", "pendant")))
 for _n in ("partner_window", "partner_stands"):                    # somebody in it: a plane of their own, before all of it
     CAMERAS[_n].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other k_chair_hers_now pendant"), ("him", "cast_partner")))
+CAMERAS["maria_window"].update(planes=(_out, _room, _washing, _chair, _table, _things, ("her", "cast_maria"), ("near", "k_chair_other k_chair_hers_now pendant")))
 CAMERAS["from_street"].update(planes=(("inside", ""), ("him", "cast_partner"), ("sill", "clothes_line line_ pillowcase peg_ sock rack_ kettle sink_ tap_ soap_ sponge scourer jar wooden_spoon spoon_ herb_ paper_flake k_sill k_reveal"),
                                               ("front", "k_sash k_frame k_gasket k_pane k_handle front_ up_ pavement_ road lamp_ car_ garden_wall t_ terrace far_light_ night_back")))      # from the road: the room, somebody in it, what hangs at the window, the house
 CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}      # 3.01a, the camera stands still: day, dusk and night go over the same table

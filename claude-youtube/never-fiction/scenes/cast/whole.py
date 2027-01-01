@@ -59,8 +59,57 @@ def holes(holder, step=0.012, around=24, high=(-12, 8, 35)):
     return sorted(out, key=lambda h: -h[2])
 
 
-def stop_if_not(holder, share=0.03):
-    """Nobody is shown with a gap in an arm or a leg."""
+def skin_over_cloth(holder, deep=0.012):
+    """Looked at from outside: places where a camera meets skin although cloth lies just under it. Hands and feet are not asked about
+    (they lie on cloth, and in shoes). Returns their points in world axes."""
+    rig = next(o for o in holder.children_recursive if o.type == "ARMATURE")
+    at = lambda n: np.array(rig.matrix_world @ rig.pose.bones[n].head)      # noqa: E731
+    dg = bpy.context.evaluated_depsgraph_get()
+    body, V, F = None, [], []
+    for o in holder.children_recursive:
+        if o.type != "MESH" or o.hide_render or any(w in o.name for w in NOT_BODY):
+            continue
+        skin = any(m and "Character surface" in m.name for m in o.data.materials)
+        if not skin and not o.name.startswith(holder.name.split()[1].split(".")[0] + "_"):
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        M = np.array(o.matrix_world)
+        p, n = np.empty(3 * len(me.vertices), np.float32), np.empty(3 * len(me.vertices), np.float32)
+        me.vertices.foreach_get("co", p)
+        me.vertex_normals.foreach_get("vector", n)
+        p = p.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+        if skin:
+            body = (p, n.reshape(-1, 3) @ M[:3, :3].T)
+        else:
+            me.calc_loop_triangles()
+            t = np.empty(3 * len(me.loop_triangles), np.int32)
+            me.loop_triangles.foreach_get("vertices", t)
+            F.append(t.reshape(-1, 3) + sum(len(v) for v in V))
+            V.append(p)
+        e.to_mesh_clear()
+    if body is None or not V:
+        return np.zeros((0, 3))
+    P, N = body
+    ask = P[:, 2] > max(at("foot_l")[2], at("foot_r")[2]) + 0.04
+    for sd in "lr":
+        E, W = at(f"lowerarm_{sd}"), at(f"hand_{sd}")
+        ask &= ~(((P - W) @ ((W - E) / np.linalg.norm(W - E)) > -0.03) & (np.linalg.norm(P - W, axis=1) < 0.25))
+    cloth, out = BVHTree.FromPolygons(np.vstack(V).tolist(), np.vstack(F).tolist()), []
+    for i in np.flatnonzero(ask):
+        p, n = Vector(P[i]), Vector(N[i])
+        if cloth.ray_cast(p - n * 0.0002, -n, deep)[0] is not None and cloth.ray_cast(p + n * 0.0004, n, 0.5)[0] is None:
+            out.append(i)
+    return P[out]
+
+
+def stop_if_not(holder, share=0.03, strict=False):
+    """Nobody is shown with a gap in an arm or a leg, and (strict: when a file is built) nobody with skin on the outside of their clothes."""
+    bare = skin_over_cloth(holder)
+    if len(bare):
+        print(f"OUTSIDE {holder.name}: {len(bare)} points of skin come before the cloth, from {bare.min(0).round(3).tolist()} to {bare.max(0).round(3).tolist()}")
+    if strict and len(bare) > 8:
+        raise SystemExit(f"{holder.name} has holes: skin lies on the outside of the cloth at {bare[:: max(1, len(bare) // 6)].round(3).tolist()}. Nothing is saved.")
     bad = [h for h in holes(holder) if h[2] > share]
     if bad:
         limbs = {n: [h[1:] for h in bad if h[0] == n][:4] for n in dict.fromkeys(h[0] for h in bad)}

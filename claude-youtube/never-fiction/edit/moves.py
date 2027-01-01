@@ -42,7 +42,7 @@ MOST = dict(zoom=14.0, x=9.0, y=10.0, arc=6.0)                        # no shot 
 TURN, ROUND = 1.05, (2.0, 5.5)                                       # degrees round the subject in a second (a quarter more than the last film: its shots are shorter), and at least and at most in a shot
 CLOSER, QUICK = 2.5, 2.6                                             # percent that go with a drift or a rise; a shot shorter than this is quick
 ROOM = 1.20                                                          # the picture is never made larger than this to keep its border out
-MINE = ("_", "hold", "frame", "way", "arc", "push", "still", "straight")         # what the table says to this file; all the rest goes to dolly.py
+MINE = ("_", "hold", "frame", "way", "arc", "push", "still", "straight", "breathe")       # what the table says to this file; all the rest goes to dolly.py
 
 
 # ------------------------------------------------------------------------------------------------ the words of the plan

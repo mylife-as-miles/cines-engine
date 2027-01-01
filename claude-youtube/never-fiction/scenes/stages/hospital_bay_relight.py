@@ -288,7 +288,7 @@ def measured():
 def screen(t, looks, cuts, offset=0.0, stop=None, off=None, least=0.34, lean=1.0):
     """The set's light where one sees what it does to the room: at every cut another programme (looks: names of LOOKS) with its light on another side
     of the glass, so the shadow of what stands before it jumps; between the cuts it drifts, and a measured screen (out/light) gives it its life.
-    cuts: seconds from the clip's first picture. looks: one more than cuts, each name or name:side:height (-1 .. 1, from the sitter's left to right)."""
+    cuts: seconds from the clip's first picture. looks: one more than cuts, each name or name:side:height (-1 .. 1, from the sitter's left to right) or name:side:height:strength."""
     film = measured()
     if not film:
         raise SystemExit("no measured television light in out/light (scenes/tv_light.py)")
@@ -310,7 +310,7 @@ def screen(t, looks, cuts, offset=0.0, stop=None, off=None, least=0.34, lean=1.0
             m = 0.5 + 0.5 * math.tanh(1.2 * (side * x + high * z))
             rgb = c2 + (c1 - c2) * m
             g[f"tv{n}"] = rgb / (rgb @ Y) * w[n - 1]
-        lv = max(least, lv ** 0.6 * 0.66 * live * (1 + 0.03 * math.sin(u * 5.3 + k)))
+        lv = max(least, lv ** 0.6 * 0.66 * live * (1 + 0.03 * math.sin(u * 5.3 + k))) * (float(at[2]) if len(at) > 2 else 1.0)
         if off is not None:
             lv *= float(np.interp(v - float(off), [0.0, 0.03, 0.09], [1.0, 0.22, 0.0]))
         out.append({q: [float(c * lv) for c in r] for q, r in g.items()})
@@ -1157,12 +1157,12 @@ SHOTS = {
     "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=127, arc=0.5),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
     "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.370,1.287,2.162"),                 # frames 9, 31, 52
-    "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans", looks="sea:0.6:-0.3,night:-0.6:0.2,ice:0.5:0.3,lab:-0.4:0.2", cuts="0.958,2.375,4.083", offset=8),
-    "2.02a": dict(RUN, looks="lab:-0.4:0.2,sea:0.5:0.3,night:-0.6:-0.1", cuts="0.917,2.292", offset=11), "2.02b": dict(RUN, looks="night:-0.6:-0.1,ice:0.4:0.3,sea:0.1:0.3", cuts="0.750,1.958", offset=14),
+    "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2:1.16,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.5:0.2:1.22,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans", looks="sea:0.6:-0.3,night:-0.6:0.2,ice:0.5:0.3,lab:-0.4:0.2", cuts="0.958,2.375,4.083", offset=8),
+    "2.02a": dict(RUN, looks="lab:-0.4:0.2,sea:0.5:0.3,night:-0.6:-0.1", cuts="0.917,2.292", offset=11), "2.02b": dict(RUN, looks="night:-0.7:0.1:1.22,ice:-0.4:0.3:0.86,sea:-0.6:0.3:0.96", cuts="0.750,1.958", offset=14),
     "2.04a": dict(LAB, program="cloud", life="breathes"), "2.04b": dict(LAB, program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.05a": dict(npz="student_room/final_{cam}_day.layers.npz", program="cloud"),
     "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", names="t8,t7,t6,t5,t4,t3,t2,t1", found=0.9, life="breathes"),
-    "2.10a": dict(SET, looks="lab:0.7:0.2,sea:-0.7:-0.2", cuts="0.75", stop=1.25, offset=6),
+    "2.10a": dict(SET, looks="night:-0.7:0.1,lab:0.7:0.2,sea:-0.7:-0.2", cuts="0.333,0.875", stop=1.25, offset=6),      # it stops in the word "television" (1.05 to 1.73)
     "2.29a": dict(npz="student_room/final_chair_tv_goes_off.layers.npz", program="screen", looks="sea:0.2:0.3,sea:0.2:0.3", cuts="99", offset=5, off=0.75),
     "2.20a": dict(STREET), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", force=0.8),
 }

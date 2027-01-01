@@ -50,9 +50,19 @@ def turn(axis, deg):
     a = np.radians(deg); c, s = np.cos(a), np.sin(a); i, k = {"x": (1, 2), "y": (2, 0), "z": (0, 1)}[axis]; m = np.eye(4); m[i, i] = m[k, k] = c; m[i, k], m[k, i] = -s, s; return m
 
 
+def finer(q, round_=.75):
+    """The same skin with four triangles for each: every new corner lies on the curve that the normals of its two neighbours describe, so that a
+    fingertip has no corners in its outline when it is seen from near."""
+    i = q["i"]; e = np.sort(np.concatenate([i[:, [0, 1]], i[:, [1, 2]], i[:, [2, 0]]]), 1); e, to = np.unique(e, axis=0, return_inverse=True); a, b = e.T; to = to.reshape(3, -1) + len(q["x"]); X, N = q["x"][:, :3], q["n"]; m = (X[a] + X[b]) / 2
+    on = lambda k: m - ((m - X[k]) * N[k]).sum(1, keepdims=True) * N[k]
+    m = m * (1 - round_) + (on(a) + on(b)) / 2 * round_; n = N[a] + N[b]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; x, y, z = i.T; r, s, t = to
+    return {**q, "x": np.r_[q["x"], np.c_[m, np.ones(len(m))]], "n": np.r_[N, n], "uv": np.r_[q["uv"], (q["uv"][a] + q["uv"][b]) / 2], "i": np.concatenate([np.stack(k, 1) for k in ((x, r, t), (r, y, s), (t, s, z), (r, s, t))]).astype("i4"),
+            "j": np.r_[np.c_[q["j"], q["j"]], np.c_[q["j"][a], q["j"][b]]], "w": np.r_[np.c_[q["w"], q["w"] * 0], np.c_[q["w"][a], q["w"][b]] / 2]}
+
+
 class Hand:
     def __init__(s, e, name="student-a", sleeve=(.045, .048, .055), skin=(1.0, 1.0, 1.0), tag=""):
-        z = cut(name); s.e, s.tag, s.body = e, tag, name; s.g = {k: dict(x=np.c_[z[k + "_x"], np.ones(len(z[k + "_x"]))], n=z[k + "_n"], uv=np.c_[z[k + "_uv"][:, 0], 1 - z[k + "_uv"][:, 1]], i=z[k + "_i"].astype("i4"), j=z[k + "_j"], w=z[k + "_w"], names=list(z[k + "_names"]), inv=np.linalg.inv(z[k + "_rest"])) for k in ("skin", "sleeve")}
+        z = cut(name); s.e, s.tag, s.body = e, tag, name; s.g = {k: dict(x=np.c_[z[k + "_x"], np.ones(len(z[k + "_x"]))], n=z[k + "_n"], uv=np.c_[z[k + "_uv"][:, 0], 1 - z[k + "_uv"][:, 1]], i=z[k + "_i"].astype("i4"), j=z[k + "_j"], w=z[k + "_w"], names=list(z[k + "_names"]), inv=np.linalg.inv(z[k + "_rest"])) for k in ("skin", "sleeve")}; s.g = {k: finer(q) for k, q in s.g.items()}
         q = s.g["skin"]; s.rest = {n: m for n, m in zip(z["skin_names"], z["skin_rest"])}; s.up = dict(zip(z["skin_names"], z["skin_up"])); s.local = {n: np.linalg.inv(s.rest[s.up[n]]) @ s.rest[n] for n in s.rest if s.up[n] in s.rest}; s.order = []
         while len(s.order) < len(s.rest): s.order += [n for n in s.rest if n not in s.order and (s.up[n] in s.order or s.up[n] not in s.rest)]
         s.knuckles = s.local["middle_metacarpal_r"] @ s.local["middle_01_r"]; X = q["x"]; r = s.rest["middle_03_r"]; s.now = {}

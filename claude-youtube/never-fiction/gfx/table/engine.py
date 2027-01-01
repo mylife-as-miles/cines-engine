@@ -241,7 +241,7 @@ class Engine:
 
     def lamps(s, g, H, i, n, mid, wide=40.0):
         """This moment's point of every light and the way its shadows fall."""
-        disc = lambda a, b, r: (r * math.sqrt(a) * math.cos(6.2831853 * b), r * math.sqrt(a) * math.sin(6.2831853 * b)); S, V = {}, {}; L = g["lamp"]; f = unit(np.array(mid) - L["at"]); r, u = side(f); x, y = disc(H(2), H(3), L["radius"]); V["Lp"] = np.array(L["at"], float) + r * x + u * y; S["L"] = persp(1 / math.tan(math.radians(wide)), 1, .05, 1.2) @ view(V["Lp"], f)
+        disc = lambda a, b, r: (r * math.sqrt(a) * math.cos(6.2831853 * b), r * math.sqrt(a) * math.sin(6.2831853 * b)); S, V = {}, {}; L = g["lamp"]; f = unit(np.array(mid) - L["at"]); r, u = side(f); x, y = disc(H(2), H(3), L["radius"]); V["Lp"] = np.array(L["at"], float) + r * x + u * y; j = 2 / s.SH * g.get("even", 1.0); S["L"] = persp(1 / math.tan(math.radians(wide)), 1, .05, 1.2, (H(29) - .5) * 2 * j, (H(31) - .5) * 2 * j) @ view(V["Lp"], f)      # the map's grid lies a little elsewhere each time: no teeth on a shadow's edge
         W = g.get("window")
         if W is not None: V["Sj"] = W.S + W.r * (H(5) - .5) * W.src * 2 + W.u * (H(7) - .5) * W.src * 2; V["Gd"] = unit(V["Sj"] - W.mid); m = np.array(mid); S["G"] = ortho(.26, -.35, .35) @ view(m, -V["Gd"])
         z = .05 + .95 * H(17); a = 6.2831853 * ((H(19) + i / n) % 1.0); V["Dd"] = np.array([math.cos(a) * math.sqrt(1 - z * z), math.sin(a) * math.sqrt(1 - z * z), z]); S["D"] = ortho(.30, -.35, .35) @ view(np.array(mid), -V["Dd"])

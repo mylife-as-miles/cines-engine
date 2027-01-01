@@ -8,6 +8,7 @@ paper, words on a phone, paint, or letters that the street lamp lights. No label
 ## Finished clips
 
     AGAIN=1 HEAVY_NAME=gfx bash gfx/finals.sh 0.02a 3.16a ...      # out/clips/<shot id>.mp4, through the queue, in turns of twenty minutes
+    PIECES=58-100 HEAVY_NAME=gfx bash gfx/finals.sh 2.22a              # only these pictures anew: the pieces of a finished clip stay in out/gfx/parts/done_clips_<id> until it is approved, then delete them
 
 1920x1080, 24 a second, no sound, as long as `edit/cut.json` says and one second more. They are graded and have their grain: **do not print them
 again.** The grain is the film's (`edit/grain.py`, independent from frame to frame, strongest in the middle tones). The film's glow (`edit/halo.py`) is
@@ -79,8 +80,10 @@ which writes each camera's picture, its depth, and a second picture without the 
 
 ## Chapter names
 
-`chapter.py` paints "A Student" and "The Same Night" on the walls of the two rooms: it takes the name out of every kept light of the room's file, and
-the rooms' own tools make the clip. Needs `out/stages/student_room/final_wall_tv.layers.npz` and `out/stages/her_kitchen/final_wide.planes.npz`.
+`chapter.py layer 2.00a` makes "A Student" as a clear layer, `out/gfx/layers/2.00a.mov`, for the edit to lay over the room's own clip (its camera must
+stand still). Black, a good quarter of the wall comes through, so the television's light changes it too; needs `final_wall_tv_depth.png` and `.camera.json`.
+`chapter.py final 3.00a` paints "The Same Night" on her kitchen's wall: it takes the name out of every kept light of `out/stages/her_kitchen/
+final_wide.planes.npz`, and the room's own tool makes the clip. Chapter one has no name on the screen; "Twelve Pages" is 4.00a.
 
 ## Where three ideas come from
 

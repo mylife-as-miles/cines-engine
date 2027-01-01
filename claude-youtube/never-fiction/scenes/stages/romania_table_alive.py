@@ -187,8 +187,8 @@ def snow(cam, item, layers, t, out, bright=1.0):
     (xa, xb), (ya, yb), (za, zb) = item["box"]
     u = rng.random((n, 8))
     y = ya + (yb - ya) * u[:, 1] ** 1.25
-    v = (0.44 + 0.36 * u[:, 3]) * item.get("speed", 1.0)
-    lean = item.get("lean", 0.16) * (1 + 0.5 * (u[:, 7] - 0.5))       # how far the wind carries each of them
+    v = (0.44 + 0.36 * u[:, 3]) * item.get("speed", 0.70)
+    lean = item.get("lean", 0.30) * (1 + 0.5 * (u[:, 7] - 0.5))       # how far the wind carries each of them
     P = np.stack([xa + (xb - xa) * np.mod(u[:, 0] + lean * v * t / (xb - xa), 1.0), y, za + np.mod((zb - za) * u[:, 2] - v * t, zb - za)], 1)
     ph = 6.28 * u[:, 4]
     w = 1.3 + 1.6 * u[:, 5]
@@ -199,7 +199,9 @@ def snow(cam, item, layers, t, out, bright=1.0):
     D = (0.0032 + 0.0058 * u[:, 6] ** 2.2) * item.get("size", 1.0) * cam["f"] / np.maximum(z, 0.1)
     c = coc(cam, z)
     wide = np.sqrt(D ** 2 + c ** 2 + 0.7 ** 2)
-    sx, sy = vx * SHUTTER * cam["f"] / np.maximum(z, 0.1), v * SHUTTER * cam["f"] / np.maximum(z, 0.1)
+    shut = SHUTTER * item.get("streak", 0.45)                      # with the full shutter each flake was a little rod
+    wide = wide * 1.35                                             # and with a hard edge a pill: its light runs out softly
+    sx, sy = vx * shut * cam["f"] / np.maximum(z, 0.1), v * shut * cam["f"] / np.maximum(z, 0.1)
     L = np.hypot(sx, sy)
     A = np.minimum(1.0, 0.785 * D ** 2 / (0.785 * wide ** 2 + wide * L))
     near = (1.0 / (1.0 + ((y - item["glass"]) / 0.75) ** 2))[:, None]
@@ -220,7 +222,8 @@ def snow(cam, item, layers, t, out, bright=1.0):
         gy = np.arange(c0, d, dtype=np.float32)[:, None] + 0.5 - yy[i]
         s = np.clip((gx * -sx[i] + gy * sy[i]) / (L[i] ** 2 + 1e-6), -0.5, 0.5)
         r = np.hypot(gx + s * sx[i], gy - s * sy[i])
-        add[c0:d, a:b] += (np.clip(wide[i] / 2 + 0.5 - r, 0, 1) * A[i])[..., None] * col[i]
+        e = np.clip((wide[i] / 2 + 0.5 - r) / (0.55 * wide[i] / 2 + 0.5), 0, 1)
+        add[c0:d, a:b] += (e * e * (3 - 2 * e) * A[i] * 1.55)[..., None] * col[i]
     out += add * m[..., 2:3] * bright
 
 

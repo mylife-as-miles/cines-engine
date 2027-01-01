@@ -219,7 +219,7 @@
       "clavicle_l": [-0.77, 8.99, -20.0],
       "upperarm_l": [31.02, 7.52, -31.25],
       "lowerarm_l": [0.0, 0.0, 34.88],
-      "hand_l": [31.99, 22.05, -30.2],
+      "hand_l": [38.19, 22.05, -4.93],
       "clavicle_r": [1.37, 2.52, -5.6],
       "upperarm_r": [25.66, 19.86, -2.63],
       "lowerarm_r": [0.0, 0.0, -52.15],
@@ -230,22 +230,25 @@
      },
      "digits": {
       "left": {
-       "indexMcp": 5.0,
-       "indexPip": 11.2,
-       "indexDip": 5.2,
-       "middleMcp": 6.6,
-       "middlePip": 12.7,
-       "middleDip": 5.8,
-       "ringMcp": 7.6,
-       "ringPip": 13.5,
-       "ringDip": 6.2,
-       "pinkyMcp": 8.3,
-       "pinkyPip": 14.2,
-       "pinkyDip": 6.5,
+       "indexMcp": -47.5,
+       "indexPip": -1.3,
+       "indexDip": 2.0,
+       "middleMcp": -43.6,
+       "middlePip": -11.3,
+       "middleDip": 2.0,
+       "ringMcp": -43.2,
+       "ringPip": -14.9,
+       "ringDip": 2.0,
+       "pinkyMcp": -50.1,
+       "pinkyPip": -2.0,
+       "pinkyDip": 2.0,
        "thumbMcp": 2,
        "thumbIp": 6,
        "opposition": 0,
-       "fingerSpread": 8
+       "fingerSpread": 16,
+       "thumbSpread": -34.1,
+       "thumbBase": 19.6,
+       "thumbRoll": 4.5
       },
       "right": {
        "indexMcp": 34.2,
@@ -552,9 +555,10 @@
    "blender": {
     "hair": {
      "longer": 0.15,
-     "tone": [0.015, 0.0102, 0.0076],
+     "tone": [0.0042, 0.004, 0.0045],
      "lift": 0.013,
-     "below": 0.365
+     "below": 0.365,
+     "tips": 0.12
     },
     "coat": {
      "tone": "#B18154"
@@ -1968,14 +1972,25 @@
     }
    },
    "blender": {
+    "hair": {
+     "bob": {
+      "back": -0.06,
+      "side": -0.074,
+      "bend": 0.012
+     }
+    },
     "trousers": {
      "tone": "#33343a"
     },
     "top": {
-     "tone": "#c9c4ba"
+     "tone": "#b3aea3"
     },
     "cardigan": {
-     "tone": "#a5744f"
+     "tone": "#7f8793",
+     "melange": 0.16
+    },
+    "socks": {
+     "tone": "#35363a"
     }
    }
   },

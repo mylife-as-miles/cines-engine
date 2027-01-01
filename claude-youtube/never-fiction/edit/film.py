@@ -129,7 +129,18 @@ def recipe(s, spec, size, hold):
     st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
     grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
     if drawn(s): files.append("edit/halo.py")
+    if name_of(s): files.append(name_of(s))
     return dict(v=VERSION, encoder=encoder(size), size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
+
+
+def breathe(a, how, n, seed):
+    """Light that is never quite still, in a picture where nothing else lives: {"from": luma from which it is the lamp itself, "by": share that it gives up at most,
+    "far": pixels at 1080p until its glow is down to a third, "seconds": [two lengths of breath]} -> frame i. It only ever goes down from the picture, so nothing burns out."""
+    k = a.shape[0] / 1080; y = a.astype(np.float32); luma = y @ np.array([.2126, .7152, .0722], np.float32)
+    lamp = cv2.morphologyEx((luma >= how["from"]).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); share = np.exp(-cv2.distanceTransform(1 - lamp, cv2.DIST_L2, 5) / (how["far"] * k))[..., None]
+    p = np.random.default_rng(seed).uniform(0, 2 * np.pi, 2); t = np.arange(n) / FPS; g = .5 + .5 * (.72 * np.sin(2 * np.pi * t / how["seconds"][0] + p[0]) + .28 * np.sin(2 * np.pi * t / how["seconds"][1] + p[1]))
+    lost = y * share * how["by"]
+    return lambda i: np.clip(y - lost * g[i] + np.random.default_rng([seed, i]).random(luma.shape, np.float32)[..., None], 0, 255).astype(np.uint8)
 
 
 def still(s, spec, size, hold):
@@ -152,6 +163,7 @@ def still(s, spec, size, hold):
     lit = H.halo if drawn(s) else lambda x: x                         # after the camera, before the print and its grain
     first = lit(cam.frame(u[0]))
     if vf is None: vf = moving(print_of(s["place"]), seed, G.level(first))
+    if hold.get("breathe") and not goes: live = breathe(cam.frame(u[0]), hold["breathe"], n, seed); return (lambda i: lit(live(i))), vf, note
     return (lambda i: lit(cam.frame(u[i])) if goes and i else first), vf, note       # a still is a still
 
 
@@ -197,12 +209,19 @@ def look(cut, take, size, out):
     check.sheet(rows, out); print(out, [cut["shots"][k]["id"] for k in take])
 
 
+def name_of(s):
+    """A clear layer that the graphics lay ready for one shot, a chapter's name: out/gfx/layers/<shot>.mov, from the shot's first picture, 1:1."""
+    f = f"out/gfx/layers/{s['id']}.mov"
+    return f if os.path.exists(P(f)) else None
+
+
 def captions(s):
-    """The words and the wave of a real voice, as the graphics make them (gfx/voice_card.py): one clear layer for each row that is heard here."""
-    if not s.get("captions"): return []
+    """What lies over the print: a chapter's name; the words and the wave of a real voice, as the graphics make them (gfx/voice_card.py), one clear layer for each row that is heard here."""
+    name = [P(f) for f in [name_of(s)] if f]
+    if not s.get("captions"): return name
     sys.path.insert(0, P("gfx"))
     import voice_card
-    return [str(voice_card.layer(v["row"], v["at"], s["frames"], os.path.join(OUT, "words", f"{s['id']}_{v['row']}.mov"), shot=s["id"])) for v in s["voice"] if v["row"] in s["captions"]]
+    return name + [str(voice_card.layer(v["row"], v["at"], s["frames"], os.path.join(OUT, "words", f"{s['id']}_{v['row']}.mov"), shot=s["id"])) for v in s["voice"] if v["row"] in s["captions"]]
 
 
 def layers(vf, n, size):

@@ -1,11 +1,14 @@
 """The chapters' names in the two rooms where a chapter begins, painted on the wall of the room itself: 2.00 "A Student" on the wall that the
-television lights, 3.00 "The Same Night" in her kitchen under the lamp. ("Maria" stands beside her photograph, photo/photo.py; "Twelve Pages"
-on the last sheet, table/record.py.)
+television lights, 3.00 "The Same Night" in her kitchen under the lamp. (Chapter one has no name on the screen; "Twelve Pages" stands on the last
+sheet, table/record.py.)
 
-    <gfx python> gfx/chapter.py final 2.00a [3.00a]                 # out/clips/<id>.mp4, as long as the cut says and one second more
-    <gfx python> gfx/chapter.py still 2.00a SECOND out.png
+    <gfx python> gfx/chapter.py final 3.00a                         # out/clips/3.00a.mp4, as long as the cut says and one second more
+    <gfx python> gfx/chapter.py still 3.00a SECOND out.png
+    <gfx python> gfx/chapter.py layer 2.00a                         # out/gfx/layers/2.00a.mov: only the name, clear round it, to be laid over the room's own clip
 
-Both rooms keep the light of every lamp apart. The name is taken out of each of these lights, as dark paint on a wall takes it: so it is as bright,
+2.00: the room's clip is the places' own and its camera stands still, so the name is a clear layer. It is black and lets a good quarter of the wall
+through: whatever the television does to the wall it does to the name. It comes with the first change of the light and goes with the last.
+3.00: the room keeps the light of every lamp apart. The name is taken out of each of these lights, as dark paint on a wall takes it: so it is as bright,
 as blue or as gold as the wall is at that moment, what stands before the wall covers it, and the camera sees it from the side. Then the rooms' own
 tools make the clip (scenes/stages/hospital_bay_relight.py, romania_table_move.py), so it joins its neighbours in the cut: the same programme on
 the television, the same print, the same grain. Nothing of theirs is changed: a painted copy of their file goes to CACHE.
@@ -13,6 +16,7 @@ the television, the same print, the same grain. Nothing of theirs is changed: a 
 import json
 import math
 import os
+import subprocess
 import sys
 from pathlib import Path
 import cv2
@@ -26,7 +30,7 @@ from prints import font  # noqa: E402
 CACHE = Path("/tmp/claude-0/s/649034347245/scratchpad/gfx/chapter")
 PAINT = np.array((.085, .080, .078), np.float32)                     # how much light the paint gives back, as a part of what the wall gives back
 # at: where the name's foot begins (picture, 0..1); flat: a piece of bare wall there (x0, y0, x1, y1), from which the wall's plane is taken; cap: metres
-NAMES = {"2.00a": dict(text="A Student", at=(.345, .222), flat=(.31, .06, .66, .28), cap=.145), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
+NAMES = {"2.00a": dict(text="A Student", at=(.612, .176), flat=(.31, .06, .66, .28), cap=.137, lets=.30, comes=(.708, .85), goes=(5.125, .95)), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
 
 
 def painted(name, z, f, up, over=1.0):
@@ -48,16 +52,16 @@ def painted(name, z, f, up, over=1.0):
 def paint(a, m): return (a.astype(np.float32) * (1 - m[..., None] * (1 - PAINT))).astype(a.dtype)
 
 
-def student(shot, still=None, out=None):
-    import hospital_bay_relight as R
-    npz, sec, o = R.ready(shot, {}); base = npz.replace(".layers.npz", ""); cam = json.loads(Path(base + ".camera.json").read_text()); L = dict(np.load(npz)); h, w = next(iter(L.values())).shape[:2]
-    z = cv2.resize(cv2.imread(base + "_depth.png", cv2.IMREAD_UNCHANGED).astype(np.float32) / 1000, (w, h), interpolation=cv2.INTER_NEAREST); f = np.array(cam["looks"], float) if "looks" in cam else np.array((0, 1.0, 0)); r = np.cross(f, (0, 0, 1.0)); r /= np.linalg.norm(r); up = (0.0, float(np.cross(r, f)[2]), float(f[2]))
-    m = painted(NAMES[shot], z, float(cam.get("lens", 35)) / 36 * w, up); CACHE.mkdir(parents=True, exist_ok=True); mine = CACHE / Path(npz).name; np.savez(mine, **{k: paint(v, m) for k, v in L.items()})
-    for q in (".camera.json", "_depth.png"):
-        t = CACHE / (Path(base).name + q); t.unlink(missing_ok=True); t.symlink_to(base + q)
-    o.pop("--move", None)
-    if still is None: tmp = CACHE / f"{shot}.mp4"; R.clip(str(mine), str(tmp), o); os.replace(tmp, out); return
-    t = np.array([still]); g = R.programme(o["--program"], t, int(o.get("--seed", 1)), o)[0]; p = R.Plate(str(mine), float(cam.get("exposure", -2.0))); d = p.print(R.Mix(p, {k: v for k, v in cam.get("gains", {}).items() if k not in g})(g)); R.write(np.clip(cv2.resize(d, (1920, 1080), interpolation=cv2.INTER_LANCZOS4), 0, 1), str(out), R.grade_chain())
+def cloak(shot, out=None, over=None):
+    """The name as a clear layer. over: {second: picture} -> what it looks like there."""
+    q = NAMES[shot]; base = ROOT / "out/stages/student_room/final_wall_tv"; cam = json.loads(Path(f"{base}.camera.json").read_text()); w, h = 1920, 1080; z = cv2.resize(cv2.imread(f"{base}_depth.png", cv2.IMREAD_UNCHANGED).astype(np.float32) / 1000, (w, h), interpolation=cv2.INTER_NEAREST)
+    f = np.array(cam["looks"], float) if "looks" in cam else np.array((0, 1.0, 0)); r = np.cross(f, (0, 0, 1.0)); r /= np.linalg.norm(r); m = painted(q, z, float(cam.get("lens", 35)) / 36 * w, (0.0, float(np.cross(r, f)[2]), float(f[2]))) * (1 - q["lets"])
+    soft = lambda x: (lambda k: k * k * (3 - 2 * k))(min(max(x, 0), 1)); how = lambda t: soft((t - q["comes"][0]) / q["comes"][1]) * (1 - soft((t - q["goes"][0]) / q["goes"][1]))
+    if over is not None: return {t: np.clip(p * (1 - m[..., None] * how(t)) + .5, 0, 255).astype(np.uint8) for t, p in over.items()}
+    n = next(v["frames"] for v in json.loads((ROOT / "edit/cut.json").read_text())["shots"] if v["id"] == shot) + 24; out = Path(out); out.parent.mkdir(parents=True, exist_ok=True); tmp = out.with_suffix(".part.mov")
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-r", "24", "-i", "-", "-c:v", "qtrle", "-pix_fmt", "argb", str(tmp)], stdin=subprocess.PIPE); a = np.zeros((h, w, 4), np.uint8); d = np.random.default_rng(3)
+    for i in range(n): a[..., 3] = np.floor(m * how(i / 24) * 255 + d.random((h, w), np.float32) * (m > 0)).astype(np.uint8); p.stdin.write(a.tobytes())      # the edges are spread over the 8 bits by chance, so the slow coming has no steps
+    p.stdin.close(); assert p.wait() == 0; os.replace(tmp, out); print("wrote", out, n, "pictures")
 
 
 def kitchen(shot, still=None, out=None):
@@ -73,7 +77,7 @@ def kitchen(shot, still=None, out=None):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; make = lambda i: student if i == "2.00a" else kitchen
-    if a[0] == "still": make(a[1])(a[1], float(a[2]), a[3])
-    else:
-        for i in a[1:]: make(i)(i, None, str(ROOT / f"out/clips/{i}.mp4"))
+    a = sys.argv[1:]
+    if a[0] == "still": kitchen(a[1], float(a[2]), a[3])
+    elif a[0] == "layer": [cloak(i, ROOT / f"out/gfx/layers/{i}.mov") for i in a[1:]]
+    else: [kitchen(i, None, str(ROOT / f"out/clips/{i}.mp4")) for i in a[1:]]

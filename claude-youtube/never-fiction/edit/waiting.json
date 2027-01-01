@@ -21,6 +21,14 @@
  "1.07a": "clip",
  "1.08a": "clip",
  "1.08b": "clip",
+ "2.00a": "clip",
+ "2.10a": "clip",
+ "2.28a": "clip",
+ "2.02b": "clip 2027-01-01 10:50",
+ "2.23a": "clip 2027-01-01 10:50",
+ "3.02a": "clip 2027-01-01 10:50",
+ "3.16ba": "clip 2027-01-01 10:50",
+ "3.11b": "clip 2027-01-01 10:50",
  "chapter one": [
   {"shot": "1.01a", "needs": 119, "state": "to be filmed again", "whose": "graphics", "note": "on the dark green wall of 0.03a, closer, without the name on the wall"},
   {"shot": "1.02a", "needs": 115, "state": "to be filmed again", "whose": "home", "note": "the clip of 07:58 has the old cap and beating grain; crumbs; one move with 1.02b and 1.03a"},
@@ -35,5 +43,22 @@
   {"shot": "1.07a", "needs": 98, "state": "missing", "whose": "home, and the partner from the people's helper", "note": "the partner's new hands are in the queue, then the picture"},
   {"shot": "1.08a", "needs": 61, "state": "missing", "whose": "street", "note": "being prepared"},
   {"shot": "1.08b", "needs": 75, "state": "missing", "whose": "street", "note": "being prepared; headlights stop at 0.676 and go out at 0.845 of the shot, as in the sound"}
+ ],
+ "picture there, clip missing": [
+  {"shot": "2.00a", "needs": 156, "whose": "places", "picture": "final_wall_tv 08:49", "state": "approved, being filmed", "note": "the wall at the upper right stays calm for the chapter's name"},
+  {"shot": "2.10a", "needs": 95, "whose": "places", "picture": "final_wall_tv 08:49, the same picture as 2.00a", "state": "approved, being filmed"},
+  {"shot": "2.02b", "needs": 85, "whose": "places", "picture": "final_shelf_tv 10:11", "state": "picture to be drawn again", "note": "headphones, books"},
+  {"shot": "2.23a", "needs": 71, "whose": "home", "picture": "final_phone_night 06:47", "state": "picture to be drawn again", "note": "two dark spots on the fridge, old cloth; then three different moves, each begins where the last stopped and is closer"},
+  {"shot": "3.02a", "needs": 80, "whose": "home", "picture": "final_phone_night 06:47, the same picture", "state": "picture to be drawn again", "note": "two dark spots on the fridge, old cloth; then three different moves, each begins where the last stopped and is closer"},
+  {"shot": "3.16ba", "needs": 151, "whose": "home", "picture": "final_phone_night 06:47, the same picture", "state": "picture to be drawn again", "note": "two dark spots on the fridge, old cloth; then three different moves, each begins where the last stopped and is closer"},
+  {"shot": "2.14a", "needs": 82, "whose": "edit", "picture": "final_door_line_evening 06:50", "state": "approved; the film makes it from the still, with living grain and a breathing line of light (moves.json)"},
+  {"shot": "2.28a", "needs": 59, "whose": "street", "picture": "final_landing_police 08:56", "state": "approved, being filmed"},
+  {"shot": "3.11b", "needs": 75, "whose": "street", "picture": "final_mat_night 06:55; the key falls", "state": "picture to be drawn again", "note": "the light under the front door looks like a neon tube; then the key falls"}
+ ],
+ "same camera, another light missing": [
+  {"shot": "4.19b", "needs": 109, "whose": "home", "picture": "final_window of 10:38, evening instead of blue hour"},
+  {"shot": "3.08b", "needs": 68, "whose": "home", "picture": "final_place of 10:09, night instead of dusk"},
+  {"shot": "3.14a", "needs": 108, "whose": "street", "picture": "final_glass_gold of 07:25, blue instead of mist"},
+  {"shot": "4.08c", "needs": 127, "whose": "places", "picture": "final_wall of 08:49, day instead of television"}
  ]
 }

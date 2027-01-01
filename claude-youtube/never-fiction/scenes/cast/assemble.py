@@ -232,8 +232,9 @@ if __name__ == "__main__":
         palms.soften(body, a.cid, keep)
     import whole
     bpy.context.view_layer.update()
-    whole.stop_if_not(holder)
+    whole.stop_if_not(holder, strict=True)
     print("PARTS", sorted(parts), "+", [o.name for o in objs])
     path = os.path.join(OUT, f"{a.cid}-{a.name or a.pose}.blend")
+    bpy.context.preferences.filepaths.save_version = 0              # no .blend1 beside it
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)
     print("SAVED", path)

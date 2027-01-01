@@ -101,7 +101,8 @@ class OwnerPicksUp:
     def light(s, t): return dict(lamp=lamp((-.170, -.115, .420), (.014, .010, 0), 60, 20.0, t), room=(.078, .083, .092), wall=(.016, .016, .018), ground=(.030, .017, .010), screen=s.m.light(s.root(t) @ DOWN, t))
 
 class OwnerReads:
-    """3.17 The owner's phone in the owner's hand, the right way up for the one who reads it. It lights, and the whole message is there at once."""
+    """3.17 The owner's phone in the owner's hand, the right way up for the one who reads it. It is dark; before "he's thanking" it lights, and the whole
+    message is there at once."""
     seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 1; n = 24; level = 104.0; grain = .5
 
     def __init__(s, e):
@@ -112,7 +113,7 @@ class OwnerReads:
     def moving(s, t): M = s.root(t); return R.phone(s.engine, M @ DOWN, {**s.m.mat(), **s.m.live(t)}) + s.h.items(**H.placed(s.c, M))
     def camera(s, t):
         u = np.clip((t + .3) / (s.seconds + 1.3), 0, 1); u = u * u * (3 - 2 * u) * .6 + .4 * u; P = (s.root(0) @ np.array([.0035, -.026 - .008 * u, 0, 1]))[:3] / MM; eye, at = orbit(P, .400 * (.300 / .400) ** u, 41, -1.5 - 3.6 * u); return dict(eye=eye, at=at, mm=66, fstop=5.6 + 5 * u, focus=reach(eye, at, P))
-    def light(s, t): M = s.root(t); return dict(lamp=lamp((-.150, -.050, .460), (.010, -.010, .060), 46, 11.0, t), room=(.046, .050, .056), wall=(.014, .015, .017), ground=(.030, .017, .010), screen=s.m.light(M @ DOWN, t))
+    def light(s, t): M = s.root(t); return dict(lamp=lamp((-.085, -.170, .440), (.010, -.010, .060), 46, 11.0, t), room=(.075, .080, .090), wall=(.014, .015, .017), ground=(.030, .017, .010), screen=s.m.light(M @ DOWN, t))
 
 # ---------------------------------------------------------------- a pin for somebody who is not named
 class NoTime:
@@ -194,6 +195,7 @@ class Folder:
         return dict(ink=s.tx)
 
     def quick(s, t): return t < s.cue["words"][-1] + .4 or t > s.cue["close"] - .05
+    def swift(s, t): return 0 < t - s.cue["close"] < .6
 
     def moving(s, t):
         q = float(np.clip((t - s.cue["close"]) / .56, 0, 1)); p = 1 - (q * q * (1.9 - .9 * q)); (a, b) = K.turning(p, *s.SIZE, lag=.10, skew=.04, thick=.5); e = s.engine; e.put("cover_f", *a); e.put("cover_b", *b); M = s.M @ T3(0, 0, (.35 + 2.7 * (1 - p)) * MM); return [dict(mesh=n, M=M, mat=s.CARD) for n in ("cover_f", "cover_b")]

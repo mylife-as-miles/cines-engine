@@ -95,6 +95,11 @@ new production; add to it after one.
 | Three sharp little teeth in a trouser hem went to the author because they were taken for folds | For every figure look enlarged at the head, both hands, the hem, and both trouser ends from inside and outside, before it is sent |
 | Headphones lying on a shelf, seen edge-on in the dark, looked like a knife or a pistol | Look at every dark shape at phone size and ask what a stranger would take it for; in a crime film nothing may look like a weapon unless it is meant and told |
 | Paving slabs and bricks with soft shading looked puffed up like cushions | Hard building materials are flat with sharp joints; their life comes from uneven heights, chipped edges, damp and dirt, not from rounding every piece |
+| A door key with a white rectangular tag, filmed from mat height, looked like a small knife with a white handle | Look down on small things so that their own shape shows (the key's round bow, its teeth); then look at the picture 480 pixels wide and name what you see without the story |
+| Two fridge magnets out of focus became a dark red and a brown spot on a light surface | In a crime film no small dark red or brown thing lies on a light ground in any place, and that is checked out of focus too; give such things light, clear colours |
+| A message appeared on a phone while the narrator was still asking the question it answers | Words on a screen appear when they are read, at the earliest in the pause before; the word times of the recorded line are measured before the shot is filmed, not after |
+| A strip of light under a door was even and pure white and looked like a neon tube | A gap of light is uneven: brighter in one place, broken by the brush or the floor, and it lights the first centimetres in front of it |
+| Falling snow was drawn into the still picture, so some flakes would have hung in the air while others fell | Whatever moves in the shot must not be in the still layer behind it; compare the first and the last picture enlarged |
 
 ## Protecting people
 

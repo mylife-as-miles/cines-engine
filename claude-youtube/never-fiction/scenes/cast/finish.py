@@ -1482,44 +1482,92 @@ def strip(G, name, key, kind, piece, path, width, lift, thick, flip=False, step=
     return sheet(name, key, kind, x2, t, X, thick, trim=trim, stitched=stitched, offset=(0.5, 0))
 
 
+def round_band(G, key, width, lift=0.0014, thick=0.0034, rows=9, step=0.005):
+    """One band in one piece round the whole opening of a cardigan: down one front, along the hem, up the other and round the neck.
+    Worked on the cloth as it hangs, so that it has one width and no joint at the shoulders."""
+    from scipy.ndimage import gaussian_filter1d
+    loop = max(boundary_loops(G.T), key=len)
+    C = G.P[loop]
+    i0 = int(np.argmin(C[:, 2] + 2.0 * (C[:, 1] - C[:, 1].min())))      # it begins and ends low in front
+    C = np.roll(C, -i0, 0)
+    L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.vstack([C, C[:1]]), axis=0), axis=1))]
+    n = int(L[-1] / step)
+    s = np.linspace(0, L[-1], n, endpoint=False)
+    C = np.stack([np.interp(s, L, np.r_[C[:, k], C[0, k]]) for k in range(3)], 1)
+    C = gaussian_filter1d(C, 0.010 / step, axis=0, mode="wrap")
+    S = Solid(G.P, G.T)
+    soft = lambda V, sg: unit(gaussian_filter1d(V, sg / step, axis=0, mode="wrap"))      # noqa: E731
+    nearest = lambda X: S.closest(X, 0.08)[:2]                       # noqa: E731
+    t = unit(np.roll(C, -1, 0) - np.roll(C, 1, 0))
+    _, N = nearest(C)
+    d = soft(np.cross(N, t), 0.008)
+    a, b = (np.linalg.norm(nearest(C + sg * d * 0.012)[0] - (C + sg * d * 0.012), axis=1).mean() for sg in (1, -1))
+    d = d if a < b else -d
+    X, rows_, normals_ = C - d * 0.0015, [], []
+    dw = (width + 0.0015) / (rows - 1)
+    for k in range(rows):
+        f_, N = nearest(X)
+        N = soft(N, 0.006)
+        X = f_ if k else X
+        rows_.append(X)
+        normals_.append(N)
+        d = soft(d - N * (d * N).sum(1, keepdims=True), 0.010)
+        X = X + d * dw
+    X, N = np.stack(rows_), np.stack(normals_)
+    for _ in range(3):                                              # even across and along, the edge itself kept
+        X[1:-1] = 0.5 * X[1:-1] + 0.25 * (X[:-2] + X[2:])
+        X[1:] = gaussian_filter1d(X[1:], 0.006 / step, axis=1, mode="wrap")
+    X = X + N * lift
+    X = np.concatenate([X, X[:, :1]], 1)                            # closed, with the pattern running on to its end
+    N = np.concatenate([N, N[:, :1]], 1)
+    x2 = np.stack([np.repeat(np.arange(rows) * dw, n + 1), np.tile(np.arange(n + 1) * step, rows)], 1)
+    X = X.reshape(-1, 3)
+    tri = facing(X, grid_tris(rows, n + 1), N.reshape(-1, 3))
+    return sheet("band_round", key, "knit", x2, tri, X, thick, trim=1.0, stitched=False, offset=(0.5, 0))
+
+
 def finish_cardigan(G, key="cardigan", width=0.032, buttons=5):
-    """One ribbed band all the way round: hem, rounded corner, front edge and neck, meeting at the seams; buttons on
-    the wearer's left."""
-    i = G.info
-    cut = {k: np.array(v) for k, v in i["cut"].items()}
-
-    def chain(*L):
-        out = list(L[0])
-        if min(np.linalg.norm(L[0][0] - q) for q in L[1][[0, -1]]) < min(np.linalg.norm(L[0][-1] - q) for q in L[1][[0, -1]]):
-            out = out[::-1]
-        for q in L[1:]:
-            q = q[::-1] if np.linalg.norm(q[-1] - out[-1]) < np.linalg.norm(q[0] - out[-1]) else q
-            out += list(q[1:])
-        return np.array(out)
-
-    def away(line_, end):
-        """Along a seam, leaving the corner `end`."""
-        q = line_ if np.linalg.norm(line_[0] - end) < np.linalg.norm(line_[-1] - end) else line_[::-1]
-        return walk(q, width) - q[0]
+    """One ribbed band all the way round: hem, rounded corner, front edge and neck; buttons on the wearer's left."""
+    cut = {k: np.array(v) for k, v in G.info["cut"].items()}
     out, btn = [], []
-    band = lambda name, piece, path, e: out.append(strip(G, name, key, "knit", piece, path, width, 0.0014, 0.0034, trim=1.0, stitched=False, rows=7,  # noqa: E731
-                                                         ends=(away(cut[f"{piece}:{e[0]}"], path[0]), away(cut[f"{piece}:{e[1]}"], path[-1]))))
-    for sd in "lr":
-        p = f"front_{sd}"
-        band(f"band_{sd}", p, chain(cut[f"{p}:hem"], cut[f"{p}:edge"], cut[f"{p}:neck"]), ("side", "shoulder"))
-        if sd == "l":
-            e = cut[f"{p}:edge"]
-            e = e if e[0][1] < e[-1][1] else e[::-1]
-            y = np.linspace(e[0][1] + 0.085, e[-1][1] - 0.005, buttons)
-            x = np.interp(y, e[:, 1], e[:, 0]) - width / 2
-            P, N, U, _ = G.at(p, np.stack([x, y], 1), 0.0030)
-            for k in range(buttons):
-                btn += button(P[k], N[k], U[k], 0.0088, 0.003)
-    nk, hm = cut["back:neck"], cut["back:hem"]
-    side_ = lambda q: "l" if q[0] > 0 else "r"                    # noqa: E731
-    band("band_neck", "back", nk, [f"shoulder_{side_(q)}" for q in (nk[0], nk[-1])])
-    band("band_hem", "back", hm, [f"side_{side_(q)}" for q in (hm[0], hm[-1])])
+    e = cut["front_l:edge"]
+    e = e if e[0][1] < e[-1][1] else e[::-1]
+    y = np.linspace(e[0][1] + 0.085, e[-1][1] - 0.005, buttons)
+    x = np.interp(y, e[:, 1], e[:, 0]) - width / 2
+    P, N, U, _ = G.at("front_l", np.stack([x, y], 1), 0.0030)
+    for k in range(buttons):
+        btn += button(P[k], N[k], U[k], 0.0088, 0.003)
+    out.append(round_band(G, key, width))
     return out, btn
+
+
+def sock(skin, skin_t, joints, sd, shoes, high=0.24, off=0.0016, thick=0.0012):
+    """A plain sock: the ankle and the lower shin once more, smoothed, a little off the skin, and inside the shoe."""
+    at = np.round(skin / 1e-5).astype(np.int64)                     # points that lie on one another are one
+    _, first, of = np.unique(at, axis=0, return_index=True, return_inverse=True)
+    P, T = skin[first], of.ravel()[skin_t]
+    T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 2] != T[:, 0])]
+    F, C, O = (np.array(joints[k]) for k in (f"foot_{sd}", f"calf_{sd}", f"foot_{'r' if sd == 'l' else 'l'}"))
+    axis = F + (C - F) * np.clip((P[:, 2] - F[2]) / (C[2] - F[2]), 0, 1)[:, None]
+    mine = (np.linalg.norm((P - axis)[:, :2], axis=1) < 0.085) & (P[:, 2] > 0.045) & (P[:, 2] < high) & (np.linalg.norm(P - F, axis=1) < np.linalg.norm(P - O, axis=1))
+    T = T[mine[T].all(1)]
+    used = np.unique(T)
+    idx = np.zeros(len(P), int)
+    idx[used] = np.arange(len(used))
+    P, T = P[used], idx[T]
+    P = P + D.vertex_normals(P, T) * off
+    for _ in range(6):
+        P = Draped.iron(P, T, 0.45)
+    for o in shoes:                                                # not through the wall of the shoe
+        _, m, h, ok = o.closest(P, 0.05)
+        P = P - m * np.where(ok & (np.abs(m[:, 2]) < 0.6) & (h > -0.0035) & (h < 0.008), h + 0.0035, 0)[:, None]
+    a = np.arctan2(P[:, 1] - F[1], P[:, 0] - F[0])
+    x2 = np.stack([a * 0.036, P[:, 2]], 1)
+    f = x2[T]
+    f[..., 0] = np.where(np.ptp(f[..., 0], 1)[:, None] > 0.1, np.where(f[..., 0] < 0, f[..., 0] + 2 * np.pi * 0.036, f[..., 0]), f[..., 0])
+    K = np.concatenate([f, np.full((len(T), 3, 2), FAR), np.zeros((len(T), 3, 1))], 2)
+    V, F_, K = shell(P, T, K, thick)
+    return part(f"sock_{sd}", "socks", "jersey", V, F_, K), mine[of.ravel()] & (skin[:, 2] < high - 0.015)
 
 
 def finish_shirt(G, key="shirt", womens=False, pockets=False):
@@ -1767,7 +1815,8 @@ def shoe_ring(shoes, foot, low, most=0.150, ahead=0.062):
     shoe stands in front, where the cloth comes to lie. Returns (middle, reach(angle), height(xy)), or None for bare feet."""
     from scipy.interpolate import LinearNDInterpolator
     from scipy.spatial import ConvexHull
-    S = np.vstack([o.P for o in shoes]) if shoes else np.zeros((0, 3))
+    shoes = sorted(shoes, key=lambda o: np.linalg.norm(o.P[:, :2].mean(0) - foot[:2]))[:1]      # this foot's own: with the feet close
+    S = np.vstack([o.P for o in shoes]) if shoes else np.zeros((0, 3))                       # together the other toe would turn the front round
     S = S[np.linalg.norm(S[:, :2] - foot[:2], axis=1) < 0.30]
     S = S[(S[:, 2] < most + 0.03)]
     mine = np.linalg.norm(S[:, :2] - foot[:2], axis=1) < 0.085
@@ -1935,6 +1984,21 @@ def lies_under(P, body, solids, margin=0.03, reach=0.12, past=0.035):
     return under | out
 
 
+def came_through(skin, N, apart, parts, solids, deep=0.012, rim=0.004):
+    """Points of the skin that a camera meets before the cloth they should be under: cloth lies just beneath them, and nothing over
+    them. apart: points not asked about (hidden ones, hands)."""
+    off = np.cumsum([0] + [len(p["P"]) for p in parts])
+    all_ = Solid(np.vstack([p["P"] for p in parts]).astype(float), np.vstack([p["T"] + o for p, o in zip(parts, off)]))
+    t, _ = all_.ray(skin - N * 0.0002, -N, deep)
+    out = ~apart & (t >= 0)
+    q = np.flatnonzero(out)
+    if len(q):
+        u, _ = all_.ray(skin[q] + N[q] * 0.0004, N[q], 0.50)
+        edge = np.vstack([s.P[np.unique(np.concatenate([np.r_[L] for L in boundary_loops(s.T)] or [np.arange(0)]).astype(int))] for s in solids.values()])
+        out[q] = (u < 0) & (cKDTree(edge).query(skin[q])[0] > rim)
+    return out
+
+
 def finish_top(G, key="shirt", kind="shirt", width=0.014):
     """A top without an opening or a collar: a narrow band round its neck, meeting at the shoulder seams."""
     cut = {k: np.array(v) for k, v in G.info["cut"].items()}
@@ -1962,9 +2026,11 @@ def soft_heads(G, radius=0.030, rounds=50):
     fair(G, np.vstack(P), radius, rounds)
 
 
-def spec_of(cid, pose):
+def spec_of(cid, pose=None):
+    """What cast_spec.json says about a pose, or, without one, about the person's look in Blender."""
     import os
-    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cast_spec.json")))["characters"][cid]["poses"].get(pose, {})
+    c = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cast_spec.json")))["characters"][cid]
+    return c["poses"].get(pose, {}) if pose else c.get("blender", {})
 
 
 def outfit(cid, pose, names, name=None, log=print):
@@ -2006,8 +2072,8 @@ def outfit(cid, pose, names, name=None, log=print):
         if "set_in" in how[n]:
             sleeve_head(G[n], **how[n]["set_in"])
         if n == "cardigan":                                     # its band runs on over the shoulder seam without a corner
-            nk = np.array(G[n].info["cut"]["back:neck"])
-            fair(G[n], G[n].at("back", nk[[0, -1]])[0], 0.055, 90)
+            nk = np.vstack([G[n].at(q, np.array(G[n].info["cut"][f"{q}:neck"]))[0] for q in ("back", "front_l", "front_r")])
+            fair(G[n], nk, 0.050, 220, keep=True)
         if G[n].info.get("lapel"):
             L = G[n].info["lapel"]
             top_ = np.array(L["start"]) + np.array(L["up"]) * L["gorge"]
@@ -2061,6 +2127,16 @@ def outfit(cid, pose, names, name=None, log=print):
             press_under(G[n], over_, how[o].get("thick", 0.0025) + how[n].get("under", 0.002), 0.012 if o == "coat" and how[n]["key"] == "trousers" else None)
             if how[n]["key"] == "trousers" and o != "coat":
                 even_press(G[n], was)
+        if k < len(names) - 1 and "neck_fair" in how[n]:             # where nothing lies over it, it stays clear of the skin all the same
+            over_ = np.zeros(len(G[n].P), bool)
+            for o in names[k + 1:]:
+                over_ |= solids[o].ray(G[n].P - G[n].N * 0.004, G[n].N, 0.07)[0] >= 0
+            far_ = cKDTree(G[n].P[~over_]).query(G[n].P)[0] if (~over_).any() else np.full(len(over_), 1.0)
+            w_ = np.clip(1 - far_ / 0.018, 0, 1)[:, None]
+            was = G[n].P
+            G[n].P = was + (lift_off(was, G[n].T, body_, 0.0032, rounds=8, deep=0.006) - was) * w_
+            G[n].N = D.vertex_normals(G[n].P, G[n].T)
+            log(f"  {n}: lifted off the skin round the neck by {1000 * np.linalg.norm(G[n].P - was, axis=1).max():.1f} mm at most")
         solids[n] = Solid(G[n].P, G[n].T)
     for k, n in enumerate(names):
         h, g = how[n], G[n]
@@ -2130,6 +2206,14 @@ def outfit(cid, pose, names, name=None, log=print):
             if g["shoe"] and "trousers" in names and how["trousers"].get("laid") and joints["thigh_l"][2] - joints["calf_l"][2] > 0.30:
                 hide[g["no"]] |= in_the_leg(g["P"], G["trousers"], joints)
             log(f"  {g['name']} ({g['mesh']}): {int(hide[g['no']].sum())} of {len(g['P'])} points hidden under our clothes")
+    in_sock = np.zeros(len(skin), bool)
+    if spec_of(cid).get("socks") and joints["thigh_l"][2] - joints["calf_l"][2] > 0.30:
+        two = []
+        for sd in "lr":
+            p_, m_ = sock(skin, skin_t, joints, sd, sorted(on_feet, key=lambda o: np.linalg.norm(o.P[:, :2].mean(0) - np.array(joints[f"foot_{sd}"])[:2]))[:1])
+            two.append(p_)
+            in_sock |= m_
+        parts.append(merge(two, "trousers_socks"))
     # skin under cloth is hidden, except a margin inside every opening
     N = D.vertex_normals(skin, skin_t)
     hid = np.zeros(len(skin), bool)
@@ -2181,6 +2265,11 @@ def outfit(cid, pose, names, name=None, log=print):
             back_ = np.flatnonzero(hid & (cKDTree(skin[show]).query(skin)[0] < 0.012))
             hid[back_] = False
             log(f"  skin: {len(show)} points near the neckline could be looked at between the pieces, {len(back_)} shown again")
+    hid |= in_sock
+    came = came_through(skin, N, hid | hand, parts, solids)          # and looked at from outside, cloth comes first everywhere
+    if came.any():
+        hid[np.unique(skin_t[came[skin_t].any(1)])] = True
+        log(f"  skin: {int(came.sum())} points lay on the outside of the cloth and are hidden, the highest at {skin[came][skin[came][:, 2].argmax()].round(3).tolist()}; left: {int(came_through(skin, N, hid | hand, parts, solids).sum())}")
     log(f"  skin: {int(hid.sum())} of {len(hid)} points hidden")
     path = os.path.join(folder, f"{cid}-{name or pose}-parts.npz")
     arr = {"hidden": hid, "skin": skin.astype(np.float32), "skin_T": skin_t.astype(np.int32), "index": json.dumps([{k: p[k] for k in ("name", "key", "kind")} for p in parts])}

@@ -232,7 +232,8 @@ if __name__ == "__main__":
     if a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, n), a[3])
     elif a[0] == "check": S.check(draw(a[1], float(a[2]), w, h, 0, n), scene(w, h).look(a[1], float(a[2])), a[1])
     elif a[0] == "final":
-        root = Path(__file__).resolve().parents[2]; plan = {q["id"]: q["sec"] for q in json.loads((root / "design/shotplan.json").read_text())["shots"]}
+        root = Path(__file__).resolve().parents[2]; plan = {q["id"]: q["frames"] / F.FPS for q in json.loads((root / "edit/cut.json").read_text())["shots"]}
         for i in a[1:]:
+            if i == "1.01a" and not (root / "out/gfx/ok/1.01a").exists(): print("1.01a waits for the lead's yes (out/gfx/ok/1.01a)"); sys.exit(3)
             if i in IDS: m, t0 = IDS[i]; clip(m, root / f"out/clips/{i}.mp4", 1920, 1080, n, 4, t0, t0 + plan[i] + 1.0)
     else: clip(a[1], a[2], w, h, n, int(opt("--step", 4)), float(opt("--from", 0)), float(opt("--to", SHOTS[a[1]]["seconds"])))

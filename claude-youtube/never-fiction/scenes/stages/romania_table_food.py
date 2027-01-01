@@ -36,21 +36,40 @@ def crust():
 
 
 def sweet_crust():
-    """Egg-washed and nearly burnt on the crowns, yellow in the folds where the plait pulled open; sugar on it."""
+    """A baked, egg-washed crust: a warm middle brown, straw on the edges where a strand rose out of its fold, dark down in the fold; fine bumps, pores
+    and small cracks; the gloss only where the brush went, on the top. `tone`: 0 in a fold .. 1 on a strand's back."""
     m, nt, b = k.new("sweet crust")
     o = k.obj(nt)
     t = k.tone(nt)
-    n, f = k.nz(nt, o, 30.0, 5, 0.6), k.nz(nt, o, 230.0, 3, 0.6)
-    q = k.add(nt, t, k.mul(nt, k.sub(nt, n, 0.5), 0.55))
-    c = k.mix(nt, k.ramp(nt, q, 0.10, 0.45), (0.560, 0.330, 0.115), (0.300, 0.115, 0.034))
-    c = k.mix(nt, k.ramp(nt, q, 0.45, 0.95), c, (0.095, 0.027, 0.0085))
-    c = k.mix(nt, k.ramp(nt, f, 0.58, 0.72, 0.0, 0.35), c, (0.060, 0.018, 0.007))
+    _, _, z = k.xyz(nt, o)
+    n, f, big = k.nz(nt, o, 30.0, 5, 0.6), k.nz(nt, o, 230.0, 3, 0.6), k.nz(nt, o, 11.0, 3, 0.6)
+    q = k.add(nt, t, k.mul(nt, k.sub(nt, n, 0.5), 0.45))
+    c = k.mix(nt, k.ramp(nt, q, 0.05, 0.24), (0.120, 0.038, 0.0115), (0.560, 0.290, 0.095))
+    c = k.mix(nt, k.ramp(nt, q, 0.30, 0.66), c, (0.335, 0.128, 0.0365))
+    c = k.mix(nt, k.ramp(nt, q, 0.74, 1.05, 0.0, 0.75), c, (0.205, 0.066, 0.0185))
+    c = k.mix(nt, k.ramp(nt, big, 0.50, 0.66, 0.0, 0.60), c, (0.460, 0.215, 0.070))            # it did not brown evenly
+    c = k.mix(nt, k.ramp(nt, f, 0.57, 0.72, 0.0, 0.55), c, (0.100, 0.032, 0.0110))
+    v = k.node(nt, "ShaderNodeTexVoronoi", feature="DISTANCE_TO_EDGE")
+    v.inputs["Scale"].default_value = 62.0
+    w = k.node(nt, "ShaderNodeVectorMath", operation="ADD")
+    wn = k.node(nt, "ShaderNodeTexNoise")
+    wn.inputs["Scale"].default_value = 55.0
+    ws = k.node(nt, "ShaderNodeVectorMath", operation="SCALE")
+    ws.inputs["Scale"].default_value = 0.018
+    nt.links.new(o, wn.inputs["Vector"])
+    nt.links.new(wn.outputs["Color"], ws.inputs[0])
+    nt.links.new(o, w.inputs[0])
+    nt.links.new(ws.outputs[0], w.inputs[1])
+    nt.links.new(w.outputs[0], v.inputs["Vector"])
+    crack = k.mul(nt, k.ramp(nt, v.outputs["Distance"], 0.050, 0.010), k.ramp(nt, k.nz(nt, o, 24.0, 2), 0.50, 0.60))
+    c = k.mix(nt, k.mul(nt, crack, 0.65), c, (0.560, 0.330, 0.135))                          # the crumb shows through a crack
     k.put(nt, c, b.inputs["Base Color"])
-    wash = k.ramp(nt, t, 0.42, 0.78, soft=True)                    # the egg wash is on the crown only; the tin's side is dull and porous
-    k.put(nt, k.add(nt, k.ramp(nt, n, 0.3, 0.7, 0.27, 0.44), k.mul(nt, k.sub(nt, 1.0, wash), 0.30)), b.inputs["Roughness"])
-    k.put(nt, k.mul(nt, wash, 0.36), b.inputs["Coat Weight"])
-    k.set_(b, spec=0.42, coat_rough=0.18)
-    k.bump(nt, b, k.add(nt, n, k.mul(nt, f, 0.45)), 0.55, 0.0024)
+    wash = k.mul(nt, k.ramp(nt, z, 0.086, 0.102, soft=True), k.ramp(nt, t, 0.35, 0.75, soft=True))
+    wash = k.mul(nt, wash, k.ramp(nt, k.nz(nt, o, 46.0, 3), 0.36, 0.56, 0.35, 1.0))
+    k.put(nt, k.add(nt, k.ramp(nt, n, 0.3, 0.7, 0.52, 0.72), k.mul(nt, wash, -0.20)), b.inputs["Roughness"])
+    k.put(nt, k.mul(nt, wash, 0.30), b.inputs["Coat Weight"])
+    k.set_(b, spec=0.36, coat_rough=0.26)
+    k.bump(nt, b, k.sub(nt, k.add(nt, n, k.mul(nt, f, 0.55)), k.mul(nt, crack, 0.45)), 0.70, 0.0026)
     return m
 
 
@@ -248,30 +267,36 @@ def slice_(name, outline, t, w, h, cut_m, crust_m, parent, bend=0.0, seed=1, bit
 
 def sweet_loaf(name, parent, L=0.205):
     """What is left of the sweet loaf: plaited on top, straight where the tin held it, the cut toward -y."""
-    O = sh.loaf_outline(140)
-    n, rows = len(O), 130
+    O = sh.loaf_outline(260)
+    n, rows = len(O), 300
+    seg = np.linalg.norm(np.roll(O, -1, 0) - O, axis=1)
+    run = np.concatenate([[0.0], np.cumsum(seg)[:-1]])
+    i0 = int(np.argmin(np.abs(O[:, 0]) + 10 * (O[:, 1] < 0.06)))
+    a = run - run[i0]
+    a = (a + seg.sum() / 2) % seg.sum() - seg.sum() / 2            # how far round from the middle of the top, left and right
+    out = np.stack([np.roll(O[:, 1], -1) - np.roll(O[:, 1], 1), np.roll(O[:, 0], 1) - np.roll(O[:, 0], -1)], 1)
+    out /= np.linalg.norm(out, axis=1)[:, None] + 1e-9
     V, T = [], []
     for j in range(rows):
         y = L * j / (rows - 1)
         end = smooth((L - y) / 0.030)
-        x, z = O[:, 0].copy(), O[:, 1].copy()
-        top = smooth((z - 0.066) / 0.022)
-        # three strands that cross and cross again
-        zz, tn = np.full(n, 0.070), np.zeros(n)
-        th = 2 * math.pi * y / 0.118 + 0.9
-        for i in range(3):
-            q = th + 2 * math.pi * i / 3
-            cx, cz, r = 0.0300 * math.sin(q), 0.0095 * math.sin(2 * q), 0.0270
-            u = np.clip(1 - ((x - cx) / r) ** 2, 0, 1)
-            hh = 0.0800 + cz + 0.0285 * np.sqrt(u) - 0.030 * (u <= 0)
-            tn = np.where(hh > zz, u ** 0.5, tn)
-            zz = np.maximum(zz, hh)
-        edge = np.exp(-((np.abs(x) - 0.062) / 0.010) ** 2)
-        zt = z + top * (zz - z) * (1 - 0.6 * edge)
-        zt = zt + 0.0016 * fractal(x / 0.016, y / 0.016, 411, 3) * top
-        P = np.stack([x * (0.90 + 0.10 * end ** 0.5) * (1 + 0.006 * fractal(y / 0.03, z / 0.02, 412, 2)), np.full(n, y), zt * (0.84 + 0.16 * end ** 0.5)], 1)
+        x, z = O[:, 0], O[:, 1]
+        # a plait: a strand comes over from the left, then one from the right, each a pillow that dives under the next; they rose out of the tin and ran a little way down its side
+        mid = a - 0.0065 * math.sin(2 * math.pi * y / 0.047 + 0.6)
+        side = (mid > 0).astype(np.float64)
+        ph = (y + 0.62 * np.abs(mid) + 0.0030 * fractal(a / 0.03, np.full(n, y) / 0.04, 413, 2)) / 0.047 + 0.5 * side + 0.15
+        q = ph - np.floor(ph)
+        wide_ = 0.90 + 0.12 * np.sin(np.floor(ph) * 2.3 + side)    # no two alike
+        pil = np.clip(1 - np.abs(2 * q - 1) ** 2.6, 0, 1) ** 0.5
+        pil = pil * np.clip(1 - np.exp(-(np.abs(mid) / 0.0055) ** 1.4), 0, 1)
+        up = smooth((z - 0.040) / 0.045)                           # below the tin's rim only a trace of them is left
+        h = (0.0125 * wide_ * pil - 0.0045) * (0.10 + 0.90 * up) + 0.0035 * smooth((z - 0.050) / 0.014) * (1 - 0.4 * up)
+        h = h + 0.0011 * fractal(a / 0.013, np.full(n, y) / 0.013, 411, 3) * (0.4 + 0.6 * up) + 0.0016 * fractal(a / 0.05, np.full(n, y) / 0.05, 414, 2)
+        h = h * smooth(y / 0.003 + 0.25) * smooth((z - 0.001) / 0.006)
+        px, pz = x + out[:, 0] * h, z + out[:, 1] * h
+        P = np.stack([px * (0.90 + 0.10 * end ** 0.5), np.full(n, y), np.maximum(pz, 0.0) * (0.84 + 0.16 * end ** 0.5)], 1)
         V.append(P)
-        T.append(np.where(top > 0.3, 0.10 + 0.95 * tn, 0.30 + 0.25 * smooth(z / 0.05)) * (0.7 + 0.3 * end))
+        T.append(np.clip(pil * (0.25 + 0.75 * up) + 0.52 * (1 - up), 0, 1))
     k.mesh(name, np.concatenate(V), k.grid_faces(n, rows, wrap=True)[:, ::-1], M["sweet crust"], parent=parent, tone=np.concatenate(T))
     Vd, Fd, Td = _disc(V[0], _pic(O, 0.15, 0.14), 8)
     k.mesh(name + "_cut", Vd, Fd, M["sweet cut"], uv=Td, parent=parent)
@@ -283,9 +308,9 @@ def sweet_loaf(name, parent, L=0.205):
     A = np.array(V)
     grains, nuts = [], []
     while len(grains) < 320 or len(nuts) < 46:
-        j, i = rng.integers(4, rows - 4), rng.integers(0, n)
+        j, i = rng.integers(8, rows - 8), rng.integers(0, n)
         p = A[j, i]
-        if p[2] < 0.088 or O[i, 1] < 0.088:
+        if p[2] < 0.094 or O[i, 1] < 0.092:
             continue
         big = len(grains) >= 320
         s = rng.uniform(0.0016, 0.0034) if big else rng.uniform(0.0005, 0.0010)

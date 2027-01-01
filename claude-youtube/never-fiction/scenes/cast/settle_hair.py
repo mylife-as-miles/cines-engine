@@ -22,6 +22,7 @@ import numpy as np  # noqa: E402
 from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
+from bob import bob  # noqa: E402
 from groom import groom, smooth, turned  # noqa: E402
 from solid import Field  # noqa: E402
 from tied import Head, stubble, tied  # noqa: E402
@@ -155,6 +156,17 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
         log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")
         return
+    if "bob" in k:                                                 # a smooth short cut of its own: nothing falls
+        hd = Head(a["skin"].astype(float), np.array(json.loads(str(a["joints"]))["head"]), skin)
+        lo, hi = hd.o - [0.40, 0.40, 0.24], hd.o + [0.40, 0.40, 0.26]
+        F = Field(triangles(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz")), [(skin, skin_t)], lo, hi, bridge=0.006)
+        own = np.linalg.norm(a["skin"].astype(float) - np.array(json.loads(str(a["joints"]))["head"]), axis=1) < 0.20
+        low = hd.o - [0.24, 0.24, 0.13]
+        X, R, C = bob(P0, c0, hd, skin[own], Field([], [(skin[own], own_faces(skin_t, own))], low, hd.o + [0.24, 0.24, 0.26]), F, k["bob"], rng, s=samples, beside=held(cid, pose, d), log=log)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
+        log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")
+        return
     u0, u = np.linspace(0, 1, s0), np.linspace(0, 1, samples)
     X = CubicSpline(u0, P0, axis=1)(u)
     R = np.stack([np.interp(u, u0, q) for q in r0]) if n < 5e4 else r0
@@ -246,7 +258,7 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         log(f"  hair: {int((~keep).sum())} hairs that came to lie curled left out")
         X, R, C, S, hang, inside, need = (v[keep] for v in (X, R, C, S, hang, inside, need))
         if not scarf:                                              # no scarf's end for hair to lie over
-            k = {**k, "veil": -9.0}
+            k = {**k, "veil": -9.0, "even": k.get("even", 60)}
         X, S, keep, big, mid, end, loose = groom(X, S, hang, need, k, head, inside, after, bare, rng, log)
         X, R, C, q = cut(X, R, C, S, end)
         hang = np.stack([np.interp(b_, a_, h) for a_, b_, h in zip(S, q, hang)])
@@ -258,7 +270,7 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         log(f"  hair: {int((~keep).sum())} lone hairs left out; {int(seen.sum())} down the back, hem {np.percentile(X[seen, -1, 2], [2, 25, 50, 75]).round(3).tolist()}")
         if "tone" in k:                                            # brown-black: every lock a little lighter or darker, tips a little lighter
             v = np.exp(0.24 * rng.standard_normal(big.max() + 1))[big] * np.exp(0.16 * rng.standard_normal(mid.max() + 1))[mid] * np.exp(0.14 * rng.standard_normal(len(X)))
-            C = np.array(k["tone"])[None, None] * v[:, None, None] * (1 + 0.35 * smooth((S / S[:, -1:] - 0.45) / 0.55))[..., None]
+            C = np.array(k["tone"])[None, None] * v[:, None, None] * (1 + k.get("tips", 0.35) * smooth((S / S[:, -1:] - 0.45) / 0.55))[..., None]
     for _ in range(3):
         o = ~inside
         h, g = after.at(X[o])
@@ -281,6 +293,32 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")
+
+
+def own_faces(T, keep):
+    """The triangles between the points that are kept, numbered anew."""
+    new = np.cumsum(keep) - 1
+    return new[T[keep[T].all(1)]]
+
+
+def held(cid, pose, d):
+    """Points of a phone at the ear and of the hand that holds it: the hair lies flat under them. None without one."""
+    p = SPEC[cid]["poses"][pose]
+    sd = next((s[0] for s, w in p.get("holds", {}).items() if "ear" in w), None)
+    if sd is None:
+        return None
+    J = {n: np.array(v) for n, v in json.loads(str(d["joints"])).items()}
+    w, k, i, q = J[f"hand_{sd}"], J[f"middle_01_{sd}"], J[f"index_01_{sd}"], J[f"pinky_01_{sd}"]
+    a = (k - w) / np.linalg.norm(k - w)                            # along the hand
+    c = (i - q) - a * ((i - q) @ a)
+    c /= np.linalg.norm(c)                                         # toward the index side
+    n = np.cross(a, c)                                             # out of the palm, toward the head
+    n *= np.sign((J["head"] + [0, 0, 0.06] - w) @ n)
+    up = c * np.cos(np.radians(62)) + a * np.sin(np.radians(62))      # as things.in_hand lays it
+    x = np.cross(up, n)
+    o = w + a * np.linalg.norm(k - w) * 1.02 + c * 0.006 + n * 0.0305
+    u, v = np.meshgrid(np.linspace(-0.036, 0.036, 19), np.linspace(-0.074, 0.074, 38))
+    return o + u.ravel()[:, None] * x + v.ravel()[:, None] * up
 
 
 def push(cid, pose, name, scarf=True, log=print):

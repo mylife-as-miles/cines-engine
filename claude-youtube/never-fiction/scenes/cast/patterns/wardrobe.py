@@ -12,7 +12,7 @@ from .wrapcoat import MELTON, wrap_coat
 
 DENIM = dict(weight=380, warp=86, weft=82, shear=56, bend=11, stretch=1.3)
 FLANNEL = dict(weight=300, warp=78, weft=74, shear=50, bend=7.5, stretch=1.4)       # soft grey wool trousers
-LAMBSWOOL = dict(weight=340, warp=34, weft=26, shear=16, bend=2.6, stretch=0.7)     # a close rib jumper
+LAMBSWOOL = dict(weight=380, warp=34, weft=26, shear=16, bend=6.5, stretch=0.7)     # a close rib jumper, thick enough to hang in wide folds
 
 FLEECE = dict(weight=300, warp=52, weft=44, shear=30, bend=4.6, stretch=0.9)        # joggers
 SWEAT = dict(weight=340, warp=54, weft=46, shear=31, bend=6.5, stretch=0.9)         # a brushed sweatshirt
@@ -123,9 +123,9 @@ def _officer(w, **k):
 
 
 CUT = {
-    ("maria", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLANNEL, hem=0.040, hem_width=0.262, knee_width=0.258, seat_ease=0.12),
-    ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=0.16,
-                                     hip_ease=0.06, hem=w.crotch + 0.075, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
+    ("maria", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLANNEL, hem=0.040, hem_width=0.262, knee_width=0.258, seat_ease=0.17),
+    ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=w.girth(w.seat) - w.girth(w.waist) + 0.07,
+                                     hip_ease=0.15, hem=w.crotch + 0.028, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
                                      neck_stays=True, shoulder=0.020, arm_drop=0.020, arm_ease=0.10, wrist=0.235, cuff=(0.185, 0.065)),
     ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.060, bicep=0.470, vent=0,
                                       cloth=dict(MELTON, bend=13)),
@@ -169,7 +169,7 @@ def _finish():
     work = dict(jeans, kind="cotton", laid=True)
     hivis = dict(key="jacket", kind="shell", thick=0.0018, folds=dict(high=1.1, size=0.95), off=0.006, under=0.003, smooth=2, details=lambda g, x: f.finish_jacket_shell(g, tapes=((0.16, 0.285), (0.52, 0.645))))
     return {
-        ("maria", "trousers"): wool,
+        ("maria", "trousers"): dict(wool, laid=True),
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, cuffs_to=dict(l=-0.018, r=-0.018), margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,

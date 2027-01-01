@@ -167,11 +167,11 @@ def materials():
         "oat knit": soft.knit("oat knit", (0.420, 0.285, 0.150), (0.520, 0.370, 0.215), 0.0046), "jersey": stripes("striped jersey", (0.560, 0.520, 0.440), (0.030, 0.050, 0.095)),
         "pillow": stripes("pillowcase", (0.600, 0.540, 0.440), (0.420, 0.170, 0.150), 0.022, 0.005, 0), "tea towel": rr.cloth("tea towel", (0.600, 0.570, 0.490), (0.055, 0.170, 0.165), ((0.03, 0.05), (0.06, 0.066), (0.60, 0.62), (0.63, 0.636)), pitch=0.0016),
         "oven towel": rr.cloth("oven towel", (0.420, 0.110, 0.070), (0.620, 0.560, 0.450), ((0.05, 0.065), (0.08, 0.095)), pitch=0.0016), "cotton": rr.cloth("cotton top", (0.300, 0.400, 0.350), pitch=0.0010),
-        "sock a": soft.wool("sock red", (0.300, 0.050, 0.045), 1.4), "sock b": soft.wool("sock grey blue", (0.120, 0.160, 0.210), 1.4), "sock c": soft.wool("sock oat", (0.480, 0.390, 0.260), 1.4), "sock d": soft.wool("sock green", (0.050, 0.120, 0.080), 1.4),
+        "sock a": soft.wool("sock red", (0.400, 0.245, 0.070), 1.4), "sock b": soft.wool("sock grey blue", (0.120, 0.160, 0.210), 1.4), "sock c": soft.wool("sock oat", (0.480, 0.390, 0.260), 1.4), "sock d": soft.wool("sock green", (0.050, 0.120, 0.080), 1.4),
         "cord white": p("line", (0.560, 0.540, 0.470), 0.6), "peg wood": p("peg wood", (0.480, 0.320, 0.170), 0.7, scale=90.0), "peg blue": room.plastic("peg blue", (0.050, 0.150, 0.260), 0.4), "peg red": room.plastic("peg red", (0.360, 0.050, 0.040), 0.4),
         "soap": ware.clear("washing-up liquid", (0.280, 0.620, 0.200), 1.38, smear=0.0, shadow=0.7), "sponge": p("sponge", (0.620, 0.420, 0.080), 0.9, var=0.3, scale=420.0, bump=1.0, dist=0.003), "scourer": p("scourer", (0.030, 0.120, 0.060), 0.95, var=0.4, scale=600.0, bump=1.0, dist=0.002),
         "kettle": room.plastic("kettle", (0.520, 0.480, 0.380), 0.22, 0.6), "herb": soft.leaf("basil", (0.045, 0.130, 0.030), (0.080, 0.200, 0.045)), "basket": p("basket", (0.330, 0.200, 0.090), 0.7, var=0.4, scale=120.0, bump=0.9, dist=0.003),
-        "magnet red": room.plastic("magnet red", (0.420, 0.030, 0.030), 0.25, 0.3), "magnet yellow": room.plastic("magnet yellow", (0.620, 0.400, 0.050), 0.3, 0.3), "magnet green": room.plastic("magnet green", (0.070, 0.230, 0.090), 0.3, 0.3),
+        "magnet rose": room.plastic("magnet rose", (0.690, 0.400, 0.390), 0.25, 0.3), "magnet yellow": room.plastic("magnet yellow", (0.780, 0.640, 0.200), 0.3, 0.3), "magnet green": room.plastic("magnet green", (0.070, 0.230, 0.090), 0.3, 0.3),
         "magnet blue": room.plastic("magnet blue", (0.060, 0.170, 0.360), 0.3, 0.3), "magnet white": room.plastic("magnet white", (0.640, 0.620, 0.560), 0.3, 0.3), "pendant bulb": k.glow_mat("pendant bulb", GOLD, 34.0),
         "enamel white": rr.glaze("enamel white", (0.640, 0.620, 0.550), (0.540, 0.520, 0.440), 0.14)})
 
@@ -460,7 +460,7 @@ def washing():
     for p in LINE:
         k.tube("line_hook", k.curve([(p[0], p[1], p[2] + 0.02), (p[0] - 0.02 * np.sign(p[0]), p[1], p[2] + 0.015), (p[0] - 0.03 * np.sign(p[0]), p[1], p[2]), (p[0] - 0.02 * np.sign(p[0]), p[1], p[2] - 0.012)], 5), 0.0026, M["chrome"], 8)
     hung("pillowcase", -1.010, 0.48, 0.46, "pillow", 2, mass=0.24)
-    sock(-0.655, "sock a", 1)
+    sock(-0.655, "sock a", 1)                                      # ochre (they were red once, and the material is still called so)
     sock(-0.545, "sock a", 2)
     hung("line_towel", -0.235, 0.45, 0.33, "tea towel", 5, pins=(-0.42, 0.0, 0.42))
     sock(0.125, "sock b", 3, -1)
@@ -575,13 +575,13 @@ def magnets(yf):
     w, h = 0.148, 0.105
     o = k.mesh("postcard", [(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, -0.004, h / 2), (-w / 2, 0, h / 2)], np.array([[0, 1, 2, 3]]), M["hills"], False, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
     o.location, o.rotation_euler = (-1.130, yf - 0.0016, 1.290), (0, 0.035, 0)
-    plate_of("m_heart", heart, -1.130, 1.338, "magnet red", turn=0.1)
+    plate_of("m_heart", heart, -1.130, 1.338, "magnet rose", turn=0.1)
     plate_of("m_flower", flower, -0.965, 1.300, "magnet yellow")
     plate_of("m_flower_eye", oval(0.006, 1.0), -0.965, 1.300, "magnet white", 0.0075)
     plate_of("m_lemon", oval(0.017, 0.72), -0.925, 1.190, "magnet yellow", turn=0.5)
     plate_of("m_house", house, -1.240, 1.155, "magnet blue")
-    plate_of("m_house_roof", house[2:] * (1.0, 1.0), -1.240, 1.155, "magnet red", 0.0068)
-    plate_of("m_bird", oval(0.0125, 0.85), -1.020, 1.120, "magnet red", turn=0.2)
+    plate_of("m_house_roof", house[2:] * (1.0, 1.0), -1.240, 1.155, "magnet white", 0.0068)
+    plate_of("m_bird", oval(0.0125, 0.85), -1.020, 1.120, "magnet green", turn=0.2)
     plate_of("m_bird_head", oval(0.006, 0.8) + (0.0, 0.0115), -1.020, 1.120, "black plastic", 0.004, turn=0.2)
     for dx, dz in ((-0.005, 0.003), (0.005, 0.003), (-0.004, -0.005), (0.004, -0.005)):
         plate_of("m_dot", oval(0.0022, 1.0), -1.020 + dx, 1.120 + dz, "black plastic", 0.0062)

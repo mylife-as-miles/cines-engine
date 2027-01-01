@@ -393,7 +393,7 @@ def sweet_cut():
     y = y - 0.010
     P = sh.loaf_outline()
     d = sh.outline_distance(P, x, y)
-    wx, wy = x + 0.0030 * fractal(x / 0.019, y / 0.019, 51, 3), y + 0.0030 * fractal(x / 0.019, y / 0.019, 52, 3)
+    wx, wy = x + 0.0046 * fractal(x / 0.019, y / 0.019, 51, 3), y + 0.0046 * fractal(x / 0.019, y / 0.019, 52, 3)
     lean = 0.0065 * np.sin(wy / 0.018 + 0.7)
     left = wx < lean
     fill = np.zeros_like(x)
@@ -401,10 +401,10 @@ def sweet_cut():
         rx, rz = wx - cx, (wy - cz) / sq
         r, a = np.hypot(rx, rz), np.arctan2(rz, rx) * tw + turn
         u, v = np.cos(a), np.sin(a)
-        pitch = 0.0150 + 0.0020 * np.sin(a * 1.0 + 1.3 * tw)         # two thick turns to each strand, as an unhurried hand rolls them
-        q = r / pitch - a / (2 * np.pi) + 0.17 * noise(u * 1.5 + 7, v * 1.5 + r / 0.020, 53 + tw)
+        pitch = 0.0150 + 0.0031 * np.sin(a * 1.0 + 1.3 * tw)         # two thick turns to each strand, as an unhurried hand rolls them
+        q = r / pitch - a / (2 * np.pi) + 0.24 * noise(u * 1.5 + 7, v * 1.5 + r / 0.020, 53 + tw)
         f = q - np.floor(q)
-        thick = 0.170 + 0.10 * noise(u * 2.3 + 5, v * 2.3 + r / 0.012, 55 + tw)
+        thick = 0.118 + 0.105 * noise(u * 2.3 + 5, v * 2.3 + r / 0.012, 55 + tw)
         k = smooth((thick - np.abs(f - 0.5)) / 0.07)
         k = k * smooth((r - 0.0012) / 0.0012)
         fill = np.where(left == side, k, fill)
@@ -921,8 +921,8 @@ def kitchen_dial():
 
 
 def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
-    """What a warm kitchen leaves on a cold window: a soft even mist, thicker towards the foot, beads that have grown too
-    heavy and run, each leaving a clear lane with small drops standing in it, a row of fat ones along the foot.
+    """What a warm kitchen leaves on a cold window: a soft even mist, paler and thicker towards the foot, small beads low down and a row of fat ones
+    along the foot. No runs: behind them the dark of the street showed in upright lines, like scratches or dripping paint.
     R: how thick the mist is, G: how high the water stands (drops as lenses), B: where there is a drop at all."""
     w, h = int(W * px), int(H * px)
     rng = np.random.default_rng(seed)
@@ -947,7 +947,7 @@ def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
         rr = np.hypot(dx, dy) / (1 + 0.07 * np.sin(2 * an + cx * 900) + 0.05 * np.sin(3 * an + cy * 700))
         water[c_:d, a:b] = np.maximum(water[c_:d, a:b], r * fat * np.sqrt(np.clip(1 - rr ** 2, 0, 1)))
     lane = np.zeros((h, w), np.float32)
-    for _ in range(23):                                            # the runs
+    for _ in range(0):                                             # the runs
         cx = W * rng.uniform(0.03, 0.97)
         top = float(np.interp(cx, x[0], edge.mean(0))) * rng.uniform(0.45, 1.05)
         foot = max(0.004, top - rng.uniform(0.05, 0.30))
@@ -967,12 +967,12 @@ def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
             j = rng.integers(0, n)
             drop(path[j] + rng.normal(0, 0.0003), yy[j], rad * rng.uniform(0.16, 0.42), 1, rng.uniform(1.0, 1.4), 0.7)
     mist = mist * (1 - 0.93 * cv2.GaussianBlur(lane, (0, 0), 1.3))
-    for _ in range(5200):                                          # beads in the mist, big ones rare
-        cx, cy = W * rng.random(), 0.36 * rng.random() ** 1.7
+    for _ in range(1500):                                          # beads in the mist, big ones rare
+        cx, cy = W * rng.random(), 0.085 * rng.random() ** 1.5
         r = 0.00042 * (1 - rng.random()) ** -0.42
         iy, ix = min(h - 1, int(cy * px)), min(w - 1, int(cx * px))
         if mist[iy, ix] > 0.25 * rng.random() + 0.12:
-            drop(cx, cy, min(r, 0.0024), 1, rng.uniform(0.95, 1.2), 0.75)
+            drop(cx, cy, min(r, 0.0013), 1, rng.uniform(0.95, 1.2), 0.75)
     for cx in np.arange(0.004, W, 0.0052):                         # the row along the foot
         if rng.random() < 0.8:
             drop(cx + rng.normal(0, 0.0012), 0.0016 + 0.0010 * rng.random(), rng.uniform(0.0014, 0.0030), 1.15, 0.9, 0.9)

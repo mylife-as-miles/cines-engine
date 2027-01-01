@@ -9,6 +9,9 @@ held, and only the grain lives.
 --lead       seconds of the clip before the clock starts.        --rate  how fast the clock runs.
 --step 2     renders every second picture of the movement only and shows each twice (a look, not a final).
 --keep       keeps the developed pictures there, and uses those it finds: a job that was stopped goes on where it was.
+--rest f     the kept layers of the finished still (LAYERS_DIR), in which everything lies still: then only a box round the thing that
+             moves (SET["drop"]) is rendered, with the still's own samples, and the rest of the picture stays rock steady. Before
+             the thing is in the picture the same picture without it is used, which is rendered once.
 --back       from the last picture to the first: a second job with the same --keep walks towards the first; the later one prints.
 """
 import importlib
@@ -67,6 +70,46 @@ def main(a):
     def at(t):
         return mod.pose(base, t, state) if hall else mod.pose(base, t)
 
+    rest = o("--rest", None)
+
+    def whole():
+        """The picture with nothing in it: rendered once, kept beside the others."""
+        import numpy as np
+        f = os.path.join(keep, "empty.npz")
+        if not os.path.exists(f):
+            if not claim(f + ".mine"):
+                while not os.path.exists(f):
+                    time.sleep(5)
+            else:
+                at(m0)
+                for q in mod.SET["drop"]:
+                    q.hide_render = True
+                lt.settings(spp, res, 0.03, 9, clamp=3.0)
+                sc.cycles.diffuse_bounces = 5
+                sc.render.use_motion_blur = False
+                L = lt.layers(res)
+                np.savez(f + ".part.npz", **{n: q.astype(np.float16) for n, q in L.items()})
+                os.replace(f + ".part.npz", f)
+        return f
+
+    def box(ts):
+        """Where the thing is between these moments, with its shadow; None: not in the picture."""
+        from bpy_extras.object_utils import world_to_camera_view
+        from mathutils import Vector
+        P = []
+        for tt in ts:
+            at(tt)
+            bpy.context.view_layer.update()
+            for q in mod.SET["drop"]:
+                if not q.hide_render:
+                    P += [world_to_camera_view(sc, camera, q.matrix_world @ Vector(c_)) for c_ in q.bound_box]
+        P = [q for q in P if q.z > 0.02]
+        if not P:
+            return None
+        x0, x1, y0, y1 = min(q.x for q in P) - 0.04, max(q.x for q in P) + 0.04, 1 - max(q.y for q in P) - 0.06, 1 - min(q.y for q in P) + 0.07
+        x0, x1, y0, y1 = max(x0, 0.0), min(x1, 1.0), max(y0, 0.0), min(y1, 1.0)
+        return (x0, y0, x1, y1) if x1 - x0 > 0.01 and y1 - y0 > 0.01 else None
+
     def picture(t, path):
         """One frame, its shutter open for half the time between two pictures."""
         dt = rate / fps
@@ -84,6 +127,26 @@ def main(a):
                     kp.interpolation = "LINEAR"
         sc.frame_set(1)
         sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, 0.5
+        if rest:
+            from drive_night_move import over
+            b = box((max(t - dt / 4, m0), t, min(t + dt / 4, m1)))                                   # the shutter is open for half a picture
+            lies = t >= m1 - 1e-6
+            files = [rest] if lies else [whole()]
+            if b and not lies:
+                at(t)
+                sc.frame_set(1)
+                lt.settings(spp, res, 0.03, 9, clamp=3.0)
+                sc.cycles.diffuse_bounces = 5
+                sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, 0.5
+                os.environ["LAYERS_DIR"] = keep
+                part = f"box_{os.getpid()}"
+                lt.layers(res, keep=part, box=b)
+                files.append(os.path.join(keep, part + ".npz"))
+            L = over(files)
+            if len(files) > 1:
+                os.remove(files[-1])
+            lt.develop(L, dict(mix0), path, 0.0, halo=((1.5, 0.03),))
+            return
         lt.settings(spp, res, 0.04, 9, clamp=3.0)
         sc.cycles.diffuse_bounces = 5
         L = lt.layers(res)

@@ -42,7 +42,7 @@ import drive_night_mats as mt  # noqa: E402
 import shared_hall_mats as mm  # noqa: E402
 import shared_hall_set as hs  # noqa: E402
 from drive_night_geo import Frame, Parts  # noqa: E402
-from drive_night_nodes import emitter  # noqa: E402
+from drive_night_nodes import Mat  # noqa: E402
 
 EXPOSURE = 0.0
 BULB, COLD = (0.82, 0.955, 1.0), (0.50, 0.77, 1.0)              # a cheap cold lamp: nothing in this house is warm
@@ -65,7 +65,7 @@ CAMERAS = {
     "front_door": aimed((0.44, 3.60, 1.36), (0.80, 0.0, 1.33), 32, 0.030, 4.0, "f_door", state="night"),
     "stairs": aimed((0.33, 0.24, 1.46), (1.00, 3.00, 1.80), 24, 0.0, 5.6, "f_stairs", state="night"),
     "key": aimed((0.600, 0.370, 1.420), (0.408, -0.016, 1.338), 62, 0.0, 4.0, "f_latch", state="night"),
-    "mat": aimed((0.612, 0.434, 0.068), (0.690, 0.165, 0.032), 38, 0.03, 8.0, "f_key", state="night"),
+    "mat": view((0.634, 0.331, 0.1465), 163.8, -25.5, 38, 0.0, 11.0, "f_key", state="night"),            # down at the keys at 33 degrees: edge-on, a key is a blade
     "guest": aimed((0.80, -1.08, 1.53), (0.94, 1.20, 1.53), 32, 0.060, 2.8, "guest_spot", state="night", focus_up=1.45),
     "door_in": aimed((0.28, 4.95, 1.28), (0.92, 0.2, 1.28), 28, -0.035, 5.6, "f_door", state="night"),
     "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", state="night"),
@@ -93,7 +93,7 @@ STATES = {
 }
 GAINS = dict()
 STATE_GAINS = {"evening": dict(bulb=0.45)}
-TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.8, pane=1.5, rake=1.3, glint=2.3)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
+TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.8, pane=1.5, rake=0.45, glint=2.3, sill=1.0)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
 STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
 SET = {}
 
@@ -203,16 +203,21 @@ def build(cast=True):
         lt.group(name, o)
     # under the front door: the street lamp through the gap, a thin cold line, as there is a white one upstairs
     a, b, cold_ = d0 + 0.066, d1 - 0.066, (0.74, 0.87, 1.0)
-    parts, V, F, rake, glint = ((0.0, 0.34), (0.365, 0.71), (0.722, 1.0)), [], [], [], []                     # the draught strip and the bristles close it in two places
-    for u0, u1 in parts:
-        x0, x1, k = a + (b - a) * u0, a + (b - a) * u1, len(V)
-        V += [(x0, -0.014, 0.0292), (x1, -0.014, 0.0298), (x1, -0.014, 0.0324), (x0, -0.014, 0.0320)]
-        F.append((k, k + 1, k + 2, k + 3))
-        rake.append(g.area(f"sill_rake{k}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * (x1 - x0) / (b - a), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
-        glint.append(g.area(f"sill_glint{k}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * (x1 - x0) / (b - a), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
-    strip = g.obj("sill_strip", g.mesh("sill", V, F, mats=emitter("light under the front door", cold_, 0.62)))
+    lobe = lambda x: 0.10 + 0.90 * math.exp(-((x - 0.630) / (0.085 if x < 0.630 else 0.120)) ** 2)           # the lamp stands to one side: brightest in one place, gone to both sides
+    V, rake, glint, n_ = [(a, -0.014, 0.0288), (b, -0.014, 0.0294), (b, -0.014, 0.0385), (a, -0.014, 0.0385)], [], [], 12      # it reaches up behind the bristles: their tips draw its edge
+    for i in range(n_):
+        x0, x1 = a + (b - a) * i / n_, a + (b - a) * (i + 1) / n_
+        for name, lst in (("sill_rake", rake), ("sill_glint", glint)):
+            lst.append(g.area(f"{name}{i}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * 1.6 / n_ * lobe((x0 + x1) / 2), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
+    T = Mat("light under the front door")
+    x = T.xyz()[0] - 0.630
+    wide = T.math("EXPONENT", -((x / (0.085 + 0.035 * x.over(0.0))) ** 2))
+    T.surface(T.shader("ShaderNodeEmission", Color=cold_, Strength=(0.10 + 0.90 * wide) * T.xyz()[2].ramp(0.0322, 0.0362, 1.0, 0.06) * 0.50))      # upwards it is gone before the brush begins: no white between the bristles
+    T.m.cycles.emission_sampling = "NONE"
+    strip = g.obj("sill_strip", g.mesh("sill", V, [(0, 1, 2, 3)], mats=T.m))
     strip.visible_diffuse = strip.visible_shadow = False
     lt.group("sill", strip)
+    glint.append(g.area("sill_glint_low", (0.660, 0.013, 0.085), (0.34, 0.10), 0.042, cold_, (0.660, 0.30, 0.05)))      # the glow above it, for the flat sides of the keys
     for o in rake:
         o.visible_glossy = False                                                                  # what brass and plastic mirror of it is a group of its own, or the key is a white sheet
     for o in glint:
@@ -228,7 +233,7 @@ def build(cast=True):
         o.visible_glossy = False
         lt.group(name, o)
     lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))
-    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (0.692, 0.168, 0.025)), ("f_shelf", (0.06, 1.52, 0.95))):
+    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (hs.REST[0], hs.REST[1], 0.022)), ("f_shelf", (0.06, 1.52, 0.95))):
         g.empty(n, p)
     for who in ("guest", "officer_a", "officer_b"):
         g.empty(who + "_spot", (1.10, 1.04, 0.0))

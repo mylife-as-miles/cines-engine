@@ -60,7 +60,11 @@ def plane(name, size, loc, rot, m):
     return o
 
 
+DIM = [1.0]
+
+
 def area(name, loc, aim, size, energy, colour, spread=180):
+    energy *= DIM[0]                                                # --dim: light clothes burn out in the full lamp
     d = bpy.data.lights.new(name, "AREA")
     d.shape, d.size, d.size_y, d.energy, d.color, d.spread = "RECTANGLE", *size, energy, colour, math.radians(spread)
     o = bpy.data.objects.new(name, d)
@@ -137,6 +141,7 @@ if __name__ == "__main__":
     ap.add_argument("--views", default="back")
     ap.add_argument("--frames", default="full")
     ap.add_argument("--light", default="day")
+    ap.add_argument("--dim", type=float, default=1.0, help="share of the lamp, 0.5 for light clothes")
     ap.add_argument("--res", default="640x960")
     ap.add_argument("--spp", type=int, default=24)
     ap.add_argument("--tone", default="standard")
@@ -159,6 +164,7 @@ if __name__ == "__main__":
     seat = SPEC[cid]["poses"].get(holder.get("pose", ""), {}).get("props", {})
     rig = next(o for o in people if o.type == "ARMATURE")
     bone = lambda n: np.array(rig.matrix_world @ rig.pose.bones[n].head)      # noqa: E731
+    DIM[0] = a.dim
     place(a.light)
     for n, (p, q) in seat.items():                                 # what they sit on and lean on, as plain blocks
         p, q = np.array(p) + [0, 0, 0 if "desk" in n or "table" in n else -0.30], np.array(q)
@@ -176,7 +182,7 @@ if __name__ == "__main__":
     down = lambda m: hi[2] - (1 - m) * tall                        # noqa: E731   measured from the top of the head
     frames = {                                                     # middle height, height seen
         "full": ((lo[2] + hi[2]) / 2, 1.13 * size), "knee": (down(0.655), 0.80 * tall), "legs": (lo[2] + 0.24 * tall, 0.56 * tall),
-        "bust": (down(0.805), 0.46 * tall), "belted": (down(0.742), 0.556 * tall), "collar": (down(0.865), 0.27 * tall), "hem": (lo[2] + 0.13 * tall, 0.32 * tall)}
+        "bust": (down(0.805), 0.46 * tall), "belted": (down(0.742), 0.556 * tall), "collar": (down(0.865), 0.27 * tall), "waist": (down(0.630), 0.38 * tall), "head": (down(0.915), 0.21 * tall), "nape": (down(0.835), 0.17 * tall), "hem": (lo[2] + 0.13 * tall, 0.32 * tall)}
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     sc.collection.objects.link(cam)
     sc.camera = cam

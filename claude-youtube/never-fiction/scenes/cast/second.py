@@ -313,6 +313,7 @@ def build(cid, pose):
         first_ = next((k for k, q_ in enumerate(o.modifiers) if q_.type in ADDS[1:]), None)
         if first_ is not None and first_ < len(o.modifiers) - 1:
             o.modifiers.move(len(o.modifiers) - 1, first_)
+    bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=file, compress=True)
     bpy.ops.wm.open_mainfile(filepath=file)                        # does it arrive?
     h = holder_of(bpy, cid)

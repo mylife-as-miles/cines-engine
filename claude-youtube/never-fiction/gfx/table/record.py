@@ -211,7 +211,7 @@ class OwnerPhone:
         u = s.go(t); w = s.span[0] * (s.span[1] / s.span[0]) ** u; v = (w - s.span[1]) / (s.span[0] - s.span[1]); el = 66 - 12 * v; r = math.radians(s.AT[2]); d = w * math.sin(math.radians(el)) / (20.25 / 80) * MM; a = ((1 - v) * -s.foot * math.sin(r), 1.5 * v + (1 - v) * s.foot * math.cos(r), 7)
         eye, at = orbit(a, d, el, s.AT[2] * .85 - 7.0 * v); return dict(eye=eye, at=at, mm=80, fstop=12 + 34 * (1 - v), focus=reach(eye, at, (a[0], a[1], 8)))
 
-    def light(s, t): return dict(lamp=lamp((.063, .281, .330), (.000, .020, 0), 52, 9.5, t, radius=.034), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=s.m.light(s.root(t), t))
+    def light(s, t): return dict(lamp=lamp((.063, .281, .330), (.000, .020, 0), 52, 9.5, t, radius=.034), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010), even=0.0, screen=s.m.light(s.root(t), t))
 
 
 class OwnerPhoneDays(OwnerPhone): mode, seconds, run, span = "days", 6.3, (.10, 4.3), (178, 84)
@@ -524,6 +524,11 @@ def shot(name, w, h):
     return _s[name, w, h]
 
 
+def many(q, t, n):
+    """How many moments make one picture. swift(t): a leaf or a cover flies past the lamp, and its shadow would be seen in stripes."""
+    return n * 3 if getattr(q, "swift", None) and q.swift(t) else n
+
+
 class Between:
     """Frames of a slow shot: every `step`th is drawn, the others come from the two drawn ones beside them, each turned to this frame's
     camera through a level plane at the height of what matters (shot.level, mm). Light and fading words go over linearly."""
@@ -543,7 +548,7 @@ class Between:
 
     def __call__(s, t, w, h, i):
         k, r = divmod(i, s.step); quick = getattr(s.q, "quick", None)
-        if s.step == 1 or (quick and quick(t)): return s.q.engine.draw(s.q, t, s.n)
+        if s.step == 1 or (quick and quick(t)): return s.q.engine.draw(s.q, t, many(s.q, t, s.n))
         if r == 0: return s.key(k)
         o = 0; at = np.array(s.q.camera(t)["at"]); me = s.seen(t, at)
         for j, a in ((k, 1 - r / s.step), (k + 1, r / s.step)): o = o + a * cv2.warpPerspective(s.key(j), cv2.getPerspectiveTransform(me, s.seen(s.t0 + j * s.step / F.FPS, at)), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
@@ -563,7 +568,7 @@ def printed(q, a, i, t, grain=0):
 def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: printed(b.q, b(t, w, h, i), i, t), t1 - t0, path, (w, h), t0, vf="grain", lit=getattr(b.q, "grain", 1.0))      # no light is added round his photograph
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, n), frame, t, .010 * getattr(q, "grain", 1.0))
+def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, many(q, t, n)), frame, t, .010 * getattr(q, "grain", 1.0))
 
 
 def waits(i):
