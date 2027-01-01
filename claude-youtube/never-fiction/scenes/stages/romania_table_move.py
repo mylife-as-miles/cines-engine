@@ -104,6 +104,32 @@ def spread_depth(z, near, far_px, scale):
     return np.maximum(w1, np.minimum(w2, cv2.dilate(w1, el(k))))
 
 
+def fall_off(z, a, near, per_w, scale):
+    """The other way to make a plane's depth ready (fine=1), for several things at different depths in one plane on a long way: the depth of each thing goes
+    as far as its own soft edge, then falls no more steeply than the picture can follow. So a saucer that is hardly nearer than the cup behind it bends
+    the cup by nothing, and the empty part beside a near thing does not slide over a farther one. per_w: pixels a thing at 1/depth w moves, over w."""
+    w = np.where((z > 0) & (z < 1e5), 1.0 / np.maximum(z, 1e-3), 0).astype(np.float32)
+    ok = w > 0
+    floor = float(np.percentile(w[ok], 0.5))
+    _, lab = cv2.distanceTransformWithLabels((~ok).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    v = np.zeros(lab.max() + 1, np.float32)
+    v[lab[ok]] = w[ok]
+    el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    own = cv2.dilate(((a > 0.004) | ok).astype(np.uint8), el(max(1, int(round(1.5 * scale))))) > 0
+    w = np.where(own, v[lab], floor).astype(np.float32)
+    w = cv2.morphologyEx(w, cv2.MORPH_CLOSE, el(max(1, int(round(2 * scale)))))
+    slope = 0.7 / max(per_w, 1e-3)
+    K = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], np.uint8), np.ones((3, 3), np.uint8)
+    r = int(np.clip(round(0.5 * near(w) + 1.5 * scale), 1, 6))     # what is nearer keeps its soft edge where it stands before something
+    w = cv2.dilate(w, el(r))
+    for i in range(400):
+        n = np.maximum(w, np.maximum(cv2.dilate(w, K[0]) - slope, cv2.dilate(w, K[1]) - 1.414 * slope))
+        if float(np.abs(n - w).max()) < 1e-6:
+            break
+        w = n
+    return cv2.GaussianBlur(w, (0, 0), 0.8)
+
+
 def along(a, spread):
     """The edge of a plane made even along itself and left as sharp as it is across. The light is cleaned in the render, the edge is not: two dozen looks
     for each pixel, a little more here and a little less there, and enlarged that is a row of small steps."""
@@ -155,7 +181,7 @@ class Planes:
 
 
 class Way:
-    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None, hum=0.0, swing=0.0, creep=None):
+    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None, hum=0.0, swing=0.0, creep=None, fine=False):
         """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out; sway {plane: metres};
         burn {candle: metres}; slide: lamps that wander from <n>_1 to <n>_3; passing(seconds since the start): more light, seen from the picture's own
         place (h, w, 3) or None, with passing.depth."""
@@ -216,7 +242,7 @@ class Way:
             a = p["alpha"]
             w = 1.0 / np.maximum(d[(d > 0) & (d < 1e5)], 1e-3) if ((d > 0) & (d < 1e5)).any() else np.array([0.1])
             apart = far * float(np.percentile(w, 98) - np.percentile(w, 2)) / 2
-            W = spread_depth(d, co, 0.8 * apart, s.ws / 1920)
+            W = fall_off(d, np.clip(a, 0, 1), co, 0.5 * far, s.ws / 1920) if fine and a is not None and (d > 0).any() and apart > 1 else spread_depth(d, co, 0.8 * apart, s.ws / 1920)
             box, al = (x0, y0, x1, y1), np.ones(S.shape[:2], np.float32) if a is None else np.clip(a, 0, 1)
             if a is not None:
                 spread = float(live.coc(c, 1.0 / max(float(np.median(w)), 1e-3)))
@@ -529,7 +555,7 @@ def main(argv):
         for it in P.meta["alive"]:
             if it["name"] == n:
                 it.update(speed=float(v), lean=float(lean), size=it.get("size", 1.0) * float(size_))
-    hum, swing = float(arg.pop("hum", 0.0)), float(arg.pop("swing", 0.0))
+    hum, swing, fine = float(arg.pop("hum", 0.0)), float(arg.pop("swing", 0.0)), bool(float(arg.pop("fine", 0)))
     creep = {a: (b, float(c), d) for a, b, c, d in (q.split(":") for q in arg.pop("creep", "").split(",") if q)}
     if swing and not any("lamp_2" in p["groups"] for p in P.meta["planes"]):      # a picture from before the lamp was a pair
         swing = 0.0
@@ -539,7 +565,7 @@ def main(argv):
             timed[n], base[n] = travels(v)
         else:
             base[n] = num(v)
-    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing, hum, swing, creep)
+    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing, hum, swing, creep, fine)
     if dst == "edges":                                             # only asks: does any plane end inside the picture on this way?
         n = int(round(secs * fps))
         us = a0 + (a1 - a0) * (curve(int(round(whole[0] * fps)), *ends)[int(round(whole[1] * fps)):][:n] if whole else curve(n, *ends))

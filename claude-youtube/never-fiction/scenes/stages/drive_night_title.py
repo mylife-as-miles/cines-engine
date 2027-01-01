@@ -13,6 +13,7 @@ camera moves. Every tuft stands at one distance instead, and each of its blades 
 """
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -114,5 +115,20 @@ if __name__ == "__main__":
     if a[0] == "still":
         t = T.Title(size)
         for s, o in zip(a[1].split(","), a[2].split(",")): T.printed(t.frame(float(s)), o)
+    elif a[0] == "stretch":                                                                  # stretch A B: only the pieces from picture A to picture B (multiples of 12), so that two can be drawn side by side; "final" joins them
+        import builtins
+        A, B = int(a[1]), int(a[2]); t = T.Title(size); tmp = ROOT / "out/gfx/parts/clips_0.07a"; old = tmp / f"p{A - 12:05d}.mp4"
+        if old.exists():                                                                     # the picture before this stretch once more: it has to be the one that is there
+            last = lambda f: (lambda c: [c.read()[1] for _ in range(12)][-1])(cv2.VideoCapture(str(f)))
+            pic = t.frame((A - 1) / T.F.FPS); o = tmp / f"again_{A - 1}.mp4"                  # through the same print, grain and coding: twelve times the same picture, so that the twelfth has the twelfth grain
+            r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}", "-r", str(T.F.FPS), "-i", "-", "-vf", T.grade(t.frame(5.5)).replace("{seed}", str(1000 + A - 12)) + ",scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(o)], input=pic.tobytes() * 12, check=True)
+            x, y = last(old).astype(np.float32), last(o).astype(np.float32); o.unlink(); g = lambda q, k: cv2.GaussianBlur(q, (0, 0), k); e = np.abs(g(x, 3) - g(y, 3)); m = g(x, 12) - g(y, 12)
+            print(f"0.07a picture {A - 1} again: differs by {e.mean():.2f} of 255 in the mean, {np.percentile(e, 99.9):.1f} at most; broad areas {m.mean():+.2f}, {np.percentile(np.abs(m), 99.9):.2f} at most", flush=True)
+            if e.mean() > .5 or np.percentile(np.abs(m), 99.9) > 1.2: raise SystemExit("the picture is not the same any more: draw all of them anew")
+        def steps(*q):
+            if len(q) < 3: yield from builtins.range(*q); return
+            yield from builtins.range(A, B, q[2])
+            raise SystemExit(0)
+        T.F.range = steps; T.F.clip(lambda s, w, h, i: t.frame(s), T.SECONDS + 1.0, ROOT / "out/clips/0.07a.mp4", size, vf=T.grade(t.frame(5.5)))
     elif a[0] == "final":
         out = Path(a[1]) if len(a) > 1 and a[1].endswith(".mp4") else ROOT / "out/clips/0.07a.mp4"; t = T.Title(size); T.F.clip(lambda s, w, h, i: t.frame(s), T.SECONDS + 1.0, out, size, vf=T.grade(t.frame(5.5)))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The film's sound without its voices, in four parts that lie ready for the edit's mixer (edit/mix.py).
 
-    /root/venv-gfx/bin/python audio/tools/parts.py [--cut edit/cut.json] [--out out/score/stems] [--tune carol|lullaby] [--only rooms,effects]
+    /root/venv-gfx/bin/python audio/tools/parts.py [--cut edit/cut.json] [--out out/score/stems_voice] [--tune carol|lullaby] [--only rooms,effects]
         -> music.wav     the clock, the low line, strings: everything but her tune
            tune.wav      Maria's tune, and the soft piano under it
            effects.wav   what happens in the picture
@@ -299,7 +299,7 @@ def look(name, x, C):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--cut", default=os.path.join(ROOT, "edit/cut.json"))
-    a.add_argument("--out", default=os.path.join(ROOT, "out/score/stems"))
+    a.add_argument("--out", default=os.path.join(ROOT, "out/score/stems_voice"))
     a.add_argument("--tune", default="carol", choices=["carol", "lullaby"])
     a.add_argument("--only", help="some of the parts: music (with the tune), effects, rooms; the others stay as they are, if they belong to this cut")
     a = a.parse_args()

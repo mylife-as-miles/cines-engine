@@ -62,6 +62,31 @@ def folder(cut):
     return P("out/score", min(there)[1] if there else "stems")
 
 
+def spoken(cut, without=()):
+    """[(row, when its first word begins, when its last word ends)] on the film's clock. A take has a little silence round its words: where they really begin is heard in the file."""
+    o = []
+    for r in cut["rows"]:
+        if r["id"] in without or not r.get("file") or r["kind"] == "t": continue
+        a, b = r["t"], r["said"]
+        if r.get("voice") == "take":
+            y = O.ff_read(P(r["file"])); y = y.mean(1) if y.ndim > 1 else y; w = SR // 100; e = np.sqrt((y[:len(y) // w * w].reshape(-1, w) ** 2).mean(1)); on = np.flatnonzero(e > e.max() * .01)
+            if len(on): a, b = r["t"] + on[0] / 100, r["t"] + (on[-1] + 1) / 100
+        o.append((r["id"], a, b))
+    return o
+
+
+def gentle(cut, t0, t1, start, end, without=()):
+    """The soft start and end of a piece from t0 to t1, made so short that no word lies in them (5 ms is left, against a click), and what was changed."""
+    told = []
+    for i, a, b in spoken(cut, without):
+        if b <= t0 or a >= t1: continue
+        room = max(.005, round(float(a - t0) - .01, 3))
+        if start > room: told.append(f"soft start {start:.3g} s cut to {room:.3g} s: the first word of {i} begins {max(a - t0, 0):.2f} s into the piece"); start = room
+        room = max(.005, round(float(t1 - b) - .01, 3))
+        if end > room: told.append(f"soft end {end:.3g} s cut to {room:.3g} s: the last word of {i} ends {max(t1 - b, 0):.2f} s before the end of the piece"); end = room
+    return start, end, told
+
+
 def narrator(cut, n, say, without=()):
     """All takes on one mono track, or None."""
     x, had = np.zeros(n, np.float32), 0

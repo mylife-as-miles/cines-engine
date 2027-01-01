@@ -69,7 +69,7 @@ def along(X):
     return np.c_[np.zeros(len(X)), np.cumsum(np.linalg.norm(np.diff(X, axis=1), axis=-1), 1)]
 
 
-def round_crown(X, c, lift=0.007, wide=0.078, cell=0.006, log=print):
+def round_crown(X, c, lift=0.007, wide=0.078, cell=0.006, even=0.0, log=print):
     """The top of the head seen against a window: a flat place or a step in the outline is drawn taut, and the whole is rounded up by
     `lift`. Roots stay on the skin; a centimetre on, the hair has its height."""
     from scipy.interpolate import LinearNDInterpolator, RegularGridInterpolator
@@ -90,12 +90,16 @@ def round_crown(X, c, lift=0.007, wide=0.078, cell=0.006, log=print):
     rho = np.hypot(gx, gy)
     have = np.isfinite(Z) & (rho < wide + 0.022)
     soft = gaussian_filter(np.where(have, Z, 0), 1.0) / np.maximum(gaussian_filter(have.astype(float), 1.0), 1e-3)
+    other = np.where(have & have[::-1], np.clip(soft[::-1] - soft, 0, 0.012), 0) * even      # the lower side of a parting comes up to the other
+    other = gaussian_filter(other, 0.8)
+    soft = soft + other
     p = np.c_[gx[have], gy[have], soft[have]]
     H = ConvexHull(p)
     up = np.unique(H.simplices[H.equations[:, 2] > 0.05])
     hull = LinearNDInterpolator(p[up, :2], p[up, 2])(gx, gy)
     taut = np.where(np.isfinite(hull) & have, np.clip(hull - soft, 0, 0.009), 0)
     fade = smooth((wide + 0.006 - rho) / 0.030)
+    taut = taut + other
     add = gaussian_filter(taut, 1.3) * fade + lift * np.clip(1 - (rho / wide) ** 2, 0, 1) ** 1.4
     f = RegularGridInterpolator((g, g), add, bounds_error=False, fill_value=0.0)
     up = f(d[..., :2]) * smooth(along(X) / 0.014) * smooth((d[..., 2] - 0.010) / 0.030)

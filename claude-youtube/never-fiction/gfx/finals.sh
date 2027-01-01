@@ -9,5 +9,6 @@ for i in "$@"; do
   p=out/gfx/parts/clips_$i; [ -n "$AGAIN$PIECES" ] && rm -rf "$p"
   if [ -n "$PIECES" ]; then [ -d "${p/clips_/done_clips_}" ] || { echo "$i: no pieces kept"; continue; }; cp -r "${p/clips_/done_clips_}" "$p"; for ((k = ${PIECES%-*} / 12 * 12; k <= ${PIECES#*-}; k += 12)); do rm -f "$p/p$(printf %05d $k).mp4"; done; fi
   case $i in 0.03a|1.01a|4.17a|4.22a) f=gfx/photo/photo.py;; 0.07a) f=gfx/title.py;; 4.05b|4.07a|4.08a|4.08b|4.10a) f=gfx/court.py;; 2.07a|3.05b|3.12a|3.17b|4.01a|4.07b|4.10b) f=gfx/table/acts.py;; *) f=gfx/table/record.py;; esac
-  bash gfx/long.sh $PY $f final "$i" || echo "$i failed"
+  bash gfx/long.sh $PY $f final "$i" || { echo "$i failed"; continue; }
+  LIGHT_NAME=gfx_check ${LIGHT:-/tmp/claude-0/s/649034347245/scratchpad/bin/light} $PY edit/clip_check.py "out/clips/$i.mp4" 2>&1 | grep -v -i fontconfig      # length, brightness, grain, pictures laid over each other
 done

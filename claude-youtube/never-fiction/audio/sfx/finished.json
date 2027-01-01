@@ -80,6 +80,15 @@
   "quietest": -24.8,
   "true_peak": -11.9
  },
+ "amb_landing": {
+  "kind": "bed",
+  "made_of": "amb_landing_made.wav",
+  "seconds": 24.0,
+  "lufs": -24.0,
+  "loudest": -23.1,
+  "quietest": -24.8,
+  "true_peak": -13.4
+ },
  "amb_lockers": {
   "kind": "bed",
   "made_of": "amb_lockers_made.wav",
@@ -169,6 +178,15 @@
   "loudest": -16.4,
   "quietest": -42.6,
   "true_peak": -8.3
+ },
+ "amb_window_dusk": {
+  "kind": "bed",
+  "made_of": "amb_window_dusk_made.wav",
+  "seconds": 28.0,
+  "lufs": -24.0,
+  "loudest": -22.1,
+  "quietest": -27.1,
+  "true_peak": -11.3
  },
  "sfx_car_arrive": {
   "kind": "shot",

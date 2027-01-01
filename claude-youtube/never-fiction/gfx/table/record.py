@@ -252,7 +252,7 @@ class SheetHomicide(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = 
 # ---------------------------------------------------------------- calendar, watch
 class Calendar:
     """2.12 A paper calendar. Day after day is struck off in pencil, and the lamp goes along, until only the 20th is left in its light."""
-    seconds = 5.0; mid = (.0, .0, 0.0)
+    seconds = 5.0; mid = (.0, .0, 0.0); step = 1; n = 20
 
     def __init__(s, e):
         papers(e, 41, size=K.CAL["size"], curl=(.8, 1.1)); x, y = K.day(20); s.rot = -5.0; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.at = lambda n: (c[0] + K.day(n)[0] * math.cos(r) - K.day(n)[1] * math.sin(r), c[1] + K.day(n)[0] * math.sin(r) + K.day(n)[1] * math.cos(r))

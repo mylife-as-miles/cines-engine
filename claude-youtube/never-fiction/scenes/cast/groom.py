@@ -138,7 +138,8 @@ def groom(X, S, hang, need, k, head, inside, field, bare, rng, log=print):
     X = flatten(X.copy(), hang * free_[:, None], 22)
     # the outline: close to the head, and from there in one line
     X = closer_to_the_head(X, head, bare, *k.get("close", [0.42, 0.55, 0.72]))
-    X = one_line(X, S, head, who)
+    if not k.get("lifted"):                                         # over two hands it takes the line that it fell in
+        X = one_line(X, S, head, who)
     X = flatten(X, free_[:, None] * smooth((S - 0.05) / 0.05), 5)
     if k.get("even"):                                              # without a scarf nothing holds it at the neck: one smooth fall from under the skull
         X = flatten(X, free_[:, None] * smooth((head[2] + 0.035 - X[..., 2]) / 0.07), k["even"])

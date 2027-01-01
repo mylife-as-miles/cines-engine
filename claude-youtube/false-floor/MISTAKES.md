@@ -105,6 +105,10 @@ new production; add to it after one.
 | In an older shot only every fourth picture was drawn and the three between were mixed from their neighbours: two photographs lay over each other, a few pixels apart | Draw every picture of a move; the clip check looks for sharpness that rises and falls in a fixed beat |
 | Cigarette smoke drawn as one even line read as a cable, and steam with a sharp edge as a pen drawing | Smoke is fine and even only for the first third, then wider, weaker and parted, and it drifts; steam has no edge at all |
 | A small thing hidden from the camera alone left its shadow behind, a black spot on a pale door | What is taken out of a picture is taken out with its shadow |
+| A piece shown alone began with a soft fade that lay on the first word, and the word was lost | A fade never lies on a word: the joiner measures where the first and last word begin and end, and shortens the fade |
+| The line reckoned a street at night with less memory than it took, and the machine ended two big jobs | Read the real peak of every kind of job from its run and correct the line's number the same day |
+| A check compared the grain of two joined stretches, called a good stretch different and stopped the filming without anyone noticing | When a job ends much sooner than planned, read its last lines before saying that it runs |
+| After a stop, jobs came back into the line by themselves: a script around them handed in the next one | To stop a helper's work, stop the script that hands in the jobs first, then the jobs |
 
 ## Protecting people
 

@@ -437,6 +437,21 @@ def room_hall(r, seconds=26.0):
     return loop(x + passing(r, n, 11, 60, 260, -9))
 
 
+def room_landing(r, seconds=26.0):
+    """The landing upstairs, with the lamp that burns behind the shut door: closer and higher up than the hall, carpet, its hum only a shade."""
+    n = N(seconds)
+    x = air(r, n, [(30, -18), (90, -4), (170, 0), (330, -4), (700, -13), (1500, -24), (4000, -36), (12000, -48)], 0.5, 0.2)
+    lamp = band(mains(r, n, [(2, -13), (4, -17), (6, -21), (8, -27), (12, -33)], 0.08), None, 420, 1)
+    return loop(x + 0.5 * small_room(lamp, r, 0.4, -6, 700)[:n] + passing(r, n, 15, 60, 200, -15))
+
+
+def window_dusk(r, seconds=30.0):
+    """The street at the end of an afternoon, as it comes through a shut kitchen window: cars that go home, without an edge."""
+    n = N(seconds)
+    x = air(r, n, [(30, -10), (70, 0), (150, -2), (300, -8), (600, -19), (1500, -34), (6000, -50)], 1.0, 0.2)
+    return loop(band(x + passing(r, n, 5.5, 65, 420, 0), None, 650, 2))
+
+
 def room_plain(r, seconds=26.0):
     """A bedroom that nobody lives in: shut window, grey air."""
     n = N(seconds)

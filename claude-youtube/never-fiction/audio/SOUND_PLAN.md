@@ -8,7 +8,7 @@ checked was checked by measurement, and the last section lists what only a perso
 From the film's folder, after any change of time, place, light or words (`GFXPY` is the graphics Python):
 
 ```sh
-GFXPY audio/tools/parts.py            # edit/cut.json -> out/score/stems/{music,tune,effects,rooms}.wav + stems.json
+GFXPY audio/tools/parts.py            # edit/cut.json -> out/score/stems_voice/{music,tune,effects,rooms}.wav + stems.json
 GFXPY edit/mix.py                     # voices + the four parts -> out/film/sound/whole.m4a, -14 LUFS
 ```
 
@@ -78,7 +78,7 @@ Levels are LUFS where nobody speaks / under the words.
 | headlines | 4.14 to 4.21 | what belongs under her tune, without the tune | -26.5 / -33 |
 | home | 4.17 to 4.23 | the last line, alone: the only time in the film that it reaches its end | -21.5 / -27 |
 
-Today's times of every cue are in `out/score/stems/stems.json`. In his scenes there are no deep basses, no high metal and no half steps. No
+Today's times of every cue are in `out/score/stems_voice/stems.json`. In his scenes there are no deep basses, no high metal and no half steps. No
 stroke of the clock falls on a cut (`score.py` moves the bar by up to 0.9 s for that). Each note of her tune is measured in the room and
 brought onto its line, so no note falls out.
 
@@ -113,8 +113,10 @@ next in 0.4 s.
 | evidence_table, photo | a quiet room with one lamp; under her photograph a kitchen |
 | student_room | a television through a wall: invented voices without a word in them, no programme. It stops dead in 2.10 and in 2.29 |
 | teaching_lab, lockers | ventilation; the tubes hum from the moment they wake in the picture |
-| her_kitchen, friend_room, suitcase_hall | a fridge, a warm flat, the street when the door is open |
+| her_kitchen | a fridge; at dusk also the street through the shut window, cars that go home; from outside only the street |
+| friend_room, suitcase_hall | a warm flat, the street when the door is open |
 | shared_hall, plain_room | stairs and pipes, a shut window |
+| shared_hall, the landing upstairs | closer and softer than the hall; behind the shut door the hum of the lamp that shines under it, and nothing else: no radio, no voices, no steps |
 | drive_night | a damp street and a far road; by day more traffic; in the blue scenes a police car that stands with its engine running |
 | pavement, court | wind in a hedge; a large empty room |
 | romania_table | a stove, a candle, snow outside; in the early evening somebody lays a table two rooms away |

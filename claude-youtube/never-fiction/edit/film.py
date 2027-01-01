@@ -10,7 +10,7 @@ its length, its move or its print has changed. --silent leaves the sound out, --
 --final joins nothing as long as a shot has no final picture (edit/waiting.json names pictures that are being made again): it makes the
 shots that are ready and says what it waits for. --without 0.06 leaves the narrator's line of that row out (a real voice that is there is heard).
 --lead-in 1.2 begins so many seconds earlier, with the end of the shot before, if that one is final.
---soft-end 1.3 lets the sound go in the last seconds: for a part that is looked at alone, because in the film the music goes on there.
+--soft-end 1.3 lets the sound go in the last seconds: for a part that is looked at alone, because in the film the music goes on there. --soft-start the same at the beginning. Neither ever lies on a word: if a line begins or ends inside it, it is made shorter and says so.
 --spare lets the last shot run on to the end of its clip, without the words that begin there in the film: for a part that is shown alone.
 --look sheet.png makes no film: it puts the first, middle and last frame of every shot into one picture, in seconds.
 
@@ -349,6 +349,9 @@ def main():
     if not a.silent:
         import mix
         sound, heard = mix.make(film_cut, t0, t1, os.path.join(OUT, "sound", name), without, late); note("SOUND", ["  " + x for x in heard])
+        if a.soft_start or a.soft_end:
+            a.soft_start, a.soft_end, told = mix.gentle(film_cut, t0, t1, a.soft_start, a.soft_end, without)
+            for x in told: print(x)
         ways = [f"afade=t=in:d={a.soft_start}:curve=hsin"] * bool(a.soft_start) + [f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin"] * bool(a.soft_end)
         if ways: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", ",".join(ways), "-c:a", "pcm_s24le", soft], check=True); sound = soft
     join(files, sound, f)

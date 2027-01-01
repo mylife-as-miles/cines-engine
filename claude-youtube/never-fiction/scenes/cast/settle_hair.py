@@ -164,7 +164,8 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         own = np.linalg.norm(a["skin"].astype(float) - np.array(json.loads(str(a["joints"]))["head"]), axis=1) < 0.20
         low = hd.o - [0.24, 0.24, 0.13]
         X, R, C = bob(P0, c0, hd, skin[own], Field([], [(skin[own], own_faces(skin_t, own))], low, hd.o + [0.24, 0.24, 0.26]), F, k["bob"], rng, s=samples, beside=held(cid, pose, d), log=log)
-        X = round_crown(X, skull(skin, np.array(json.loads(str(d["joints"]))["head"])), k.get("crown", 0.002), log=log)
+        for _ in range(2):                                         # the second time takes what the first one's softness left of the step
+            X = round_crown(X, skull(skin, np.array(json.loads(str(d["joints"]))["head"])), k.get("crown", 0.004) / 2, log=log)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
         log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")
@@ -190,6 +191,7 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         now += triangles(mine.replace("-parts", "-scarf-parts"), lambda q: q == "scarf")
     after = Field(now, [(skin, skin_t)], lo, hi)
     bare = Field([], [(skin, skin_t)], lo, hi) if long else None
+    up = scarf and long and SPEC[cid]["poses"][pose].get("hair") == "lifted"      # both hands under it, lifting it out over the scarf
     log(f"  hair: {n} hairs, solids ready in {time.time() - t0:.0f} s, field {before.d.shape}")
     # how high each hair lies over what is under it, as it was styled: that order is kept
     h0, _ = before.at(X)
@@ -202,12 +204,18 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         front, nape = X[:, -1, 1] < head[1] - 0.015, X[:, 0, 2] < head[2] + 0.045                   # fall forward, half of the nape's
         draw = rng.random(lock.max() + 1)[lock]
         inside = (front & (draw < 0.95)) | (nape & (draw < 0.55)) | (draw < 0.10)
+        if up:                                                     # only what hangs before her shoulders is still in it
+            low = np.abs(X[..., 2] - head[2] - 0.02).argmin(1)
+            inside = X[np.arange(n), low, 1] < head[1] - 0.012
+            inside |= draw < 0.04
         log(f"  hair: {int(inside.sum())} hairs stay inside the scarf")
     if long:                                                       # grown past the editor's cut; cut to its own hem when it has settled
         more = (k.get("longer", 0) + 0.05) * np.clip((head[2] - 0.10 - X[:, -1, 2]) / 0.08, 0, 1)            # short hairs round the face stay short
         w = hang[:, 1:] * L
         L = L * (1 + hang[:, 1:] * (more / np.maximum(w.sum(1), 1e-6))[:, None])
         S = np.c_[np.zeros(n), np.cumsum(L, 1)]
+    if up:
+        X, hang = lifted(X, S, L, head, hang, ~inside)
     X0, V = X.copy(), np.zeros_like(X)
     pull = np.array([wind[0], wind[1], -9.81])
     dt = 1 / 120
@@ -261,6 +269,8 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         X, R, C, S, hang, inside, need = (v[keep] for v in (X, R, C, S, hang, inside, need))
         if not scarf:                                              # no scarf's end for hair to lie over
             k = {**k, "veil": -9.0, "even": k.get("even", 60)}
+        if up:
+            k = {**k, "lifted": True, "veil": -9.0}
         X, S, keep, big, mid, end, loose = groom(X, S, hang, need, k, head, inside, after, bare, rng, log)
         X, R, C, q = cut(X, R, C, S, end)
         hang = np.stack([np.interp(b_, a_, h) for a_, b_, h in zip(S, q, hang)])
@@ -305,6 +315,24 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")
+
+
+def lifted(X, S, L, head, hang, who, high=0.078, near=0.50):
+    """Hair held out behind her by both hands, drawn together a little, at the moment she lets it fall over them. Above `high` it
+    lies on the head as before; from there on it is free. near: how wide it stays."""
+    X, hang = X.copy(), hang.copy()
+    i = np.flatnonzero(who)
+    low = (X[i, :, 2] < head[2] + high) & (S[i] > 0.02)
+    at = np.where(low.any(1), low.argmax(1), X.shape[1] - 1)
+    s0 = np.take_along_axis(S[i], at[:, None], 1)
+    P = np.take_along_axis(X[i], at[:, None, None].repeat(3, 2), 1)
+    t = np.clip(S[i] - s0, 0, None)
+    x = head[0] + (P[..., 0] - head[0]) * (1 - (1 - near) * smooth(t / 0.14))
+    Y = np.stack([x, P[..., 1] + 0.97 * t, P[..., 2] + 0.05 * np.sin(np.clip(t / 0.10, 0, np.pi)) - 0.12 * t], -1)
+    X[i] = np.where((t > 0)[..., None], Y, X[i])
+    X[i] = relay(X[i], L[i])
+    hang[i] = smooth(t / 0.035)
+    return X, hang
 
 
 def last_touch(X, R, C, skin, skin_t, head, bare, cloth, rng, k, log):

@@ -49,8 +49,10 @@ CAMERAS = {
     "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, over=1.23, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
     # 1.04: from behind her, out of the corner by the table: the lit shade on the left, she a third from the right edge, in front of the last blue of the window
-    "maria_window": dict(loc=(-1.200, -2.200, 1.440), aim=(-0.418, 0.406, 1.447), lens=58, focus="maria_back", fstop=3.5, state="dusk", over=1.10, hide=("k_wall_near",), gone=("m_flower", "m_lemon", "m_house", "m_bird", "m_dot"),      # so small and in this light the other magnets were dark spots; gone, not hidden: a hidden thing leaves its shadow
-                         hair={"head": (-0.90, 0.30, 1.78, (1.0, 0.66, 0.34), 14.0, 0.30, 0.90), "pool": (0.72, -0.62, 1.72, SNOW, 9.0, 0.16, 0.90)}, gains={"head": 1.0, "pool": 1.0}, beads=0,
+    "maria_window": dict(loc=(-1.200, -2.200, 1.440), aim=(-0.5168, 0.4329, 1.5046), lens=66, focus="maria_back", fstop=3.5, state="dusk", over=1.10, hide=("k_wall_near",), gone=("m_flower", "m_lemon", "m_house", "m_bird", "m_dot"),      # so small and in this light the other magnets were dark spots; gone, not hidden: a hidden thing leaves its shadow
+                         hair={"head": (-0.90, 0.30, 1.78, (1.0, 0.70, 0.42), 170.0, 0.30, 0.90), "pool": (0.72, -0.62, 1.72, SNOW, 70.0, 0.16, 0.90),
+                               "small": (-0.35, 1.15, 1.90, (1.0, 0.78, 0.55), 160.0, 0.70, 0.90)},
+                         gains={"head": 0.75, "pool": 1.0, "small": (0.25, 0.30, 0.35)}, beads=0,
                          spots={"maria": ((-0.080, 0.445, 0.0), 0.0)}, cast={"maria": "window"}, final_res=BIG),
     # the same night from the road
     "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, cast={"partner": "phone"}, final_res=BIG),

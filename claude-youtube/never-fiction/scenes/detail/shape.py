@@ -5,9 +5,12 @@ The place is built already; objects are found by name, keep their name, and stay
 """
 import importlib
 
+import bpy
+
 
 def _of(module, name="dress"):
     def dress(cam=None):
+        bpy.context.view_layer.update()                       # the place was built a moment ago: only now Blender knows where each thing stands
         getattr(importlib.import_module(f"detail.{module}"), name)(cam)
     return dress
 

@@ -2211,7 +2211,7 @@ def outfit(cid, pose, names, name=None, log=print):
         if how[n]["key"] == "trousers" and "coat" in names[k + 1:]:       # only what can be seen below a long coat
             c = G["coat"]
             low_ = c.P[np.isin(np.arange(len(c.P)), c.T[~np.isin(c.piece, [i for i, q in enumerate(c.names) if q.startswith(("sleeve", "cuff", "belt"))])]), 2]
-            drop |= g.P[g.T][..., 2].min(1) > np.percentile(low_, 0.5) + 0.16
+            drop |= g.P[g.T][..., 2].min(1) > np.percentile(low_, 0.5) + 0.28
         if n == "top" and "coat" in names[k + 1:]:
             drop |= ~out_of_coat(g)
         if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]) and not h.get("whole"):
