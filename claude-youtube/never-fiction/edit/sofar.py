@@ -9,30 +9,30 @@ take = lambda row, at=0.0, a=0.0, z=None: dict(k="n", f=f"out/vo/lines/{row.repl
 real = lambda f, a, z, at=0.0: dict(k="r", f=f, a=a, z=z, at=at)
 # picture (story/<scene> or a clip), frames, voices, sounds of our own (kind, second, dB)
 PLAN = [
-    ("story/half_past", 127, [take("0.01", .25)], [("open", 1.25, -25)]),
+    ("story/half_past", 127, [take("0.01", .25)], [("open", 1.25, -29)]),
     ("0.02a", 117, [take("0.02", .655)], []),
-    ("story/no_idea", 90, [take("0.04", .16, 1.50)], [("slide", .6, -28), ("set", 1.75, -30)]),
+    ("story/no_idea", 90, [take("0.04", .16, 1.50)], [("slide", .6, -34)]),
     ("0.05a", 93, [take("0.05", .01)], []), ("0.05b", 46, [], []),
-    ("story/check_out", 102, [real(BODY, 50.2, 53.5, .35)], [("pluck", .0, -31)]),
+    ("story/check_out", 102, [real(BODY, 50.2, 53.5, .35)], []),
     ("0.07a", 156, [], []),
-    ("story/maria", 153, [take("1.01", .15)], [("pluck", 1.95, -33), ("pluck2", 3.5, -34)]),
-    ("story/sisters", 208, [take("1.02", .01)], [("pluck", 2.3, -33)]),
-    ("story/the_night_she_died", 157, [take("1.03")], [("papers", .0, -24), ("sweep", 4.05, -22)]),
+    ("story/maria", 153, [take("1.01", .15)], []),
+    ("story/sisters", 208, [take("1.02", .01)], []),
+    ("story/the_night_she_died", 157, [take("1.03")], [("papers", .0, -28), ("sweep", 4.05, -28)]),
     ("story/better_life", 174, [take("1.04", .01)], []),
-    ("story/her_father", 284, [take("1.05", .01)], [("pluck2", 10.5, -33)]),
+    ("story/her_father", 284, [take("1.05", .01)], []),
     ("2.06a", 142, [take("2.06", .02)], []),
-    ("story/locker", 206, [take("2.08")], [("shot", 1.7, -25), ("shot", 3.6, -25), ("shot", 5.9, -25)]),
+    ("story/locker", 206, [take("2.08")], [("shot", 1.7, -31), ("shot", 3.6, -31), ("shot", 5.9, -31)]),
     ("2.10a", 95, [take("2.10", .01)], []),
     ("story/tape", 199, [real(BODY, 29.98, 38.25)], []),
-    ("story/attacked", 411, [real(BODY, 40.98, 57.95)], [("slide", 13.3, -31)]),
-    ("story/under_arrest", 358, [take("3.17"), take("3.18", 7.5), real(BODY, 60.76, 66.0, 9.55)], [("slide", 1.9, -30), ("slide", 4.6, -31)] + [("tick", 8.3 + .135 * i, -27) for i in range(7)] + [("open", 9.45, -23)]),
+    ("story/attacked", 411, [real(BODY, 40.98, 57.95)], []),
+    ("story/under_arrest", 358, [take("3.17"), take("3.18", 7.5), real(BODY, 60.76, 66.0, 9.55)], [("open", 9.45, -27)]),
     ("3.20a", 59, [take("3.20")], []), ("3.22a", 119, [take("3.22", .02)], []), ("3.22b", 119, [], []),
     ("4.02a", 80, [take("4.02", .02, 0, 3.28)], []),
     ("story/no_comment", 447, [real(NEWS, 0, 18.6)], [("relay", .0, -28)]),
     ("4.06a", 157, [take("4.06")], []),
     ("story/stand_up", 77, [real(COURT, 10.9, 14.1)], []),
-    ("story/nightmare", 463, [real(NEWS, 138.62, 157.9)], [("slide", 13.4, -32)]),
-    ("story/life", 226, [real(COURT, 104.6, 114.0)], [("slide", 3.5, -30)]),
+    ("story/nightmare", 463, [real(NEWS, 138.62, 157.9)], []),
+    ("story/life", 226, [real(COURT, 104.6, 114.0)], []),
     ("story/take_down", 34, [real(COURT, 178.45, 179.78)], []),
     ("story/the_rest_of_their_lives", 390, [real(NEWS, 88.93, 104.75)], []),
     ("4.14a", 204, [take("4.14")], []),
@@ -47,11 +47,7 @@ def band(x, lo, hi):
 def made(kind, r):
     n = lambda s: int(s * SR); t = lambda s: np.arange(n(s)) / SR; noise = lambda s: r.standard_normal((n(s), 2))
     if kind in ("slide", "sweep"): L = 1.0 if kind == "slide" else 1.6; u = t(L) / L; e = np.sin(np.pi * np.clip(u, 0, 1)) ** 2 * (1 - u) ** .6; x = band(noise(L), 260, 2600) * e[:, None] + .5 * band(noise(L), 1800, 6500) * (e ** 2)[:, None]; return x
-    if kind == "set": q = t(.35); return (np.sin(2 * np.pi * 92 * q) * np.exp(-q * 26) + .25 * np.sin(2 * np.pi * 173 * q) * np.exp(-q * 40))[:, None] * np.ones(2) + band(noise(.35), 300, 1800) * np.exp(-q * 70)[:, None] * .8
     if kind == "shot": q = t(.3); x = np.zeros((n(.3), 2)); x += band(noise(.3), 900, 5200) * np.exp(-q * 95)[:, None]; k = n(.07); x[k:] += .7 * (band(noise(.3), 700, 4200) * np.exp(-q * 80)[:, None])[:-k]; return x
-    if kind == "tick": q = t(.12); return (np.sin(2 * np.pi * 1900 * q) * np.exp(-q * 190) + .6 * np.sin(2 * np.pi * 720 * q) * np.exp(-q * 110))[:, None] * np.ones(2) + band(noise(.12), 1500, 6000) * np.exp(-q * 260)[:, None] * .6
-    if kind in ("pluck", "pluck2"):
-        f, L = (146.8 if kind == "pluck" else 220.0), 2.6; q = t(L); x = sum(np.sin(2 * np.pi * f * k * (1 + .00011 * k * k) * q + k) * np.exp(-q * (1.5 + .9 * k)) / k ** 1.5 for k in range(1, 9)); return (x * np.minimum(q / .004, 1))[:, None] * np.ones(2)
     if kind == "open": L = 1.3; u = t(L) / L; e = np.minimum(u / .55, 1) ** 2 * np.where(u > .55, np.exp(-(u - .55) * 9), 1); return band(noise(L), 60, 520) * e[:, None] * 1.4 + band(noise(L), 700, 2600) * (e ** 2)[:, None] * .22
     if kind == "relay": q = t(.2); return band(noise(.2), 500, 3600) * np.exp(-q * 150)[:, None] + (np.sin(2 * np.pi * 120 * q) * np.exp(-q * 45))[:, None]
     if kind == "papers":

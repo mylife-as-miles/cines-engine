@@ -28,3 +28,4 @@ Read before changing anything. Started 1 January 2027.
 | "He smiles." | Cut from 4.02, with the sentence before it: now it can be seen |
 | The sentence | The judge says it himself (4.10), instead of the narrator |
 | Gold | Maria's, and of those who looked for her or answered for her: the partner, the friend, the officers, the judge, the detective. The thread turns cold while he speaks |
+| How far the graphics go | The author, later that evening: "don't make it too much on everything ... It should be a serious dark stuff too, that feels dark and also lively ... since it's a crime channel." Darker grounds, smaller type, thin thread, fewer effects and sounds: `GRAPHICS.md`, "Serious first" |

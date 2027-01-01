@@ -1,7 +1,7 @@
 """The one graphic world of this film: every real thing (a recording, a page, a photograph, a number) is a card in the same space, and one gold thread runs
 through all of it. The thread is the sound wave while a real person speaks; between voices it leads the eye, underlines and ties.
 Pictures are made with skia, deterministic: a scene is a function of time. Sizes are pixels of a 1920x1080 picture at the distance where z = 0; x right, y down, z away.
-The ground is never black: it is a coloured cloth lit by whatever plays on the cards. Recordings are cropped and placed, never graded, redrawn or slowed."""
+Serious first (the author: "don't make it too much on everything ... a serious dark stuff"): the ground is a dark cloth, deep in colour, and what plays on the cards is the light in it. Recordings are cropped and placed, never graded, redrawn or slowed."""
 import math, os, subprocess, sys
 from pathlib import Path
 import cv2, numpy as np, skia, uharfbuzz as hb
@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]; sys.path[:0] = [str(ROOT / "gfx")]
 import film as F  # noqa: E402
 W, H, FPS, D0 = 1920, 1080, F.FPS, 1700.0
 V = ROOT / "out/archive/video"; BODY, NEWS, COURT = V / "sky_bodycam_nov.mp4", V / "sky_report_dec.mp4", V / "sky_judge_sentence.mp4"
-GOLD, PAPER, COLD, INK = (236, 178, 74), (244, 237, 222), (126, 205, 190), (22, 26, 26)
+GOLD, PAPER, COLD, INK = (222, 170, 84), (232, 227, 216), (146, 190, 182), (22, 26, 26)
 GROUND = dict(cold=((16, 58, 62), (5, 20, 26)), home=((150, 88, 34), (52, 26, 14)), record=((44, 78, 58), (14, 28, 22)), night=((34, 50, 84), (10, 15, 30)))
 SAMPLE = skia.SamplingOptions(skia.CubicResampler.Mitchell()); LIN = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 
@@ -172,12 +172,24 @@ def weave():
 
 def ground(c, cam, mood, glow=(), t=0.0, level=1.0, z=420.0):
     """The coloured cloth behind everything. glow: [(image of the recording, x, y, size, strength)], its own light thrown on the cloth."""
-    hi, lo = [np.array(v) for v in (GROUND[mood] if isinstance(mood, str) else mood)]; c.clear(skia.Color(*[int(v * level) for v in lo]))
+    hi, lo = [np.array(v) for v in (GROUND[mood] if isinstance(mood, str) else mood)]; hi, lo = hi * .40, lo * .42; c.clear(skia.Color(*[int(v * level) for v in lo]))
     (x, y), k = cam.point((960 + 90 * math.sin(t * .11), 430, z)); p = skia.Paint(Shader=skia.GradientShader.MakeRadial((float(x), float(y)), 1500 * k, [skia.Color(*[int(v * level) for v in hi]), skia.Color(*[int(v * level) for v in (hi * .45 + lo * .55)]), skia.Color(*[int(v * level) for v in lo])], [0, .5, 1])); c.drawPaint(p)
     for im, gx, gy, size, s in glow:
         (x, y), k = cam.point((gx, gy, z)); r = size * k; c.save(); q = skia.Paint(Alphaf=s, BlendMode=skia.BlendMode.kScreen); m = skia.Image.fromarray(light_of(im, r), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType) if isinstance(im, np.ndarray) else im
         c.drawImageRect(m, skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), LIN, q); c.restore()
+    h = haze(); (x, y), k = cam.point((960, 540, z * .5)); d = math.sin(t * .05) * 260; c.save(); c.translate(x, y); c.scale(k * 1.5, k * 1.5); c.drawImageRect(h, skia.Rect.MakeXYWH(-1100 + d + t * 7, -640 - t * 4, 2200, 1280), LIN, skia.Paint(BlendMode=skia.BlendMode.kSoftLight, Alphaf=.75)); c.restore()
     e = Card(2400, 1400, (960, 540, z), (0, 0, 0), 2.1); c.save(); c.concat(cam.plane(e.M())); c.drawImage(weave(), 0, 0, LIN, skia.Paint(BlendMode=skia.BlendMode.kSoftLight, Alphaf=.55)); c.restore()
+
+
+_haze = None
+def haze():
+    """Smoke in the light: it drifts, hardly seen, so that the dark is never a flat colour."""
+    global _haze
+    if _haze is None:
+        r = np.random.default_rng(21); g = np.zeros((360, 620), np.float32)
+        for n, w in ((4, 1.0), (8, .6), (16, .32), (32, .15)): g += w * cv2.resize(r.standard_normal((n, n * 2)).astype(np.float32), (620, 360), interpolation=cv2.INTER_CUBIC)
+        g = np.clip(118 + 44 * g / g.std(), 0, 255); yy, xx = np.mgrid[-1:1:360j, -1:1:620j]; m = np.clip(1.15 - np.hypot(xx, yy), 0, 1); _haze = image(np.dstack([(128 + (g - 128) * m).astype(np.uint8)] * 3))
+    return _haze
 
 
 def light_of(a, r):
@@ -206,7 +218,7 @@ def _spline(p, n):
 def carry(pts, voice, t, amp=70.0, speed=1500.0, freq=26.0, start=0.0, end=1.0, soft=.10):
     """The voice runs along the line: its loudness leaves the beginning and travels on, and the thread swings as wide as it is loud."""
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts[:, :2], axis=0), axis=1))]; L = max(d[-1], 1); u = d / L; e = voice(t - d / speed) * np.clip((u - start) / soft, 0, 1) * np.clip((end - u) / soft, 0, 1)
-    k = d / freq; y = (np.sin(k * 2.1 - t * 29) * .62 + np.sin(k * 3.7 + 1.3 - t * 41) * .38) * amp * e; o = pts.copy(); g = np.gradient(pts[:, :2], axis=0); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-6; o[:, 0] -= g[:, 1] * y; o[:, 1] += g[:, 0] * y; return o
+    k = d / freq; y = (np.sin(k * 2.1 - t * 17) * .62 + np.sin(k * 3.7 + 1.3 - t * 24) * .38) * amp * .62 * e; o = pts.copy(); g = np.gradient(pts[:, :2], axis=0); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-6; o[:, 0] -= g[:, 1] * y; o[:, 1] += g[:, 0] * y; return o
 
 
 def turned(t, *his):
@@ -214,9 +226,9 @@ def turned(t, *his):
     u = max([smooth(a - .22, a + .05, t) * (1 - smooth(b - .05, b + .35, t)) for a, b in his] or [0]); return tuple(mix(a, b, u) for a, b in zip(GOLD, COLD))
 
 
-def thread(c, cam, pts, a=0.0, b=1.0, col=GOLD, wide=6.0, shadow=.5, alpha=1.0, floor=60.0, glow=.35):
+def thread(c, cam, pts, a=0.0, b=1.0, col=GOLD, wide=6.0, shadow=.5, alpha=1.0, floor=60.0, glow=.16):
     """Draws the part a..b of a line through space."""
-    n = len(pts); i, j = int(clamp(a) * (n - 1)), int(math.ceil(clamp(b) * (n - 1)))
+    wide *= .62; n = len(pts); i, j = int(clamp(a) * (n - 1)), int(math.ceil(clamp(b) * (n - 1)))
     if j - i < 1 or alpha <= 0: return
     def path(off):
         q = (pts[i:j + 1] + off) @ cam.P[:, :3].T + cam.P[:, 3]; q = q[:, :2] / q[:, 2:]; p = skia.Path(); p.addPoly([skia.Point(float(a), float(b)) for a, b in q], False); return p
@@ -224,7 +236,7 @@ def thread(c, cam, pts, a=0.0, b=1.0, col=GOLD, wide=6.0, shadow=.5, alpha=1.0, 
     def pen(cl, w, al, bl=0): p = ink(cl, al * alpha, bl); p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(w * k); p.setStrokeCap(skia.Paint.kRound_Cap); p.setStrokeJoin(skia.Paint.kRound_Join); return p
     if shadow: c.drawPath(path(np.array([10, 20, floor])), pen((0, 0, 0), wide * 1.3, shadow, 7 * k))
     m = path(z0)
-    if glow: c.drawPath(m, pen(col, wide * 3.2, glow, 12 * k))
+    if glow: c.drawPath(m, pen(col, wide * 3.4, glow, 10 * k))
     dark = tuple(v * .52 for v in col); c.drawPath(m, pen(dark, wide, 1)); hi = tuple(min(255, v * 1.06 + 14) for v in col); c.drawPath(path(np.array([-wide * .12, -wide * .16, 0])), pen(hi, wide * .62, 1))
 
 
@@ -240,10 +252,10 @@ GRAIN = np.array([1.5 + 2.4 * math.sin(math.pi * min(1, (v / 255) ** .7)) for v 
 
 
 _vig = None
-def finish(a, glow=.16, i=0):
+def finish(a, glow=.10, i=0):
     """Light that is brighter than paper spreads a little; the corners fall off."""
     global _vig
-    if _vig is None: yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = ((xx / W - .5) ** 2 * 1.15 + (yy / H - .5) ** 2) * 2; _vig = (1 - .26 * d ** 1.15)[..., None]
+    if _vig is None: yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = ((xx / W - .5) ** 2 * 1.15 + (yy / H - .5) ** 2) * 2; _vig = np.clip(1 - .52 * d ** 1.1, 0, 1)[..., None]
     a = a.astype(np.float32); s = cv2.resize(a, (W // 4, H // 4), interpolation=cv2.INTER_AREA); s = np.maximum(s - 120, 0); s = cv2.GaussianBlur(s, (0, 0), 5) * .5 + cv2.GaussianBlur(s, (0, 0), 22) * .5; a += cv2.resize(s, (W, H)) * glow
     return np.clip(grained(a * _vig, i) + .5, 0, 255).astype(np.uint8)
 

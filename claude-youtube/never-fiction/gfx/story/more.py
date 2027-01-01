@@ -47,11 +47,11 @@ def the_night_she_died(c, t):
         m = [x for x in re.finditer("dexter", h, re.I)][:1]; o = line(h[:m[0].start()].rstrip() + " ", 46, 640).w + (line("x y", 46, 640).w - line("x", 46, 640).w - line("y", 46, 640).w if m[0].start() and h[m[0].start() - 1] == " " else 0) if m[0].start() else 0; wd = line(h[m[0].start():m[0].end()], 46, 640).w
         def paint(c):
             c.drawRect(skia.Rect(0, 0, w, hh), ink((206, 199, 184) if k % 3 else (190, 185, 174))); v = smooth(2.72 + .25 * (x / 1900), 3.0 + .25 * (x / 1900), t)
-            if v > 0: c.drawRect(skia.Rect.MakeXYWH(32 + o - 8, 24, (wd + 16) * v, 58), ink((92, 176, 160), .95))
+            if v > 0: c.drawRect(skia.Rect.MakeXYWH(32 + o - 8, 24, (wd + 16) * v, 58), ink((112, 160, 148), .95))
             c.drawPath(l.path(32, 68), ink((26, 28, 28)))
         C.put(c, cam, paint, alpha=min(1, u * 2), shadow=.5, floor=30, soft=.35, edge=(150, 144, 130), light=.05)
     a = smooth(.0, 1.6, t) * (1 - smooth(4.0, 5.3, t))
-    if a > 0: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((900, 500), 1150, [skia.Color(*[int(mix(255, v, a)) for v in q]) for q in ((228, 210, 178), (170, 148, 122), (64, 56, 54))], [0, .45, 1])))
+    if a > 0: c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kMultiply, Shader=skia.GradientShader.MakeRadial((900, 500), 1150, [skia.Color(*[int(mix(255, v, a)) for v in q]) for q in ((176, 158, 132), (112, 96, 80), (30, 27, 27))], [0, .45, 1])))
     if 3.9 < t < 5.6: p = np.array([(front + 190 * math.sin(v * 3.1) - 60, y, -300) for v, y in zip(np.linspace(0, 1, 120), np.linspace(-200, 1300, 120))]); thread(c, cam, p, wide=9, floor=30)
 
 
@@ -78,10 +78,10 @@ def locker(c, t):
     for k, (ts, x) in enumerate(((1.7, 885), (3.6, 1240), (5.9, 1595))):
         u = out(ts, .75, t)
         if u <= 0: continue
-        im = at(ft, ts); P = Card(292, 372, (mix(400, x, u), mix(545, 362 + 10 * math.sin(k * 2), u), mix(-120, 0, u)), (0, mix(8, 0, u), (1.6, -1.2, 2.0)[k] + 1.1 * math.sin(t * 1.3 + k)), mix(2.2, 1, u)); P.put(c, cam, picture(image(im), 292, 372, 12), shadow=.5, edge=(200, 196, 186), light=.05)
+        im = at(ft, ts); P = Card(292, 372, (mix(400, x, u), mix(545, 362 + 10 * math.sin(k * 2), u), mix(-120, 0, u)), (0, mix(8, 0, u), (1.6, -1.2, 2.0)[k]), mix(2.2, 1, u)); P.put(c, cam, picture(image(im), 292, 372), shadow=.5, light=.05)
     C.put(c, cam, picture(image(pic), 700, 921)); thread(c, cam, th, 0, out(.2, 1.6, t), wide=6, floor=30)
     for k, (ts, x) in enumerate(((1.7, 885), (3.6, 1240), (5.9, 1595))):
-        if t > ts + .4: q, z = cam.point((x, 184, -6)); c.drawRoundRect(skia.Rect.MakeXYWH(float(q[0]) - 11, float(q[1]) - 32, 22, 46), 4, 4, ink((214, 160, 66))); c.drawRoundRect(skia.Rect.MakeXYWH(float(q[0]) - 11, float(q[1]) - 32, 9, 46), 4, 4, ink((246, 202, 112)))
+        if t > ts + .4: q, z = cam.point((x, 184, -6)); c.drawRect(skia.Rect.MakeXYWH(float(q[0]) - 7, float(q[1]) - 30, 14, 42), ink((38, 42, 44))); c.drawRect(skia.Rect.MakeXYWH(float(q[0]) - 7, float(q[1]) - 30, 4, 42), ink((92, 98, 100)))
     talk(c, t, [([("“for university.”", 128)], [3.1, 3.34], 4.75), ([("his own", "r"), ("phone number", 128)], [5.18, 5.36, 5.64, 6.04], 6.7), ([("and his", "r"), ("home address.", 128, COLD)], [6.78, 6.84, 6.94, 7.22], 99)], 800, 690)
 
 
@@ -90,7 +90,7 @@ def tape(c, t):
     """2.24b  The first officer asks about the tape in his car."""
     a = 29.98; pic = at(footage(BODY, a, 38.25, (608, 640, 0, 40)), t); v = vo("2.24b", BODY, a, 38.25); cam = Cam(x=965 - 5 * t, y=540, near=1.0 + .012 * t, yaw=4 - .7 * t, focus=0, lens=.015); ground(c, cam, "night", [(pic, 1400, 540, 1150, .9)], t); C = Card(880, 926, (1420, 548, 0), (0, -9, 0))
     th = spline([(2300, 905, 60), C.spot(.5, .97), (900, 890, -40), (400, 880, -10), (-600, 860, 40)]); thread(c, cam, carry(th, v, t, 70, 2300, 26, .30, 1, .05), floor=40, col=turned(t, (2.34, 2.95), (5.8, 6.85))); C.put(c, cam, picture(image(pic), 880, 926))
-    talk(c, t, [([("Or brought it with you,", "r"), ("about your person?", "r")], [.0, .36, .72, .88, 1.04, 1.3, 1.6, 1.94], 2.28), ([("Brought it", 104, COLD), ("with me.", 104, COLD)], [2.34, 2.56, 2.68, 2.8], 3.05), ([("Why would you", 108), ("bring tape", 108, GOLD), ("with you?", 108)], [3.1, 3.5, 4.2, 4.44, 4.56, 4.74, 4.96], 5.72), ([("It was", 128, COLD), ("in my car.", 128, COLD)], [5.84, 6.02, 6.16, 6.28, 6.44], 7.05), ([("Where's your car?", 104)], [7.12, 7.35, 7.56], 99)], 130, 330)
+    talk(c, t, [([("Or brought it with you,", "r"), ("about your person?", "r")], [.0, .36, .72, .88, 1.04, 1.3, 1.6, 1.94], 2.28), ([("Brought it", 104, COLD), ("with me.", 104, COLD)], [2.34, 2.56, 2.68, 2.8], 3.05), ([("Why would you", 108), ("bring tape", 108), ("with you?", 108)], [3.1, 3.5, 4.2, 4.44, 4.56, 4.74, 4.96], 5.72), ([("It was", 128, COLD), ("in my car.", 128, COLD)], [5.84, 6.02, 6.16, 6.28, 6.44], 7.05), ([("Where's your car?", 104)], [7.12, 7.35, 7.56], 99)], 130, 330)
 
 
 T1, T2, AR = 7.55, 9.35, 9.55                       # 'Seven minutes later'; the time is 3.42; the arrest begins
@@ -102,16 +102,16 @@ def under_arrest(c, t):
         ground(c, cam, ((36, 56, 84), (11, 18, 32)), [(a, X1, 400, 900, .5), (b, X2, 400, 900, .6)], t, 1.1); A, B = Card(860, 484, (X1, 370, 0), (0, 4, 0)), Card(860, 484, (X2, 370, 0), (0, -4, 0)); A.put(c, cam, picture(image(a), 860, 484)); B.put(c, cam, picture(image(b), 860, 484))
         th = spline([(-1500, 690, 0), (X1, 690, 0), (1100, 704, 0), (X2, 690, 0), (3600, 690, 0)], 600); thread(c, cam, th, 0, 1, wide=5, floor=30, alpha=1 - smooth(T1, T1 + .5, t)); c.save(); c.concat(cam.plane(([1, 0, 0], [0, 1, 0], [0, 0, -12])))
         for X in (X1, X2): c.drawCircle(X, 690, 13, ink((0, 0, 0), .4, 6)); c.drawCircle(X, 690, 12, ink(GOLD)); c.drawCircle(X - 3, 687, 5, ink((255, 228, 166)))
-        say(c, line("2.40", 190, 740, 100, True), X1, 890, t, 2.3, align=.5)
-        talk(c, t, [([("nearly an hour", 96, GOLD)], [3.44, 3.66, 4.0], 7.3)], 1100, 790, .5)
-        step = int(clamp(math.floor((t - T1 - .75) / .135) + 1, 0, 7)); now = "3.%02d" % (35 + step); l = line(now, 190, 740, 100, True); c.restore()
+        say(c, line("2.40", 150, 680, 100, True), X1, 890, t, 2.3, align=.5)
+        talk(c, t, [([("nearly an hour", 104)], [3.44, 3.66, 4.0], 7.3)], 1100, 790, .5)
+        step = int(clamp(math.floor((t - T1 - .75) / .135) + 1, 0, 7)); now = "3.%02d" % (35 + step); l = line(now, 150, 680, 100, True); c.restore()
         if t < AR: c.save(); c.concat(cam.plane(([1, 0, 0], [0, 1, 0], [0, 0, -12]))); say(c, l, X2, 890, t, -1, align=.5); c.restore()
     if t >= T2:
         a = 60.76; pic = at(footage(BODY, a, 66.0, (540, 576, 0, 90)), t - AR); v = vo("3.19", BODY, a, 66.0, AR); u = smooth(AR + .75, AR + 2.1, t)
         def world(c):
             cam = Cam(x=mix(520, 965, u), y=mix(660, 540, u), near=mix(2.35, 1.0, u) + .01 * (t - AR), yaw=mix(0, -3, u) + .5 * (t - AR) * u, focus=0, lens=.015); ground(c, cam, ((70, 84, 92), (22, 30, 38)), [(pic, 480, 540, 1100, .6)], t); C = Card(870, 928, (480, 548, 0), (0, 8 * u, 0))
             th = spline([(-400, 905, 60), C.spot(.5, .97), (1000, 890, -40), (1500, 880, -10), (2500, 860, 40)]); thread(c, cam, carry(th, v, t, 66, 2300, 26, .30, 1, .05), floor=40, alpha=u); C.put(c, cam, picture(image(pic), 870, 928)); tt = t - AR
-            talk(c, tt, [([("…and you're", "r"), ("under arrest", 124), ("on suspicion", 124), ("of murder.", 124, GOLD)], [2.2, 2.66, 2.9, 3.08, 3.3, 3.46, 3.72, 3.94], 99)], 990, 300)
+            talk(c, tt, [([("…and you're", "r"), ("under arrest", 124), ("on suspicion", 124), ("of murder.", 124)], [2.2, 2.66, 2.9, 3.08, 3.3, 3.46, 3.72, 3.94], 99)], 990, 300)
         if t < AR + .8:
             k2 = Cam(1870, 850, 0, 2.5); p = skia.Path(l.path(1870 - l.w / 2, 890)); m = k2.plane(([1, 0, 0], [0, 1, 0], [0, 0, -12])); p.transform(m); px, py = fattest(l, 2); q = m.mapXY(1870 - l.w / 2 + px, 890 + py); opened(c, p, t, AR - .05, .85, world, (q.x(), q.y()), 34)
         else: world(c)
@@ -122,7 +122,7 @@ def nightmare(c, t):
     """4.09  The judge on what she walked into."""
     a = 138.62; ft = footage(NEWS, a, 152.44, (608, 656, 0, 4)); pic = at(ft, min(t, 13.7)); v = vo("4.09", NEWS, a, 157.9); g = smooth(13.4, 14.8, t); cam = Cam(x=950 + 4 * t + 40 * g, y=540, near=1.0 + .006 * t, yaw=-3.4 + .36 * t, focus=0, lens=.02); ground(c, cam, "record", [(pic, 480, 540, 1150, .75 * (1 - .5 * g))], t); C = Card(870, 938, (mix(480, 330, g), 548, mix(0, 320, g)), (0, mix(8, 16, g), 0))
     th = spline([(-400, 905, 60), (500, 900, 30), (1000, 890, -40), (1500, 880, -10), (2500, 860, 40)]); thread(c, cam, carry(th, v, t, 62, 2300, 26, .30, 1, .05), floor=40); C.put(c, cam, picture(image(pic), 870, 938, dim=.5 * g))
-    talk(c, t, [([("The scene Maria faced", "r"), ("upon arrival at the Airbnb", "r"), ("and upon entering your bedroom,", "r")], [.02, .38, .72, 1.06, 1.48, 1.78, 2.18, 2.84, 3.02, 3.56, 4.36, 4.62, 5.0, 5.28], 7.4), ([("was the stuff of", "r"), ("nightmares.", 138)], [7.6, 7.96, 8.16, 8.42, 8.8], 10.15), ([("But sadly this was", "r"), ("no nightmare", 124), ("but the", "r"), ("reality", 138, GOLD)], [9.9 + .3, 10.34, 10.72, 11.06, 11.24, 11.5, 12.1, 12.7, 12.88], 13.55)], 985, 320)
+    talk(c, t, [([("The scene Maria faced", "r"), ("upon arrival at the Airbnb", "r"), ("and upon entering your bedroom,", "r")], [.02, .38, .72, 1.06, 1.48, 1.78, 2.18, 2.84, 3.02, 3.56, 4.36, 4.62, 5.0, 5.28], 7.4), ([("was the stuff of", "r"), ("nightmares.", 138)], [7.6, 7.96, 8.16, 8.42, 8.8], 10.15), ([("But sadly this was", "r"), ("no nightmare", 124), ("but the", "r"), ("reality", 138)], [9.9 + .3, 10.34, 10.72, 11.06, 11.24, 11.5, 12.1, 12.7, 12.88], 13.55)], 985, 320)
     talk(c, t, [([("of what you had planned", "r"), ("and staged in the form of a", "r"), ("Dexter-style", 138), ("kill room.", 138)], [13.65, 13.74, 13.88, 14.08, 14.24, 14.56, 14.92, 15.44, 16.26, 16.34, 16.7, 17.02, 17.14, 18.1, 18.5], 99)], 900, 330)
 
 
