@@ -41,7 +41,7 @@ CAMERAS = {
     "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
     "candle": dict(loc=(-0.235, -0.755, 1.130), aim=(-0.222, 0.35, 0.938), lens=42, focus="candle_a_at", fstop=3.0, state="two", finals="evening", gains=EVENING,
                    shift={"candle_her stick_her": (-0.030, 0.036, 0.0)}, big={"candle_a": 1.52}, final_res=BIG),      # the flame lives: a tenth of the picture's height
-    "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, over=1.13, state="two held", finals="evening", gains=EVENING, final_res=BIG),
+    "chair": dict(gone=("loaf_", "sweet_loaf", "slice_"), loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, over=1.13, state="two held", finals="evening", gains=EVENING, final_res=BIG),
 }
 # the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
 _lace, _front = ("lace", "curtain_"), ("front", "fir_ bauble foil_ sweet_thread star spray stool bucket pot cactus")      # the lace breathes; the fir and the cactus stand before it

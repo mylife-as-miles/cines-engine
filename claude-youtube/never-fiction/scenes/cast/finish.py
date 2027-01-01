@@ -2115,6 +2115,7 @@ def outfit(cid, pose, names, name=None, log=print):
         if n == "cardigan":                                     # its band runs on over the shoulder seam without a corner
             nk = np.vstack([G[n].at(q, np.array(G[n].info["cut"][f"{q}:neck"]))[0] for q in ("back", "front_l", "front_r")])
             fair(G[n], nk, 0.050, 220, keep=True)
+            fair(G[n], nk, 0.045, 50)                              # and without the corner that a raised shoulder pushes up beside the neck
         if G[n].info.get("lapel"):
             L = G[n].info["lapel"]
             top_ = np.array(L["start"]) + np.array(L["up"]) * L["gorge"]

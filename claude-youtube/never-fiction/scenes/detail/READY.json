@@ -1,4 +1,1 @@
-{
-  "her_kitchen": ["shape", "clutter"],
-  "drive_night": ["shape", "surface"]
-}
+{"her_kitchen": ["shape", "clutter", "through"], "drive_night": ["shape", "surface"]}

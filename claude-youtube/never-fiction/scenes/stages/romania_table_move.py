@@ -9,7 +9,8 @@ Flames, steam and snow are drawn between the planes, where they stand.
     <gfx python> -I romania_table_move.py <x.planes.npz> <out.png|out.mp4|edges> [size=1920x1080] [state=night] [lamp=1.3 window=2,2,2.4 homes=1>0@2.0+0.15 ...]
          [push=0.06] [arc=3] [rise=0] [truck=0 lift=0 metres] [hold=0.5,0.5] [from=0 to=1] [seconds=4] [fps=24] [t=1] [u=0.5] [but=things,near] [depth=x.layers.npz]
 
-push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right). A still is
+push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right);
+pin=1: the push ends at the still instead of passing it in the middle (the way out begins nearer and no border is reached). A still is
 the picture as it was rendered (the middle of the way), or the one at `u`. `but` leaves planes out (what stands behind them is really there).
 `lamp=1>0.4` travels over the shot, `homes=1>0@2.0+0.15` 2 s after its start within 0.15 s, `phone=0>1@0.7+0.1>0@2.6+0.4` comes and goes. A shot
 cut in two: [whole=9.6,2.875] this clip is the part of one way of 9.6 s that begins at 2.875 s.
@@ -182,7 +183,8 @@ class Way:
         s.names = []
         s.P = []
         r = 1 + s.move.get("push", 0.0)
-        s.dolly = 2 * (r - 1) / (r + 1)
+        s.pin = float(s.move.get("pin", 0.5))                      # where on the way the push stands at the still
+        s.dolly = (r - 1) / (s.pin + r * (1 - s.pin))
         h = s.move.get("hold", (0.5, 0.5))
         s.pivot = np.array([(h[0] - 0.5) * s.size[0] / s.fo, (h[1] - 0.5) * s.size[1] / s.fo, 1.0]) * s.zp
         far = max(np.linalg.norm(s.pose(u)[1]) for u in (0.0, 1.0)) * s.fs * 2      # pixels of the render that a thing at 1 m goes by, at most
@@ -236,7 +238,7 @@ class Way:
         a, b = math.radians(m.get("arc", 0.0) * k), math.radians(m.get("rise", 0.0) * k)
         ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
         R = np.array([[1, 0, 0], [0, cb, sb], [0, -sb, cb]]) @ np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])
-        d = 1 - s.dolly * k
+        d = 1 - s.dolly * (u - s.pin)
         T = s.pivot - R.T @ (s.pivot * d)
         return R, T + np.array([m.get("truck", 0.0) * k, -m.get("lift", 0.0) * k, 0.0])
 
@@ -246,7 +248,7 @@ class Way:
         R, T = s.pose(u)
         ax = np.stack([np.array(c["right"], float), -np.array(c["up"], float), np.array(c["fwd"], float)])
         n = R @ ax
-        return dict(c, loc=(np.array(c["loc"], float) + T @ ax).tolist(), right=n[0].tolist(), up=(-n[1]).tolist(), fwd=n[2].tolist(), f=s.fo, res=list(s.size), focus=c["focus"] - s.dolly * (u - 0.5) * s.zp)
+        return dict(c, loc=(np.array(c["loc"], float) + T @ ax).tolist(), right=n[0].tolist(), up=(-n[1]).tolist(), fwd=n[2].tolist(), f=s.fo, res=list(s.size), focus=c["focus"] - s.dolly * (u - s.pin) * s.zp)
 
     def reach(s, p, R, T, more=6):
         """The part of the frame in which this plane may be seen from the moved camera: its four borders at its nearest and its farthest, turned and
@@ -342,7 +344,7 @@ class Way:
             flick[n + "_3"] = 0.5 * (flick.get(n, 1.0) + flick.get(n + "_2", 1.0)) * x
             flick[n], flick[n + "_2"] = flick.get(n, 1.0) * (1 - x), flick.get(n + "_2", 1.0) * (1 - x)
         R, T = s.pose(u)
-        still = abs(u - 0.5) < 1e-9 or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
+        still = (abs(u - 0.5) < 1e-9 and s.pin == 0.5) or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
         out = np.zeros((s.size[1], s.size[0], 3), np.float32)
         cam = s.cam(0.5 if still else u)
         g = dict(now)
@@ -395,7 +397,7 @@ class Way:
         w, h = s.size
         for u in us:
             R, T = s.pose(u)
-            still = abs(u - 0.5) < 1e-9 or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
+            still = (abs(u - 0.5) < 1e-9 and s.pin == 0.5) or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
             seen = np.ones((h, w), np.float32)
             for p in reversed(s.P):
                 m = s.maps(p, R, T, still)
@@ -500,7 +502,7 @@ def main(argv):
     num = lambda q: [float(v) for v in q.split(",")] if "," in q else float(q)
     state = arg.pop("state", "")
     gains = {**P.meta.get("gains", {}), **P.meta.get("states", {}).get(state, {})}
-    move = {n: float(arg.pop(n)) for n in ("push", "arc", "rise", "truck", "lift", "depth_of") if n in arg}
+    move = {n: float(arg.pop(n)) for n in ("push", "arc", "rise", "truck", "lift", "depth_of", "pin") if n in arg}
     if "depth_of" in move:
         move["depth"] = move.pop("depth_of")
     if "hold" in arg:

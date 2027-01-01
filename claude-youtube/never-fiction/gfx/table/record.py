@@ -130,7 +130,7 @@ class GoldRow(Threads):
 
     def light(s, t):
         p, o = s.spot(t); p = p * (1 - o) + np.array((88, 4)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t); w = math.sin(math.pi * o)
-        return dict(lamp=lamp((-.030 + .050 * o, .050, .400), (p[0] * MM, p[1] * MM, 0), 19.5 + 8.5 * o + 5.0 * w, (26.0 + 6 * o) * a, t), room=tuple(9.5 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
+        return dict(lamp=lamp((-.030 + .050 * o, .050, .400), (p[0] * MM, p[1] * MM, 0), 23.5 + 6.5 * o + 5.0 * w, (34.0 + 2 * o) * a, t), room=tuple(13.0 * q * k for q, k in zip(ROOM, (.86, 1.0, 1.12))), wall=(.055, .052, .048), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- phones
@@ -324,7 +324,7 @@ class ThreePhones:
             s.still += ph
 
     def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-9 + 17 * u, -1, 0), .408 - .018 * u, 47, -11 + 6 * u); return dict(eye=eye, at=at, mm=48, fstop=8, focus=reach(eye, at, (0, 0, 8)))
-    def light(s, t): return dict(lamp=lamp((-.285, .150, .400), (.006, .002, 0), 62, 23.0, t), room=(.030, .032, .037), wall=(.016, .016, .018), ground=(.030, .017, .010))
+    def light(s, t): return dict(lamp=lamp((-.285, .170, .440), (.006, .020, 0), 78, 33.0, t), room=(.062, .066, .076), wall=(.016, .016, .018), ground=(.030, .017, .010))
 
 
 # ---------------------------------------------------------------- the twelve pages
@@ -403,6 +403,7 @@ class MonitorVoice(Monitor):
     """4.03 The same screen, closer to the oak: his two words and the question are heard, their captions stand in the dark on the right."""
     seconds = 9.0; on = -5.0
     def camera(s, t): u = t / s.seconds; eye, at = orbit((40 + 10 * u, 52, 26), .562 - .008 * u, 20, -11 - 3 * u); return dict(eye=eye, at=at, mm=50, fstop=4.0, focus=reach(eye, at, (-20, 30, 10)))
+    def light(s, t): L = Monitor.light(s, t); return dict(L, lamp=lamp((-.220, -.060, .400), (-.060, -.030, 0), 62, 9.0, t), room=(.050, .056, .068))
 
 
 # ---------------------------------------------------------------- a slip for every headline

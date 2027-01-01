@@ -8,6 +8,6 @@ for i in "$@"; do
   [ -z "$AGAIN" ] && [ -f "out/clips/$i.mp4" ] && [ -z "$PIECES" ] && { echo "$i is there"; continue; }
   p=out/gfx/parts/clips_$i; [ -n "$AGAIN$PIECES" ] && rm -rf "$p"
   if [ -n "$PIECES" ]; then [ -d "${p/clips_/done_clips_}" ] || { echo "$i: no pieces kept"; continue; }; cp -r "${p/clips_/done_clips_}" "$p"; for ((k = ${PIECES%-*} / 12 * 12; k <= ${PIECES#*-}; k += 12)); do rm -f "$p/p$(printf %05d $k).mp4"; done; fi
-  case $i in 0.03a|1.01a|4.17a|4.22a) f=gfx/photo/photo.py;; 0.07a) f=gfx/title.py;; 3.00a) f=gfx/chapter.py;; 4.05b|4.07a|4.08a|4.08b|4.10a) f=gfx/court.py;; 2.07a|3.05b|3.12a|3.17b|4.01a|4.07b|4.10b) f=gfx/table/acts.py;; *) f=gfx/table/record.py;; esac
+  case $i in 0.03a|1.01a|4.17a|4.22a) f=gfx/photo/photo.py;; 0.07a) f=gfx/title.py;; 4.05b|4.07a|4.08a|4.08b|4.10a) f=gfx/court.py;; 2.07a|3.05b|3.12a|3.17b|4.01a|4.07b|4.10b) f=gfx/table/acts.py;; *) f=gfx/table/record.py;; esac
   bash gfx/long.sh $PY $f final "$i" || echo "$i failed"
 done

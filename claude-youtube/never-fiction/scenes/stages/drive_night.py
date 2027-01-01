@@ -384,8 +384,10 @@ def side_lamp():
     e = g.area("side_car_edge", (x - 0.3, -0.35, 4.3), (2.6, 0.16), 60, WARM, (x, y - 0.4, 1.2))
     g.only_on(e, [q for q in SET["red"].parts if q.type == "MESH" and q not in SET["red"].glass], "his car")
     g.blocked_by(e, SET["red"].parts[:0], "nothing in its way")
-    lt.group("side_car", e)
-    return trees + [o, e]
+    m = g.area("side_car_mirrors", (x - 2.6, y - 5.0, 2.6), (1.2, 0.8), 26, WARM, (x, y - 0.9, 0.95))              # its wing mirrors, or they are two black lumps
+    g.only_on(m, [q for q in SET["red"].parts if q.type == "MESH" and "mirror" in q.name], "his mirrors")
+    lt.group("side_car", e, m)
+    return trees + [o, e, m]
 
 
 def neighbours():
@@ -583,7 +585,8 @@ def prepare(res):
             o.visible_shadow = n not in ("upstairs", "arrive")
         if o.name.startswith("ours_curtain0bed"):                                          # his window: nothing drawn, no light, the darkest of them all
             o.hide_render = n in ("upstairs", "arrive")
-    SET["near_wall"].visible_glossy = not cfg.get("no_mirror", False)                      # in the front door's glass its mirror was a face
+    for o in (SET["near_wall"], bpy.data.objects["lamp_on_house"]):                        # in the front door's glass its mirror was a face, in an upstairs pane a white stroke
+        o.visible_glossy = not cfg.get("no_mirror", False)
     for o in SET["lantern"]:                                                               # seen in a dark pane, the lamp would be taken for somebody's light
         o.visible_glossy = not cfg.get("no_mirror", False)
     bpy.context.view_layer.update()

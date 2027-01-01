@@ -80,10 +80,9 @@ which writes each camera's picture, its depth, and a second picture without the 
 
 ## Chapter names
 
-`chapter.py layer 2.00a` makes "A Student" as a clear layer, `out/gfx/layers/2.00a.mov`, for the edit to lay over the room's own clip (its camera must
-stand still). Black, a good quarter of the wall comes through, so the television's light changes it too; needs `final_wall_tv_depth.png` and `.camera.json`.
-`chapter.py final 3.00a` paints "The Same Night" on her kitchen's wall: it takes the name out of every kept light of `out/stages/her_kitchen/
-final_wide.planes.npz`, and the room's own tool makes the clip. Chapter one has no name on the screen; "Twelve Pages" is 4.00a.
+`chapter.py layer 2.00a 3.00a` makes "A Student" and "The Same Night" as clear layers, `out/gfx/layers/<shot>.mov`, which the edit lays 1:1 over the room's
+own clip. 2.00a: that camera must stand still. 3.00a: the name moves with the room's camera; `move` in `NAMES` must be the same words as the clip was
+filmed with (`push=0.08 arc=3`), else make the layer again. Chapter one has no name on the screen; "Twelve Pages" is 4.00a.
 
 ## Where three ideas come from
 

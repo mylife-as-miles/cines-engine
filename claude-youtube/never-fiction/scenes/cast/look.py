@@ -178,6 +178,9 @@ if __name__ == "__main__":
         bpy.context.object.data.materials.append(paint("board", (0.42, 0.36, 0.29)))
     w, h = (int(v) for v in a.res.split("x"))
     settings((w, h), a.spp, a.tone, a.exposure)
+    if max(w, h) <= 640:                                           # a small look does with small pictures on the skin, and half the memory
+        sc.render.use_simplify, sc.cycles.texture_limit_render = True, "1024"
+        sc.render.use_persistent_data = False
     c = (bone("pelvis") + bone("neck_01")) / 2
     down = lambda m: hi[2] - (1 - m) * tall                        # noqa: E731   measured from the top of the head
     frames = {                                                     # middle height, height seen

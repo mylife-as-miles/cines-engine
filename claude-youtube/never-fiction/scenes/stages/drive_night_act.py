@@ -93,6 +93,7 @@ def shoot(a):
     A = ACTS[act]
     os.makedirs(keep, exist_ok=True)
     res, spp, step = tuple(int(v) for v in o("--res", "1280x720").split("x")), int(o("--spp", 10)), int(o("--step", 1))
+    soft = tuple(int(v) for v in o("--light-res", o("--res", "1280x720")).split("x"))          # the layer of pure light may be drawn smaller: nothing in it is sharp
     i0, i1 = int(o("--from", 0)), min(int(o("--to", 9999)), int(round(A["last"] * FPS)))
     todo = [int(v) for v in o("--only", "").split(",") if v] or list(range(i0, i1 + 1, step))
     sk.reset()
@@ -112,7 +113,7 @@ def shoot(a):
         n, state, _ = mod.dress(A["cam"])
         mix = dict(mod.GAINS, **mod.STATE_GAINS.get(state, {}), **mod.TRIM.get(n, {}))
     else:
-        c["hide"] = ()                                                                       # she is in this one
+        c["hide"] = mod.CAMERAS[c.get("base", A["cam"])]["hide"] = ()                          # she is in this one
         n, state = mod.prepare(res)
         mix = dict(mod.GAINS, **mod.STATE_GAINS.get(state, {}), **mod.TRIM.get(n, {}))
     with open(os.path.join(keep, "mix.json"), "w") as h:
@@ -159,6 +160,7 @@ def shoot(a):
             r = g.area("her_tail_spill", (-1.90, sg * 0.64, 0.74), (0.10, 0.16), 3.2, (1.0, 0.035, 0.020), (-3.2, sg * 0.70, 0.10), glossy=False)
             b.parent = r.parent = root
             b.lightgroup, r.lightgroup = "head", "tail"
+            g.only_on(r, [q for q in bpy.data.objects if q.type in ("MESH", "CURVE", "CURVES") and q not in her.parts], "red on the road")      # her own bumper keeps its colour: what comes back from the road is enough
         wheels = [q for q in her.parts if q.type == "EMPTY" and "wheel" in q.name]
         roll0 = {q: q.rotation_euler.y for q in wheels}
         move = [root] + wheels
@@ -235,10 +237,11 @@ def shoot(a):
         sc.frame_set(1)
         for what, names, bx, n_ in P:
             only(names)
-            lt.settings(n_, res, 0.05, 7)
+            size = soft if what == "light" else res
+            lt.settings(n_, size, float(o("--noise-threshold", 0.05)), 7)
             sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, 0.5
             os.environ["LAYERS_DIR"] = keep
-            lt.layers(res, keep=f"part_{what}", box=bx)
+            lt.layers(size, keep=f"part_{what}", box=bx)
             os.replace(os.path.join(keep, f"part_{what}.npz"), done(what))
         print(f"ACT {act} picture {i}", flush=True)
     print("SHOOT total: act done", flush=True)
@@ -248,6 +251,7 @@ def shoot(a):
 def mix(a):
     import subprocess
     import tempfile
+    import cv2
     from drive_night_move import HALO, HALL_HALO, HI, LO, blur, cube, grade, over, roll
     o = lambda k, d: a[a.index(k) + 1] if k in a else d
     act, keep, base, out = a[0], a[1], a[2], os.path.abspath(a[3])
@@ -272,6 +276,9 @@ def mix(a):
                 if os.path.exists(f):
                     z = np.load(f)
                     seen[i][what] = {n: z[n].astype(np.float32) for n in z.files}
+                    for n, v in seen[i][what].items():
+                        if what == "light" and v.ndim == 3 and v.shape[:2] != (h, w):
+                            seen[i][what][n] = np.maximum(cv2.resize(v, (w, h), interpolation=cv2.INTER_CUBIC), 0)
         return seen[i]
 
     def frame(t):

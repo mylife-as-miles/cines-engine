@@ -699,7 +699,10 @@ def render_planes(plan, samples, res, tmp, threshold=None):
         BOX = boxes(lens(res), Z)
         lead = next(i for i, b in enumerate(BOX) if b)             # the farthest plane has nothing behind it
         PATCH = {n: [float(v) for v in q.split(",")] for n, q in (p.split("=") for p in os.environ.get("PATCH", "").split())}
+        whole = {n[:-1] for n in PATCH if n.endswith("*")}           # "near*=...": all of the part asked for, also where nothing stands any more (something was taken away)
+        PATCH = {n.rstrip("*"): q for n, q in PATCH.items()}
         if PATCH:                                                  # only these parts again, for a picture that is there already: "room=x0,y0,x1,y1 ..." in shares of the wide frame
+            BOX = [(0, 0, *res) if b is not None and n in whole else b for (n, _), b in zip(plan, BOX)]
             BOX = [None if b is None or n not in PATCH else (max(b[0], int(PATCH[n][0] * res[0])), max(b[1], int(PATCH[n][1] * res[1])), min(b[2], int(PATCH[n][2] * res[0])), min(b[3], int(PATCH[n][3] * res[1]))) for (n, _), b in zip(plan, BOX)]
         d.dof.use_dof, c.max_bounces = was[2], was[4]
         c.samples, c.use_adaptive_sampling = samples, bool(threshold)

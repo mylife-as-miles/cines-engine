@@ -347,6 +347,11 @@ def main(a):
     big = lambda q: np.maximum(cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC), 0)            # noqa: E731
     enc = lambda x: (np.clip((np.log2(np.maximum(x, 2.0 ** mv.LO)) - mv.LO) / (mv.HI - mv.LO), 0, 1) * 65535 + 0.5).astype(np.uint16)      # noqa: E731
 
+    torch = None
+    if "--torch" in a:                                                                              # "gain[,file]": his torch is on
+        g_, f_ = (o("--torch", "") + ",him_torch0.npz").split(",")[:2]
+        torch = big(np.load(os.path.join(folder, f_))["torch"].astype(np.float32)) * float(g_) * np.float32((0.84, 0.95, 1.08))             # cold: nothing in this house is gold
+
     def picture(j, blue=True):
         t = j / FPS
         how = acting(t, T)
@@ -354,7 +359,8 @@ def main(a):
             how = dict(how, s=0.0, head=0.0)
         M, _ = S.maps(float(U[j]), **how)
         g = {k: (v if blue else 0.0) for k, v in mv.sweep(t, T, amount).items()}
-        return S.mixed(M, [big(f.frame(g)) for f in F], min(max(how["s"], 0.0), 1.0))
+        q = S.mixed(M, [big(f.frame(g)) for f in F], min(max(how["s"], 0.0), 1.0))
+        return q if torch is None else q + torch
     lut = mv.cube(os.path.join(tempfile.mkdtemp(prefix="him_"), "a.cube"))
     vf = f"lut3d=file={lut}:interp=tetrahedral,unsharp=5:5:0.35:5:5:0"
     if "--still" in a or "--sheet" in a:

@@ -75,7 +75,7 @@ def along(X):
     return np.c_[np.zeros(len(X)), np.cumsum(np.linalg.norm(np.diff(X, axis=1), axis=-1), 1)]
 
 
-def bob(P, C, head, scalp, skin, cloth, k, rng, many=60000, s=46, beside=None, log=print):
+def bob(P, C, head, scalp, skin, cloth, k, rng, many=54000, s=46, beside=None, log=print):
     """P (hairs x points x 3, world), C their colours; head (tied.Head); scalp: points of its skin in the same axes as the roots (world); skin and cloth: fields with .at(X); beside: points (world) of
     what is held against the head. Returns points, radii, colours."""
     at = lambda f, X: (lambda h, g: (h, g @ head.R))(*f.at(head.out(X)))         # noqa: E731
@@ -141,7 +141,7 @@ def bob(P, C, head, scalp, skin, cloth, k, rng, many=60000, s=46, beside=None, l
     # the cut: lower at the sides than behind; every lock its own length, every hair its own
     side = np.abs(np.sin(np.arctan2(X[:, 44, 0], X[:, 44, 1] - TOP[1])))
     hem = k.get("back", -0.060) + (k.get("side", -0.072) - k.get("back", -0.060)) * side ** 2
-    hem = hem + rng.uniform(-0.004, 0.006, n)[lock] + rng.normal(0, 0.0032, many) + 0.026 * rng.random(many) ** 3.2
+    hem = hem + rng.uniform(-0.006, 0.009, n)[lock] + rng.normal(0, 0.0042, many) + 0.030 * rng.random(many) ** 2.5
     S = along(X)
     below = X[..., 2] < hem[:, None]
     i = np.where(below.any(1), below.argmax(1), 63)

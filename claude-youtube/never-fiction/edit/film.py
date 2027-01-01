@@ -210,9 +210,10 @@ def look(cut, take, size, out):
 
 
 def name_of(s):
-    """A clear layer that the graphics lay ready for one shot, a chapter's name: out/gfx/layers/<shot>.mov, from the shot's first picture, 1:1."""
+    """A clear layer that the graphics lay ready for one shot, a chapter's name: out/gfx/layers/<shot>.mov, from the shot's first picture, 1:1.
+    It is made for that shot's own clip and may move with its camera: over a stand-in it lies only if the camera stands still there."""
     f = f"out/gfx/layers/{s['id']}.mov"
-    return f if os.path.exists(P(f)) else None
+    return f if os.path.exists(P(f)) and (s["picture"]["source"] == "a" or M.of(M.settings(), s).get("still")) else None
 
 
 def captions(s):

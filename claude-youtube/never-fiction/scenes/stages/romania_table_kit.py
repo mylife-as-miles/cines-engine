@@ -580,7 +580,7 @@ def spot(who, at, facing, name=None):
 
 def by_camera(cameras, prepare):
     """Before each camera's picture: show what belongs to its state, take away what its `hide` names (from its eye only, the light stays as
-    it was), put the markers <who>_spot where its `spots` say {who: ((x, y, z), facing)}, then prepare(name, camera)."""
+    it was) and what its `gone` names altogether, put the markers <who>_spot where its `spots` say {who: ((x, y, z), facing)}, then prepare(name, camera)."""
     import setkit as sk
     inner = sk.render
 
@@ -588,8 +588,12 @@ def by_camera(cameras, prepare):
         n = bpy.context.scene.camera.get("stage_camera") or next(iter(cameras))
         c = cameras[n]
         for o in bpy.data.objects:
+            if o.get("gone"):
+                o.hide_render, o["gone"] = False, False
             if o.get("only"):
                 o.hide_render = not shown(o["only"], c.get("state", ""))
+            if c.get("gone") and o.name.startswith(tuple(c["gone"])) and not o.hide_render:      # not there at all in this picture, its shadow neither
+                o.hide_render, o["gone"] = True, True
             if o.get("unseen"):
                 o.visible_camera, o["unseen"] = True, False
             if c.get("hide") and o.name.startswith(tuple(c["hide"])):

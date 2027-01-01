@@ -4,6 +4,7 @@ last steps a little; he shifts his weight to the other foot and breathes; the pa
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- look  <out.png> [--res 640x360] [--spp 12] [--box x0,y0,x1,y1] [--pose 0]
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- plate <folder> 0|1 [--spp 24]        first and last picture, base and blue
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- hand|head <folder>                  that part of him anew, in both
+    heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- torch <folder> [--res 1280x720] [--spp 24]   the light of his torch (film: --torch gain)
     light <bpy python> -I scenes/stages/shared_hall_officer.py -- shape <folder>                       the place and him as triangles, no drawing
     heavy <graphics python> scenes/stages/shared_hall_officer.py film <folder> <out.mp4> [--seconds 6.1] [--still t out.png] [--sheet out.png]
 
@@ -268,6 +269,38 @@ def draw(bpy, m, names, res, spp, keep=None, box=None):
     return lt.layers(res, keep=keep, box=box)
 
 
+def beam(bpy, lamp, body):
+    """A torch held at a slant before a door: the spot is brightest where it lies nearest to the lens and runs out to the far side, a
+    weak light lies between lens and spot, and the rim of its glass shines past the black head, so that the thing in his hand is a torch."""
+    import drive_night_geo as g
+    from mathutils import Vector
+    M = lamp.matrix_world
+    at, d = M.translation.copy(), -M.col[2].xyz.normalized()
+    watt, cone, col, r = lamp.data.energy, math.degrees(lamp.data.spot_size), tuple(lamp.data.color), lamp.data.shadow_soft_size
+    door = (5.40 - at.y) / d.y                                                                      # how far along the beam the door is
+    mid = at + d * door
+    half = door * math.tan(math.radians(cone / 2)) / d.y                                            # half the spot's width on the door
+    lamp.data.energy, lamp.data.spot_blend, lamp.data.spot_size = watt * 0.42, 1.0, math.radians(cone * 1.35)
+    core = g.spot("torch_core", at, watt * 0.95, col, mid - Vector((half * 0.42, 0, 0)), cone * 0.95, 1.0, r)
+    spill = g.spot("torch_spill", at, watt * 0.050, col, mid - Vector((half * 0.9, 0, 0.02)), 120, 1.0, r)
+    V = np.array([(body.matrix_world @ v.co)[:] for v in body.data.vertices]) - np.array(at)
+    u = V @ np.array(d)
+    R = np.linalg.norm(V - u[:, None] * np.array(d)[None], axis=1)
+    front = float(u[R < 0.06].max())
+    wide = float(R[(u > front - 0.012) & (R < 0.06)].max())
+    print(f"TORCH cone {cone:.0f}, door {door:.2f} m, lens front {front:.3f}, radius {wide:.3f}, body to {float(u[R < 0.06].min()):.3f}", flush=True)
+    e1 = d.cross(Vector((0, 0, 1))).normalized()
+    e2 = d.cross(e1)
+    c = at + d * (front + 0.0005)
+    a = np.linspace(0, 2 * math.pi, 40)
+    mt = bpy.data.materials.new("torch rim")
+    mt.use_nodes = True
+    e = mt.node_tree.nodes["Principled BSDF"]
+    e.inputs["Emission Color"].default_value, e.inputs["Emission Strength"].default_value = (*col, 1), 9.0
+    ring = g.tube("torch_rim", np.array([(c + e1 * (wide + 0.0004) * math.cos(t) + e2 * (wide + 0.0004) * math.sin(t))[:] for t in a]), 0.0013, mt, res=2)
+    return [core, spill, ring]
+
+
 def blender(a):
     o = lambda k, d: a[a.index(k) + 1] if k in a else d                                            # noqa: E731
     pose = int(a[2]) if a[0] == "plate" else int(o("--pose", 0))
@@ -280,6 +313,15 @@ def blender(a):
         return shape(bpy, man, a[1])
     res = tuple(int(v) for v in o("--res", "1280x720" if a[0] == "plate" else "640x360").split("x"))
     spp = int(o("--spp", 24 if a[0] == "plate" else 12))
+    if a[0] == "torch":                                                                             # 2.28a: the light of the torch in his hand alone, over the first picture
+        os.environ["LAYERS_DIR"] = os.path.abspath(a[1])
+        p.torch(float(o("--watts", 25)))
+        T = [q for q in p.objects if "torch" in q.name and q.type in ("LIGHT", "MESH")]
+        T += beam(bpy, next(q for q in T if q.type == "LIGHT"), next(q for q in T if q.type == "MESH"))
+        m.lt.group("torch", *T)
+        L = draw(bpy, m, ("torch",), res, spp, keep="him_torch0" if res[0] == 1280 else "him_torch_small")
+        print("OFFICER torch", {k: round(float(v.mean()), 5) for k, v in L.items()}, flush=True)
+        return
     if a[0] in PART:                                                                                # a part of him alone, laid into both plates
         os.environ["LAYERS_DIR"] = os.path.abspath(a[1])
         for i in (0, 1):
