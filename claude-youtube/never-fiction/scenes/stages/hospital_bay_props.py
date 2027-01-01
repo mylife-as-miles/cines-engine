@@ -153,10 +153,11 @@ def bedding(p):
     q = cloth.pillow()
     a = math.radians(b["tilt"])
     h = holder("pillow place", (0, 0, 0), 0, p)
-    d = 0.500                                                                       # up the slope from the hinge
-    h.location = (0.022, b["hinge"] + d * math.cos(a) - 0.095 * math.sin(a), b["top"] + d * math.sin(a) + 0.095 * math.cos(a))
+    d = 0.485                                                                       # up the slope from the hinge
+    off = 0.085 + 0.006                                                             # the pillow's own underside is at -0.085; the sheet under it
+    h.location = (0.022, b["hinge"] + d * math.cos(a) - off * math.sin(a), b["top"] + d * math.sin(a) + off * math.cos(a))
     h.rotation_euler = (a, 0, 0)
-    h2 = holder("pillow turn", (0, 0, 0), -5.0, h)
+    h2 = holder("pillow turn", (0, 0, 0), -7.5, h)
     o = mesh("pillow", q["V"], q["F"].astype(int), M["pillowcase"], smooth=179, uv=q["uv"], parent=h2)
     o.modifiers.new("sub", "SUBSURF").render_levels = 1
     k = cloth.blanket()

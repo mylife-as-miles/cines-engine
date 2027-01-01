@@ -1,13 +1,14 @@
-"""Stage: a university teaching bench with microscopes, a winter noon. Nobody is here; the tubes are on because they always are.
+"""Stage: a university teaching lab, a winter noon. Cold daylight from tall windows, tubes that come on one after another.
 
-One island bench with five microscopes and its stools, a side bench with a sink under tall windows, coats on hooks, a wiped board.
-Cold daylight comes from the left, tube light with a little green from above. No maker's mark, no word, nothing that teaches anything.
+One island bench with five microscopes and a long row of stools, more stools under the windows, a side bench with a sink, coats on
+hooks, a wiped board. No maker's mark, no word, nothing that teaches anything.
 
-Cameras: wide (along the bench, the row going away from us to the light), scope (one microscope against the window), stools (low,
-the empty seats). Light groups: day (the windows), tubes (the two battens over the bench), far (the batten by the door and the
-corridor behind its glass). States beside a final: _off (tubes off), _dusk (the day nearly gone, tubes on).
+Cameras: him (across the room: many stools, one of them taken, his back a quarter of the picture), bench (along the microscopes, the
+tubes waking), stool (his, empty), wide, scope, stools. him_size: `him` with a stand-in. Place: student_spot, on his stool.
+Light groups: day (the windows), t1 t2 t3 (the tubes, near to far), far (the batten by the door and the corridor behind its glass).
+States beside a final of `bench`: _on0 .. _on4 (no tube yet, one row, two, three, and the one by the door).
 
-    heavy <bpy python> -I scenes/shoot.py -- teaching_lab wide out/stages/teaching_lab/prev.png --res 960x540 --spp 24
+    heavy <bpy python> -I scenes/shoot.py -- teaching_lab him out/stages/teaching_lab/prev.png --res 960x540 --spp 24
 """
 import math
 import os
@@ -19,13 +20,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
+import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import hospital_bay_layers as ll  # noqa: E402
 import hospital_bay_mats as mats  # noqa: E402
 import setkit as sk  # noqa: E402
 import teaching_lab_scope as sc  # noqa: E402
-from hospital_bay_kit import M, OUT, Mat, Noise, grid, holder, lathe, light, loft, mesh, picture, rbox, round_rect, span, tube  # noqa: E402
+from hospital_bay_kit import M, OUT, Mat, Noise, grid, holder, lathe, light, loft, mesh, only, picture, rbox, round_rect, span, spot, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -35,7 +37,10 @@ WINS = [(0.35, 2.05), (2.45, 4.15), (4.55, 6.25)]
 SILL, HEAD = 1.13, 2.62
 BX, BY, TOP = (-0.45, 0.45), (0.20, 4.60), 0.900
 SCOPES = [(0.00, 0.78, 84), (0.03, 1.53, 97), (-0.02, 2.28, 88), (0.02, 3.03, 93), (0.01, 3.78, 90)]
-STOOLS = [(0.98, 1.42, 12), (0.86, 2.34, 40), (1.06, 3.02, -18), (0.83, 3.84, 5), (1.28, 4.30, 66)]
+HIS = (0.97, 3.62)                                                                   # his stool, drawn out a little
+STOOLS = [(0.80, 0.52, 12), (0.98, 1.05, 40), (0.72, 1.60, -18), (0.90, 2.12, 5), (1.22, 2.58, 66), (0.76, 3.04, 21), (*HIS, 33), (0.78, 4.18, -8), (0.20, 5.02, 15), (-0.42, 5.14, 50),
+          (1.74, 3.06, 20), (1.62, 3.78, -12), (1.78, 4.42, 44), (1.70, 5.10, 8), (1.58, 5.84, 31),
+          (-2.34, 0.72, 9), (-2.22, 1.34, 47), (-2.40, 1.92, -20), (-2.26, 4.48, 30), (-2.38, 5.06, 3)]
 
 
 def image(kind):
@@ -419,6 +424,35 @@ def island():
             rbox("gas lever", (0.045, 0.010, 0.010), (-0.317, y + s * 0.032, TOP + 0.117), M["tray teal"], 0.003, 2)
 
 
+def island_two():
+    """The bench beside it, its knee side to the first: the microscopes are under their covers, nobody works here today."""
+    x0, x1, y0, y1 = 2.02, 2.92, 2.75, 6.35
+    rbox("bench top", (x1 - x0, y1 - y0, 0.026), ((x0 + x1) / 2, (y0 + y1) / 2, TOP - 0.013), M["bench top"], 0.0035, 3)
+    k = x0 + 0.43
+    carcass(k, x1 - 0.03, y0 + 0.05, y1 - 0.05, 1)
+    span("modesty", (k - 0.022, k - 0.004), (y0 + 0.05, y1 - 0.05), (0.11, TOP - 0.032), M["cupboard"], 0.0)
+    for y in (y0 + 0.030, y1 - 0.048):
+        span("end panel", (k - 0.022, x1 - 0.030), (y, y + 0.018), (0.0, TOP - 0.028), M["cupboard"], 0.0015, 2)
+    ys = np.linspace(y0 + 0.05, y1 - 0.05, 5)
+    for y in ys:
+        span("gable", (x0 + 0.045, k - 0.02), (y - 0.014, y + 0.014), (0.0, TOP - 0.028), M["cupboard"], 0.0015, 2)
+    for a, b in zip(ys, ys[1:]):
+        m = (a + b) / 2
+        for c, d in ((a + 0.016, m - 0.002), (m + 0.002, b - 0.016)):
+            span("drawer", (x0 + 0.042, x0 + 0.060), (c, d), (TOP - 0.142, TOP - 0.032), M["cupboard"], 0.0015, 2)
+            q = (c + d) / 2
+            tube("pull", [(x0 + 0.042, q - 0.065, TOP - 0.085), (x0 + 0.016, q - 0.065, TOP - 0.085), (x0 + 0.016, q + 0.065, TOP - 0.085), (x0 + 0.042, q + 0.065, TOP - 0.085)], 0.0046, M["alu"], bend=0.010, seg=10)
+        span("drawer box", (x0 + 0.06, k - 0.05), (a + 0.03, b - 0.03), (TOP - 0.13, TOP - 0.03), M["cupboard dark"])
+    tube("foot rail", [(x0 + 0.10, y0 + 0.06, 0.20), (x0 + 0.10, y1 - 0.06, 0.20)], 0.014, M["steel"], seg=16)
+    for y in (3.58, 5.10):
+        rbox("pillar", (0.085, 0.235, 0.150), (x1 - 0.17, y, TOP + 0.075), M["white plastic"], 0.008, 3)
+        for s in (-1, 1):
+            rbox("socket", (0.006, 0.088, 0.088), (x1 - 0.215, y + s * 0.052, TOP + 0.085), M["white plastic"], 0.003, 2)
+            rbox("rocker", (0.006, 0.014, 0.022), (x1 - 0.2185, y + s * 0.052 + 0.024, TOP + 0.108), M["cap red" if s > 0 else "white plastic"], 0.001, 1)
+    for i, (x, y, rz) in enumerate(((2.45, 3.14, -84), (2.50, 3.92, -97), (2.43, 4.66, -90), (2.48, 5.52, -80))):
+        sc.cover((x, y, TOP), rz, seed=11 + i)
+
+
 def sidebench():
     x0, x1, y0, y1 = XL, XL + 0.62, 0.05, 6.45
     t = M["bench top"]
@@ -535,30 +569,44 @@ def batten(name, x, y0, y1, strength, seen):
 
 
 def lamps():
-    for k, (x, a, b) in enumerate(((0.0, 0.05, 1.55), (0.0, 2.05, 3.55), (-1.75, 5.10, 6.60), (1.9, 0.3, 1.8), (1.9, 2.3, 3.8))):
-        g = "far" if k == 2 else "tubes"
+    """Three rows of tubes across the room, each row a group, so that they can come on one after another; the one by the door; the day."""
+    for g, x, a, b in (("t1", 0.0, 0.05, 1.55), ("t2", 0.0, 2.05, 3.55), ("t3", 0.0, 4.05, 5.55), ("t1", 2.45, 0.05, 1.55), ("t2", 2.45, 2.05, 3.55), ("t3", 2.45, 4.05, 5.55), ("far", -1.75, 5.60, 7.10)):
         tubes, at, L = batten(g, x, a, b, 62.0, 0.11)
-        li = light(f"batten {k}", "AREA", at, 92.0, TUBE, (0.12, L), rot=(0, 0, 0), spread=175)
+        li = light(f"batten {g}", "AREA", at, 92.0, TUBE, (0.12, L), rot=(0, 0, 0), spread=175)
         ll.group(g, li, *tubes)
     for k, (a, b) in enumerate(WINS):
         li = light(f"window {k}", "AREA", (XL - 0.19, (a + b) / 2, (SILL + HEAD) / 2), 150.0, DAY, (HEAD - SILL, b - a), rot=(0, math.radians(-90), 0), spread=165)
         ll.group("day", li)
-    import bpy
     ll.group("day", bpy.data.objects["view"])
 
 
+def look(c):
+    for o in bpy.data.objects:
+        if o.get("only"):
+            o.hide_render = o["only"] not in c.get("show", ())
+
+
+ON = [dict(t1=0.0, t2=0.0, t3=0.0, far=0.0), dict(t1=1.0, t2=0.0, t3=0.0, far=0.0), dict(t1=1.0, t2=1.0, t3=0.0, far=0.0), dict(t1=1.0, t2=1.0, t3=1.0, far=0.0), dict(t1=1.0, t2=1.0, t3=1.0, far=1.0)]
+WAKE = {f"on{k}": g for k, g in enumerate(ON)}
+DAYLIGHT = dict(t1=0.0, t2=0.0, t3=0.0, far=1.0)                                     # only the one by the door is on
 CAMERAS = {
-    "wide": dict(loc=(1.45, -0.55, 1.36), aim=(-1.90, 5.75, 1.36), lens=35, focus="scope b", fstop=3.5, shift=(0.0, -0.030), states=dict(off=dict(tubes=0.0, far=0.0), dusk=dict(day=(0.10, 0.17, 0.26)))),
-    "scope": dict(loc=(0.78, 0.66, 1.18), aim=(-0.62, 1.86, 1.06), lens=50, focus="scope b", fstop=2.8, states=dict(off=dict(tubes=0.0, far=0.0))),
-    "stools": dict(loc=(1.95, 0.35, 0.86), aim=(0.30, 3.60, 0.62), lens=35, focus="stool mark", fstop=3.5),
+    "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), gains=DAYLIGHT, states=WAKE, before=look),
+    "bench": dict(loc=(0.66, -0.80, 1.26), aim=(-0.26, 4.60, 1.26), lens=30, focus="scope b", fstop=3.5, shift=(0.0, 0.010), states=WAKE, before=look),
+    "stool": dict(loc=(2.40, 1.55, 1.10), aim=(0.72, 3.90, 0.74), lens=42, focus="student_spot", fstop=2.5, gains=DAYLIGHT, states=WAKE, before=look),
+    "wide": dict(loc=(1.45, -0.55, 1.36), aim=(-1.90, 5.75, 1.36), lens=35, focus="scope b", fstop=3.5, shift=(0.0, -0.030), states=WAKE, before=look),
+    "scope": dict(loc=(0.78, 0.66, 1.18), aim=(-0.62, 1.86, 1.06), lens=50, focus="scope b", fstop=2.8, states=WAKE, before=look),
 }
+CAMERAS["him_size"] = dict(CAMERAS["him"], show=("figure",))
 
 
 def build(cast=True):
-    import bpy
+    import hospital_bay_props as hp
     build_mats()
+    mats.plastic("dark plastic", (0.045, 0.055, 0.060), 0.46, 0.3)
+    hp.extra_mats()
     shell()
     island()
+    island_two()
     sidebench()
     s = stool()
     for x, y, r in STOOLS:
@@ -567,8 +615,8 @@ def build(cast=True):
         o.hide_render = True
     on_bench()
     lamps()
-    for n, at in (("scope b", (SCOPES[1][0], SCOPES[1][1], TOP + 0.22)), ("stool mark", (STOOLS[1][0], STOOLS[1][1], 0.62))):
-        e = bpy.data.objects.new(n, None)
-        e.location = at
-        bpy.context.scene.collection.objects.link(e)
+    holder("scope b", (SCOPES[1][0], SCOPES[1][1], TOP + 0.22))
+    f = (-0.90, 0.44)                                                               # to the bench and a little away from us
+    spot("student_spot", (*HIS, 0.625), f)
+    only("figure", hp.figure(dict(loc=(*HIS, 0.640), faces=f), phone=False))
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

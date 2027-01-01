@@ -5,7 +5,7 @@ A film by Osita Miles for the YouTube channel False Floor; the third one. In pro
 In December 2025 a student who had copied a television killer murdered a stranger. Her name was Maria Saceanu. He had
 planned it for weeks. It lasted five hours and twenty minutes, because of four people he had never thought about: her
 partner, a friend of hers, another guest in the house, and the man or woman who owned it. The film tells his night once,
-then tells the same night again without him, and ends with her father. About ten and a half minutes.
+then tells the same night again without him, and ends with her father. About ten minutes.
 
 People will click because of the television show. They should leave remembering Maria.
 
@@ -15,7 +15,7 @@ People will click because of the television show. They should leave remembering 
 | --- | --- |
 | Facts | Done: the judge's published remarks read in full, every public claim checked (`design/FACTS.md`, `design/RESEARCH_RECORD.md`) |
 | Real footage and voices | Catalogued with rights (`archive/CATALOGUE.md`); the files themselves are not here yet |
-| Script | Three versions in `script/treatments/`; the combined one in `script/script.json`, readable in `script/THE_SCRIPT.md`. Nothing is recorded until the author says yes to the words |
+| Script | The final words in `script/script.json`, readable in `script/THE_SCRIPT.md`; the three versions they came from in `script/treatments/`. Nothing is recorded until the author says yes to them |
 | Shot plan | `design/SHOTPLAN.md`, made from the script by `script/tools/shots.py` |
 | Packaging | Titles and thumbnail hooks in `design/PACKAGING.md` |
 | Places, people, graphics, music | Being built |

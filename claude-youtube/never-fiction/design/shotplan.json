@@ -383,7 +383,7 @@
    "id": "2.07a",
    "row": "2.07",
    "t": 148.9,
-   "sec": 6.4,
+   "sec": 6.0,
    "place": "evidence_table",
    "cam": "face_down",
    "state": "lamp",
@@ -396,7 +396,7 @@
   {
    "id": "2.08a",
    "row": "2.08",
-   "t": 155.3,
+   "t": 154.9,
    "sec": 6.19,
    "place": "lockers",
    "cam": "wide",
@@ -410,7 +410,7 @@
   {
    "id": "2.08b",
    "row": "2.08",
-   "t": 161.49,
+   "t": 161.09,
    "sec": 2.91,
    "place": "lockers",
    "cam": "door",
@@ -422,7 +422,7 @@
   {
    "id": "2.10a",
    "row": "2.10",
-   "t": 164.4,
+   "t": 164.0,
    "sec": 3.5,
    "place": "student_room",
    "cam": "wall",
@@ -434,7 +434,7 @@
   {
    "id": "2.11a",
    "row": "2.11",
-   "t": 167.9,
+   "t": 167.5,
    "sec": 12.5,
    "place": "real",
    "cam": "judge_5",
@@ -450,7 +450,7 @@
   {
    "id": "2.12a",
    "row": "2.12",
-   "t": 180.4,
+   "t": 180.0,
    "sec": 5.2,
    "place": "evidence_table",
    "cam": "calendar",
@@ -462,7 +462,7 @@
   {
    "id": "2.12b",
    "row": "2.12",
-   "t": 185.6,
+   "t": 185.2,
    "sec": 5.2,
    "place": "drive_night",
    "cam": "grey",
@@ -474,7 +474,7 @@
   {
    "id": "2.13a",
    "row": "2.13",
-   "t": 190.8,
+   "t": 190.4,
    "sec": 5.0,
    "place": "plain_room",
    "cam": "back_out",
@@ -486,7 +486,7 @@
   {
    "id": "2.14a",
    "row": "2.14",
-   "t": 195.8,
+   "t": 195.4,
    "sec": 3.35,
    "place": "shared_hall",
    "cam": "door_line",
@@ -498,7 +498,7 @@
   {
    "id": "2.14b",
    "row": "2.14",
-   "t": 199.15,
+   "t": 198.75,
    "sec": 3.35,
    "place": "her_kitchen",
    "cam": "phone_lights",
@@ -510,7 +510,7 @@
   {
    "id": "2.15a",
    "row": "2.15",
-   "t": 202.5,
+   "t": 202.1,
    "sec": 4.2,
    "place": "her_kitchen",
    "cam": "maria_reaches",
@@ -524,7 +524,7 @@
   {
    "id": "2.15b",
    "row": "2.15",
-   "t": 206.7,
+   "t": 206.3,
    "sec": 4.2,
    "place": "drive_night",
    "cam": "step",
@@ -536,7 +536,7 @@
   {
    "id": "2.17a",
    "row": "2.17",
-   "t": 210.9,
+   "t": 210.5,
    "sec": 4.23,
    "place": "drive_night",
    "cam": "car_sharp",
@@ -548,7 +548,7 @@
   {
    "id": "2.17b",
    "row": "2.17",
-   "t": 215.13,
+   "t": 214.73,
    "sec": 2.27,
    "place": "drive_night",
    "cam": "far_window",
@@ -560,7 +560,7 @@
   {
    "id": "2.18a",
    "row": "2.18",
-   "t": 217.4,
+   "t": 217.0,
    "sec": 4.5,
    "place": "drive_night",
    "cam": "glass",
@@ -572,7 +572,7 @@
   {
    "id": "2.19a",
    "row": "2.19",
-   "t": 221.9,
+   "t": 221.5,
    "sec": 7.9,
    "place": "shared_hall",
    "cam": "front_door",
@@ -584,7 +584,7 @@
   {
    "id": "2.20a",
    "row": "2.20",
-   "t": 229.8,
+   "t": 229.4,
    "sec": 6.1,
    "place": "pavement",
    "cam": "empty",
@@ -596,7 +596,7 @@
   {
    "id": "2.21a",
    "row": "2.21",
-   "t": 235.9,
+   "t": 235.5,
    "sec": 5.0,
    "place": "pavement",
    "cam": "hedge",
@@ -608,7 +608,7 @@
   {
    "id": "2.22a",
    "row": "2.22",
-   "t": 240.9,
+   "t": 240.5,
    "sec": 6.7,
    "place": "evidence_table",
    "cam": "owner_phone",
@@ -620,8 +620,8 @@
   {
    "id": "2.23a",
    "row": "2.23",
-   "t": 247.6,
-   "sec": 2.88,
+   "t": 247.2,
+   "sec": 2.91,
    "place": "her_kitchen",
    "cam": "phone",
    "state": "night",
@@ -632,8 +632,8 @@
   {
    "id": "2.23b",
    "row": "2.23",
-   "t": 250.48,
-   "sec": 2.88,
+   "t": 250.11,
+   "sec": 2.91,
    "place": "teaching_lab",
    "cam": "stool",
    "state": "day",
@@ -644,19 +644,19 @@
   {
    "id": "2.23c",
    "row": "2.23",
-   "t": 253.36,
-   "sec": 3.84,
-   "place": "evidence_table",
-   "cam": "dial",
-   "state": "lamp",
+   "t": 253.02,
+   "sec": 3.88,
+   "place": "drive_night",
+   "cam": "upstairs",
+   "state": "mist",
    "who": [],
-   "see": "The watch. The minute hand moves.",
-   "move": "the hand moves"
+   "see": "On “the house”: the house from across the road, quiet, its windows dark.",
+   "move": "push 2%"
   },
   {
    "id": "2.24a",
    "row": "2.24",
-   "t": 257.2,
+   "t": 256.9,
    "sec": 3.0,
    "place": "real",
    "cam": "bodycam_a",
@@ -672,7 +672,7 @@
   {
    "id": "2.25a",
    "row": "2.25",
-   "t": 260.2,
+   "t": 259.9,
    "sec": 12.0,
    "place": "real",
    "cam": "bodycam_b",
@@ -688,7 +688,7 @@
   {
    "id": "2.26a",
    "row": "2.26",
-   "t": 272.2,
+   "t": 271.9,
    "sec": 5.5,
    "place": "real",
    "cam": "bodycam_c",
@@ -704,7 +704,7 @@
   {
    "id": "2.27a",
    "row": "2.27",
-   "t": 277.7,
+   "t": 277.4,
    "sec": 4.6,
    "place": "hospital_bay",
    "cam": "nurse",
@@ -719,7 +719,7 @@
   {
    "id": "2.27b",
    "row": "2.27",
-   "t": 282.3,
+   "t": 282.0,
    "sec": 4.6,
    "place": "hospital_bay",
    "cam": "him",
@@ -733,7 +733,7 @@
   {
    "id": "2.28a",
    "row": "2.28",
-   "t": 286.9,
+   "t": 286.6,
    "sec": 2.6,
    "place": "shared_hall",
    "cam": "landing",
@@ -747,7 +747,7 @@
   {
    "id": "2.29a",
    "row": "2.29",
-   "t": 289.5,
+   "t": 289.2,
    "sec": 2.65,
    "place": "student_room",
    "cam": "chair",
@@ -759,7 +759,7 @@
   {
    "id": "2.29b",
    "row": "2.29",
-   "t": 292.15,
+   "t": 291.85,
    "sec": 1.32,
    "place": "hospital_bay",
    "cam": "clock",
@@ -771,7 +771,7 @@
   {
    "id": "2.29c",
    "row": "2.29",
-   "t": 293.47,
+   "t": 293.17,
    "sec": 1.32,
    "place": "her_kitchen",
    "cam": "clock",
@@ -783,7 +783,7 @@
   {
    "id": "3.00a",
    "row": "3.00",
-   "t": 294.8,
+   "t": 294.5,
    "sec": 6.5,
    "place": "her_kitchen",
    "cam": "wide",
@@ -795,7 +795,7 @@
   {
    "id": "3.01a",
    "row": "3.01",
-   "t": 301.3,
+   "t": 301.0,
    "sec": 3.7,
    "place": "her_kitchen",
    "cam": "ceiling",
@@ -807,7 +807,7 @@
   {
    "id": "3.02a",
    "row": "3.02",
-   "t": 305.0,
+   "t": 304.7,
    "sec": 3.2,
    "place": "her_kitchen",
    "cam": "phone",
@@ -819,7 +819,7 @@
   {
    "id": "3.03a",
    "row": "3.03",
-   "t": 308.2,
+   "t": 307.9,
    "sec": 7.1,
    "place": "her_kitchen",
    "cam": "partner_stands",
@@ -833,7 +833,7 @@
   {
    "id": "3.04a",
    "row": "3.04",
-   "t": 315.3,
+   "t": 315.0,
    "sec": 3.4,
    "place": "friend_room",
    "cam": "friend",
@@ -847,7 +847,7 @@
   {
    "id": "3.05a",
    "row": "3.05",
-   "t": 318.7,
+   "t": 318.4,
    "sec": 3.3,
    "place": "friend_room",
    "cam": "past",
@@ -861,7 +861,7 @@
   {
    "id": "3.05b",
    "row": "3.05",
-   "t": 322.0,
+   "t": 321.7,
    "sec": 2.7,
    "place": "evidence_table",
    "cam": "no_time",
@@ -873,7 +873,7 @@
   {
    "id": "3.06a",
    "row": "3.06",
-   "t": 324.7,
+   "t": 324.4,
    "sec": 5.9,
    "place": "drive_night",
    "cam": "car_back",
@@ -885,7 +885,7 @@
   {
    "id": "3.07a",
    "row": "3.07",
-   "t": 330.6,
+   "t": 330.3,
    "sec": 4.3,
    "place": "her_kitchen",
    "cam": "from_street",
@@ -899,7 +899,7 @@
   {
    "id": "3.08a",
    "row": "3.08",
-   "t": 334.9,
+   "t": 334.6,
    "sec": 4.65,
    "place": "real",
    "cam": "detective",
@@ -915,7 +915,7 @@
   {
    "id": "3.08b",
    "row": "3.08",
-   "t": 339.55,
+   "t": 339.25,
    "sec": 4.65,
    "place": "her_kitchen",
    "cam": "place",
@@ -927,7 +927,7 @@
   {
    "id": "3.08c",
    "row": "3.08",
-   "t": 344.2,
+   "t": 343.9,
    "sec": 6.2,
    "place": "drive_night",
    "cam": "glass_gold",
@@ -939,7 +939,7 @@
   {
    "id": "3.08ba",
    "row": "3.08b",
-   "t": 350.4,
+   "t": 350.1,
    "sec": 9.0,
    "place": "evidence_table",
    "cam": "three_phones",
@@ -951,7 +951,7 @@
   {
    "id": "3.09a",
    "row": "3.09",
-   "t": 359.4,
+   "t": 359.1,
    "sec": 3.9,
    "place": "shared_hall",
    "cam": "key",
@@ -963,7 +963,7 @@
   {
    "id": "3.10a",
    "row": "3.10",
-   "t": 363.3,
+   "t": 363.0,
    "sec": 7.7,
    "place": "shared_hall",
    "cam": "guest",
@@ -977,7 +977,7 @@
   {
    "id": "3.11a",
    "row": "3.11",
-   "t": 371.0,
+   "t": 370.7,
    "sec": 3.91,
    "place": "drive_night",
    "cam": "step",
@@ -991,7 +991,7 @@
   {
    "id": "3.11b",
    "row": "3.11",
-   "t": 374.91,
+   "t": 374.61,
    "sec": 3.19,
    "place": "shared_hall",
    "cam": "mat",
@@ -1003,7 +1003,7 @@
   {
    "id": "3.12a",
    "row": "3.12",
-   "t": 378.1,
+   "t": 377.8,
    "sec": 5.3,
    "place": "evidence_table",
    "cam": "owner_picks_up",
@@ -1017,7 +1017,7 @@
   {
    "id": "3.13a",
    "row": "3.13",
-   "t": 383.4,
+   "t": 383.1,
    "sec": 3.6,
    "place": "drive_night",
    "cam": "officers",
@@ -1032,7 +1032,7 @@
   {
    "id": "3.14a",
    "row": "3.14",
-   "t": 387.0,
+   "t": 386.7,
    "sec": 4.5,
    "place": "drive_night",
    "cam": "glass_gold",
@@ -1044,7 +1044,7 @@
   {
    "id": "3.15a",
    "row": "3.15",
-   "t": 391.5,
+   "t": 391.2,
    "sec": 3.4,
    "place": "drive_night",
    "cam": "officer_car",
@@ -1058,7 +1058,7 @@
   {
    "id": "3.16a",
    "row": "3.16",
-   "t": 394.9,
+   "t": 394.6,
    "sec": 4.6,
    "place": "evidence_table",
    "cam": "two_pins",
@@ -1070,7 +1070,7 @@
   {
    "id": "3.16ba",
    "row": "3.16b",
-   "t": 399.5,
+   "t": 399.2,
    "sec": 6.4,
    "place": "her_kitchen",
    "cam": "phone",
@@ -1082,7 +1082,7 @@
   {
    "id": "3.17a",
    "row": "3.17",
-   "t": 405.9,
+   "t": 405.6,
    "sec": 4.2,
    "place": "drive_night",
    "cam": "every_window",
@@ -1094,7 +1094,7 @@
   {
    "id": "3.17b",
    "row": "3.17",
-   "t": 410.1,
+   "t": 409.8,
    "sec": 4.2,
    "place": "evidence_table",
    "cam": "owner_reads",
@@ -1108,7 +1108,7 @@
   {
    "id": "3.18a",
    "row": "3.18",
-   "t": 414.3,
+   "t": 414.0,
    "sec": 1.6,
    "place": "hospital_bay",
    "cam": "clock_342",
@@ -1120,7 +1120,7 @@
   {
    "id": "3.19a",
    "row": "3.19",
-   "t": 415.9,
+   "t": 415.6,
    "sec": 6.5,
    "place": "real",
    "cam": "arrest",
@@ -1136,7 +1136,7 @@
   {
    "id": "3.20a",
    "row": "3.20",
-   "t": 422.4,
+   "t": 422.1,
    "sec": 1.9,
    "place": "evidence_table",
    "cam": "custody",
@@ -1148,19 +1148,31 @@
   {
    "id": "3.22a",
    "row": "3.22",
-   "t": 424.3,
-   "sec": 7.4,
+   "t": 424.0,
+   "sec": 5.25,
    "place": "evidence_table",
    "cam": "threads",
    "state": "lamp",
    "who": [],
    "see": "The whole record from above: his white pins in a row, four gold ones under them, the thread pulled tight at 3.42.",
-   "move": "rise 10%"
+   "move": "rise 6%"
+  },
+  {
+   "id": "3.22b",
+   "row": "3.22",
+   "t": 429.25,
+   "sec": 5.25,
+   "place": "evidence_table",
+   "cam": "gold_row",
+   "state": "lamp",
+   "who": [],
+   "see": "Close along the gold row. The lamp goes from pin to pin, one for each of the four as they are named.",
+   "move": "track right 6%, the light moves"
   },
   {
    "id": "3.23a",
    "row": "3.23",
-   "t": 431.7,
+   "t": 434.5,
    "sec": 3.4,
    "place": "her_kitchen",
    "cam": "phone_him",
@@ -1174,7 +1186,7 @@
   {
    "id": "4.00a",
    "row": "4.00",
-   "t": 435.1,
+   "t": 437.9,
    "sec": 4.5,
    "place": "evidence_table",
    "cam": "twelve",
@@ -1186,7 +1198,7 @@
   {
    "id": "4.01a",
    "row": "4.01",
-   "t": 439.6,
+   "t": 442.4,
    "sec": 5.8,
    "place": "evidence_table",
    "cam": "turn_1",
@@ -1200,7 +1212,7 @@
   {
    "id": "4.04a",
    "row": "4.04",
-   "t": 445.4,
+   "t": 448.2,
    "sec": 4.19,
    "place": "drive_night",
    "cam": "morning",
@@ -1212,7 +1224,7 @@
   {
    "id": "4.04b",
    "row": "4.04",
-   "t": 449.59,
+   "t": 452.39,
    "sec": 5.12,
    "place": "drive_night",
    "cam": "flowers",
@@ -1224,7 +1236,7 @@
   {
    "id": "4.05a",
    "row": "4.05",
-   "t": 454.7,
+   "t": 457.5,
    "sec": 3.4,
    "place": "pavement",
    "cam": "hedge",
@@ -1236,7 +1248,7 @@
   {
    "id": "4.05b",
    "row": "4.05",
-   "t": 458.1,
+   "t": 460.9,
    "sec": 3.4,
    "place": "court",
    "cam": "wide",
@@ -1248,7 +1260,7 @@
   {
    "id": "4.06a",
    "row": "4.06",
-   "t": 461.5,
+   "t": 464.3,
    "sec": 6.9,
    "place": "evidence_table",
    "cam": "sheet_protect",
@@ -1260,8 +1272,8 @@
   {
    "id": "4.07a",
    "row": "4.07",
-   "t": 468.4,
-   "sec": 5.4,
+   "t": 471.2,
+   "sec": 5.36,
    "place": "court",
    "cam": "door",
    "state": "winter day",
@@ -1272,8 +1284,8 @@
   {
    "id": "4.07b",
    "row": "4.07",
-   "t": 473.8,
-   "sec": 6.6,
+   "t": 476.56,
+   "sec": 6.55,
    "place": "evidence_table",
    "cam": "sheet_homicide",
    "state": "lamp",
@@ -1286,7 +1298,7 @@
   {
    "id": "4.08a",
    "row": "4.08",
-   "t": 480.4,
+   "t": 483.1,
    "sec": 4.42,
    "place": "court",
    "cam": "reports",
@@ -1298,7 +1310,7 @@
   {
    "id": "4.08b",
    "row": "4.08",
-   "t": 484.82,
+   "t": 487.52,
    "sec": 3.38,
    "place": "court",
    "cam": "bench",
@@ -1310,7 +1322,7 @@
   {
    "id": "4.08c",
    "row": "4.08",
-   "t": 488.2,
+   "t": 490.9,
    "sec": 5.2,
    "place": "student_room",
    "cam": "wall",
@@ -1322,7 +1334,7 @@
   {
    "id": "4.10a",
    "row": "4.10",
-   "t": 493.4,
+   "t": 496.1,
    "sec": 4.29,
    "place": "court",
    "cam": "dock",
@@ -1334,7 +1346,7 @@
   {
    "id": "4.10b",
    "row": "4.10",
-   "t": 497.69,
+   "t": 500.39,
    "sec": 3.51,
    "place": "evidence_table",
    "cam": "folder",
@@ -1348,7 +1360,7 @@
   {
    "id": "4.02a",
    "row": "4.02",
-   "t": 501.2,
+   "t": 503.9,
    "sec": 7.9,
    "place": "evidence_table",
    "cam": "monitor",
@@ -1362,7 +1374,7 @@
   {
    "id": "4.03a",
    "row": "4.03",
-   "t": 509.1,
+   "t": 511.8,
    "sec": 7.0,
    "place": "evidence_table",
    "cam": "monitor_voice",
@@ -1374,7 +1386,7 @@
   {
    "id": "4.12a",
    "row": "4.12",
-   "t": 516.1,
+   "t": 518.8,
    "sec": 5.6,
    "place": "suitcase_hall",
    "cam": "hook",
@@ -1386,7 +1398,7 @@
   {
    "id": "4.12ba",
    "row": "4.12b",
-   "t": 521.7,
+   "t": 524.4,
    "sec": 4.0,
    "place": "suitcase_hall",
    "cam": "parcel",
@@ -1398,7 +1410,7 @@
   {
    "id": "4.13a",
    "row": "4.13",
-   "t": 525.7,
+   "t": 528.4,
    "sec": 6.9,
    "place": "suitcase_hall",
    "cam": "case",
@@ -1410,7 +1422,7 @@
   {
    "id": "4.14a",
    "row": "4.14",
-   "t": 532.6,
+   "t": 535.3,
    "sec": 7.9,
    "place": "evidence_table",
    "cam": "slips",
@@ -1422,7 +1434,7 @@
   {
    "id": "4.15a",
    "row": "4.15",
-   "t": 540.5,
+   "t": 543.2,
    "sec": 3.4,
    "place": "evidence_table",
    "cam": "this_film",
@@ -1434,7 +1446,7 @@
   {
    "id": "4.16a",
    "row": "4.16",
-   "t": 543.9,
+   "t": 546.6,
    "sec": 3.9,
    "place": "evidence_table",
    "cam": "dark_glass",
@@ -1446,7 +1458,7 @@
   {
    "id": "4.18a",
    "row": "4.18",
-   "t": 547.8,
+   "t": 550.5,
    "sec": 1.3,
    "place": "evidence_table",
    "cam": "page_six",
@@ -1458,7 +1470,7 @@
   {
    "id": "4.19a",
    "row": "4.19",
-   "t": 549.1,
+   "t": 551.8,
    "sec": 7.29,
    "place": "real",
    "cam": "judge_32",
@@ -1474,7 +1486,7 @@
   {
    "id": "4.19b",
    "row": "4.19",
-   "t": 556.39,
+   "t": 559.09,
    "sec": 5.94,
    "place": "romania_table",
    "cam": "window",
@@ -1486,7 +1498,7 @@
   {
    "id": "4.19c",
    "row": "4.19",
-   "t": 562.33,
+   "t": 565.03,
    "sec": 6.48,
    "place": "romania_table",
    "cam": "wide_two",
@@ -1498,7 +1510,7 @@
   {
    "id": "4.19d",
    "row": "4.19",
-   "t": 568.81,
+   "t": 571.51,
    "sec": 7.29,
    "place": "romania_table",
    "cam": "place",
@@ -1510,7 +1522,7 @@
   {
    "id": "4.20a",
    "row": "4.20",
-   "t": 576.1,
+   "t": 578.8,
    "sec": 6.1,
    "place": "romania_table",
    "cam": "candle",
@@ -1522,7 +1534,7 @@
   {
    "id": "4.21a",
    "row": "4.21",
-   "t": 582.2,
+   "t": 584.9,
    "sec": 6.3,
    "place": "romania_table",
    "cam": "chair",
@@ -1534,7 +1546,7 @@
   {
    "id": "4.17a",
    "row": "4.17",
-   "t": 588.5,
+   "t": 591.2,
    "sec": 3.0,
    "place": "photo",
    "cam": "tune",
@@ -1546,7 +1558,7 @@
   {
    "id": "4.22a",
    "row": "4.22",
-   "t": 591.5,
+   "t": 594.2,
    "sec": 8.0,
    "place": "photo",
    "cam": "tune",
@@ -1558,7 +1570,7 @@
   {
    "id": "4.23a",
    "row": "4.23",
-   "t": 599.5,
+   "t": 602.2,
    "sec": 9.0,
    "place": "romania_table",
    "cam": "wide_two",

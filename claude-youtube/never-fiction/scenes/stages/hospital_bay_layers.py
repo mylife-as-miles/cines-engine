@@ -50,12 +50,16 @@ def groups():
 
 
 # ---------------------------------------------------------------- the render
-def cycles(sc, samples, res, clamp=6.0, transparent=16):
-    """Even sampling: an adaptive threshold would look at the sum of the lamps and starve the one a picture needs."""
+def cycles(sc, samples, res, clamp=6.0, transparent=16, noise=None):
+    """noise: stop early where the picture is clean, but never before two thirds of the samples: the threshold looks at the sum of the
+    lamps, and a weak one that a picture needs must not starve. None: even sampling."""
     c = sc.cycles
     sc.render.engine = "CYCLES"
     c.device, c.samples = "CPU", samples
-    c.use_adaptive_sampling = c.use_denoising = False
+    c.use_denoising = False
+    c.use_adaptive_sampling = bool(noise)
+    if noise:
+        c.adaptive_threshold, c.adaptive_min_samples = float(noise), max(8, 2 * samples // 3)
     c.use_light_tree = True
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 7, 4, 3, 5
     c.volume_bounces, c.transparent_max_bounces = 0, transparent
@@ -275,7 +279,7 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         if os.environ.get("REUSE") and os.path.exists(npz):
             layers = kept(npz)
         else:
-            layers = render_layers(samples, res, c.get("skip", ()), **cy)
+            layers = render_layers(samples, res, c.get("skip", ()), noise=None if c.get("even") else noise_threshold, **cy)
             if final or os.environ.get("LAYERS"):
                 keep(npz, layers)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]

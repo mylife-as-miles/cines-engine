@@ -1,14 +1,17 @@
 """Stage: one rented double room on a winter afternoon, before anyone comes. A made bed, a folded towel, a lamp, a wardrobe,
 a curtain, a small window with a winter sky. Invented, ordinary, a little sad. Nothing else is ever in this room, and nobody.
+It is an imagined room ("Picture the room...") and the film sees it once.
 
 Cameras
+    back_out  the one the film uses: from beside the bed the camera backs out of the door on to the landing of `shared_hall`, and
+              the door closes. pose("back_out", t) sets camera, door and curtain at t seconds (5.0 s long); AT=<t> does it for a
+              still. In the last second only the shut door is seen, with daylight under it.
     wide      from the door's corner: bed, lamp, window, the edge of the wardrobe
     bed       the foot of the bed and the towel, the pillows behind, the curtain's edge
     window    the small window, its sky, the curtain
-    door      from inside: the closed door, a line of hall light under it
 
 Light groups: sky (what the window lets in), sun (the last pale sun on the wall, no gold in it), view (the sky one sees), hall
-(the line under the door). The curtains have a shape key "air" for a draught.
+(the dim day on the landing). The curtains have a shape key "air" for a draught.
 """
 import math
 import os
@@ -41,13 +44,15 @@ def aimed(loc, aim, lens, shift=0.0, fstop=4.0, focus=None, **kw):
 
 
 CAMERAS = {
+    "back_out": aimed((2.72, 1.02, 1.42), (1.30, 2.90, 1.20), 23, -0.02, 5.6, "f_wide"),
     "wide": aimed((3.03, 0.26, 1.36), (1.12, 2.36, 1.36), 23, -0.095, 5.6, "f_wide"),
     "bed": aimed((2.50, 0.86, 1.06), (0.62, 1.86, 0.74), 35, 0.0, 3.2, "f_towel"),
     "window": aimed((2.02, 1.22, 1.24), (1.30, D, 1.40), 38, 0.0, 3.2, "f_window"),
-    "door": aimed((0.98, 2.74, 1.10), (2.66, 0.0, 1.10), 42, -0.02, 4.0, "f_door"),
 }
 GAINS = dict(sky=1.0, sun=1.0, view=1.0, hall=1.0)
 TRIM = {}
+OFF = (1.42, -5.52, -2.60)                                 # shared_hall's own coordinates + OFF = this room's: its landing lies outside this door
+SET = {}
 
 
 def sky_card():
@@ -107,10 +112,54 @@ def outside():
     return obs
 
 
+def landing():
+    """The landing of shared_hall outside this door: the same paper, paint, carpet, and the door itself on its hinge."""
+    have = set(bpy.data.objects)
+    X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+    upper, ceil = mm.woodchip("#C3BFAE", 0.4), mm.emulsion("#D8D4C8", 0.1)
+    LONG, UP, HW, HU, y0 = 5.40, 2.60, 1.87, 2.36, 3.30
+    U2, U3 = (0.98, 1.742), (4.36, 5.122)
+    ub, ur, ul = Frame((0, LONG, UP), X, (0, -1, 0)), Frame((HW, 0, UP), Y, (-1, 0, 0)), Frame((0, 0, UP), Y, X)
+    hs.panel("land_back", (0, LONG, UP), X, Z, (HW, HU), [(*U2, 0, 1.98)], upper)
+    hs.panel("land_left", (0, y0, UP), Y, Z, (LONG - y0, HU), [], upper)
+    hs.panel("land_right", (HW, y0, UP), Y, Z, (LONG - y0, HU), [(U3[0] - y0, U3[1] - y0, 0, 1.98)], upper)
+    hs.panel("land_behind", (0, y0, UP), X, Z, (HW, HU), [], upper)
+    hs.panel("land_ceiling", (0, y0, UP + HU), X, Y, (HW, LONG - y0), [], ceil)
+    hs.worn_floor("land_floor", 0, HW, y0, LONG + 0.085, UP, mm.carpet(kind="hall"), [(0.48, 3.3), (0.62, 4.6), (1.36, 4.9), (1.36, 5.5)], 0.26, (60, 70))
+    B = Parts(83)
+    hs.skirting(B, ub, 0, HW, gaps=[(U2[0] - 0.07, U2[1] + 0.07)])
+    hs.skirting(B, ur, y0, LONG, gaps=[(U3[0] - 0.07, U3[1] + 0.07)])
+    hs.skirting(B, ul, y0, LONG)
+    hs.architrave(B, ub, *U2, 0, 1.98)
+    hs.casing(B, ur, *U3, 0, 1.98)
+    B.obj("land_woodwork", mm.gloss("#D3CDBA", 0.5), shade=True, sharp=32)
+    hs.leaf("land_side_door", ur, *U3, 0, 1.98, 0)
+    R = Parts(84)                                                                            # the strip where the two carpets meet
+    R.box((U2[0] + 0.002, LONG + 0.066, UP - 0.002), (U2[1] - 0.002, LONG + 0.104, UP + 0.0045), 0, 0.0018)
+    for k in range(4):
+        x = U2[0] + 0.08 + 0.20 * k
+        R.rod((x, LONG + 0.085, UP + 0.004), (x, LONG + 0.085, UP + 0.0056), 0.0045, 0.0035, 0, 12)
+    R.obj("door_strip", mm.metal("#A39C88", 0.34), shade=True, sharp=32)
+    door = hs.leaf("room_door", ub, *U2, 0, 1.98, 1, foot=0.0115)
+    day = g.area("landing_day", (0.55, 3.62, UP + 1.75), (0.9, 1.1), 7.0, (0.80, 0.90, 1.0), (1.30, LONG, UP + 0.9), glossy=False)
+    lt.group("hall", day)
+    for o in set(bpy.data.objects) - have:
+        o.location = [a + b for a, b in zip(o.location, OFF)]
+    bpy.context.view_layer.update()
+    SET["hinge"] = hs.pivot("room_hinge", (U2[1] + OFF[0] - 0.002, 0.002, 0.0))
+    hs.hang(door, SET["hinge"])
+    B = Parts(85)                                                                            # the room's side of it: lever and turn
+    fd = Frame((0, -0.003, 0), X, Y)
+    k, lz = ps.DOOR[0] + 0.058, 1.00
+    B.box((k - 0.021, 0.0, lz - 0.085), (k + 0.021, 0.006, lz + 0.085), 0, 0.002, fd)
+    B.rod(fd(k, 0.006, lz + 0.020), fd(k, 0.050, lz + 0.020), 0.0095, None, 0, 14)
+    B.beam(fd(k - 0.004, 0.048, lz + 0.020), fd(k + 0.112, 0.052, lz + 0.016), 0.017, 0.015, 0, c=0.005)
+    hs.hang(B.obj("room_lever", mm.metal("#B3AFA4", 0.30), shade=True, sharp=32), SET["hinge"])
+
+
 def build(cast=True):
     t0 = time.time()
-    for n in ("sky", "sun", "view", "hall"):
-        lt.group(n)
+    lt.leash(float(os.environ.get("LEASH", 3.0)))
     wall, ceil = mm.emulsion("#C3C8BF", 0.45), mm.emulsion("#CFD0CA", 0.1)
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
     d0, d1, dh = ps.DOOR
@@ -120,17 +169,16 @@ def build(cast=True):
     hs.panel("room_head_wall", (0, 0, 0), Y, Z, (D, H), [], wall)
     hs.panel("room_far_wall", (W, 0, 0), Y, Z, (D, H), [], wall)
     hs.panel("room_ceiling", (0, 0, H), X, Y, (W, D), [], ceil)
-    hs.worn_floor("room_floor", 0, W, -0.02, D, 0.0, ps.pile(), [(2.78, -0.2), (2.62, 0.7), (2.30, 1.3), (2.16, 2.5)], 0.24, (110, 100))
+    hs.worn_floor("room_floor", 0, W, -0.024, D, 0.0, ps.pile(), [(2.78, -0.2), (2.62, 0.7), (2.30, 1.3), (2.16, 2.5)], 0.24, (110, 100))
     fd, fw = Frame((0, 0, 0), X, Y), Frame((0, D, 0), X, (0, -1, 0))
     fl, fr = Frame((0, 0, 0), Y, X), Frame((W, 0, 0), Y, (-1, 0, 0))
     B = Parts(90)
     hs.skirting(B, fd, 0, W, gaps=[(d0 - 0.072, d1 + 0.072)])
     for f, L in ((fw, W), (fl, D), (fr, D)):
         hs.skirting(B, f, 0, L)
-    hs.casing(B, fd, d0, d1, 0, dh)
+    hs.casing(B, fd, d0, d1, 0, dh, stop=(-0.075, -0.045))
     B.obj("room_woodwork", mm.gloss("#D2CFC0", 0.5), shade=True, sharp=32)
-    hs.leaf("room_door", fd, d0, d1, 0.004, dh - 0.004, 0, 0.0, mm.gloss("#CFCCBC", 0.4), lock=False)
-    ps.snib(fd, d0, d1)
+    landing()
     ps.switch(fd, d0 - 0.19)
     duvet, G = ps.bed()
     ps.towel(G)
@@ -170,17 +218,43 @@ def build(cast=True):
     dr = np.array((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el)))
     so.matrix_world = g.look_matrix((0, 0, 5), tuple(np.array((0, 0, 5)) + dr))
     lt.group("sun", so)
-    hall = Mat("hall light under the door")
-    hall.surface(hall.shader("ShaderNodeEmission", Color=BULB, Strength=1.0))
-    hl = g.obj("hall_light", g.mesh("hall_light", [(d0, -0.30, 0.001), (d1, -0.30, 0.001), (d1, -0.06, 0.001), (d0, -0.06, 0.001), (d0, -0.30, 0.12), (d1, -0.30, 0.12)], [(0, 1, 2, 3), (1, 0, 4, 5)], mats=hall.m))
-    back = Mat("behind the door")
-    back.set(color=(0.01, 0.01, 0.01), rough=1.0)
-    g.obj("hall_dark", g.mesh("hall_dark", [(d0 - 0.2, -0.13, 0.02), (d1 + 0.2, -0.13, 0.02), (d1 + 0.2, -0.13, dh + 0.1), (d0 - 0.2, -0.13, dh + 0.1)], [(0, 1, 2, 3)], mats=back.m))
-    lt.group("hall", hl)
-    for n, p in (("f_wide", (1.25, 2.2, 0.9)), ("f_towel", (ps.BED[0] + 1.42, ps.BED[1] - 0.2, 0.60)), ("f_window", (1.45, D - 0.1, 1.45)), ("f_door", ((d0 + d1) / 2, 0.02, 1.0))):
+    for n, p in (("f_wide", (1.25, 2.2, 0.9)), ("f_towel", (ps.BED[0] + 1.42, ps.BED[1] - 0.2, 0.60)), ("f_window", (1.45, D - 0.1, 1.45))):
         g.empty(n, p)
     sk.render = render
     print(f"  room {time.time() - t0:.0f} s, {sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')} faces", flush=True)
+
+
+# ---------------------------------------------------------------- what moves
+def ease(a, b, x):
+    t = min(max((x - a) / (b - a), 0.0), 1.0)
+    return t * t * t * (t * (6 * t - 15) + 10)
+
+
+def pose(n, t=0.0):
+    """Camera, door and curtain t seconds into the shot."""
+    for o, k, w in (("curtain_left", 0.05, 0.9), ("curtain_right", 0.16, 1.25)):                     # a breath of air from the old window
+        bpy.data.objects[o].data.shape_keys.key_blocks["air"].value = k * (1 + 0.8 * math.sin(t * w + 0.7) + 0.3 * math.sin(t * w * 2.3))
+    door = 89.0
+    if n == "back_out":
+        cam = bpy.context.scene.camera
+        k = ease(0.0, 3.3, t)                                                                # backwards, over the threshold
+        p = np.array((2.72, 1.02, 1.42)) * (1 - k) + np.array((2.89, -1.10, 1.38)) * k
+        p[2] += 0.006 * math.sin(t * 5.2) * 4 * k * (1 - k)                                  # somebody's steps, only just
+        h = ease(0.3, 3.6, t)
+        az, el = math.radians(-36.0 + 30.5 * h), math.radians(-5.5 + 1.5 * h)
+        aim = p + 3 * np.array((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+        cam.matrix_world = g.look_matrix(tuple(p), tuple(aim))
+        cam.data.dof.focus_object = None
+        cam.data.dof.focus_distance = 2.2 * (1 - h) + 1.10 * h
+        u = min(max((t - 2.35) / 1.95, 0.0), 1.0)                                            # drawn to, slower at the last
+        door = 89.0 * (1 - (1 - (1 - u) ** 2.1) * ease(0.0, 0.35, u))
+    SET["hinge"].rotation_euler.z = -math.radians(door)
+    bpy.context.view_layer.update()
+    return door
+
+
+def clay_state(n, c):
+    pose(n, 0.0)
 
 
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
@@ -190,5 +264,9 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     sc.camera.data.clip_start = 0.02
     lt.settings(spp, res, noise_threshold, 9, clamp=3.0)
     sc.cycles.diffuse_bounces = 6
-    L = lt.layers(res, keep=f"plain_room_{n}")
-    lt.develop(L, dict(GAINS, **TRIM.get(n, {})), path, exposure, halo=((3, 0.03), (14, 0.035), (60, 0.03)))
+    for i, t in enumerate(float(q) for q in os.environ.get("AT", "0").split(",")):          # AT=0,2.4,4.8: several moments from one build
+        pose(n, t)
+        L = lt.layers(res, keep=f"plain_room_{n}_{t:g}")
+        mix = dict(GAINS, **TRIM.get(n, {}))
+        mix.update({a.split(":")[0]: float(a.split(":")[1]) for a in os.environ.get("MIX", "").split(",") if ":" in a})
+        lt.develop(L, mix, path if i == 0 else path.replace(".png", f"_t{t:g}.png"), exposure, halo=((3, 0.03), (14, 0.035), (60, 0.03)))

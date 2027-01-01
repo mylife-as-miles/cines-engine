@@ -29,11 +29,12 @@ from romania_table_kit import M, CANDLE, GOLD, SNOW
 
 HER = (-0.10, 0.205)                                               # the middle of her plate
 FACING = (-0.165, -0.325)                                          # the other of the two, across the table from hers
-EVENING = {"window": (0.34, 0.42, 0.58), "snow": 0.55}
-NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "candle_a": 0.0, "lamp": 0.0, "small": 0.55}
+BLUE = {"window": (0.46, 0.50, 0.61), "small": (1.6, 1.45, 1.25)}         # the balance the lead approved on look_wide.png and look_chair.png
+EVENING = {"window": (0.34, 0.41, 0.56), "snow": 0.60, "small": (1.6, 1.45, 1.25), "lamp": 0.80, "candle_her": 0.75}
+NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "candle_a": 0.0, "lamp": 0.0, "stove": 0.25, "small": 0.8, "candle_her": 1.0}
 CAMERAS = {
-    "wide": dict(loc=(0.95, -2.62, 1.50), aim=(-0.12, 0.25, 0.86), lens=33, focus="her_mark", fstop=4.0, state="family", hide=("wall_near", "cupboard", "lamp"), final_res=(1920, 1080)),
-    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="candle_a_at", fstop=3.5, state="family", final_res=(1920, 1080)),
+    "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, state="family", gains=BLUE, final_res=(1920, 1080)),
+    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="candle_a_at", fstop=3.5, state="family", gains=BLUE, states={"evening": EVENING}, final_res=(1920, 1080)),
     "wide_two": dict(loc=(0.74, -2.78, 1.42), aim=(0.24, 0.35, 0.86), lens=33, focus="her_mark", fstop=4.0, state="two", hide=("wall_near", "cupboard", "lamp"), gains=EVENING, states={"night": NIGHT}, final_res=(1920, 1080)),
     "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", gains=EVENING, final_res=(1920, 1080)),
     "candle": dict(loc=(0.03, -0.80, 1.05), aim=(-0.315, 0.35, 0.935), lens=48, focus="candle_a_at", fstop=3.2, state="two", gains=EVENING, final_res=(1920, 1080)),
@@ -41,7 +42,7 @@ CAMERAS = {
 }
 EXPOSURE = 0.0
 FLAMES = {}
-GROUPS = [("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
+GROUPS = [("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("stove_side", "stove"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
 
 
 def light():
@@ -50,6 +51,8 @@ def light():
     cx = (w["x0"] + w["x1"]) / 2
     k.light("sky", "AREA", (cx - 1.5, 9.0, 7.5), SNOW, 900.0, (cx - 0.5, 4.5, 0.0), shape="RECTANGLE", size=14.0, size_y=9.0)
     k.light("window_shade", "AREA", (cx, room.Y1 + 0.50, 1.42), SNOW, 15.0, (cx + 0.25, 0.0, 0.70), shape="RECTANGLE", size=1.10, size_y=1.15)
+    o = k.light("stove_side", "AREA", (0.74, 0.98, 1.34), (1.0, 0.62, 0.30), 2.2, (0.35, -0.10, 0.80), shape="RECTANGLE", size=0.60, size_y=0.60)
+    o.visible_glossy = False                                       # warm air and honey tiles: what the stove gives back
     wd = bpy.context.scene.world or bpy.data.worlds.new("dusk")
     bpy.context.scene.world = wd
 
@@ -117,25 +120,29 @@ def table_things(on, flat):
 
     def others():
         place_setting((-0.285, -0.320), 0, on, seed=1, glass=(0.050, 0.168))
+        for i, (x, y, t, L) in enumerate(((0.668, 0.296, -14, 0.175), (0.690, 0.262, -52, 0.120))):      # fir from the tree's foot, laid by the candle
+            V, F, tone, wood = tree.twig_geo(61 + i, L, 3)
+            for g, q in ((k.mesh("sprig", V, F, M["needle"], False, tone=tone), 0), (k.mesh("sprig_wood", *wood, M["fir wood"]), 0)):
+                g.location, g.rotation_euler = (x, y, o(x, y) + 0.0105 + 0.004 * i), (math.radians(4), math.radians(-3), math.radians(t))
         place_setting((-0.585, -0.030), -90, on, seed=3)
         place_setting((0.690, -0.055), 90, on, seed=4, glass=None)
         ware.tumbler("p4_glass", 0.582, -0.238, o(0.582, -0.238))
         z = o(0.590, 0.288)
-        ware.candle("candle_b", 0.590, 0.288, ware.stick("stick_b", 0.590, 0.288, z, 0.128), h=0.105, seed=12, watts=1.4, size=0.95, lean=(-0.06, 0.02))
+        ware.candle("candle_b", 0.590, 0.288, ware.stick("stick_b", 0.590, 0.288, z, 0.128), h=0.105, seed=12, watts=3.0, size=0.95, lean=(-0.06, 0.02))
     k.only("family", others)
     k.only("two", lambda: place_setting(FACING, 0, on, hers=True, seed=3, name="his"))
     # light
     z = o(-0.400, 0.075)
-    FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=1.5, size=1.0, lean=(0.05, -0.03))
+    FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=3.2, size=1.0, lean=(0.05, -0.03))
     k.empty("candle_a_at", FLAMES["a"])
     z = o(0.158, 0.262)
-    FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=1.6, size=1.05, lean=(0.03, -0.05))
+    FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=3.2, size=1.05, lean=(0.03, -0.05))
     k.empty("her_candle", FLAMES["her"])
     # the hot dish, under its cloth
     x, y = 0.402, 0.118
     z = o(x, y)
     ware.bowl("warm_bowl", x, y, z, 0.122, 0.068)
-    soft.covered("cover", x, y, z, r=0.122, h=0.068, heap=0.032)
+    soft.covered("cover", x, y, z, r=0.122, h=0.068, heap=0.032, turn=78.0)
     steam("steam", x, y, z + 0.085, 3)
     # the sweet loaf on its board, two slices cut so that the swirl shows
     x, y = 0.412, -0.262
@@ -159,19 +166,16 @@ def table_things(on, flat):
     z = o(x, y)
     ware.bowl("nut_bowl", x, y, z, 0.072, 0.040, turn=80)
     food.walnuts([(x + 0.040 * math.cos(a), y + 0.040 * math.sin(a), z + 0.030) for a in np.linspace(0, 5.4, 6)] + [(x, y - 0.001, z + 0.028), (x - 0.015, y + 0.005, z + 0.052), (x + 0.017, y - 0.009, z + 0.053)])
-    # two walnuts that rolled away; the bottle is still corked: nobody has begun
+    # two walnuts that rolled away
     food.walnuts([(0.235, 0.055, o(0.235, 0.055) + 0.0165), (0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=9)
-    ware.bottle("wine_bottle", 0.742, 0.288, o(0.742, 0.288), 1.0)
-    c = k.mesh("cork", *k.lathe_geo([(0.0, -0.019), (0.0094, -0.019), (0.0098, 0.006), (0.0108, 0.010), (0.0108, 0.0165), (0.0098, 0.0185), (0.0, 0.0190)], 24), M["cork"])
-    c.location = (0.742, 0.288, o(0.742, 0.288) + ware.BOTTLE_TOP)
     food.crumbs([(-0.520, 0.190, o(-0.52, 0.19), 0.05, 30)])
     food.crumbs([(0.340, -0.290, o(0.412, -0.262) + 0.0172, 0.045, 90), (0.235, -0.320, o(0.235, -0.32), 0.04, 14)], seed=12, m="crumb dark")
 
 
 def chairs():
     """Pushed in and straight: people are expected. Hers has the cushion."""
-    soft.cushion(ware.chair("chair_her", (HER[0], 0.632), 180))
-    k.only("family", lambda: (ware.chair("chair_l", (-1.005, -0.036), -89), ware.chair("chair_nl", (-0.290, -0.765), 2), ware.chair("chair_r", (1.085, -0.052), 91)))
+    soft.cushion(ware.chair("chair_her", (HER[0], 0.640), 180))
+    k.only("family", lambda: (ware.chair("chair_l", (-1.090, -0.090), -80), ware.chair("chair_nl", (-0.325, -0.900), 10), ware.chair("chair_r", (1.215, 0.030), 101)))
     k.only("two", lambda: ware.chair("chair_his", (FACING[0], -0.752), 0))
 
 
@@ -184,6 +188,18 @@ def finish():
     c.transparent_max_bounces, c.max_bounces, c.transmission_bounces = 24, 12, 12
     c.diffuse_bounces, c.glossy_bounces = 4, 4
     k.glow_round_lights()
+
+
+def no_fire_in_the_yard():
+    """The lamp behind us must not be mirrored in the window: there it reads as a fire in the yard."""
+    c = bpy.data.collections.new("not mirrored here")
+    for o in bpy.data.objects:
+        if o.name.startswith("pane_"):
+            c.objects.link(o)
+    for q in c.collection_objects:
+        q.light_linking.link_state = "EXCLUDE"
+    for n in ("lamp_light", "lamp_shade", "lamp_bulb"):
+        bpy.data.objects[n].light_linking.receiver_collection = c
 
 
 def by_lamp():
@@ -202,7 +218,7 @@ def build(cast=True):
     here = {}
 
     def cloth_and_things():
-        on, flat, _ = ware.table_cloth(spots())
+        on, flat, _ = ware.table_cloth()
         table_things(on, flat)
 
     def far_side():
@@ -212,20 +228,15 @@ def build(cast=True):
 
     def near_side():
         here["cupboard"] = soft.cupboard()
-        soft.lamp(-1.52, -2.06, here["cupboard"])
+        o = soft.lamp(-1.52, -2.06, here["cupboard"], 265.0)
+        o.data.color = (1.0 * GOLD[0], 0.80 * GOLD[1], 0.62 * GOLD[2])
     for f in (room.shell, room.window, room.curtain, room.yard, dusk, room.stove, room.wall_rug, room.doorway, lambda: soft.draught_roll(room.Y1 + 0.115, room.WIN["z0"] + 0.004), lambda: soft.cactus(-1.08, room.Y1 + 0.060, room.WIN["z0"] + 0.004),
-              ware.table, cloth_and_things, chairs, far_side, near_side, light, finish, by_lamp):
+              ware.table, cloth_and_things, chairs, far_side, near_side, light, no_fire_in_the_yard, finish, by_lamp):
         try:
             f()
         except Exception:                                          # a preview with one thing missing says more than none; a final must show no BROKEN line
             print("BROKEN", getattr(f, "__name__", f), flush=True)
             traceback.print_exc(file=sys.stdout)
-
-
-def spots():
-    W, H = sh.CLOTH
-    c = lambda x, y: (x - 0.04 - 0.009 + W / 2, y + 0.06 + 0.007 + H / 2)
-    return [(*c(-0.235, -0.215), 0.033, "ring"), (*c(-0.262, -0.262), 0.0035, "wine")]
 
 
 # ---------------------------------------------------------------- the bench: props under plain light, to look at their making

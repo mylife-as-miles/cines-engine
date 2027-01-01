@@ -65,3 +65,10 @@ This voice's strongest s is almost as loud as its vowels, which stings on a phon
 The word recogniser wrote the same words for both, and the sound recogniser heard no s turn into a "th". Over every take made so
 far (564 s, 611 s sounds), one s ended 5.5 dB under the vowels and the rest 6.4 dB or more. `listen_copy.py` prints LOOK if any is
 nearer than 6 dB.
+
+## Numbers and times
+
+The voice reads some digits wrongly: 999 as "nine hundred ninety-nine", 12.50am as "twelve point five am", 3.42 as "three point four
+two". The recorder puts these into words before the voice sees them: "nine nine nine", "twelve fifty in the morning", "three
+forty-two". Years are right as digits. Write dates as "the fourth of December": "4 December" comes out as "four December".
+The script already writes its times in words, which is the safest way.

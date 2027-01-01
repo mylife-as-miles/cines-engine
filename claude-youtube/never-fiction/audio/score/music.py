@@ -15,8 +15,9 @@ Both stand over the same bars and come home the same way, so either can be dropp
 three lines stay open and only the last one comes home.
 
 The first versions of both were thrown away: one began with the notes of "La donna e mobile", the other with those of the
-Ukrainian song "Tykho nad richkoyu". These two were compared with 207,000 notated melodies (any key, any octave, any speed):
-the longest run of notes in the same order and close rhythm that they share with any of them is seven, never eight.
+Ukrainian song "Tykho nad richkoyu". These two were compared with 207,000 notated melodies and with every part of 254,000
+public-domain scores (any key, any octave, any speed): the longest run of notes in the same order and close rhythm that they
+share with any of them is seven, never eight.
 
 The clock counts 2 + 3, the carol 3 + 2: they can sound together and never agree.
 """
@@ -30,20 +31,20 @@ BAR = 5 * 60 / TEMPO
 # ------------------------------------------------------------------------------------------------ Maria's tune
 # eight bars: (beat, beats, pitch, how); how: "soft" a new bow, "leg" slurred
 TUNE = {
-    "carol": [                                                            # one small reach (a step down, a third up) that is let go again
+    "carol": [                                                            # one small reach (a step down, a third up); in the third line it comes twice, falling
         [(0, 1, "D4", "soft"), (1, 1, "C4", "leg"), (2, 1, "E4", "leg"), (3, 2, "F#4", "leg")],
         [(0, 1, "G4", "soft"), (1, 1, "F#4", "leg"), (2, 1, "A4", "leg"), (3, 2, "E4", "leg")],
         [(0, 1, "B4", "soft"), (1, 1, "C5", "leg"), (2, 1, "G4", "leg"), (3, 2, "A4", "leg")],
-        [(0, 1, "B4", "soft"), (1, 1, "G4", "leg"), (2, 1, "F#4", "leg"), (3, 2, "E4", "leg")],
+        [(0, 1, "G4", "soft"), (1, 1, "B4", "leg"), (2, 1, "A4", "leg"), (3, 2, "E4", "leg")],
         [(0, 1, "C5", "soft"), (1, 1, "B4", "leg"), (2, 1, "D5", "leg"), (3, 2, "A4", "leg")],
-        [(0, 1, "G#4", "soft"), (1, 1, "A4", "leg"), (2, 1, "B4", "leg"), (3, 2, "F#4", "leg")],
+        [(0, 1, "A4", "soft"), (1, 1, "G#4", "leg"), (2, 1, "B4", "leg"), (3, 2, "F#4", "leg")],
         [(0, 1, "D4", "soft"), (1, 1, "C4", "leg"), (2, 0.88, "E4", "leg"), (2.88, 0.12, "G4", "leg"), (3, 2, "F#4", "leg")],
         [(0, 2, "E4", "soft"), (2, 1, "C4", "leg"), (3, 3.4, "D4", "leg")],
     ],
-    "lullaby": [                                                          # one small swing (a third down, a step up), and what it opens to
+    "lullaby": [                                                          # one small swing (a third down, a step up), a step higher, and back
         [(0, 2, "F3", "soft"), (2, 1, "D3", "leg"), (3, 2, "E3", "leg")],
         [(0, 2, "F3", "soft"), (2, 1, "A3", "leg"), (3, 2, "G3", "leg")],
-        [(0, 2, "F3", "soft"), (2, 1, "D3", "leg"), (3, 2, "E3", "leg")],
+        [(0, 2, "G3", "soft"), (2, 1, "E3", "leg"), (3, 2, "F3", "leg")],
         [(0, 2, "A3", "soft"), (2, 1, "C4", "leg"), (3, 2, "B3", "leg")],
         [(0, 2, "D4", "soft"), (2, 1, "C4", "leg"), (3, 2, "A3", "leg")],
         [(0, 2, "G3", "soft"), (2, 1, "A3", "leg"), (3, 2, "E3", "leg")],
@@ -54,27 +55,27 @@ TUNE = {
 # how each bar is sung: (beat, dB) inside the bar
 SHAPE = {
     "carol": [[(0, -5), (1, -4.5), (2, -3), (3.2, -1.8), (4.9, -6)], [(0, -3.5), (2, -1.8), (3.1, -3.5), (4.9, -8)],
-              [(0, -3.5), (1, -2), (2, -3), (3.2, -2.2), (4.9, -5.5)], [(0, -3), (1, -2.5), (3, -4), (4.9, -8)],
+              [(0, -3.5), (1, -2), (2, -3), (3.2, -2.2), (4.9, -5.5)], [(0, -3.6), (1, -2.2), (3, -4), (4.9, -8)],
               [(0, -3.2), (2, -1.6), (3.1, -2.2), (4.9, -4.5)], [(0, -2.8), (2, -1.8), (3.1, -3), (4.9, -6.5)],
               [(0, -5), (1, -5), (3.1, -3.2), (4.9, -6)], [(0, -5), (1.6, -5.5), (3, -5.2), (4.2, -5.5), (7.2, -15)]],
     "lullaby": [[(0, -4), (1, -2.2), (2.4, -3.5), (3.5, -2.6), (4.9, -6.5)], [(0, -3.8), (2.4, -1.8), (3.5, -2.2), (4.9, -6)],
-                [(0, -4), (1, -2.2), (2.4, -3.5), (3.5, -2.8), (4.9, -6)], [(0, -3.2), (2.4, -1.4), (3.6, -1.8), (4.9, -4.8)],
+                [(0, -3.8), (1, -2), (2.4, -3.2), (3.5, -2.4), (4.9, -5.6)], [(0, -3.2), (2.4, -1.4), (3.6, -1.8), (4.9, -4.8)],
                 [(0, -2.6), (1, -1), (2.5, -1.5), (3.4, -2.2), (4.9, -5)], [(0, -3), (2.4, -2.4), (3.4, -3.5), (4.9, -7)],
                 [(0, -4.5), (1, -3.4), (2.4, -4.6), (3.5, -4), (4.9, -6.5)], [(0, -6), (1, -5.6), (3, -7), (4, -7), (6.4, -18)]],
 }
 # the strings under it: (bar, beat, beats, bass, [upper voices]). The first bars stand on one held D, as village singers hold one,
-# and on bare fifths, so the only third in the room is the tune's; from the fifth bar the chords fill up and the bass climbs
-# (carol: F, F sharp, G sharp, A) or comes down by step (lullaby: A, G, F, E).
+# and on bare fifths, so the only third in the room is the tune's; from the fifth bar the chords fill up and the bass moves
+# (carol: F, F sharp, E, A, D; lullaby: down by step, A, G, F, E).
 CHORDS = {
     "carol": [
         (0, 0, 5, "D2", ["D3", "A3"]), (1, 0, 3, "D2", ["D3", "G3"]), (1, 3, 2, "D2", ["C3", "G3"]),
         (2, 0, 3, "D2", ["C3", "G3"]), (2, 3, 2, "D2", ["D3", "A3"]), (3, 0, 3, "G2", ["D3", "G3"]), (3, 3, 2, "E2", ["E3", "B3"]),
-        (4, 0, 3, "F2", ["F3", "A3", "C4"]), (4, 3, 2, "F#2", ["A3", "D4"]), (5, 0, 3, "G#2", ["E3", "B3"]), (5, 3, 2, "A2", ["D3", "A3", "D4"]),
+        (4, 0, 3, "F2", ["F3", "A3", "C4"]), (4, 3, 2, "F#2", ["A3", "D4"]), (5, 0, 3, "E2", ["E3", "B3"]), (5, 3, 2, "A2", ["D3", "A3", "D4"]),
         (6, 0, 5, "D2", ["D3", "A3"]), (7, 0, 3, "C2", ["C3", "E3", "G3"]), (7, 3, 3, "D2", ["D3", "F#3"]),
     ],
     "lullaby": [
         (0, 0, 5, "D2", ["D4", "A4"]), (1, 0, 3, "D2", ["D4", "A4"]), (1, 3, 2, "D2", ["D4", "G4"]),
-        (2, 0, 3, "D2", ["D4", "A4"]), (2, 3, 2, "D2", ["C4", "G4"]), (3, 0, 3, "A2", ["E4", "A4"]), (3, 3, 2, "G2", ["D4", "G4"]),
+        (2, 0, 3, "D2", ["C4", "G4"]), (2, 3, 2, "D2", ["D4", "A4"]), (3, 0, 3, "A2", ["E4", "A4"]), (3, 3, 2, "G2", ["D4", "G4"]),
         (4, 0, 5, "F2", ["C4", "F4", "A4"]), (5, 0, 3, "E2", ["C4", "E4", "G4"]), (5, 3, 2, "A2", ["C4", "E4"]),
         (6, 0, 3, "D2", ["D4", "A4"]), (6, 3, 2, "C2", ["C4", "G4"]), (7, 0, 3, "A2", ["C4", "E4"]), (7, 3, 3, "D2", ["D4", "F#4"]),
     ],
@@ -87,14 +88,14 @@ HANDS = {
         (2, 0, 3, "-D2 G3", -9), (2, 1, 1.9, "C4 E4", -12), (2, 3, 2, "F#3 A3", -11), (2, 4, 1.4, "D4", -15),
         (3, 0, 3, "G2 D3", -8), (3, 1, 1.9, "G3 B3", -11), (3, 3, 2, "E2 E3", -9), (3, 4, 1.0, "G3 B3", -13),
         (4, 0, 3, "F2 F3", -7), (4, 1, 1, "A3", -11), (4, 2, 1, "C4 F4", -11), (4, 3, 2, "F#2 A3", -9), (4, 4, 1.4, "D4 F#4", -12),
-        (5, 0, 3, "G#2 E3", -7), (5, 1, 1.9, "B3 E4", -11), (5, 3, 2, "A2 D3", -9), (5, 4, 1.4, "A3 D4", -13),
+        (5, 0, 3, "E2 E3", -7), (5, 1, 1.9, "B3 E4", -11), (5, 3, 2, "A2 D3", -9), (5, 4, 1.4, "A3 D4", -13),
         (6, 0, 5, "D2 D3", -9), (6, 1, 1.9, "A3", -13), (6, 4, 1.4, "A3 D4", -15),
         (7, 0, 3, "C2 C3", -12),
     ],
     "lullaby": [
         (0, 0, 5, "-D2 D3", -8), (0, 1, 1.9, "A3 D4", -12), (0, 4, 1.3, "A3 D4", -14),
         (1, 0, 3, "-D2 D3", -9), (1, 1, 1.8, "A3 D4", -12), (1, 3, 2, "B3", -13), (1, 4, 1.3, "D4 G4", -14),
-        (2, 0, 5, "-D2 D3", -8), (2, 1, 1.9, "D4 F4", -12), (2, 4, 1.3, "C4 G4", -14),
+        (2, 0, 5, "-D2 D3", -8), (2, 1, 1.9, "C4 G4", -12), (2, 4, 1.3, "D4 A4", -14),
         (3, 0, 3, "A2", -7), (3, 1, 1.9, "E4 A4", -12), (3, 3, 2, "G2", -9), (3, 4, 1.3, "D4 G4", -14),
         (4, 0, 5, "F2", -7), (4, 1, 1.9, "F4 A4", -11), (4, 4, 0.9, "C4 F4", -13),
         (5, 0, 3, "E2", -7), (5, 1, 1.9, "C4 G4", -12), (5, 3, 2, "A2", -9), (5, 4, 1.3, "C4 E4", -14),
@@ -239,7 +240,8 @@ def sung(ck, which, bars, at, level=0.0, late=0.03, cut=None, last=None, enter=0
             nq = src[j + 1][0] if j + 1 < len(src) and not end else q + n
             d = ck.t(at + i, nq + LEAN[which].get(nq, 0)) + late - t
             if not end and q + n >= 5 - 1e-6:                              # the bow turns between bars, the line does not stop
-                d -= 0.05 if b % 2 == 0 else 0.16
+                again = i + 1 < len(bars) and TUNE[which][bars[i + 1]][0][2] == p
+                d -= 0.18 if again else 0.05 if b % 2 == 0 else 0.16
             notes.append((t, d, p, how))
         lev += [(ck.t(at + i, q) + late, v + level - (enter * max(0, 1 - q / 3.5) if i == 0 else 0)) for q, v in SHAPE[which][b]
                 if not (cut and i == len(bars) - 1 and q > src[-1][0] + 1)]

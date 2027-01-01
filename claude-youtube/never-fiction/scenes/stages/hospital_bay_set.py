@@ -146,7 +146,7 @@ def ceiling():
     rng = random.Random(8)
     gx = [X0, -2.17] + [-2.17 + 0.6 * k for k in range(1, 8)] + [X1]
     gy = [YB + 0.6 * k for k in range(int((YE - YB) / 0.6) + 1)] + [YE]
-    wet = {(2, 14), (3, 14), (6, 22), (5, 28), (1, 16)}
+    wet = {(2, 14): 0.5, (3, 14): 0.5, (1, 16): 0.5, (6, 22): 1.0, (5, 28): 1.0}        # water marks; faint over the bed, where the clock is
     V, F, tone, wt = [], [], [], []
     holes = {(3, 9), (6, 9), (3, 4), (6, 4)}                                       # recessed fittings in the hall, switched off at night
     for i in range(len(gx) - 1):
@@ -161,7 +161,7 @@ def ceiling():
             V += [(x, y, z + rng.uniform(-0.0016, 0.0022)) for x, y in ((gx[i], gy[j]), (gx[i], gy[j + 1]), (gx[i + 1], gy[j + 1]), (gx[i + 1], gy[j]))]
             F.append((k, k + 1, k + 2, k + 3))
             tone += [t] * 4
-            wt += [1.0 if (i, j) in wet else 0.0] * 4
+            wt += [wet.get((i, j), 0.0)] * 4
     mesh("ceiling tiles", V, F, M["ceiling tile"], smooth=None, attrs=dict(tone=tone, wet=wt))
     V, F = [], []
 

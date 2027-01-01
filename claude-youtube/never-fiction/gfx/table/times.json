@@ -1,25 +1,23 @@
 {
- "_": "Seconds of each shot and, inside it, when things happen: the moments of the voice. Change them here when the reading is final.",
+ "_": "Inside each shot, when things happen, in seconds from its first frame: the moments of the voice. Change them here when the reading is final (the lengths come from design/shotplan.json).",
  "owner_phone": {
-  "seconds": 5.9,
-  "wake": 0.2,
+  "wake": 0.12,
   "words": [
-   0.35,
-   0.5,
-   0.8,
-   0.95,
-   1.1,
-   2.75,
-   2.95,
-   3.2,
-   3.35,
-   3.75,
-   4.45,
-   4.75
+   0.3,
+   0.44,
+   0.74,
+   0.88,
+   1.04,
+   1.62,
+   1.8,
+   2.02,
+   2.12,
+   2.42,
+   3.0,
+   3.22
   ]
  },
  "owner_phone_days": {
-  "seconds": 6.7,
   "wake": 1.2,
   "words": [
    4.3,
@@ -31,7 +29,6 @@
   ]
  },
  "three_phones": {
-  "seconds": 8.6,
   "on": [
    2.1,
    4.5,

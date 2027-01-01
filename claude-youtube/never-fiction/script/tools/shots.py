@@ -63,7 +63,7 @@ S = {
 '2.22': [(1, 'evidence_table', 'owner_phone', 'lamp', '', "The owner's phone again: 1.05am, and only the words we have, “at least 2 or 3 days”.", 'slow drift right')],
 '2.23': [(.3, 'her_kitchen', 'phone', 'night', '', 'On “missing”: the dark phone on her table.', 'push 2%'),
          (.3, 'teaching_lab', 'stool', 'day', '', 'On “student”: his stool in the lab, empty.', 'push 2%'),
-         (.4, 'evidence_table', 'dial', 'lamp', '', 'The watch. The minute hand moves.', 'the hand moves')],
+         (.4, 'drive_night', 'upstairs', 'mist', '', 'On “the house”: the house from across the road, quiet, its windows dark.', 'push 2%')],
 '2.24': [(1, 'real', 'bodycam_a', '', '', "The police's own film, as it is. Where it goes close on his hand, we only hear it.", '', 'pavement', 'police')],
 '2.25': [(1, 'real', 'bodycam_b', '', '', 'It goes on after a cut you can see. We have heard the last sentence before.', '', 'pavement', 'police')],
 '2.26': [(1, 'real', 'bodycam_c', '', '', 'The police film ends here.', '', 'pavement', 'police')],
@@ -102,7 +102,8 @@ S = {
 '3.18': [(1, 'hospital_bay', 'clock_342', 'night', '', 'The hospital clock: 3.42.', 'still')],
 '3.19': [(1, 'real', 'arrest', '', '', "The police's own film of the arrest. Patients and staff are kept out of it.", '', 'hospital_bay', 'corridor_police')],
 '3.20': [(1, 'evidence_table', 'custody', 'lamp', '', 'His police photograph as it is, small, one paper among others, at the edge of the light.', 'slide past it')],
-'3.22': [(1, 'evidence_table', 'threads', 'lamp', '', 'The whole record from above: his white pins in a row, four gold ones under them, the thread pulled tight at 3.42.', 'rise 10%')],
+'3.22': [(.5, 'evidence_table', 'threads', 'lamp', '', 'The whole record from above: his white pins in a row, four gold ones under them, the thread pulled tight at 3.42.', 'rise 6%'),
+         (.5, 'evidence_table', 'gold_row', 'lamp', '', 'Close along the gold row. The lamp goes from pin to pin, one for each of the four as they are named.', 'track right 6%, the light moves')],
 '3.23': [(1, 'her_kitchen', 'phone_him', 'night', 'partner', 'The picture from the opening, the dark phone and the set place. This time there is somebody in it.', 'push 3%')],
 # ------------------------------------------------------------------------------------------------ 4 twelve pages
 '4.00': [(1, 'evidence_table', 'twelve', 'lamp', '', "Twelve pages, closed, squared up under the lamp. The chapter's name.", 'push 3%')],

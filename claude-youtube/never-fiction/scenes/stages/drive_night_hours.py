@@ -55,12 +55,13 @@ def dipped(T, a, b):
     return cut * (hot * 1.5 + wide * 0.42) + 0.006
 
 
-def pane_glow(hw, hh):
-    """One soft round glow, full in the middle, half its strength at hw and hh (tangents), gone a little further out."""
+def breath(core, wide, k=0.30):
+    """A warm light behind breathed-on glass: brightest in one soft place, a wide skirt round it that has died before the
+    frame. core, wide: (half width, half height) at half strength, as tangents; k: how much of it is skirt."""
     def f(T, a, b):
-        u, v = a / hw, b / hh
-        q = (u * u + v * v) ** 1.25
-        return T.math("POWER", 2.718, q * -0.693)
+        q1 = (a / core[0]) * (a / core[0]) + (b / core[1]) * (b / core[1])
+        q2 = (a / wide[0]) * (a / wide[0]) + (b / wide[1]) * (b / wide[1])
+        return T.math("POWER", 2.0, -q1) * (1.0 - k) + T.math("POWER", 2.0, -q2) * k
     return f
 
 

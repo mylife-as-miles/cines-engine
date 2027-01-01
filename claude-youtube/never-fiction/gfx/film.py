@@ -85,15 +85,16 @@ def still(img, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(path), img[..., ::-1]); print("wrote", path, img.shape[1::-1], "mean luma %.0f" % (img @ np.array([.2126, .7152, .0722])).mean(), flush=True)
 
 
-def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12):
-    """draw(t, w, h, frame) -> 8 bit RGB. Written in resumable parts, so a stopped job goes on where it was."""
+def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12, vf=None):
+    """draw(t, w, h, frame) -> 8 bit RGB. Written in resumable parts, so a stopped job goes on where it was. vf: a grade (ffmpeg) for
+    pictures that have not been printed yet ({seed} in it: another number for every part, so the grain never repeats)."""
     w, h = size; path = Path(path); tmp = path.parent / (path.stem + ".parts"); tmp.mkdir(parents=True, exist_ok=True); n = round(seconds * FPS); names = []
     enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     for a in range(0, n, part):
         f = tmp / f"p{a:05d}.mp4"; names.append(f)
         if f.exists(): continue
         if time.time() - START > BUDGET: print(f"{path.stem}: gives the machine back after {time.time() - START:.0f} s", flush=True); sys.exit(3)
-        p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", *enc, "-threads", "2", str(f) + ".tmp.mp4"], stdin=subprocess.PIPE)
+        p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", (vf.replace("{seed}", str(1000 + a)) + "," if vf else "") + "scale=out_color_matrix=bt709:out_range=tv", *enc, "-threads", "2", str(f) + ".tmp.mp4"], stdin=subprocess.PIPE)
         for i in range(a, min(a + part, n)): p.stdin.write(draw(t0 + i / FPS, w, h, i).tobytes())
         p.stdin.close(); assert p.wait() == 0; os.replace(str(f) + ".tmp.mp4", f); print(f"{path.stem} {min(a + part, n)}/{n}", flush=True)
     (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in names)); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(path)], check=True)

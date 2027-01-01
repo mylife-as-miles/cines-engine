@@ -85,6 +85,27 @@ def drape(o, X):
     me.update()
 
 
+def freeze(objs):
+    """What finds its place on the skin by the number of a point (the wet edges of the eyes, the down on the skin) keeps the place it
+    has now: once the skin under the clothes is left out, those numbers mean something else."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    todo = [o for o in objs if any(m.type == "NODES" for m in o.modifiers)]
+    for o in todo:
+        e = o.evaluated_get(dg)
+        if o.type == "MESH":
+            me = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg)
+            o.modifiers.clear()
+            o.data = me
+        else:
+            P = np.empty(3 * len(e.data.points), np.float32)
+            e.data.points.foreach_get("position", P)
+            assert len(P) == 3 * len(o.data.points), o.name
+            o.modifiers.clear()
+            o.data.points.foreach_set("position", P)
+            o.data.update_tag()
+    return [o.name for o in todo]
+
+
 def dressed(cid, wear, garments):
     """Everything cast_spec.json puts on this person is there, from the editor or from us. Otherwise nothing is saved."""
     here = set().union(*(called(g) for g in garments)) if garments else set()
@@ -137,6 +158,7 @@ def person(cid, pose, wear=(), hair=None, name=None):
         if o.parent is None:
             o.parent = holder
     bpy.context.view_layer.update()
+    freeze(new)
     if hair is not None:
         rehair(next(o for o in new if o.type == "CURVES" and label(o) == "Hair strands"), np.load(hair))
     del added

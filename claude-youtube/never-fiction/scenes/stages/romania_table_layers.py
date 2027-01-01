@@ -6,6 +6,8 @@ in a second instead of in another render, a candle can flicker and a telephone c
 pixel. (The way of hospital_bay_layers.py, in this lane's own copy.)
 
 In a camera dict, beside what shoot.py knows: `gains` {group: number or (r, g, b)}; `states` {suffix: {group: gain}}: more pictures, <out>_<suffix>.png.
+A picture named final_... is delivered for the editor as final_<cam>_<state>.png with its _graded.png at 1920x1080 (one for each state; `finals` names
+the camera's own state, `cam` its name in the shot plan); the layers stay at the size of the render.
 
 Flames, snow, steam and smoke are noted by the stage with `moving(kind, name, ...)`. The render only keeps a matte of each (light group
 m_<name>); romania_table_alive.py draws them into the light at any second of the shot.
@@ -14,6 +16,7 @@ Outside Blender, with the graphics Python:
 
     <gfx python> -I romania_table_layers.py <x.layers.npz> <out.png> [exposure] [t=2.5] [lamp=1.3 window=2,2,2.4 ...]
     <gfx python> -I romania_table_layers.py <x.layers.npz> <out.mp4> [exposure] [seconds=12] [fps=24] [lamp=1.3>0.9 ...]
+                                            [size=1920x1080] [push=0.04 | drift=-0.03,0,0] [from=0.0 to=1.0] [state=dusk]
 
 develops a kept render with other gains, grades it as shoot.py does and prints its luma; an .mp4 is the shot with everything that moves in
 it, and `lamp=1.3>0.9` lets a gain travel from its first to its last frame. Blender's AgX is worked out here in numpy from its own table, so
@@ -96,7 +99,7 @@ def mix(layers, gains, meta=None, t=0.0):
     flick = live.breath(meta, t) if meta else {}
     out = 0.0
     for n, a in layers.items():
-        if not n.startswith("m_"):
+        if not n.startswith("m_"):                                 # m_: mattes and the depth
             out = out + a.astype(np.float32) * np.asarray(gains.get(n, 1.0), np.float32) * np.float32(flick.get(n, 1.0))
     if meta:
         g = dict(gains)
@@ -123,11 +126,12 @@ def halo_(lin, s, halo=HALO):
     return np.maximum(out, 0.0)
 
 
-def picture(lin, exposure, seed=7):
-    """Scene light to the eight bits of a picture."""
+def picture(lin, exposure, seed=7, move=None):
+    """Scene light to the eight bits of a picture. `move`: a function laid over the picture before it is rounded."""
     s = lin.shape[0] / 1080.0
     d = agx_fast(halo_(lin, s), exposure) if live.cv2 is not None else agx(halo_(lin, s), exposure)
     d = live.cv2.GaussianBlur(d, (0, 0), 0.50 * s) if live.cv2 is not None else blur(d, 0.50 * s)     # a render is sharper than any lens
+    d = move(d) if move else d
     h, w, _ = d.shape
     q = np.random.default_rng(seed).random((h, w, 1), np.float32) - 0.5
     return np.clip(np.round(d * 255.0 + q), 0, 255).astype(np.uint8)
@@ -176,6 +180,52 @@ def agx_fast(lin, exposure=0.0):
     return _FAST(lin, exposure)
 
 
+def sharp(px):
+    """A little of the edge that enlarging took away."""
+    a = px.astype(np.float32)
+    return np.clip(np.round(a + np.clip(0.75 * (a - live.cv2.GaussianBlur(a, (0, 0), 1.5)), -14, 14)), 0, 255).astype(np.uint8)
+
+
+def enlarge(layers, meta, size):
+    """The kept light at a larger size: enlarged as the eye sees it (in its logarithm), so that no rings appear round small lights."""
+    cv2 = live.cv2
+    h, w = next(iter(layers.values())).shape[:2]
+    if (w, h) == tuple(size):
+        return layers, meta
+    out = {}
+    for n, a in layers.items():
+        if n == "m_depth":
+            z = cv2.medianBlur(np.minimum(a[..., 0], 400.0).astype(np.float32), 5)
+            out[n] = cv2.resize(z, tuple(size), interpolation=cv2.INTER_LINEAR)[..., None]
+        elif n.startswith("m_"):
+            out[n] = np.maximum(cv2.resize(a, tuple(size), interpolation=cv2.INTER_LINEAR), 0)
+        else:
+            b = cv2.GaussianBlur(cv2.resize(np.log1p(a * 60.0), tuple(size), interpolation=cv2.INTER_CUBIC), (0, 0), 0.55)
+            out[n] = np.expm1(np.maximum(b, 0)) / 60.0
+    m = json.loads(json.dumps(meta or {}))
+    if "cam" in m:
+        m["cam"]["f"] *= size[0] / w
+        m["cam"]["res"] = list(size)
+    return out, m
+
+
+def travelled(d, depth, cam, T, zoom=0.0):
+    """The picture as the camera would see it after moving by T (metres: right, up, forward) in the room, from the picture and its depth; `zoom` only
+    enlarges, which keeps the edge of the frame covered."""
+    cv2 = live.cv2
+    h, w, _ = d.shape
+    X, Y = np.meshgrid((np.arange(w, dtype=np.float32) + 0.5 - w / 2) / (1 + zoom), (np.arange(h, dtype=np.float32) + 0.5 - h / 2) / (1 + zoom))
+    if any(T):
+        z, f = depth, cam["f"]
+        for _ in range(4):
+            k = 1 - T[2] / z
+            sx, sy = X * k + f * T[0] / z, Y * k - f * T[1] / z
+            z = cv2.remap(depth, (sx + w / 2 - 0.5).astype(np.float32), (sy + h / 2 - 0.5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        k = 1 - T[2] / z
+        X, Y = X * k + f * T[0] / z, Y * k - f * T[1] / z
+    return cv2.remap(d, (X + w / 2 - 0.5).astype(np.float32), (Y + h / 2 - 0.5).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+
 def write(px, path):
     h, w, _ = px.shape
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-", path], input=px.tobytes(), check=True)
@@ -185,23 +235,48 @@ def develop(layers, gains, exposure, path, meta=None, t=0.0):
     write(picture(mix(layers, gains, meta, t), exposure), path)
 
 
-def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0):
-    """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot."""
-    still = [n for n in layers if not n.startswith("m_") and n not in {i.get("light") for i in meta.get("alive", [])} and not isinstance(gains.get(n), dict)]
+def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0, move=None, crisp=False):
+    """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot; or a function of the
+    seconds since its start. `move(q)`: the camera's way at the share q of the shot, a function of the picture."""
+    still = [n for n in layers if not n.startswith("m_") and n not in {i.get("light") for i in meta.get("alive", [])} and not isinstance(gains.get(n), dict) and not callable(gains.get(n))]
     fixed = mix({n: layers[n] for n in still}, gains)
     rest = {n: a for n, a in layers.items() if n not in still}
     h, w, _ = fixed.shape
     N = int(round(seconds * fps))
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", (grade or GRADE).replace("allf=u", "allf=t+u") + ",format=yuv420p",
-                          "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", path], stdin=subprocess.PIPE)
+                          "-c:v", "libx264", "-crf", "13", "-preset", "medium", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", path], stdin=subprocess.PIPE)
     for i in range(N):
         q = i / max(1, N - 1)
-        g = {n: (np.asarray(v["from"], float) * (1 - q) + np.asarray(v["to"], float) * q if isinstance(v, dict) else v) for n, v in gains.items()}
-        p.stdin.write(picture(fixed + mix(rest, g, meta, start + i / fps), exposure, seed=i).tobytes())
+        g = {n: (np.asarray(v["from"], float) * (1 - q) + np.asarray(v["to"], float) * q if isinstance(v, dict) else v(i / fps) if callable(v) else v) for n, v in gains.items()}
+        px = picture(fixed + mix(rest, g, meta, start + i / fps), exposure, seed=i, move=move and move(q))
+        p.stdin.write((sharp(px) if crisp else px).tobytes())
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg failed")
     print(f"FILM {path} {N} frames {w}x{h}", flush=True)
+
+
+def way(layers, meta, push=0.0, drift=(0, 0, 0), first=0.0, last=1.0):
+    """The camera's way through a shot: `push` so many per cent nearer to what is in focus (less than nothing: it starts near and pulls back), or a
+    `drift` in metres (right, up, forward), what is in focus kept in its place. A shot that is cut in two runs first..last of one way."""
+    cam = meta["cam"]
+    depth = np.maximum(layers["m_depth"][..., 0].astype(np.float32), 0.05)
+    f = cam["focus"]
+    edge = 1.15 * 0.62 * 0.5 * max(abs(drift[0]) * cam["f"] / f / (cam["res"][0] / 2), abs(drift[1]) * cam["f"] / f / (cam["res"][1] / 2))
+
+    def at(q):
+        s = first + (last - first) * q
+        p = push * s if push >= 0 else -push * (1 - s)
+        T = [drift[0] * (s - 0.5), drift[1] * (s - 0.5), drift[2] * s + f * p / (1 + p)]
+
+        def go(d):
+            e = travelled(d, depth, cam, T, edge)
+            if any(drift[:2]):                                     # turn back a little toward the subject
+                dx, dy = 0.62 * cam["f"] * T[0] / f, -0.62 * cam["f"] * T[1] / f
+                e = live.cv2.warpAffine(e, np.float32([[1, 0, dx], [0, 1, dy]]), (e.shape[1], e.shape[0]), flags=live.cv2.INTER_CUBIC, borderMode=live.cv2.BORDER_REFLECT)
+            return e
+        return go
+    return at
 
 
 def luma(path, stamp=""):
@@ -316,18 +391,22 @@ def _array(path, res):
     return px.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
-def render_layers(samples, res, tmp):
-    """{group: (h, w, 3) scene linear}, each denoised with the shared albedo and normal passes. The stage's own Cycles settings stay."""
+def render_layers(samples, res, tmp, threshold=None):
+    """{group: (h, w, 3) scene linear}, each denoised with the shared albedo and normal passes, and m_depth (metres along the camera's axis). The stage's
+    own Cycles settings stay."""
     import time
 
     import bpy
     sc, vl = bpy.context.scene, bpy.context.view_layer
     names = [g.name for g in vl.lightgroups]
     sc.render.engine = "CYCLES"
-    vl.cycles.denoising_store_passes = True
+    vl.cycles.denoising_store_passes = vl.use_pass_z = True
     c = sc.cycles
     c.device, c.samples = "CPU", samples
-    c.use_adaptive_sampling = c.use_denoising = False              # a threshold looks at the sum and starves the lamp a state needs
+    c.use_denoising = False
+    c.use_adaptive_sampling = bool(threshold)                      # a threshold looks at the sum and can starve the lamp a state needs: not under half the samples
+    if threshold:
+        c.adaptive_threshold, c.adaptive_min_samples = threshold, max(8, samples // 2)
     c.use_light_tree = True
     sc.render.resolution_x, sc.render.resolution_y = res
     sc.render.resolution_percentage = 100
@@ -356,6 +435,9 @@ def render_layers(samples, res, tmp):
             tree.links.new(sock["Denoising Normal"], dn.inputs["Normal"])
             item = wr.file_output_items.new("RGBA", "lg_" + n)
             tree.links.new(dn.outputs[0], wr.inputs[item.name])
+        item = wr.file_output_items.new("RGBA", "lg_m_depth")
+        tree.links.new(sock["Depth"], wr.inputs[item.name])
+        names = names + ["m_depth"]
         sc.compositing_node_group = tree
         sc.render.use_compositing = True
         sc.render.filepath = os.path.join(tmp, "plate.png")
@@ -368,6 +450,7 @@ def render_layers(samples, res, tmp):
             if len(hit) != 1:
                 raise RuntimeError(f"layer {n}: {hit} of {files}")
             L[n] = np.nan_to_num(np.maximum(_array(hit[0], res), 0.0))
+        L["m_depth"] = L["m_depth"][..., :1]
         print(f"LAYERS {len(L)} at {res[0]}x{res[1]}, {samples} samples, {time.time() - t0:.0f} s: " + ", ".join(f"{n} {a.mean():.4f}" for n, a in L.items()), flush=True)
     finally:
         sc.compositing_node_group = before
@@ -387,7 +470,10 @@ def install(cameras, grade=None, exposure=0.0):
 
     def render(path, samples=24, res=(960, 540), exposure=exposure, **kw):
         sc = bpy.context.scene
-        c = cameras[sc.camera.get("stage_camera") or next(iter(cameras))]
+        if getattr(sys.modules.get("__main__"), "TODO", None) is not None:       # the editor's depth tool only wants the view, not the light
+            return plain(path, samples, res, exposure=exposure, **kw)
+        name = sc.camera.get("stage_camera") or next(iter(cameras))
+        c = cameras[name]
         w = sc.world
         if w is None or not w.get("own"):
             w = bpy.data.worlds.get("no sky") or bpy.data.worlds.new("no sky")
@@ -404,8 +490,15 @@ def install(cameras, grade=None, exposure=0.0):
             panes, items = mattes(cam, c.get("state", ""))
             base = c.get("gains", {})
             meta = dict(cam=cam, alive=items, gains=base, states=c.get("states", {}), exposure=exposure)
-            L = render_layers(samples, res, tmp)
+            L = render_layers(samples, res, tmp, kw.get("noise_threshold"))
             np.savez_compressed(path.replace(".png", ".layers.npz"), meta=np.array(json.dumps(meta)), **{n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in L.items()})
+            if os.path.basename(path).startswith("final_"):        # for the editor: every state by its own name, at the film's size
+                kept_ = path.replace(".png", ".layers.npz")
+                for s in [c.get("finals") or c.get("state", "day").split()[0], *c.get("states", {})]:
+                    p = os.path.join(os.path.dirname(path), f"final_{c.get('cam', name)}_{s}.png")
+                    subprocess.run([os.environ.get("GFXPY", "/root/venv-gfx/bin/python"), "-I", os.path.abspath(__file__), kept_, p, str(exposure), "size=1920x1080", f"t={c.get('t', 1.0)}"]
+                                   + ([f"state={s}"] if s in c.get("states", {}) else []), check=True)
+                return
             develop(L, base, exposure, path, meta, c.get("t", 1.0))
             for s, more in c.get("states", {}).items():
                 p = path.replace(".png", f"_{s}.png")
@@ -437,10 +530,17 @@ if __name__ == "__main__":
     gn = dict((meta or {}).get("gains", {}))
     gn.update((meta or {}).get("states", {}).get(arg.pop("state", ""), {}))
     secs, fps, t = float(arg.pop("seconds", 4)), int(arg.pop("fps", 24)), float(arg.pop("t", 1.0))
+    size = tuple(int(q) for q in arg.pop("size", "0x0").split("x"))
+    big = size[0] > next(iter(Z.values())).shape[1]
+    if size[0]:
+        Z, meta = enlarge(Z, meta, size)
+    push, drift, a0, a1 = float(arg.pop("push", 0)), [float(q) for q in arg.pop("drift", "0,0,0").split(",")], float(arg.pop("from", 0)), float(arg.pop("to", 1))
     gn.update({n: dict(zip(("from", "to"), map(num, v.split(">")))) if ">" in v else num(v) for n, v in arg.items()})
     print("groups:", ", ".join(f"{n} {a.mean():.4f}" for n, a in Z.items()))
     if dst.endswith(".mp4"):
-        film(Z, gn, ex, dst, meta or {}, secs, fps, start=t)
+        move = way(Z, meta, push, drift, a0, a1) if push or any(drift) else None
+        film(Z, gn, ex, dst, meta or {}, secs, fps, start=t, move=move, crisp=big)
     else:
-        develop(Z, gn, ex, dst, meta, t)
+        px = picture(mix(Z, gn, meta, t), ex)
+        write(sharp(px) if big else px, dst)
         luma(graded(dst))

@@ -280,8 +280,28 @@ def _pillow(seed, w, h, cell, press):
     return dict(V=V2.astype(np.float32), F=F.astype(np.int32), uv=uv.astype(np.float32))
 
 
-def pillow(seed=3, w=0.66, h=0.44, cell=0.0105, press=260.0):
-    return cache(STAGE, "pillow", _pillow, seed, w, h, cell, press)
+def pillow(seed=3, w=0.66, h=0.44, cell=0.0105, press=260.0, flat=0.085):
+    """The settled pillow, then lain in for a night: pressed on to the slope (z = -flat), its seam down on the sheet, the filling slid to
+    its lower side, the dent of a head, and creases that run from the corners into the dent."""
+    r = cache(STAGE, "pillow", _pillow, seed, w, h, cell, press)
+    V = r["V"].astype(float)
+    N = Noise(seed + 40)
+    a, b = V[:, 0] / (w / 2), V[:, 1] / (h / 2)
+    e = (np.abs(a) ** 3.2 + np.abs(b) ** 3.2) ** (1 / 3.2)
+    corner = smooth(0.55, 1.0, np.abs(a)) * smooth(0.45, 1.0, np.abs(b))
+    s = 0.70 - 0.49 * smooth(0.42, 1.0, e) + 0.10 * corner
+    s *= 1 - 0.17 * np.clip(b, -1, 1) * (1 - 0.6 * smooth(0.7, 1.0, e))
+    z = (V[:, 2] + flat) * s
+    top = smooth(0.25, 0.60, (V[:, 2] + flat) / (2 * flat))
+    q = np.hypot((V[:, 0] + 0.045) / 0.150, (V[:, 1] - 0.012) / 0.100)
+    dent = np.exp(-q ** 2)
+    ang = np.arctan2((V[:, 1] - 0.012) / 0.100, (V[:, 0] + 0.045) / 0.150)
+    fold = N.fbm(ang * 2.1 + 9, q * 0.9, 3) + 0.5 * N.fbm(ang * 5.5 + 30, q * 1.3, 2)
+    crease = np.abs(fold) ** 0.7
+    z += top * (-0.030 * dent - 0.0150 * (0.55 - crease) * smooth(0.55, 1.1, q) * smooth(1.02, 0.75, e) + 0.004 * N.fbm(a * 3.0, b * 3.0, 3))
+    V[:, 2] = np.maximum(z, 0.0012) - flat
+    V[:, 1] -= 0.018 * smooth(-0.2, -1.0, b) * (1 - a ** 2) * 0.6                    # the lower side sags a little between its corners
+    return dict(V=V.astype(np.float32), F=r["F"], uv=r["uv"])
 
 
 # ---------------------------------------------------------------- the blanket: folded in a hurry, left at the foot

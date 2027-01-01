@@ -57,8 +57,10 @@ class Person:
                 o.hide_render = not on
 
     def behind(self, camera):
-        """How far a camera is from the way they face, in degrees; refuses what would show a face that is never shown."""
-        d = Vector(camera) - self.joint("head")
+        """How far a camera (the object, or its place) is from the way they face, in degrees; refuses what would show a face that
+        is never shown."""
+        at = camera.matrix_world.translation if hasattr(camera, "matrix_world") else Vector(camera)
+        d = at - self.joint("head")
         a = math.degrees(self.front().angle(Vector((d.x, d.y, 0)).normalized()))
         if SPEC[self.who].get("behind") and a < 100:
             raise ValueError(f"{self.who} is seen from behind only: this camera is {a:.0f} degrees from the way they face")

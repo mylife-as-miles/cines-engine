@@ -292,6 +292,13 @@ def sky_world(kind):
     return w
 
 
+def no_sky():
+    w = bpy.data.worlds.get("no sky") or bpy.data.worlds.new("no sky")
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.0
+    return w
+
+
 def fog(lo, hi, density, colour=(0.75, 0.86, 1.0), aniso=0.55):
     """Cold air you can just see: one box of it round the street."""
     from drive_night_geo import mesh, obj

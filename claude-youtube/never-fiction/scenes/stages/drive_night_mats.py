@@ -65,7 +65,7 @@ def drops(T, P, scale=150.0, share=0.55, size=(0.16, 0.44)):
     return (q * (2.0 - q)).sqrt() * g.under(share) * r.ramp(0, 1, 0.5, 1.0, False)
 
 
-def finish(T, color, rough, film=None, normal=None, porous=1.0, beads=0.0, film_rough=0.10, sheen=0.30, P=None, **kw):
+def finish(T, color, rough, film=None, normal=None, porous=1.0, beads=0.0, film_rough=0.10, sheen=0.30, P=None, film_normal=None, **kw):
     """Wet a finished surface: what is porous goes dark and a little glossy all over, a film of water lies where `film` says,
     and on smooth things the rain stands in beads."""
     w = dial(T, "wet")
@@ -81,6 +81,8 @@ def finish(T, color, rough, film=None, normal=None, porous=1.0, beads=0.0, film_
         h = drops(T, P, 160.0) * 0.7 + drops(T, P, 420.0, 0.6) * 0.3
         normal = T.bumped(h, 0.0016, k, normal)
         T.put(T.b.inputs["Coat Normal"], normal)
+    elif film_normal is not None:                                                                # a thin film still follows the grain under it
+        T.put(T.b.inputs["Coat Normal"], film_normal)
     if normal is not None:
         T.put(T.b.inputs["Normal"], normal)
     return T.m
@@ -231,7 +233,7 @@ def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete"):
     lich = T.noise(P, 24, 4, 0.66).ramp(0.60, 0.68)
     c = T.mix(lich * 0.55, c, (0.028, 0.028, 0.026))
     h = T.noise(P, 150, 3, 0.7) * 0.5 + (worn * stone.ramp(0.0, 0.5, 1.0, 0.0)) * 0.5
-    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15)
+    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.17, film_normal=T.bumped(h, 0.00026))
 
 
 # ---------------------------------------------------------------- the ground
@@ -252,7 +254,7 @@ def road():
     P = T.pos()
     x, y, z = T.xyz()
     F = T.comb(x, y, 0.0)
-    water = T.attr("water") + (T.noise(F, 7.0, 4, 0.62) - 0.5) * 0.009
+    water = T.attr("water") - 0.0022 + (T.noise(F, 7.0, 4, 0.62) - 0.5) * 0.007
     patch, track, w = T.attr("patch"), T.attr("track"), dial(T, "wet")
     h1, c1, r1 = _stones(T, F, 92.0, 1.0)
     h2, c2, r2 = _stones(T, T.vec("ADD", F, (3.3, 7.1, 0.0)), 190.0, 0.8)
@@ -267,10 +269,10 @@ def road():
     col = T.times(col, T.fmix(w, 1.35, soak.ramp(0, 1, 0.86, 0.58, False)) * fill.ramp(0, 1, 1.0, 0.62, False))
     rough = T.fmix(fill, T.fmix(w, 0.80, T.fmix(soak, 0.44, 0.24)), 0.035)
     bump = T.bumped(h, 0.0052, T.fmix(fill, T.fmix(patch.over(0.5), 1.0, 0.6) * T.fmix(w * soak, 1.0, 0.55), 0.02))
-    bump = T.bumped(T.noise(F, 24, 3, 0.55), 0.0007, fill.inv() * 0.8, bump)
-    T.set(color=col, rough=rough, spec=0.5, coat=w * soak * 0.45, coat_rough=0.20, normal=bump)
+    level = T.mix(fill.ramp(0.35, 0.95), bump, T.comb(0.0, 0.0, 1.0))                            # standing water is flat whatever lies under it
+    T.set(color=col, rough=rough, spec=0.5, coat=w * soak * fill.inv() * 0.45, coat_rough=0.22, normal=T.vec("NORMALIZE", level))
     T.put(T.b.inputs["Coat IOR"], 1.33)
-    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0016, 0.7, T.bumped(T.noise(F, 5, 2, 0.5), 0.0006)))
+    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0010, 0.7))
     return T.m
 
 
@@ -650,7 +652,8 @@ def car_glass(name, edge, tint, foot, tag, reach=0.30, runs=()):
         bead = q.ramp(0.0012, 0.0048, 1.0, 0.0) * on
         thick = thick * (1.0 - trail * 0.88) * (1.0 - bead)
         ht = ht.max(bead)
-    c = T.times((0.50, 0.585, 0.66), fine.ramp(0.2, 0.8, 0.80, 1.15))
+    pearl = drops(T, P, 270.0, 0.85, (0.25, 0.62)) * 0.75 + drops(T, P, 120.0, 0.30, (0.20, 0.48)) * 0.9     # breath is fine drops: each takes the light by itself
+    c = T.times((0.50, 0.585, 0.66), fine.ramp(0.2, 0.8, 0.82, 1.12) * (pearl * 1.10 + 0.66).min(1.40))
     nm = T.bumped(ht, 0.0016)
     mist = T.blend(0.55, T.shader("ShaderNodeBsdfDiffuse", Color=c, Normal=nm), T.shader("ShaderNodeBsdfTranslucent", Color=c, Normal=nm))
     dropg = T.shader("ShaderNodeBsdfGlossy", Color=(0.9, 0.95, 1.0), Roughness=0.03, Normal=nm)

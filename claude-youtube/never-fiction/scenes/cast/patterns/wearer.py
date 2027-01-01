@@ -31,6 +31,8 @@ class Wearer:
         self.J = {k: np.array(v) for k, v in json.loads(str(d["joints"])).items()}
         J, P = self.J, self.P
         self.shoulder = J["upperarm_l"]
+        # the wrist hangs partly on small helper joints: whatever is that far out to the side is arm (Maria's waist once took her wrists in)
+        self.arm = np.where(np.abs(P[:, 0]) > self.shoulder[0] + 0.09, 1.0, self.arm)
         # the lowest skin between chest and inner arm
         sx, sz = self.shoulder[0], self.shoulder[2]
         pit = (np.abs(self.arm - 0.5) < 0.2) & (np.abs(P[:, 0] - sx + 0.02) < 0.05) & (P[:, 2] < sz) & (P[:, 2] > sz - 0.2)

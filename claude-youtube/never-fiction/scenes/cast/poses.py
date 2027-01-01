@@ -88,18 +88,19 @@ def trolley(sk):
 
 
 def armchair(sk):
-    """Sunk in an armchair before a television: hips forward, back rounded against the cushion, forearms on the arms."""
-    k, seat = K(sk), 0.43
+    """Sunk in the low easy chair before a television (student_room: cushion 0.405, wooden arms 0.585, 0.31 to each side): hips
+    forward, back rounded against the cushion, forearms on the arms."""
+    k, seat, arm = K(sk), 0.400, 0.585
     st = {"pelvis": (-2, 1, 20), **spine(-26, 2, -3), "neck_01": (0, 0, -8), "neck_02": (0, 0, -4), "head": (-3, 2, -3),
           **leg(66, -72, 12, -9)("l"), **leg(68, -84, 9, -8)("r"),
           **arms("l", clavicle=(0, -3, -4), upperarm=(4, 22, -12), lowerarm=(0, 0, -18), hand=(30, 0, 4)),
           **arms("r", clavicle=(0, -2, -5), upperarm=(6, 20, -14), lowerarm=(0, 0, -24), hand=(26, 0, 6))}
     want = [flat_feet((0.155 * k, -0.475 * k), (-0.135 * k, -0.415 * k), (17, 13)),
-            point(grip("l"), [0.335 * k, -0.345 * k, seat + 0.205]), pointing(palm("l"), (-0.12, 0.0, -1), 8), pointing(along("l"), (-0.10, -0.98, -0.12), 10),
-            point(grip("r"), [-0.330 * k, -0.300 * k, seat + 0.205]), pointing(palm("r"), (0.16, 0.0, -1), 8), pointing(along("r"), (0.12, -0.98, -0.12), 10),
+            point(grip("l"), [0.318, -0.345, arm + 0.030]), pointing(palm("l"), (-0.12, 0.0, -1), 8), pointing(along("l"), (-0.04, -0.98, -0.10), 10),
+            point(grip("r"), [-0.316, -0.300, arm + 0.030]), pointing(palm("r"), (0.16, 0.0, -1), 8), pointing(along("r"), (0.06, -0.98, -0.10), 10),
             pointing(lambda s: s.face(), (-0.06, -1, -0.10), 8)]
     return Pose(st, ARM("l") + ARM("r") + LEG("l") + LEG("r") + ["head", "neck_01"], want, dict(left=LYING, right=LYING), seat, "floor", armchair.__doc__,
-                {"seat": [[-0.28, -0.40, seat - 0.12], [0.28, 0.26, seat]]})
+                {"seat": [[-0.28, -0.34, seat - 0.12], [0.28, 0.22, seat]], "arm_l": [[0.279, -0.41, arm - 0.026], [0.347, 0.22, arm]], "arm_r": [[-0.347, -0.41, arm - 0.026], [-0.279, 0.22, arm]]})
 
 
 def stool(sk):

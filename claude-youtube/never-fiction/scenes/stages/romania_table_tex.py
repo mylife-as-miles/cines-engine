@@ -255,9 +255,21 @@ def cloth_low():
         q = (y - c - 0.002 * noise(x / 0.12, k, 23)) / 0.0050
         hgt += s * np.exp(-q * q) * (0.60 + 0.35 * noise(x / 0.10, k, 24)) + 0.22 * s * np.exp(-((y - c) / 0.024) ** 2)
     hgt += 0.55 * fractal(x / 0.16, y / 0.13, 25, 3) + 0.22 * fractal(x / 0.045, y / 0.030, 26, 2)
-    # short pressed wrinkles the iron missed
-    p = np.abs(fractal(x / 0.09 + 0.4 * noise(x / 0.2, y / 0.2, 27), y / 0.045, 28, 2))
-    hgt += 0.55 * np.maximum(1 - p * 9, 0) ** 2 * smooth((noise(x / 0.24, y / 0.20, 29) - 0.05) / 0.4)
+    # short pressed wrinkles the iron missed: each a line of its own, sharp in its middle, gone at its ends
+    rng = np.random.default_rng(28)
+    wr = np.zeros(x.shape, np.float32)
+    for _ in range(54):
+        cx, cy = rng.uniform(0, w), rng.uniform(0, d)
+        an = (0 if rng.random() < 0.6 else np.pi / 2) + rng.normal(0, 0.30)
+        L, bend, top = rng.uniform(0.035, 0.150), rng.normal(0, 0.9), rng.uniform(0.25, 0.80)
+        q = np.linspace(-0.5, 0.5, 28)
+        px = cx + L * (q * np.cos(an) - bend * L * (q ** 2 - 0.25) * np.sin(an)) + 0.0008 * noise(q * 9, _ * 3.1, 33)
+        py = cy + L * (q * np.sin(an) + bend * L * (q ** 2 - 0.25) * np.cos(an)) + 0.0008 * noise(q * 9, _ * 5.3, 34)
+        one = np.zeros_like(wr)
+        for i in range(27):
+            cv2.line(one, (int(px[i] * 16000), int(py[i] * 16000)), (int(px[i + 1] * 16000), int(py[i + 1] * 16000)), float(top * np.sin(np.pi * (i + 0.5) / 27) ** 0.8), 2, cv2.LINE_AA, 4)
+        wr = np.maximum(wr, one)
+    hgt += 0.75 * cv2.GaussianBlur(wr, (0, 0), 1.5) + 0.35 * cv2.GaussianBlur(wr, (0, 0), 5.0)
     save_data("cloth_low", np.clip(0.5 + 0.16 * hgt, 0, 1), np.zeros_like(x), np.zeros_like(x))
 
 
@@ -970,7 +982,84 @@ def wet_glass(name="wet_glass", W=0.66, H=0.86, seed=8, px=3200.0):
     save_data(name, np.clip(mist, 0, 1), np.clip(water / 0.0030, 0, 1), on)
 
 
-ALL = dict(kitchen_dial=kitchen_dial, wet_glass=wet_glass, band=band, line=line, linen=linen, cloth_low=cloth_low, pottery=pottery, plate=plate, sweet_cut=sweet_cut, bread_cut=bread_cut,
+def frost(px=2400.0):
+    """Frost flowers on old single glass, both casements side by side, three small panes each: they grow from the foot and the corners of every
+    pane, ferns with feathered sides, grown together to white where they are oldest; the middle of the glass stays open. R how much."""
+    W, H = sh.PANE
+    n, m = int(W * px), int(H * px)
+    out = np.zeros((m, 2 * n), np.float32)
+    rng = np.random.default_rng(77)
+    sub = 8.0
+
+    def line(a, p, q, v, th=1):
+        cv2.line(a, (int(p[0] * px * sub), int(p[1] * px * sub)), (int(q[0] * px * sub), int(q[1] * px * sub)), float(v), th, cv2.LINE_AA, 3)
+
+    def fern(a, p, an, L, curl):
+        """One fern: a bent stem, side shoots shorter toward its tip, each shoot feathered again."""
+        ns = max(6, int(L / 0.0021))
+        p = np.array(p, float)
+        side = rng.uniform(0.30, 0.46)
+        for i in range(ns):
+            s = i / ns
+            d = np.array((np.cos(an), np.sin(an)))
+            q = p + d * L / ns
+            line(a, p, q, 1.0 - 0.35 * s, 2 if s < 0.5 else 1)
+            for f in (-1, 1):
+                l = side * L * (1 - s) ** 0.85 * (0.35 + 0.65 * min(1, s * 5)) * rng.uniform(0.65, 1.15)
+                if l < 0.0012:
+                    continue
+                b = an + f * rng.normal(0.98, 0.07)
+                nb = max(2, int(l / 0.0016))
+                r = p.copy()
+                for j in range(nb):
+                    e = np.array((np.cos(b), np.sin(b)))
+                    r2 = r + e * l / nb
+                    line(a, r, r2, 0.85 - 0.35 * j / nb)
+                    ll = 0.42 * l * (1 - j / nb) * rng.uniform(0.5, 1.1)
+                    if ll > 0.0008:
+                        for g in (-1, 1):
+                            c = b + g * 0.95
+                            line(a, r, r + ll * np.array((np.cos(c), np.sin(c))), 0.55)
+                    r = r2
+                    b += -f * 0.030
+            an += curl / ns + rng.normal(0, 0.020)
+            p = q
+    for s in (0, 1):
+        for k, (lo, hi) in enumerate(sh.PANES):
+            h = hi - lo
+            M_, N_ = int(h * px), n
+            Y, X = np.mgrid[0:M_, 0:N_].astype(np.float32) / px
+            u = np.abs(X / W - 0.5) * 2
+            old = (1.0, 0.62, 0.34)[k]                             # the lowest pane has the most
+            sd = 900 + 10 * k + s
+            up = (0.030 + 0.060 * old) + 0.090 * old * u ** 2.2 + 0.050 * old * fractal(X * 9, np.full_like(X, 1.7 * k + s), sd, 4, 0.6)
+            in_ = (0.012 + 0.040 * old * np.maximum(0, 1 - Y / (h * 0.9))) * (1 + 0.7 * fractal(Y * 16, np.full_like(Y, 3.1 * k + 2 * s), sd + 3, 3))
+            dist = np.minimum(np.minimum(Y / np.maximum(up, 1e-3), np.minimum(X, W - X) / np.maximum(in_, 1e-3)), (h - Y) / 0.008)
+            n1 = fractal(X * 55, Y * 55, sd + 5, 4, 0.6)
+            base = smooth((1.0 - dist + 0.45 * n1) / 0.55)
+            a = np.zeros((M_, N_), np.float32)
+            for _ in range(int(150 * old) + 24):
+                side = rng.random()
+                if side < 0.62:                                    # from the foot, thicker toward the corners
+                    x = W * (0.5 + 0.5 * np.sign(rng.random() - 0.5) * rng.random() ** 0.55)
+                    r0 = float(np.interp(x, X[0], up[0])) * rng.uniform(0.05, 0.95)
+                    p, an = (x, r0), np.pi / 2 + rng.normal(0, 0.55) + 0.5 * (x / W - 0.5)
+                    L = rng.uniform(0.022, 0.070) * (0.45 + 0.75 * old)
+                else:
+                    f = rng.random() < 0.5
+                    y = h * rng.random() ** 1.5
+                    p, an = ((0.002, y) if f else (W - 0.002, y)), (0.0 if f else np.pi) + (1 if f else -1) * rng.uniform(0.1, 0.9)
+                    L = rng.uniform(0.014, 0.055) * (0.45 + 0.75 * old) * (1 - 0.5 * y / h)
+                fern(a, p, an, L, rng.normal(0, 0.9))
+            a = np.clip(0.75 * cv2.GaussianBlur(a, (0, 0), 0.7) + 0.55 * cv2.GaussianBlur(a, (0, 0), 3.0), 0, 1)
+            veil = 0.030 + 0.05 * smooth((0.9 - dist / 3.2))
+            grain = 0.80 + 0.20 * fractal(X * 420, Y * 420, sd + 7, 2)
+            f_ = 1 - (1 - 0.86 * base * grain) * (1 - 0.80 * a) * (1 - veil)
+            out[int(lo * px):int(lo * px) + M_, s * n:(s + 1) * n] = f_
+    save_data("frost", np.clip(out, 0, 1))
+
+
+ALL = dict(frost=frost, kitchen_dial=kitchen_dial, wet_glass=wet_glass, band=band, line=line, linen=linen, cloth_low=cloth_low, pottery=pottery, plate=plate, sweet_cut=sweet_cut, bread_cut=bread_cut,
            lace=lace, rug=rug, rag_rug=rag_rug, roller=roller, tile=tile, snowflake=snowflake, hills=hills, border=border, hall_tiles=hall_tiles)
 
 if __name__ == "__main__":

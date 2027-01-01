@@ -173,6 +173,14 @@ def block(w, d, h, r=.8):
     return join(*V)
 
 
+def skirt(w, d, h):
+    """The four cut edges of a stack of paper: a band round it, h mm high."""
+    V = []
+    for n, a, L, D in (((1, 0, 0), (0, 1, 0), d, w), ((-1, 0, 0), (0, -1, 0), d, w), ((0, 1, 0), (-1, 0, 0), w, d), ((0, -1, 0), (1, 0, 0), w, d)):
+        n, a = np.array(n, float), np.array(a, float); u, v = np.meshgrid(np.linspace(-.5, .5, 60), (0.0, .5, 1.0)); V.append(grid((n * D / 2 + a * (u * L)[..., None] + np.array((0, 0, 1.0)) * (v * h)[..., None]) * MM))
+    return join(*V)
+
+
 SCREEN = P.SCREEN                                                        # a phone's lit face, mm
 GROUND = (np.array([.085, .135, .165], np.float32), np.array([.050, .088, .112], np.float32))   # a phone at night: dim
 

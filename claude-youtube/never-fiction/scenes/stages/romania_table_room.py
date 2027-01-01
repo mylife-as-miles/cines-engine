@@ -147,9 +147,10 @@ def snow(name="snow", glow=0.0):
     return m
 
 
-def pane():
-    """Old window glass: seen through, a little wavy, misted at the foot where the room is warm and the night is not."""
-    m = bpy.data.materials.new("window pane")
+def pane(name="window pane", frost=False):
+    """Old window glass: seen through, a little wavy. The outer pair of casements carries the frost flowers (romania_table_tex.frost), lit through
+    by the blue outside; the inner pair is only a little damp at its foot."""
+    m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     nt.nodes.remove(nt.nodes["Principled BSDF"])
@@ -159,17 +160,27 @@ def pane():
     tr.inputs[0].default_value = (0.93, 0.95, 0.96, 1)
     gl.inputs["Roughness"].default_value = 0.02
     k.bump(nt, None, k.nz(nt, o, 7.0, 2), 0.25, 0.002)
-    df.inputs[0].default_value = (0.75, 0.82, 0.92, 1)
+    df.inputs[0].default_value = (0.80, 0.86, 0.94, 1)
     fr = k.node(nt, "ShaderNodeFresnel")
     fr.inputs["IOR"].default_value = 1.5
     k.put(nt, k.mul(nt, fr.outputs[0], 1.6), a.inputs[0])
     nt.links.new(tr.outputs[0], a.inputs[1])
     nt.links.new(gl.outputs[0], a.inputs[2])
-    frost = k.nz(nt, o, 9.0, 6, 0.70)
-    low = k.ramp(nt, k.add(nt, z, k.mul(nt, k.sub(nt, frost, 0.5), 0.45)), -0.30, -0.06, 0.62, 0.0, soft=True)
+    white = df
+    if frost:
+        low, _ = k.image(nt, "frost", k.uvs(nt), data=True, extend="EXTEND")
+        low = k.mul(nt, low, 0.97)
+        front, both = k.node(nt, "ShaderNodeBsdfDiffuse"), k.node(nt, "ShaderNodeMixShader")       # what the candles see of it
+        front.inputs[0].default_value = (0.78, 0.83, 0.88, 1)
+        both.inputs[0].default_value = 0.30
+        nt.links.new(df.outputs[0], both.inputs[1])
+        nt.links.new(front.outputs[0], both.inputs[2])
+        white = both
+    else:
+        low = k.ramp(nt, k.add(nt, z, k.mul(nt, k.sub(nt, k.nz(nt, o, 9.0, 6, 0.70), 0.5), 0.30)), -0.56, -0.44, 0.16, 0.0, soft=True)
     k.put(nt, low, c.inputs[0])
     nt.links.new(a.outputs[0], c.inputs[1])
-    nt.links.new(df.outputs[0], c.inputs[2])
+    nt.links.new(white.outputs[0], c.inputs[2])
     nt.links.new(c.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
@@ -225,13 +236,13 @@ def cloth(name, rgb, second=None, stripe=None, rough=0.9, pitch=0.0011, sheen=0.
 
 
 def materials():
-    k.textures(["roller", "rug", "lace", "tile", "rag_rug"])
+    k.textures(["roller", "rug", "lace", "tile", "rag_rug", "frost"])
     M.update({
         "wall_far": wall("lime wall far", uv="xz"), "wall_side": wall("lime wall side", uv="yz", seed=4.0),
         "reveal": wall("window reveal", base=(0.470, 0.500, 0.470), strength=0.0),
         "ceiling": wall("ceiling", base=(0.520, 0.500, 0.430), strength=0.0),
         "white paint": paint("old white paint", (0.560, 0.535, 0.450), wear=0.75),
-        "floor": boards(), "tile": tiles(), "iron": iron(), "snow": snow(), "pane": pane(), "rug": rug_mat(), "lace": lace_mat(),
+        "floor": boards(), "tile": tiles(), "iron": iron(), "snow": snow(), "pane": pane(), "pane frost": pane("frosted pane", True), "rug": rug_mat(), "lace": lace_mat(),
         "glaze plain": glaze("stove glaze", (0.200, 0.085, 0.026), (0.080, 0.027, 0.009)), "ember": k.glow_mat("stove ember", (1.0, 0.27, 0.035), 2.6),
         "neighbour": iron("neighbour's wall", (0.150, 0.165, 0.190), 0.9), "far window": k.glow_mat("neighbour's window", (1.0, 0.62, 0.26), 1.3),
         "fringe": cloth("rug fringe", (0.420, 0.350, 0.240), uv=False),
@@ -275,6 +286,13 @@ def shell():
     near.visible_camera = True
     rough_wall("ceiling", (X0, Y1, TOP), (1, 0, 0), (0, -1, 0), X1 - X0, Y1 - Y0, M["ceiling"], seed=5)
     k.span("floor", (X0 - 0.5, X1 + 1.6), (Y0 - 0.2, Y1 + 0.5), (-0.05, 0.0), M["floor"], 0)
+    # the house round the room: without it the sky shines in where two walls meet
+    O = M["bark"]
+    for n, a, b_, c in (("fl", (X0 - 0.30, w["x0"] - 0.045), (Y1 + 0.03, Y1 + 0.07), (-0.1, TOP + 0.3)), ("fr", (w["x1"] + 0.045, X1 + 1.7), (Y1 + 0.03, Y1 + 0.07), (-0.1, TOP + 0.3)),
+                        ("ft", (w["x0"] - 0.1, w["x1"] + 0.1), (Y1 + 0.03, Y1 + 0.07), (w["z1"] + 0.045, TOP + 0.3)), ("fb", (w["x0"] - 0.1, w["x1"] + 0.1), (Y1 + 0.03, Y1 + 0.07), (-0.1, w["z0"] - 0.045)),
+                        ("l", (X0 - 0.09, X0 - 0.05), (-3.5, Y1 + 0.07), (-0.1, TOP + 0.3)), ("r", (X1 + 1.6, X1 + 1.7), (-3.5, Y1 + 0.07), (-0.1, TOP + 0.3)),
+                        ("t", (X0 - 0.30, X1 + 1.7), (-3.5, Y1 + 0.07), (TOP + 0.05, TOP + 0.10)), ("n", (X0 - 0.30, X1 + 1.7), (-3.54, -3.5), (-0.1, TOP + 0.3))):
+        k.span("outer_" + n, a, b_, c, O, 0)
     k.span("skirting_l", (X0, X0 + 0.022), (Y0, Y1), (0, 0.085), M["white paint"], 0.004)
     k.span("skirting_f", (X0, X1), (Y1 - 0.022, Y1), (0, 0.085), M["white paint"], 0.004)
     # the deep hole the window sits in
@@ -300,7 +318,8 @@ def window():
             for n, xx, zz in (("l", (a, a + q), (s0, s1)), ("r", (b_ - q, b_), (s0, s1)), ("b", (a + q, b_ - q), (s0, s0 + q * 1.3)), ("t", (a + q, b_ - q), (s1 - q, s1)),
                               *[(f"m{i}", (a + q, b_ - q), (s0 + (s1 - s0) * p, s0 + (s1 - s0) * p + 0.022)) for i, p in enumerate(BARS)]):
                 k.span(f"sash_{row}{s}_{n}", xx, (y - 0.022, y + 0.018), zz, M["white paint"], 0.004)
-            g = k.mesh(f"pane_{row}{s}", [(a + q - b_ / 2 - a / 2, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, (s1 - s0) / 2), (a + q - b_ / 2 - a / 2, 0, (s1 - s0) / 2)], np.array([[0, 1, 2, 3]]), M["pane"], False)
+            g = k.mesh(f"pane_{row}{s}", [(a + q - b_ / 2 - a / 2, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, -(s1 - s0) / 2), (b_ / 2 - a / 2 - q, 0, (s1 - s0) / 2), (a + q - b_ / 2 - a / 2, 0, (s1 - s0) / 2)], np.array([[0, 1, 2, 3]]), M["pane frost" if row == "out" else "pane"], False,
+                       uv=[(s / 2, 0), (s / 2 + 0.5, 0), (s / 2 + 0.5, 1), (s / 2, 1)])
             g.location = ((a + b_) / 2, y, (s0 + s1) / 2)
             g.visible_shadow = False
         if row == "in":                                            # the latch

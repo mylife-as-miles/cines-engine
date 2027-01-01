@@ -23,29 +23,30 @@ import romania_table_soft as soft
 import romania_table_ware as ware
 from romania_table_kit import GOLD, SNOW
 
-BIG = (1920, 1080)
+BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 _cx, _cy, _cz, _cr = things.CLOCK
-_phone = dict(loc=(-0.700, -1.060, 1.040), aim=(-0.800, 0.060, 0.800), lens=33, focus="phone_mark", fstop=3.2, state="night", final_res=BIG)
+_phone = dict(loc=(-1.150, -0.830, 0.905), aim=(-0.600, 0.420, 0.775), lens=27, focus="phone_mark", fstop=2.8, state="night", final_res=BIG)
 CAMERAS = {
     # night
-    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
     "phone": _phone,
-    "phone_him": dict(_phone, spots={"partner": ((-0.340, 0.520, 0.0), 0.0)}),
+    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
+    "phone_him": dict(_phone, state="night sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "phone_lights": dict(_phone, gains={"phone": 1.0}),
     "place": dict(loc=(-0.400, -0.760, 1.240), aim=(-1.035, -0.075, 0.775), lens=45, focus="cover_mark", fstop=3.5, state="night", final_res=BIG),
     "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),
     "ceiling": dict(loc=(0.55, -1.35, 1.05), aim=(-0.85, 0.45, 2.05), lens=24, focus=None, fstop=8.0, state="night", frame=60, final_res=BIG),
-    "maria_reaches": dict(loc=(-0.62, -2.45, 1.42), aim=(-0.90, -0.40, 0.95), lens=40, focus="phone_mark", fstop=3.2, state="night reach", hide=("k_wall_near",),
+    "maria_reaches": dict(loc=(-0.25, -1.85, 1.55), aim=(-1.00, -0.45, 0.92), lens=32, focus="phone_mark", fstop=3.2, state="night reach", hide=("k_wall_near",),
                           spots={"maria": ((-1.030, -0.960, 0.0), 0.0)}, pose={"maria": "sit reach"}, final_res=BIG),
-    "partner_stands": dict(loc=(0.62, -1.62, 1.50), aim=(-0.72, 0.05, 1.06), lens=30, focus="partner_back", fstop=3.5, state="night up",
-                           spots={"partner": ((-0.420, -0.620, 0.0), 42.0)}, pose={"partner": "phone"}, final_res=BIG),
-    "partner_window": dict(loc=(0.90, -1.74, 1.50), aim=(0.02, 1.45, 1.36), lens=30, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.330, 0.500, 0.0), 0.0)}, final_res=BIG),
+    "partner_stands": dict(loc=(0.35, -2.35, 1.45), aim=(-0.75, 0.0, 1.05), lens=30, focus="partner_back", fstop=3.5, state="night up", hide=("k_wall_near",),
+                           spots={"partner": ((-0.300, -0.450, 0.0), 42.0)}, pose={"partner": "phone"}, final_res=BIG),
+    "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.500, 0.0), 0.0)}, final_res=BIG),
     # dusk
     "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.930, -0.175, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
-    "cups_close": dict(loc=(-1.100, -0.800, 0.805), aim=(-0.640, 0.300, 0.965), lens=40, focus="cups_mark", fstop=2.8, state="dusk", final_res=BIG),
-    "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=27, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
+    "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, state="dusk", final_res=BIG),
+    "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
+    "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=30, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
     # the same night from the road
-    "from_street": dict(loc=(-1.20, 9.20, 1.35), aim=(0.35, 1.60, 1.55), lens=50, focus="sill_mark", fstop=4.0, state="night street", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
+    "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
 }
 EXPOSURE = 0.0
 GROUPS = [("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
@@ -53,7 +54,7 @@ GROUPS = [("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shad
 GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "head": 0.0},
          "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "head": 0.0}}
 for _n, _c in CAMERAS.items():
-    _c["gains"] = {**GAINS[_c["state"].split()[0]], **_c.get("gains", {})}
+    _c["gains"] = {**GAINS[_c.get("light") or _c["state"].split()[0]], **_c.get("gains", {})}
 
 
 def light():
@@ -77,7 +78,7 @@ def prepare(name, c):
     """Before each picture: the hour, the frame, and the focus mark at the back of whoever stands there."""
     sc = bpy.context.scene
     sc.frame_set(c.get("frame", 1))
-    things.set_clock(c.get("time", 16.10 if "dusk" in c["state"] else 22.15))
+    things.set_clock(c.get("time", 16.10 if "dusk" in (c["state"], c.get("light")) else 22.15))
     for who, (at, facing) in c.get("spots", {}).items():
         o = bpy.data.objects.get(who + "_back")
         if o is not None:

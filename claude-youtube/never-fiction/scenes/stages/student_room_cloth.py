@@ -61,45 +61,59 @@ def bag(w, h, cell, puff, N, k=6.0):
 
 
 # ---------------------------------------------------------------- the duvet
-def _duvet(seed, w, h, cell, stiff):
-    """A single duvet in its cover, as it lies when somebody has got up: over the bed, hanging at its near side, the corner by the
-    pillow turned back so that the underside shows. Settled as one thick sheet; the filling is put in afterwards."""
+def ridge(S, W, pts, high, wide, lean=0.0):
+    """One soft fold along a curved way through the cloth: highest in its first half, running out at its end, steeper on one side."""
+    K = np.array(pts, float)
+    t = np.linspace(0, 1, 25)[:, None]
+    C = (1 - t) ** 2 * K[0] + 2 * t * (1 - t) * K[1] + t ** 2 * K[2]
+    best, side, along = np.full(S.shape, 9.0), np.zeros(S.shape), np.zeros(S.shape)
+    for i in range(24):
+        p, d = C[i], C[i + 1] - C[i]
+        q = np.clip(((S - p[0]) * d[0] + (W - p[1]) * d[1]) / (d @ d), 0, 1)
+        ex, ey = S - p[0] - q * d[0], W - p[1] - q * d[1]
+        r = np.hypot(ex, ey)
+        m = r < best
+        best, side, along = np.where(m, r, best), np.where(m, np.sign(d[0] * ey - d[1] * ex), side), np.where(m, (i + q) / 24, along)
+    w = wide * (0.75 + 0.7 * along) * (1 + lean * side)
+    return high * np.exp(-(best / w) ** 2) * smooth(0.0, 0.16, along) * smooth(1.0, 0.45, along)
+
+
+def _duvet(seed, w, h, cell):
+    """A single duvet in its cover, as it lies when somebody has got up: flat over the bed, drawn into soft folds from where he sat on
+    it, its upper end thrown back so that the underside shows, one side hanging. Shaped, not settled: a solver crumples it like paper."""
     N = Noise(seed)
     nx, ny = int(w / cell) + 1, int(h / cell) + 1
     u, v = np.meshgrid(np.linspace(-w / 2, w / 2, nx), np.linspace(-h / 2, h / 2, ny))
-    k = 0.945                                                                       # less room than cloth: it has to wave
-    a = math.radians(4.0)
-    c, s = math.cos(a), math.sin(a)
-    x, y = (u * c - v * s) * k - 0.03, (u * s + v * c) * k - 0.08
-    R = 0.055                                                                       # the turned corner rolls over this radius
-    nn = (0.74, 0.673)
-    d = (x - 0.20) * nn[0] + (y - 0.10) * nn[1] + 0.03 * N.fbm(x * 3, y * 3)
-    q = np.clip(d / R, 0, math.pi)
-    along = np.where(d > 0, R * np.sin(q) - np.maximum(d - math.pi * R, 0) - d, 0.0)
-    up = np.where(d > 0, R * (1 - np.cos(q)), 0.0)
-    P = np.stack([x + nn[0] * along, y + nn[1] * along, 0.050 + up + 0.034 * (N.fbm(x * 2.4 + 4, y * 2.4) + 0.5 * N.fbm(x * 6, y * 6 + 5))], -1)
-    hang = np.maximum(-(P[..., 1] + 0.47), 0) + np.maximum(P[..., 1] - 0.47, 0)
-    P[..., 2] -= 0.70 * hang
-    P[..., 1] += np.sign(P[..., 1]) * -0.45 * hang
-    pins, end = {}, P.copy()
-
-    def grab(cu, cv, r, mv):
-        wgt = smooth(r, r * 0.4, np.hypot(u - cu, v - cv))
-        for j, i in zip(*np.nonzero(wgt > 0.05)):
-            pins[int(j * nx + i)] = max(float(wgt[j, i]), pins.get(int(j * nx + i), 0.0))
-        end[...] = end + wgt[..., None] * np.array(mv)
-    grab(-0.55, 0.22, 0.13, (0.20, -0.12, 0.04))
-    grab(-0.20, -0.30, 0.13, (-0.12, 0.15, 0.04))
-    grab(-0.80, -0.34, 0.12, (0.15, 0.06, 0.03))
-    grab(0.34, -0.38, 0.12, (-0.14, 0.07, 0.03))
-    mv, mf = slab(BED["L"], BED["W"], BED["thick"], BED["r"])
-    pv, pf = slab(0.40, 0.62, 0.11, 0.05)
-    pv = np.array(pv) + (0.70, 0.02, 0.105)
-    fl = [(-2, -2, -0.48), (2, -2, -0.48), (2, 2, -0.48), (-2, 2, -0.48)]
-    rest = np.stack([u, v, np.zeros_like(u)], -1)
-    V1 = simulate(P.reshape(-1, 3), quads(ny, nx), frames=70, pins=pins, end=end.reshape(-1, 3), move=(3, 20), release=24, rest=rest.reshape(-1, 3), colliders=[(mv, mf), (pv, pf), (fl, [(0, 1, 2, 3)])],
-                  mass=0.35, tension=16.0, shear=5.0, bend=stiff, damping=6.0, bend_damp=1.0, air=2.0, quality=9, dist=0.018, self_dist=0.020, friction=30.0, self_friction=16.0)
-    return dict(P=V1.reshape(ny, nx, 3).astype(np.float32), u=u.astype(np.float32), v=v.astype(np.float32))
+    s = u + w / 2
+    f = np.zeros_like(u)
+    for pts, hi, wi, le in (([(0.86, 0.10), (0.62, 0.02), (0.16, -0.16)], 0.046, 0.060, 0.25), ([(0.84, 0.16), (0.60, 0.25), (0.20, 0.22)], 0.038, 0.055, -0.2),
+                            ([(0.88, 0.22), (0.74, 0.44), (0.42, 0.56)], 0.034, 0.050, 0.2), ([(0.92, 0.02), (0.86, -0.22), (0.60, -0.50)], 0.044, 0.058, -0.25),
+                            ([(0.98, 0.02), (1.06, -0.20), (1.00, -0.56)], 0.036, 0.050, 0.25), ([(1.00, 0.14), (1.18, 0.20), (1.38, 0.10)], 0.030, 0.060, 0.1),
+                            ([(0.10, -0.05), (0.26, 0.06), (0.52, 0.10)], 0.020, 0.050, 0.0), ([(0.30, -0.34), (0.52, -0.30), (0.74, -0.12)], 0.022, 0.045, 0.2),
+                            ([(1.50, 0.30), (1.62, 0.05), (1.84, -0.12)], 0.030, 0.060, 0.2), ([(1.46, -0.20), (1.66, -0.30), (1.90, -0.50)], 0.026, 0.055, -0.2),
+                            ([(0.94, 0.08), (0.90, 0.11), (0.84, 0.10)], -0.022, 0.120, 0.0)):
+        f += ridge(s, v, pts, hi, wi, le)
+    f += 0.010 * N.fbm(s * 2.3 + 3, v * 2.3, 3) + 0.0035 * N.fbm(s * 8 + 3 * f / 0.05, v * 8, 3)
+    # along: to the turn, round it, and back over itself
+    rf = 0.040
+    turn = 1.375 + 0.20 * v / 0.67 + 0.030 * N.fbm(v * 2.6, v * 0 + 1.7, 2)
+    d = s - turn
+    q = np.clip(d / rf, 0, math.pi)
+    back = smooth(0.0, math.pi * rf, d)
+    x = -0.968 + np.where(d < 0, s, np.where(d < math.pi * rf, turn + rf * np.sin(q), turn - (d - math.pi * rf)))
+    z = 0.027 + np.where(d < 0, 0.0, rf * (1 - np.cos(q)) + 0.006 * back)
+    # across: over the mattress, round its edge, straight down
+    y0, edge, r = v - 0.135, 0.425, 0.060 + 2 * rf * back
+    o = np.abs(y0) - edge
+    a = np.clip(o / r, 0, math.pi / 2)
+    fall = np.maximum(o - r * math.pi / 2, 0)
+    wave = np.sin(s * 2 * math.pi / 0.31 + 2.2 * N.fbm(s * 2, s * 0 + 4.0, 2))
+    flat = np.cos(a)                                                                # 1 on the bed, 0 where it hangs
+    y = np.sign(y0) * (np.minimum(np.abs(y0), edge) + np.where(o > 0, r * np.sin(a), 0.0) + np.sin(a) * (f * 0.8 + 0.022 * wave * smooth(0, 0.20, fall) + 0.05 * fall))
+    z = z - np.where(o > 0, r * (1 - np.cos(a)), 0.0) - fall + flat * (f * (1 - 0.25 * back) + 0.55 * back * ridge(s, v, [(1.9, 0.5), (1.7, 0.2), (1.8, -0.5)], 0.020, 0.06))
+    c, k = math.cos(math.radians(2.5)), math.sin(math.radians(2.5))
+    P = np.stack([x * c - y * k, x * k + y * c, z], -1)
+    return dict(P=P.astype(np.float32), u=u.astype(np.float32), v=v.astype(np.float32))
 
 
 def finer(P, k):
@@ -142,9 +156,9 @@ def filled(P, u, v, t=0.021, seed=2, fine=3):
     return V, np.concatenate([F1, idx[F1][:, ::-1]]), np.concatenate([uv, uv[~rim] + (0.37, 0.21)])
 
 
-def duvet(seed=5, w=1.95, h=1.34, cell=0.030, stiff=6.0):
-    c = cache(STAGE, "duvet", _duvet, seed, w, h, cell, stiff)
-    V, F, uv = filled(c["P"].astype(float), c["u"].astype(float), c["v"].astype(float))
+def duvet(seed=5, w=1.95, h=1.34, cell=0.022):
+    r = cache(STAGE, "duvet", _duvet, seed, w, h, cell)
+    V, F, uv = filled(r["P"].astype(float), r["u"].astype(float), r["v"].astype(float), t=0.019, fine=2)
     return dict(V=V, F=F, uv=uv)
 
 

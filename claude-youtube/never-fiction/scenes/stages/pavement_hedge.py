@@ -103,7 +103,7 @@ def shoots(rng, root, way, length, clip=None):
 def patch(seed):
     """One piece of clipped hedge in its own space: x along, y up, z out towards us; the shears' plane is z = 0."""
     rng = np.random.default_rng(seed)
-    n = 94
+    n = 116
     root = np.stack([rng.uniform(-PATCH / 2 - 0.02, PATCH / 2 + 0.02, n), rng.uniform(-PATCH / 2 - 0.06, PATCH / 2 - 0.02, n), rng.uniform(-0.20, -0.045, n)], -1)
     way = np.stack([rng.normal(0, 0.30, n), rng.normal(0.46, 0.28, n), np.ones(n)], -1)
     length = np.abs(root[:, 2]) / unit(way)[:, 2] + rng.normal(0, 0.014, n)
@@ -176,7 +176,7 @@ def hedge(zh):
 def gap(zh, N, rng):
     """The metre and a half round the worn place: grown for it, no shoot in the hole, those at its rim bent in."""
     gy, gw, gh = GAP["y"], GAP["half"], GAP["high"]
-    n = 760
+    n = 1900
     y, z = rng.uniform(gy - 0.98, gy + 0.98, n), rng.uniform(0.10, TOP - 0.02, n)
     d = rng.uniform(0.045, 0.20, n)
     hole = lambda y_, z_, k=1.0: (np.abs((y_ - gy) / (gw * k)) ** 2.4 + np.maximum(z_, 0) ** 2.4 / (gh * k) ** 2.4) ** (1 / 2.4)      # noqa: E731

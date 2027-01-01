@@ -140,7 +140,7 @@ CUT = {
     ("nurse", "trousers"): lambda w: _trousers(w, crease=False, cloth=SCRUBS, hem=0.030, hem_width=0.225, knee_width=0.235, seat_ease=0.12),
     ("nurse", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=SCRUBS, chest_ease=0.16, waist_ease=0.24, hip_ease=0.13, hem=w.crotch - 0.020,
                                      front_low=0.020, shoulder=0.006, arm_ease=0.12, wrist=0.40, sleeve_length=0.245),
-    ("student", "trousers"): lambda w: _trousers(w, crease=False, cloth=DENIM, hem=0.035, hem_width=0.215, knee_width=0.225, seat_ease=0.075),
+    ("student", "trousers"): lambda w: _trousers(w, crease=False, cloth=DENIM, hem=0.032, hem_width=0.198, knee_width=0.212, seat_ease=0.065),
 }
 
 

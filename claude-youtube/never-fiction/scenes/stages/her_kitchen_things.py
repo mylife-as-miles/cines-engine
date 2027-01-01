@@ -269,12 +269,23 @@ def laid(on):
         food.orange(f"clementine_{i}", (bx + x, by + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
     for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
         k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
-    k.only("night street", lambda: dinner_kept(o))
+    k.only("night street set", lambda: dinner_kept(o))
+    k.only("night street", lambda: waiting(o))
+    k.only("set", lambda: other_place(o))
     k.only("dusk", lambda: coffee(o))
 
 
+def other_place(o):
+    """The table before the evening: the second place, across from hers, as plain as hers."""
+    hx, hy = -1.036, -0.600
+    ware.plate("plate_his", hx, hy, o(hx, hy), "plate", turn=-50)
+    ware.fork("fork_his", hx - 0.158, hy - 0.010, o(hx - 0.158, hy - 0.010), -2)
+    ware.knife("knife_his", hx + 0.158, hy - 0.008, o(hx + 0.158, hy - 0.008), 2)
+    mug("mug_his", (hx + 0.142, hy + 0.148, o(hx + 0.142, hy + 0.148)), -20, "mug cream", r=0.043, h=0.086)
+
+
 def dinner_kept(o):
-    """Two places. Hers: dinner under a second plate, knife and fork, a clean mug. The other: tea gone cold, and the telephone."""
+    """Her place: dinner under a second plate, knife and fork, a clean mug."""
     hx, hy = -1.022, 0.005
     z = o(hx, hy)
     ware.plate("dinner", hx, hy, z, "plate used", turn=20)
@@ -285,17 +296,14 @@ def dinner_kept(o):
     ware.knife("k_knife", hx - 0.158, hy + 0.010, o(hx - 0.158, hy + 0.01), 180 - 2)
     soft.folded_napkin("k_napkin", (hx + 0.205, hy - 0.075, o(hx + 0.205, hy - 0.075)), 82, w=0.13, d=0.085)
     mug("mug_hers", (hx - 0.150, hy - 0.120, o(hx - 0.15, hy - 0.12)), 145, "mug blue")
-    mug("mug_cold", (-0.800, -0.270, o(-0.80, -0.27)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
+
+
+def waiting(o):
+    """Where somebody sat and waited: tea gone cold, and the telephone, face up and dark."""
+    mug("mug_cold", (-0.790, -0.235, o(-0.79, -0.235)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
     x, y, t = PHONE
     phone((x, y, o(x, y, 0.0004)), t)
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
-    # a saucer with a spoon and the squeezed bag
-    sx, sy = -0.792, -0.470
-    z = o(sx, sy)
-    saucer("saucer", sx, sy, z)
-    ware.spoon("k_spoon", sx + 0.003, sy + 0.012, z + 0.0085, 62, tilt=-3, size=0.72)
-    food.blob("teabag", (sx - 0.010, sy - 0.012, z + 0.0035), 0.018, "basket", 4, 0.28, 0.36)
-    food.walnuts([(-1.118, -0.240, o(-1.118, -0.24) + 0.0162), (-1.135, -0.205, o(-1.135, -0.205) + 0.0162)], seed=17)
 
 
 def saucer(name, x, y, z):
@@ -673,5 +681,6 @@ def chairs():
     t = room.TABLE["at"]
     ware.chair("k_chair_hers", (t[0] + 0.005, t[1] + 0.620), 180, "table leg", "table top", slats=4, high=0.93)
     cardigan((t[0] + 0.005, t[1] + 0.620), 180)
-    k.only("night dusk street -reach", lambda: ware.chair("k_chair_other", (t[0] + 0.235, t[1] - 0.730), -28, "table leg", "table top", slats=4, high=0.93))
-    k.only("reach", lambda: ware.chair("k_chair_hers_now", (-1.030, -0.985), 0, "table leg", "table top", slats=4, high=0.93))
+    k.only("sat", lambda: ware.chair("k_chair_sat", (-0.426, -0.124), -15, "table leg", "table top", slats=4, high=0.93))
+    k.only("night dusk street -reach -sat", lambda: ware.chair("k_chair_other", (t[0] + 0.235, t[1] - 0.730), -28, "table leg", "table top", slats=4, high=0.93))
+    k.only("reach set", lambda: ware.chair("k_chair_hers_now", (-1.030, -0.985), 0, "table leg", "table top", slats=4, high=0.93))

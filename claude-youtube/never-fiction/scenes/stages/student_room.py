@@ -322,6 +322,8 @@ def bed():
         P[..., k] = np.sign(P[..., k]) * (np.minimum(np.abs(P[..., k]), half) + 0.014 * (1 - np.exp(-over / 0.03)))
     edge = np.maximum(np.maximum(np.abs(P[..., 0]) - cloth.BED["L"] / 2 + 0.06, np.abs(P[..., 1]) - cloth.BED["W"] / 2 + 0.06), 0) / 0.06
     P[..., 2] = np.where(P[..., 2] > 0.010, 0.010 + (P[..., 2] - 0.010) * np.clip(1 - edge, 0, 1), P[..., 2])
+    under = np.clip((0.40 - P[..., 0]) / 0.10, 0, 1)                                  # where the duvet lies on it, it is pressed flat
+    P[..., 2] = np.where(P[..., 2] > 0.003, 0.003 + (P[..., 2] - 0.003) * (1 - under), P[..., 2])
     grid("fitted", P, M["fitted sheet"], uv=c["uv"], parent=o, sub=1)
     d = cloth.duvet()
     mesh("duvet", d["V"], d["F"].astype(int), M["duvet cover"], smooth=179, uv=d["uv"], parent=o)
@@ -512,3 +514,5 @@ CAMERAS = {
     "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),
 }
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))
+for c_ in CAMERAS.values():                                                          # lamps that are dark in a picture cost it no time
+    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street",) if c_["gains"] is DAY else ("day",)

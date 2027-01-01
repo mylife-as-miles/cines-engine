@@ -27,8 +27,9 @@ def ground(x, y):
 
 
 # ---------------------------------------------------------------- bricks, flags: many small stones in one mesh
-def tiles(name, B, m, frame, near=True, flip=False, r=0.0035, deep=0.011, seed=0, tilt=0.006, parent=None):
-    """B: rows (u0, u1, v0, v1, out, tone, kind, age). frame(u, v, d) -> world. near: worn round edges, else plain."""
+def tiles(name, B, m, frame, near=True, flip=False, r=0.0035, deep=0.011, seed=0, tilt=0.006, parent=None, edge=1, wear=1.0):
+    """B: rows (u0, u1, v0, v1, out, tone, kind, age). frame(u, v, d) -> world. near: worn round edges, else plain.
+    edge: points along a side between its corners (a flag needs more than a brick, or one chip opens the whole joint); wear: of chips."""
     B = np.asarray(B, float)
     if not len(B):
         return None
@@ -39,11 +40,14 @@ def tiles(name, B, m, frame, near=True, flip=False, r=0.0035, deep=0.011, seed=0
     tu, tv = rng.normal(0, tilt, n), rng.normal(0, tilt, n)
     if near:
         c = np.minimum(r * 1.5, 0.22 * np.minimum(w, h))
-        px = np.stack([c, w / 2, w - c, w, w, w, w - c, w / 2, c, 0 * w, 0 * w, 0 * w], 1)
-        py = np.stack([0 * h, 0 * h, 0 * h, c, h / 2, h - c, h, h, h, h - c, h / 2, c], 1)
-        ix, iy = np.array([0.5, 0, -0.5, -1, -1, -1, -0.5, 0, 0.5, 1, 1, 1]), np.array([1, 1, 1, 0.5, 0, -0.5, -1, -1, -1, -0.5, 0, 0.5])
-        k = 12
-        chip = np.minimum(rng.exponential(0.42, (n, k)), 2.6)
+        q = np.linspace(0, 1, edge + 2)
+        lx, ly = [c + (w - 2 * c) * t for t in q], [c + (h - 2 * c) * t for t in q]
+        px = np.stack(lx + [w] * len(q) + lx[::-1] + [0 * w] * len(q), 1)
+        py = np.stack([0 * h] * len(q) + ly + [h] * len(q) + ly[::-1], 1)
+        a_, o_ = [0.5] + [0.0] * edge + [-0.5], [1.0] * len(q)
+        ix, iy = np.array(a_ + [-v for v in o_] + a_[::-1] + o_), np.array(o_ + a_ + [-v for v in o_] + a_[::-1])
+        k = 4 * len(q)
+        chip = np.minimum(rng.exponential(0.42, (n, k)), 2.6) * wear
         nz = rng.normal(0, 1, (n, k, 3))
         rings = [(px, py, np.full((n, k), -deep)),
                  (px + ix * 0.0004 + nz[..., 0] * 0.00035, py + iy * 0.0004 + nz[..., 1] * 0.00035, np.full((n, k), -r * 0.75) - chip * r * 0.25),
@@ -367,12 +371,12 @@ def street():
                 y += L
         if s > 0:
             B = [(-b[1], -b[0], *b[2:]) for b in B]
-            tiles("flags", B, M["flag"], lambda u, v, d: (u, v, ZK + FALL * -u + d), True, False, r=0.006, deep=0.045, seed=7, tilt=0.0042)
-            mesh("bed", [(-1.95, -10, ZK - 0.012 + FALL * 1.95), (-0.02, -10, ZK - 0.016), (-0.02, 50, ZK - 0.016), (-1.95, 50, ZK - 0.012 + FALL * 1.95)], [(0, 1, 2, 3)], M["joint sand"], smooth=None)
+            tiles("flags", B, M["flag"], lambda u, v, d: (u, v, ZK + FALL * -u + d), True, False, r=0.006, deep=0.045, seed=7, tilt=0.0036, edge=9, wear=0.55)
+            mesh("bed", [(-1.95, -10, ZK - 0.010 + FALL * 1.95), (-0.02, -10, ZK - 0.012), (-0.02, 50, ZK - 0.012), (-1.95, 50, ZK - 0.010 + FALL * 1.95)], [(0, 1, 2, 3)], M["joint sand"], smooth=None)
         else:
             B = [(ROAD + b[0], ROAD + b[1], *b[2:]) for b in B]
-            tiles("flags far", B, M["flag"], lambda u, v, d: (u, v, ZK + FALL * (u - ROAD) + d), True, False, r=0.006, deep=0.045, seed=8, tilt=0.0042)
-            mesh("bed far", [(ROAD + 0.02, -10, ZK - 0.016), (XR + 0.05, -10, ZK - 0.012 + FALL * 1.95), (XR + 0.05, 50, ZK - 0.012 + FALL * 1.95), (ROAD + 0.02, 50, ZK - 0.016)], [(0, 1, 2, 3)], M["joint sand"], smooth=None)
+            tiles("flags far", B, M["flag"], lambda u, v, d: (u, v, ZK + FALL * (u - ROAD) + d), True, False, r=0.006, deep=0.045, seed=8, tilt=0.0036, edge=9, wear=0.55)
+            mesh("bed far", [(ROAD + 0.02, -10, ZK - 0.012), (XR + 0.05, -10, ZK - 0.010 + FALL * 1.95), (XR + 0.05, 50, ZK - 0.010 + FALL * 1.95), (ROAD + 0.02, 50, ZK - 0.012)], [(0, 1, 2, 3)], M["joint sand"], smooth=None)
     gully(0.0, 5.35)
     cover(1.72, 4.15, 0.30)
     cover(3.4, 15.5, 0.30)
@@ -690,7 +694,7 @@ def build():
     lamp_post(-0.62, 27.0, 1, "lamp far", 900.0)
     lamp_post(8.4, 54.0 - 1.6, -1, "lamp end", 1100.0)
     lamp_post(6.35, -6.5, -1, "lamp near", 900.0)
-    lamp_post(6.22, 10.6, -1, "lamp hedge", 900.0)
+    lamp_post(6.22, 15.4, -1, "lamp hedge", 900.0)
     pole(6.38, 27.0)
     bin_(-1.52, 11.30, ZK + 0.033, 96, "bin green", "bin green")
     bin_(-1.50, 11.95, ZK + 0.033, 84, "bin grey", "bin blue")

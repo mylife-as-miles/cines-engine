@@ -105,6 +105,38 @@ def zipped(P, T, of, reach=0.022):
     return (np.vstack([T, new]), np.r_[of, lab], len(used) // 2) if new else (T, of, 0)
 
 
+def recut(P, w, longer=0.0, hem=None, sleeve=0.0):
+    """The same garment cut to measure, on the A pose: longer below the armpits and as wide at its new hem as the hips there
+    want it (hem: its girth against theirs), the cuffs drawn up the arm by `sleeve` metres."""
+    P = P.copy()
+    smooth = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1))         # noqa: E731
+    top, foot = w.armpit - 0.02, w.waist + 0.025                                # the rib below `foot` goes down as it is
+    trunk = (np.abs(P[:, 0]) < 0.245) & (P[:, 2] < top)
+    if longer:
+        s = smooth((top - P[:, 2]) / (top - foot)) * trunk
+        if hem:
+            low = trunk & (P[:, 2] < foot)
+            a = np.arctan2(P[low, 1] - P[low, 1].mean(), P[low, 0])
+            r = np.array([np.linalg.norm(P[low][np.abs(a - b) < 0.10][:, :2] - [0, P[low, 1].mean()], axis=1).mean() for b in np.linspace(-np.pi, np.pi, 61)[1:-1]])
+            b = np.linspace(-np.pi, np.pi, 61)[1:-1]
+            ring = np.stack([r * np.cos(b), r * np.sin(b)], 1)
+            now = np.linalg.norm(ring - np.roll(ring, 1, 0), axis=1).sum()
+            want = hem * w.girth(P[low, 2].mean() - longer)
+            k, yc = want / now - 1, P[low, 1].mean()
+            P[:, 0] *= 1 + k * s
+            P[:, 1] = yc + (P[:, 1] - yc) * (1 + k * s)
+            print(f"  recut: hem {now:.2f} m round, now {want:.2f}, {longer * 100:.0f} cm lower")
+        P[:, 2] -= longer * s
+    if sleeve:
+        for sd, sg in (("l", 1), ("r", -1)):
+            E, W = w.J[f"lowerarm_{sd}"], w.J[f"hand_{sd}"]
+            a = (W - E) / np.linalg.norm(W - E)
+            t = (P - E) @ a / np.linalg.norm(W - E)
+            m = (P[:, 0] * sg > 0.26) & (np.linalg.norm(P - E - np.outer((P - E) @ a, a), axis=1) < 0.16)
+            P -= np.outer(smooth(t / 0.80) * m, a) * sleeve
+    return P
+
+
 def hold(P, T, of):
     """What stays put on the wearer: the ribbed cuffs on the wrists."""
     c = np.unique(T[of == "ribbing"])
@@ -157,6 +189,7 @@ def run(cid, pose, names=("hoodie",), log=print):
     for name in names:
         P, T, of = d[f"{name}_sheet_P"].astype(float), d[f"{name}_sheet_T"].astype(int), d[f"{name}_sheet_of"]
         T, of, seams = zipped(P, T, of)
+        P = recut(P, w, **SPEC[cid].get("recut", {}).get(name, {}))
         # sheets come out of the editor facing out; make sure of it against the body
         from body import Body
         c = P[T].mean(1)
@@ -164,7 +197,7 @@ def run(cid, pose, names=("hoodie",), log=print):
         T, _ = D.orient(T, P, c - foot)
         rest = flat(P, T)
         # its bottom rib grips: knitted narrower than the body of it
-        low = (of == "ribbing") & (np.abs(P[T][:, :, 0]) < 0.24).all(1) & (P[T][:, :, 2].max(1) < w.waist + 0.02)
+        low = (of == "ribbing") & (np.abs(P[T][:, :, 0]) < 0.24).all(1) & (P[T][:, :, 2].max(1) < w.waist + 0.02 - SPEC[cid].get("recut", {}).get(name, {}).get("longer", 0))
         rest[low, :, 0] *= GRIP
         cl = {k: np.array([CLOTH[name][o][k] for o in of], float) for k in ("weight", "warp", "weft", "shear", "bend", "stretch")}
         per = {}
@@ -313,7 +346,7 @@ def finish(cid, pose, names=("hoodie",)):
                 y = lift_off(x[use], back.reshape(-1, 3), Solid(c["x"].astype(float), c["tri"].astype(int)), 0.0045, rounds=40, deep=0.065)
                 print(f"  {name} lifted over the {u} by up to {np.linalg.norm(y - x[use], axis=1).max() * 1000:.0f} mm")
                 x[use] = y
-        P0 = d[f"{name}_P"].astype(float) + shift
+        P0 = recut(d[f"{name}_P"].astype(float), Wearer(cid), **SPEC[cid].get("recut", {}).get(name, {})) + shift
         T, mat, mn = d[f"{name}_T"], d[f"{name}_mat"], [str(m).split(".")[0] for m in d[f"{name}_names"]]
         near = np.full(len(P0), None, object)
         for i, m in enumerate(mn):

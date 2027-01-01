@@ -51,7 +51,7 @@ uniform vec3 Lp, L0, Ld, Lc; uniform vec2 Lk; uniform float Lr; uniform mat4 Ls;
 uniform vec3 S0, Sj, Gd, Gc, Fc, Fd; uniform vec2 A; uniform mat2 I; uniform vec4 G; uniform float Gsoft; uniform mat4 Gs; uniform sampler2DShadow Gm, Gq;                      // window
 uniform vec3 Dd, Dc; uniform mat4 Ds; uniform sampler2DShadow Dm, Dq;                                                  // room
 uniform vec3 Tc, Tj, Tn; uniform mat4 Ts; uniform sampler2DShadow Tm; uniform float Ta;                                // a lit screen: its light
-uniform vec3 wall, ground; uniform vec4 pic;                                                                           // what a mirror sees: the room above, the table; pic: the window as an object (azimuth, elevation, half width, half height)
+uniform vec3 wall, ground; uniform vec4 pic;                                                                           // what a mirror sees: the room above, the table; pic: the window as an object in a wall 1.7 m behind the table (its middle x and z, half width, half height, m)
 uniform sampler2D ink; uniform vec4 inkbox;                                                                            // words that lie on a thing's own picture, in its uv
 float pane(vec3 from, vec3 dir){ float k=dot(Fc-from,Fd)/dot(dir,Fd); if(k<0.) return 0.; vec3 c=from+dir*k; vec3 q=S0+(c-S0)*(-S0.z/(c.z-S0.z)); vec2 u=I*(q.xy-A); vec2 e=max(G.zw*.16,vec2(.004));
   vec2 i=smoothstep(-e,e,u)*(1.-smoothstep(1.-e,1.+e,u)); if(G.z<=0.) return i.x*i.y; vec2 f=abs(fract(u*G.xy+.5)-.5)/G.xy; vec2 m=vec2(u.x*G.x<.5||u.x*G.x>G.x-.5?1.:smoothstep(G.z-e.x,G.z+e.x,f.x), u.y*G.y<.5||u.y*G.y>G.y-.5?1.:smoothstep(G.w-e.y,G.w+e.y,f.y)); return i.x*i.y*m.x*m.y; }
@@ -60,7 +60,7 @@ vec3 env(vec3 r){ vec3 c=mix(wall*.35,wall,smoothstep(-.2,.9,r.z));
   if(r.z<-.02){ vec3 q=P+r*(-P.z/r.z); vec3 l=L0-q; float w=smoothstep(Lk.x,Lk.y,dot(normalize(-l),Ld))/dot(l,l)*max(normalize(l).z,0.); return ground*(Lc*w/PI+vec3(.03)); }
   vec3 l=normalize(L0-P); float s=Lr/length(L0-P); c+=Lc*smoothstep(cos(s*1.35),cos(s*.9),dot(r,l))/(PI*Lr*Lr)*.22;
 #if PICW
-  float az=atan(r.x,r.y), el=asin(clamp(r.z,-1.,1.)); vec2 u=vec2(az-pic.x,el-pic.y)/pic.zw; vec2 b=abs(fract(u*vec2(1.,1.5)+.5)-.5)/vec2(1.,1.5); float w=(1.-smoothstep(.97,1.03,abs(u.x)))*(1.-smoothstep(.97,1.03,abs(u.y)))*smoothstep(.030,.042,b.x)*smoothstep(.030,.042,b.y); c+=Gc*w*.30;
+  if(r.y>.02){ vec3 q=P+r*((1.7-P.y)/r.y); vec2 u=(q.xz-pic.xy)/pic.zw; vec2 k=vec2(1.,1.5), b=abs(fract(u*k+.5)-.5)/k*pic.zw; float w=(1.-smoothstep(.985,1.015,abs(u.x)))*(1.-smoothstep(.985,1.015,abs(u.y)))*smoothstep(.018,.024,b.x)*smoothstep(.018,.024,b.y); w*=.62+.38*smoothstep(-1.,1.,u.y); c+=Gc*vec3(1.,.97,.86)*w*.50; }
 #endif
   return c; }
 void main(){
@@ -265,9 +265,9 @@ class Engine:
             s.moment(shot, t + ((i + .5) / n - .5) * shutter / F.FPS, i, n); s.sum.use(); c.disable(moderngl.DEPTH_TEST | moderngl.CULL_FACE); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; s.one.color_attachments[0].use(0); s.add["a"], s.add["k"], s.add["lim"] = 0, 1 / n, 12.0; s.va.render(moderngl.TRIANGLES, 3); c.disable(moderngl.BLEND)
         return np.frombuffer(s.sum.read(components=4, dtype="f4"), np.float32).reshape(s.h, s.w, 4)[::-1, :, :3].copy()
 
-    def lens(s, C, i, n):
+    def lens(s, C, i, n, still=False):
         H = lambda b: halton(i + 1, b); eye, at = np.array(C["eye"], float), np.array(C["at"], float); f = unit(at - eye); r, u = side(f, C.get("up", (0, 0, 1))); q = C.get("roll", 0.0); r, u = r * math.cos(q) + u * math.sin(q), u * math.cos(q) - r * math.sin(q); k = C["mm"] / 36.0 * 2 * s.w / s.h
-        a, b = H(2), (H(3) + i * .0) % 1.0; R = C["mm"] / 2000 / C["fstop"]; ax, ay = R * math.sqrt(a) * math.cos(6.2831853 * b), R * math.sqrt(a) * math.sin(6.2831853 * b); fd = C.get("focus") or float(np.linalg.norm(at - eye)); e = eye + r * ax + u * ay; m = np.eye(4); m[0, :3], m[1, :3], m[2, :3] = r, u, -f; m[:3, 3] = -m[:3, :3] @ e; jx, jy = (H(5) - .5) * 2 / s.w, (H(7) - .5) * 2 / s.h; sx, sy = C.get("shift", (0, 0))
+        a, b = H(2), (H(3) + i * .0) % 1.0; R = 0.0 if still else C["mm"] / 2000 / C["fstop"]; ax, ay = R * math.sqrt(a) * math.cos(6.2831853 * b), R * math.sqrt(a) * math.sin(6.2831853 * b); fd = C.get("focus") or float(np.linalg.norm(at - eye)); e = eye + r * ax + u * ay; m = np.eye(4); m[0, :3], m[1, :3], m[2, :3] = r, u, -f; m[:3, 3] = -m[:3, :3] @ e; jx, jy = (0.0, 0.0) if still else ((H(5) - .5) * 2 / s.w, (H(7) - .5) * 2 / s.h); sx, sy = C.get("shift", (0, 0))
         return e, persp(k, s.w / s.h, .02, 4.0, -(k / (s.w / s.h) * ax / fd) - jx + sx, -(k * ay / fd) - jy + sy) @ m
 
     def moment(s, shot, t, i, n):

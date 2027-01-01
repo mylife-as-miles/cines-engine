@@ -122,7 +122,7 @@ def porcelain(name, pic="plate", size=0.26, rough=0.10, gold=True, soil=0.0):
     return m
 
 
-def clear(name, tint=(1.0, 1.0, 1.0), ior=1.5, rough=0.0, smear=0.06, shadow=0.86):
+def clear(name, tint=(1.0, 1.0, 1.0), ior=1.5, rough=0.0, smear=0.06, shadow=0.955):
     """Glass or a drink: what is behind it is seen bent, its own shadow is thin (light goes through)."""
     m, nt, b = k.new(name)
     b.inputs["Base Color"].default_value = (*tint, 1)
@@ -133,6 +133,23 @@ def clear(name, tint=(1.0, 1.0, 1.0), ior=1.5, rough=0.0, smear=0.06, shadow=0.8
     nt.links.new(lp.outputs["Is Shadow Ray"], mx.inputs[0])
     nt.links.new(b.outputs[0], mx.inputs[1])
     nt.links.new(tr.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def thin_glass(name="thin glass", tint=(0.955, 0.965, 0.955)):
+    """Glass too thin to bend what stands behind it (the foot of a wine glass): seen through, brighter at its rim, with its own highlights."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, g, mx, fr = (k.node(nt, q) for q in ("ShaderNodeBsdfTransparent", "ShaderNodeBsdfGlossy", "ShaderNodeMixShader", "ShaderNodeFresnel"))
+    t.inputs[0].default_value = (*tint, 1)
+    g.inputs["Roughness"].default_value = 0.035
+    fr.inputs["IOR"].default_value = 1.45
+    k.put(nt, k.ramp(nt, fr.outputs[0], 0.0, 1.0, 0.0, 0.62), mx.inputs[0])
+    nt.links.new(t.outputs[0], mx.inputs[1])
+    nt.links.new(g.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
     return m
 
@@ -202,7 +219,7 @@ def materials():
         "board": varnish("bread board lie", (0.390, 0.215, 0.100), (0.190, 0.085, 0.036), 0.62, (0.470, 0.300, 0.165), wear=1.5),
         "plate": porcelain("plate"), "plate used": porcelain("plate used", soil=1.0), "plain white": porcelain("plain white", rough=0.14),
         "pottery": porcelain("pottery", "pottery", 0.36, 0.13, gold=False),
-        "glass": clear("glass"), "green glass": clear("bottle glass", (0.330, 0.560, 0.290), smear=0.10), "water": clear("water", (0.97, 0.985, 1.0), 1.33, smear=0.0, shadow=0.95), "wine": clear("wine", (0.300, 0.0085, 0.0165), 1.34, smear=0.0, shadow=0.75),
+        "glass": clear("glass"), "thin glass": thin_glass(), "green glass": clear("bottle glass", (0.330, 0.560, 0.290), smear=0.10), "water": clear("water", (0.97, 0.985, 1.0), 1.33, smear=0.0, shadow=0.95), "wine": clear("wine", (0.300, 0.0085, 0.0165), 1.34, smear=0.0, shadow=0.75),
         "steel": metal("old cutlery", (0.560, 0.540, 0.510), 0.24, (0.220, 0.190, 0.160), 0.35), "brass": metal("old brass", (0.640, 0.400, 0.140), 0.27, (0.160, 0.085, 0.035), 0.75, False),
         "wax": wax(), "wick": k_plain("wick", (0.012, 0.009, 0.008), 0.9), "flame": flame_mat(), "wick glow": k.glow_mat("wick glow", (1.0, 0.16, 0.02), 9.0),
         "cork": k_plain("cork", (0.300, 0.180, 0.090), 0.9)})
@@ -312,33 +329,61 @@ def table():
             k.sweep("table_leg", p, k.rrect(0.060, 0.060, 0.007, 3), M["wood up"], scale=np.linspace(1, 0.68, 8), up=(0, 1, 0))
 
 
+def hanging(V, a, b, h, rho=0.014, clear_=0.007):
+    """Where a cloth's points (flat, around the table's middle) are when it has just been laid: flat on the top, over the edge in a small round,
+    straight down at the sides, and at each corner a cone that stands out from it. From here the solver only has to let it settle."""
+    a0, b0, z0 = a + clear_ - rho, b + clear_ - rho, h + 0.005
+    X, Y = V[:, 0], V[:, 1]
+    sx, sy = np.sign(X), np.sign(Y)
+    dx, dy = np.abs(X) - a0, np.abs(Y) - b0
+    px, py = np.maximum(dx, 0), np.maximum(dy, 0)
+    r = np.hypot(px, py)
+    phi = np.arctan2(py, px)
+    q = math.pi * rho / 2
+    bend = np.minimum(r, q) / rho
+    out, down, more = rho * np.sin(bend), rho * (1 - np.cos(bend)), np.maximum(r - q, 0)
+    tau = math.asin(0.25)
+    A = np.array((math.sin(tau) / math.sqrt(2), math.sin(tau) / math.sqrt(2), -math.cos(tau)))
+    S = np.array((0.0, 0.0, -1.0))
+    along = A * A.dot(S)
+    psi = -4 * phi
+    D = along + (S - along) * np.cos(psi)[:, None] + np.cross(A, S) * np.sin(psi)[:, None]
+    one = (dx <= 0) | (dy <= 0)                                    # only one edge below: straight down, a breath outwards
+    D[one] = (0, 0, -1)
+    lx = np.where(dx > 0, a0 + out * np.cos(phi) + more * D[:, 0], np.abs(X))
+    ly = np.where(dy > 0, b0 + out * np.sin(phi) + more * D[:, 1], np.abs(Y))
+    return np.stack([sx * lx, sy * ly, z0 - down + more * D[:, 2]], 1)
+
+
 def table_cloth(spots=()):
-    """The cloth is thrown over the table a little askew and hangs by itself; its corners fall into their own folds."""
+    """The cloth is laid over the table a little askew and hangs by itself; its corners fall into their own folds."""
     t = TABLE
     W, H = sh.CLOTH
     V, F, uv, nu, nv = k.sheet(W, H, 0.0118, shake=0.0035, seed=14)
     a = math.radians(0.7)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
-    V[:, :2] = V[:, :2] @ R.T + np.array(t["at"]) + (0.009, -0.007)
-    V[:, 2] += t["h"] + 0.010
-    # the solid under it: the top with rounded edges
+    V[:, :2] = V[:, :2] @ R.T + (0.009, -0.007)
+    L = hanging(V, t["l"] / 2, t["w"] / 2, t["h"]) + (0.0, 0.0, 1.0) * V[:, 2:] * 0.3 + (*t["at"], 0)
+    # the solid under it: the top with rounded edges, and the frame below so that no cloth is blown under the table
     e = np.array([(0, -0.030), (0.0, -0.007), (-0.0015, -0.003), (-0.006, -0.0004), (-0.014, 0.0)])
     rows = [np.concatenate([k.rrect(t["l"] + 2 * q, t["w"] + 2 * q, 0.012 + q if q > -0.008 else 0.006, 5), np.full((24, 1), z)], 1) for q, z in e]
     S = np.array(rows) + np.array((*t["at"], t["h"]))
     f = [k.grid_faces(24, len(e), wrap=True), (np.arange(24) + 24 * (len(e) - 1))[None].astype(np.int32), np.arange(24)[::-1][None].astype(np.int32)]
-    P = k.drape("table_cloth", V, F, [(S.reshape(-1, 3), f, 0.0022, 25.0)], frames=75,
-                cloth=dict(mass=0.34, tension_stiffness=35.0, compression_stiffness=35.0, shear_stiffness=12.0, bending_stiffness=1.1, air_damping=1.5, quality=9), collide=dict(distance_min=0.0022, collision_quality=4, use_self_collision=True, self_distance_min=0.003))
+    frame = k.block_geo((t["l"] - 0.036, t["w"] - 0.036, 0.360), (*t["at"], t["h"] - 0.210))
+    P = k.drape("table_cloth", L, F, [(S.reshape(-1, 3), f, 0.0022, 25.0), (frame[0], frame[1], 0.0022, 5.0)], frames=64, rest=V,
+                cloth=dict(mass=0.34, tension_stiffness=35.0, compression_stiffness=35.0, shear_stiffness=12.0, bending_stiffness=0.9, air_damping=2.5, quality=9), collide=dict(distance_min=0.0022, collision_quality=4, use_self_collision=True, self_distance_min=0.003))
     M["cloth"] = cloth_mat(spots)
     ob = k.mesh("table_cloth", P, F, M["cloth"], uv=uv)
     k.solid(ob, 0.0011, -1.0)
     k.subdiv(ob)
     grid = P.reshape(nv, nu, 3)
 
+    top = P[P[:, 2] > t["h"] - 0.006]                              # not the folds that hang below the same spot
+
     def on(x, y):
         """The cloth's height under a thing standing at x, y."""
-        d = np.hypot(P[:, 0] - x, P[:, 1] - y)
-        q = np.argsort(d)[:9]
-        return float(np.median(P[q, 2]))
+        q = np.argsort(np.hypot(top[:, 0] - x, top[:, 1] - y))[:9]
+        return float(np.median(top[q, 2]))
 
     def flat(x, y):
         """A place on the table in the cloth's own metres."""
@@ -374,10 +419,12 @@ def _fill(P, level):
 def stem_glass(name, x, y, z, wine=0.0):
     """A small thick wine glass, the kind that came six to a box."""
     inner = k.curve([(0.0, 0.0600), (0.0100, 0.0608), (0.0210, 0.0665), (0.0290, 0.0790), (0.0325, 0.0960), (0.0322, 0.1130), (0.0300, 0.1330), (0.0292, 0.1400)], 6)
-    outer = k.curve([(0.0300, 0.1415), (0.0309, 0.1400), (0.0318, 0.1330), (0.0341, 0.1130), (0.0345, 0.0955), (0.0308, 0.0770), (0.0220, 0.0630), (0.0110, 0.0560), (0.0052, 0.0500), (0.0041, 0.0400), (0.0039, 0.0220), (0.0056, 0.0110), (0.0130, 0.0055), (0.0270, 0.0030), (0.0315, 0.0020), (0.0315, 0.0006), (0.0300, 0.0), (0.0, 0.0006)], 5)
+    outer = k.curve([(0.0300, 0.1415), (0.0309, 0.1400), (0.0318, 0.1330), (0.0341, 0.1130), (0.0345, 0.0955), (0.0308, 0.0770), (0.0220, 0.0630), (0.0110, 0.0560), (0.0052, 0.0500), (0.0041, 0.0400), (0.0039, 0.0220), (0.0050, 0.0120), (0.0046, 0.0092), (0.0, 0.0086)], 5)
     P = [(max(0.0, q[0]), q[1]) for q in np.concatenate([inner, outer])]
     ob = k.lathe(name, P, M["glass"], 72)
     ob.location = (x, y, z)
+    foot = [(max(0.0, q[0]), q[1]) for q in k.curve([(0.0044, 0.0122), (0.0062, 0.0092), (0.0130, 0.0052), (0.0260, 0.0026), (0.0306, 0.0021), (0.0318, 0.0014), (0.0310, 0.0004)], 6)]
+    k.lathe(name + "_foot", foot, M["thin glass"], 96).location = (x, y, z)
     if wine:
         w = k.lathe(name + "_wine", _fill(inner, 0.060 + 0.078 * wine), M["wine"], 64)
         w.location = (x, y, z)

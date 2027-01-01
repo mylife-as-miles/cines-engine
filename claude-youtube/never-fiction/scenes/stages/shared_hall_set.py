@@ -56,16 +56,22 @@ def skirting(B, fr, u0, u1, z0=0.0, h=0.095, gaps=()):
             B.box((p, 0.0, z0 + h - 0.016), (q, 0.010, z0 + h), 0, 0.004, fr)
 
 
-def casing(B, fr, u0, u1, z0, h, depth=0.12, w=0.062):
-    """Lining and architrave round an opening."""
-    for a, b in ((u0 - 0.028, u0), (u1, u1 + 0.028)):
-        B.box((a, -depth, z0), (b, 0.0, z0 + h + 0.028), 0, 0.002, fr)
-    B.box((u0, -depth, z0 + h), (u1, 0.0, z0 + h + 0.028), 0, 0.002, fr)
+def architrave(B, fr, u0, u1, z0, h, w=0.062):
     for a, b in ((u0 - 0.010 - w, u0 - 0.010), (u1 + 0.010, u1 + 0.010 + w)):
         B.box((a, 0.0, z0), (b, 0.015, z0 + h + 0.010 + w), 0, 0.006, fr)
     B.box((u0 - 0.010 - w, 0.0, z0 + h + 0.010), (u1 + 0.010 + w, 0.0152, z0 + h + 0.010 + w), 0, 0.006, fr)
-    for a, b in ((u0, u0 + 0.012), (u1 - 0.012, u1)):                                         # stops
-        B.box((a, -0.075, z0), (b, -0.045, z0 + h), 0, 0.002, fr)
+
+
+def casing(B, fr, u0, u1, z0, h, depth=0.12, w=0.062, stop=(-0.075, -0.045)):
+    """Lining, architrave and stops round an opening. A room's door opens into the room, so seen from the hall the leaf lies
+    deep in the lining, behind the stops."""
+    for a, b in ((u0 - 0.028, u0), (u1, u1 + 0.028)):
+        B.box((a, -depth, z0), (b, 0.0, z0 + h + 0.028), 0, 0.002, fr)
+    B.box((u0, -depth, z0 + h), (u1, 0.0, z0 + h + 0.028), 0, 0.002, fr)
+    architrave(B, fr, u0, u1, z0, h, w)
+    for a, b in ((u0, u0 + 0.012), (u1 - 0.012, u1)):
+        B.box((a, stop[0], z0), (b, stop[1], z0 + h), 0, 0.002, fr)
+    B.box((u0 + 0.012, stop[0], z0 + h - 0.012), (u1 - 0.012, stop[1], z0 + h), 0, 0.002, fr)
 
 
 def leaf(name, fr, u0, u1, z0, h, hinge=0, angle=0.0, m=None, lock=True, inward=True, foot=0.006):
@@ -87,7 +93,7 @@ def leaf(name, fr, u0, u1, z0, h, hinge=0, angle=0.0, m=None, lock=True, inward=
     c, s = math.cos(angle), math.sin(angle)
     rot = np.array(((c, s, 0), (-s, c, 0), (0, 0, 1)))                                         # swings to -d (away)
     M = fr.M @ flip @ rot
-    base = fr((u1 if hinge else u0), -0.010, z0)
+    base = fr((u1 if hinge else u0), -0.074, z0)                                               # behind the stops
     me = o.data
     V = np.empty(len(me.vertices) * 3, np.float32)
     me.vertices.foreach_get("co", V)
@@ -261,10 +267,10 @@ def light_under(fr, u0, u1, gap, rgb=(0.92, 0.97, 1.0), strength=16.0, power=0.5
     w = (u1 - u0 - 0.012) / 3
     for i in range(3):
         a, b = u0 + 0.006 + w * i, u0 + 0.006 + w * (i + 1)
-        V = [fr(a, -0.046, 0.0), fr(b, -0.046, 0.0), fr(b, -0.046, gap + 0.004), fr(a, -0.046, gap + 0.004)]
-        o = g.obj(f"line{i}", g.mesh("line", V, [(0, 1, 2, 3)], mats=emitter("light under the door", rgb, strength)))
+        V = [fr(a, -0.110, 0.003), fr(b, -0.110, 0.003), fr(b, -0.110, gap + 0.004), fr(a, -0.110, gap + 0.004), fr(a, -0.068, 0.003), fr(b, -0.068, 0.003)]
+        o = g.obj(f"line{i}", g.mesh("line", V, [(0, 1, 2, 3), (4, 5, 1, 0)], mats=emitter("light under the door", rgb, strength)))
         o.visible_diffuse = o.visible_shadow = False
-        c = fr((a + b) / 2, -0.036, gap * 0.55)
+        c = fr((a + b) / 2, -0.084, gap * 0.55)
         li = g.area(f"line_light{i}", tuple(c), (w, gap * 0.8), power, rgb, tuple(np.array(fr((a + b) / 2, 1.0, gap * 0.55 - 0.02))), glossy=True)
         lt.group(f"line{i}", o, li)
         out += [o, li]
