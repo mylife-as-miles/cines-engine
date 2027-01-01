@@ -26,6 +26,7 @@ window (1.07a) was stopped while it was drawn and starts again from the beginnin
 ## Open with the author
 - Does the chat on the phones look real now, and is there anything to change in the opening?
 - Which tune is hers, the violin or the cello?
-- The footage files, and two pages to check (the father's words; the word "coffee").
+- Two Sky News clips arrived after the pause (see `archive/CATALOGUE.md`): first job is the officer's real voice at 0.06. Still missing: the ambulance call,
+  "I was attacked by a wild dog", the judge's two passages, the detective's line of 3.08. And two pages to check (the father's words; the word "coffee").
 
 Renders, clips and figures are in `out/` and outside the repository. They are not in Git.

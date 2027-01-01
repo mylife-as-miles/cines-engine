@@ -4,7 +4,7 @@ Researched 1 January 2027 by the archive researcher. Internal production record 
 label or credit; a licence's credit goes in the YouTube description. This repository is public, so this page names no
 private person, no street, no address and not the storage firm. Some linked pages do print them: never copy those lines.
 
-**Nothing was watched, heard, looked at or downloaded.** What a film shows is known from its title, its chapters or a
+**Apart from the two files the author sent (below), nothing was watched, heard, looked at or downloaded.** What a film shows is known from its title, its chapters or a
 written report, and each entry says which.
 
 ## The short answer
@@ -18,6 +18,32 @@ written report, and each entry says which.
 - **Not found:** photographs of his notes or of the paper number plates, anyone speaking to cameras outside court, a
   relative on camera in Romania.
 - **No published terms were found that let a YouTube documentary use police handouts.** The force says to ask its newsdesk.
+
+## Files the author sent, 1 January 2027 (watched and transcribed)
+
+Two upright Sky News edits (608x1080, 25 pictures a second) built on West Midlands Police film. They lie in `out/archive/video/`, never in Git.
+Words come from a local speech check and, where there are any, from Sky's own subtitles: listen again at the cut before a caption is written.
+
+| File | Time | What it gives | For |
+| --- | --- | --- | --- |
+| `sky_bodycam_nov.mp4`, 1:30 | 0:41-0:54 | The officer: "What's gone on? Have you been attacked? ... your story doesn't quite check out." | 0.06, 2.25 |
+| | 0:56-0:58 | The officer asks where it really happened; he says "I said I don't know." | part of 2.26 |
+| | 0:58-1:05 | "... it's 3.42 hours and you're under arrest on suspicion of murder." His face is seen from 0:58 | 3.19 |
+| | 0:12-0:36 | Where the tape on his hand came from: three answers, among them "It was in my car." | not in the script |
+| `sky_report_dec.mp4`, 2:57 | 0:00-0:20 | The interview whole: the question about the programme, "No comment", "What, is that funny?", "No comment", "It's not funny?" | 4.03 |
+| | 1:29-1:44 | The detective chief inspector on camera, on what the family heard in court | not in the script; not the line of 3.08 |
+| | 1:57-2:09 | The officer's words again | spare for 0.06, 2.25 |
+| | 2:18-2:37 | The judge on camera; not one of our two passages | his picture only |
+| | 1:45-1:50, 2:46-2:52 | CCTV: him at his car with a bag | possible in chapter two |
+
+**To settle:** the speech check hears "I'll be honest with you", the script and the narrator say "To be honest with you"; and "Okay Ben" where the script has "Right Ben".
+The captions follow the recording.
+
+**Not from these files:** the street CCTV of Maria's arrival (houses, a readable plate), the room, the glove, the pipettes and the cable ties, his hand, the reporter, and Sky's
+captions, which say how he found her. Sky's edit is Sky's: ask the force for the clean film (rule 1 below).
+
+**Still missing:** the ambulance call (2.21), "I was attacked by a wild dog" (2.24), the judge's two passages (2.11, 4.19), the detective's line about the friend and the
+partner (3.08).
 
 ## Never use
 
