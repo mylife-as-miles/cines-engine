@@ -186,6 +186,8 @@ def build(cast=True):
     ps.towel(G)
     ps.lamp(ps.cabinet())
     ps.wardrobe()
+    ps.socket()
+    ps.heating()
     panes = ps.window()
     ps.curtains()
     lt.group("view", sky_card(), *outside())
@@ -275,4 +277,4 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
         lt.develop(L, mix, path if i == 0 else path.replace(".png", f"_t{t:g}.png"), exposure, halo=((3, 0.03), (14, 0.035), (60, 0.03)))
         name = os.path.splitext(os.path.basename(path))[0]
         if name.startswith("final_") and i == 0:
-            dp.save(os.path.dirname(os.path.abspath(path)), name.replace("final_", ""), "plain_room", solid=("pane", "glass"))
+            dp.save(os.path.dirname(os.path.abspath(path)), name, "plain_room", solid=("pane", "glass"))

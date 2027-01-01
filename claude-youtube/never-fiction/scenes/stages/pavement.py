@@ -6,7 +6,8 @@ It has rained; the night is mild. No street in particular: no name, no number, n
 Cameras: empty (the road, the lamp, the hedge), hedge (the worn place at its foot: nothing comes out of it), hedge_day (the same
 picture in plain daylight), police (low over the wet road: a patrol car, its blue lights on the walls), kerb, light (only the blue on brick).
 Places: student_spot on our kerb, officer_a_spot, officer_b_spot by the car.
-Light groups: lamp hedge (the lantern by the hedge), lamp near, lamp far, lamp end, sky, day sun; for the patrol car b1 .. b12 (the light
+Light groups: lamp hedge (the lantern by the hedge), lamp near, lamp far, lamp end, homes (two or three curtains with a light behind them), air (the
+lamps' cones in the damp), sky, day sun; for the patrol car b1 .. b12 (the light
 bar's modules, 0 = ahead of the car, every 30 degrees clockwise) and heads.
 The beacon turns and the leaves move without a second render: hospital_bay_relight.py clip <layers> out.mp4 --program beacon; pavement_wind.py.
 Written beside a final of `police`: _s1 .. _s4 (four moments of a turn), _off (the bar dark between two flashes).
@@ -45,7 +46,8 @@ STATES = {f"s{k + 1}": turn(a) for k, a in enumerate((20, 75, 160, 290))}
 STATES["off"] = {f"b{k + 1}": 0.0 for k in range(12)}
 MAIN = turn(48)
 BAR = tuple(f"b{k + 1}" for k in range(12))
-NIGHT = {"lamp near": 1.0, "lamp far": 1.0, "lamp end": 1.0, "lamp hedge": 1.0, "heads": 1.0, "sky": 1.0}
+NIGHT = {"lamp near": 1.0, "lamp far": 1.0, "lamp end": 1.0, "lamp hedge": 1.0, "heads": 1.0, "sky": 1.0, "homes": 1.0, "air": 1.0}
+AIR = dict(density=0.0022, haze=(0.050, 0.083, 0.120), reach=95.0, lamps={n: (x + 0.86 * s, y, ps.ZK + 6.6 + 0.24, w) for n, (x, y, s, w) in ps.LAMPS.items()}, colour=mats.LAMP)      # a damp night: each lamp has its cone
 
 
 def look(c):
@@ -56,13 +58,13 @@ def look(c):
     bpy.context.scene.world.node_tree.nodes["day"].outputs[0].default_value = float(c.get("day", 0))
 
 
-EMPTY = dict(before=look, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), clip_end=400)
+EMPTY = dict(before=look, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), clip_end=400, air=AIR)
 HEDGE = dict(loc=(3.15, 7.95, 1.02), aim=(7.70, 12.50, 1.02), lens=35, focus="gap mark", fstop=4.0, shift=(0.0, -0.010), clip_end=400, before=look)
 POLICE = dict(before=look, show=("patrol", "parked"), skip=("day sun",), gains={**NIGHT, **MAIN}, states=STATES, clip_end=400)
 CAMERAS = {
-    "empty": dict(EMPTY, loc=(1.15, -1.60, 1.12), aim=(4.70, 12.00, 1.12), lens=27, focus="gap mark", fstop=5.6, shift=(0.0, 0.085)),
-    "hedge": dict(HEDGE, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT)),
-    "hedge_day": dict(HEDGE, show=(), skip=BAR + ("heads", "lamp near", "lamp far", "lamp end", "lamp hedge"), gains={}, day=1),
+    "empty": dict(EMPTY, loc=(0.55, -1.60, 1.12), aim=(3.30, 12.00, 1.12), lens=27, focus="gap mark", fstop=5.6, shift=(0.0, 0.085)),
+    "hedge": dict(HEDGE, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), air=AIR),
+    "hedge_day": dict(HEDGE, show=(), skip=BAR + ("heads", "homes", "lamp near", "lamp far", "lamp end", "lamp hedge"), gains={}, day=1),
     "police": dict(POLICE, loc=(2.60, 0.60, 0.74), aim=(-1.04, 10.60, 0.74), lens=28, focus="student_spot", fstop=5.6, shift=(0.0, 0.030)),
     "kerb": dict(POLICE, loc=(1.15, 1.70, 0.42), aim=(-0.73, 7.16, 0.30), lens=40, focus="student_spot", fstop=2.5),
     "light": dict(POLICE, loc=(0.90, 2.20, 1.45), aim=(ps.XL, 4.50, 1.86), lens=35, focus=None, fstop=5.6),

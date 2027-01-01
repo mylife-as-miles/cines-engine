@@ -243,6 +243,7 @@ def build(as_planned=False):
         if before and i and shots[i - 1]["id"] == before:
             a = shots[i - 1]
             s["goes_on"] = "same camera" if (a["place"], a["cam"], a["state"]) == (s["place"], s["cam"], s["state"]) else "next camera"
+        elif i and twice(shots[i - 1], s): s["goes_on"] = "same camera"
     for s in shots:
         a, b = s["start"] / FPS, s["end"] / FPS
         s["voice"] = [dict(row=r["id"], kind=r["kind"], at=round(r["t"] - a, 3), to=round(r["said"] - a, 3)) for r in rows if r["kind"] in "nqv" and r["t"] < b - NONE and r["said"] > a + NONE]
@@ -252,6 +253,12 @@ def build(as_planned=False):
                left_out=gone, silences=silences(rows), shots=shots)
     check(cut)
     return cut, script
+
+
+def twice(a, b):
+    """Two stand-ins (or a shot and a stand-in) that show the same picture one after the other: one move, or the picture would jump back at the cut."""
+    return "real" not in (a["picture"]["source"], b["picture"]["source"]) and (a["place"], a["cam"]) == (b["place"], b["cam"]) and a["place"] != "photo" \
+        and (a["state"] == b["state"] or not (a["state"] and b["state"])) and not a["move"].startswith("still")
 
 
 def tidy(r):

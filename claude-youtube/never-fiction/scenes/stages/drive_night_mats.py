@@ -632,13 +632,16 @@ def car_glass(name, edge, tint, foot, tag, reach=0.30, runs=()):
     big, mid, fine = T.noise(P, 2.3, 3, 0.6), T.noise(P, 10, 4, 0.62), T.noise(P, 420, 2, 0.7)
     low = z.ramp(foot, foot + reach, 1.0, 0.0)
     rim = inn.ramp(0.0, 0.055, 1.0, 0.0)
-    level = low * 0.72 + rim * 0.20 + (big - 0.5) * 0.60 + (mid - 0.5) * 0.28 + m0 * 1.55 - 0.66
-    m = level.ramp(0.0, 0.80)
+    base = low * 0.72 + rim * 0.20 + (big - 0.5) * 0.60 + (mid - 0.5) * 0.28 - 0.66
+    m = (base + m0 * 1.55).ramp(0.0, 0.80)
     thick = m * (low * 0.50 + 0.22 + m0 * 0.14)
     # drops that have run together along the foot, and the tracks they leave
     wet = low.ramp(0.45, 0.95) * m
     tk = T.noise(T.warp(T.stretch(P, (64.0, 64.0, 2.2)), 0.6, 0.9), 1.0, 2, 0.5).ramp(0.655, 0.685)
-    dr = drops(T, P, 190.0, 0.6) * wet
+    dr0 = drops(T, P, 190.0, 0.6)
+    dr = dr0 * wet
+    for q, k in ((base, "base"), (low, "low"), (tk, "tracks"), (dr0, "drops"), (y, "xyz")):       # drive_night_breath.py reads these, to let the mist climb
+        q.s.node.name = "breath " + k
     thick = thick * (1.0 - tk * wet.ramp(0.0, 0.6) * 0.75) * (1.0 - dr.ramp(0.25, 0.6) * 0.45)
     ht = dr
     for i, (y0, z0, t0, sp) in enumerate(runs):
@@ -758,7 +761,7 @@ def _tail(name, ember=0.0):
     return T.m
 
 
-def _plate(name, ground=(0.66, 0.425, 0.020), mid=0.760, film=0.34, low=0.0):
+def _plate(name, ground=(0.54, 0.345, 0.016), mid=0.760, film=0.34):
     """A British plate after a wet December: yellow at the back of a car, white at its front, a sheeting that throws light back;
     road film over it, splashed from below, in the shade of the bar above. Where the characters stand there are only smeared
     dark marks, seven of them in two groups: it is a plate, and there is nothing on it to read, near or far."""
@@ -773,13 +776,13 @@ def _plate(name, ground=(0.66, 0.425, 0.020), mid=0.760, film=0.34, low=0.0):
     for s0, n in ((-0.219, 4), (0.047, 3)):
         u = (s - s0) / 0.061
         k = u.fract()
-        one = k.ramp(0.00, 0.20) * (1.0 - k.ramp(0.62, 0.86)) * u.over(0.0) * u.under(float(n))
+        one = k.ramp(0.00, 0.26) * (1.0 - k.ramp(0.56, 0.88)) * u.over(0.0) * u.under(float(n))
         marks = one if marks is None else marks + one
-    marks = marks * (1.0 - h.abs().ramp(0.026, 0.042))
-    patch = T.noise(P, 34, 3, 0.55).ramp(0.34, 0.58, 0.42, 1.0) * T.noise(T.stretch(P, (1.0, 7.0, 42.0)), 1.0, 2, 0.5).ramp(0.30, 0.62, 0.62, 1.0)     # no stroke, no bow: blots, wiped along
+    marks = marks * (1.0 - h.abs().ramp(0.020, 0.044))
+    patch = T.noise(T.stretch(P, (1.0, 40.0, 9.0)), 1.0, 2, 0.5).ramp(0.30, 0.62, 0.60, 1.0)     # no stroke across, no bow: soft blots, wiped downwards
     run = T.noise(T.stretch(P, (1.0, 46.0, 2.6)), 1.0, 4, 0.62)
     dirt = (film + (T.noise(P, 11, 5, 0.62) - 0.5) * 0.85 + up.ramp(0.0, 0.60, 0.34, 0.0) + side * 0.16 - run.ramp(0.50, 0.72) * 0.16).clamp()
-    c = T.mix((marks * patch * 0.86).clamp(), ground, (0.016, 0.016, 0.015))
+    c = T.mix((marks * patch * 0.80).clamp(), ground, (0.016, 0.016, 0.015))
     c = T.mix(dirt * 0.80, c, T.mix(T.noise(P, 60, 3, 0.6).ramp(0.3, 0.7), (0.046, 0.041, 0.033), (0.090, 0.079, 0.062)))
     c = T.times(c, up.ramp(0.50, 1.0, 1.0, 0.45) * side.ramp(0, 1, 1.0, 0.82))
     T.set(color=c, rough=0.55, spec=0.30)

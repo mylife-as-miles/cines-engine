@@ -67,6 +67,10 @@ new production; add to it after one.
 | Free memory was counted against the machine, not against the lower limit all our commands share; then the file cache was counted as used, and good jobs were held back | Count against the shared limit, and count file cache as free |
 | A render died "out of memory" with five gigabytes free: the script had set itself a limit of four | Look for a job's own limit before blaming the machine |
 | The YouTube and reference sites could not be reached at first | Check network access at the start and ask for files |
+| A usage limit stopped eight helpers and two review rounds within minutes, with renders still waiting in line | Few helpers at once, each with one short complete list; judge the first pictures yourself before paying for reviewers; write state to disk, not into a helper's memory |
+| A real photograph stood in front of a sunny cream wall with leaf shadows, and five of five reviewers called it an advertisement | A photograph of a person who died gets a real, darker room, one plain light, and nothing decorative; her face is the brightest thing in it |
+| A wristwatch was used to show the time; it read as another hour, and as a watch advert | Time is shown by the clock on a wall or by plain figures, and only where the record gives it |
+| Dark corners were laid over the finished picture, so a lamp near the edge turned grey | Darken corners with the light of the scene; the print carries only a trace |
 
 ## Protecting people
 

@@ -36,13 +36,13 @@ import moves as M  # noqa: E402
 FPS = C.FPS
 P = C.P
 OUT = P("out/film")
-VERSION = 4                                                          # another number makes every shot again
+VERSION = 5                                                          # another number makes every shot again
 START, BUDGET = time.time(), float(os.environ.get("GFX_BUDGET", 1e9))
 THREADS = os.environ.get("OMP_NUM_THREADS", "2")
 TO_YUV = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 TAGS = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 STAGES = P("scenes/stages")
-GRAIN = "noise=all_seed={seed}:alls=3:allf=t+u"                       # for pictures that are printed already and stand still
+GRAIN = "noise=all_seed={seed}:alls=8:allf=t+u"                       # for pictures that are printed already and stand still
 WORLD = dict(hospital_bay="screen", student_room="screen", lockers="screen", teaching_lab="screen", pavement="screen", shared_hall="screen", plain_room="screen", drive_night="screen",
              evidence_table="record", court="record", her_kitchen="home", suitcase_hall="home", romania_table="home", friend_room="home", photo="home")
 
@@ -110,7 +110,7 @@ def sixteen_nine(a):
 def recipe(s, spec, size, hold):
     """Everything that a shot is made of: if this is the same, the file that is there is right."""
     p = s["picture"]; files = [p.get("file"), p.get("printed"), p.get("clip")]
-    if p.get("depth"): files.append(p["depth"][1])
+    if p.get("depth"): files += [p["depth"][1], *D.second(p["file"])]
     if s.get("captions"): files += ["edit/real.json", "gfx/voice_rows.json", "gfx/voice_words.json", "gfx/voice.html"]
     st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
     grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
@@ -124,15 +124,16 @@ def still(s, spec, size, hold):
     if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), moving(print_of(s["place"]), seed)
     elif p.get("printed") and not p.get("flat"): a, vf = see(p["file"], size), moving(print_of(s["place"]), seed)          # the picture before its print: so the grain moves
     else: a, vf = see(p["file"], size), GRAIN.format(seed=seed)
-    a, m = sixteen_nine(a), {k: spec[k] for k in ("zoom", "x", "y")}
+    a, goes = sixteen_nine(a), any(spec[k] for k in ("zoom", "x", "y", "arc"))
     u = M.curve(spec["n"], spec["soft_start"], spec["soft_end"])[spec["at"]:spec["at"] + n]
-    more = {k: v for k, v in hold.items() if k not in ("hold", "frame", "_")}
-    if p.get("depth") and any(m.values()):
+    more = {k: v for k, v in hold.items() if k not in M.MINE}
+    if p.get("depth") and goes and s["place"] != "photo":
         z, lens = D.load([p["depth"][0], P(p["depth"][1])], size)
-        cam = M.Deep(a, {**m, "circles": spec.get("circles")}, size, z, lens, hold.get("hold"), **more)
-        if cam.share < .99: note = f"only {cam.share:.0%} of the move, or the picture's border would show"
-    else: cam = M.Flat(a, m, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
-    first = None if any(m.values()) else cam.frame(u[0])              # a still is a still
+        cam = M.Deep(a, spec, size, z, lens, hold.get("hold"), D.behind(P(p["file"]), a, z, size), **more)
+        k, turn = cam.share
+        if min(k, turn) < .99: note = f"{turn:.0%} of the turn and {k:.0%} of the rest of its move: more would show the picture's border"
+    else: cam = M.Flat(a, spec, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
+    first = None if goes else cam.frame(u[0])                         # a still is a still
     return (lambda i: cam.frame(u[i]) if first is None else first), vf, note
 
 
@@ -166,7 +167,7 @@ def look(cut, take, size, out):
     hold, rows = M.settings(), []
     for k in take:
         s = cut["shots"][k]; p, n = s["picture"], s["frames"]; row = []; at = (0, n // 2, n - 1)
-        how = {**hold.get(f"{s['place']}/{s['cam']}", {}), **hold.get(s["id"], {})}
+        how = M.of(hold, s)
         if p["source"] in ("a", "real"):
             f, t0 = (P(p["file"]), 0.0) if p["source"] == "a" else (P(p["clip"]), C.load(os.path.join(HERE, "real.json"))[p["row"]]["from"] + p["offset"])
             row = [check.grab(f, t0 + i / FPS, size) for i in at]
@@ -214,7 +215,7 @@ def segments(cut, take, size, again=False):
     hold, out, new = M.settings(), [], 0
     for k in take:
         s = cut["shots"][k]; spec = M.spec(cut["shots"], k); f = os.path.join(d, s["id"] + ".mp4")
-        how = {**hold.get(f"{s['place']}/{s['cam']}", {}), **hold.get(s["id"], {})}
+        how = M.of(hold, s)
         key = hashlib.sha1(json.dumps(recipe(s, spec, size, how), sort_keys=True).encode()).hexdigest()[:16]
         out.append(f)
         if not again and made.get(s["id"], [0])[0] == key and os.path.exists(f): continue

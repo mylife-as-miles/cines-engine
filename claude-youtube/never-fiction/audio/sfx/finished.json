@@ -76,18 +76,18 @@
   "made_of": "amb_lab_made.wav",
   "seconds": 24.0,
   "lufs": -24.0,
-  "loudest": -23.2,
-  "quietest": -24.9,
-  "true_peak": -12.0
+  "loudest": -23.3,
+  "quietest": -24.8,
+  "true_peak": -11.9
  },
  "amb_lockers": {
   "kind": "bed",
   "made_of": "amb_lockers_made.wav",
   "seconds": 24.0,
   "lufs": -24.0,
-  "loudest": -22.8,
-  "quietest": -25.0,
-  "true_peak": -11.5
+  "loudest": -23.0,
+  "quietest": -25.4,
+  "true_peak": -11.0
  },
  "amb_patrol_idle": {
   "kind": "bed",
@@ -170,6 +170,56 @@
   "quietest": -42.6,
   "true_peak": -8.3
  },
+ "sfx_car_arrive": {
+  "kind": "shot",
+  "made_of": "sfx_car_arrive_made.wav",
+  "seconds": 3.57,
+  "lufs": -16.9,
+  "loudest": -12.5,
+  "quietest": -51.7,
+  "true_peak": -1.0,
+  "peak_at": 0.151
+ },
+ "sfx_car_door": {
+  "kind": "shot",
+  "made_of": "sfx_car_door_made.wav",
+  "seconds": 1.18,
+  "lufs": -21.0,
+  "loudest": -21.0,
+  "quietest": -120.6,
+  "true_peak": -1.0,
+  "peak_at": 0.019
+ },
+ "sfx_car_far": {
+  "kind": "shot",
+  "made_of": "sfx_car_far_made.wav",
+  "seconds": 5.29,
+  "lufs": -14.0,
+  "loudest": -11.7,
+  "quietest": -38.8,
+  "true_peak": -1.0,
+  "peak_at": 3.146
+ },
+ "sfx_car_wet": {
+  "kind": "shot",
+  "made_of": "sfx_car_wet_made.wav",
+  "seconds": 6.82,
+  "lufs": -13.7,
+  "loudest": -9.3,
+  "quietest": -48.7,
+  "true_peak": -0.7,
+  "peak_at": 3.456
+ },
+ "sfx_coat": {
+  "kind": "shot",
+  "made_of": "sfx_coat_made.wav",
+  "seconds": 2.37,
+  "lufs": -17.4,
+  "loudest": -13.0,
+  "quietest": -28.6,
+  "true_peak": -1.0,
+  "peak_at": 1.771
+ },
  "sfx_cup": {
   "kind": "shot",
   "made_of": "cup_set_1.wav",
@@ -183,12 +233,12 @@
  "sfx_curtain": {
   "kind": "shot",
   "made_of": "curtain_draw_1.wav",
-  "seconds": 3.45,
-  "lufs": -27.5,
-  "loudest": -22.9,
-  "quietest": -57.4,
+  "seconds": 3.28,
+  "lufs": -26.0,
+  "loudest": -23.2,
+  "quietest": -62.4,
   "true_peak": -0.8,
-  "peak_at": 1.752
+  "peak_at": 1.589
  },
  "sfx_door_shut": {
   "kind": "shot",
@@ -209,6 +259,26 @@
   "quietest": -21.8,
   "true_peak": -1.0,
   "peak_at": 0.059
+ },
+ "sfx_front_door": {
+  "kind": "shot",
+  "made_of": "sfx_front_door_made.wav",
+  "seconds": 1.86,
+  "lufs": -22.4,
+  "loudest": -20.0,
+  "quietest": -58.9,
+  "true_peak": -1.0,
+  "peak_at": 0.944
+ },
+ "sfx_key_mat": {
+  "kind": "shot",
+  "made_of": "sfx_key_mat_made.wav",
+  "seconds": 0.95,
+  "lufs": -20.3,
+  "loudest": -18.7,
+  "quietest": -28.7,
+  "true_peak": -1.0,
+  "peak_at": 0.42
  },
  "sfx_key_turn": {
   "kind": "shot",
@@ -313,12 +383,22 @@
  "sfx_slips": {
   "kind": "shot",
   "made_of": "sfx_slips_made.wav",
-  "seconds": 6.46,
-  "lufs": -18.6,
-  "loudest": -14.9,
-  "quietest": -30.6,
+  "seconds": 4.72,
+  "lufs": -16.2,
+  "loudest": -12.7,
+  "quietest": -24.0,
   "true_peak": -1.0,
-  "peak_at": 4.1
+  "peak_at": 4.049
+ },
+ "sfx_trolley_far": {
+  "kind": "shot",
+  "made_of": "sfx_trolley_far_made.wav",
+  "seconds": 7.04,
+  "lufs": -13.7,
+  "loudest": -10.7,
+  "quietest": -59.9,
+  "true_peak": -1.0,
+  "peak_at": 2.861
  },
  "sfx_tube_on": {
   "kind": "shot",

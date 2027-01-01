@@ -44,7 +44,7 @@ TV = dict(loc=(0.33, 3.30, 0.98), aim=(2.30, 1.75, 0.90), w=0.96, h=0.54)
 
 # ---------------------------------------------------------------- materials
 def build_mats():
-    wall_rgb = (0.560, 0.575, 0.560)
+    wall_rgb = (0.600, 0.570, 0.500)                                                # the cream that every rented room has: it gives each light its own colour back
     mats.paint("lit wall", wall_rgb, "y", 0.17, tex=("wall", 11), rough=0.55, scuff=0.55)
     mats.paint("far wall", mats.k(wall_rgb, 0.96), "x", 0.52, tex=("wall", 11), rough=0.55, scuff=0.55)
     mats.paint("near wall", mats.k(wall_rgb, 0.92), "x", 0.72, tex=("wall", 11), scuff=0.5)
@@ -52,13 +52,13 @@ def build_mats():
     carpet()
     mats.enamel("skirting white", (0.52, 0.55, 0.54), 0.38, 0.4, dirt=0.5)
     mats.enamel("radiator", (0.56, 0.58, 0.56), 0.36, 0.3, dirt=0.4)
-    laminate("desk top", (0.300, 0.325, 0.330))
-    laminate("desk side", (0.235, 0.258, 0.265))
+    laminate("desk top", (0.330, 0.210, 0.128))
+    laminate("desk side", (0.245, 0.150, 0.088))
     mats.metal("chrome", (0.60, 0.62, 0.62), 0.16, dull=0.24)
     mats.metal("bed steel", (0.10, 0.12, 0.13), 0.38, dull=0.2)
     mats.cotton("fitted sheet", (0.560, 0.620, 0.640), 0.7, share=0.10)
-    printed("duvet cover", (0.030, 0.105, 0.150), (0.300, 0.400, 0.420))
-    mats.cotton("pillowcase", (0.440, 0.540, 0.580), 0.8)
+    printed("duvet cover", (0.158, 0.064, 0.038), (0.400, 0.370, 0.320))
+    mats.cotton("pillowcase", (0.560, 0.535, 0.480), 0.8)
     knit("hoodie cloth", (0.110, 0.045, 0.135))
     denim("jeans cloth", (0.026, 0.052, 0.112))
     mats.black()
@@ -68,7 +68,7 @@ def build_mats():
     mats.plastic("chair shell", (0.055, 0.062, 0.070), 0.48, 0.4, 500.0, dirt=0.25)
     mats.screen_black()
     paper()
-    for n, c in (("book a", (0.030, 0.080, 0.190)), ("book b", (0.240, 0.045, 0.040)), ("book c", (0.045, 0.160, 0.120)), ("book d", (0.400, 0.420, 0.400)), ("book e", (0.070, 0.050, 0.110)),
+    for n, c in (("book a", (0.030, 0.080, 0.190)), ("book b", (0.240, 0.045, 0.040)), ("book c", (0.045, 0.160, 0.120)), ("book d", (0.330, 0.205, 0.070)), ("book e", (0.070, 0.050, 0.110)),
                  ("book f", (0.020, 0.024, 0.030)), ("book g", (0.130, 0.250, 0.330)), ("book h", (0.300, 0.120, 0.130)), ("note cover", (0.330, 0.035, 0.045))):
         cover(n, c)
     mug_glaze()
@@ -101,7 +101,7 @@ def carpet():
 
 
 def laminate(name, rgb):
-    """Pale grey board with a printed grain, rings of old mugs, a dull way where arms rest."""
+    """Cheap board with a printed oak grain, rings of old mugs, a dull way where arms rest."""
     m = Mat(name, rgb, 0.38)
     o = m.obj()
     g = m.noise(o, 3.0, 6.0, 0.64, map=(1.0, 16.0, 16.0), warp=0.5)
@@ -122,7 +122,7 @@ def laminate(name, rgb):
 
 
 def printed(name, ground, line):
-    """A cheap duvet cover: a woven check in two blues, washed soft. UV in metres."""
+    """A cheap duvet cover: a woven check, dull rust and dark blue with a pale thread, washed soft. UV in metres."""
     m = Mat(name, ground, 0.95)
     uv = m.uv()
     u, v, _ = m.xyz(uv)
@@ -131,11 +131,11 @@ def printed(name, ground, line):
         return m.band(m.mul(m.sub(m.fract(m.math("DIVIDE", m.add(c, off), pitch)), 0.5), pitch), 0.0, wide, soft)
     broad = m.mul(m.add(stripe(u, 0.155, 0.024), stripe(v, 0.155, 0.024)), 0.5)
     thin = m.hi(stripe(u, 0.155, 0.0024, off=0.0775), stripe(v, 0.155, 0.0024, off=0.0775))
-    col = m.mix(m.mul(broad, 0.85), ground, (0.075, 0.190, 0.245))
+    col = m.mix(m.mul(broad, 0.85), ground, (0.034, 0.044, 0.078))
     col = m.mix(m.mul(thin, 0.75), col, line)
     w = m.mul(m.add(m.noise(uv, 1.0, 2.0, 0.5, map=(300.0, 1500.0, 1.0)), m.noise(uv, 1.0, 2.0, 0.5, map=(1500.0, 300.0, 1.0))), 0.5)
     col = m.mix(m.mr(w, 0.40, 0.62, 0.0, 0.25), col, mats.k(ground, 2.4))
-    col = m.mix(m.mr(m.noise(uv, 4.0, 5.0, 0.62), 0.4, 0.75, 0.0, 0.18), col, (0.20, 0.27, 0.29))
+    col = m.mix(m.mr(m.noise(uv, 4.0, 5.0, 0.62), 0.4, 0.75, 0.0, 0.18), col, (0.27, 0.22, 0.20))
     m.set(base=col, sheen=0.20, sheen_rough=0.5)
     q = m.vadd(uv, m.noise(uv, 5.0, 3.0, 0.55, color=True), 0.05)
     e = m.mr(m.vor(q, 9.0, feature="DISTANCE_TO_EDGE"), 0.0, 0.17, 1.0, 0.0, soft=True)
@@ -429,12 +429,12 @@ def lamps():
             li.visible_glossy = True
             ll.group(n, li)
     # outside: the teal of a town's night sky in the yard, and one street lamp far off, small and white, through the slats
-    yard = light("yard", "AREA", (1.73, D + 1.10, 1.75), 20.0, (0.14, 0.44, 0.66), (2.2, 1.6), aim=(1.73, D, 1.45))
-    lamp = light("street lamp", "SUN", (-6.0, D + 9.0, 5.0), 2.6, (0.86, 1.00, 0.84), aim=(-6.0 + 0.56, D + 9.0 - 0.80, 5.0 - 0.215))
+    yard = light("yard", "AREA", (1.73, D + 1.10, 1.75), 18.0, (0.30, 0.50, 0.74), (2.2, 1.6), aim=(1.73, D, 1.45))
+    lamp = light("street lamp", "SUN", (-6.0, D + 9.0, 5.0), 3.8, (0.85, 0.95, 1.00), aim=(-6.0 + 0.56, D + 9.0 - 0.80, 5.0 - 0.215))
     lamp.data.angle = math.radians(0.42)
-    gap = light("door gap", "AREA", (1.35, 0.0, 0.02), 0.25, (0.70, 1.0, 0.74), (0.76, 0.02), aim=(1.2, 1.2, 0.0))
+    gap = light("door gap", "AREA", (1.35, 0.0, 0.02), 0.25, (0.80, 1.0, 0.86), (0.76, 0.02), aim=(1.2, 1.2, 0.0))
     from hospital_bay_kit import Mat as Mt
-    for name, tag, lo, hi, k, grp in (("night outside", "blind_down", (0.010, 0.040, 0.070), (0.030, 0.095, 0.140), 1.0, "street"), ("day outside", "blind_up", (0.46, 0.60, 0.74), (0.80, 0.92, 1.00), 7.0, "day")):
+    for name, tag, lo, hi, k, grp in (("night outside", "blind_down", (0.018, 0.034, 0.064), (0.050, 0.084, 0.138), 1.0, "street"), ("day outside", "blind_up", (0.46, 0.60, 0.74), (0.80, 0.92, 1.00), 7.0, "day")):
         m = Mt(name)
         e = m.n("ShaderNodeEmission")
         z = m.xyz(m.world())[2]

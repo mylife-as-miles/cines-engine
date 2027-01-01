@@ -10,8 +10,9 @@
 
 All four: 48 kHz, 24 bit, stereo, from the film's first frame, exactly as long as the cut. They are at their last levels against
 voices at -18 LUFS and already dipped wherever a row speaks (also where it is not recorded yet), so the mixer adds the voices, one
-gain and the limiter, and moves nothing. Everything comes from the cut: times, places, lights, marks. Levels, room tones and effects are in
-../cues.json; the music is ../score/score.py; the sounds are ../sfx/plan.json and sfx.py. Music that has not moved is not played again.
+gain and the limiter, and moves nothing. Everything comes from the cut: times, places, lights, marks; what happens inside a finished clip is
+read in out/clips/marks.json. Levels, room tones and effects are in ../cues.json; the music is ../score/score.py; the sounds are
+../sfx/plan.json and sfx.py. Music that has not moved is not played again. Under a gigabyte; a minute if only a few times have moved.
 
 It keeps to the cut's silences: "no music" has neither music nor tune, "room" has only the rooms. In the last half second before the
 cut to gold (4.12) there is nothing at all. Under a real recording there is never music and never an effect.
@@ -20,16 +21,20 @@ import argparse
 import json
 import os
 import re
+import resource
+import subprocess
 import sys
 import time
 
 import numpy as np
+from scipy import signal as sg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [os.path.join(ROOT, "audio/score"), HERE]
 sys.dont_write_bytecode = True
 import engine as E
+import made
 import score
 import timing
 
@@ -54,11 +59,16 @@ def spoken(cut, merge):
 
 
 def dip(cut, d):
-    """0 where nobody speaks, 1 under the words, and the way between."""
+    """0 where nobody speaks, 1 under the words, and the way between. In a short pause it comes up only a part of the way, all of it
+    from a pause of d["full"] seconds on: a breath between two sentences must not pump."""
     t, y = np.arange(steps(cut)) / CR, np.zeros(steps(cut))
-    for a, b in spoken(cut, d["merge"]):
+    s = spoken(cut, d["merge"])
+    for a, b in s:
         i, j = max(0, int((a - 1) * CR)), int((b + 1) * CR)
         y[i:j] = np.maximum(y[i:j], ease((t[i:j] - a + d["before"]) / d["down"]) * (1 - ease((t[i:j] - b) / d["up"])))
+    for (_, b), (a, _) in zip(s, s[1:]):
+        i, j = int(b * CR), int(a * CR) + 1
+        y[i:j] = np.maximum(y[i:j], 1 - ease((a - b - d["merge"]) / (d["full"] - d["merge"])))
     return y
 
 
@@ -102,14 +112,62 @@ class Cut:
         self.room_only = [(x["from"], x["to"]) for x in s if x["kind"] == "room"] + self.recordings + self.nothing
         self.start = lambda i: self.shots[i]["start"] / fps
         self.end = lambda i: self.shots[i]["end"] / fps
+        clips = os.path.join(ROOT, "out/clips")                           # what happens inside a clip, written by the tool that made it
+        told = json.load(open(f)) if os.path.exists(f := os.path.join(clips, "marks.json")) else {}
+        for i, s in self.shots.items():
+            s["marks"] = {**s.get("marks", {}), **(told.get(i, {}) if os.path.exists(os.path.join(clips, i + ".mp4")) else {})}
 
     def when(self, shot, mark, plus):
-        """second of the film of a mark of a shot; without that mark, so many seconds from the shot's start"""
+        """second of the film of a mark of a shot; without that mark, so many seconds from the shot's start (below 0: from its end)"""
         if shot not in self.shots:
             return None
-        m = self.shots[shot].get("marks", {})
-        hit = m.get(mark, next((v for k, v in m.items() if mark and mark in k), None))
-        return self.start(shot) + (plus if hit is None else hit if isinstance(hit, (int, float)) else hit[0])
+        hit = self.shots[shot]["marks"].get(mark)
+        t = plus if not isinstance(hit, (int, float)) else hit
+        return self.start(shot) + t if t >= 0 else self.end(shot) + t
+
+    def lamps(self, shot, them):
+        """[(metres away, click, hum)] of the tubes that wake in a shot: the clip's own times, if it has as many"""
+        own = self.shots[shot]["marks"].get("lamps", [])
+        return [(m, o["click"], o.get("hum", o["click"] + 0.22)) for (m, _, _), o in zip(them, own)] if len(own) == len(them) else [tuple(q) for q in them]
+
+
+# ------------------------------------------------------------------------------------------------ long files, a piece at a time
+def measure(x):
+    """LUFS of the whole, the 0.4 s and the 3 s curve (every 0.1 s), the true peak: as in engine.py, but a film needs no gigabytes."""
+    hop, piece = SR // 10, SR * 10
+    a = ([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, 0.73248077421585])
+    b = ([1, -2, 1], [1, -1.99004745483398, 0.99007225036621])
+    za, zb, e, top = np.zeros((2, 2)), np.zeros((2, 2)), [], [float(np.abs(x[i:i + piece]).max()) for i in range(0, len(x), piece)]
+    for i in range(0, len(x), piece):
+        y, za = sg.lfilter(*a, x[i:i + piece].astype(np.float64), axis=0, zi=za)
+        y, zb = sg.lfilter(*b, y, axis=0, zi=zb)
+        y = (y ** 2).sum(1)
+        e.append(np.add.reduceat(y, np.arange(0, len(y), hop)))
+    c = np.concatenate([[0], np.cumsum(np.concatenate(e))])
+    curve = lambda k: -0.691 + 10 * np.log10((c[k:] - c[:-k]) / (k * hop) + 1e-12)
+    mom, short = curve(4), curve(30)
+    g, back = mom[mom > -70], lambda v: float(-0.691 + 10 * np.log10(np.mean(10 ** ((v + 0.691) / 10))))
+    tp = max(E.true_peak(x[i * piece:(i + 1) * piece]) for i, v in enumerate(top) if v >= 0.5 * max(top))
+    return (back(g[g > back(g) - 10]) if len(g) else -99.0), mom, short, tp
+
+
+def clicks(x):
+    p, lap, out = SR * 20, SR // 5, []
+    for i in range(0, len(x), p):                                         # what the filter does at a piece's own beginning is not a click
+        j = max(0, i - lap)
+        out += [round(j / SR + t, 2) for t in E.clicks(x[j:i + p]) if t > 0.1 or j == 0]
+    return out
+
+
+def save(f, x):
+    """24-bit WAV, sent in pieces and put in its place when it is complete."""
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", "-f", "wav", f + ".part"], stdin=subprocess.PIPE)
+    for i in range(0, len(x), SR * 10):
+        p.stdin.write(x[i:i + SR * 10].tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit(f"{f}: not written")
+    os.replace(f + ".part", f)
 
 
 # ------------------------------------------------------------------------------------------------ the four parts
@@ -162,6 +220,11 @@ def rooms(C, cues, talk, lack):
             continue
         x = x * np.float32(E.amp(-E.lufs(x)[0]))                          # now it is at 0 LUFS, and the curve says how loud
         g = np.sqrt(np.convolve(np.concatenate([np.full(len(w), g[0]), g, np.full(len(w), g[-1])]) ** 2, w, "same")[len(w):-len(w)])
+        for shot, maker, _, them in (q for q in cues["live"] if len(q) == 4):
+            if maker == "lamps" and bed == "amb_tubes" and shot in C.shots:       # the hum comes with the lamps
+                i, j = int(round(C.start(shot) * CR)), int(round(C.end(shot) * CR))
+                t, own = np.arange(j - i) / CR, C.lamps(shot, them)
+                g[i:j] *= np.sqrt(sum(ease((t - h) / 0.5) / m for m, _, h in own) / sum(1 / m for m, _, _ in own))
         for shot, mark, plus, name in (q for q in cues["stops"] if len(q) == 4):
             if name == bed and (t := C.when(shot, mark, plus)) is not None:
                 g *= gate(n, [(t, C.end(shot) + 0.25)], 0.008, 0.01)
@@ -183,12 +246,25 @@ def rooms(C, cues, talk, lack):
     return part, used
 
 
+def live(C, shot, maker, them):
+    """A sound that is made for the cut, because the picture sets its times. -> samples, second of the film of its first one"""
+    r, T = np.random.default_rng([1601, *shot.encode()]), C.end(shot) - C.start(shot)
+    if maker == "lamps":
+        return made.lamps(r, C.lamps(shot, them), T), C.start(shot)
+    if maker == "car_arrive":                                             # the shares of the shot: arrive() in scenes/stages/drive_night_move.py
+        return made.car_arrive(r, 0.676 * T, 0.845 * T, before=1.3), C.start(shot) - 1.3
+    raise SystemExit(f"cues.json: no live sound {maker}")
+
+
 def effects(C, cues, talk, lack):
     part, placed = np.zeros((C.n, 2), np.float32), []
     g = E.amp(-cues["dip"]["effects_db"] * talk) * gate(steps(C.c), C.room_only, 0.12, 0.01)
-    for shot, mark, plus, name, db, lies in (q for q in cues["effects"] if len(q) == 6):
-        t, x = C.when(shot, mark, plus), sound(name, lack)
-        if t is None or x is None:
+    todo = [(shot, None, None, maker, db, them) for shot, maker, db, them in (q for q in cues["live"] if len(q) == 4)] + [q for q in cues["effects"] if len(q) == 6]
+    for shot, mark, plus, name, db, lies in todo:
+        if shot not in C.shots:
+            continue
+        x, t = live(C, shot, name, lies) if plus is None else (sound(name, lack), C.when(shot, mark, plus))
+        if x is None:
             continue
         pad = np.concatenate([x, np.zeros((max(0, SR // 2 - len(x)), 2), x.dtype)])
         x = x * np.float32(E.amp(db - float(E.lufs(pad)[1].max())))
@@ -196,7 +272,7 @@ def effects(C, cues, talk, lack):
         i = int(round(t * SR)) - (int(np.argmax(np.abs(x).max(1))) if lies == "peak" else 0)
         hit = [(round(a, 2), round(b, 2)) for a, b in C.room_only if i / SR < b and (i + len(x)) / SR > a + 0.02]
         put(part, times(x.copy(), g, i), i)
-        placed.append(dict(sound=name, shot=shot, at=round(t, 3), mark=mark if any(mark in k for k in C.shots[shot].get("marks", {})) else None, **({"cut_short_by": hit} if hit else {})))
+        placed.append(dict(sound=name, shot=shot, at=round(t, 3), by="the cut" if plus is None else mark if mark in C.shots[shot]["marks"] else "cues.json", **({"cut_short_by": hit} if hit else {})))
     return part, placed
 
 
@@ -214,7 +290,7 @@ def look(name, x, C):
         p = peak(x, a + 0.02, b - 0.02)
         if p > (-66 if name != "rooms" else -80):
             bad.append(f"{name}: {p} dB between {a:.2f} and {b:.2f} s, where there should be none")
-    c = E.clicks(x)
+    c = clicks(x)
     if c and name != "effects":
         bad.append(f"{name}: clicks at {c[:6]} s")
     return bad
@@ -240,11 +316,9 @@ def main():
     talk = dip(C.c, cues["dip"])
 
     def keep(name, x):
-        f = os.path.join(a.out, name + ".wav")
-        E.write(f + ".part.wav", x)
-        os.replace(f + ".part.wav", f)
-        I, mom, short = E.lufs(x)
-        now["parts"][name] = dict(file=name + ".wav", start=0, seconds=round(len(x) / SR, 4), lufs=round(I, 1), loudest_3s=round(float(short.max()), 1), true_peak=round(float(E.true_peak(x)), 1))
+        save(os.path.join(a.out, name + ".wav"), x)
+        I, _, short, tp = measure(x)
+        now["parts"][name] = dict(file=name + ".wav", start=0, seconds=round(len(x) / SR, 4), lufs=round(I, 1), loudest_3s=round(float(short.max()), 1), true_peak=round(tp, 1))
         now["wrong"] += look(name, x, C)
         print(f"{name}.wav  {now['parts'][name]}", flush=True)
     if "music" in only:
@@ -261,7 +335,7 @@ def main():
     with open(book + ".part", "w", encoding="utf8") as f:
         f.write("{\n" + ",\n".join(f" {json.dumps(k)}: " + ("[\n" + ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in v) + "\n ]" if isinstance(v, list) and v else json.dumps(v, ensure_ascii=False)) for k, v in now.items()) + "\n}\n")
     os.replace(book + ".part", book)
-    print(f"{a.out}: {C.c['frames']} frames, {time.time() - t0:.0f} s" + (f"; not made yet: {', '.join(sorted(lack))}" if lack else "") + ("\nWRONG\n  " + "\n  ".join(now["wrong"]) if now["wrong"] else "; nothing where nothing should be"))
+    print(f"{a.out}: {C.c['frames']} frames, {time.time() - t0:.0f} s, {resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6:.1f} GB at most" + (f"; not made yet: {', '.join(sorted(lack))}" if lack else "") + ("\nWRONG\n  " + "\n  ".join(now["wrong"]) if now["wrong"] else "; nothing where nothing should be"))
 
 
 if __name__ == "__main__":

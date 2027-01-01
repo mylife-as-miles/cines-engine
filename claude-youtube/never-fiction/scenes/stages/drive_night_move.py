@@ -1,8 +1,11 @@
 """Light that moves, from one render: a clip mixed from the kept light layers of drive_night or shared_hall. No Blender, no new
 render; the graphics Python, a few pictures a second.
 
-    /root/venv-gfx/bin/python scenes/stages/drive_night_move.py <base.npz[,extra.npz]> <out.mp4> <programme> [--seconds 4.5] [--fps 24]
+    /root/venv-gfx/bin/python scenes/stages/drive_night_move.py <base.npz[,extra.npz]> <out.mp4> <programme> [--seconds 4.5] [--tail 1] [--fps 24]
         [--mix sky:1.6,gold:4] [--push 1.03] [--at 0.5,0.5] [--deliver 1920x1080] [--nograde] [--still 1.2 out.png]
+
+--seconds is the shot's length in the plan: everything happens inside it. --tail is what the editor gets to cut into: the
+programme goes on, nothing new begins.
 
 Programmes
     hold       nothing moves but the push
@@ -192,7 +195,7 @@ def main(a):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf + ready("1") + tail, "-frames:v", "1", "-pix_fmt", "rgb24", png], input=enc(F.frame(PROGRAMMES[name](t, T, **kw))).tobytes(), check=True)
         print("MOVE still", png)
         return
-    n = int(round(T * fps))
+    n = int(round((T + float(o("--tail", 0))) * fps))
     z = "1" if push == 1.0 else f"1+({push}-1)*(1-cos(PI*min(on/{max(n - 1, 1)},1)))/2"
     big = f",scale={W * 2}:{H * 2}:flags=lanczos" if push != 1.0 else ""                     # a slow push must not step from pixel to pixel
     p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf + big + ready(z) + tail, "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
@@ -201,7 +204,7 @@ def main(a):
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg failed")
-    print(f"MOVE {out}: {n} pictures, {T:g} s, {name}")
+    print(f"MOVE {out}: {n} pictures, {n / fps:g} s, {name}")
 
 
 if __name__ == "__main__":

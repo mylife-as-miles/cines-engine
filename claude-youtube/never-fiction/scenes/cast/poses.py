@@ -147,10 +147,11 @@ def at_rest(sk, y=27):
 
 
 def about_to_go(sk):
-    """Standing with the coat on, about to leave: elbows easily bent, the right hand before the hip, the left one lower."""
+    """Standing with the coat on, about to leave: elbows easily bent, the right hand before the hip, the left one lower;
+    the head turned to the door, a little to her left."""
     k, st, f, want = standing(sk, "r")
     st.update({**arms("l", upperarm=(-6, 23, 10), lowerarm=(0, 0, 6), hand=(-8, 0, -4)),
-               **arms("r", upperarm=(-5, 24, 13), lowerarm=(0, 0, -9), hand=(-10, 0, -2)), "head": (6, 1, -5)})
+               **arms("r", upperarm=(-5, 24, 13), lowerarm=(0, 0, -9), hand=(-10, 0, -2)), "neck_01": (3, -1, 0), "head": (13, 5, -5)})
     return Pose(st, f, want, dict(left=EASY, right=fingers(26, 36, 14)), note=about_to_go.__doc__)
 
 

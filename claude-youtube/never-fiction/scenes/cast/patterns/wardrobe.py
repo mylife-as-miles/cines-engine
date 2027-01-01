@@ -52,7 +52,7 @@ def _wrap(w, over=(), room=0.007, pads=0.007, tie=0.115, baste=True, **k):
     h, zb = i["half"], i["waist"]
     # the right front over the left: where they cross they are caught together at the belt and a little lower
     near = [(("front_r", h + d, y), ("front_l", h - d, y), 0.009, 9.0) for d, y in ((0.095, zb), (0.0, zb), (0.095, zb - 0.16))]
-    if baste:                                                  # standing still the vent hangs shut
+    if baste and "vent" in g.pieces["back_l"].edges:           # standing still the vent hangs shut
         v = np.array(g.pieces["back_l"].edges["vent"])
         v = v[np.argsort(v[:, 1])]
         for y in np.linspace(i["hem"] + 0.03, v[:, 1].max() - 0.02, 5):
@@ -127,7 +127,8 @@ CUT = {
     ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=0.16,
                                      hip_ease=0.06, hem=w.crotch + 0.075, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
                                      neck_stays=True, shoulder=0.020, arm_drop=0.020, arm_ease=0.10, wrist=0.235, cuff=(0.185, 0.065)),
-    ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.060, bicep=0.470, cloth=dict(MELTON, bend=13)),
+    ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.060, bicep=0.470, vent=0,
+                                      cloth=dict(MELTON, bend=13)),
     ("partner", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLEECE, hem=0.020, hem_width=0.170, knee_width=0.215, seat_ease=0.13),
     ("partner", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=KNIT, chest_ease=0.15, waist_ease=0.20, hip_ease=0.05, hem=w.crotch + 0.045,
                                        stand=0.024, stand_fit=0.90, stand_cloth=RIB, front_low=0.006, neck_stays=True, shoulder=0.018, arm_drop=0.022, arm_ease=0.11,
@@ -172,6 +173,7 @@ def _finish():
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,
+        ("student", "hoodie"): dict(key="hoodie", kind="sweat", thick=0.0034, under=0.003, smooth=2, trim=("cuff_l", "cuff_r", "hem_band")),
         ("partner", "trousers"): soft, ("friend", "trousers"): soft,
         ("partner", "top"): dict(key="top", kind="knit", thick=0.0026, smooth=2, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), prepare=f.ribbed),
         ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),

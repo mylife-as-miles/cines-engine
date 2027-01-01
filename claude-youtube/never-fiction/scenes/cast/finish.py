@@ -384,6 +384,26 @@ def in_opening(G, wide=0.165, neck=0.085):
     return out
 
 
+def out_of_coat(G, neck=0.075, wide=0.150, cuff=0.130):
+    """The parts of a jumper that can be seen under a closed coat: round the neck, the V of the front, and the last of the
+    sleeves. All else is left out, so that nothing can come through where the belt draws the coat in."""
+    out = np.zeros(len(G.T), bool)
+    for i, p in enumerate(G.names):
+        t = np.flatnonzero(G.piece == i)
+        q = G.K[t][:, :, :2].mean(1)
+        kind = p.split("_")[0]
+        if kind == "sleeve":
+            out[t] = q[:, 1] < G.info[p]["end"] + cuff
+        elif kind in ("front", "back"):
+            L = np.array(G.info["cut"][f"{p}:neck"])
+            near = cKDTree(resample(L, max(4, int(length(L) / 0.005)))).query(q)[0] < neck
+            mid = 0.5 * (L[:, 0].min() + L[:, 0].max())
+            out[t] = near | ((kind == "front") & (np.abs(q[:, 0] - mid) < wide) & (q[:, 1] > L[:, 1].min() - 0.26))
+        else:
+            out[t] = True                                          # its stand and cuffs
+    return out
+
+
 def lift_off(P, T, under, gap=0.003, rounds=12, k=0.5, deep=0.03):
     """Raise an outer layer's points off what it has sunk into (a trouser leg over a shoe)."""
     E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
@@ -1462,6 +1482,8 @@ def outfit(cid, pose, names, name=None, log=print):
             drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
         for o in outer_:
             drop |= covered(g.P, g.T, o, deep=h.get("margin", 0.025))
+        if n == "top" and "coat" in names[k + 1:]:
+            drop |= ~out_of_coat(g)
         if n in ("shirt", "top") and any(G[o].info.get("lapel") for o in names[k + 1:]) and not h.get("whole"):
             drop |= ~in_opening(g)
         elif n == "top" and "cardigan" in names[k + 1:]:           # under an open cardigan: all but the middle of its back

@@ -37,7 +37,7 @@ NOISE_THRESHOLD = .02
 LAMP_RGB, GOLD_RGB, TV_RGB = (1.0, .865, .70), (1.0, .55, .16), (.12, .40, 1.0)
 # the film's print for this table: a soft shoulder, blue-black shade, fine grain; the lamp stays white, the gold stays gold
 GRADE = ("curves=r='0/0.006 0.25/0.235 0.5/0.512 0.78/0.815 1/0.99':g='0/0.010 0.25/0.238 0.5/0.505 0.78/0.800 1/0.98':"
-         "b='0/0.022 0.25/0.248 0.5/0.498 0.78/0.775 1/0.955',eq=saturation=1.10,format=rgb24,vignette=angle=PI/5.2,noise=alls=3:allf=u")
+         "b='0/0.022 0.25/0.248 0.5/0.498 0.78/0.775 1/0.955',eq=saturation=1.10,format=rgb24,vignette=angle=PI/8,noise=alls=8:allf=u")
 
 # the night: how far apart the halves lie (mm), how each is turned, and the slips already on the table
 STATE = {

@@ -145,7 +145,7 @@ def fringe(G, S, seed=3, long=0.082, every=0.0085, rad=0.00105):
             C = np.array(C)
             for _ in range(12):
                 h, m = S.at(C)
-                C[1:] += (m * np.clip(0.0030 - h, 0, 0.01)[:, None])[1:]
+                C[1:] += (m * np.clip(0.0060 - h, 0, 0.01)[:, None])[1:]
                 C[1:-1] = 0.2 * C[:-2] + 0.6 * C[1:-1] + 0.2 * C[2:]
             Q = resample(C, 34)
             t = unit(np.gradient(Q, axis=0))
@@ -159,7 +159,28 @@ def fringe(G, S, seed=3, long=0.082, every=0.0085, rad=0.00105):
     return F_.stack("fringe", "scarf", "scarf_yarn", cords)
 
 
-def lay(cid, pose, name=None, spacing=0.0085, steps=480, log=print):
+def off_the_coat(G, coat, S, gap=0.0055, high=0.035, rounds=40):
+    """The scarf clear of the coat as it was finished: the solid it was laid on is coarser than the cloth, and a fold of
+    the sleeve could come through. Every point looks down at the coat from outside; what is too near rises, and the cloth
+    round it a little with it."""
+    _, n = S.at(G.P)
+    t, _ = coat.ray(G.P + n * high, -n, high + gap)
+    need = np.where(t >= 0, high - t + gap, 0.0)
+    E = np.unique(np.sort(np.vstack([G.T[:, [0, 1]], G.T[:, [1, 2]], G.T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.maximum(np.bincount(E.ravel(), minlength=len(G.P)), 1)
+    up = need.copy()
+    for _ in range(rounds):
+        m = np.zeros(len(up))
+        np.add.at(m, E[:, 0], up[E[:, 1]])
+        np.add.at(m, E[:, 1], up[E[:, 0]])
+        up = np.maximum(need, 0.96 * m / cnt)
+    G.P = G.P + n * up[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+    return int((need > gap).sum()), float(need.max())
+
+
+def lay(cid, pose, name=None, spacing=0.0085, steps=480, again=False, log=print):
+    """again: keep the scarf as it was laid, and only finish it (over a coat that was changed a little)."""
     t0 = time.time()
     folder = os.path.join(OUT, "cloth")
     k = LAID[cid]
@@ -168,17 +189,22 @@ def lay(cid, pose, name=None, spacing=0.0085, steps=480, log=print):
     nk = np.array(J["neck_01"])
     S = Field(triangles(os.path.join(folder, f"{cid}-{name or pose}-parts.npz"), lambda n: not n.startswith("trousers")),
               [(d["skin"].astype(float), a["skin_faces"].astype(int))], nk - [0.36, 0.34, 0.60], nk + [0.36, 0.34, 0.24], bridge=0.016)
-    B, T = S.surface(0.001)
-    log(f"  scarf: solid of {len(B)} points in {time.time() - t0:.0f} s")
-    g = pattern(S, J, k, spacing)
-    log(f"  scarf: {g.info['length']:.2f} m long, {k['wide']:.2f} m wide, pleats {2000 * profile(k['wide'], k['tall'], k['pleats'])[0]:.0f} mm deep")
-    s = D.Sewn(g, B, T, rounds=0, log=log)
-    C = s.cloth(damping=2.0)
-    x = C.run([B], steps, label="scarf settles", quiet=1.5)
-    log(f"  scarf: {len(D.crossings(x, s.tri))} edges crossing at the end")
     path = os.path.join(folder, f"{cid}-{name or pose}-scarf.npz")
-    s.save(path, x, uv=s.vert_uv.astype(np.float32))
+    if not again:
+        B, T = S.surface(0.001)
+        log(f"  scarf: solid of {len(B)} points in {time.time() - t0:.0f} s")
+        g = pattern(S, J, k, spacing)
+        log(f"  scarf: {g.info['length']:.2f} m long, {k['wide']:.2f} m wide, pleats {2000 * profile(k['wide'], k['tall'], k['pleats'])[0]:.0f} mm deep")
+        s = D.Sewn(g, B, T, rounds=0, log=log)
+        C = s.cloth(damping=2.0)
+        x = C.run([B], steps, label="scarf settles", quiet=1.5)
+        log(f"  scarf: {len(D.crossings(x, s.tri))} edges crossing at the end")
+        s.save(path, x, uv=s.vert_uv.astype(np.float32))
     G = F_.Draped(path, smooth=1, ironing=2)
+    made = triangles(os.path.join(folder, f"{cid}-{name or pose}-parts.npz"), lambda n: n.startswith("coat"))
+    of = np.cumsum([0] + [len(P) for P, _ in made])
+    low, most = off_the_coat(G, F_.Solid(np.vstack([P for P, _ in made]), np.vstack([T + o for (_, T), o in zip(made, of)])), S)
+    log(f"  scarf: {low} points lay under the coat's surface, by {1000 * most - 5.5:.0f} mm at most; lifted clear")
     parts = [G.part("scarf", "scarf", "scarf", thick=0.0030), fringe(G, S)]
     arr = {"index": json.dumps([{q: p[q] for q in ("name", "key", "kind")} for p in parts])}
     for i, p in enumerate(parts):
@@ -190,4 +216,5 @@ def lay(cid, pose, name=None, spacing=0.0085, steps=480, log=print):
 
 
 if __name__ == "__main__":
-    lay(*sys.argv[1:4], spacing=0.0085 * float(os.environ.get("COARSE", "1")), log=lambda m: print(m, flush=True))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    lay(*args[:3], again="--again" in sys.argv, spacing=0.0085 * float(os.environ.get("COARSE", "1")), log=lambda m: print(m, flush=True))

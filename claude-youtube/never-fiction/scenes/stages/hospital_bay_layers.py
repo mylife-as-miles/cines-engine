@@ -12,11 +12,17 @@ In a camera dict, beside what shoot.py knows:
     before=callable         run before the render (a clock's hands, things to hide)
     deep=True               write the clean depth (and who is where) for a test or a plate too, as every final does
     part=(l, r, b, t)       render only this part of the picture (0 .. 1), black around it: a plate for a moving thing
+    near=(("curtain",), ("chair a", "chair b"))     things that stand near, in sets (how a name begins, or a person): what each of them
+                            hides is rendered too, in a strip along its outline as wide as the camera's move will uncover. All strips
+                            together are the second picture of the place, see below
+    air=dict(...)           damp air: the glow a street lamp leaves in it, one more group called "air", see air()
 A stage with a sky of its own marks that world with world["own"] = True and gives it a light group; else the world is black.
 
 Written beside a final_*.png: <name>.layers.npz (half floats, one array a group) for mixing later (hospital_bay_relight.py),
 <name>_depth.png (1920x1080, 16-bit grey, millimetres from the camera's plane, 65535 = farther than 65 m) and <name>.camera.json
-(lens, shift, metres to the plane in focus). Dials: ONLY=main,dip develops only these pictures; LAYERS=1 keeps the layers of a preview too;
+(lens, shift, metres to the plane in focus). With `near`: <name>.back0.png, <name>.back0_depth.png and <name>.back0.layers.npz, the same picture
+with the surface behind the near thing instead of the thing itself, wherever a moving camera will look past it; its light and its shadow stay.
+Dials: ONLY=main,dip develops only these pictures; LAYERS=1 keeps the layers of a preview too; DEEP=1 gives a preview all that a final gets;
 REUSE=1 develops again from the kept layers without rendering.
 
 The lamp colours are chosen for this print: GRADE below is the film's full-colour print turned to his world, tube white with a
@@ -35,7 +41,7 @@ import numpy as np
 
 GRADE = ("curves=r='0/0.006 0.25/0.218 0.5/0.490 0.78/0.800 1/0.972':g='0/0.017 0.25/0.252 0.5/0.520 0.78/0.816 1/0.990':"
          "b='0/0.030 0.25/0.262 0.5/0.500 0.78/0.776 1/0.950',"
-         "eq=saturation=1.12,format=rgb24,vignette=angle=PI/6,noise=alls=4:allf=u")
+         "eq=saturation=1.12,format=rgb24,vignette=angle=PI/9,noise=alls=10:allf=u")
 TMP = os.environ.get("LAYERS_TMP", "/tmp/claude-0/s/649034347245/scratchpad/hisworld")
 BLOOM = ((3.0, 0.05), (11.0, 0.035), (42.0, 0.030), (150.0, 0.018))             # (sigma in 1080p pixels, share): light scattered in a real lens
 
@@ -157,9 +163,9 @@ def clean_depth(size=(1920, 1080)):
     return z
 
 
-def write_depth(path, size=(1920, 1080)):
+def write_depth(path, size=(1920, 1080), d=None):
     """The format every place of this film uses (drive_night was first)."""
-    d = LAST["depth"]
+    d = LAST["depth"] if d is None else d
     h, w = d.shape
     q = np.clip(np.round(np.nan_to_num(d, nan=1e3, posinf=1e3) * 1000.0), 0, 65535).astype("<u2")
     p = os.path.splitext(path)[0] + "_depth.png"
@@ -178,12 +184,18 @@ def write_ids(path):
     print("IDS", {int(k): int((a == k).sum()) for k in np.unique(a)}, flush=True)
 
 
-def write_camera(path):
-    """Lens and shift as Blender has them; focus: metres to the plane in focus, or to what the camera looks at."""
+def in_focus():
+    """Metres to the plane in focus, or to what the camera looks at; and the way it looks."""
     cam = bpy.context.scene.camera
     fwd = cam.matrix_world.to_quaternion() @ __import__("mathutils").Vector((0, 0, -1))
     dof = cam.data.dof
-    z = (dof.focus_object.matrix_world.translation - cam.matrix_world.translation).dot(fwd) if dof.use_dof and dof.focus_object else dof.focus_distance if dof.use_dof else float(np.median(LAST["depth"]))
+    return float((dof.focus_object.matrix_world.translation - cam.matrix_world.translation).dot(fwd) if dof.use_dof and dof.focus_object else dof.focus_distance if dof.use_dof else np.median(LAST["depth"])), fwd
+
+
+def write_camera(path):
+    """Lens and shift as Blender has them, and the plane in focus."""
+    cam, (z, fwd) = bpy.context.scene.camera, in_focus()
+    dof = cam.data.dof
     with open(os.path.splitext(path)[0] + ".camera.json", "w") as f:
         json.dump(dict(lens=cam.data.lens, fstop=round(dof.aperture_fstop, 3) if dof.use_dof else 64.0, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd]), f)
 
@@ -244,6 +256,127 @@ def render_layers(samples, res, skip=(), **kw):
         bpy.data.node_groups.remove(tree)
         shutil.rmtree(tmp, ignore_errors=True)
     return layers
+
+
+def air(a, z, res, steps=14):
+    """What damp air throws back of each lamp on its way to the eye: one scattering, worked out along every line of sight, so there is no
+    noise in it. a: density (share scattered in a metre), lamps {name: (x, y, z, watts)} that shine straight down like a flat panel,
+    colour, haze (the light of the damp itself), reach (metres after which the sky begins). z: metres from the camera's plane."""
+    cam = bpy.context.scene.camera
+    m, d = np.array(cam.matrix_world, np.float32), cam.data
+    O, (R, U, B) = m[:3, 3], m[:3, :3].T
+    w, h = res
+    k = 36.0 / d.lens
+    u, v = np.meshgrid((np.arange(w) + 0.5) / w - 0.5 + d.shift_x, (0.5 - (np.arange(h) + 0.5) / h) * h / w + d.shift_y)
+    W = (u[..., None] * k * R + v[..., None] * k * U - B).astype(np.float32)
+    n = np.linalg.norm(W, axis=-1)
+    W /= n[..., None]
+    T = np.minimum(np.nan_to_num(z, nan=1e4, posinf=1e4), a["reach"]) * n
+    s, g = a["density"], a.get("forward", 0.55)
+    out = np.zeros((h, w), np.float32)
+    for P in a["lamps"].values():
+        D = np.array(P[:3], np.float32) - O
+        t0 = W @ D
+        q = np.sqrt(np.maximum((D @ D) - t0 ** 2, 1e-3))                            # how close the line of sight passes the lamp
+        a0, a1 = np.arctan2(-t0, q), np.arctan2(T - t0, q)
+        for i in range(steps):
+            th = a0 + (a1 - a0) * (i + 0.5) / steps
+            t, r = t0 + q * np.tan(th), q / np.cos(th)
+            down = (D[2] - t * W[..., 2]) / r                                       # the lamp's axis points to the ground
+            turn = (t - t0) / r                                                     # the light's way against ours
+            ph = (1 - g * g) / (4 * np.pi * (1 + g * g + 2 * g * turn) ** 1.5)
+            x = np.clip((down - 0.02) / 0.30, 0, 1)
+            out += P[3] / np.pi * np.maximum(down, 0) * x * x * (3 - 2 * x) * ph * np.exp(-s * (t + r)) * (a1 - a0) / (steps * q)
+    damp = np.where(z < a["reach"], 1 - np.exp(-1.6 * s * T), 0.0)[..., None] * np.array(a["haze"], np.float32)
+    lay = (s * out)[..., None] * np.array(a["colour"], np.float32) + damp
+    print(f"AIR {len(a['lamps'])} lamps, mean {lay.mean():.4f}, p95 {np.percentile(lay, 95):.3f}, most {lay.max():.2f}", flush=True)
+    return {"air": lay.astype(np.float32)}
+
+
+# ---------------------------------------------------------------- what the near things hide
+ARC, PUSH = 3.4, 0.10                                                               # the most a camera of this film circles (degrees) and goes in
+
+
+def one_of(o, names):
+    """Is this thing, or what it hangs on, one of these?"""
+    while o is not None:
+        if o.name.startswith(tuple(names)) or o.get("only") in names:
+            return True
+        o = o.parent
+    return False
+
+
+def wider(m, r):
+    """A mask grown by r pixels, as a square."""
+    r = int(r)
+    for ax in (0, 1):
+        c = np.cumsum(np.pad(m.astype(np.int32), [(r + 1, r) if a == ax else (0, 0) for a in (0, 1)]), axis=ax)
+        m = (np.take(c, np.arange(2 * r + 1, c.shape[ax]), ax) - np.take(c, np.arange(0, c.shape[ax] - 2 * r - 1), ax)) > 0
+    return m
+
+
+def strip(mask, z, lens, Z):
+    """The part of a near thing behind which a moved camera looks: along its outline, where something farther begins, as wide as the two shift apart."""
+    w = 1.0 / np.maximum(z, 0.05)
+    par = (lens / 36.0 * mask.shape[1] * np.sin(np.radians(ARC / 2)) + 0.5 * np.hypot(*mask.shape) * PUSH / 2) * Z
+    steps, rim = [np.zeros(1)], np.zeros_like(mask)                                 # rim: what lies farther, right beside it
+    for q in (np.s_[:, :-1], np.s_[:, 1:]), (np.s_[:-1], np.s_[1:]):
+        for i, o in (q, q[::-1]):
+            d = (w[i] - w[o]) * par
+            e = mask[i] & ~mask[o] & (d > 1.0)
+            rim[o] |= e
+            steps.append(d[e])
+    if not rim.any():
+        return rim, 0
+    steps = np.concatenate(steps[1:])
+    r = int(np.ceil(np.percentile(steps, 98))) + 8
+    return mask & wider(rim, r), r
+
+
+def small(m, res):
+    """A map at the size of the picture, as the mean of what lies in each pixel."""
+    h, w = m.shape
+    f = h // res[1] if h % res[1] == 0 and w % res[0] == 0 else 0
+    if f:
+        return m.reshape(res[1], f, res[0], f).mean((1, 3)).astype(np.float32)
+    y, x = ((np.arange(n * 4) + 0.5) * s / (n * 4) for n, s in ((res[1], h), (res[0], w)))
+    return m[y.astype(int)][:, x.astype(int)].reshape(res[1], 4, res[0], 4).mean((1, 3)).astype(np.float32)
+
+
+def behind(c, layers, samples, res, **kw):
+    """The same picture with what the near things hide: {group: light}, where it holds (0 .. 1), its depth; or None."""
+    sc = bpy.context.scene
+    r, z, ids, (Z, _) = sc.render, LAST["depth"].copy(), LAST["ids"].copy(), in_focus()
+    back, hold, deep = {n: np.zeros_like(a) for n, a in layers.items()}, np.zeros((res[1], res[0]), np.float32), z.copy()
+    for k, names in enumerate(c["near"], 1):
+        m, reach = strip(ids == k, z, sc.camera.data.lens, Z)
+        if m.mean() < 5e-4:
+            print(f"BEHIND {names}: nothing to see", flush=True)
+            continue
+        m2 = wider(m, 5)
+        y, x = np.nonzero(m2.any(1))[0], np.nonzero(m2.any(0))[0]
+        h, w = m.shape
+        box = (max(0, x[0] - 16) / w, min(w, x[-1] + 17) / w, max(0, h - y[-1] - 17) / h, min(h, h - y[0] + 16) / h)
+        mine = [o for o in bpy.data.objects if o.visible_camera and o.type in ("MESH", "CURVES", "CURVE") and one_of(o, names)]
+        try:
+            for o in mine:
+                o.visible_camera = False
+            r.use_border, r.use_crop_to_border = True, False
+            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box
+            part = render_layers(samples, res, c.get("skip", ()), **kw)
+            r.use_border = False
+            zk = clean_depth()
+        finally:
+            for o in mine:
+                o.visible_camera = True
+            r.use_border = False
+        t = np.minimum(1.0, 1.6 * small(m2, res))
+        for n in back:
+            back[n] = back[n] * (1 - t[..., None]) + part[n] * t[..., None]
+        hold = np.maximum(hold * (1 - t), t)
+        deep = np.where(m, zk, deep)
+        print(f"BEHIND {', '.join(names)}: {len(mine)} things, {100 * m.mean():.1f} % of the picture, {reach} pixels wide, box {[round(float(v), 3) for v in box]}", flush=True)
+    return (back, hold, deep) if hold.any() else None
 
 
 # ---------------------------------------------------------------- developing
@@ -339,7 +472,7 @@ def finish(path, grade):
         big = path.replace(".png", ".big.png")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", f"scale={w}:{h}:flags=lanczos,unsharp=5:5:0.35:5:5:0", big], check=True)
         os.replace(big, path)
-    if "--nograde" not in a:
+    if grade and "--nograde" not in a:
         g = path.replace(".png", "_graded.png")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", path, "-vf", grade, g], check=True)
         luma(g)
@@ -385,21 +518,50 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         bpy.context.view_layer.update()
         stem = os.path.splitext(os.path.basename(out))[0]
         final = stem.startswith(("final", "color"))
+        deep = final or c.get("deep") or os.environ.get("DEEP")
         npz = os.path.join(os.path.dirname(out), stem + ".layers.npz")
+        b0, back = npz.replace(".layers.npz", ".back0.layers.npz"), None
         if os.environ.get("REUSE") and os.path.exists(npz):
             layers = kept(npz)
+            if os.path.exists(b0):
+                back = kept(b0)
+                back = (back, back.pop("_hold"), None)
         else:
+            if c.get("near"):
+                for o in bpy.data.objects:
+                    if o.type in ("MESH", "CURVES", "CURVE"):
+                        o.pass_index = next((k for k, names in enumerate(c["near"], 1) if one_of(o, names)), 0)
             layers = render_layers(samples, res, c.get("skip", ()), noise=None if c.get("even") else noise_threshold, **cy)
-            if final or os.environ.get("LAYERS"):
-                keep(npz, layers)
-                if final or c.get("deep"):
+            damp = air(c["air"], LAST["depth"], res) if c.get("air") else {}
+            if deep or os.environ.get("LAYERS"):
+                keep(npz, {**layers, **damp})
+                if deep:
                     try:
                         LAST["depth"] = clean_depth()
                     except Exception as e:                                          # the picture is worth more than its depth
                         print("DEPTH stays the picture's own, with its lens blur:", repr(e), flush=True)
                 write_depth(out)
                 write_camera(out)
-                write_ids(out)
+                if c.get("deep"):
+                    write_ids(out)
+                if deep and c.get("near") and LAST.get("ids") is not None:
+                    shot = dict(LAST)
+                    try:
+                        back = behind(c, layers, samples, res, noise=None if c.get("even") else noise_threshold, **cy)
+                    except Exception as e:
+                        print("BEHIND failed, the picture is whole:", repr(e), flush=True)
+                    LAST.clear()
+                    LAST.update(shot)
+                    if back:
+                        if damp:
+                            back[0].update(air(c["air"], small(np.minimum(back[2], 1e4), res), res))
+                        keep(b0, {**back[0], "_hold": back[1]})
+                        write_depth(b0.replace(".layers.npz", ".png"), d=back[2])
+                if c.get("near"):
+                    for o in bpy.data.objects:
+                        if o.type in ("MESH", "CURVES", "CURVE"):
+                            o.pass_index = 0
+            layers.update(damp)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]
         base = c.get("gains", {})
         ex = c.get("exposure", exposure)
@@ -409,6 +571,10 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", out, "-vf", grade, g], check=True)
             luma(g, "(graded) ")
             os.remove(g)
+            if back:
+                t, p = back[1][..., None], b0.replace(".layers.npz", ".png")
+                develop({n: a * (1 - t) + back[0][n] * t for n, a in layers.items()}, base, ex, p, bloom)
+                finish(p, None)
         for suffix, change in c.get("states", {}).items():
             if (only and suffix not in only) or (not final and not os.environ.get("STATES")):
                 continue

@@ -22,6 +22,7 @@ import numpy as np  # noqa: E402
 from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
+from groom import groom, smooth, turned  # noqa: E402
 from solid import Field  # noqa: E402
 
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
@@ -82,11 +83,6 @@ def relay(P, L):
     return P
 
 
-def smooth(t):
-    t = np.clip(t, 0, 1)
-    return t * t * (3 - 2 * t)
-
-
 def locks_of(X, size, rng):
     """Hairs that run side by side from root to tip belong to one lock. Returns each hair's lock and the locks' leading hairs."""
     n, s = X.shape[:2]
@@ -133,7 +129,7 @@ def cut(X, R, C, S, end):
     return at(X), at(R[..., None])[..., 0], at(C), q
 
 
-def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clump=0.62, wave=0.010, seed=5, scarf=False, again=False, log=print):
+def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed=5, scarf=False, again=False, log=print):
     """again: do not let it fall once more, only part, cut and colour what had settled."""
     t0 = time.time()
     k = SPEC[cid].get("blender", {}).get("hair", {})
@@ -167,6 +163,7 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clum
     if scarf:
         now += triangles(mine.replace("-parts", "-scarf-parts"), lambda q: q == "scarf")
     after = Field(now, [(skin, skin_t)], lo, hi)
+    bare = Field([], [(skin, skin_t)], lo, hi) if long else None
     log(f"  hair: {n} hairs, solids ready in {time.time() - t0:.0f} s, field {before.d.shape}")
     # how high each hair lies over what is under it, as it was styled: that order is kept
     h0, _ = before.at(X)
@@ -179,7 +176,6 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clum
         front, nape = X[:, -1, 1] < head[1] - 0.015, X[:, 0, 2] < head[2] + 0.045                   # fall forward, half of the nape's
         draw = rng.random(lock.max() + 1)[lock]
         inside = (front & (draw < 0.95)) | (nape & (draw < 0.55)) | (draw < 0.10)
-        bare = Field([], [(skin, skin_t)], lo, hi)
         log(f"  hair: {int(inside.sum())} hairs stay inside the scarf")
     if long:                                                       # grown past the editor's cut; cut to its own hem when it has settled
         more = (k.get("longer", 0) + 0.05) * np.clip((head[2] - 0.10 - X[:, -1, 2]) / 0.08, 0, 1)            # short hairs round the face stay short
@@ -197,6 +193,9 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clum
         q = np.load(raw)
         X, inside = q["X"].astype(float), q["inside"]
         over, steps = ~inside, 0
+        if "head_ids" in q:                                        # the head has been turned since: what lies on it goes along
+            w = smooth((X[..., 2] - q["head"][2] + 0.10) / 0.12)
+            X = X + (turned(q["head_skin"].astype(float), skin[q["head_ids"]])(X) - X) * w[..., None]
     for it in range(steps if len(moving) else 0):
         calm = 0.90 if it < 0.7 * steps else 0.75
         old_x = X.copy()
@@ -228,15 +227,23 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clum
                 break
     os.makedirs(os.path.dirname(raw), exist_ok=True)
     if long and not again:
-        np.savez(raw, X=X.astype(np.float32), inside=inside)
+        ids = np.flatnonzero(skin[:, 2] > head[2] + 0.05)[::7]
+        np.savez(raw, X=X.astype(np.float32), inside=inside, head_ids=ids, head_skin=skin[ids], head=head)
     if long:
-        curl = curled(X, S) & ~inside
-        X, R, C, S, hang = locks_and_hem(X, R, C, S, hang, lock, lead, k, head, inside, after, rng, clump, wave, log)
-        keep = ~(curl | (alone(X, rng) & ~inside))
-        log(f"  hair: {int(curl.sum())} curled and {int((~keep).sum() - curl.sum())} lone hairs left out")
+        keep = ~(curled(X, S) & ~inside)
+        log(f"  hair: {int((~keep).sum())} hairs that came to lie curled left out")
         X, R, C, S, hang, inside, need = (v[keep] for v in (X, R, C, S, hang, inside, need))
+        X, S, keep, big, mid, end, loose = groom(X, S, hang, need, k, head, inside, after, bare, rng, log)
+        X, R, C, q = cut(X, R, C, S, end)
+        hang = np.stack([np.interp(b_, a_, h) for a_, b_, h in zip(S, q, hang)])
+        S = q
+        R = R * (0.30 + 0.70 * np.where(S[:, -1:] > 0.12, smooth((S[:, -1:] - S) / 0.055), 1.0))
+        keep &= ~(alone(X) & ~inside & ~loose)
+        X, R, C, S, hang, inside, need, big, mid = (v[keep] for v in (X, R, C, S, hang, inside, need, big, mid))
+        seen = ~inside & (X[:, -1, 1] > head[1])
+        log(f"  hair: {int((~keep).sum())} lone hairs left out; {int(seen.sum())} down the back, hem {np.percentile(X[seen, -1, 2], [2, 25, 50, 75]).round(3).tolist()}")
         if "tone" in k:                                            # brown-black: every lock a little lighter or darker, tips a little lighter
-            v = np.exp(0.26 * rng.standard_normal(lock.max() + 1))[lock[keep]] * np.exp(0.16 * rng.standard_normal(len(X)))
+            v = np.exp(0.24 * rng.standard_normal(big.max() + 1))[big] * np.exp(0.16 * rng.standard_normal(mid.max() + 1))[mid] * np.exp(0.14 * rng.standard_normal(len(X)))
             C = np.array(k["tone"])[None, None] * v[:, None, None] * (1 + 0.35 * smooth((S / S[:, -1:] - 0.45) / 0.55))[..., None]
     for _ in range(3):
         o = ~inside
@@ -260,57 +267,6 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), clum
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")
 
 
-def locks_and_hem(X, R, C, S, hang, lock, lead, k, head, inside, after, rng, clump, wave, log=print):
-    """Neighbours draw together toward their ends; the locks wander, so that they cross and lie over each other; the ends
-    are cut in a shallow curve, lowest in the middle of the back, each lock and each hair at its own length."""
-    n, m = len(X), lock.max() + 1
-    part = S / S[:, -1:]
-    sub = rng.choice(n, n // 14, replace=False)                    # strands within a lock
-    of = sub[cKDTree(X[sub, int(0.7 * X.shape[1])]).query(X[:, int(0.7 * X.shape[1])])[1]]
-    loose = rng.random(n) < 0.05
-    w = smooth((part - 0.30) / 0.70) * clump * hang * (0.50 + 0.50 * rng.random(m))[lock][:, None]
-    w2 = smooth((part - 0.25) / 0.45) * 0.55 * hang
-    w, w2 = w * ~loose[:, None], w2 * ~loose[:, None]
-    X = X * (1 - w2[..., None]) + X[of] * w2[..., None]
-    X = X * (1 - w[..., None]) + X[lead][lock] * w[..., None]
-    free = hang * smooth((S - 0.16) / 0.16)
-    a, lam, ph = rng.uniform(0.003, 0.011, m), rng.uniform(0.24, 0.44, m), rng.uniform(0, 2 * np.pi, m)
-    wander = a[lock][:, None] * np.sin(2 * np.pi * S / lam[lock][:, None] + ph[lock][:, None])
-    T = np.gradient(X, axis=1)
-    T /= np.maximum(np.linalg.norm(T, axis=-1, keepdims=True), 1e-9)
-    _, g = after.at(X)
-    side = np.cross(T, g)
-    side /= np.maximum(np.linalg.norm(side, axis=-1, keepdims=True), 1e-9)
-    X = X + side * (wander * free)[..., None] + g * (rng.uniform(0.0, 0.0055, m)[lock][:, None] * free)[..., None]
-    # the hem
-    top = k.get("hem", -1.0)                                       # without one, the editor's own cut
-    x0 = float(np.median(X[~inside, -1, 0])) if (~inside).any() else 0.0
-    e = np.where(rng.random(n) < 0.28, rng.exponential(0.060, n), rng.exponential(0.014, n)) + (rng.beta(1.2, 2.6, m) * 0.050)[lock]
-    want = top + 0.045 * np.clip((X[:, -1, 0] - x0) / 0.12, -1.6, 1.6) ** 2 + np.minimum(e, 0.17)
-    below = X[..., 2] < want[:, None]
-    back = X[:, -1, 1] > head[1]                                   # what lies in front of the shoulders has a hem of its own, a little higher
-    i = np.where(below.any(1), below.argmax(1), X.shape[1] - 1)
-    end = np.take_along_axis(S, i[:, None], 1)[:, 0]
-    end = np.where(below.any(1), end, S[:, -1] - np.minimum(e, 0.10))
-    end = np.where(inside, S[:, -1], np.maximum(end, 0.25 * S[:, -1]))
-    X, R, C, q = cut(X, R, C, S, end)
-    hang = np.stack([np.interp(b, a_, h) for a_, b, h in zip(S, q, hang)])
-    S = q
-    log(f"  hair: {int((~inside & back).sum())} hairs down the back, hem {np.percentile(X[~inside & back, -1, 2], [2, 25, 50, 75]).round(3).tolist()}")
-    tip = smooth((S[:, -1:] - S) / 0.055)
-    R = R * (0.30 + 0.70 * np.where(S[:, -1:] > 0.12, tip, 1.0))
-    if wave:                                                       # one soft wave in the ends
-        T = np.gradient(X, axis=1)
-        T /= np.maximum(np.linalg.norm(T, axis=-1, keepdims=True), 1e-9)
-        _, g = after.at(X)
-        side = np.cross(T, g)
-        side /= np.maximum(np.linalg.norm(side, axis=-1, keepdims=True), 1e-9)
-        up = S[:, -1:] - S                                         # from the tip up
-        amp = wave * np.exp(-(up / 0.15) ** 2) * hang * (0.5 + 0.9 * rng.random(m))[lock][:, None]
-        X = X + side * (amp * np.sin(2 * np.pi * up / 0.20 + (ph * 0.35)[lock][:, None] + X[:, :1, 0] * 8.0))[..., None]
-    return X, R, C, S, hang
-
-
 def curled(X, S, step=3):
     """Hairs that came to rest with a length turned back up: straight hair does not. Small kinks are smoothed away later."""
     v = X[:, step:] - X[:, :-step]
@@ -319,13 +275,13 @@ def curled(X, S, step=3):
     return up.sum(1) >= 2
 
 
-def alone(X, rng, apart=0.011):
-    """Hairs far from all others: a few of them are hair in the light, more are a mistake."""
+def alone(X, apart=0.010):
+    """Hairs far from all others. The few that are meant to fly loose are chosen in groom.py."""
     far = np.zeros(len(X))
-    for t in (0.6, 0.8, 1.0):
+    for t in (0.5, 0.7, 0.85, 1.0):
         q = X[:, min(int(t * X.shape[1]), X.shape[1] - 1)]
-        far += cKDTree(q).query(q, k=7)[0][:, -1] > apart
-    return (far >= 2) & (rng.random(len(X)) < 0.72)
+        far += cKDTree(q).query(q, k=9)[0][:, -1] > apart
+    return far >= 2
 
 
 if __name__ == "__main__":

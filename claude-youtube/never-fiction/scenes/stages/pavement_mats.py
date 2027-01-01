@@ -8,7 +8,7 @@ import math
 from hospital_bay_kit import M, Mat
 from hospital_bay_mats import enamel, k, metal, plastic
 
-LAMP = (0.80, 1.00, 0.84)                                                           # the town's LED lanterns: white with green in it
+LAMP = (0.86, 0.95, 1.00)                                                           # the town's LED lanterns: cold white, the same as in the street of the first pictures (drive_night)
 BLUE = (0.045, 0.205, 1.000)
 SKY = (0.050, 0.150, 0.215)
 
@@ -52,7 +52,7 @@ def asphalt():
     wet = m.mr(lvl, 0.40, 0.58, 0.45, 1.0, soft=True)
     col = m.mix(m.mul(wet, 0.45), col, k((0.030, 0.034, 0.038), 0.34))
     m.set(base=m.mix(m.mul(pool, 0.55), col, (0.0095, 0.0112, 0.0125)), rough=m.add(0.62, m.mul(wet, -0.18)), spec=0.4,
-          coat=m.clip(m.add(m.mul(wet, 0.78), m.mul(pool, 0.5))), coat_rough=m.clip(m.add(0.16, m.mul(wet, -0.085), m.mul(pool, -0.065), m.mul(m.sub(fine, 0.5), 0.05)), 0.012, 0.4))
+          coat=m.clip(m.add(m.mul(wet, 0.78), m.mul(pool, 0.5))), coat_rough=m.clip(m.add(0.47, m.mul(wet, -0.06), m.mul(pool, -0.36), m.mul(m.sub(fine, 0.5), 0.10)), 0.015, 0.6))
     relief = m.add(m.mul(stone, 1.0, m.lerp(trench, 1.0, 0.35)), m.mul(r, 0.5), m.mul(fine, 0.35), m.mul(crack, -2.0), m.mul(tar, 0.25))
     n0 = m.bump(m.mul(m.noise(p, 2.1, 3.0, 0.5), 1.0), 0.8, 0.010, last=False)
     m.bump(relief, 0.85, 0.0032, normal=n0)
@@ -85,7 +85,7 @@ def stone_wet(name, rgb, speck=0.5, scale=1.0, rough=0.5, dirt=0.5, warm=(1.0, 1
     film = m.mul(m.mr(low, 0.34, 0.60, 0.35, 1.0, soft=True), m.mr(nz, 0.2, 0.9, 0.55, 1.0))
     pool = m.mul(m.mr(low, 0.585, 0.615, 0.0, 1.0, soft=True), m.mr(nz, 0.97, 0.995, 0.0, 1.0))
     col = m.mix(m.mul(film, 0.48), col, k(rgb, 0.36))
-    m.set(base=col, rough=m.add(rough, m.mul(m.sub(a, 0.5), 0.2)), coat=m.clip(m.add(m.mul(film, 0.85), pool)), coat_rough=m.clip(m.add(0.17, m.mul(film, -0.07), m.mul(pool, -0.09)), 0.015, 0.4))
+    m.set(base=col, rough=m.add(rough, m.mul(m.sub(a, 0.5), 0.2)), coat=m.clip(m.add(m.mul(film, 0.85), pool)), coat_rough=m.clip(m.add(0.46, m.mul(film, -0.08), m.mul(pool, -0.33)), 0.015, 0.6))
     f = m.noise(p, 320.0 * scale, 4.0, 0.68)
     pit = m.mr(m.vor(p, 70.0 * scale), 0.0, 0.20, 1.0, 0.0)
     pit = m.mul(pit, m.mr(m.noise(p, 20.0), 0.50, 0.62, 0.0, 1.0))
@@ -238,6 +238,22 @@ def drape(name, rgb, share=0.25):
     f = m.noise(o, 1.0, 3.0, 0.6, map=(420.0, 420.0, 60.0))
     m.set(base=m.mix(m.mr(f, 0.4, 0.62, 0.0, 0.5), rgb, k(rgb, 0.55)))
     m.bump(f, 0.3, 0.0008)
+    return m.m
+
+
+def lit_cloth(name, rgb, strength):
+    """A curtain with a light on behind it: brighter low down, where the lamp stands, darker in its folds and towards its edges. It lights its sill, no more."""
+    m = Mat(name)
+    o = m.obj()
+    x, _, z = m.xyz(m.gen())
+    f = m.noise(o, 1.0, 3.0, 0.6, map=(46.0, 46.0, 0.6))
+    f2 = m.noise(o, 1.0, 3.0, 0.6, map=(420.0, 420.0, 60.0))
+    s = m.mul(m.mr(z, 0.0, 1.0, 1.15, 0.45), m.mr(m.abs(m.sub(x, 0.42)), 0.0, 0.6, 1.0, 0.35, soft=True), m.mr(f, 0.3, 0.7, 0.45, 1.2), m.mr(f2, 0.3, 0.7, 0.85, 1.1))
+    e = m.n("ShaderNodeEmission")
+    e.inputs["Color"].default_value = (*rgb, 1)
+    m.put(e.inputs["Strength"], m.mul(s, strength))
+    m.surface(e.outputs[0])
+    m.m.cycles.emission_sampling = "NONE"
     return m.m
 
 

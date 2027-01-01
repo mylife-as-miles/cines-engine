@@ -43,5 +43,12 @@
    2.4
   ],
   "all": 3.25
+ },
+ "face_down": {
+  "turn": 3.95
+ },
+ "owner_picks_up": {
+  "wake": 0.55,
+  "take": 2.35
  }
 }

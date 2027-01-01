@@ -1,0 +1,325 @@
+"""romania_table_move: pictures of the home places made of planes, and the camera that travels through them.
+
+A camera with `planes` is rendered once for each plane: what lies outside the window, the room, the chair, the table, what stands on it, what stands
+nearest (romania_table_layers.render_planes). Every plane is complete, also where a nearer one stands before it, has its own soft edge from the
+lens, its own depth and every lamp by itself, and is lit by everything in the room: only the camera does not see the others. Laid over each other
+they are the picture; moved each by its own depth they are the room, seen from a camera that goes by. Nothing tears and nothing is invented.
+Flames, steam and snow are drawn between the planes, where they stand.
+
+    <gfx python> -I romania_table_move.py <x.planes.npz> <out.png|out.mp4> [size=1920x1080] [state=night] [lamp=1.3 window=2,2,2.4 homes=1>0@2.0+0.15 ...]
+         [push=0.06] [arc=3] [rise=0] [truck=0 lift=0 metres] [hold=0.5,0.5] [from=0 to=1] [seconds=4] [fps=24] [t=1] [u=0.5] [but=things,near] [depth=x.layers.npz]
+
+push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right). A still is
+the picture as it was rendered (the middle of the way), or the one at `u`. `but` leaves planes out (what stands behind them is really there).
+`lamp=1>0.4` travels over the shot, `homes=1>0@2.0+0.15` 2 s after its start within 0.15 s. A shot cut in two runs from..to of one way.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import romania_table_alive as live  # noqa: E402
+import romania_table_layers as lay  # noqa: E402
+
+cv2 = live.cv2
+K = 60.0                                                           # light is laid on the frame as the eye sees it (its logarithm): no rings round small lights
+
+
+def curve(n, soft_start=True, soft_end=True, slow=0.5):
+    """u for each of n frames, the film's own way to start and stop (edit/moves.py): already going when the shot begins, still going when it ends."""
+    x = (np.arange(4 * n) + 0.5) / (4 * n)
+    rise = lambda q: np.clip(q / 0.38, 0, 1) ** 2 * (3 - 2 * np.clip(q / 0.38, 0, 1))
+    v = (rise(x) if soft_start else 1.0) * (rise(1 - x) if soft_end else 1.0) * np.ones_like(x)
+    s = np.concatenate([[0], np.cumsum(slow + (1 - slow) * v)])
+    return np.interp(np.linspace(0, 1, max(n, 2)), np.linspace(0, 1, len(s)), s / s[-1])[:n]
+
+
+_KERNEL = None
+
+
+def kernels():
+    global _KERNEL
+    if _KERNEL is None:
+        import numba as nb
+
+        @nb.njit(parallel=True, fastmath=True, cache=False)
+        def coded(S, V, f, a, K):
+            """(h, w, 4): the plane's light with its lamps as they burn now, coded, and its alpha."""
+            h, w, _ = S.shape
+            out = np.empty((h, w, 4), np.float32)
+            for j in nb.prange(h):
+                for i in range(w):
+                    for c in range(3):
+                        v = S[j, i, c]
+                        for q in range(V.shape[0]):
+                            v += V[q, j, i, c] * f[q, c]
+                        out[j, i, c] = math.log1p(max(v, 0.0) * K)
+                    out[j, i, 3] = a[j, i]
+            return out
+
+        @nb.njit(parallel=True, fastmath=True, cache=False)
+        def over(out, q, K):
+            h, w, _ = out.shape
+            for j in nb.prange(h):
+                for i in range(w):
+                    a = min(max(q[j, i, 3], 0.0), 1.0)
+                    for c in range(3):
+                        out[j, i, c] = out[j, i, c] * (1 - a) + math.expm1(min(max(q[j, i, c], 0.0), 12.0)) / K
+        _KERNEL = (coded, over)
+    return _KERNEL
+
+
+def spread_depth(z, near, far_px, scale):
+    """1/depth of a plane made ready to travel: known everywhere, each thing a little larger than it is (its soft edge goes with it), and beside it
+    on the far side a slope instead of a step. near(w): pixels by which the lens spreads a thing at 1/depth w; far_px: how far two things in this
+    plane may shift against each other (pixels of this map)."""
+    w = np.where((z > 0) & (z < 1e5), 1.0 / np.maximum(z, 1e-3), 0).astype(np.float32)
+    gone = (w <= 0).astype(np.uint8)
+    if gone.any() and not gone.all():
+        _, lab = cv2.distanceTransformWithLabels(gone, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+        v = np.zeros(lab.max() + 1, np.float32)
+        ok = gone == 0
+        v[lab[ok]] = w[ok]
+        w = v[lab]
+    el = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    w = cv2.morphologyEx(w, cv2.MORPH_CLOSE, el(max(1, int(round(2 * scale)))))       # pin holes: weave, needles
+    r = int(np.clip(round(near(w) + 2 * scale), 1, 14))
+    w1 = cv2.dilate(w, el(r))
+    s = float(np.clip(far_px, 1.5 * scale, 18 * scale))
+    k = int(math.ceil(2 * s))
+    w2 = cv2.GaussianBlur(cv2.dilate(w1, el(k)), (0, 0), s)
+    return np.maximum(w1, np.minimum(w2, cv2.dilate(w1, el(k))))
+
+
+class Planes:
+    """The file: one dict for each plane (name, box, alpha, depth, light), from far to near."""
+
+    def __init__(s, path):
+        with np.load(path) as z:
+            s.meta = json.loads(str(z["meta"]))
+            s.planes = []
+            for j, p in enumerate(s.meta["planes"]):
+                q = dict(p, light={n: z[f"p{j}_{n}"] for n in p["groups"]}, depth=z[f"p{j}_m_depth"].astype(np.float32), alpha=z[f"p{j}_m_alpha"].astype(np.float32) if f"p{j}_m_alpha" in z.files else None)
+                s.planes.append(q)
+
+
+class Way:
+    def __init__(s, P, size, move=None, gains=None, vary=(), but=()):
+        """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out."""
+        s.meta, s.size, s.move = P.meta, tuple(size), dict(move or {})
+        c = s.meta["cam"]
+        s.gains = {**s.meta.get("gains", {}), **(gains or {})}
+        flick = set(live.breath(s.meta, 0.0))
+        g = lambda n: np.broadcast_to(np.asarray(s.gains.get(n, 1.0), np.float32), (3,))
+        s.over = float(s.meta.get("over", 1.0))
+        s.fs, (s.ws, s.hs) = c["f"], c["res"]                      # the lens in pixels of the render
+        s.fo = s.fs * s.over * s.size[0] / s.ws                    # and of the frame: the picture as it was planned, its margin kept for the way
+        s.zp = float(s.move.get("depth", c["focus"]))
+        s.names = []
+        s.P = []
+        r = 1 + s.move.get("push", 0.0)
+        s.dolly = 2 * (r - 1) / (r + 1)
+        h = s.move.get("hold", (0.5, 0.5))
+        s.pivot = np.array([(h[0] - 0.5) * s.size[0] / s.fo, (h[1] - 0.5) * s.size[1] / s.fo, 1.0]) * s.zp
+        far = max(np.linalg.norm(s.pose(u)[1]) for u in (0.0, 1.0)) * s.fs * 2      # pixels of the render that a thing at 1 m goes by, at most
+        co = lambda w: float(live.coc(c, 1.0 / max(float(np.percentile(w, 90)), 1e-3))) / 2
+        for p in P.planes:
+            if p["name"] in but:
+                continue
+            x0, y0, x1, y1 = p["box"]
+            G = {n: np.maximum(np.nan_to_num(a.astype(np.float32)), 0) * g(n) for n, a in p["light"].items()}
+            vary_ = [n for n in G if (n in flick or n in vary) and G[n].max() > 1e-5]
+            S = sum((a for n, a in G.items() if n not in vary_), np.zeros((y1 - y0, x1 - x0, 3), np.float32))
+            V = np.stack([G[n] for n in vary_]) if vary_ else np.zeros((0, 1, 1, 3), np.float32)
+            d = p["depth"]
+            k = d.shape[1] / (x1 - x0)                             # the depth may be finer than the light
+            if k > 1:
+                d = cv2.resize(d, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+            a = p["alpha"]
+            w = 1.0 / np.maximum(d[(d > 0) & (d < 1e5)], 1e-3) if ((d > 0) & (d < 1e5)).any() else np.array([0.1])
+            apart = far * float(np.percentile(w, 98) - np.percentile(w, 2)) / 2
+            W = spread_depth(d, co, 0.8 * apart, s.ws / 1920)
+            s.P.append(dict(name=p["name"], box=(x0, y0, x1, y1), S=S, V=V, vary=vary_, a=np.ones(S.shape[:2], np.float32) if a is None else np.clip(a, 0, 1), W=W, z=d, whole=a is None,
+                            items=[it for it in s.meta.get("alive", []) if it.get("plane") == p["name"]], code=None))
+        s.ones = np.ones((s.size[1], s.size[0]), np.float32)
+        s.ones3 = np.repeat(s.ones[..., None], 3, 2)
+
+    # ------------------------------------------------------------ the camera
+    def pose(s, u):
+        """R (first camera to second) and where the second stands, in the first one's own axes: right, down, forward."""
+        m, k = s.move, u - 0.5
+        a, b = math.radians(m.get("arc", 0.0) * k), math.radians(m.get("rise", 0.0) * k)
+        ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
+        R = np.array([[1, 0, 0], [0, cb, sb], [0, -sb, cb]]) @ np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])
+        d = 1 - s.dolly * k
+        T = s.pivot - R.T @ (s.pivot * d)
+        return R, T + np.array([m.get("truck", 0.0) * k, -m.get("lift", 0.0) * k, 0.0])
+
+    def cam(s, u):
+        """The same in the words of romania_table_alive."""
+        c = s.meta["cam"]
+        R, T = s.pose(u)
+        ax = np.stack([np.array(c["right"], float), -np.array(c["up"], float), np.array(c["fwd"], float)])
+        n = R @ ax
+        return dict(c, loc=(np.array(c["loc"], float) + T @ ax).tolist(), right=n[0].tolist(), up=(-n[1]).tolist(), fwd=n[2].tolist(), f=s.fo, res=list(s.size), focus=c["focus"] - s.dolly * (u - 0.5) * s.zp)
+
+    def maps(s, p, R, T, still):
+        """Which place of the plane each pixel of the frame shows: two maps, and the part of the frame they are for."""
+        w, h = s.size
+        x0, y0, x1, y1 = p["box"]
+        W = p["W"]
+        e = 2 + 0 if still else 2 + int(math.ceil(np.linalg.norm(T) * s.fo * float(W.max()) * 1.3 + 0.02 * w * abs(1 - 1 / max(1e-3, 1 - abs(s.dolly) / 2))))
+        k = s.fo / s.fs
+        ox = lambda v: (v - s.ws / 2) * k + w / 2
+        oy = lambda v: (v - s.hs / 2) * k + h / 2
+        X0, X1 = max(0, int(ox(x0)) - e), min(w, int(math.ceil(ox(x1))) + e)
+        Y0, Y1 = max(0, int(oy(y0)) - e), min(h, int(math.ceil(oy(y1))) + e)
+        if p["whole"]:
+            X0, Y0, X1, Y1 = 0, 0, w, h
+        if X1 - X0 < 2 or Y1 - Y0 < 2:
+            return None
+        n = 2                                                      # the way things shift is smooth: worked out for every second pixel
+        gx = np.arange(X0, X1 + n, n, dtype=np.float32) + n / 2
+        gy = np.arange(Y0, Y1 + n, n, dtype=np.float32) + n / 2
+        rx, ry = np.meshgrid((gx - w / 2) / s.fo, (gy - h / 2) / s.fo)
+        M = R.T.astype(np.float32)
+        dx, dy, dz = (M[i, 0] * rx + M[i, 1] * ry + M[i, 2] for i in range(3))
+        sx, sy = dx / dz, dy / dz
+        if not still:
+            for _ in range(6):
+                W_ = cv2.remap(W, (sx * s.fs + s.ws / 2 - x0 - 0.5).astype(np.float32), (sy * s.fs + s.hs / 2 - y0 - 0.5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                q = (1 - T[2] * W_) / dz                           # everything over the depth: z'/z = (1 - Tz/z)/dz
+                sx, sy = dx * q + T[0] * W_, dy * q + T[1] * W_
+        sx, sy = sx * s.fs + s.ws / 2 - x0 - 0.5, sy * s.fs + s.hs / 2 - y0 - 0.5
+        fx = (np.arange(X0, X1, dtype=np.float32) + 0.5 - (X0 + n / 2)) / n
+        fy = (np.arange(Y0, Y1, dtype=np.float32) + 0.5 - (Y0 + n / 2)) / n
+        mx, my = np.meshgrid(fx, fy)
+        up = lambda a: cv2.remap(a.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if still:
+            return up(sx), up(sy), (X0, Y0, X1, Y1)
+        return up(sx), up(sy), (X0, Y0, X1, Y1)
+
+    # ------------------------------------------------------------ a frame
+    def frame(s, u=0.5, t=1.0, gains=None):
+        """Scene light (h, w, 3) at u along the way and t seconds."""
+        coded, over = kernels()
+        now = {**s.gains, **(gains or {})}
+        flick = live.breath(s.meta, t)
+        R, T = s.pose(u)
+        still = abs(u - 0.5) < 1e-9 or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
+        out = np.zeros((s.size[1], s.size[0], 3), np.float32)
+        cam = s.cam(0.5 if still else u)
+        g = dict(now)
+        for it in s.meta.get("alive", []):                         # a flame is as bright as the light it gives
+            if it["name"] not in g and it.get("light") in g:
+                g[it["name"]] = float(np.mean(g[it["light"]]))
+        L = {}
+        for it in s.meta.get("alive", []):
+            L["m_" + it["name"]], L["s_" + it["name"]] = s.ones3, s.ones
+        for p in s.P:
+            m = s.maps(p, R, T, still)
+            if m is not None:
+                f = np.ones((len(p["vary"]), 3), np.float32)
+                for i, n in enumerate(p["vary"]):
+                    was = np.broadcast_to(np.asarray(s.gains.get(n, 1.0), np.float32), (3,))
+                    f[i] = np.broadcast_to(np.asarray(now.get(n, 1.0), np.float32), (3,)) / np.maximum(was, 1e-9) * np.float32(flick.get(n, 1.0))
+                if p["code"] is None or not np.array_equal(p["code"][0], f):
+                    p["code"] = (f, coded(p["S"], p["V"], f, p["a"], np.float32(K)))
+                mx, my, (X0, Y0, X1, Y1) = m
+                q = cv2.remap(p["code"][1], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                over(out[Y0:Y1, X0:X1], q, np.float32(K))
+            for it in p["items"]:
+                b = g.get(it["name"], 1.0)
+                if b:
+                    live.DRAW[it["kind"]](cam, it, L, t, out, float(b))
+        return out
+
+    def depth(s):
+        """Metres along the camera's axis for the still, as it is framed: what stands foremost at each pixel; 0 where there is nothing."""
+        w, h = s.size
+        out = np.zeros((h, w), np.float32)
+        I = np.eye(3)
+        for p in s.P:
+            m = s.maps(p, I, np.zeros(3), True)
+            if m is None:
+                continue
+            mx, my, (X0, Y0, X1, Y1) = m
+            z = cv2.remap(p["z"], mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+            a = cv2.remap(p["a"], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            ok = (z > 0) & (z < 1e5) & (a > 0.5)
+            out[Y0:Y1, X0:X1][ok] = z[ok]
+        return out
+
+
+# ---------------------------------------------------------------- a shot
+ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-aq-mode", "3", "-psy-rd", "1.0:0.3", "-maxrate", "24M", "-bufsize", "48M", "-pix_fmt", "yuv420p", "-g", "500",
+          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart"]      # as edit/film.py has it
+
+
+def film(W, path, seconds, fps=24, t0=1.0, first=0.0, last=1.0, gains=None, exposure=0.0, grade=None, ends=(True, True)):
+    """gains(seconds since the start, share of the shot) -> {group: gain}."""
+    n = int(round(seconds * fps))
+    u = first + (last - first) * curve(n, *ends)
+    w, h = W.size
+    g = (grade or lay.GRADE).replace("noise=alls", "noise=all_seed=7:alls").replace("allf=u", "allf=t+u")
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", g + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                          "-threads", os.environ.get("OMP_NUM_THREADS", "2"), *ENCODE, path], stdin=subprocess.PIPE)
+    for i in range(n):
+        lin = W.frame(float(u[i]), t0 + i / fps, gains(i / fps, i / max(1, n - 1)) if gains else None)
+        p.stdin.write(lay.sharp(lay.picture(lin, exposure, seed=i)).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("ffmpeg failed")
+    print(f"FILM {path} {n} frames {w}x{h}", flush=True)
+
+
+def main(argv):
+    src, dst = argv[:2]
+    P = Planes(src)
+    arg = dict(a.split("=", 1) for a in argv[2:] if "=" in a)
+    take = lambda n, d: type(d)(arg.pop(n, d))
+    size = tuple(int(q) for q in arg.pop("size", "1920x1080").split("x"))
+    num = lambda q: [float(v) for v in q.split(",")] if "," in q else float(q)
+    state = arg.pop("state", "")
+    gains = {**P.meta.get("gains", {}), **P.meta.get("states", {}).get(state, {})}
+    move = {n: float(arg.pop(n)) for n in ("push", "arc", "rise", "truck", "lift", "depth_of") if n in arg}
+    if "depth_of" in move:
+        move["depth"] = move.pop("depth_of")
+    if "hold" in arg:
+        move["hold"] = num(arg.pop("hold"))
+    secs, fps, t, u, a0, a1, ex = take("seconds", 4.0), take("fps", 24), take("t", 1.0), take("u", 0.5), take("from", 0.0), take("to", 1.0), take("exposure", float(P.meta.get("exposure", 0.0)))
+    but, deep = tuple(q for q in arg.pop("but", "").split(",") if q), arg.pop("depth", None)
+    ends = tuple(q == "soft" for q in arg.pop("ends", "soft,soft").split(","))
+    timed, base = {}, {}
+    for n, v in arg.items():
+        if ">" in v:
+            v, _, when = v.partition("@")
+            p, q = (np.asarray(num(w), float) for w in v.split(">"))
+            base[n] = np.maximum(p, q).tolist()                    # the picture is kept at its brightest, the shot takes away
+            if when:
+                s0, _, d = when.partition("+")
+                timed[n] = lambda s, x, p=p, q=q, s0=float(s0), d=float(d or 0.1): p + (q - p) * live.smooth((s - s0) / max(1e-3, d))
+            else:
+                timed[n] = lambda s, x, p=p, q=q: p + (q - p) * x
+        else:
+            base[n] = num(v)
+    W = Way(P, size, move, {**gains, **base}, tuple(timed), but)
+    at = (lambda s, x: {n: f(s, x) for n, f in timed.items()}) if timed else None
+    if dst.endswith(".mp4"):
+        film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends)
+        return
+    px = lay.sharp(lay.picture(W.frame(u, t, at(t, u) if at else None), ex))
+    lay.write(px, dst)
+    lay.luma(lay.graded(dst))
+    if deep:                                                       # for the editor: how far everything in this still is, and the lens as planned
+        c = dict(P.meta["cam"])
+        c.update(mm=c["mm"] * W.over, fstop=(c["fstop"] or 0) * W.over, f=W.fo, res=list(size))
+        np.savez_compressed(deep, m_depth=W.depth()[..., None].astype(np.float16), meta=np.array(json.dumps(dict(cam=c, gains={}, alive=[], of=os.path.basename(src)))))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

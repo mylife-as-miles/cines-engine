@@ -97,7 +97,7 @@ class Threads:
             w = s.pull(t, t0); end = t0 + s.step_ * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); o.append(dict(mesh=name, M=np.eye(4), mat=mat))
         return o
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((10.5 - 2.5 * u, 2, 0), .392 * (1 + .06 * ease(-.8, s.seconds + .8, t)), 66, -4 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((9 - 2.5 * u, 2, 0), .404 * (1 + .10 * ease(-.8, s.seconds + .8, t)), 66, -4.5 + 3.2 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
     def light(s, t): return dict(lamp=lamp((.050, .112, .400), (.012, .003, 0), 60, 20.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
@@ -114,7 +114,7 @@ class GoldRow(Threads):
         k = sum(ease(q - s.slide, q, t) for q in s.cue["on"][1:]); P = np.array([q[1] for q in THEIRS], float); i = min(int(k), 2); return P[i] + (P[i + 1] - P[i]) * (k - i) + (0, -6), ease(s.cue["all"] - .2, s.cue["all"] + 1.0, t)
 
     def camera(s, t):
-        u = t / s.seconds; p, o = s.spot(t); eye, at = orbit((-37 + 8 * u, -47, 3), .246, 29, -39 + 3 * u); f = lambda q: reach(eye, at, (*q, 7)); return dict(eye=eye, at=at, mm=50, fstop=7.1 + 6 * o, focus=f(p) * (1 - o) + f((-30, -46)) * o)
+        u = t / s.seconds; p, o = s.spot(t); eye, at = orbit((-39 + 11 * u, -47, 3), .248, 29, -40 + 3.2 * u); f = lambda q: reach(eye, at, (*q, 7)); return dict(eye=eye, at=at, mm=50, fstop=7.1 + 6 * o, focus=f(p) * (1 - o) + f((-30, -46)) * o)
 
     def light(s, t):
         p, o = s.spot(t); p = p * (1 - o) + np.array((-26, -50)) * o; a = ease(s.cue["on"][0] - .30, s.cue["on"][0] + .05, t)
@@ -178,7 +178,7 @@ class OwnerPhone:
         for it in s.still:
             if "phone_screen" in it["mesh"]: it["live"] = s.m.live
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-8 + 6 * u, 3, 0), .375 - .008 * u, 55, -5 + 3 * u); return dict(eye=eye, at=at, mm=80, fstop=9, focus=reach(eye, at, (22, 4, 8)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-9 + 6 * u, 3, 0), .378 - .009 * u, 55, -5.5 + 3.6 * u); return dict(eye=eye, at=at, mm=80, fstop=9, focus=reach(eye, at, (22, 4, 8)))
     def light(s, t): return dict(lamp=lamp((-.215, .120, .340), (-.075, .020, 0), 46, 11.0, t), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010))
 
 
@@ -209,7 +209,7 @@ class Sheet:
     def __init__(s, e):
         papers(e, 31, 32, 33); x, y = s.line_at; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.still = [paper(c, s.rot, 31, up=.35, **words(s.name_, s.line_at, (210, 297))), paper((c[0] + 15, c[1] + 11), s.rot + 7.5, 32)] + [oak(e)]
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-2 + 4 * u, 3, 0), s.dist - .006 * u, 50, s.yaw - 2.5 * u); return dict(eye=eye, at=at, mm=85, fstop=7.1, focus=reach(eye, at, (0, 0, .6)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-2 + 4 * u, 3, 0), s.dist + .002 - .008 * u, 50, s.yaw + .3 - 3 * u); return dict(eye=eye, at=at, mm=85, fstop=7.1, focus=reach(eye, at, (0, 0, .6)))
     def light(s, t): u = ease(*s.sweep, t); x = s.start + (s.end - s.start) * u; return dict(lamp=lamp((.075, .165, .300), (x * MM, .002 - .002 * u, 0), 25, 5.4, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
 
 
@@ -226,7 +226,7 @@ class Calendar:
         papers(e, 41, size=K.CAL["size"], curl=(.8, 1.1)); x, y = K.day(20); s.rot = -5.0; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.at = lambda n: (c[0] + K.day(n)[0] * math.cos(r) - K.day(n)[1] * math.sin(r), c[1] + K.day(n)[0] * math.sin(r) + K.day(n)[1] * math.cos(r))
         s.still = [paper(c, s.rot, 41, K.CAL["size"], "calendar", .7), paper((c[0] + .5, c[1] - .8), s.rot - .15, 41, K.CAL["size"], up=.35), paper((c[0] - .4, c[1] - 1.5), s.rot + .15, 41, K.CAL["size"]), oak(e)]
 
-    def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((-10 + 6 * u, 6, 0), .335 - .018 * u, 54, 9 - 4 * u); return dict(eye=eye, at=at, mm=80, fstop=5.6, focus=reach(eye, at, (-2, 2, .8)))
+    def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((-11 + 8 * u, 6, 0), .338 - .020 * u, 54, 9 - 4 * u); return dict(eye=eye, at=at, mm=80, fstop=5.6, focus=reach(eye, at, (-2, 2, .8)))
     def light(s, t): u = ease(.7, 4.1, t); a, b = np.array(s.at(8)), np.array(s.at(20)); p = a + (b - a) * u; return dict(lamp=lamp((.095, .150, .320), (p[0] * MM, p[1] * MM, 0), 24, 8.0, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
 
 
@@ -245,7 +245,7 @@ class TwoPins:
         s.still = [tag("blank_b", (-26, 7), -2.6), tag("240am", (24, 4.5), 2.0)] + stick((-26, 7), BRASS, (4, 4)) + stick((24, 4.5), BRASS, (3, -5)) + baize(e)
         v, i = K.thread([(-26, 7), (24, 4.5)], [1.0, 1.0, 1.0], 9, .17, .52, ((-150, 1), (88, 34))); v[:, 2] += .0011; e.put("thread_pair", v, i); s.still.append(dict(mesh="thread_pair", M=np.eye(4), mat=SILK))
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-3 + 4 * u, 1, 3), .262, 47, -9 + 4 * u); return dict(eye=eye, at=at, mm=80, fstop=7.1, focus=reach(eye, at, (0, 0, 2)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-3.5 + 5 * u, 1, 3), .262, 47, -9 + 3.6 * u); return dict(eye=eye, at=at, mm=80, fstop=7.1, focus=reach(eye, at, (0, 0, 2)))
     def light(s, t): return dict(lamp=lamp((.120, .125, .300), (.004, .002, 0), 36, 11.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
@@ -278,7 +278,7 @@ class ThreePhones:
                 if "phone_screen" in it["mesh"]: it["live"] = c.live
             s.still += ph
 
-    def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-12 + 22 * u, -6, 0), .455, 31, -13 + 8 * u); return dict(eye=eye, at=at, mm=48, fstop=5.6, focus=reach(eye, at, (0, -18, 8)))
+    def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-15 + 28 * u, -6, 0), .457, 31, -13 + 6 * u); return dict(eye=eye, at=at, mm=48, fstop=5.6, focus=reach(eye, at, (0, -18, 8)))
     def light(s, t): return dict(lamp=lamp((-.100, .170, .420), (.0, .010, 0), 52, 13.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
 
 
@@ -292,7 +292,7 @@ class Twelve:
         for k in range(12): top = k == 11; s.still.append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.13 * k, map_=.5 if top else 1.5, **(words("pages", (-8, -88), (210, 297)) if top else {})))
         s.still += [dict(mesh="edge_12", M=put(10, 96, 9), mat=dict(kind=3, base=(.66, .64, .58), rough=.85), map=1.0), oak(e)]
 
-    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8, 1, 0), .430 - .015 * u, 33, -14 + 3 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))
+    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8.5 - 1.5 * u, 1, 0), .436 - .026 * u, 33, -14.5 + 3.4 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))
     def light(s, t): return dict(lamp=lamp((-.160, -.215, .345), (.004, .004, 0), 46, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
 
 
@@ -322,7 +322,7 @@ class Custody:
         for (n, q, _), l in zip(row, LEANS): s.still += stick(q, WHITE, l)
         v, i = K.thread([q for _, q, _ in row] + [(120, 66)], [1.0] * 5, 5, .17, .55, ((-230, 44), None)); e.put("thread_row", v, i); s.still.append(dict(mesh="thread_row", M=np.eye(4), mat=COTTON))
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-9 + 17 * u, 2, 0), .385, 57, -5); return dict(eye=eye, at=at, mm=55, fstop=8, focus=reach(eye, at, (30, 0, .5)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-9 + 17 * u, 2, 0), .385, 57, -5.5 + 1.5 * u); return dict(eye=eye, at=at, mm=55, fstop=8, focus=reach(eye, at, (30, 0, .5)))
     def light(s, t): return dict(lamp=lamp((-.110, .120, .370), (-.062, .004, 0), 46, 12.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
@@ -337,7 +337,7 @@ class Monitor:
         s.still = [dict(mesh="mon", M=s.root @ up, mat=dark), dict(mesh="mon_foot", M=s.root, mat=dark), dict(mesh="mon_neck", M=s.root @ T3(0, .006, .002), mat=dark), paper((-128, -18), 12, 61, (148, 105)), dict(mesh="back_wall", M=np.eye(4), mat=dict(kind=3, base=(.30, .29, .27), rough=.9), map=3.0), oak(e)]; M = s.root @ up; s.M = M
 
     def glow(s, t): a = max(t - s.on, 0); return ease(s.on, s.on + .12, t) * (1 + .5 * math.exp(-a * 9)) * (1 + .035 * math.sin(t * 2.3) + .025 * math.sin(t * 5.1 + 1) + .02 * math.sin(t * 9.7))
-    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((-6, 70, 42), .760 - .024 * u, 24, -6 + 2 * u); return dict(eye=eye, at=at, mm=50, fstop=5.6, focus=reach(eye, at, (-10, 50, 60)))
+    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((-6, 70, 42), .775 - .048 * u, 24, -3.6 - 3.4 * u); return dict(eye=eye, at=at, mm=50, fstop=5.6, focus=reach(eye, at, (-10, 50, 60)))
 
     def light(s, t):
         M = s.M; return dict(lamp=lamp((-.220, -.060, .400), (-.135, -.060, 0), 40, 6.0, t), room=(.012, .014, .018), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=dict(at=(M @ np.array([0, .0085, .072, 1]))[:3], normal=M[:3, 1], x=M[:3, 0] * .224, y=M[:3, 2] * .130, rgb=np.array((.62, .86, 1.0)) * 34.0 * s.glow(t)))
@@ -346,7 +346,7 @@ class Monitor:
 class MonitorVoice(Monitor):
     """4.03 The same screen, closer to the oak: his two words and the question are heard, their captions stand in the dark on the right."""
     seconds = 9.0; on = -5.0
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((40 + 10 * u, 52, 26), .560, 20, -14 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=4.0, focus=reach(eye, at, (-20, 30, 10)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((40 + 10 * u, 52, 26), .562 - .008 * u, 20, -11 - 3 * u); return dict(eye=eye, at=at, mm=50, fstop=4.0, focus=reach(eye, at, (-20, 30, 10)))
 
 
 # ---------------------------------------------------------------- a slip for every headline
@@ -384,7 +384,7 @@ class Slips:
         if m is None: return []
         s.engine.put("slips", *m); return [dict(mesh="slips", M=np.eye(4), mat=dict(kind=1, tex="blank", rough=.84, size=(26, 11), base=(.97, .97, .97)))]
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((0, 1, 0), .665 - .012 * u, 66, -2 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=6.3, focus=reach(eye, at, (0, 0, 1)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((0, 1, 0), .668 - .016 * u, 66, -2 + 3.2 * u); return dict(eye=eye, at=at, mm=50, fstop=6.3, focus=reach(eye, at, (0, 0, 1)))
 
     def light(s, t):
         g = ease(*s.sun, t); W = Window((-420, -300), (900, 0), (0, 700), 1, 1, -74, 4.8, src=.02); return dict(lamp=lamp((.0, .100, .600), (0, 0, 0), 60, .001, t), room=(.52, .58, .64), wall=(.10, .115, .13), ground=(.030, .017, .010), window=W, gold=np.array((1.0, .52, .135)) * 11.5 * g / W.k, panes=0,
@@ -404,13 +404,13 @@ class ThisFilm(Slips):
             if "phone_screen" in it["mesh"]: it["live"] = lambda t: dict(tex=s.film(t), glow=1.0 - ease(s.dark, s.dark + .16, t))
         return ph
 
-    def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((5, -2, 6), .335 - .014 * u, 50, -7 + 3 * u); return dict(eye=eye, at=at, mm=60, fstop=5.6, focus=reach(eye, at, (4, -4, 10)))
+    def camera(s, t, more=0.0): u = ease(-.6, LONG["this_film"] + .8, t) + more; eye, at = orbit((5, -2, 6), .342 - .027 * u, 50, -3.2 - 3.4 * u); return dict(eye=eye, at=at, mm=60, fstop=5.6, focus=reach(eye, at, (4, -4, 10)))
 
 
 class DarkGlass(ThisFilm):
     """4.16 The phone goes dark. In the black glass there is a gold window; the eye goes to it."""
     seconds = 3.9; dark = .40; n = 48; step = 6
-    def camera(s, t): C = ThisFilm.camera(s, 4.6 + t * .6); f = ease(1.3, 3.4, t); return dict(C, focus=1 / ((1 - f) / C["focus"] + f / 1.9))
+    def camera(s, t): C = ThisFilm.camera(s, LONG["this_film"], .75 * (t / s.seconds)); f = ease(1.3, 3.4, t); return dict(C, focus=1 / ((1 - f) / C["focus"] + f / 1.9))
     def light(s, t): return dict(Slips.light(s, t), pic=(.17, 2.11, .44, .35))
 
 

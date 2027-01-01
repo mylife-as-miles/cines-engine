@@ -137,7 +137,7 @@ def wrap_coat(w, spacing=0.0135, chest=1.16, waist=1.08, skirt=1.56, hem=0.196, 
     for sd, sg, off in (("l", 1, 0.004), ("r", -1, 0.014)):
         e = {}
         for name, v in back.items():
-            if name != "cb":
+            if name != "cb" or not vent:                       # vent=0: one plain seam down to the hem
                 e[name] = v
                 continue
             e["cb"] = upper
@@ -147,7 +147,7 @@ def wrap_coat(w, spacing=0.0135, chest=1.16, waist=1.08, skirt=1.56, hem=0.196, 
                 e["vent_hem"] = line((lower[-1][0] - ven, hem), lower[-1])
             else:
                 e["vent"] = lower
-        g.add(Piece(f"back_{sd}", e, torso(sg, 0.0 if sd == "r" else 0.004, "back"), layer=vents(sd == "l"), **cloth))
+        g.add(Piece(f"back_{sd}", e, torso(sg, 0.0 if sd == "r" else 0.004, "back"), layer=vents(sd == "l") if vent else None, **cloth))
         g.add(Piece(f"side_{sd}", side, torso(sg, 0.002, "side"), **cloth))
         g.add(Piece(f"front_{sd}", front, torso(sg, off, "front"), layer=fronts(sg), **{**cloth, "bend": cloth["bend"] * 2.0}))
         g.sew((f"back_{sd}", "side"), (f"side_{sd}", "back", False))

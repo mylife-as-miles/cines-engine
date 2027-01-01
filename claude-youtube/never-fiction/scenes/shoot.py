@@ -10,7 +10,7 @@ A stage is `scenes/stages/<stage>.py` with:
     GRADE = "..."                 # optional: an ffmpeg filter chain of its own, else the film's print below
     def build(cast=True): ...     # builds the whole set, props and (if cast) the people into the reset scene
 
-Writes out.png (raw) and, unless --nograde, out_graded.png (the film's grade: desaturated, blue shadows, vignette,
+Writes out.png (raw) and, unless --nograde, out_graded.png (the film's grade: a soft shoulder, slate-blue shade, a trace of vignette,
 grain). --deliver enlarges the picture (Lanczos, a little sharpening) before the grade, so the grain stays fine: a final at
 1600x900 delivered at 1920x1080 costs a third less than a full-size one. Pass a comma-separated camera list or all to render a batch in one build. A final_<camera>.png or color_<camera>.png
 uses the camera's final_res if larger and includes corner-pin metadata when the stage provides it.
@@ -34,7 +34,7 @@ import setkit as sk  # noqa: E402
 # light, warm highlights, slate-blue shade, a soft shoulder, saturation over one. The old cold print is COLD_GRADE.
 GRADE = ("curves=r='0/0.010 0.25/0.232 0.5/0.518 0.78/0.822 1/0.995':g='0/0.014 0.25/0.236 0.5/0.505 0.78/0.795 1/0.980':"
          "b='0/0.032 0.25/0.250 0.5/0.492 0.78/0.755 1/0.945',"
-         "eq=saturation=1.16,format=rgb24,vignette=angle=PI/5.6,noise=alls=4:allf=u")
+         "eq=saturation=1.16,format=rgb24,vignette=angle=PI/9,noise=alls=10:allf=u")
 COLD_GRADE = ("curves=r='0/0.02 0.5/0.46 1/0.95':g='0/0.03 0.5/0.5 1/0.97':b='0/0.06 0.5/0.56 1/1',"
               "hue=s=0.55,format=rgb24,vignette=angle=PI/4.4,noise=alls=6:allf=u")  # A fixed: vignette in RGB (author, 27 Nov 2026)
 try: open("/proc/self/oom_score_adj", "w").write("600")                       # goes before the helpers if memory runs out

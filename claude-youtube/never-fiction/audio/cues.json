@@ -1,6 +1,6 @@
 {
  "about": "The levels and the places of the sound, read by audio/tools/parts.py (the music's levels also by audio/score/score.py). All levels are LUFS before the last gain of the mix, against voices at -18. Change a number, run parts.py again.",
- "dip": {"_": "the music goes down before the words and comes back after them; a pause shorter than 'merge' is no pause", "before": 0.25, "down": 0.35, "up": 0.5, "merge": 0.65, "rooms_db": 3, "effects_db": 3, "rooms_under_a_recording_db": 6},
+ "dip": {"_": "the music goes down before the words and comes back after them; a pause shorter than 'merge' is no pause, and only from 'full' seconds on it comes back all the way", "before": 0.25, "down": 0.35, "up": 0.5, "merge": 0.65, "full": 2.2, "rooms_db": 3, "effects_db": 3, "rooms_under_a_recording_db": 6},
  "music": {
   "_": "cue: [where nobody speaks, under the words]. The dip is the difference.",
   "maria": [-23.5, -30.5], "student": [-28.5, -34], "booked": [-28.5, -34], "never_found": [-28.5, -34], "owner": [-28.5, -34],
@@ -28,8 +28,9 @@
   ["drive_night", "blue", "", {"amb_street_night": -42, "amb_patrol_idle": -44}],
   ["drive_night", "", "", {"amb_street_night": -41}],
   ["plain_room", "", "", {"amb_plain_room": -43}],
-  ["teaching_lab", "", "", {"amb_lab": -41}],
-  ["lockers", "", "", {"amb_lockers": -40}],
+  ["teaching_lab", "", "^him", {"amb_lab": -41}],
+  ["teaching_lab", "", "", {"amb_lab": -41, "amb_tubes": -48}],
+  ["lockers", "", "", {"amb_lockers": -41, "amb_tubes": -46}],
   ["pavement", "", "", {"amb_hedge_wind": -41}],
   ["court", "", "", {"amb_court": -43}]
  ],
@@ -39,38 +40,37 @@
   ["2.10a", "the television stops", 1.25, "amb_tv_wall"],
   ["2.29a", "the television goes off", 0.75, "amb_tv_wall"]
  ],
+ "live": [
+  ["[shot, maker in tools/made.py, level of its loudest moment, what it needs]: sounds that are made for the cut, because the picture sets their times. lamps: [metres away, click, hum] of every tube, used until the clip has times of its own"],
+  ["1.08b", "car_arrive", -29, null],
+  ["2.04b", "lamps", -36, [[6, 0.62, 0.84], [4, 1.39, 1.61], [2.5, 2.54, 2.76]]],
+  ["2.08a", "lamps", -33, [[1.5, 0.17, 0.42], [4, 0.96, 1.25], [7, 1.71, 1.92], [10, 2.46, 2.79], [14, 3.21, 3.46], [17, 4.0, 4.33], [20, 4.79, 5.04], [24, 5.25, 5.83]]]
+ ],
  "effects_peak": -14,
  "effects": [
-  ["[shot, mark in the cut, seconds from the start of the shot if there is no mark, sound, level of its loudest moment, what lies on that time: start or peak]"],
+  ["[shot, mark in the cut, seconds from the start of the shot if there is no mark (below 0: from its end), sound, level of its loudest moment, what lies on that time: start or peak]"],
   ["0.02a", "wakes", 0.15, "sfx_phone_wood", -29, "start"],
   ["1.06a", "coat", 0.4, "sfx_coat", -33, "start"],
   ["1.06b", "car", 0.3, "sfx_car_wet", -36, "start"],
-  ["1.08b", "stops", 0.0, "sfx_car_arrive", -28, "start"],
-  ["1.08b", "door", 3.0, "sfx_car_door", -31, "start"],
-  ["2.04b", "tube 1", 0.6, "sfx_tube_on", -35, "start"],
-  ["2.04b", "tube 2", 1.9, "sfx_tube_on2", -35, "start"],
-  ["2.04b", "tube 3", 3.1, "sfx_tube_on3", -36, "start"],
   ["2.07a", "turned over", 2.4, "sfx_phone_down", -29, "start"],
-  ["2.08a", "lamp 1", 0.8, "sfx_lamp", -35, "start"],
-  ["2.08a", "lamp 2", 2.2, "sfx_lamp", -36, "start"],
-  ["2.08a", "lamp 3", 3.6, "sfx_lamp", -37, "start"],
   ["2.08b", "strikes", 1.35, "sfx_locker_door", -24, "peak"],
   ["2.13a", "shut", 4.5, "sfx_door_shut", -28, "peak"],
   ["2.14b", "lights", 0.35, "sfx_phone_wood", -28, "start"],
   ["2.19a", "shut", 2.9, "sfx_front_door", -27, "peak"],
+  ["2.22a", "wakes", 1.2, "sfx_phone_wood", -34, "start"],
   ["2.27a", "curtain", 0.3, "sfx_curtain", -33, "start"],
   ["2.27b", "trolley", 1.0, "sfx_trolley_far", -38, "start"],
   ["2.29a", "the television goes off", 0.75, "sfx_screen_off", -28, "start"],
-  ["3.01a", "lights", 0.0, "sfx_car_far", -33, "start"],
+  ["3.01a", "lights", -4.4, "sfx_car_far", -34, "start"],
   ["3.05b", "pin", 0.9, "sfx_pin", -30, "peak"],
   ["3.09a", "turns", 0.6, "sfx_key_turn", -27, "start"],
   ["3.11b", "falls", 0.9, "sfx_key_mat", -27, "peak"],
   ["3.12a", "wakes", 0.3, "sfx_phone_wood_long", -26, "start"],
   ["4.01a", "turns", 0.7, "sfx_page_1", -29, "start"],
-  ["4.02a", "on", 0.8, "sfx_screen_off", -30, "start"],
+  ["4.02a", "on", 0.9, "sfx_screen_off", -31, "start"],
   ["4.07b", "turns", 5.0, "sfx_page_2", -30, "start"],
   ["4.10b", "closes", 1.5, "sfx_folder", -27, "peak"],
-  ["4.14a", "first slip", 0.4, "sfx_slips", -31, "start"],
-  ["4.15a", "laid", 0.9, "sfx_phone_down", -29, "start"]
+  ["4.14a", "first slip", 0.82, "sfx_slips", -31, "start"],
+  ["4.15a", "laid", 0.02, "sfx_phone_down", -32, "start"]
  ]
 }

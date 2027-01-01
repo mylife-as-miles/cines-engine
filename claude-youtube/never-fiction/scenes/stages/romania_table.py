@@ -42,6 +42,14 @@ CAMERAS = {
     "candle": dict(loc=(-0.17, -0.80, 1.13), aim=(-0.325, 0.35, 0.935), lens=48, focus="candle_a_at", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
     "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, state="two held", finals="evening", gains=EVENING, final_res=BIG),
 }
+# the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
+_out, _room, _hers, _table = ("out", "yard fence tree neighbour chimney sky_back snow"), ("room", ""), ("chair", "chair_her cushion"), ("table", "table_")
+THINGS = "her_ his_ p1_ p3_ p4_ sprig stick_ candle_ steam warm_bowl cover loaf_ sweet_loaf slice_ bread orange nut_bowl walnut crumbs"
+CAMERAS["wide"].update(planes=(_out, _room, ("chairs", "chair_her cushion chair_l chair_r"), _table, ("things", THINGS), ("near", "chair_nl")), back="near")
+CAMERAS["wide_two"].update(planes=(_out, _room, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
+CAMERAS["chair"].update(planes=(_out, _room, _hers, _table, ("near", "his_glass_held warm_bowl cover steam loaf_ sweet_loaf slice_ nut_bowl walnut"), ("things", THINGS)), back="near")
+CAMERAS["place"].update(planes=(_out, _room, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
+CAMERAS["candle"].update(planes=(_out, _room, _hers, _table, ("things", THINGS)), back="things")
 EXPOSURE = 0.0
 FLAMES = {}
 GROUPS = [("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("stove_side", "stove"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]

@@ -36,8 +36,8 @@ REPO, VOICE, SPEED, SR, GAP = 'hexgrad/Kokoro-82M', 'am_michael', 1.0, 24000, 0.
 # syllable). What each was before the hint, and what two recognisers heard, is in audio/vo/VOICE.md.
 SAY = {
     'Maria': 'məɹˈiə',               # muh-REE-uh. Without the hint: MAH-ree-uh
-    'Saceanu': 'səʧˈɑnˌu',           # suh-CHAH-noo. Without: say-SAH-noo
-    'Săceanu': 'səʧˈɑnˌu',
+    'Saceanu': 'səʧˈɑnˈu',           # suh-CHAH-noo. Without: say-SAH-noo. With ˌu the last sound weakened to "noh"
+    'Săceanu': 'səʧˈɑnˈu',
     'Ina': 'ˈinə',                   # EE-nuh. Without: in-AY
     'Suci': 'sˈuʧ',                  # SOOCH. Without: SOO-sigh
     'Emi': 'ˈɛmi',                   # EM-ee
@@ -52,13 +52,12 @@ SAY = {
     'Airbnb': 'ˈɛɹbˌiᵊnbˌi',         # AIR-bee-en-bee. Without: "airbnb" run together, heard as "Arabim"
     'allege': 'əlˈɛdʒ', 'alleged': 'əlˈɛdʒd',   # from 521 Days Missing: the plain reading loses its last sound
 }
-SAY_END = {}                         # the same, where the name is the last word before a comma, a full stop or a question mark
+NOTES = json.load(open(ROOT / 'audio/vo/delivery.json', encoding='utf-8')) if (ROOT / 'audio/vo/delivery.json').exists() else {}
 PAIR = re.compile(r"\b(%s)(['’]s)?(?!\w)" % '|'.join(sorted(map(re.escape, SAY), key=len, reverse=True)))
 
 
 def hint(m):
-    last = not m[2] and re.match(r'[”"’)]*\s*(?:[.,;:?!…—–]|$)', m.string[m.end():])
-    ph = SAY_END.get(m[1], SAY[m[1]]) if last else SAY[m[1]]
+    ph = SAY[m[1]]
     if m[2]:
         ph += 'ᵻz' if ph[-1] in 'szʃʒʧʤ' else 's' if ph[-1] in 'ptkfθ' else 'z'
     return f'[{m[0]}](/{ph}/)'
@@ -93,6 +92,21 @@ def sent_in(text):
     return PAIR.sub(hint, spoken(text))
 
 
+def delivery(row):
+    """A row's pieces: [text, seconds of silence, text...]. audio/vo/delivery.json may cut a row into pieces or change its punctuation,
+    never its words: if the script's words have moved on, the note is not used. Returns (pieces, whether a note was left out)."""
+    note = NOTES.get(row['id'])
+    if not note:
+        return [row['say']], False
+    bare = lambda t: re.sub(r'\W', '', re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', t)).lower()
+    same = bare(' '.join(p for p in note['pieces'] if isinstance(p, str))) == bare(row['say'])
+    return (note['pieces'] if same else [row['say']]), not same
+
+
+def as_sent(pieces):
+    return ' '.join(sent_in(p) if isinstance(p, str) else f'({p} s)' for p in pieces)
+
+
 def trim(x):
     """20 ms before and 80 ms after the sound above peak -48 dB, 10 ms edges: the last film's rule."""
     i = np.where(np.abs(x) > np.abs(x).max() * 10 ** (-48 / 20))[0]
@@ -106,16 +120,21 @@ class Narrator:
     def __init__(self):
         self.pipe = KPipeline(lang_code='a', model=KModel(repo_id=REPO).eval(), repo_id=REPO)
 
-    def say(self, text, seed='0'):
-        """text -> (trimmed audio, what was sent in, phonemes, guessed words)"""
-        sent = sent_in(text)
+    def say(self, pieces, seed='0'):
+        """(the trimmed audio, its phonemes, the words the front end had to guess)"""
         torch.manual_seed(zlib.crc32(seed.encode()))
-        parts, phon, guessed = [], [], []
-        for r in self.pipe(sent, voice=VOICE, speed=SPEED, split_pattern=None):
-            parts.append(r.audio.detach().cpu().numpy().astype(np.float32)); phon.append(r.phonemes)
-            guessed += [f'{t.text} = {t.phonemes}' for t in r.tokens if re.search(r'[A-Za-z]', t.text)
-                        and getattr(t._, 'rating', None) is not None and t._.rating <= 2]
-        return trim(np.concatenate(parts)), sent, ' | '.join(phon), guessed
+        out, phon, guessed = [], [], []
+        for p in pieces:
+            if not isinstance(p, str):
+                out.append(np.zeros(int(round(p * SR)), np.float32))
+                continue
+            parts = []
+            for r in self.pipe(sent_in(p), voice=VOICE, speed=SPEED, split_pattern=None):
+                parts.append(r.audio.detach().cpu().numpy().astype(np.float32)); phon.append(r.phonemes)
+                guessed += [f'{t.text} = {t.phonemes}' for t in r.tokens if re.search(r'[A-Za-z]', t.text)
+                            and getattr(t._, 'rating', None) is not None and t._.rating <= 2]
+            out.append(trim(np.concatenate(parts)))
+        return np.concatenate(out), ' | '.join(phon), guessed
 
 
 def main():
@@ -152,14 +171,18 @@ def main():
     for r in rows:
         name = r['id'].replace('.', '_') + '.wav'
         f, old = out / name, done.get(r['id'])
-        if old and f.exists() and not a.again and (old['sent'], old['take'], old['voice'], old['speed']) == (sent_in(r['say']), a.take, VOICE, SPEED):
+        pieces, stale = delivery(r)
+        sent = as_sent(pieces)
+        if stale:
+            look.append(f"{r['id']} its words have changed, so its note in audio/vo/delivery.json was not used: rewrite it or take it out")
+        if old and f.exists() and not a.again and (old['sent'], old['take'], old['voice'], old['speed']) == (sent, a.take, VOICE, SPEED):
             old['pause_after'] = r.get('after', GAP)            # a changed pause needs no new take
             continue
         if f.exists():
             (out / 'old').mkdir(exist_ok=True)
             f.rename(out / 'old' / f"{f.stem}__{time.strftime('%m%d-%H%M%S', time.localtime(f.stat().st_mtime))}.wav")
         voice = voice or Narrator()
-        x, sent, phon, guessed = voice.say(r['say'], f"{r['id']}/{a.take}")
+        x, phon, guessed = voice.say(pieces, f"{r['id']}/{a.take}")
         sf.write(f, x, SR, subtype='PCM_16')
         dur, n = len(x) / SR, len(spoken(r['say']).split())
         made += dur

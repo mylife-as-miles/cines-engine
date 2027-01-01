@@ -50,11 +50,12 @@ uniform vec3 eye; uniform float seed; uniform sampler2D tex, tex2, tooth, lmap; 
 uniform vec3 Lp, L0, Ld, Lc; uniform vec2 Lk; uniform float Lr; uniform mat4 Ls; uniform sampler2DShadow Lm, Lq;      // lamp: this moment's point, its middle; Lm all, Lq only what moves
 uniform vec3 S0, Sj, Gd, Gc, Fc, Fd; uniform vec2 A; uniform mat2 I; uniform vec4 G; uniform float Gsoft; uniform mat4 Gs; uniform sampler2DShadow Gm, Gq;                      // window
 uniform vec3 Dd, Dc; uniform mat4 Ds; uniform sampler2DShadow Dm, Dq;                                                  // room
-uniform vec3 Tc, Tj, Tn; uniform mat4 Ts; uniform sampler2DShadow Tm; uniform float Ta;                                // a lit screen: its light
+uniform vec3 Tc, Tj, Tn, Qa, Qx, Qy; uniform mat4 Ts; uniform sampler2DShadow Tm; uniform float Ta;                                // a lit screen: its light
 uniform vec3 wall, ground; uniform vec4 pic;                                                                           // what a mirror sees: the room above, the table; pic: the window as an object in a wall 1.7 m behind the table (its middle x and z, half width, half height, m)
 uniform sampler2D ink; uniform vec4 inkbox;                                                                            // words that lie on a thing's own picture, in its uv
 float pane(vec3 from, vec3 dir){ float k=dot(Fc-from,Fd)/dot(dir,Fd); if(k<0.) return 0.; vec3 c=from+dir*k; vec3 q=S0+(c-S0)*(-S0.z/(c.z-S0.z)); vec2 u=I*(q.xy-A); vec2 e=max(G.zw*.16,vec2(.004));
   vec2 i=smoothstep(-e,e,u)*(1.-smoothstep(1.-e,1.+e,u)); if(G.z<=0.) return i.x*i.y; vec2 f=abs(fract(u*G.xy+.5)-.5)/G.xy; vec2 m=vec2(u.x*G.x<.5||u.x*G.x>G.x-.5?1.:smoothstep(G.z-e.x,G.z+e.x,f.x), u.y*G.y<.5||u.y*G.y>G.y-.5?1.:smoothstep(G.w-e.y,G.w+e.y,f.y)); return i.x*i.y*m.x*m.y; }
+vec3 edge(vec3 a, vec3 b){ float x=dot(a,b); float y=abs(x), v=(.8543985+(.4965155+.0145206*y)*y)/(3.4175940+(4.1616724+y)*y), t=x>0.?v:.5/sqrt(max(1.-x*x,1e-7))-v; return cross(a,b)*t*6.2831853; }
 float ggx(vec3 n, vec3 v, vec3 l, float a, float f0){ vec3 h=normalize(v+l); float nh=max(dot(n,h),0.), nv=max(dot(n,v),1e-3), nl=max(dot(n,l),0.), a2=a*a; float d=nh*nh*(a2-1.)+1.; float k=a*.5; float x=1.-max(dot(v,h),0.); x*=x*x*x*x; return a2/(PI*d*d)/((nv*(1.-k)+k)*(nl*(1.-k)+k)*4.)*(f0+(1.-f0)*x)*nl; }
 vec3 env(vec3 r){ vec3 c=mix(wall*.35,wall,smoothstep(-.2,.9,r.z));
   if(r.z<-.02){ vec3 q=P+r*(-P.z/r.z); vec3 l=L0-q; float w=smoothstep(Lk.x,Lk.y,dot(normalize(-l),Ld))/dot(l,l)*max(normalize(l).z,0.); return ground*(Lc*w/PI+vec3(.03)); }
@@ -103,7 +104,7 @@ void main(){
   vec3 l=L0-P; float d=length(l); l/=d; float v=smoothstep(Lk.x,Lk.y,dot(-l,Ld)), e, nl=dot(n,l), k;
   #if LMODE==0
   #if KIND==8
-  { vec3 j=vec3(fract(seed*7.31),fract(seed*3.17),fract(seed*5.53))-.5; float w=sh(Lm,Ls,P+g*.0007+l*.0022+j*.0032,.0006/d)/(d*d); vec3 k3=vec3(.46,.20,.11), q=clamp((nl+k3)/(1.+k3),0.,1.); c+=Lc*v*q*q*(1.5-.5*q)*w; k=nl>0.?nl*sh(Lm,Ls,P+g*.0004,.0003/d)/(d*d):0.; e=0.; }
+  { vec3 j=vec3(fract(seed*7.31),fract(seed*3.17),fract(seed*5.53))-.5; float w=sh(Lm,Ls,P+g*.0007+l*.0022+j*.0032,.0006/d)/(d*d); vec3 k3=vec3(.34,.16,.10), q=clamp((nl+k3)/(1.+k3),0.,1.); c+=Lc*v*q*q*(1.5-.5*q)*w; k=nl>0.?nl*sh(Lm,Ls,P+g*.0004,.0003/d)/(d*d):0.; e=0.; }
   #else
   e=dot(g,l)>0.&&nl>0.?nl*sh(Lm,Ls,P+g*.00016,.00013/d)/(d*d):0.; k=e;
   #endif
@@ -143,7 +144,10 @@ void main(){
 #else
   c+=Dc*lm.z;
 #endif
-#if SCR
+#if SCR==2
+  { vec3 a=normalize(Qa-Qx-Qy-P), b=normalize(Qa+Qx-Qy-P), e_=normalize(Qa+Qx+Qy-P), f_=normalize(Qa-Qx+Qy-P); vec3 F=edge(a,b)+edge(b,e_)+edge(e_,f_)+edge(f_,a); if(dot(F,Qa-P)<0.) F=-F; float q=dot(n,F), m=length(F);
+    c+=Tc*.5*max(q,(KIND==8||KIND==9)?.22*m*(.5+.5*q/max(m,1e-5)):0.)*smoothstep(0.,.0004,dot(P-Qa,Tn))*sh(Tm,Ts,P+g*.0004,.0010); }                     // a lit screen that moves: the whole of it at once (Lambert's edges)
+#elif SCR
   #if LMODE==0
   l=Tj-P; d=max(length(l),.004); l/=d; c+=Tc*Ta*max(dot(n,l),0.)*max(dot(-l,Tn),0.)/(d*d)*sh(Tm,Ts,P+g*.0003,.0008);
   #elif MOVING
@@ -291,12 +295,12 @@ class Engine:
         e, VP = s.lens(shot.camera(t), i, n); L = g["lamp"]; W = g.get("window"); T = g.get("screen"); ca = math.cos(math.radians(L["deg"] / 2)); moving = bool(mv)
         U = dict(VP=VP, eye=e, seed=seed, Lp=V["Lp"], L0=L["at"], Ld=unit(np.array(L["to"]) - L["at"]), Lc=np.array(L["rgb"]) * L["power"], Lk=(ca, ca + (1 - ca) * L.get("blend", 1.0)), Lr=L["radius"], Ls=S["L"], Dd=V["Dd"], Dc=g["room"], Ds=S["D"], wall=g.get("wall", (.0045, .0042, .0042)), ground=g.get("ground", (.030, .017, .010)), pic=g.get("pic", (0, 0, 0, 0)))
         if W is not None: U.update(S0=W.S, Sj=V["Sj"], Gd=unit(W.S - W.mid), Gc=np.array(g["gold"]) * W.k, Fc=W.c, Fd=W.d, A=W.A, I=W.I, G=W.G, Gsoft=W.src / 2.4, Gs=S["G"])
-        if T: U.update(Tc=T["rgb"], Tj=V["Tj"], Tn=V["Tn"], Ts=S["T"], Ta=V["Ta"])
+        if T: U.update(Tc=T["rgb"], Tj=V["Tj"], Tn=V["Tn"], Ts=S["T"], Ta=V["Ta"], Qa=T["at"], Qx=np.array(T["x"], float) / 2, Qy=np.array(T["y"], float) / 2)
         for j, q in enumerate(("L", "G", "D", "T", "Lq", "Gq", "Dq")): s.maps[q][0].use(8 + j)
         s.tx["tooth"].use(2); s.vmap.use(4); s.one.use(); s.one.clear(0, 0, 0, 1, 1.0); c.enable(moderngl.DEPTH_TEST); c.disable(moderngl.BLEND | moderngl.CULL_FACE); seen = set()
         al = [(it, 1 if j in s.lmap else 2, j) for j, it in enumerate(shot.still)] + [(it, 0, -1) for it in mv]
         for it, mode, j in sorted(al, key=lambda q: (q[0]["mat"]["kind"] == 4) * 2 + (q[0]["mat"]["kind"] in (2, 6))):
-            mt = it["mat"]; mt = {**mt, **it["live"](t)} if "live" in it else mt; kd = mt["kind"]; key = (kd, mode, bool(mt.get("alpha")), "ink" in mt, moving and mode > 0, W is not None, bool(g.get("panes", 1)), bool(T), "pic" in g); p = s.program(key)
+            mt = it["mat"]; mt = {**mt, **it["live"](t)} if "live" in it else mt; kd = mt["kind"]; key = (kd, mode, bool(mt.get("alpha")), "ink" in mt, moving and mode > 0, W is not None, bool(g.get("panes", 1)), (2 if T.get("live") else 1) if T else 0, "pic" in g); p = s.program(key)
             if key not in seen:
                 seen.add(key); [w(p, k, v) for k, v in U.items()]
                 for k, q in (("Lm", 8), ("Gm", 9), ("Dm", 10), ("Tm", 11), ("Lq", 12), ("Gq", 13), ("Dq", 14), ("tex", 0), ("tex2", 1), ("tooth", 2), ("lmap", 3), ("vmap", 4), ("ink", 5)):

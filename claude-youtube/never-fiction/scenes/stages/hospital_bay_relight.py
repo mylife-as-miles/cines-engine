@@ -16,10 +16,11 @@ A gain is a number or r/g/b. Programs:
             looks). --offset: where in the programme this clip begins, so that cuts of the film don't jump in it; --stop: from this second
             the light stands still, a pause; --off: at this second the set is switched off
     beacon  pavement: the light bar's twelve modules lit one after the other, two beams opposite each other going round (--turns a second)
-Moves (from <name>_depth.png beside the layers): push:3 pull:3 (per cent, on the plane of --plane metres), drift:5 (the camera slides to the
-right, minus to the left, and keeps looking at that plane: what is far away shifts by this share of the width), track:6 (the same without
-turning back); drift:2.5+push:1 is both. Speed as in edit/moves.py: half at a cut, whole in the middle; --soft 0/1: the move comes over the
-cut before at full speed (1/0: it goes on after this one). --wind: what the wind moves, see the class Wind.
+Moves (from <name>_depth.png beside the layers; where there is a <name>.back0, what a near thing uncovers comes from there): push:6 (per cent
+that what is in focus grows), arc:3 (degrees that the camera circles it, to the right; minus: to the left), truck:0.2 lift:0.1 (metres sideways
+and up, without turning), joined with +. The still is the middle of the move. Speed as in edit/moves.py: half at a cut, whole in the middle;
+--soft 0/1: the move comes over the cut before at full speed (1/0: it goes on after this one). The shots of the plan move as edit/moves.py
+says. --wind: what the wind moves, see the class Wind.
 
 The print is the stage's: AgX through a table that Blender wrote once (out/stages/agx_base.npz, made by
 `<bpy python> -I scenes/stages/hospital_bay_relight.py table`), then the same grade chain in ffmpeg, its grain moving.
@@ -43,7 +44,7 @@ def grade_chain():
     src = open(os.path.join(HERE, "hospital_bay_layers.py")).read()
     env = {}
     a = src.index("GRADE = (")
-    exec(src[a:src.index('noise=alls=4:allf=u")', a) + len('noise=alls=4:allf=u")')], env)
+    exec(src[a:src.index('noise=alls=10:allf=u")', a) + len('noise=alls=10:allf=u")')], env)
     return env["GRADE"]
 
 
@@ -96,12 +97,18 @@ def _numba():
 
 
 class Plate:
-    def __init__(self, npz, exposure=-2.0):
+    def __init__(self, npz, exposure=-2.0, back=None):
+        """back: <name>.back0.layers.npz: the picture with what the near things hide in their place."""
         import cv2
         self.cv2 = cv2
         cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", 2)))
         with np.load(npz) as z:
             self.layers = {n: z[n].astype(np.float32) for n in z.files}
+        if back:
+            with np.load(back) as z:
+                self.hold = z["_hold"].astype(np.float32)
+                for n in self.layers:
+                    self.layers[n] = self.layers[n] * (1 - self.hold[..., None]) + z[n].astype(np.float32) * self.hold[..., None]
         self.names = list(self.layers)
         self.h, self.w, _ = next(iter(self.layers.values())).shape
         self.ev = exposure
@@ -221,22 +228,33 @@ def wake(t, over, names, first=0.17, found=1.0, fps=24.0):
     return out
 
 
-LOOKS = {                                                                           # the light of a shot on the screen: mean colour, its tilt across and up, its level
-    "night": ((0.10, 0.22, 0.62), (0.35, -0.2), 0.45), "day": ((0.72, 0.86, 1.00), (-0.25, 0.35), 1.15), "white": ((0.90, 0.96, 1.00), (0.0, 0.1), 1.55),
-    "room": ((0.22, 0.34, 0.52), (-0.5, 0.1), 0.50), "sea": ((0.16, 0.52, 0.80), (0.1, 0.55), 0.95), "black": ((0.05, 0.07, 0.12), (0.0, 0.0), 0.10),
-    "lab": ((0.30, 0.66, 0.72), (0.45, 0.2), 0.80), "face": ((0.46, 0.50, 0.66), (-0.15, -0.25), 0.72), "red": ((0.52, 0.10, 0.16), (0.3, -0.3), 0.42),
+# the light of a shot on the screen: the colour of its brighter side and of its darker side, where it is brighter (across, up), its level.
+# A picture is a mixture: no channel under a third of the strongest, or everything in the room has one colour
+LOOKS = {
+    "night": ((0.46, 0.58, 1.00), (0.52, 0.42, 0.86), (0.35, -0.2), 0.34), "day": ((0.92, 0.97, 1.00), (0.66, 0.84, 0.62), (-0.25, 0.35), 1.00),
+    "white": ((0.98, 1.00, 0.97), (0.84, 0.92, 1.00), (0.0, 0.1), 1.36), "room": ((1.00, 0.84, 0.90), (0.54, 0.50, 0.84), (-0.5, 0.1), 0.42),
+    "sea": ((0.66, 0.87, 1.00), (0.38, 0.74, 0.96), (0.1, 0.55), 0.82), "black": ((0.60, 0.75, 1.00), (0.60, 0.75, 1.00), (0.0, 0.0), 0.02),
+    "lab": ((0.64, 1.00, 0.86), (0.44, 0.70, 0.92), (0.45, 0.2), 0.70), "face": ((1.00, 0.91, 0.93), (0.46, 0.52, 0.82), (-0.3, -0.25), 0.60),
+    "red": ((1.00, 0.36, 0.42), (0.50, 0.30, 0.56), (0.3, -0.3), 0.32),
 }
 
 
 def tv_tiles(look, nx=3, ny=2, wob=(0.0, 0.0)):
-    c, (tx, ty), lv = LOOKS[look]
+    c1, c2, (tx, ty), lv = LOOKS[look]
     g = {}
     for j in range(ny):
         for i in range(nx):
             x, y = (i / (nx - 1) - 0.5) * 2 if nx > 1 else 0, (j / (ny - 1) - 0.5) * 2 if ny > 1 else 0
-            k = lv * max(0.05, 1 + (tx + wob[0]) * x + (ty + wob[1]) * y)
-            g[f"tv{j * nx + i + 1}"] = [k * v for v in c]
+            s = (tx + wob[0]) * x + (ty + wob[1]) * y
+            k, u = lv * max(0.05, 1 + s), min(max(0.5 + 0.5 * s / max(0.2, abs(tx) + abs(ty)), 0.0), 1.0)
+            g[f"tv{j * nx + i + 1}"] = [k * (q + (p - q) * u) for p, q in zip(c1, c2)]
     return g
+
+
+def unlike(a, b):
+    """How differently two shots light a wall: brightness and colour together."""
+    p, q = (np.array(LOOKS[k][0]) * LOOKS[k][3] + 0.01 for k in (a, b))
+    return float(np.abs(np.log(p / q)).max())
 
 
 def tv(t, seed=1, offset=0.0, stop=None, off=None):
@@ -250,7 +268,7 @@ def tv(t, seed=1, offset=0.0, stop=None, off=None):
     while at < t[-1] + 2:
         k = names[rng.integers(len(names))]
         dur, black, sx, sy, lv = rng.uniform(0.75, 2.5), rng.random() < 0.10, rng.uniform(-0.5, 0.5), rng.uniform(-0.3, 0.3), rng.uniform(0.85, 1.2)
-        if k == last or (last and abs(LOOKS[k][2] - LOOKS[last][2]) < 0.12):        # two shots in a row must not look alike on the wall
+        if k == last or (last and unlike(k, last) < 0.5):                           # two shots in a row must not look alike on the wall
             continue
         if black:
             order.append((at, "black", 0, 0, 1))
@@ -320,7 +338,7 @@ def _warp():
                 for x in range(w - 1):
                     a0, a1, a2, a3 = inv[y, x], inv[y, x + 1], inv[y + 1, x], inv[y + 1, x + 1]
                     lo, hi = min(a0, a1, a2, a3), max(a0, a1, a2, a3)
-                    if hi > lo * jump + 0.004:                                      # an edge: what is behind it is another thing
+                    if lo <= 0 or hi > lo * jump + 0.004:                           # nothing there, or an edge: what is behind it is another thing
                         continue
                     x0, x1, x2, x3 = tx[y, x], tx[y, x + 1], tx[y + 1, x], tx[y + 1, x + 1]
                     y0, y1, y2, y3 = ty[y, x], ty[y, x + 1], ty[y + 1, x], ty[y + 1, x + 1]
@@ -386,62 +404,96 @@ def curve(t, over, start=True, end=True):
     return np.interp(k, np.linspace(0, 1, 4001), np.concatenate([[0.0], np.cumsum(v)]) / v.sum()) + np.maximum(k - 1, 0) * v[-1] / v.mean()
 
 
-class Move:
-    """Where each pixel of the delivered picture comes from. spec as in the head of this file; last: how far the move gets (1: to the cut)."""
+def numbers(spec):
+    """"push:6+arc:3" -> the numbers of dolly.py: {"dolly": 5.83, "arc": 3.0}"""
+    m = {k: float(v) for k, v in (q.split(":") for q in (spec or "").split("+") if ":" in q)}
+    g = m.pop("push", 0.0) / 100.0
+    return {**m, **({"dolly": 200 * g / (2 + g)} if g else {})}
 
-    def __init__(self, spec, npz, size, still, lens, shift=(0.0, 0.0), plane=None, last=1.0):
+
+class Move:
+    """A second camera in the set, as dolly.py has it: it circles the held point (`hold` of the picture, `depth` metres away: the plane in
+    focus), goes closer to it, slides and rises. The still is the middle of the way. zoom: how much larger the picture is laid, so that
+    its border stays outside; None: just enough, and if that is more than 13 % the camera goes less far."""
+
+    def __init__(self, way, npz, size, still, lens, shift=(0.0, 0.0), plane=None, last=1.0, zoom=None):
         import cv2
         self.cv2, (self.W, self.H), (self.w, self.h) = cv2, size, still
-        self.amt = dict(push=0.0, pull=0.0, drift=0.0, track=0.0)
-        for part in spec.split("+"):
-            k, v = (part.split(":") + ["0"])[:2]
-            if k != "hold":
-                self.amt[k] = float(v) / 100.0
-        d = cv2.imread(npz.replace(".layers.npz", "_depth.png"), cv2.IMREAD_UNCHANGED)
+        self.way = {**dict(dolly=0.0, arc=0.0, truck=0.0, lift=0.0), **{k: float(v) for k, v in way.items() if k in ("dolly", "arc", "truck", "lift")}}
+        d = self._depth(npz.replace(".layers.npz", "_depth.png"))
         if d is None:
             raise SystemExit(f"no depth beside {npz}")
-        d = cv2.resize(d.astype(np.float32) / 1000.0, (self.w, self.h), interpolation=cv2.INTER_NEAREST)
-        d = cv2.medianBlur(np.maximum(d, 0.05), 3)
+        d = cv2.medianBlur(d, 3)
         self.inv = 1.0 / cv2.erode(d, np.ones((3, 3), np.uint8))                    # a near thing keeps its soft edge with it
+        plane = way.get("depth", plane)
         self.Z = float(plane) if plane else float(np.median(d[self.h // 3: 2 * self.h // 3, self.w // 3: 2 * self.w // 3]))
         self.f, self.k = lens / 36.0 * self.w, self.W / self.w
         y, x = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
-        self.X, self.Y = x - self.w * (0.5 - shift[0]) + 0.5, y - (self.h * 0.5 + shift[1] * self.w) + 0.5
         self.cx, self.cy = self.w * (0.5 - shift[0]) - 0.5, self.h * 0.5 + shift[1] * self.w - 0.5
+        self.X, self.Y = x - self.cx, y - self.cy
+        hx, hy = way.get("hold", (0.5, 0.5))
+        self.pivot = np.array([(hx * self.w - 0.5 - self.cx) / self.f, (hy * self.h - 0.5 - self.cy) / self.f, 1.0]) * self.Z
         self.lay, self.fill = _warp()
-        self.room = 1.0
-        if self.amt["drift"] or self.amt["track"]:                                  # a little inside the picture, so that no edge comes in
-            need = 1.0
-            for e in (0.0, float(last)):
-                tx, ty = self._at(e, 1.0)
-                c, r = self.w / 2 - 0.5, self.h / 2 - 0.5
-                l, q, o, u = float(tx[:, 0].max()), float(tx[:, -1].min()), float(ty[0].max()), float(ty[-1].min())
-                need = max(need, c / (c - max(0.0, l)), c / (c - max(0.0, self.w - 1 - q)), r / (r - max(0.0, o)), r / (r - max(0.0, self.h - 1 - u)))
-            self.room = min(need, 1.12)
-            print(f"MOVE {spec}: enlarged {self.room:.3f} so that no edge shows{' (it would take %.3f)' % need if need > self.room else ''}; plane {self.Z:.2f} m", flush=True)
+        b = self._depth(npz.replace(".layers.npz", ".back0_depth.png"))
+        self.back = None if b is None else 1.0 / cv2.erode(cv2.medianBlur(b, 3), np.ones((3, 3), np.uint8))
+        self.room, share = float(zoom or 1.0), 1.0
+        if any(self.way.values()):
+            full, need = dict(self.way), self._need(float(last))
+            while zoom is None and need > 1.13 and share > 0.35:
+                share -= 0.1
+                self.way = {k: v * share for k, v in full.items()}
+                need = self._need(float(last))
+            self.room = max(self.room, min(need, 1.14))
+            print("MOVE " + ", ".join(f"{k} {v:.3g}" for k, v in full.items() if v) + f": held point {self.Z:.2f} m away, enlarged {self.room:.3f}" + (f", only {share:.0%} of the move, or the border would show" if share < 0.99 else "")
+                  + (", with what the near things hide" if self.back is not None else ""), flush=True)
 
-    def _at(self, e, room, blown=None):
+    def _depth(self, f):
+        d = self.cv2.imread(f, self.cv2.IMREAD_UNCHANGED) if os.path.exists(f) else None
+        return None if d is None else np.maximum(self.cv2.resize(d.astype(np.float32) / 1000.0, (self.w, self.h), interpolation=self.cv2.INTER_NEAREST), 0.05)
+
+    def _need(self, last):
+        need, c, r = 1.0, self.w / 2 - 0.5, self.h / 2 - 0.5
+        for e in (0.0, last):
+            tx, ty = self._at(e, 1.0)
+            l, q, o, u = (float(np.percentile(v, p)) for v, p in ((tx[:, 0], 98), (tx[:, -1], 2), (ty[0], 98), (ty[-1], 2)))
+            need = max(need, c / (c - max(0.0, l)), c / (c - max(0.0, self.w - 1 - q)), r / (r - max(0.0, o)), r / (r - max(0.0, self.h - 1 - u)))
+        return need
+
+    def pose(self, e):
+        """Rotation and place of the second camera (right, down, ahead) at e, 0 .. 1 along the move."""
+        k, m = e - 0.5, self.way
+        a, d = math.radians(m["arc"]) * k, 1 - m["dolly"] / 100.0 * k
+        R = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
+        return R, self.pivot - R.T @ (self.pivot * d) + np.array([m["truck"] * k, -m["lift"] * k, 0.0])
+
+    def _at(self, e, room, blown=None, inv=None):
         """Where every pixel of the still goes (still's pixels) at e, 0 .. 1 along the move. blown: metres that the thing at each pixel
         has been moved by the wind, (right, up) as the camera sees it."""
-        inv, Z, a = self.inv, self.Z, self.amt
-        x, y = (self.X, self.Y) if blown is None else (self.X + blown[0] * inv * self.f, self.Y - blown[1] * inv * self.f)
-        for k in ("drift", "track"):
-            if a[k]:
-                x = x - a[k] * self.w * Z * (e - 0.5) * (inv - (1 / Z if k == "drift" else 0.0))
-        dz = Z * ((1 - 1 / (1 + a["push"])) * e + (1 - 1 / (1 + a["pull"])) * (1 - e))
-        if dz:
-            w = 1.0 / np.maximum(1 - dz * inv, 0.15)
-            x, y = x * w, y * w
+        inv, f = self.inv if inv is None else inv, self.f
+        R, T = (v.astype(np.float32) for v in self.pose(e))
+        x, y, z = self.X / f - T[0] * inv, self.Y / f - T[1] * inv, 1.0 - T[2] * inv
+        if blown is not None:
+            x, y = x + blown[0] * inv, y - blown[1] * inv
+        q = f / np.maximum(R[2, 0] * x + R[2, 1] * y + R[2, 2] * z, 0.12)
         c, r = self.w / 2 - 0.5, self.h / 2 - 0.5
-        return (x + self.cx - c) * room + c, (y + self.cy - r) * room + r
+        return ((R[0, 0] * x + R[0, 1] * y + R[0, 2] * z) * q + self.cx - c) * room + c, ((R[1, 0] * x + R[1, 1] * y + R[1, 2] * z) * q + self.cy - r) * room + r
 
-    def maps(self, e, blown=None):
-        """Where to read the still (its pixels) for every pixel of the delivered picture."""
-        tx, ty = self._at(e, self.room, blown)
+    def _lay(self, e, blown, inv):
+        tx, ty = self._at(e, self.room, blown, inv)
         k = self.k
-        tx, ty = ((tx + 0.5) * k - 0.5).astype(np.float32), ((ty + 0.5) * k - 0.5).astype(np.float32)
-        mx, my, z = self.lay(tx, ty, self.inv.astype(np.float32), self.W, self.H, k, 1.035, 8)
-        return self.fill(mx, my, z, 40)
+        return self.lay(((tx + 0.5) * k - 0.5).astype(np.float32), ((ty + 0.5) * k - 0.5).astype(np.float32), inv.astype(np.float32), self.W, self.H, k, 1.035, 8)
+
+    def maps(self, e, blown=None, hold=None):
+        """Where to read the still (its pixels) for every pixel of the delivered picture; with hold (where the second picture holds) also where
+        to read that one, and where it is needed."""
+        mx, my, z = self._lay(e, blown, self.inv)
+        if hold is None or self.back is None:
+            return (*self.fill(mx, my, z, 40), None, None, None)
+        bx, by, bz = self._lay(e, None, np.where(hold > 0, self.back, 0))
+        use = (z <= 0) & (bz > 0)
+        z = np.where(use, bz, z)
+        mx, my = self.fill(mx, my, z, 40)
+        return mx, my, bx, by, use
 
 
 class Wind:
@@ -521,9 +573,24 @@ class Wind:
         return self.blow(self.P, self.kind, float(t), self.bend, self.flut, self.glint, self.r, self.u, float(self.force))
 
 
+class Mix:
+    """The light of a plate at every picture of a programme; what does not change is summed once."""
+
+    def __init__(self, p, base):
+        self.p, self.base, self.still, self.moving = p, base, None, None
+
+    def __call__(self, g):
+        p, one = self.p, lambda n: np.asarray(self.base.get(n, 1.0), np.float32)
+        zero = np.zeros((p.h, p.w, 3), np.float32)
+        mine = tuple(sorted(n for n in g if n in p.layers))
+        if mine != self.moving:
+            self.still, self.moving = sum((p.layers[n] * one(n) for n in p.layers if n not in mine and np.any(one(n))), zero), mine
+        return self.still + sum((p.layers[n] * (np.asarray(g[n], np.float32) * one(n)) for n in mine), zero)
+
+
 def clip(npz, out, o):
     import cv2
-    grade = grade_chain().replace("alls=4:allf=u", "alls=4:allf=t+u")
+    grade = grade_chain().replace("alls=10:allf=u", "alls=10:allf=t+u")
     p = Plate(npz, float(o.get("--exposure", -2.0)))
     base = parse(o.get("--gains"))
     fps, sec = float(o.get("--fps", 24)), float(o.get("--seconds", 6))
@@ -531,32 +598,40 @@ def clip(npz, out, o):
     frames = programme(o.get("--program", "hold"), t, int(o.get("--seed", 1)), o)
     W, H = (int(v) for v in o.get("--deliver", f"{p.w}x{p.h}").split("x"))
     spec = o.get("--move", "")
+    spec = spec if isinstance(spec, dict) else numbers(spec)
+    goes = any(spec.get(k) for k in ("dolly", "arc", "truck", "lift"))
     boxes = o.get("--wind")
-    if boxes and not spec:
-        spec = "hold"
     span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
     way = curve(t, span, *(float(v) > 0 for v in o.get("--soft", "1/1").split("/")))
-    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane"), way[-1]) if spec and spec != "still" else None
+    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane"), way[-1], o.get("--zoom")) if goes or boxes else None
     wind = Wind(mv, json.load(open(npz.replace(".layers.npz", ".camera.json"))), boxes, float(o.get("--force", 1.0))) if boxes else None
+    b0 = npz.replace(".layers.npz", ".back0.layers.npz")
+    q = Plate(npz, p.ev, b0) if goes and mv.back is not None and os.path.exists(b0) else None
+    light, far = Mix(p, base), Mix(q, base) if q else None
+    if q:                                                                           # the same surface in both: better from the one where nothing stands before it
+        same = (q.hold > 0.5) & (np.abs(mv.back / mv.inv - 1) < 0.02)
+        ys, xs = np.nonzero(q.hold.max(1))[0], np.nonzero(q.hold.max(0))[0]
+        box = np.s_[max(0, ys[0] - 4):ys[-1] + 5, max(0, xs[0] - 4):xs[-1] + 5]
     sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (p.w, p.h) else ""
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",format=yuv420p",
                              "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    still, moving = None, None
     for i, g in enumerate(frames):
-        mine = tuple(sorted(n for n in g if n in p.layers))
-        if mine != moving:                                                          # what does not change is summed once
-            still = sum((p.layers[n] * np.asarray(base.get(n, 1.0), np.float32) for n in p.layers if n not in mine and np.any(np.asarray(base.get(n, 1.0)))), np.zeros((p.h, p.w, 3), np.float32))
-            moving = mine
-        lin = still + sum((p.layers[n] * (np.asarray(g[n], np.float32) * np.asarray(base.get(n, 1.0), np.float32)) for n in mine), np.zeros((p.h, p.w, 3), np.float32))
-        blown = None
+        lin, blown = light(g), None
         if wind:
             ax, ay, tw = wind.at(t[i])
             lin, blown = lin * tw[..., None], (ax, ay)
         d = p.print(lin)
         if mv:
-            mx, my = mv.maps(way[i], blown)
-            d = cv2.remap(d, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+            mx, my, bx, by, use = mv.maps(way[i], blown, q.hold if q else None)
+            if q:
+                d2 = d.copy()
+                d2[box] = q.print(far(g)[box])
+                d = np.where(same[..., None], d2, d)
+            e = cv2.remap(d, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+            if q and use.any():
+                e = np.where(use[..., None], cv2.remap(d2, bx, by, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT), e)
+            d = e
         elif (W, H) != (p.w, p.h):
             d = cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4)
         pipe.stdin.write(raw(np.clip(d, 0, 1), 7 + i).tobytes())
@@ -570,15 +645,29 @@ def clip(npz, out, o):
 ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", gains="street=1,day=0")
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 SHOTS = {
-    "0.05a": dict(ROOM, seed=5, offset=40.0),
-    "2.00a": dict(ROOM, seed=5, offset=0.0), "2.01a": dict(ROOM, seed=5, offset=6.5, move="push:3"),
-    "2.02a": dict(ROOM, seed=5, offset=12.4, move="drift:2.5+push:1"), "2.02b": dict(ROOM, seed=5, offset=16.0, move="drift:2.5+push:1"),
-    "2.04b": dict(npz="teaching_lab/final_{cam}_day.layers.npz", program="walk", names="t3,t2,t1", step=0.95, wait=0.55, move="drift:4.9", soft="0/1"),
+    "0.05a": dict(ROOM, seed=5, offset=40.0), "2.00a": dict(ROOM, seed=5, offset=0.0), "2.01a": dict(ROOM, seed=5, offset=6.5),
+    "2.02a": dict(ROOM, seed=5, offset=12.4), "2.02b": dict(ROOM, seed=5, offset=16.0),
+    "2.04b": dict(npz="teaching_lab/final_{cam}_day.layers.npz", program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", gains="yard=0.12"),
     "2.10a": dict(ROOM, seed=5, offset=60.0, stop=1.25),
     "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", seed=5, offset=80.0, off=0.75),
-    "2.20a": dict(STREET, move="push:3"), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", gains="", move="push:3", force=0.8),
+    "2.20a": dict(STREET), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", gains="", force=0.8),
 }
+EDIT = os.path.join(HERE, "..", "..", "edit")
+
+
+def travels(shots, k, npz, cam):
+    """What the camera does in shot k of the cut, by the editor's own rule: {"--move", "--zoom", "--soft"}; nothing where it stands still."""
+    sys.path.insert(0, EDIT)
+    import moves
+    if "still" in shots[k]["move"] or not any(w in shots[k]["move"] for w in ("push", "pull", "track", "drift", "rise", "slide")):
+        return {}
+    m = moves.spec(shots, k)
+    import depth
+    z, lens = depth.load(["millimetres", npz.replace(".layers.npz", "_depth.png")], (1920, 1080))
+    way, zoom = moves.rig(m, z, lens, (1920, 1080))
+    zoom = float(zoom)
+    return {"--move": dict(way), "--zoom": zoom if zoom >= 1 else 1 + zoom, "--soft": f"{int(m['soft_start'])}/{int(m['soft_end'])}"}
 
 
 def shot(i, extra):
@@ -586,14 +675,19 @@ def shot(i, extra):
     q, c = plan[i], dict(SHOTS[i])
     npz = os.path.join(OUT, c.pop("npz").format(cam=q["cam"]))
     sec = float(q["sec"])
-    cut = os.path.join(HERE, "..", "..", "edit", "cut.json")
+    o, cam = {"--" + k: v for k, v in c.items()}, npz.replace(".layers.npz", ".camera.json")
+    cut = os.path.join(EDIT, "cut.json")
     if os.path.exists(cut):                                                         # as long as the cut has it, and never shorter than the plan
-        sec = max([sec] + [r["frames"] / 24.0 for r in json.load(open(cut))["shots"] if r["id"] == i])
-    o = {"--seconds": sec + 1.0, "--over": sec, "--deliver": "1920x1080", **{"--" + k: v for k, v in c.items()}}
-    if "--move" in o or "--wind" in o:
-        cam = json.load(open(npz.replace(".layers.npz", ".camera.json")))
+        S = json.load(open(cut))["shots"]
+        k = next((k for k, r in enumerate(S) if r["id"] == i), None)
+        if k is not None:
+            sec = max(sec, S[k]["frames"] / 24.0)
+            if "--move" not in o and "--move" not in extra:
+                o.update(travels(S, k, npz, cam))
+    o = {"--seconds": sec + 1.0, "--over": sec, "--deliver": "1920x1080", **o}
+    if "--move" in {**o, **extra} or "--wind" in o:
+        cam = json.load(open(cam))
         o.update({"--lens": cam["lens"], "--shift": "/".join(str(v) for v in cam["shift"]), "--plane": o.get("--plane", cam["focus"])})
-        o.setdefault("--move", "hold")
     o.update(extra)
     marks(i, sec, o)
     clip(npz, o.get("--out", os.path.join(OUT, "..", "clips", i + ".mp4")), o)

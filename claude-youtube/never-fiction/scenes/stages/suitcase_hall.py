@@ -68,8 +68,8 @@ def finish():
     c = sc.cycles
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect, c.sample_clamp_direct = 5.0, 0.0
-    c.transparent_max_bounces, c.max_bounces, c.transmission_bounces = 16, 10, 8
-    c.diffuse_bounces, c.glossy_bounces = 5, 4
+    c.transparent_max_bounces, c.max_bounces, c.transmission_bounces = 8, 7, 5
+    c.diffuse_bounces, c.glossy_bounces = 5, 3
     sc.world = sc.world or bpy.data.worlds.new("morning")
     k.glow_round_lights(threshold=1.6, strength=0.30, size=0.40)
 

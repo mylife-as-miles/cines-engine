@@ -38,7 +38,7 @@ OCIO = glob.glob("/root/venv-bpy/lib/python3*/site-packages/bpy/*/datafiles/colo
 HALO = ((2.2, 0.040), (8.0, 0.034), (30.0, 0.034), (110.0, 0.026))               # (sigma in pixels at 1080 lines, share): light scattered in a lens
 GRADE = ("curves=r='0/0.010 0.25/0.232 0.5/0.518 0.78/0.822 1/0.995':g='0/0.014 0.25/0.236 0.5/0.505 0.78/0.795 1/0.980':"
          "b='0/0.032 0.25/0.250 0.5/0.492 0.78/0.755 1/0.945',"
-         "eq=saturation=1.16,format=rgb24,vignette=angle=PI/5.6,noise=alls=4:allf=u")     # shoot.py's print, for the desk
+         "eq=saturation=1.16,format=rgb24,vignette=angle=PI/9,noise=alls=10:allf=u")     # shoot.py's print, for the desk
 
 
 # ---------------------------------------------------------------- developing (numpy only)
@@ -527,6 +527,201 @@ def shapes(box):
     return np.concatenate(T)
 
 
+# ---------------------------------------------------------------- planes: a picture in depth, each part of it whole (romania_table_move.py)
+def pick(plan, name):
+    """Which plane of a plan [(name, "begins begins ..."), ...] a thing belongs to, by how its name begins; the plane without words takes the rest."""
+    for i, (_, words) in enumerate(plan):
+        if words and name.startswith(tuple(words.split())):
+            return i
+    return next(i for i, (_, words) in enumerate(plan) if not words)
+
+
+def _round(m, r):
+    """How many of the pixels in the square of 2r+1 round each one are set."""
+    n = 2 * r + 1
+    s = np.pad(np.pad(m, r, mode="edge").astype(np.int32), ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+    return s[n:, n:] - s[:-n, n:] - s[n:, :-n] + s[:-n, :-n]
+
+
+def boxes(cam, Z, shift=0.045):
+    """Which part of each plane is ever seen, past what stands before it and on the way of the camera: (x0, y0, x1, y1) or None. Z: depths, far to near, 0 = nothing."""
+    h, w = Z[0].shape
+    out, cover = [None] * len(Z), np.zeros((h, w), bool)
+    for i in reversed(range(len(Z))):
+        on = Z[i] > 0
+        if not on.any():
+            continue
+        g = int(math.ceil(float(np.max(live.coc(cam, np.percentile(Z[i][on], (3, 97))))) / 2)) + 3
+        see = (_round(on, g) > 0) & ~cover
+        if see.any():
+            y, x = np.nonzero(see.any(1))[0], np.nonzero(see.any(0))[0]
+            out[i] = (max(0, int(x[0]) - 4), max(0, int(y[0]) - 4), min(w, int(x[-1]) + 5), min(h, int(y[-1]) + 5))
+        r = g + int(shift * w)
+        cover |= _round(on, r) == (2 * r + 1) ** 2
+    return out
+
+
+def _passes(items, res, tmp, clean=()):
+    """One render. items {name: pass}; those in `clean` are denoised with the albedo and normal of the same render. {name: (h, w, 3)}"""
+    import shutil
+
+    import bpy
+    sc = bpy.context.scene
+    d = os.path.join(tmp, "p")
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d)
+    before = sc.compositing_node_group
+    tree = bpy.data.node_groups.new("one plane", "CompositorNodeTree")
+    try:
+        tree.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl, out, wr = tree.nodes.new("CompositorNodeRLayers"), tree.nodes.new("NodeGroupOutput"), tree.nodes.new("CompositorNodeOutputFile")
+        rl.scene = sc
+        tree.links.new(rl.outputs["Image"], out.inputs["Image"])
+        wr.format.media_type, wr.format.file_format = "IMAGE", "OPEN_EXR"
+        wr.format.color_mode, wr.format.color_depth, wr.format.exr_codec = "RGB", "32", "ZIP"
+        wr.file_output_items.clear()
+        wr.directory, wr.file_name = d, "g_"
+        sock = {s.name: s for s in rl.outputs}
+        for n, q in items.items():
+            s = sock[q]
+            if n in clean:
+                dn = tree.nodes.new("CompositorNodeDenoise")
+                for a, v in (("HDR", n != "m_alpha"), ("Prefilter", "Accurate"), ("Quality", "High")):
+                    if a in dn.inputs:
+                        dn.inputs[a].default_value = v
+                tree.links.new(s, dn.inputs["Image"])
+                tree.links.new(sock["Denoising Albedo"], dn.inputs["Albedo"])
+                tree.links.new(sock["Denoising Normal"], dn.inputs["Normal"])
+                s = dn.outputs[0]
+            tree.links.new(s, wr.inputs[wr.file_output_items.new("RGBA", "lg_" + n).name])
+        sc.compositing_node_group = tree
+        sc.render.use_compositing = True
+        sc.render.filepath = os.path.join(d, "plate.png")
+        bpy.ops.render.render(write_still=True)
+        files = [os.path.join(a, f) for a, _, fs in os.walk(d) for f in fs if f.endswith(".exr")]
+        L = {}
+        for n in items:
+            hit = [f for f in files if f"lg_{n}." in os.path.basename(f) or f"lg_{n}0" in os.path.basename(f)]
+            if len(hit) != 1:
+                raise RuntimeError(f"pass {n}: {hit} of {files}")
+            L[n] = np.nan_to_num(np.maximum(_array(hit[0], res), 0.0))
+        return L
+    finally:
+        sc.compositing_node_group = before
+        bpy.data.node_groups.remove(tree)
+
+
+def render_planes(plan, samples, res, tmp, threshold=None):
+    """The camera's picture in planes. Each plane is rendered with the others gone from the camera's eye only: it is whole behind what stands before
+    it, has its own soft edge, and the light and the shadows of everything in the room. Only what can be seen of it is rendered. A pinhole look at one
+    sample says how far everything is. [dict(name, box, alpha or None, depth, light {group: (h, w, 3)})], far to near."""
+    import time
+
+    import bpy
+    sc, vl = bpy.context.scene, bpy.context.view_layer
+    c, r, d = sc.cycles, sc.render, sc.camera.data
+    groups = [g.name for g in vl.lightgroups if not g.name.startswith("m_")]
+    r.engine, c.device, c.use_denoising, c.use_light_tree = "CYCLES", "CPU", False, True
+    vl.cycles.denoising_store_passes = vl.use_pass_z = True
+    r.resolution_x, r.resolution_y = res
+    r.resolution_percentage = 100
+    r.image_settings.file_format = "PNG"
+    sc.view_settings.view_transform = "AgX"
+    was = (c.samples, c.use_adaptive_sampling, d.dof.use_dof, r.filepath, c.max_bounces, r.film_transparent, r.use_persistent_data)
+    obs = [o for o in sc.objects if o.type not in ("EMPTY", "CAMERA") and not o.hide_render and o.visible_camera]
+    of = {o.name: pick(plan, o.name) for o in obs}
+
+    def eye(i):
+        for o in obs:
+            see = i is None or of[o.name] == i
+            if o.visible_camera != see:
+                o.visible_camera = see
+    t0, out = time.time(), []
+    try:
+        r.use_persistent_data = True
+        c.samples, c.use_adaptive_sampling, d.dof.use_dof, c.max_bounces, r.film_transparent = 1, False, False, 1, True
+        Z = []
+        for i in range(len(plan)):
+            eye(i)
+            z = _passes({"m_depth": "Depth"}, res, tmp)["m_depth"][..., 0]
+            Z.append(np.where(z < 1.0e4, z, 0.0))
+        BOX = boxes(lens(res), Z)
+        d.dof.use_dof, c.max_bounces = was[2], was[4]
+        c.samples, c.use_adaptive_sampling = samples, bool(threshold)
+        if threshold:
+            c.adaptive_threshold, c.adaptive_min_samples = threshold, max(8, samples // 2)
+        t1 = time.time()
+        for i, (n, _) in enumerate(plan):
+            b = BOX[i]
+            if b is None:
+                continue
+            t = time.time()
+            eye(i)
+            first = not out
+            r.film_transparent = not first
+            r.use_border = r.use_crop_to_border = True
+            r.border_min_x, r.border_max_x = (b[0] + 0.01) / res[0], (b[2] + 0.01) / res[0]
+            r.border_min_y, r.border_max_y = (res[1] - b[3] + 0.01) / res[1], (res[1] - b[1] + 0.01) / res[1]
+            q = {g: f"Combined_{g}" for g in groups}
+            if not first:
+                q["m_alpha"] = "Alpha"
+            L = _passes(q, (b[2] - b[0], b[3] - b[1]), tmp, tuple(q))
+            a = None if first else np.clip(L.pop("m_alpha")[..., 0], 0, 1)
+            out.append(dict(name=n, box=b, alpha=a, depth=Z[i][b[1]:b[3], b[0]:b[2]], light=L))
+            print(f"PLANE {n} {b[2] - b[0]}x{b[3] - b[1]} at {b[0]},{b[1]}: {sum(v == i for v in of.values())} things, {time.time() - t:.0f} s", flush=True)
+        share = sum((p["box"][2] - p["box"][0]) * (p["box"][3] - p["box"][1]) for p in out) / (res[0] * res[1])
+        print(f"PLANES {len(out)} at {res[0]}x{res[1]}, {samples} samples: {share:.2f} pictures, looks {t1 - t0:.0f} s, light {time.time() - t1:.0f} s", flush=True)
+    finally:
+        eye(None)
+        r.use_border = r.use_crop_to_border = False
+        c.samples, c.use_adaptive_sampling, d.dof.use_dof, r.filepath, c.max_bounces, r.film_transparent, r.use_persistent_data = was
+    return out
+
+
+def in_planes(c, path, samples, res, tmp, exposure, threshold=None):
+    """A camera with `planes`: rendered a little wider than the picture (`over`), so that there is something at its edges when the camera goes by."""
+    import bpy
+    d = bpy.context.scene.camera.data
+    over = c.get("over", 1.10)
+    wide = tuple(int(round(q * over / 8)) * 8 for q in res)
+    was = d.lens, d.dof.aperture_fstop
+    try:
+        d.lens, d.dof.aperture_fstop = was[0] * res[0] / wide[0], was[1] * res[0] / wide[0]
+        bpy.context.view_layer.update()
+        cam = lens(wide)
+        panes, items = mattes(cam, c.get("state", ""))
+        for o in panes:
+            bpy.data.objects.remove(o)
+        plan = c["planes"]
+        for it in items:
+            it["plane"] = plan[pick(plan, it["name"])][0]
+        P = render_planes(plan, samples, wide, tmp, threshold)
+    finally:
+        d.lens, d.dof.aperture_fstop = was
+    meta = dict(cam=cam, over=wide[0] / res[0], alive=items, gains=c.get("gains", {}), states=c.get("states", {}), exposure=exposure, planes=[dict(name=p["name"], box=p["box"], groups=list(p["light"])) for p in P])
+    A = {}
+    for j, p in enumerate(P):
+        A.update({f"p{j}_{n}": np.minimum(a, 6.0e4).astype(np.float16) for n, a in p["light"].items()})
+        A[f"p{j}_m_depth"] = p["depth"].astype(np.float32)
+        if p["alpha"] is not None:
+            A[f"p{j}_m_alpha"] = p["alpha"].astype(np.float16)
+    kept_ = path.replace(".png", ".planes.npz")
+    np.savez_compressed(kept_, meta=np.array(json.dumps(meta)), **A)
+    return kept_
+
+
+def from_planes(c, name, kept_, path, res, t=1.0):
+    """Every state of the camera as a picture with its depth, and a second one without the things that stand nearest (`back`), for a camera that goes by."""
+    final = os.path.basename(path).startswith("final_")
+    for s in [c.get("finals") or c.get("state", "day").split()[0], *c.get("states", {})]:
+        other = s in c.get("states", {})
+        p = os.path.join(os.path.dirname(path), f"final_{c.get('cam', name)}_{s}.png") if final else path.replace(".png", f"_{s}.png") if other else path
+        for tail, more in (("", []),) + ((("_back", ["but=" + ",".join(c["back"].split())]),) if c.get("back") else ()):
+            o = p.replace(".png", tail + ".png")
+            subprocess.run([os.environ.get("GFXPY", "/root/venv-gfx/bin/python"), "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "romania_table_move.py"), kept_, o, "size=1920x1080" if final else f"size={res[0]}x{res[1]}",
+                            f"t={t}", "depth=" + o.replace(".png", ".layers.npz")] + more + ([f"state={s}"] if other else []), check=True)
+
+
 def install(cameras, grade=None, exposure=0.0):
     """Make this the way setkit renders. If a layer goes wrong the plain render is made instead: a picture is never lost."""
     import shutil
@@ -555,6 +750,8 @@ def install(cameras, grade=None, exposure=0.0):
         for o in flames:
             o.visible_camera = o.visible_transmission = False
         try:
+            if c.get("planes"):
+                return from_planes(c, name, in_planes(c, path, samples, res, tmp, exposure, kw.get("noise_threshold")), path, res, c.get("t", 1.0))
             cam = lens(res)
             panes, items = mattes(cam, c.get("state", ""))
             base = c.get("gains", {})

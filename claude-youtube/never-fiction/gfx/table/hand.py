@@ -52,7 +52,7 @@ def turn(axis, deg):
 
 class Hand:
     def __init__(s, e, name="student-a", sleeve=(.045, .048, .055), skin=(1.0, 1.0, 1.0), tag=""):
-        z = cut(name); s.e, s.tag = e, tag; s.g = {k: dict(x=np.c_[z[k + "_x"], np.ones(len(z[k + "_x"]))], n=z[k + "_n"], uv=np.c_[z[k + "_uv"][:, 0], 1 - z[k + "_uv"][:, 1]], i=z[k + "_i"].astype("i4"), j=z[k + "_j"], w=z[k + "_w"], names=list(z[k + "_names"]), inv=np.linalg.inv(z[k + "_rest"])) for k in ("skin", "sleeve")}
+        z = cut(name); s.e, s.tag, s.body = e, tag, name; s.g = {k: dict(x=np.c_[z[k + "_x"], np.ones(len(z[k + "_x"]))], n=z[k + "_n"], uv=np.c_[z[k + "_uv"][:, 0], 1 - z[k + "_uv"][:, 1]], i=z[k + "_i"].astype("i4"), j=z[k + "_j"], w=z[k + "_w"], names=list(z[k + "_names"]), inv=np.linalg.inv(z[k + "_rest"])) for k in ("skin", "sleeve")}
         q = s.g["skin"]; s.rest = {n: m for n, m in zip(z["skin_names"], z["skin_rest"])}; s.up = dict(zip(z["skin_names"], z["skin_up"])); s.local = {n: np.linalg.inv(s.rest[s.up[n]]) @ s.rest[n] for n in s.rest if s.up[n] in s.rest}; s.order = []
         while len(s.order) < len(s.rest): s.order += [n for n in s.rest if n not in s.order and (s.up[n] in s.order or s.up[n] not in s.rest)]
         s.knuckles = s.local["middle_metacarpal_r"] @ s.local["middle_01_r"]; X = q["x"]; r = s.rest["middle_03_r"]; s.now = {}
@@ -88,10 +88,11 @@ SPAN = dict(finger=((-25, 85), (-5, 100), (-10, 65), (-14, 14)), thumb=((-35, 40
 def fit(h, tips, at, along, back, pose=None, box=None, floor=None, wrist=(0, 0, 0), ease=1.0, rounds=40, tries=6, keep=(1.0, 1.0), seed=3, name=""):
     """The pose in which fingertips stand where they are wanted. tips: {finger: (x, y, z[, nx, ny, nz])} in mm, where the pad touches and which way
     it presses; at, along, back: a first guess of where the hand stands; box: (half x, half y, half z) of a thing round the origin that no part of
-    the hand may enter; floor: nothing may sink under this height (mm). All in the frame of the thing that is held. ease: how strongly the
+    the hand may enter; floor: nothing may sink under this height (mm), or under the plane (nx, ny, nz, height). All in the frame of the thing that is held. ease: how strongly the
     fingers want to lie as in `pose`; keep: how strongly the hand wants to stay at its guess (place, turning). Returns dict(at, along, back,
     index=..., ..., wrist) for Hand.items, still in that frame: see placed()."""
     p0 = {**EASY, **(pose or {})}; x0 = np.array([0] * 6 + [(list(p0[f]) + [0])[k] for f, k in FREE], float); R0 = np.stack([np.array(along, float) / np.linalg.norm(along), np.array(back, float)], 0); R0[1] -= R0[0] * (R0[0] @ R0[1]); R0[1] /= np.linalg.norm(R0[1])
+    fl = None if floor is None else np.array(floor if np.ndim(floor) else (0, 0, 1, floor), float)
     span = lambda e: [SPAN["thumb" if f == "thumb" else "finger"][k][e] for f, k in FREE]; lo, hi = np.array([-60] * 3 + [-60] * 3 + span(0), float), np.array([60] * 3 + [60] * 3 + span(1), float); own = np.array([.55 if f in tips else 1.6 for f, k in FREE]) * np.array([1.6 if k == 3 and f != "thumb" else 1.0 for f, k in FREE])
 
     def full(x):
@@ -110,10 +111,10 @@ def fit(h, tips, at, along, back, pose=None, box=None, floor=None, wrist=(0, 0, 
             for i, a in enumerate(P + [(P[i] + P[i + 1]) / 2 for i in range(3)]):
                 w = r[i] if i < 4 else (r[i - 4] + r[i - 3]) / 2
                 if b is not None: d = np.abs(a) - b; e.append(max(w - np.linalg.norm(np.maximum(d, 0)) - min(d.max(), 0), 0) * 1.5)
-                if floor is not None: e.append(max(floor + w - a[2], 0) * 1.5)
+                if fl is not None: e.append(max(fl[3] + w - fl[:3] @ a, 0) * 1.5)
         w = G["hand_r"][:3, 3] / MM
         if b is not None: d = np.abs(w) - b; e.append(max(21 - np.linalg.norm(np.maximum(d, 0)) - min(d.max(), 0), 0))
-        if floor is not None: e.append(max(floor + 20 - w[2], 0))
+        if fl is not None: e.append(max(fl[3] + 20 - fl[:3] @ w, 0))
         return np.array(e + list(x[:3] / 9.0 * keep[0]) + list(x[3:6] / 8.0 * keep[1]) + list((x[6:] - x0[6:]) / 13.0 * own * ease))
     best = None; rng = np.random.default_rng(seed)
     for k in range(tries):
@@ -129,6 +130,17 @@ def fit(h, tips, at, along, back, pose=None, box=None, floor=None, wrist=(0, 0, 
         if best is None or r @ r < best[0]: best = (r @ r, x)
     o = full(best[1]); h.now = h.bones(**o); print(f"hold {name}: cost {best[0]:.1f},", {f: round(float(np.linalg.norm(h.tip(f) - np.array(t[:3]))), 1) for f, t in tips.items()}, "mm off", flush=True); return o
 
+
+def hold(h, name, *a, **k):
+    """fit(), kept: a hold is looked for once (its numbers belong to that body, so they are kept beside it)."""
+    import hashlib
+    f = KEEP / "holds.json"; d = json.loads(f.read_text()) if f.exists() else {}; key = f"{name} {h.body} {hashlib.md5(repr((a, sorted(k.items()), sorted(EASY.items()))).encode()).hexdigest()[:8]}"
+    if key not in d: o = fit(h, *a, name=name, **k); d = json.loads(f.read_text()) if f.exists() else {}; d = {q: v for q, v in d.items() if not q.startswith(f"{name} {h.body} ")}; d[key] = {q: np.round(np.array(v, float), 4).tolist() for q, v in o.items()}; f.write_text(json.dumps(d, indent=1))
+    return {q: np.array(v, float) for q, v in d[key].items()}
+
+def opened(o, by=1.0, up=(0, 0, 0)):
+    """The same hold with its fingers let go: knuckles and joints straighten, the thumb swings out; up: the hand moves (mm, same frame)."""
+    f = {q: np.array(o[q]) - by * np.array((11, 12, 5, 0)) for q in FINGERS}; return dict(o, at=np.array(o["at"]) + np.array(up, float), thumb=np.array(o["thumb"]) - by * np.array((14, 0, 6, 10)), **f)
 
 def placed(o, root):
     """A pose found by fit(), carried along by the thing it holds (root: 4 x 4 in metres)."""

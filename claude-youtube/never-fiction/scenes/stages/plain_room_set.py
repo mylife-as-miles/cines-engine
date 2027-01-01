@@ -13,6 +13,7 @@ import numpy as np
 import drive_night_geo as g
 import plain_room_cloth as pc
 import shared_hall_mats as mm
+import shared_hall_set as hs
 from drive_night_geo import Frame, Noise, Parts, smooth
 from drive_night_mats import keep
 from drive_night_nodes import Mat, S, lin
@@ -503,6 +504,46 @@ def snib(fr, u0, u1):
     B.rod(fr(k, 0.004, z), fr(k, 0.012, z), 0.0095, 0.0085, 0, 20)
     B.beam(fr(k - 0.014, 0.016, z + 0.004), fr(k + 0.014, 0.016, z - 0.004), 0.008, 0.009, 0, c=0.003, up=(0, 1, 0))
     B.obj("door_turn", mm.metal("#B3AFA4", 0.30), shade=True, sharp=32)
+
+
+def heating(x0=0.93, x1=1.83, z0=0.150, z1=0.590):
+    """The radiator under the window, as in every such room, with a thermostat head on one valve."""
+    o = hs.radiator(0.0, x0, x1, z0, z1)
+    o.name, o.rotation_euler, o.location = "room_radiator", (0, 0, -math.pi / 2), (0, D, 0)      # built along a wall at the left; turned to the window wall
+    B = Parts(99)
+    x, y = x1 + 0.030, D - 0.050
+    B.rod((x, y, z0 + 0.082), (x, y, z0 + 0.098), 0.0150, 0.0150, 1, 26)
+    B.rod((x, y, z0 + 0.098), (x, y, z0 + 0.104), 0.0195, 0.0215, 0, 30)
+    B.rod((x, y, z0 + 0.104), (x, y, z0 + 0.158), 0.0215, 0.0205, 0, 30)
+    B.rod((x, y, z0 + 0.158), (x, y, z0 + 0.170), 0.0205, 0.0140, 0, 30)
+    for i in range(18):                                                                       # the ribs one turns it by
+        a = 2 * math.pi * i / 18
+        B.beam((x + 0.0210 * math.cos(a), y + 0.0210 * math.sin(a), z0 + 0.110), (x + 0.0204 * math.cos(a), y + 0.0204 * math.sin(a), z0 + 0.155), 0.0034, 0.0034, 0, c=0.0010)
+    B.obj("radiator_thermostat", [mm.plastic("#D6D3C8", 0.34), mm.metal("#A8A59B", 0.3)], shade=True, sharp=35)
+    return o
+
+
+def socket(y=2.925, z=0.305):
+    """A double switched socket low on the wall beside the cabinet, the lamp's plug in it (square pins, its flex leaving downwards)."""
+    B = Parts(100)
+    fr = Frame((0, y, z), (0, 1, 0), (1, 0, 0))
+    bx = lambda a, b, c, e, p, q, m=0, ch=0.003: B.box((a, p, c), (b, q, e), m, ch, fr)
+    bx(-0.073, 0.073, -0.043, 0.043, 0.0, 0.0092)
+    for s in (-1, 1):
+        u = s * 0.0375
+        bx(u - s * 0.0165 - 0.0052, u - s * 0.0165 + 0.0052, 0.0165, 0.0345, 0.0085, 0.0128, 0, 0.0012)   # its rocker
+        if s > 0:
+            for du, dz, a, b in ((0.0, 0.0180, 0.0016, 0.0040), (-0.011, -0.0060, 0.0032, 0.0016), (0.011, -0.0060, 0.0032, 0.0016)):
+                bx(u + du - a, u + du + a, dz - b, dz + b, 0.0085, 0.0094, 1, 0.0002)
+    for u in (-0.060, 0.060):
+        B.rod(fr(u, 0.0088, 0.0), fr(u, 0.0100, 0.0), 0.0032, None, 2, 12)
+    u = -0.0375                                                                               # the plug: a flat block, wider at its foot
+    bx(u - 0.0245, u + 0.0245, -0.0310, 0.0120, 0.0090, 0.0270, 3, 0.0050)
+    bx(u - 0.0170, u + 0.0170, -0.0250, 0.0060, 0.0265, 0.0310, 3, 0.0030)
+    B.obj("room_socket", [mm.plastic("#D8D5C8", 0.34), mm.plastic("#101010", 0.6), mm.metal("#A9A69A", 0.35), mm.plastic("#CFCBBE", 0.42)], shade=True, sharp=32)
+    p = fr(u, 0.018, -0.031)
+    pts = [p, p + (0.001, -0.001, -0.030), p + (0.013, -0.008, -0.110), p + (0.019, -0.024, -0.185), p + (0.016, -0.042, -0.203), p + (0.004, -0.062, -0.186), p + (-0.010, -0.080, -0.155), p + (-0.0125, -0.105, -0.130), p + (-0.0125, -0.270, -0.060)]     # a slack loop, then up over the skirting and behind the cabinet
+    g.tube("lamp_flex_low", g.spline([tuple(q) for q in pts], 12, False), 0.0027, mm.plastic("#C9C3B2", 0.45), res=3)
 
 
 def switch(fr, u, z=1.105):

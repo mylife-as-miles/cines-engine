@@ -66,9 +66,36 @@ The word recogniser wrote the same words for both, and the sound recogniser hear
 far (564 s, 611 s sounds), one s ended 5.5 dB under the vowels and the rest 6.4 dB or more. `listen_copy.py` prints LOOK if any is
 nearer than 6 dB.
 
+## How the names are said
+
+These hints are in the `SAY` table of `tools/vo_kokoro.py`. They change how a name is said, never which word is said. "Heard" is what a
+recogniser of sounds and a recogniser of words made of it, in sentences that are not the script's.
+
+| Name | Said | Hint | Without the hint | Heard |
+| --- | --- | --- | --- | --- |
+| Maria | muh-REE-uh | `məɹˈiə` | MAH-ree-uh ("Mario") | Maria |
+| Saceanu | suh-CHAH-noo | `səʧˈɑnˈu` | say-SAH-noo | right in 11 of 12 sentences |
+| Ina | EE-nuh | `ˈinə` | in-AY ("An ace") | Ina |
+| Suci | SOOCH, one syllable | `sˈuʧ` | SOO-sigh ("Seuss") | "Sooch", "Such" |
+| Emi | EM-ee | `ˈɛmi` | the same | "Emmy" |
+| Tividale | TIV-i-dale | `tˈɪvɪdˌAl` | the same | Tividale |
+| Worcester | WUUS-ter, as in "wood" | `wˈʊstəɹ` | the same | Worcester |
+
+- **Right with no hint:** Samantha Lewis, Benjamin Day, Dexter, Romania, the West Midlands, Mr Justice Bryan, Dudley.
+- **In the table but no longer in the script:** Redditch, Worcestershire (WUUS-ter-shur), Wolverhampton (wul-ver-HAMP-tun), Birmingham
+  (BUR-ming-um), Micra (MY-kruh), Nissan, Airbnb, allege.
+- **The end of Saceanu.** The first hint, `səʧˈɑnˌu`, is the one in the test the author has. It was right there, but at the end of a
+  sentence its last sound weakened to "noh" (10 of 12 test sentences). The hint above keeps "noo" and leaves the stress on CHAH: the
+  last syllable stays 10 to 25 dB softer. In the middle of a line the two sound almost the same.
+- **Possessives** ("Maria's") get the right ending by themselves.
+- **No word in the final script has to be guessed.** The pronunciation of all 73 rows was read through on 1 January 2027, and every
+  word that can be said two ways came out right: "read out", "the record", "the wounds", "he used that".
+
 ## Numbers and times
 
 The voice reads some digits wrongly: 999 as "nine hundred ninety-nine", 12.50am as "twelve point five am", 3.42 as "three point four
 two". The recorder puts these into words before the voice sees them: "nine nine nine", "twelve fifty in the morning", "three
 forty-two". Years are right as digits. Write dates as "the fourth of December": "4 December" comes out as "four December".
-The script already writes its times in words, which is the safest way.
+The script already writes its times in words, which is the safest way. All of these were heard right: "three thirty-five", "ten
+twenty-two", "twelve fifty", "about two twenty", "about two forty", "more than a hundred and seventy", "twenty-five years and eight
+months", "the twentieth of December, 2025".

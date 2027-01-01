@@ -27,14 +27,16 @@ import film as F  # noqa: E402
 from prints import font  # noqa: E402
 
 PLATE = ROOT / "out/stages/drive_night/final_title_mist.png"
-ROWS = [("THE", "MURDER"), ("THAT", "WAS NEVER"), ("", "FICTION")]        # left of the trunk, right of it
-# where the block stands: the foot of its last row at the trunk (picture, 0..1), how far off (m), a capital's height (m), how far it turns
-# away (degrees, its right end further off), the free strip for the trunk (half of it, of a capital), from row to row, between letters
-PUT = dict(at=(.6712, .5510), far=17.5, cap=.370, turn=13.0, gap=.50, lead=1.56, track=.086, thick=.060, weight=650)
-LAMP = dict(post=(.9047, .7175), high=5.45)                                # the foot of the lamp post in the picture; its light over the camera's height (m)
-COLD, SHADE, MIST = np.array((.835, .935, 1.0), np.float32), np.array((.060, .078, .092), np.float32), np.array((.300, .368, .405), np.float32)
+ROWS = [("THE", "MURDER", .050), ("THAT", "WAS NEVER", .085), ("", "FICTION", .050)]      # left of the trunk, right of it; between the big letters (of their height)
+# where the block stands: the foot of its last row at the trunk's axis (picture, 0..1), how far off (m), how far it turns away (degrees, its
+# right end further off), the height of the small capitals left of the trunk (m) and the space between them (of their height), from the axis to
+# the small words and to the big ones (m), how wide the big ones are, all three alike (m), the air between two rows (m), the letters' depth (m)
+PUT = dict(at=(.6716, .5648), far=17.0, turn=13.0, cap=.356, track=.040, left=.262, right=.222, wide=4.00, air=.142, thick=.058, weight=650)
+LAMP = (6.1, 4.95, 12.9)                                                    # the street lamp's light: metres right of the camera, above it, before it
+COLD, SHADE, MIST = np.array((.775, .905, 1.0), np.float32), np.array((.060, .078, .092), np.float32), np.array((.300, .368, .405), np.float32)
 SHIFT = .090                                                                # the camera's lens is shifted up by this much of its width
-MOVE = {"truck": -.40, "hold": [.45, .55]}
+MOVE = {"truck": -.56, "hold": [.45, .55], "wall": 48.0}                     # the camera goes this far to the left (m): the trunk slides about 20 pixels against the letters; the sky stands 48 m off
+CROWN = (1046, 1672, 405)                                                   # where the bare crowns are, of 1920: from, to, down to
 OFF = (.25, 2.3)                                                           # when the mist moves off them (s)
 SECONDS = next(q["sec"] for q in json.loads((ROOT / "design/shotplan.json").read_text())["shots"] if q["id"] == "0.07a")
 
@@ -46,18 +48,31 @@ def grade():
 
 
 def setting(px=200):
-    """The rows as a picture: how much of each sample is letter. px = a capital's height. Returns it and where the block's origin lies in it
-    (the trunk's axis, the foot of the last row)."""
-    f = font("serif", 100, PUT["weight"]); cap = -f.getBounds([f.unicharToGlyph(ord("H"))])[0].top(); f = font("serif", 100 * px / cap, PUT["weight"]); tr = PUT["track"] * px; rows = []
-    def line(text):
-        x, o = 0.0, []
-        for a, b in zip(text, text[1:] + " "): o.append((a, x)); x += f.measureText(a + b) - f.measureText(b) + tr
-        return o, x - tr
-    for i, (a, b) in enumerate(ROWS):
-        y = -(len(ROWS) - 1 - i) * PUT["lead"] * px; (A, wa), (B, wb) = line(a) if a else ([], 0.0), line(b); rows += [(c, x - wa - PUT["gap"] * px, y) for c, x in A] + [(c, x + PUT["gap"] * px, y) for c, x in B]
-    pad = px * .6; x0, x1 = min(x for _, x, _ in rows) - pad, max(x for _, x, _ in rows) + px * 1.1 + pad; y0, y1 = min(y for *_, y in rows) - px - pad, pad; W, H = round(x1 - x0), round(y1 - y0); s = skia.Surface.MakeRasterN32Premul(W, H); c = s.getCanvas(); c.clear(0); k = skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)
-    for ch, x, y in rows: c.drawString(ch, x - x0, y - y0, f, k)
-    return s.toarray()[..., 3].astype(np.float32) / 255, px, (-x0, -y0)
+    """The rows as a picture: how much of each sample is letter. px = a small capital's height. Returns it and where the block's origin lies
+    in it (the trunk's axis, the foot of the last row). The big words are as large as makes them all equally wide."""
+    u = px / PUT["cap"]; f0 = font("serif", 100, PUT["weight"]); cap = -f0.getBounds([f0.unicharToGlyph(ord("H"))])[0].top() / 100; ink = lambda f, c: f.getBounds([f.unicharToGlyph(ord(c))])[0]
+    def line(text, high, track):
+        f = font("serif", high / cap, PUT["weight"]); x, o = 0.0, []
+        for a, b in zip(text, text[1:] + " "): o.append((a, x)); x += f.measureText(a + b) - f.measureText(b) + track * high
+        a, b = ink(f, text[0]).left(), o[-1][1] + ink(f, text[-1]).right(); return f, [(c, x - a) for c, x in o], b - a                          # from ink to ink
+    rows, foot, block = [], 0.0, []
+    for a, b, track in ROWS[::-1]:
+        w = line(b, 100.0, track)[2]; high = PUT["wide"] * u / w * 100; f, B, _ = line(b, high, track); rows += [(f, c, PUT["right"] * u + x, -foot) for c, x in B]; block.append(high / u)
+        if a: f, A, w = line(a, px, PUT["track"]); rows += [(f, c, x - w - PUT["left"] * u, -foot) for c, x in A]
+        foot += high + PUT["air"] * u
+    pad = px * .6; x0, x1 = min(q[2] for q in rows) - pad, (PUT["right"] + PUT["wide"]) * u + pad; y0, y1 = -(foot - PUT["air"] * u) - pad, pad; W, H = round(x1 - x0), round(y1 - y0); s = skia.Surface.MakeRasterN32Premul(W, H); c = s.getCanvas(); c.clear(0); k = skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)
+    for f, ch, x, y in rows: c.drawString(ch, x - x0, y - y0, f, k)
+    return s.toarray()[..., 3].astype(np.float32) / 255, px, (-x0, -y0), block[::-1]
+
+
+def calm(z):
+    """The distance with the crowns' twigs let be: thinner than a pixel, they can't be cut out of the mist behind them without breaking up. So
+    the mist between them goes with them, and round the crowns it gives way softly; the trunk below, before the letters, stays cut out."""
+    H, W = z.shape; k = W / 1920; x0, x1, y1 = (round(q * k) for q in CROWN); y1 = min(H, y1 + round(70 * k)); w = np.where(z > 0, 1 / np.maximum(z, 1e-3), 1 / MOVE["wall"]).astype(np.float32)[:y1, x0:x1]
+    f = max(1, round(k / 1.0)); q = cv2.dilate(w, np.ones((f, f), np.uint8))[::f, ::f]; lo, hi = float(np.percentile(q, 1)), 1 / 12.4; q = np.minimum(q, hi); o = q.copy(); slope = .00042 / k * k
+    for L in np.linspace(lo, hi, 40)[1:]: o = np.maximum(o, L - slope * np.maximum(0, cv2.distanceTransform((q < L).astype(np.uint8), cv2.DIST_L2, 5) - 2.0))
+    o = cv2.GaussianBlur(o, (0, 0), 2.2); o = cv2.resize(o, (w.shape[1], w.shape[0]), interpolation=cv2.INTER_LINEAR); yy, xx = np.mgrid[0:w.shape[0], 0:w.shape[1]].astype(np.float32) / k
+    a = np.clip(xx / 26, 0, 1) * np.clip(((x1 - x0) / k - xx) / 40, 0, 1) * np.clip((CROWN[2] + 60 - yy) / 60, 0, 1); a = a * a * (3 - 2 * a); z = z.copy(); z[:y1, x0:x1] = 1 / (a * o + (1 - a) * w); return z
 
 
 def drift(w, h, seed):
@@ -73,12 +88,13 @@ class Title:
         import depth as E
         import dolly as D
         s.w, s.h = size; a = cv2.imread(str(PLATE))[..., ::-1]; s.plate = a = cv2.resize(a, size, interpolation=cv2.INTER_AREA) if a.shape[1] > s.w else a.copy(); found = E.find(str(PLATE), "title"); assert found or still, "the depth of the street is not there yet"
-        s.f = 35 / 36 * s.w; s.ink, s.px, s.o = setting(); z = None
+        s.f = 35 / 36 * s.w; s.ink, s.px, s.o, s.rows = setting(); z = None
         if found: z, meta = E.load(found, size); s.f = meta["lens_mm"] / meta["sensor_mm"] * s.w
         x, y = PUT["at"]; s.P0 = s.true(x * s.w, y * s.h, PUT["far"]); t = math.radians(PUT["turn"]); s.along, s.up, s.n = np.array((math.cos(t), 0, math.sin(t))), np.array((0, 1.0, 0)), np.array((math.sin(t), 0, -math.cos(t)))
-        gx, gy = LAMP["post"][0] * s.w, LAMP["post"][1] * s.h; far = .55 / ((gy - s.h / 2) / s.f - SHIFT * s.w / s.f); s.lamp = np.array(((gx - s.w / 2) / s.f * far, LAMP["high"], far)); s.face = s.light(); s.a = s.m = None; s.mask = s.before(z)
-        if z is not None: s.a = D.Dolly(a, z, meta, MOVE); s.m = D.Dolly(np.ascontiguousarray(np.repeat((s.mask * 255 + .5).astype(np.uint8)[..., None], 3, -1)), z, meta, MOVE, gl=s.a.c, first=s.a)
-        s.cloud = [drift(1024, 400, k) for k in (11, 12)]; q = s.spot(0, 0)[0], s.spot(0, 1)[0]; print(f"title: lamp {far:.1f} m off, a capital {np.linalg.norm(q[1] - q[0]) * 1920 / s.w:.0f} px of 1920 at the trunk, {s.ink.shape}, depth {'yes' if found else 'not yet'}", flush=True)
+        s.lamp = np.array(LAMP); s.face = s.light(); s.a = s.m = None; s.mask = s.before(z)
+        if z is not None: z = calm(z); s.a = D.Dolly(a, z, meta, MOVE); s.m = D.Dolly(np.ascontiguousarray(np.repeat((s.mask * 255 + .5).astype(np.uint8)[..., None], 3, -1)), z, meta, MOVE, gl=s.a.c, first=s.a)
+        s.cloud = [drift(1024, 400, k) for k in (11, 12)]; u = lambda m: m / PUT["cap"]; k = 1920 / s.w; q = s.spot(0, 0)[0]; r = s.spot(u(PUT["right"] + PUT["wide"]), 0)[0]; m = np.linalg.norm(s.spot(0, 1)[0] - q) / PUT["cap"] * k
+        print(f"title: zoom {s.a.zoom if s.a else 1:.3f}; big capitals {' '.join(f'{h * m:.0f}' for h in s.rows)}, small ones {PUT['cap'] * m:.0f} px of 1080; foot {q[0] * k:.0f},{q[1] * k:.0f}; the block ends at {r[0] * k:.0f},{r[1] * k:.0f}; depth {'yes' if found else 'not yet'}", flush=True)
 
     # ---- places: right, up, forward from the camera, metres
     def true(s, x, y, z): return np.array(((x - s.w / 2) / s.f * z, -((y - s.h / 2) / s.f - SHIFT * s.w / s.f) * z, z))
@@ -92,7 +108,7 @@ class Title:
         """The letters' fronts under the street lamp: round edges, each part as far from the lamp as it is."""
         H, W = s.ink.shape; m = (s.ink > .5).astype(np.uint8); d = cv2.distanceTransform(m, cv2.DIST_L2, 5); b = s.px * .034; k = np.clip(d / b, 0, 1); z = cv2.GaussianBlur(b * .95 * np.sqrt(1 - (1 - k) ** 2), (0, 0), s.px * .008); gy, gx = np.gradient(z); q = 1 / np.sqrt(gx * gx + gy * gy + 1)
         N = (-gx * q)[..., None] * s.along + (gy * q)[..., None] * s.up + q[..., None] * s.n; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); P = s.P0 + ((xx - s.o[0]) / s.px * PUT["cap"])[..., None] * s.along + ((s.o[1] - yy) / s.px * PUT["cap"])[..., None] * s.up
-        L = s.lamp - P; r = np.linalg.norm(L, axis=-1); L = L / r[..., None]; e = np.clip((N * L).sum(-1), 0, 1); base = np.clip(L @ s.n, 0, 1); near = np.linalg.norm(s.lamp - s.where(7.5, 3.6)); fall = (near / r) ** .75
+        L = s.lamp - P; r = np.linalg.norm(L, axis=-1); L = L / r[..., None]; e = np.clip((N * L).sum(-1), 0, 1); base = np.clip(L @ s.n, 0, 1); near = np.linalg.norm(s.lamp - s.where(10.5, 4.6)); fall = (near / r) ** .75
         V = -P / np.linalg.norm(P, axis=-1, keepdims=True); h = L + V; h /= np.linalg.norm(h, axis=-1, keepdims=True); gl = np.clip((N * h).sum(-1), 0, 1) ** 30; old = .5 + (cv2.GaussianBlur(np.random.default_rng(7).standard_normal((H, W)).astype(np.float32), (0, 0), s.px * .16) * s.px * .16 * 3.5).clip(-1, 1) * .5
         return ((.10 + (.42 * e + 1.02 * base) * fall) * (.93 + .12 * old) + .08 * gl * fall).astype(np.float32)[..., None] * COLD
 
@@ -120,11 +136,11 @@ class Title:
         # the letters, from their backs to their fronts
         v = (1 - cover)[..., None]; n = 6; keep = .80                                                                                              # how much of them comes through the mist between us
         for i in range(n, 0, -1): b = (s.lay(s.ink, u_, PUT["thick"] * i / n) * .96)[..., None] * v; o = o * (1 - b) + b * (SHADE * keep + haze * .30 * (1 - keep))
-        b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .45 * face) * 1.55 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.10 * cv2.GaussianBlur(glow, (0, 0), 7 * K) + .07 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
+        b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .62 * face) * 1.36 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.10 * cv2.GaussianBlur(glow, (0, 0), 7 * K) + .07 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
         # mist in front of them: a low pool round their feet, and at first a bank that covers them
         foot = s.spot(0, 0, 0, u_)[0]; cap = PUT["cap"] / s.P0[2] * s.f; low = (yy - foot[1]) / cap; fl = lambda c, v0, sx, sy, oy: cv2.remap(c, np.mod((xx / s.w * sx + v0 * t) * c.shape[1], c.shape[1] - 1), np.clip((yy / s.h * sy + oy), 0, 1) * (c.shape[0] - 1), cv2.INTER_LINEAR)
-        n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2; side_ = np.clip((xx / s.w - .525) / .07, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
-        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = F.ease(*OFF, t); bank = (1 - g) * np.clip((low + 5.6) / 1.6, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - cover))[..., None]
+        n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2; side_ = np.clip((xx / s.w - .490 + .16 * (cl - .5)) / .15, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
+        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = F.ease(*OFF, t); bank = (1 - g) * np.clip((low + 9.4 + 3.6 * (cl - .5)) / 4.2, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - cover))[..., None]
         o = o * (1 - m) + m * haze * (1.42 + 1.3 * (cl[..., None] - .45))
         return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
 

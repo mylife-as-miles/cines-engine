@@ -58,17 +58,40 @@ def _plain(m, solid):
     look = k is not None and k > 0.5 and not any(q in m.name for q in solid)
     undo = []
     for o in [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.inputs["Surface"].is_linked]:
-        was, e = o.inputs["Surface"].links[0].from_socket, nt.nodes.new("ShaderNodeBsdfTransparent" if look else "ShaderNodeEmission")
+        was, e = o.inputs["Surface"].links[0].from_socket, nt.nodes.new("ShaderNodeBsdfTransparent" if look else "ShaderNodeBsdfDiffuse")
+        e.inputs["Color"].default_value = (1, 1, 1, 1) if look else (0, 0, 0, 1)            # black, and nothing that glows: five million glowing triangles take ten minutes to sort
         nt.links.new(e.outputs[0], o.inputs["Surface"])
         undo.append(lambda was=was, o=o, e=e, nt=nt: (nt.links.new(was, o.inputs["Surface"]), nt.nodes.remove(e)))
     return undo
 
 
-def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
+def ground(w, M, cam, r):
+    """A ray that finds nothing below the horizon has slipped through a joint in the ground: it takes the depth around it, or a
+    camera that moves would tear a hole there."""
+    h, n = w.shape
+    k = cam.sensor_width / cam.lens                                                          # the picture's width, one metre away
+    u, v = ((np.arange(n) + 0.5) / n - 0.5 + cam.shift_x) * k, ((0.5 - (np.arange(h) + 0.5) / h) * h / n + cam.shift_y) * k
+    down = (M[2][0] * u[None, :] + M[2][1] * v[:, None] - M[2][2]) < -0.004
+    bad = (w <= 0) & down
+    if not bad.any():
+        return w
+    row = np.arange(h)[:, None]
+    a = np.maximum.accumulate(np.where(bad, -1, row), 0)
+    b = np.minimum.accumulate(np.where(bad, h, row)[::-1], 0)[::-1]
+    col = np.arange(n)[None, :]
+    wa, wb = np.where(a >= 0, w[np.maximum(a, 0), col], 0), np.where(b < h, w[np.minimum(b, h - 1), col], 0)
+    fill = np.where((wa > 0) & (wb > 0), (wa + wb) / 2, np.maximum(wa, wb))
+    print(f"DEPTH: {bad.mean() * 100:.2f} % of the picture lay in joints of the ground, filled", flush=True)
+    return np.where(bad, fill, w)
+
+
+def save(where, name, stage, res=(3840, 2160), solid=(), hide=(), more=None):
     """Depth of the picture the scene's camera takes now. solid: materials that count as solid though one can see through them
-    a little (misted glass); hide: names of objects that are not there (fog, a dark card)."""
+    a little (misted glass); hide: names of objects that are not there (fog, a dark card); more: what else to put beside it."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
     cy, r, cam = sc.cycles, sc.render, sc.camera.data
+    if r.engine != "CYCLES":
+        raise RuntimeError("depth: call drive_night_light.settings() first, this is a Cycles picture")
     t0 = time.time()
     optics = sk.plate_optics(name, sc, res)
     optics.update(blur=bool(cam.dof.use_dof), shift_y=round(cam.shift_y, 5))
@@ -142,7 +165,8 @@ def save(where, name, stage, res=(3840, 2160), solid=(), hide=()):
         for f in undo:
             f()
     far = ~np.isfinite(z) | (z > 5e4) | (z <= 0)
-    np.savez_compressed(os.path.join(where, name + ".depth.npz"), w=np.where(far, 0, 1 / np.where(far, 1, z)).astype(np.float16))
-    json.dump({"stage": stage, "camera": name, **optics, "matrix_world": [list(q) for q in M]}, open(os.path.join(where, name + ".depth.json"), "w"), indent=1)
+    w = ground(np.where(far, 0, 1 / np.where(far, 1, z)).astype(np.float32), M, cam, r)
+    np.savez_compressed(os.path.join(where, name + ".depth.npz"), w=w.astype(np.float16))
+    json.dump({"stage": stage, "camera": name, **optics, "matrix_world": [list(q) for q in M], **(more or {})}, open(os.path.join(where, name + ".depth.json"), "w"), indent=1)
     q = z[~far]
     print(f"DEPTH {name}: {q.min():.2f} .. {np.median(q):.2f} .. {np.percentile(q, 98):.1f} m, sky {far.mean() * 100:.0f} %, {time.time() - t0:.0f} s", flush=True)

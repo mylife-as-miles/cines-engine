@@ -34,10 +34,10 @@ WALL_LESS = .80                                                     # the wall t
 NAME = dict(text="Maria", size=.0086, at=(.1040, .0655))            # the name on the wall: height of its capital, where its foot begins (x, z)
 SHOTS = dict(
     first=dict(seconds=9.1, sun=(58.0, 17.0), sunrgb=(1.075, 1.0, .825), sune=.95, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.400, open=(.145, .505), sway=.0042, drift=.010, gap=.016,
-               eye=((.100, -.560, .170), (.034, -.446, .120)), at=((.007, -.019, .077), (.0, -.020, .0742)), mug=1),
+               eye=((.0378, -.4699, .1229), (.034, -.446, .120)), at=((.002, -.0198, .0745), (.0, -.020, .0742)), mug=1),
     tune=dict(seconds=11.0, sun=(63.0, 9.5), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.268, open=(.120, .302), sway=.0035, drift=-.012, gap=.014,
                eye=((-.030, -.452, .096), (-.030, -.452, .096)), at=((.0, -.020, .0752), (.0, -.020, .0752)), mug=0))
-SHOTS["name"] = dict(SHOTS["first"], seconds=4.7, eye=((.040, -.432, .112), (.054, -.428, .110)), at=((.036, -.020, .0755), (.048, -.020, .0755)), mug=0, name=1, drift=.006)
+SHOTS["name"] = dict(SHOTS["first"], seconds=4.7, eye=((.039, -.430, .111), (.053, -.430, .111)), at=((.035, -.020, .0755), (.049, -.020, .0755)), mug=0, name=1, drift=.006)
 IDS = {"0.03a": ("first", 0.0), "1.01a": ("name", 0.0), "4.17a": ("tune", 0.0), "4.22a": ("tune", 3.0)}
 
 VERT = """#version 450

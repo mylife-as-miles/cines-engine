@@ -18,7 +18,9 @@ Cameras (state)
 
 Moving things run on one clock: pose(camera, t) sets everything to t seconds; AT=<t> in the environment does it for a still.
 Lights that can move without a new render are light groups: bulb (can flicker), pane (the street in the glass), street (what
-comes through the open door), blue (the patrol light), line0..line2 (a step behind the door darkens one after the other), air.
+comes through the open door), blue (the patrol light), line0..line2 (a step behind the door darkens one after the other), air;
+upstairs also rise_left, rise_right (the hall lamp coming up the stairs, with the shadows of the spindles) and touch (the patrol
+light on one door frame). Every picture has one light that explains it; none is warm.
 SPOTS says who stands where; the empties guest_spot, officer_a_spot, officer_b_spot go there, -y of the empty is their front.
 """
 import math
@@ -42,7 +44,7 @@ import shared_hall_set as hs  # noqa: E402
 from drive_night_geo import Frame, Parts  # noqa: E402
 
 EXPOSURE = 0.0
-BULB, COLD = (0.86, 1.0, 0.80), (0.50, 0.77, 1.0)
+BULB, COLD = (0.82, 0.955, 1.0), (0.50, 0.77, 1.0)              # a cheap cold lamp: nothing in this house is warm
 W, LONG, H, UP = hs.W, hs.LONG, hs.H, hs.UP
 
 
@@ -80,6 +82,8 @@ SPOTS = {                                                  # x, y, floor, the wa
     "mat": dict(officer_a=(0.92, -0.30, 0.0, 4.0), officer_b=(0.52, -0.85, -0.15, 0.0)),
 }
 LINE = ("line0", "line1", "line2")
+UPSTAIRS = ("landing", "door_line")
+RISE_L, RISE_R = "rise_left", "rise_right"                  # the hall lamp coming up the stairs, past the spindles, or up the well itself
 STATES = {
     "night": dict(groups=("bulb", "pane", "street", "air")),
     "evening": dict(groups=("bulb", "pane", "street", "air") + LINE),
@@ -87,7 +91,7 @@ STATES = {
 }
 GAINS = dict()
 STATE_GAINS = {"evening": dict(bulb=0.45)}
-TRIM = {}
+TRIM = {"landing": dict(blue=0.0)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
 STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
 SET = {}
 
@@ -189,6 +193,10 @@ def build(cast=True):
     lamp_out = g.spot("lamp_out", (10.9, -6.4, 4.9), 2600, (0.74, 0.87, 1.0), (0.7, 0.3, 0.5), 60, 0.4, 0.11)
     near_out = g.area("sky_out", (1.6, -3.2, 3.4), (3.0, 2.0), 22.0, (0.55, 0.78, 1.0), (0.7, 0.4, 0.8), glossy=False)
     lt.group("street", lamp_out, near_out)
+    # upstairs, the hall lamp as it comes up from below: two places for it, each its own group, one or both in a picture
+    for name, p, q, watt in ((RISE_L, (0.62, 2.05, UP + 0.40), (1.30, LONG, UP + 0.95), 90.0), (RISE_R, (1.30, 1.90, UP - 0.30), (1.20, LONG, UP + 1.05), 90.0)):
+        lt.group(name, g.spot(name, p, watt, BULB, q, 74, 0.7, 0.018))
+    lt.group("touch", g.spot("touch", (1.66, 2.30, UP + 0.55), 60.0, (0.03, 0.17, 1.0), (1.815, 5.30, UP + 1.30), 15, 1.0, 0.05))
     lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))
     for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (0.700, 0.318, 0.025)), ("f_shelf", (0.06, 1.52, 0.95))):
         g.empty(n, p)
@@ -257,15 +265,16 @@ def dress(n):
     """Turn the hall to the state of this camera (a name of CAMERAS, or of the plan)."""
     state, n = os.environ.get("STATE") or CAMERAS[n].get("state", "night"), CAMERAS[n].get("base", n)
     k = STATES[state]
+    names = k["groups"] + (((RISE_L, RISE_R) + (("touch",) if state == "police" else ())) if n in UPSTAIRS else ())
     door = pose(n, float(os.environ.get("AT", STILL.get(n, 0.0))), state)
-    lt.use(k["groups"])
+    lt.use(names)
     for o in bpy.data.objects:
         if o.type == "LIGHT":
-            o.hide_render = bool(o.lightgroup) and o.lightgroup not in k["groups"]
+            o.hide_render = bool(o.lightgroup) and o.lightgroup not in names
     for name in ("line0", "line1", "line2"):
-        bpy.data.objects[name].hide_render = name not in k["groups"]
+        bpy.data.objects[name].hide_render = name not in names
     for name in ("front_door_blue", "blue_in"):                                                  # an open door has the street itself, not its picture in the glass
-        bpy.data.objects[name].hide_render = "blue" not in k["groups"] or door > 30
+        bpy.data.objects[name].hide_render = "blue" not in names or door > 30
     stand(n)
     return n, state, door
 
@@ -289,4 +298,4 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     lt.develop(L, mix, path, exposure, halo=((4, 0.03), (16, 0.03), (60, 0.025)))
     name = os.path.splitext(os.path.basename(path))[0]
     if name.startswith("final_"):
-        dp.save(os.path.dirname(os.path.abspath(path)), name.replace("final_", ""), "shared_hall", solid=("glass",))
+        dp.save(os.path.dirname(os.path.abspath(path)), name, "shared_hall", solid=("glass",))

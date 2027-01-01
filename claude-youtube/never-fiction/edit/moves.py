@@ -1,18 +1,29 @@
 """The camera moves of the plan, as pictures.
 
-    m = spec(cut["shots"], i)                              how far shot i goes, and which part of one longer move it is
+    m = spec(cut["shots"], i)                              how far shot i goes, which way, and which part of one longer move it is
     u = curve(m["n"], m["soft_start"], m["soft_end"])      where the camera is at each frame, 0..1
     Flat(rgb, m, size).frame(u) or Deep(rgb, m, size, z, lens).frame(u)      -> HxWx3, 8 bit
+    move, zoom, share = rig(m, z, lens, size)              the same as numbers for ../521-days-missing/tools/dolly.py, for a clip that makes its own pictures
 
-"push 3%", "track left 6%", "rise 4%", "pull back 5%", "slide past 8%", "drift right", "still": how far the thing that the shot is about
-grows or shifts in the frame from the first to the last picture, in percent of the frame. With the depth of the same picture (depth.py)
-a second camera really travels through the set (../521-days-missing/tools/dolly.py): in and out, sideways, up, never turning, except for
-a drift, which circles what it looks at. Without depth the frame moves over the picture. The picture's border never comes into the frame:
-a move that would show it is made smaller.
+The plan says "push 3%", "track left 6%", "rise 4%", "pull back 5%", "slide past 8%", "drift right", "still". On a telephone that is a still,
+so the film goes further than the plan's words (the lead, 1 January; measured against the last film with speed.py):
+  push, pull back     twice the percent, and the camera circles the thing it looks at, 0.85 degrees in every second: 3 in a shot of three and a half,
+                      never more than 5. A third less with a long lens (50 mm and up), a third more with a wide one (28 and down). So near things
+                      slide against far ones. Shorter than 2.6 seconds: the plan's own percent.
+  drift               the same way round it, to the side the plan says, and 2 % closer
+  rise                half as far again, and 2 % closer
+  track, slide        as the plan says
+  still               1.5 % closer if nothing in the picture lives (light, mist, a flame come as finished clips and are left alone)
+  her photograph      straight in, as the plan says: never round it, never with depth, never bent
+Which way it circles stands in moves.json, for every shot: towards what the shot is about to show, and not the same way as its neighbour.
+`<gfx python> edit/moves.py` lists it all and names neighbours that go the same way.
+
+The percent are of the frame: how far the thing that the shot is about grows or shifts from the first to the last picture. With the depth of
+the same picture (depth.py) a second camera really travels through the set. Without depth the frame moves over the picture. The picture's
+border never comes into the frame: a move that would show it is made smaller, first its turn, then the rest.
 
 A move is already going when its shot begins and still going when it ends, at half its speed: nothing starts or stops with a jerk. Where
 the plan says "goes on", the speed is the same on both sides of the cut, and with the same camera it is one single move.
-By hand:  <gfx python> edit/moves.py "track left 6%"
 """
 import json
 import math
@@ -27,7 +38,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OLD = os.path.join(ROOT, "..", "521-days-missing", "tools")
 SLOW = 0.5                                                           # the speed at a cut, as a share of the speed in the middle
-MOST = dict(zoom=9.0, x=9.0, y=10.0)                                  # no shot goes further than this (percent)
+MOST = dict(zoom=14.0, x=9.0, y=10.0, arc=6.0)                        # no shot goes further than this (percent, degrees)
+TURN, ROUND = 0.85, (2.0, 5.0)                                       # degrees round the subject in a second (as the last film), and at least and at most in a shot
+CLOSER, QUICK = 2.0, 2.6                                             # percent that go with a drift or a rise; a shot shorter than this is quick
+ROOM = 1.16                                                          # the picture is never made larger than this to keep its border out
+MINE = ("_", "hold", "frame", "way", "arc", "push", "still", "straight")         # what the table says to this file; all the rest goes to dolly.py
 
 
 # ------------------------------------------------------------------------------------------------ the words of the plan
@@ -43,28 +58,53 @@ def read(text):
     elif "track" in t: m["x"] = way * (n or 5.0)
     elif "slide" in t: m["x"] = way * (n or 4.0)
     elif "rise" in t: m["y"] = n or 4.0
-    elif "drift" in t: m.update(x=way * (n or 2.5), zoom=1.0, circles=True)
-    elif "focus" in t: m["zoom"] = 1.5                               # the focus itself belongs to the picture's own clip
-    elif "moves" in t or "turns" in t or "goes in" in t or "closes" in t or "fall" in t: m["zoom"] = 1.0        # what moves is in the clip; a still that stands in for it breathes a little
     return m
 
 
-def spec(shots, i):
+def filmed(s, hand):
+    """What the camera does for the plan's words: {"zoom", "x", "y", "arc"}; arc in degrees, + to the right. hand: this shot in the table."""
+    t, sec = (s["move"] or "").lower(), s["frames"] / 24
+    m, way, quick = {**read(t), "arc": 0.0}, hand.get("way", 0), sec < QUICK
+    if s["place"] == "photo": return {**m, "zoom": m["zoom"] or abs(m["x"]), "x": 0.0}      # her photograph: straight, and no further than planned
+    turn = min(TURN * sec, ROUND[1]) if quick else min(max(TURN * sec, ROUND[0]), ROUND[1])
+    if "push" in t or "pull back" in t: m.update(zoom=m["zoom"] * (1 if quick else 2), arc=way * turn)
+    elif "drift" in t: m.update(zoom=CLOSER, arc=(way or (-1 if "left" in t else 1)) * turn)
+    elif "rise" in t: m.update(zoom=CLOSER, y=m["y"] * 1.5)
+    elif "focus" in t: m["zoom"] = 3.0
+    elif not any(m.values()) and not hand.get("still"): m["zoom"] = 1.5      # a still, or what moves in it is not made yet
+    if "push" in hand: m["zoom"] = hand["push"]
+    if "arc" in hand: m.update(arc=(way or 1) * hand["arc"], exact=True)
+    return m
+
+
+def spec(shots, i, hand=None):
     """The move of shot i of the cut: how far, and which part (u0..u1) of its curve. Shots that go on belong to one move."""
+    hand = settings() if hand is None else hand
     a = b = i
     while a > 0 and shots[a].get("goes_on"): a -= 1
     while b + 1 < len(shots) and shots[b + 1].get("goes_on"): b += 1
-    m, first = read(shots[a]["move"]), shots[a]["frames"]
+    m, first = filmed(shots[a], of(hand, shots[a])), shots[a]["frames"]
     c = d = i                                                        # the stretch with the same camera: one picture, one curve
     while c > a and shots[c]["goes_on"] == "same camera": c -= 1
     while d < b and shots[d + 1]["goes_on"] == "same camera": d += 1
     n = sum(s["frames"] for s in shots[c:d + 1])
-    circles = m.pop("circles", False)
-    far = {k: v * n / first for k, v in m.items()}                    # the same speed as in the shot that the plan gives a number for
-    k = min([1.0] + [MOST[q] / abs(v) for q, v in far.items() if v])
-    far = {q: round(v * k, 4) for q, v in far.items()}
+    exact = m.pop("exact", False)
+    far = {k: round(min(max(v * n / first, -MOST[k]), MOST[k]), 4) + 0.0 for k, v in m.items()}      # the same speed as in the shot that the plan gives a number for
     before = sum(s["frames"] for s in shots[c:i])
-    return dict(far, n=n, at=before, soft_start=c == a, soft_end=d == b, **({"circles": True} if circles else {}))
+    return dict(far, n=n, at=before, soft_start=c == a, soft_end=d == b, **({"exact": True} if exact else {}))
+
+
+def settings():
+    """moves.json, the table by hand -> {"place", "place/cam" or shot id: {...}}. Ways are written as two lists of shots, because there one sees them."""
+    f = os.path.join(HERE, "moves.json")
+    if not os.path.exists(f): return {}
+    q = json.load(open(f, encoding="utf8")); t = {k: dict(v) for k, v in {**q.get("places", {}), **q.get("cameras", {}), **q.get("shots", {})}.items()}
+    for word, k, v in (("right", "way", 1), ("left", "way", -1), ("still", "still", True), ("straight", "straight", True)):
+        for i in q.get(word, "").split(): t.setdefault(i, {})[k] = v
+    return t
+
+
+def of(hand, s): return {**hand.get(s["place"], {}), **hand.get(f"{s['place']}/{s['cam']}", {}), **hand.get(s["id"], {})}
 
 
 def curve(n, soft_start=True, soft_end=True):
@@ -155,62 +195,92 @@ def looked_at(z, lens):
     return [.5, .5], float(np.median(m)) if m.size else 10.0
 
 
+def rigged():
+    """dolly.py's camera that also goes straight up ("lift", metres)."""
+    sys.path.insert(0, OLD)
+    import dolly
+
+    class Rig(dolly.Dolly):
+        def pose(self, u):
+            R, T, k = super().pose(u)
+            return R, T + np.array([0, -self.move.get("lift", 0) * (u - self.move.get("mid", .5)), 0]), k
+    return Rig
+
+
+def rig(m, z, lens, size, hold=None, **more):
+    """A move of spec() as numbers for dolly.py: hold, depth, dolly, arc, truck, lift. Returned with the base zoom that keeps the picture's
+    border out, and with how much of the turn and of the rest could be kept (1, 1: all). z, lens: as depth.load() gives them.
+    more: what dolly.py knows besides (near, melt, wires, slats, wall, mirror, plain, calm, depth)."""
+    w, h = size; at, far = looked_at(z, lens); far = more.pop("depth", far)
+    wide = far * lens["sensor_mm"] / lens["lens_mm"]                 # metres across the frame, where the subject is
+    mm = lens["lens_mm"] * 36 / lens["sensor_mm"]
+    arc = m.get("arc", 0) * (1 if m.get("exact") else 2 / 3 if mm >= 50 else 4 / 3 if mm <= 28 else 1)
+
+    def move(k, turn):
+        r = 1 + m["zoom"] * k / 100
+        q = dict(hold=list(hold or at), depth=far, dolly=200 * (r - 1) / (r + 1), arc=arc * turn, truck=m["x"] * k / 100 * wide, lift=m["y"] * k / 100 * wide * h / w, **more)
+        return {a: v for a, v in q.items() if v}
+    k = turn = 1.0
+    need = room(z, lens, move(k, turn))
+    while need > ROOM and (k > .3 or turn > .3):
+        if arc and turn > .55 * k: turn -= .1
+        else: k -= .1; turn = min(turn, k)
+        need = room(z, lens, move(k, turn))
+    return move(k, turn), need + .002, (round(k, 2), round(turn, 2) if arc else 1.0)
+
+
+def stand(z, lens, move):
+    """The travelling camera without its picture, for reckoning only: pose(u) and points(u, xy, z). Returned with 1/depth on a small grid."""
+    Rig = rigged(); import dolly
+    q = Rig.__new__(Rig); n = max(1, z.shape[1] // 480); d = z[n // 2::n, n // 2::n]
+    q.h, q.w, q.move, q.zoom = d.shape[0] // dolly.SS, d.shape[1] // dolly.SS, move, 1.0
+    q.f = lens["lens_mm"] / lens["sensor_mm"] * q.w * dolly.SS; hx, hy = move["hold"]
+    q.zp = move["depth"]; q.pivot = np.array([(hx - .5) * q.w * dolly.SS / q.f, (hy - .5) * q.h * dolly.SS / q.f, 1.0]) * q.zp
+    return q, dolly.inv(d[:q.h * dolly.SS, :q.w * dolly.SS])
+
+
+def room(z, lens, move):
+    """How much larger the picture must be so that its border stays outside at both ends, even for what stands nearest at the border."""
+    q, W = stand(z, lens, move); H, K = W.shape; need = 1.0
+    for u in (0.0, 1.0):
+        R, T, l = q.pose(u)
+        for yy, xx, ax in ((np.arange(H), 0, 0), (np.arange(H), K - 1, 0), (0, np.arange(K), 1), (H - 1, np.arange(K), 1)):
+            yy, xx = np.broadcast_arrays(yy, xx); edge = np.where(xx == 0, 0, xx + 1) if ax == 0 else xx + .5; top = yy + .5 if ax == 0 else np.where(yy == 0, 0, yy + 1)
+            p = np.stack([(edge - K / 2) / q.f, (top - H / 2) / q.f, np.ones(len(xx))], 1) / W[yy, xx][:, None]; v = (p - T) @ R.T
+            side = np.abs(v[:, ax] / v[:, 2]) * q.f * l / ((K, H)[ax] / 2); along = np.abs(v[:, 1 - ax] / v[:, 2]) * q.f * l / ((H, K)[ax] / 2)
+            i = along < 1.05
+            if i.any(): need = max(need, float(np.percentile(1 / np.maximum(side[i], .5), 99)))
+    return need
+
+
 class Deep:
-    """A second camera in the set itself, over the depth of the same picture."""
+    """A second camera in the set itself, over the depth of the same picture. back: what stands behind the near things (depth.behind())."""
 
-    def __init__(s, rgb, m, size, z, lens, hold=None, **more):
-        """more: what dolly.py knows besides (near, melt, wires, slats, wall, mirror, plain, calm, depth)."""
-        sys.path.insert(0, OLD)
-        import dolly
-        w, h = size
+    def __init__(s, rgb, m, size, z, lens, hold=None, back=None, **more):
+        Rig = rigged(); w, h = size
         if rgb.shape[:2] != (h, w): rgb = window(rgb, .5, .5, 1, size)
-        at, far = looked_at(z, lens)
-        far = more.pop("depth", far)
-        wide = far * lens["sensor_mm"] / lens["lens_mm"]             # metres across the frame, where the subject is
-
-        class Rig(dolly.Dolly):
-            """Also goes straight up ("lift", metres)."""
-            def pose(self, u):
-                R, T, k = super().pose(u)
-                return R, T + np.array([0, -self.move.get("lift", 0) * (u - self.move.get("mid", .5)), 0]), k
-
-        def move(k):
-            r, x, up = 1 + m["zoom"] * k / 100, m["x"] * k / 100 * wide, m["y"] * k / 100 * wide * h / w
-            turn = dict(arc=math.degrees(math.atan(x / far))) if m.get("circles") else dict(truck=x)
-            return {q: v for q, v in dict(hold=list(hold or at), depth=far, dolly=200 * (r - 1) / (r + 1), lift=up, **turn, **more).items() if v}
-        k = 1.0
-        while k > .3 and s.room(Rig, z, lens, move(k)) > 1.13: k -= .1
-        s.move, s.share = move(k), k
-        s.d = Rig(rgb, z, lens, s.move)
-        s.d.zoom = max(s.d.zoom, s.room(Rig, z, lens, s.move) + .002)
-
-    @staticmethod
-    def room(Rig, z, lens, move):
-        """How much larger the picture must be so that its border stays outside at both ends, even for what stands nearest at the border."""
-        import dolly
-        q = Rig.__new__(Rig); n = max(1, z.shape[1] // 480); d = z[n // 2::n, n // 2::n]
-        q.h, q.w, q.move = d.shape[0] // dolly.SS, d.shape[1] // dolly.SS, move
-        q.f = lens["lens_mm"] / lens["sensor_mm"] * q.w * dolly.SS; hx, hy = move["hold"]
-        q.zp = move["depth"]; q.pivot = np.array([(hx - .5) * q.w * dolly.SS / q.f, (hy - .5) * q.h * dolly.SS / q.f, 1.0]) * q.zp
-        H, K = q.h * dolly.SS, q.w * dolly.SS; W = dolly.inv(d[:H, :K]); need = 1.0
-        for u in (0.0, 1.0):
-            R, T, l = q.pose(u)
-            for yy, xx, ax in ((np.arange(H), 0, 0), (np.arange(H), K - 1, 0), (0, np.arange(K), 1), (H - 1, np.arange(K), 1)):
-                yy, xx = np.broadcast_arrays(yy, xx); edge = np.where(xx == 0, 0, xx + 1) if ax == 0 else xx + .5; top = yy + .5 if ax == 0 else np.where(yy == 0, 0, yy + 1)
-                p = np.stack([(edge - K / 2) / q.f, (top - H / 2) / q.f, np.ones(len(xx))], 1) / W[yy, xx][:, None]; v = (p - T) @ R.T
-                side = np.abs(v[:, ax] / v[:, 2]) * q.f * l / ((K, H)[ax] / 2); along = np.abs(v[:, 1 - ax] / v[:, 2]) * q.f * l / ((H, K)[ax] / 2)
-                i = along < 1.05
-                if i.any(): need = max(need, float(np.percentile(1 / np.maximum(side[i], .5), 99)))
-        return need
+        s.move, zoom, s.share = rig(m, z, lens, size, hold, **more)
+        s.d = Rig(rgb, z, lens, s.move, back=back)
+        s.d.zoom = max(s.d.zoom, zoom)
 
     def frame(s, u): return s.d.frame(float(u))
 
 
-def settings():
-    f = os.path.join(HERE, "moves.json")
-    return json.load(open(f, encoding="utf8")) if os.path.exists(f) else {}
+# ------------------------------------------------------------------------------------------------ look at the whole table
+def listed(cut):
+    """Every shot with its move, and the neighbours that go the same way although the move does not go on. What comes as a clip brings its own camera."""
+    hand, S, same, last = settings(), cut["shots"], [], (None, 0, "")
+    named = lambda t: re.search(r"(drift|track|slide) (left|right)", t or "")
+    for i, s in enumerate(S):
+        m = spec(S, i, hand); t = s["move"] or "footage"; w = (m["arc"] > 0) - (m["arc"] < 0) or (m["x"] > 0) - (m["x"] < 0)
+        if w and w == last[1] and not s.get("goes_on") and not (named(t) and named(last[2])): same.append(f"{last[0]} and {s['id']} both go to the {'right' if w > 0 else 'left'}")
+        if "push" in t and not w and s["place"] != "photo" and not of(hand, s).get("straight"): same.append(f"{s['id']} has no side yet")
+        last = (s["id"], w, t)
+        print(f"{s['id']:7s} {s['frames'] / 24:5.2f} s  {t:32s} {'in' if m['zoom'] >= 0 else 'out'} {abs(m['zoom']):4.1f} %  {'round %+.1f' % m['arc'] if m['arc'] else '          '}  {'across %+.1f %%' % m['x'] if m['x'] else ''}{'up %.1f %%' % m['y'] if m['y'] else ''}{'  goes on' if s.get('goes_on') else ''}")
+    print("\n".join(same) or "no two neighbours go the same way, unless the plan itself says so")
 
 
 if __name__ == "__main__":
-    for t in sys.argv[1:]: print(f"{t!r}: {read(t)}")
-    print("speed at the cut and in the middle:", np.round(np.diff(curve(144))[[0, 72]] * 143, 2))
+    f = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "cut.json")
+    listed(json.load(open(f, encoding="utf8")))
+    print("speed at a cut and in the middle of a move:", np.round(np.diff(curve(144))[[0, 72]] * 143, 2))

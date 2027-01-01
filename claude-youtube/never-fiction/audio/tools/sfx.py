@@ -90,7 +90,7 @@ def made(ids):
             continue
         r = np.random.default_rng([1601, *s["id"].encode()])
         fn = getattr(D, s["make"])
-        x = fn(r, takes=TAKES) if s["make"] == "cutlery_far" else fn(r)
+        x = fn(r, takes=TAKES) if s["make"] in ("cutlery_far", "front_door") else fn(r)
         E.write(raw_path(s, "made"), D.norm(x) * 0.5)
         print(f"{s['id']}: {len(x) / E.SR:.2f} s", flush=True)
 

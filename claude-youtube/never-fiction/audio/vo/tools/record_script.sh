@@ -20,6 +20,10 @@ while [ $# -gt 0 ]; do case "$1" in
   --out) D=$2; shift 2;;
   *) rec+=("$1"); shift;;
 esac; done
+# once the three models are on this machine, do not ask the internet about them again: a slow or closed door there must not stop a recording
+H=${HF_HOME:-$HOME/.cache/huggingface}/hub
+if ls $H/models--hexgrad--Kokoro-82M/snapshots/*/voices/am_michael.pt $H/models--Systran--faster-whisper-small.en/snapshots/*/model.bin \
+      $H/models--facebook--wav2vec2-lv-60-espeak-cv-ft/snapshots/*/pytorch_model.bin >/dev/null 2>&1; then export HF_HUB_OFFLINE=1; fi
 quiet() { "$@" 2> >(grep -v -i -E "warning|warn\(|huggingface|unauthenticated|it/s\]|^\s*$" >&2); }
 t() { echo "   ($((SECONDS / 60)) min $((SECONDS % 60)) s so far)"; }
 echo "== record"; quiet "$V" $T/vo_kokoro.py --out "$D" "${rec[@]}" --join "$name"

@@ -94,7 +94,8 @@ def seen(cam, item, layers):
     if m is None or q is None:
         return None
     (a, b, c, d), cov, r = q
-    s = np.clip(m[c:d, a:b, 2] / np.maximum(cov, 0.04), 0, 1) * smooth((cov - 0.02) / 0.06)
+    share = layers.get("s_" + item["name"])                        # a camera on its way (romania_table_move) has worked it out already
+    s = (np.clip(m[c:d, a:b, 2] / np.maximum(cov, 0.04), 0, 1) if share is None else share[c:d, a:b]) * smooth((cov - 0.02) / 0.06)
     return (a, b, c, d), s.astype(np.float32), r
 
 

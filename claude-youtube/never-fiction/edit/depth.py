@@ -13,6 +13,9 @@ import json
 import os
 import sys
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda f: f if os.path.isabs(f) else os.path.join(ROOT, f)
+
 
 def find(picture, cam):
     """A state of the light (final_him_dip) has the depth of its camera (final_him): the name is shortened word by word, never past the camera's own."""
@@ -28,6 +31,45 @@ def find(picture, cam):
             if os.path.exists(p + ".layers.npz") and inside(p + ".layers.npz", "m_depth"): return ["metres", p + ".layers.npz"]
         rest.pop()
     return None
+
+
+def second(picture):
+    """What stands behind the near things of a picture, rendered once more by its place: <name>.back0.png with <name>.back0_depth.png."""
+    a = os.path.splitext(picture)[0] + ".back0"
+    return [a + ".png", a + "_depth.png"] if os.path.exists(P(a + ".png")) and os.path.exists(P(a + "_depth.png")) else []
+
+
+def behind(picture, rgb, z, size):
+    """What the near things of a picture hide, in the form that dolly.Dolly takes as back=, or None: the place's own second picture where there is
+    one, and the sky or mist behind posts, branches and bars. rgb: the picture at the film's size; z: its depth."""
+    import cv2
+    two, out = second(picture), None
+    sys.path.insert(0, os.path.join(ROOT, "..", "521-days-missing", "tools"))
+    import dolly
+    if two:
+        bare = cv2.imread(P(two[0]), cv2.IMREAD_COLOR)[..., ::-1]
+        if bare.shape[:2] != (size[1], size[0]): bare = cv2.resize(bare, size, interpolation=cv2.INTER_AREA if bare.shape[1] > size[0] else cv2.INTER_CUBIC)
+        out = dolly.beyond(z, bare, load(["millimetres", P(two[1])], size)[0])
+    far = slim(rgb, z)
+    return dolly.beyond(z, *far, back=out) if far else out
+
+
+def slim(rgb, z, wide=44, far=12.0):
+    """Things narrower than `wide` samples (half pixels at the film's size) before something that is farther than `far` metres, or before nothing at all:
+    the picture and the depth without them. What is so far away is soft, so it is carried across from both sides. None where there is nothing of the kind."""
+    import cv2
+    import numpy as np
+    h, w = rgb.shape[:2]; wide = max(9, int(wide * w / 1920)) | 1
+    W = np.where(z > 0, 1 / np.maximum(z, 1e-3), 0).astype(np.float32); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (wide, wide))
+    ground = cv2.morphologyEx(W, cv2.MORPH_OPEN, k); m = (ground < 1 / far) & (W > np.maximum(ground * 1.25, 1 / 60))
+    if m.mean() < 5e-4: return None
+    hole = cv2.dilate(cv2.resize(m.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA), np.ones((3, 3), np.uint8), iterations=max(1, round(2 * w / 1920))) > 0
+    ok, a = (~hole).astype(np.float32), rgb.astype(np.float32); out, known = a.copy(), ok.copy()
+    for sig in (2.0, 5.0, 12.0, 30.0):                                # from the nearest pixels that show what is behind; further ones only where there are none
+        s = sig * w / 1920; n = cv2.GaussianBlur(ok, (0, 0), s); q = cv2.GaussianBlur(a * ok[..., None], (0, 0), s) / np.maximum(n, 1e-4)[..., None]; take = (known == 0) & (n > .08)
+        out[take] = q[take]; known[take] = 1
+    soft = cv2.GaussianBlur(out, (0, 0), 2.0 * w / 1920); out = np.where(hole[..., None], soft, a)
+    return np.clip(out + .5, 0, 255).astype(np.uint8), np.where(m, np.where(ground > 1e-4, 1 / np.maximum(ground, 1e-4), 0), z).astype(np.float32)
 
 
 def inside(f, name):

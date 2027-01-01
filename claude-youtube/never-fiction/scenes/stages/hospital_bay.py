@@ -50,7 +50,7 @@ def hands(c):
         if (c.get("hide") and o.name.startswith(c["hide"])) or o.get("only") in c.get("unseen", ()):     # still there for the light, not for us
             o.visible_camera, o["hid"] = False, True
         if o.type in ("MESH", "CURVES"):
-            o.pass_index = 2 if o.get("only") == "nurse" else 1 if o.name == "curtain" else 0
+            o.pass_index = 0 if not c.get("deep") else 2 if o.get("only") == "nurse" else 1 if o.name == "curtain" else 0
 
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))

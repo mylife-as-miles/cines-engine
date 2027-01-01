@@ -52,6 +52,7 @@ import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 import setkit as sk  # noqa: E402
+import drive_night_breath as br  # noqa: E402
 import drive_night_car as cars  # noqa: E402
 import drive_night_depth as dp  # noqa: E402
 import drive_night_geo as g  # noqa: E402
@@ -66,7 +67,8 @@ from drive_night_nodes import emitter  # noqa: E402
 EXPOSURE = 0.0
 SKIP = set(filter(None, os.environ.get("DN_SKIP", "").split(",")))
 ONLY = tuple(filter(None, os.environ.get("ONLY", "").split(",")))                          # a pass of a few light groups, to be mixed into kept layers
-PASSES = [(tuple(q.split("@")[0].split(",")), tuple(float(v) for v in q.split("@")[1].split(",")) if "@" in q else None) for q in filter(None, os.environ.get("PASSES", "").split(";"))]
+PASSES = [(tuple(filter(None, q.split("#")[0].split("@")[0].split(","))), tuple(float(v) for v in q.split("#")[0].split("@")[1].split(",")) if "@" in q else None, q.split("#")[1] if "#" in q else None)
+          for q in filter(None, os.environ.get("PASSES", "").split(";"))]
 GHOST = tuple(filter(None, os.environ.get("GHOST", "").split(",")))                        # cars the camera looks through (her, red)
 GOLD = (1.0, 0.56, 0.17)
 COLD = (0.74, 0.87, 1.0)
@@ -539,16 +541,19 @@ def gains(text):
 
 def deep(where, name):
     """The picture's depth as tools/dolly.py reads it: <name>.depth.npz and .depth.json."""
-    dp.save(where, name, "drive_night", solid=("side glass", "rear glass", "windscreen", "pane"), hide=("garland",))
+    dp.save(where, name, "drive_night", solid=("side glass", "rear glass", "windscreen", "pane"), hide=("garland",), more=dict(her=[list(q) for q in SET["her"].root.matrix_world]))
 
 
 def some(path, spp, res, noise_threshold):
-    """PASSES="gold,tail@0.1,0.3,0.5,0.6;lamp,sky@...": a few groups each, inside a part of the picture (x0,y0,x1,y1 from its
-    top left), kept as layers to be laid over a finished picture's (drive_night_mix.py, drive_night_move.py)."""
+    """PASSES="gold,tail@0.1,0.3,0.5,0.6;lamp,sky@...": a few groups each (none named: all), inside a part of the picture
+    (x0,y0,x1,y1 from its top left), kept as layers to be laid over a finished picture's (drive_night_mix.py,
+    drive_night_move.py). "@box#0.2" takes that much mist on her windows, for a film of it growing."""
     global ONLY
     for small in ((True, False) if os.environ.get("PROOF") else (False,)):
-        for i, (names, box) in enumerate(PASSES):
+        for i, (names, box, mist) in enumerate(PASSES):
             ONLY = names
+            if mist is not None:
+                os.environ["MIST"] = mist
             n, k = prepare(res)
             if small:
                 lt.settings(8, (640, 360), 0.05, 6)
@@ -562,15 +567,26 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     """PROOF=1 first makes a small quick picture beside the real one; MIX="sky:1.6,gold:0.8" overrides the mix."""
     if os.environ.get("DEPTH_ONLY"):                                                       # the depth of a picture that is there already
         n, k = prepare(res)
+        lt.settings(1, res)
         lt.write_png(path, np.zeros((8, 8, 3), np.float32))
-        deep(os.environ["DEPTH_ONLY"], f"{n}_{k}" + ("_back" if GHOST else ""))
+        deep(os.environ["DEPTH_ONLY"], f"final_{n}_{k}" + ("_back" if GHOST else ""))
         return
     if PASSES:
         some(path, spp, res, noise_threshold)
         lt.write_png(path, np.zeros((8, 8, 3), np.float32))
         if os.environ.get("DEPTH"):
             n, k = prepare(res)
-            deep(os.environ["DEPTH"], f"{n}_{k}")
+            deep(os.environ["DEPTH"], f"final_{n}_{k}" + ("_back" if GHOST else ""))
+        return
+    if os.environ.get("BREATH"):                                                           # her windows clear, then all breath, and the maps to go from one to the other
+        for name, mist in (("clear", br.CLEAR), ("full", br.FULL)):
+            os.environ["MIST"] = str(mist)
+            n, k = prepare(res)
+            lt.settings(spp, res, noise_threshold, int(os.environ.get("DN_BOUNCES", 7)))
+            lt.layers(res, keep=f"breath_{n}_{name}", box=None if name == "clear" else br.box_of(SET["her"].glass))
+        br.maps(os.path.join(os.environ["LAYERS_DIR"], f"breath_{n}_maps.npz"), SET["her"])
+        lt.write_png(path, np.zeros((8, 8, 3), np.float32))
+        del os.environ["MIST"]
         return
     n, k = prepare(res)
     mix = dict(GAINS, **STATE_GAINS.get(k, {}), **TRIM.get(n, {}))
@@ -583,4 +599,4 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     lt.develop(L, mix, path, exposure)
     name = os.path.splitext(os.path.basename(path))[0]
     if name.startswith("final_") or os.environ.get("DEPTH"):
-        deep(os.path.dirname(os.path.abspath(path)), name.replace("final_", ""))
+        deep(os.path.dirname(os.path.abspath(path)), name)

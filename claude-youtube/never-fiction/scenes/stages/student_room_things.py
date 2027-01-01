@@ -13,7 +13,7 @@ RX = (math.pi / 2, 0, 0)
 
 
 # ---------------------------------------------------------------- materials
-def upholstery(name="chair cloth", rgb=(0.058, 0.110, 0.052)):
+def upholstery(name="chair cloth", rgb=(0.118, 0.112, 0.040)):
     """Hard-wearing woven cloth of a hall of residence: two yarns, rubbed pale where people sit and lean. UV in metres."""
     m = Mat(name, rgb, 0.95, spec=0.15)
     o = m.obj()
@@ -22,10 +22,10 @@ def upholstery(name="chair cloth", rgb=(0.058, 0.110, 0.052)):
     yarn = m.mul(m.sin(m.mul(x, 2 * math.pi / 0.0036)), m.sin(m.mul(m.add(y, z), 2 * math.pi / 0.0036)))
     fleck = m.noise(o, 520.0, 3.0, 0.7)
     col = m.mix(m.mr(a, 0.3, 0.7, 0.0, 1.0), mats.k(rgb, 0.78), mats.k(rgb, 1.22))
-    col = m.mix(m.mr(fleck, 0.52, 0.66, 0.0, 0.55), col, (0.120, 0.190, 0.125))
+    col = m.mix(m.mr(fleck, 0.52, 0.66, 0.0, 0.55), col, (0.200, 0.190, 0.095))
     col = m.mix(m.mr(yarn, -0.2, 0.6, 0.0, 0.35), col, mats.k(rgb, 0.45))
     rub = m.mul(m.mr(m.pointy(), 0.505, 0.55, 0.0, 1.0), m.mr(m.noise(o, 14.0, 5.0, 0.66), 0.36, 0.62, 0.0, 0.6))
-    m.set(base=m.mix(rub, col, (0.150, 0.190, 0.150)), sheen=0.22, sheen_rough=0.5)
+    m.set(base=m.mix(rub, col, (0.215, 0.205, 0.140)), sheen=0.22, sheen_rough=0.5)
     n0 = m.bump(m.add(m.noise(o, 9.0, 4.0, 0.6), m.mul(a, 0.6)), 0.5, 0.0060, last=False)
     m.bump(m.add(yarn, m.mul(fleck, 0.8)), 0.45, 0.0007, normal=n0)
     return m.m

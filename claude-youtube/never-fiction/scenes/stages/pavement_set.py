@@ -13,10 +13,11 @@ import numpy as np
 import pavement_hedge as hedge
 from hospital_bay_kit import M, Mat, Noise, dup, grid, holder, lathe, light, loft, mesh, prism, quads, rbox, round_rect, span, tube
 from hospital_bay_layers import group
-from pavement_mats import LAMP
+from pavement_mats import LAMP, lit_cloth
 
 ROAD, XL, XR, ZK, FALL = 5.8, -1.9, 7.7, 0.118, 0.022
 Y0, UNIT, N_LEFT, YS = -9.0, 4.5, 13, 58.0
+LAMPS = {"lamp far": (-0.62, 27.0, 1, 2600.0), "lamp end": (8.4, 52.4, -1, 2800.0), "lamp near": (6.35, -6.5, -1, 3600.0), "lamp hedge": (6.22, 15.4, -1, 2600.0)}      # post, side of its arm, watts
 ZH = ZK + FALL * 1.9                                                                # the ground at the house wall
 COURSE = 0.075
 
@@ -193,7 +194,7 @@ def row(name, x, side, y0, n, near, seed, painted=(), rendered=()):
             if k == 0:
                 door(part, q - p, d, rng, fine)
             else:
-                window(part, q - p, c, d, rng, fine, up=k > 1)
+                window(part, q - p, c, d, rng, fine, up=k > 1, lit=LIT.get((name, i, k)))
     for nr, B in bands.items():
         if B:
             tiles(f"{name} bricks {'near' if nr else 'far'}", B, M["brick"], frame, nr, fl, seed=seed)
@@ -203,8 +204,12 @@ def row(name, x, side, y0, n, near, seed, painted=(), rendered=()):
     roof(name, x, side, y0, n, seed)
 
 
-def window(h, w, z0, z1, rng, fine, up=False):
-    """A plastic window in an old hole: frame, one or two lights that open, curtains somebody has drawn. The street is at -y."""
+LIT = {("left", 4, 2): ((0.42, 0.66, 1.00), 1.5), ("left", 6, 1): ((0.96, 1.00, 0.90), 1.1), ("right", 1, 3): ((0.66, 0.58, 1.00), 0.8)}      # who is still awake: (row, house, opening)
+
+
+def window(h, w, z0, z1, rng, fine, up=False, lit=None):
+    """A plastic window in an old hole: frame, one or two lights that open, curtains somebody has drawn. The street is at -y.
+    lit: (colour, strength) of a lamp left on behind the curtain."""
     seg = 2 if fine else 1
     r = 0.004 if fine else 0.0
     f, a, b = M["upvc"], 0.066, 0.128
@@ -245,7 +250,11 @@ def window(h, w, z0, z1, rng, fine, up=False):
         P[..., 1] = y + fold
         P[0, :, 2], P[1, :, 2] = z_lo, z1
         grid(nm, P, m, smooth=179, parent=h)
-    if kind == "nets":
+    if lit:
+        nm = "lit cloth %.2f %.2f %.2f" % lit[0]
+        cloth("drape", -w / 2, w / 2, M[nm] if nm in M else lit_cloth(nm, *lit), 0.215, 0.026, 6.5 * w, z0 - 0.2)
+        group("homes", *[o for o in h.children if o.name.startswith("drape")])
+    elif kind == "nets":
         cloth("nets", -w / 2, w / 2, M["nets"], 0.190, 0.010, 11 * w, z0 + 0.02)
     elif kind == "drawn":
         cloth("drape", -w / 2, w / 2, col, 0.215, 0.026, 6.5 * w, z0 - 0.2)
@@ -630,10 +639,10 @@ def sky():
     n.inputs["Scale"].default_value, n.inputs["Detail"].default_value, n.inputs["Roughness"].default_value = 1.3, 6.0, 0.55
     r = nt.nodes.new("ShaderNodeValToRGB")
     e = r.color_ramp.elements
-    e[0].position, e[0].color = 0.0, (0.110, 0.215, 0.235, 1)
-    e[1].position, e[1].color = 1.0, (0.012, 0.036, 0.066, 1)
+    e[0].position, e[0].color = 0.0, (0.168, 0.258, 0.340, 1)
+    e[1].position, e[1].color = 1.0, (0.030, 0.058, 0.112, 1)
     k = r.color_ramp.elements.new(0.22)
-    k.color = (0.050, 0.118, 0.150, 1)
+    k.color = (0.096, 0.160, 0.238, 1)
     nt.links.new(sx.outputs[2], r.inputs[0])
     mx = nt.nodes.new("ShaderNodeMath")
     mx.operation = "MULTIPLY_ADD"
@@ -691,10 +700,8 @@ def build():
     roof("back row", 44.0, -1, -14.0, 12, 51)
     mesh("back wall", [(44, -14, 0), (44, 40, 0), (44, 40, ZH + EAVES), (44, -14, ZH + EAVES)], [(0, 3, 2, 1)], M["coursed brick"], smooth=None)
     shops()
-    lamp_post(-0.62, 27.0, 1, "lamp far", 900.0)
-    lamp_post(8.4, 54.0 - 1.6, -1, "lamp end", 1100.0)
-    lamp_post(6.35, -6.5, -1, "lamp near", 900.0)
-    lamp_post(6.22, 15.4, -1, "lamp hedge", 900.0)
+    for n, (x, y, s, w) in LAMPS.items():
+        lamp_post(x, y, s, n, w)
     pole(6.38, 27.0)
     bin_(-1.52, 11.30, ZK + 0.033, 96, "bin green", "bin green")
     bin_(-1.50, 11.95, ZK + 0.033, 84, "bin grey", "bin blue")

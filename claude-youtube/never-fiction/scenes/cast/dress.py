@@ -22,6 +22,7 @@ FABRIC = {
     "shirt": dict(weave=("plain", 0.00050, 0.00005), slub=(0.012, 0.00005), rough=0.72, sheen=0.05, stitch=0.0055, fleck=0.02, seam=0.0006),
     "cotton": dict(weave=("twill", 0.00090, 0.00013), slub=(0.006, 0.00008), rough=0.85, sheen=0.1, stitch=0.006, fleck=0.07, seam=0.0010),
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
+    "sweat": dict(weave=("knit", 0.0015, 0.00013), slub=(0.007, 0.00012), rough=0.93, sheen=0.28, stitch=0.021, fleck=0.05, seam=0.0015, melange=0.07, rib=(0.0036, 0.00085)),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
     "rib": dict(weave=("rib", 0.0034, 0.00090), slub=(0.015, 0.00015), rough=0.92, sheen=0.35, stitch=None, fleck=0.08, seam=0.0008),
     "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.80, stitch=0.008, fleck=0.0, seam=0.0010, nap=True),
@@ -131,7 +132,8 @@ def fabric(name, colour, kind):
             n.inputs["Detail"].default_value = 3
             t = math("MULTIPLY_ADD", n.outputs[0], 4.0, -2.0)
         if kind_ == "knit":                                     # the ribbed bands: columns only, deeper
-            t = mix_(t, math("MULTIPLY", s(u, 0.8), 1.7), attr("trim").outputs["Fac"])
+            rp, rd = f.get("rib", (p / 0.8, 1.7 * depth))
+            t = mix_(t, math("MULTIPLY", math("SINE", math("MULTIPLY", u, 2 * np.pi / rp)), rd / depth), attr("trim").outputs["Fac"])
         add(math("MULTIPLY", t, depth / 2))
     if f["slub"]:
         n = nt.nodes.new("ShaderNodeTexNoise")
@@ -213,6 +215,8 @@ def fabric(name, colour, kind):
         for a in ("edge",) if kind != "cotton" else ("edge", "seam"):
             d = attr(a).outputs["Fac"]
             g = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", math("SUBTRACT", d, f["stitch"]), 0.0007), 2), -1))
+            if "rib" in f:                                         # a ribbed band has no hem to stitch
+                g = math("MULTIPLY", g, math("SUBTRACT", 1.0, attr("trim").outputs["Fac"]))
             dash = math("GREATER_THAN", math("SINE", math("MULTIPLY", math("ADD", u, math("MULTIPLY", v, 0.93)), 2 * np.pi / 0.0032)), -0.45)
             add(math("MULTIPLY", g, math("MULTIPLY_ADD", dash, 0.0007, -0.0005)))
     if h is not None:

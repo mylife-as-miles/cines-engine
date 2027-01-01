@@ -6,7 +6,7 @@ hooks, a wiped board. No maker's mark, no word, nothing that teaches anything.
 Cameras: him (across the room: many stools, one of them taken, his back a quarter of the picture), bench (along the microscopes, the
 tubes waking), stool (his, empty), wide, scope, stools. him_size: `him` with a stand-in. Place: student_spot, on his stool.
 Light groups: day (the windows), t1 t2 t3 (the tubes, near to far), far (the batten by the door and the corridor behind its glass).
-States beside a final of `bench`: _on0 .. _on4 (no tube yet, one row, two, three, and the one by the door).
+States beside a final of `bench`: _on0 .. _on3 (no row of tubes yet, the far one, two, all three).
 
     heavy <bpy python> -I scenes/shoot.py -- teaching_lab him out/stages/teaching_lab/prev.png --res 960x540 --spp 24
 """
@@ -32,11 +32,11 @@ from hospital_bay_kit import M, OUT, Mat, Noise, grid, holder, lathe, light, lof
 GRADE = ll.GRADE
 EXPOSURE = -2.0
 XL, XR, Y0, Y1, H = -3.35, 3.60, -1.9, 7.20, 2.95
-DAY, TUBE = (0.66, 0.86, 1.00), (0.86, 1.00, 0.84)
+DAY, TUBE = (0.86, 0.95, 1.00), (0.88, 1.00, 0.88)
 WINS = [(0.35, 2.05), (2.45, 4.15), (4.55, 6.25)]
 SILL, HEAD = 1.13, 2.62
 BX, BY, TOP = (-0.45, 0.45), (0.20, 4.60), 0.900
-SCOPES = [(0.00, 0.78, 84), (0.03, 1.53, 97), (-0.02, 2.28, 88), (0.02, 3.03, 93), (0.01, 3.78, 90)]
+SCOPES = [(0.00, 0.98, 84), (0.03, 1.53, 97), (-0.02, 2.28, 88), (0.02, 3.03, 93), (0.01, 3.78, 90)]
 HIS = (0.97, 3.62)                                                                   # his stool, drawn out a little
 STOOLS = [(0.80, 0.52, 12), (0.98, 1.05, 40), (0.72, 1.60, -18), (0.90, 2.12, 5), (1.22, 2.58, 66), (0.76, 3.04, 21), (*HIS, 33), (0.78, 4.18, -8), (0.20, 5.02, 15), (-0.42, 5.14, 50),
           (1.74, 3.06, 20), (1.62, 3.78, -12), (1.78, 4.42, 44), (1.70, 5.10, 8), (1.58, 5.84, 31),
@@ -98,9 +98,9 @@ def laminate(name, rgb, seed=0.0):
 
 
 def whiteboard():
-    m = Mat("board face", (0.600, 0.655, 0.640), 0.16)
+    m = Mat("board face", (0.660, 0.680, 0.665), 0.16)
     r, g, b = m.xyz(m.image(image("board"), m.uv()))
-    col = m.mix(m.mul(g, 0.20), (0.600, 0.655, 0.640), (0.380, 0.450, 0.470))
+    col = m.mix(m.mul(g, 0.20), (0.660, 0.680, 0.665), (0.420, 0.460, 0.480))
     col = m.mix(m.mul(r, 0.62), col, (0.060, 0.120, 0.240))
     m.set(base=col, rough=m.add(0.14, m.mul(g, 0.16)), coat=0.5, coat_rough=0.06)
     m.bump(m.add(m.mul(m.noise(m.world(), 1.1, 2.0), 1.0), m.mul(b, -0.02)), 0.7, 0.0020)
@@ -108,10 +108,10 @@ def whiteboard():
 
 
 def coat_cloth():
-    m = Mat("coat cloth", (0.560, 0.610, 0.600), 0.88, spec=0.15)
+    m = Mat("coat cloth", (0.640, 0.655, 0.640), 0.88, spec=0.15)
     o = m.obj()
     a = m.noise(o, 5.0, 5.0, 0.64)
-    m.set(base=m.mix(m.mr(a, 0.36, 0.72, 0.0, 0.7), (0.580, 0.630, 0.620), (0.400, 0.450, 0.445)))
+    m.set(base=m.mix(m.mr(a, 0.36, 0.72, 0.0, 0.7), (0.660, 0.670, 0.655), (0.460, 0.480, 0.480)))
     n = m.bump(m.noise(o, 9.0, 4.0, 0.6), 0.6, 0.0070, last=False)
     m.bump(m.noise(o, 1.0, 2.0, 0.5, map=(900.0, 900.0, 700.0)), 0.3, 0.0004, normal=n)
     return m.m
@@ -121,10 +121,10 @@ def outside():
     m = Mat("outside")
     e = m.n("ShaderNodeEmission")
     g = m.n("ShaderNodeGamma")                                                      # drawn in display values, shown as light
-    m.put(g.inputs["Color"], m.image(image("outside"), m.uv(), color=True))
+    m.put(g.inputs["Color"], m.image(image("outside_wide"), m.uv(), color=True))
     g.inputs["Gamma"].default_value = 2.2
     m.put(e.inputs["Color"], g.outputs[0])
-    e.inputs["Strength"].default_value = 3.3
+    e.inputs["Strength"].default_value = 4.8
     m.surface(e.outputs[0])
     m.m.cycles.emission_sampling = "NONE"
     return m.m
@@ -155,11 +155,11 @@ def frosted(name, rgb, liquid=None):
 
 
 def build_mats():
-    mats.vinyl("lab floor", (0.205, 0.262, 0.262), (XL, Y0, XR - XL, Y1 - Y0), ((-1.35, "x"), (0.65, "x"), (2.65, "x"), (4.9, "y")), ("floor", 11))
-    mats.paint("lab wall y", (0.470, 0.610, 0.555), "y", 0.13, ("wall", 7), scuff=0.7)
+    mats.vinyl("lab floor", (0.218, 0.246, 0.256), (XL, Y0, XR - XL, Y1 - Y0), ((-1.35, "x"), (0.65, "x"), (2.65, "x"), (4.9, "y")), ("floor", 11))
+    mats.paint("lab wall y", (0.565, 0.610, 0.545), "y", 0.13, ("wall", 7), scuff=0.7)
     mats.paint("lab wall x", (0.060, 0.205, 0.240), "x", 0.37, ("wall", 7), scuff=0.6, clean=0.2)
-    mats.paint("lab reveal", (0.560, 0.650, 0.610), "y", 0.63, ("wall", 7), scuff=0.4)
-    mats.ceiling_tile("lab ceiling", (0.560, 0.600, 0.570))
+    mats.paint("lab reveal", (0.640, 0.660, 0.620), "y", 0.63, ("wall", 7), scuff=0.4)
+    mats.ceiling_tile("lab ceiling", (0.640, 0.645, 0.610))
     bench_top()
     laminate("cupboard", (0.300, 0.435, 0.475))
     laminate("cupboard dark", (0.055, 0.110, 0.135), 4.0)
@@ -285,8 +285,8 @@ def windows():
         for y in (a + 0.22, mid, b - 0.22):
             tube("blind cord", [(XL - 0.041, y, zt), (XL - 0.041, y, zb)], 0.0008, M["white plastic"], seg=5)
         tube("blind wand", [(XL - 0.018, b - 0.10, zt), (XL - 0.014, b - 0.098, zt - 0.72)], 0.0042, M["white plastic"], seg=8)
-    w, h = 13.0, 13.0 * 1152 / 2048
-    x, y, z = XL - 5.2, 3.0, 2.15
+    w, h = 90.0, 90.0 * 1152 / 6144                                                 # the far row, thirty metres away across the lawn
+    x, y, z = XL - 30.0, 30.0, 14.0 - h / 2
     mesh("view", [(x, y - w / 2, z - h / 2), (x, y + w / 2, z - h / 2), (x, y + w / 2, z + h / 2), (x, y - w / 2, z + h / 2)], [(0, 1, 2, 3)], M["outside"], smooth=None, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
 
 
@@ -529,7 +529,7 @@ def on_bench():
         tube("lead", [(b[0] + 0.02, b[1], TOP + 0.022), (b[0] - 0.02, b[1] + 0.005, TOP + 0.006), (b[0] - 0.08, (b[1] + ys) / 2 + (0.07 if k % 2 else -0.06), TOP + 0.0035), (-0.235, ys + (0.06 if k % 2 else -0.05), TOP + 0.004), (-0.262, ys, TOP + 0.045), (-0.272, ys, TOP + 0.080)], 0.0032, M["black plastic"], bend=0.05, seg=10)
         rbox("plug", (0.030, 0.046, 0.046), (-0.271, ys - 0.006, TOP + 0.082), M["black plastic"], 0.008, 3)
     # slides in their folder, dishes, a notebook, a pencil
-    h = holder("slide tray", (0.235, 1.15, TOP), 7)
+    h = holder("slide tray", (0.250, 1.262, TOP), 7)
     rbox("slide tray", (0.205, 0.335, 0.011), (0, 0, 0.0055), M["tray teal"], 0.003, 2, parent=h)
     for i in range(2):
         for j in range(8):
@@ -575,7 +575,7 @@ def lamps():
         li = light(f"batten {g}", "AREA", at, 92.0, TUBE, (0.12, L), rot=(0, 0, 0), spread=175)
         ll.group(g, li, *tubes)
     for k, (a, b) in enumerate(WINS):
-        li = light(f"window {k}", "AREA", (XL - 0.19, (a + b) / 2, (SILL + HEAD) / 2), 150.0, DAY, (HEAD - SILL, b - a), rot=(0, math.radians(-90), 0), spread=165)
+        li = light(f"window {k}", "AREA", (XL - 0.19, (a + b) / 2, (SILL + HEAD) / 2), 480.0, DAY, (HEAD - SILL, b - a), rot=(0, math.radians(-90), 0), spread=165)
         ll.group("day", li)
     ll.group("day", bpy.data.objects["view"])
 
@@ -586,12 +586,13 @@ def look(c):
             o.hide_render = o["only"] not in c.get("show", ())
 
 
-ON = [dict(t1=0.0, t2=0.0, t3=0.0, far=0.0), dict(t1=1.0, t2=0.0, t3=0.0, far=0.0), dict(t1=1.0, t2=1.0, t3=0.0, far=0.0), dict(t1=1.0, t2=1.0, t3=1.0, far=0.0), dict(t1=1.0, t2=1.0, t3=1.0, far=1.0)]
+DOOR = 0.4                                                                          # the batten by the door burns all day, and weakly
+ON = [dict(t1=a, t2=b, t3=c, far=DOOR) for a, b, c in ((0.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, 1.0, 1.0), (1.0, 1.0, 1.0))]
 WAKE = {f"on{k}": g for k, g in enumerate(ON)}
-DAYLIGHT = dict(t1=0.0, t2=0.0, t3=0.0, far=1.0)                                     # only the one by the door is on
+DAYLIGHT = ON[0]                                                                    # only the one by the door is on
 CAMERAS = {
     "him": dict(loc=(2.75, -1.30, 1.42), aim=(-0.70, 4.90, 1.42), lens=32, focus="student_spot", fstop=3.2, shift=(0.0, -0.055), gains=DAYLIGHT, states=WAKE, show=("student",), before=look),
-    "bench": dict(loc=(0.66, -0.80, 1.26), aim=(-0.26, 4.60, 1.26), lens=30, focus="scope b", fstop=3.5, shift=(0.0, 0.010), states=WAKE, before=look),
+    "bench": dict(loc=(0.66, -0.80, 1.26), aim=(-0.26, 4.60, 1.26), lens=30, focus="scope b", fstop=3.5, shift=(0.0, 0.010), gains=DAYLIGHT, states=WAKE, before=look),
     "stool": dict(loc=(2.40, 1.55, 1.10), aim=(0.72, 3.90, 0.74), lens=42, focus="student_spot", fstop=2.5, gains=DAYLIGHT, states=WAKE, before=look),
     "wide": dict(loc=(1.45, -0.55, 1.36), aim=(-1.90, 5.75, 1.36), lens=35, focus="scope b", fstop=3.5, shift=(0.0, -0.030), states=WAKE, before=look),
     "scope": dict(loc=(0.78, 0.66, 1.18), aim=(-0.62, 1.86, 1.06), lens=50, focus="scope b", fstop=2.8, states=WAKE, before=look),
