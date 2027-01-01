@@ -33,9 +33,9 @@ def paving(eyes):
         g = whole & (row > np.median(row)) & (near1 > 0.2) & (xy[:, 0] > 0.22) & (xy[:, 0] < 0.42)
         low, chips = [], {}
         for i in np.where(g)[0][np.argsort(np.abs(xy[g, 0] - 0.33))][:1]:
-            tip = np.array((0.0011, -0.0016))
-            P[i, :, 2] -= 0.0065 + q[i, :, 0] / half[i, 0] * tip[0] + q[i, :, 1] / half[i, 1] * tip[1]
-            low.append((i, 0.0085))
+            tip = np.array((0.0006, -0.0009))                                              # the low lamp and the low camera make three times as much of it
+            P[i, :, 2] -= 0.0036 + q[i, :, 0] / half[i, 0] * tip[0] + q[i, :, 1] / half[i, 1] * tip[1]
+            low.append((i, 0.0048))
         for want in ((0.44, 0.90), (0.58, 0.84), (0.68, 0.93)):
             at = first.screen(P[:, :4].reshape(-1, 3)).reshape(-1, 4, 2)
             d = np.linalg.norm((at - want) * (1.0, 0.56), axis=2)

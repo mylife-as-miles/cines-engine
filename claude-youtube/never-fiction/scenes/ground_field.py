@@ -232,7 +232,7 @@ class Field:
         E = near(d, 0.010 + 0.066 * step(0.35, 0.85, broad) * (0.25 + 1.1 * mid)) ** 0.8 * (0.35 + 0.65 * step(0.30, 0.60, broad))
         W = step(0.10, 0.50, near(d, 0.03 + 0.27 * step(0.45, 0.80, s._fbm(0.62, seed + 2)) * (0.55 + 0.9 * s._fbm(0.09, seed + 3)))); G = np.zeros_like(E); X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; out = np.ones_like(E)
         if gutter:
-            a = np.asarray(gutter(*np.meshgrid(X, Y)), np.float32); G = near(a, 0.05 + 0.24 * broad + 0.10 * mid) ** 0.6 * (a > -0.03); out = np.clip(-a / 0.02, 0, 1)
+            road_ = np.asarray(gutter(*np.meshgrid(X, Y)), np.float32); G = near(road_, 0.05 + 0.24 * broad + 0.10 * mid) ** 0.6 * (road_ > -0.03); out = np.clip(-road_ / 0.02, 0, 1)
         rs = np.random.RandomState(seed); P = np.zeros_like(E); area = (s.box[2] - s.box[0]) * (s.box[3] - s.box[1]); bed = step(0.50, 0.72, s._fbm(0.45, seed + 4)) ** 1.5; n = int(area * (lichen * 5 + gum))
         for k, (x, y) in enumerate(zip(rs.uniform(0, s.w - 1, n), rs.uniform(0, s.h - 1, n))):                     # lichen + , gum -
             old = k >= area * gum
@@ -242,7 +242,7 @@ class Field:
             np.copyto(z, np.maximum(z, v * rs.uniform(0.45, 1.0)) if old else np.where(v > 0, -v, z))
         px = np.stack([E * out, G, W * out, P * out * 0.5 + 0.5], 2).astype(np.float32)                         # spots: above one half lichen, below it gum
         for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:] = (0.0, 0.0, 0.0, 0.5)
-        im = picture(s.name + " paving", px); s.silt = G
+        im = picture(s.name + " paving", px); s.silt = G if not gutter else G * (road_ > 0.006)                       # crumbs lie in the gutter, never on the kerb's rounded edge
         for mat in s._mats((*slabs, *kerbs, *road)):
             N = _Nodes(mat); P_ = N.new("ShaderNodeNewGeometry").outputs["Position"]; m = N.new("ShaderNodeMapping", vector_type="TEXTURE"); N.put(m.inputs["Vector"], P_); m.inputs["Location"].default_value = (*s.box[:2], 0); m.inputs["Scale"].default_value = (s.box[2] - s.box[0], s.box[3] - s.box[1], 1)
             t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0]); c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"]); e, g_, w = c.outputs; p = N.math("SUBTRACT", N.math("MULTIPLY", t.outputs["Alpha"], 2.0), 1.0)

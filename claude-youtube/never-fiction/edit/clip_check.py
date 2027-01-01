@@ -92,7 +92,7 @@ def main():
     need = {s["id"]: s["frames"] + s["picture"].get("from", 0) for s in json.load(open(os.path.join(HERE, "cut.json"), encoding="utf8"))["shots"]}; fine, rows = True, []
     for f in a.clips:
         ok, n = clip(f, need.get(os.path.splitext(os.path.basename(f))[0])); fine &= ok
-        if a.sheet and n: import check; rows.append([check.grab(f, i / 24, (640, 360)) for i in (0, n // 2, n - 1)])
+        if a.sheet and n: import check; rows.append([check.grab(f, i, (640, 360)) for i in (0, n // 2, n - 1)])
     if a.sheet: check.sheet(rows, a.sheet); print(a.sheet)
     sys.exit(0 if fine else 1)
 

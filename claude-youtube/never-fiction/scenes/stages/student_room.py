@@ -32,6 +32,7 @@ import hospital_bay_relight as rl  # noqa: E402
 import setkit as sk  # noqa: E402
 import student_room_cloth as cloth  # noqa: E402
 import student_room_set as tvset  # noqa: E402
+import student_room_shelf as boards  # noqa: E402
 import student_room_things as things  # noqa: E402
 from hospital_bay_kit import M, Mat, Noise, grid, holder, lathe, light, mesh, only, person, prism, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
@@ -260,56 +261,6 @@ def shell():
     tube("nail", [(W, 1.18, 1.93), (W - 0.016, 1.18, 1.934)], 0.0011, M["chrome"], seg=8)
 
 
-def shelf():
-    """One board on two brackets; books without a word on them, leaning as they were left."""
-    z, y0, y1, d = 1.50, 2.62, 3.62, 0.225
-    span("shelf", (W - d, W), (y0, y1), (z - 0.022, z), M["desk side"], 0.002, 2)
-    for y in (y0 + 0.16, y1 - 0.16):
-        prism("bracket", [(0, 0), (0.17, 0), (0.17, -0.018), (0.02, -0.15), (0, -0.15)], 0.004, M["grey plastic"], 0.001, 1, loc=(W, y + 0.002, z - 0.022), rot=(math.pi / 2, 0, math.pi))
-    rng = random.Random(21)
-    y = y0 + 0.030
-    names = ["book f", "book b", "book a", "book d", "book c", "book g", "book e", "book h", "book a"]
-    for k, n in enumerate(names):
-        t, h, dp = rng.uniform(0.016, 0.046), rng.uniform(0.185, 0.248), rng.uniform(0.125, 0.172)
-        lean = 0.0
-        if k in (6, 7):
-            lean = math.radians((9, 13)[k - 6])
-        elif k > 7:
-            lean = math.radians(15.5)
-        book(n, t, h, dp, (W - 0.030 - rng.uniform(0, 0.02), y, z), lean)
-        y += t / math.cos(lean) + 0.0008 + (0.012 if k == 5 else 0)
-    # two lying flat, a tin of pens, a deodorant-sized nothing
-    for k, (n, t) in enumerate((("book g", 0.030), ("book b", 0.022))):
-        o = holder("flat book", (W - 0.110, y1 - 0.155, z + sum((0.030, 0.022)[:k])), 90 + (4, -7)[k])
-        flat_book(n, t, 0.205, 0.140, o)
-    things.plant((W - 0.105, y1 - 0.405, z))
-    things.headphones((W - 0.118, y1 - 0.155, z + 0.052), 62)
-    things.jar((W - 0.095, y0 + 0.455, z))
-    lathe("pen tin", [(0, 0), (0.036, 0), (0.037, 0.003), (0.037, 0.098), (0.0355, 0.099), (0.0350, 0.006), (0, 0.006)], M["bed steel"], 48, loc=(W - 0.10, y1 - 0.295, z))
-    for k in range(5):
-        a, r = 1.3 * k, 0.018
-        tube("pen", [(W - 0.10 + r * math.cos(a), y1 - 0.295 + r * math.sin(a), z + 0.0064), (W - 0.10 + 1.7 * r * math.cos(a + 0.4), y1 - 0.295 + 1.7 * r * math.sin(a + 0.4), z + 0.135 + 0.010 * k)], 0.0038, M[("pen blue", "black plastic", "book b", "white plastic", "book c")[k]], seg=8)
-
-
-def book(n, t, h, d, at, lean):
-    """Standing on the shelf, its spine to the room: covers, a round back, pages a little short of them."""
-    o = holder("book", at)
-    o.rotation_euler.x = -lean
-    ol = [(0.0, 0.0), (d, 0.0), (d, 0.0022), (0.006, 0.0022), (0.006, t - 0.0022), (d, t - 0.0022), (d, t), (0.0, t)] + [(-0.0045 * math.sin(math.pi * q), t * (1 - q)) for q in (0.2, 0.4, 0.6, 0.8)]
-    b = prism("book cover", [(-x, y) for x, y in ol][::-1], h, M[n], 0.0006, 1, parent=o)
-    b.rotation_euler.z = math.pi                                                    # the spine looks to -x
-    b.location = (-d, t, 0)
-    rbox("book pages", (d - 0.010, t - 0.0044, h - 0.008), (-(d - 0.010) / 2 - 0.001, t / 2, h / 2), M["page edge"], 0, parent=o)
-
-
-def flat_book(n, t, a, b, o):
-    """Lying down: a along x, b along y, its spine at -y."""
-    span("flat cover", (-a / 2, a / 2), (-b / 2, b / 2), (0.0, 0.0024), M[n], 0.0006, 1, o)
-    span("flat cover", (-a / 2, a / 2), (-b / 2, b / 2), (t - 0.0024, t), M[n], 0.0006, 1, o)
-    span("flat spine", (-a / 2, a / 2), (-b / 2 - 0.0015, -b / 2 + 0.003), (0.0, t), M[n], 0.0014, 2, o)
-    span("flat pages", (-a / 2 + 0.004, a / 2 - 0.004), (-b / 2 + 0.002, b / 2 - 0.005), (0.0024, t - 0.0024), M["page edge"], 0, parent=o)
-
-
 def bed():
     x, y = BEDC
     top = 0.50
@@ -370,7 +321,7 @@ def desk():
     tube("charger", [(1.285, 3.672, z + 0.007), (1.24, 3.69, z + 0.005), (1.16, 3.80, z + 0.003), (1.20, 3.90, z + 0.003), (1.50, 3.915, z + 0.003), (1.90, 3.90, z + 0.003), (2.36, 3.925, z + 0.003), (2.50, 3.93, z + 0.02), (2.60, 3.925, 0.93)], 0.0021, M["black plastic"], bend=0.05, seg=8)
     # the notebook, shut on its pen; one page has come loose
     n = holder("notebook", (1.845, 3.545, z), 11)
-    flat_book("note cover", 0.0135, 0.148, 0.210, n)
+    boards.flat_book("note cover", 0.0135, 0.148, 0.210, n)
     n.rotation_euler.z = math.radians(11)
     tube("notebook band", [(0.060, -0.1055, 0.0142), (0.060, 0.1055, 0.0142)], 0.0012, M["black plastic"], parent=n, seg=6)
     pen = holder("pen", (1.975, 3.500, z + 0.0052), 64)
@@ -388,7 +339,7 @@ def desk():
     only("desk_mug", things.mug((1.655, 3.795, z), 215))
     for k, (bn, t, r) in enumerate((("book c", 0.034, 5), ("book f", 0.021, -3), ("book d", 0.027, 9))):
         o = holder("pile", (2.235, 3.800, z + (0, 0.034, 0.055)[k]), 180 + r)
-        flat_book(bn, t, 0.235 - 0.012 * k, 0.165 - 0.006 * k, o)
+        boards.flat_book(bn, t, 0.235 - 0.012 * k, 0.165 - 0.006 * k, o)
     tube("headphone", [(2.16, 3.74, z + 0.090), (2.19, 3.72, z + 0.085), (2.26, 3.74, z + 0.086), (2.29, 3.80, z + 0.085), (2.24, 3.86, z + 0.086), (2.17, 3.83, z + 0.087), (2.16, 3.77, z + 0.089), (2.10, 3.70, z + 0.088), (2.075, 3.66, z + 0.050), (2.085, 3.60, z + 0.002), (2.16, 3.50, z + 0.002)], 0.0011, M["white plastic"], bend=0.015, seg=6)
 
 
@@ -491,7 +442,7 @@ def build(cast=True):
     run = sys.argv[sys.argv.index("--") + 1:][1:2] if "--" in sys.argv else []
     if not (run and all("corner" in CAMERAS.get(n, ()) for n in run[0].split(","))):  # the corner with the set needs nothing of the rest
         only("jacket", things.hooks((W, 0.665, 1.865)))
-        shelf()
+        boards.shelf(W)
         bed()
         desk()
         chair()
@@ -538,7 +489,9 @@ CAMERAS = {
     "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
     "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
-    "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, exposure=-2.3, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.35, hall=0.10)), states=STATES, before=things_for),
+    # the same light from nearer by and from the right, so that it falls off along the shelf
+    "shelf": dict(loc=(1.72, 2.38, 1.80), aim=(W - 0.10, 3.16, 1.575), lens=42, focus="pot", fstop=2.8, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.35, hall=0.10)), states=STATES, before=things_for,
+                  light_at=dict(loc=(2.06, 1.66, 1.42), aim=(W, 2.86, 1.58), watts=4.2)),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
     "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),

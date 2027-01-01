@@ -32,7 +32,7 @@ CAMERAS = {
     # 2.14: it wakes. Close, so that what is on the glass can be read on a telephone too; the way in is long, so the picture has a wide margin
     "phone_lights": dict(_phone, loc=(-1.0844, -0.6886, 0.8892), aim=(-0.727, 0.1143, 0.4121), lens=28, fstop=7.0, over=1.24, final_res=(1600, 900), gains={"lamp": 0.27, "bounce": 0.27, "shade": 0.30, "street": 0.5},
                          states={"lit": {"phone": 18.0, "pool": 2.4, "phone_picture": 5.0, "lamp": 0.24, "bounce": 0.24}}),
-    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
+    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, over=1.24, state="night", final_res=BIG),      # over: how wide the clip's way needs it (home_places/margin.py), and two in a hundred more
     "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
     "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),
@@ -44,7 +44,7 @@ CAMERAS = {
     "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.500, 0.0), 0.0)}, final_res=BIG),
     # dusk
     "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.963, -0.198, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
-    "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, state="dusk", final_res=BIG),
+    "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, over=1.23, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
     "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=30, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
     # the same night from the road

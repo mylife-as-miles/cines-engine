@@ -179,7 +179,7 @@ def _finish():
         ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),
         ("friend", "cardigan"): dict(key="cardigan", kind="knit", thick=0.0036, cuffs_to=dict(l=-0.016, r=-0.022), smooth=2, trim=("cuff_l", "cuff_r"), set_in=dict(roll=0.0006, sink=0.0010),
                                      details=lambda g, x: f.finish_cardigan(g, width=0.050)),
-        ("guest", "trousers"): dict(work, kind="work", thick=0.0020, low=0.034), ("officer_a", "trousers"): work, ("officer_b", "trousers"): work, ("nurse", "trousers"): dict(soft, kind="cotton"),
+        ("guest", "trousers"): dict(work, kind="work", thick=0.0020, low=0.034), ("officer_a", "trousers"): work, ("officer_b", "trousers"): work, ("nurse", "trousers"): dict(soft, kind="scrubs", thick=0.0014),
         ("guest", "jacket"): dict(pits=True, key="jacket", kind="padded", thick=0.0040, off=0.006, under=0.003, smooth=2, prepare=f.quilted, details=lambda g, x: f.finish_jacket_shell(g)),
         ("officer_a", "jacket"): hivis, ("officer_b", "jacket"): hivis,
         ("nurse", "top"): dict(short=True, key="top", kind="scrubs", thick=0.0012, folds=dict(high=0.85, size=1.2, pull=0, stack=0, elbows=0, waist=3), margin=0.10, neck_fair=0.030, details=lambda g, x: f.finish_top(g, key="top", kind="scrubs", width=0.018)),

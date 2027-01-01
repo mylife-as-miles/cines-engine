@@ -51,14 +51,68 @@ def waves(x, rng, among, high):
     return sum(high / len(among) ** 0.5 * np.sin(f * x + p) for f, p in zip(among, rng.uniform(0, 6.283, len(among))))
 
 
-def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
+def hairline(r0, mesh):
+    """How far each root stands inside the edge of the hair (metres), and the skin just outside it. mesh: points, triangles."""
+    from scipy.spatial import cKDTree
+    P, T = mesh
+    m = (np.linalg.norm(P - [0, 0, 0.06], axis=1) < 0.21) & (P[:, 2] > -0.05)
+    far = cKDTree(r0).query(P[m], k=3)[0][:, -1]                    # bare: no three roots within half a centimetre
+    bare = P[m][far > 0.0055]
+    return cKDTree(bare).query(r0)[0], m, far
+
+
+def soft_edge(r0, mesh, toward, rng, tone, s, n=5200, out=0.0075, into=0.012):
+    """The fine short hair along the nape and round the ears, where combed-back hair begins. toward(points) -> the way it is combed."""
+    P, T = mesh
+    from scipy.spatial import cKDTree
+    d = cKDTree(r0).query(P, k=3)[0][:, -1]
+    e, m, _ = hairline(r0, mesh)
+    inside = np.zeros(len(P))
+    near = np.flatnonzero(m)
+    inside[near] = e[cKDTree(r0).query(P[near])[1]]
+    ok = m & (P[:, 1] > -0.010) & (P[:, 2] < 0.085) & (d < out) & (inside < into)
+    ear = (P[:, 1] > -0.034) & (P[:, 1] < 0.026) & (P[:, 2] < 0.064) & (np.abs(P[:, 0]) > 0.071)
+    tri = T[(ok & ~ear)[T].all(1)]
+    a, b, c = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]
+    N = np.cross(b - a, c - a)
+    w = np.linalg.norm(N, axis=1)
+    f = rng.choice(len(tri), n, p=w / w.sum())
+    q = rng.dirichlet((1, 1, 1), n)
+    X0 = (P[tri[f]] * q[..., None]).sum(1)
+    N = unit(N[f])
+    t = np.clip(1 - (d[tri[f]] * q).sum(1) / out, 0, 1)             # 0 where the skin is bare, 1 at the first full hairs
+    keep = rng.random(n) < 0.12 + 0.88 * t
+    X0, N, t = X0[keep], N[keep], t[keep]
+    n = len(X0)
+    go = unit(unit(toward(X0)) * 0.75 + np.array([0, 0.15, -0.55]) + rng.normal(0, 0.30, (n, 3)))
+    go = unit(go - (go * N).sum(1, keepdims=True) * N)
+    long = (0.0025 + 0.0095 * t) * rng.uniform(0.6, 1.4, n)
+    p = np.linspace(0, 1, s)[None, :, None]
+    bow = rng.normal(0, 0.16, (n, 1, 1)) * np.cross(N, go)[:, None]
+    X = X0[:, None] - N[:, None] * 0.0002 + long[:, None, None] * p * (go[:, None] + bow * p + N[:, None] * 0.20 * (1 - 0.6 * p))
+    R = np.full((n, s), 0.000034) * (0.7 + 0.5 * t)[:, None] * (1 - 0.75 * np.linspace(0, 1, s) ** 2)[None]
+    return X, R, np.broadcast_to((tone * np.exp(0.2 * rng.standard_normal(n))[:, None])[:, None], (n, s, 3))
+
+
+def tied(roots, head, skin, cloth, k, rng, s=46, log=print, mesh=None):
     """roots (world), head (Head), skin and cloth: fields with .at(X) -> distance, direction. Returns points, radii, colours."""
     at = lambda f, X: (lambda h, g: (h, g @ head.R))(*f.at(head.out(X)))         # noqa: E731
     tall = k.get("height", 0.030)                                   # of the tie, over the head joint
     r0 = head.into(roots)
+    h, _ = at(skin, r0)
+    r0 = r0[np.abs(h) < 0.010]                                       # some styles are built of locks that begin in the air
+    log(f"  hair: {len(r0)} of {len(roots)} roots stand on the head, from {r0.min(0).round(3).tolist()} to {r0.max(0).round(3).tolist()}")
+    if len(r0) < 20000:
+        r0 = np.vstack([r0, r0[rng.integers(0, len(r0), 20000 - len(r0))] + rng.normal(0, 0.0016, (20000 - len(r0), 3))])
     r0 = np.vstack([r0, r0[rng.choice(len(r0), int(0.6 * len(r0)), replace=False)] + rng.normal(0, 0.0011, (int(0.6 * len(r0)), 3))])
     h, g = at(skin, r0)
     r0 = r0 - g * h[:, None] - g * 0.0006
+    skin_ = (head.into(mesh[0]), mesh[1])
+    first = r0                                                     # the combed hair does not begin in one edge: its roots thin out over a centimetre and a half
+    e = hairline(r0, skin_)[0]
+    stay = rng.random(len(r0)) < 0.10 + 0.90 * smooth((e - 0.0015) / 0.013)
+    r0, e = r0[stay], e[stay]
+    thin = 0.42 + 0.58 * smooth(e / 0.014)
     n = len(r0)
     # the tie: behind the nape, its band one and a half centimetres off the skin
     line = np.c_[np.zeros(60), np.linspace(0.02, 0.14, 60), np.full(60, tall)]
@@ -82,7 +136,7 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
     # how it lies: what comes from far lies on top; combed furrows run toward the tie
     e1 = np.arctan2(r0[:, 0], r0[:, 2] - tall)                      # from which side it comes to the tie: 0 straight from above
     rank = np.argsort(np.argsort(ang[:, 0] + rng.normal(0, 0.10, n))) / n
-    furrow = waves(e1, rng, (23, 37, 52, 71), 0.0009) + waves(e1, rng, (110, 170, 240), 0.0004)
+    furrow = waves(e1, rng, (23, 37, 52, 71), 0.0012) + waves(e1, rng, (110, 170, 240), 0.0007)
     full = 0.0035 + 0.0035 * np.exp(-((X[..., 2] - 0.150) / 0.040) ** 2) + 0.0070 * smooth((t - 0.45) / 0.55)
     want = (0.0008 + rank[:, None] * full + furrow[:, None]) * smooth(t / 0.10) - 0.0006 * (1 - smooth(t / 0.05))
     for it in range(5):
@@ -129,7 +183,7 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
     lead = disc[rng.choice(n, 46, replace=False)]                   # the tail falls in locks that close toward their ends
     from scipy.spatial import cKDTree
     lock = cKDTree(lead).query(disc)[1]
-    close = 0.78 * smooth((u - 0.15) / 0.75)
+    close = (0.78 if k.get("knot") else 0.55) * smooth((u - 0.15) / 0.75)
     at2 = disc[:, None] + (lead[lock] - disc)[:, None] * close[None, :, None]
     sway = lambda lo, hi, f: (rng.uniform(lo, hi, 46)[lock][:, None] * np.sin(rng.uniform(*f, 46)[lock][:, None] * u + rng.uniform(0, 6.283, 46)[lock][:, None]))      # noqa: E731
     w = smooth((u - 0.10) / 0.5)
@@ -140,7 +194,7 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
     for j in range(m):                                             # the last stretch over the head turns into the band
         w = smooth((t[j] - 0.72) / 0.28)
         X[:, j] = X[:, j] * (1 - w) + (enter - (1 - t[j]) * ang * 0.095 * unit(enter - X[:, int(0.72 * m)])) * w
-    end = np.clip((0.90 + 0.10 * rng.random(46)[lock]) + rng.normal(0, 0.02, n), 0.8, 1.0) if k.get("knot") else np.clip((0.62 + 0.38 * rng.random(46)[lock]) + rng.normal(0, 0.07, n), 0.35, 1.0)        # every lock its own length
+    end = np.clip((0.90 + 0.10 * rng.random(46)[lock]) + rng.normal(0, 0.02, n), 0.8, 1.0) if k.get("knot") else np.clip((0.66 + 0.34 * rng.random(46)[lock]) + rng.normal(0, 0.06, n) - 0.30 * rng.random(n) ** 3, 0.35, 1.0)        # every lock its own length
     tail = np.stack([np.stack([np.interp(u * e, u, p[:, q_]) for q_ in range(3)], 1) for p, e in zip(tail, end)])
     Y = np.concatenate([X, tail[:, 1:]], 1)
     for _ in range(2):
@@ -148,8 +202,10 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
     Y = resample(Y, s)
     R = np.full((n, s), 0.000078) * rng.uniform(0.8, 1.2, n)[:, None]
     R *= np.minimum(1, 0.25 + 6 * (1 - np.linspace(0, 1, s)))[None]
+    R *= thin[:, None] + (1 - thin[:, None]) * smooth(np.linspace(0, 1, s) / 0.30)[None]
+    R *= (0.45 + 0.55 * smooth(np.linspace(0, 1, s) / 0.06))[None]      # thin where it leaves the skin
     tone = np.array(k["tone"])
-    strand = np.exp(0.16 * rng.standard_normal(n) + 0.10 * waves(e1, rng, (9, 17, 31), 1.0))
+    strand = np.exp(0.24 * rng.standard_normal(n) + 0.13 * waves(e1, rng, (19, 37, 61, 97), 1.0))
     col = tone[None, None] * strand[:, None, None] * (1 + 0.25 * smooth((np.linspace(0, 1, s) - 0.6) / 0.4))[None, :, None]
     # the few that do not stay: short ones at the nape and behind the ears, and fine ones over the head
     edge = np.flatnonzero((r0[:, 2] < 0.014) & (r0[:, 1] > 0.015))
@@ -160,12 +216,12 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
     down = unit(np.array([0, 0.10, -1.0]) + 0.30 * np.sign(r0[pick, :1]) * [-1.0, 0, 0] + rng.normal(0, 0.22, (230, 3)))[:, None]
     F = r0[pick][:, None] + far[:, None, None] * p * (down * (0.45 + 0.55 * p) + g[:, None] * 0.42 * (1 - 0.7 * p)) \
         + (0.0016 * np.sin(6 * p + rng.uniform(0, 6.28, (230, 1, 1))) * p * np.array([1.0, 0, 0]))
-    fly = rng.choice(n, 260, replace=False)
+    fly = rng.choice(n, 420, replace=False)
     G = Y[fly].copy()
     q = np.linspace(0, 1, s)
     _, g = at(skin, G)
-    G += g * ((rng.uniform(0.001, 0.0055, 260)[:, None] * np.sin(np.pi * np.clip(q / 0.55, 0, 1)) ** 2)[..., None])
-    G += np.array([1.0, 0, 0]) * (rng.uniform(-0.0035, 0.0035, 260)[:, None] * np.sin(np.pi * np.clip(q / 0.5, 0, 1)))[..., None]
+    G += g * ((rng.uniform(0.001, 0.0055, 420)[:, None] * np.sin(np.pi * np.clip(q / 0.55, 0, 1)) ** 2)[..., None])
+    G += np.array([1.0, 0, 0]) * (rng.uniform(-0.0035, 0.0035, 420)[:, None] * np.sin(np.pi * np.clip(q / 0.5, 0, 1)))[..., None]
     # the band: a plain dark elastic, wound six times
     turn = np.linspace(0, 2 * np.pi * 1.03, s)
     B = []
@@ -175,9 +231,10 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print):
         a0 = rng.uniform(0, 6.283)
         B.append(T + d0 * (along + 0.0004 * np.sin(turn + a0))[:, None] + np.array([1.15, 0, 0]) * (r * np.cos(turn + a0))[:, None] + np.cross([1.0, 0, 0], d0) * (0.90 * r * np.sin(turn + a0))[:, None])
     B = np.array(B)
-    P = np.concatenate([Y, F, G, B])
-    R = np.concatenate([R, np.full((230, s), 0.000045) * (1 - 0.7 * q)[None], np.full((260, s), 0.000045), np.full((260, s), 0.00028)])
-    col = np.concatenate([col, np.broadcast_to(tone * 1.15, (230, s, 3)), np.broadcast_to(tone * 1.1, (260, s, 3)), np.broadcast_to([0.006, 0.006, 0.007], (260, s, 3))])
+    fine = soft_edge(first, skin_, lambda x: np.array([0.0, back, tall]) - x, rng, tone, s)
+    P = np.concatenate([Y, F, G, B, fine[0]])
+    R = np.concatenate([R, np.full((230, s), 0.000045) * (1 - 0.7 * q)[None], np.full((420, s), 0.000045), np.full((260, s), 0.00028), fine[1]])
+    col = np.concatenate([col, np.broadcast_to(tone * 1.15, (230, s, 3)), np.broadcast_to(tone * 1.1, (420, s, 3)), np.broadcast_to([0.006, 0.006, 0.007], (260, s, 3)), fine[2]])
     L = np.linalg.norm(np.diff(Y, axis=1), axis=-1).sum(1)
     hc = at(cloth, P[:n])[0]
     hs = at(skin, P[:n])[0]

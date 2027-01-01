@@ -6,7 +6,7 @@ lens, its own depth and every lamp by itself, and is lit by everything in the ro
 they are the picture; moved each by its own depth they are the room, seen from a camera that goes by. Nothing tears and nothing is invented.
 Flames, steam and snow are drawn between the planes, where they stand.
 
-    <gfx python> -I romania_table_move.py <x.planes.npz> <out.png|out.mp4> [size=1920x1080] [state=night] [lamp=1.3 window=2,2,2.4 homes=1>0@2.0+0.15 ...]
+    <gfx python> -I romania_table_move.py <x.planes.npz> <out.png|out.mp4|edges> [size=1920x1080] [state=night] [lamp=1.3 window=2,2,2.4 homes=1>0@2.0+0.15 ...]
          [push=0.06] [arc=3] [rise=0] [truck=0 lift=0 metres] [hold=0.5,0.5] [from=0 to=1] [seconds=4] [fps=24] [t=1] [u=0.5] [but=things,near] [depth=x.layers.npz]
 
 push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right). A still is
@@ -16,7 +16,8 @@ cut in two: [whole=9.6,2.875] this clip is the part of one way of 9.6 s that beg
 
 What else may move: [sway=lace:0.022] a plane that hangs breathes, its foot by so many metres; [draws=candle_a:0.16@1.5+3] a flame draws itself up once; [burn=candle_her:0.05] a candle grows shorter by so
 much over the shot and its light comes from lower down; [slide=sun] the light goes from <sun>_1 over <sun> to <sun>_3; [car=0.4 car_for=3 car_gain=1]
-a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz); [hum=0.02 swing=0.5] the lamp over the table is never quite even and never quite still.
+a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz); [hum=0.02 swing=0.5] the lamp over the table is never quite even and never quite still; [creep=chair:shade:0.8:right]
+one light grows over one plane from one side to the other during the shot, by so much.
 """
 import json
 import math
@@ -32,6 +33,7 @@ import romania_table_layers as lay  # noqa: E402
 
 cv2 = live.cv2
 HANGS = ("lamp", "lamp_2", "bounce")
+STRIPS = 6                                                         # for light that creeps over a thing
 K = 60.0                                                           # light is laid on the frame as the eye sees it (its logarithm): no rings round small lights
 
 
@@ -152,7 +154,7 @@ class Planes:
 
 
 class Way:
-    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None, hum=0.0, swing=0.0):
+    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None, hum=0.0, swing=0.0, creep=None):
         """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out; sway {plane: metres};
         burn {candle: metres}; slide: lamps that wander from <n>_1 to <n>_3; passing(seconds since the start): more light, seen from the picture's own
         place (h, w, 3) or None, with passing.depth."""
@@ -167,6 +169,7 @@ class Way:
             s.gains[n + "_3"] = s.gains.get(n, 1.0)
             vary = (*vary, n + "_3")
         s.hum, s.swing = hum, swing
+        s.creep = dict(creep or {})                                # {plane: (group, how much more of it at the end, the side it comes from)}
         if hum or swing:
             vary = (*vary, *HANGS)
         vary = (*vary, *(n + "_2" for n in vary))
@@ -192,6 +195,18 @@ class Way:
             vary_ = [n for n in G if (n in flick or n in vary) and G[n].max() > 1e-5]
             S = sum((a for n, a in G.items() if n not in vary_), np.zeros((y1 - y0, x1 - x0, 3), np.float32))
             V = np.stack([G[n] for n in vary_]) if vary_ else np.zeros((0, 1, 1, 3), np.float32)
+            if p["name"] in s.creep and s.creep[p["name"]][0] in G:    # light that comes over a thing from one side: its group cut into soft strips that grow one after the other
+                n, _, side = s.creep[p["name"]]
+                if n in vary_:
+                    V, vary_ = np.delete(V, vary_.index(n), 0), [q for q in vary_ if q != n]
+                else:
+                    S = S - G[n]
+                hi, wi = S.shape[:2]
+                q = np.linspace(0, STRIPS - 1, wi, dtype=np.float32)[None, :] if side in ("left", "right") else np.linspace(0, STRIPS - 1, hi, dtype=np.float32)[:, None]
+                q = STRIPS - 1 - q if side in ("right", "bottom") else q
+                band = [np.broadcast_to(0.5 - 0.5 * np.cos(np.pi * np.clip(1 - np.abs(q - i), 0, 1)), (hi, wi))[..., None] * G[n] for i in range(STRIPS)]
+                V = np.stack([*(V if len(V) else []), *band]).astype(np.float32)
+                vary_ = [*vary_, *(f"{n}~{i}" for i in range(STRIPS))]
             d = p["depth"]
             k = d.shape[1] / (x1 - x0)                             # the depth may be finer than the light
             if k > 1:
@@ -331,8 +346,11 @@ class Way:
             if m is not None:
                 f = np.ones((len(p["vary"]), 3), np.float32)
                 for i, n in enumerate(p["vary"]):
+                    n, _, strip = n.partition("~")
                     was = was_(n)
                     f[i] = np.broadcast_to(np.asarray(live.gain_of(now, n), np.float32), (3,)) / np.maximum(was, 1e-9) * np.float32(flick.get(n, 1.0))
+                    if strip:
+                        f[i] *= 1 + s.creep[p["name"]][1] * float(live.smooth(1.5 * x - 0.5 * int(strip) / (STRIPS - 1) * 1.6 + 0.1))
                 if p["code"] is None or not np.array_equal(p["code"][0], f):
                     p["code"] = (f, coded(p["S"], p["V"], f, p["a"], np.float32(K)))
                 mx, my, (X0, Y0, X1, Y1) = m
@@ -356,6 +374,32 @@ class Way:
             if a is not None:
                 mx, my, _ = s.maps(s.cross, R, T, still)
                 out += np.maximum(cv2.remap(a, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0)
+        return out
+
+    def past(s, us, t=1.0, least=0.02, slack=1.0):
+        """Does a plane come to its own border inside the picture? For each plane and side how many pixels of the frame are drawn out of its last row, how
+        large that part of the frame is, and how much wider the render must be (`over`) for it not to happen: [(u, plane, side, pixels, share, over)].
+        Only what is seen counts: where the plane is there (alpha over `least`) and nothing nearer covers it."""
+        out = []
+        w, h = s.size
+        for u in us:
+            R, T = s.pose(u)
+            still = abs(u - 0.5) < 1e-9 or not any(s.move.get(q) for q in ("push", "arc", "rise", "truck", "lift"))
+            seen = np.ones((h, w), np.float32)
+            for p in reversed(s.P):
+                m = s.maps(p, R, T, still)
+                if m is None:
+                    continue
+                mx, my, (X0, Y0, X1, Y1) = m
+                a = cv2.remap(p["a"], mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+                there = a * seen[Y0:Y1, X0:X1] > least
+                ph, pw = p["a"].shape
+                for side, d, half in (("left", -0.5 - mx, s.ws), ("right", mx - pw + 0.5, s.ws), ("top", -0.5 - my, s.hs), ("bottom", my - ph + 0.5, s.hs)):
+                    bad = there & (d > slack)
+                    if int(bad.sum()) > 30:
+                        g = float(d[bad].max())
+                        out.append((round(float(u), 3), p["name"], side, round(g * s.fo / s.fs, 1), round(float(bad.mean()) * (X1 - X0) * (Y1 - Y0) / (w * h), 5), round(s.over * (1 + 2 * g / half), 3)))
+                seen[Y0:Y1, X0:X1] *= 1 - a
         return out
 
     def depth(s):
@@ -389,6 +433,11 @@ def film(W, path, seconds, fps=24, t0=1.0, first=0.0, last=1.0, gains=None, expo
     else:
         u = first + (last - first) * curve(n, *ends)
     w, h = W.size
+    bad = W.past(u[np.unique(np.linspace(0, n - 1, 5).astype(int))])      # never unseen: a plane drawn out of its last row of pixels
+    for b in bad:
+        print("EDGE u=%.3f: %s ends inside the picture on the %s, %.1f px are made up (%.4f of the frame); the render must be %.3f times as wide as the picture" % b, flush=True)
+    if bad and os.environ.get("EDGE") != "ok":
+        raise SystemExit(f"EDGE {path}: not filmed; render that plane wider (`over` of the camera), travel less, or look at it and say EDGE=ok")
     p = end = None
     for i in range(n):
         lin = W.frame(float(u[i]), t0 + i / fps, gains(i / fps, i / max(1, n - 1)) if gains else None, i / max(1, n - 1), i / fps)
@@ -458,6 +507,7 @@ def main(argv):
         import her_kitchen_sweep as sweep
         passing = sweep.passing(src.replace(".planes.npz", ".sweep.npz"), float(arg.pop("car")), take("car_for", 3.4), take("car_gain", 0.5), arg.pop("car_way", ""))
     hum, swing = float(arg.pop("hum", 0.0)), float(arg.pop("swing", 0.0))
+    creep = {a: (b, float(c), d) for a, b, c, d in (q.split(":") for q in arg.pop("creep", "").split(",") if q)}
     if swing and not any("lamp_2" in p["groups"] for p in P.meta["planes"]):      # a picture from before the lamp was a pair
         swing = 0.0
     timed, base = {}, {}
@@ -466,7 +516,15 @@ def main(argv):
             timed[n], base[n] = travels(v)
         else:
             base[n] = num(v)
-    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing, hum, swing)
+    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing, hum, swing, creep)
+    if dst == "edges":                                             # only asks: does any plane end inside the picture on this way?
+        n = int(round(secs * fps))
+        us = a0 + (a1 - a0) * (curve(int(round(whole[0] * fps)), *ends)[int(round(whole[1] * fps)):][:n] if whole else curve(n, *ends))
+        bad = W.past(us[np.unique(np.linspace(0, len(us) - 1, 3).astype(int))])
+        print("EDGES", os.path.basename(src), "over %.3f" % W.over, "u %.3f to %.3f" % (us[0], us[-1]), "clean" if not bad else "", flush=True)
+        for b in bad:
+            print("   u=%.3f %-8s %-6s %6.1f px %.4f of the frame, over %.3f" % b, flush=True)
+        return
     at = (lambda s, x: {n: f(s, x) for n, f in timed.items()}) if timed else None
     if dst.endswith(".mp4"):
         film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends, whole=whole)

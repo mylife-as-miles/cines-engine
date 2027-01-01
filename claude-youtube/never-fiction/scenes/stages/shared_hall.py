@@ -93,13 +93,14 @@ STATES = {
 }
 GAINS = dict()
 STATE_GAINS = {"evening": dict(bulb=0.45)}
-TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.6, pane=1.5, rake=0.16)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
+TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.8, pane=1.5, rake=1.3, glint=2.3)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
 STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
 SET = {}
 
 
 def build(cast=True):
     t0 = time.time()
+    SET["cast"] = cast
     lt.leash(float(os.environ.get("LEASH", 3.0)))
     paper, upper, ceil = mm.woodchip("#CDC3A8", 0.6), mm.woodchip("#C3BFAE", 0.4), mm.emulsion("#D8D4C8", 0.1)
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
@@ -202,15 +203,21 @@ def build(cast=True):
         lt.group(name, o)
     # under the front door: the street lamp through the gap, a thin cold line, as there is a white one upstairs
     a, b, cold_ = d0 + 0.066, d1 - 0.066, (0.74, 0.87, 1.0)
-    parts, V, F, rake = ((0.0, 0.34), (0.365, 0.71), (0.722, 1.0)), [], [], []                     # the draught strip and the bristles close it in two places
+    parts, V, F, rake, glint = ((0.0, 0.34), (0.365, 0.71), (0.722, 1.0)), [], [], [], []                     # the draught strip and the bristles close it in two places
     for u0, u1 in parts:
         x0, x1, k = a + (b - a) * u0, a + (b - a) * u1, len(V)
         V += [(x0, -0.014, 0.0292), (x1, -0.014, 0.0298), (x1, -0.014, 0.0324), (x0, -0.014, 0.0320)]
         F.append((k, k + 1, k + 2, k + 3))
         rake.append(g.area(f"sill_rake{k}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * (x1 - x0) / (b - a), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
+        glint.append(g.area(f"sill_glint{k}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * (x1 - x0) / (b - a), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
     strip = g.obj("sill_strip", g.mesh("sill", V, F, mats=emitter("light under the front door", cold_, 0.62)))
     strip.visible_diffuse = strip.visible_shadow = False
     lt.group("sill", strip)
+    for o in rake:
+        o.visible_glossy = False                                                                  # what brass and plastic mirror of it is a group of its own, or the key is a white sheet
+    for o in glint:
+        o.visible_diffuse = False
+    lt.group("glint", *glint)
     lt.group("rake", *rake)                                                                       # low over the mat: gone within twenty centimetres
     lt.group("touch", g.spot("touch", (1.66, 2.30, UP + 0.55), 60.0, (0.03, 0.17, 1.0), (1.850, 5.30, UP + 1.20), 6.5, 1.0, 0.05))
     # the patrol car's two lamps through the glass downstairs and up the well: each a wide soft beam in seven places, side by
@@ -284,11 +291,23 @@ def stand(n):
             o.location, o.rotation_euler = p[:3], (0, 0, math.radians(180 - p[3]))
 
 
+WHO = {"guest": (("guest", "stairs"),)}                     # finished people of ../cast_link.py who stand in a camera's picture, on their own <who>_spot
+
+
+def people(n):
+    """Put them in, once; without the cast (build(cast=False), or --nocast) the hall stays empty."""
+    for who, how in WHO.get(n, ()) if SET.get("cast") else ():
+        if (who, how) not in SET.setdefault("people", {}):
+            import cast_link
+            bpy.context.view_layer.update()
+            SET["people"][who, how] = cast_link.place(who, how, at=who + "_spot")
+
+
 def dress(n):
     """Turn the hall to the state of this camera (a name of CAMERAS, or of the plan)."""
     state, n = os.environ.get("STATE") or CAMERAS[n].get("state", "night"), CAMERAS[n].get("base", n)
     k = STATES[state]
-    names = k["groups"] + (((RISE_L, RISE_R) + (("touch",) if state == "police" else ())) if n in UPSTAIRS else ("sill", "rake") if n == "mat" and state == "night" else ())
+    names = k["groups"] + (((RISE_L, RISE_R) + (("touch",) if state == "police" else ())) if n in UPSTAIRS else ("sill", "rake", "glint") if n == "mat" and state == "night" else ())
     if os.environ.get("SWEEP"):
         names = SWEEP
     door = pose(n, float(os.environ.get("AT", STILL.get(n, 0.0))), state)
@@ -301,6 +320,7 @@ def dress(n):
     for name in ("front_door_blue", "blue_in"):                                                  # an open door has the street itself, not its picture in the glass
         bpy.data.objects[name].hide_render = "blue" not in names or door > 30
     stand(n)
+    people(n)
     return n, state, door
 
 

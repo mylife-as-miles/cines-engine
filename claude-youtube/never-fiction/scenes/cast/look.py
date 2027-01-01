@@ -142,6 +142,8 @@ if __name__ == "__main__":
     ap.add_argument("--tone", default="standard")
     ap.add_argument("--exposure", type=float, default=0.0)
     ap.add_argument("--lens", type=float, default=85)
+    ap.add_argument("--block", default="", help="a plain board to lean on: x0,y0,z0,x1,y1,z1 in metres, their own axes")
+    ap.add_argument("--over", type=float, default=0.02, help="how far above its target the camera stands, as a share of its distance")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
     bpy.ops.wm.open_mainfile(filepath=a.blend)
     sc = bpy.context.scene
@@ -163,6 +165,11 @@ if __name__ == "__main__":
         bpy.ops.mesh.primitive_cube_add(size=1, location=(p + q) / 2)
         bpy.context.object.scale = q - p
         bpy.context.object.data.materials.append(paint(n, (0.42, 0.45, 0.47)))
+    if a.block:
+        b = np.array([float(v) for v in a.block.split(",")]).reshape(2, 3)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=b.mean(0))
+        bpy.context.object.scale = b[1] - b[0]
+        bpy.context.object.data.materials.append(paint("board", (0.42, 0.36, 0.29)))
     w, h = (int(v) for v in a.res.split("x"))
     settings((w, h), a.spp, a.tone, a.exposure)
     c = (bone("pelvis") + bone("neck_01")) / 2
@@ -188,7 +195,7 @@ if __name__ == "__main__":
             fov = 2 * math.atan((24 if h > w else 24) / 2 / a.lens) if h > w else 2 * math.atan(36 * h / w / 2 / a.lens)
             d = seen / 2 / math.tan(fov / 2)
             t = math.radians(turn)
-            cam.location = target + Vector((-math.sin(t) * d, math.cos(t) * d, 0.02 * d))
+            cam.location = target + Vector((-math.sin(t) * d, math.cos(t) * d, a.over * d))
             cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
             sc.render.filepath = f"{a.out}_{v.replace('+', 'p').replace('-', 'm')}_{f}.png"
             t0 = time.time()

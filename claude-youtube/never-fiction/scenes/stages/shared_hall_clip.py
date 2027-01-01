@@ -9,6 +9,7 @@ held, and only the grain lives.
 --lead       seconds of the clip before the clock starts.        --rate  how fast the clock runs.
 --step 2     renders every second picture of the movement only and shows each twice (a look, not a final).
 --keep       keeps the developed pictures there, and uses those it finds: a job that was stopped goes on where it was.
+--back       from the last picture to the first: a second job with the same --keep walks towards the first; the later one prints.
 """
 import importlib
 import os
@@ -91,25 +92,49 @@ def main(a):
             mix["pane"] = mix.get("pane", 1.0) * max(0.12, 1.0 - door / 45.0)
         lt.develop(L, mix, path, 0.0, halo=((1.5, 0.03),))
 
-    n, done, order = int(round(T * fps)), {}, []
+    n, clock, order = int(round(T * fps)), {}, []
     t0 = time.time()
+    name = lambda q: os.path.join(keep, f"{stage}_{cam}_{q:04d}.png")
     for i in range(n):
         t = min(max(m0 + (i / fps - lead) * rate, m0), m1)
         q = round((t - m0) * fps / rate / step) * step                                           # the same moment is rendered once
-        t = min(m0 + q * rate / fps, m1)
-        if q not in done:
-            p = os.path.join(keep, f"{stage}_{cam}_{q:04d}.png")
-            if not os.path.exists(p):
-                picture(t, p + ".part.png")
-                os.replace(p + ".part.png", p)
-                print(f"CLIP {i + 1}/{n}: clock {t:.2f} s, {time.time() - t0:.0f} s in all", flush=True)
-            done[q] = p
-        order.append(done[q])
+        clock[q] = min(m0 + q * rate / fps, m1)
+        order.append(name(q))
+    todo = sorted(clock, reverse="--back" in a)
+    for k, q in enumerate(todo):
+        p = name(q)
+        if os.path.exists(p) or not claim(p + ".mine"):
+            continue
+        picture(clock[q], p + ".part.png")
+        os.replace(p + ".part.png", p)
+        os.remove(p + ".mine")
+        print(f"CLIP {k + 1}/{len(todo)}: clock {clock[q]:.2f} s, {time.time() - t0:.0f} s in all", flush=True)
+    if not all(os.path.exists(name(q)) for q in clock):
+        print(f"CLIP {out}: this half is done, the other one prints, {time.time() - t0:.0f} s", flush=True)
+        return
     lst = os.path.join(keep, f"{stage}_{cam}.txt")
     with open(lst, "w") as h:
         h.write("\n".join(order) + "\n")
     subprocess.run(["/root/venv-gfx/bin/python", os.path.join(HERE, "drive_night_move.py"), "pictures", lst, out, f"{W}x{H}", f"{fps:g}"], check=True)       # glow, print and grain
-    print(f"CLIP {out}: {n} pictures, {len(done)} of them rendered, {time.time() - t0:.0f} s", flush=True)
+    print(f"CLIP {out}: {n} pictures, {len(clock)} of them rendered, {time.time() - t0:.0f} s", flush=True)
+
+
+def claim(path):
+    """True if this picture is ours: two jobs may walk towards each other through one clip. A claim left by a job that is gone counts for nothing."""
+    try:
+        os.close(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+    except FileExistsError:
+        try:
+            who = open(path).read().strip()
+            if not who:
+                return False
+            os.kill(int(who), 0)                                                                 # signal 0 stops nobody: it only asks whether that job still lives
+            return False
+        except (ProcessLookupError, FileNotFoundError):
+            pass
+    with open(path, "w") as h:
+        h.write(str(os.getpid()))
+    return True
 
 
 def movers(mod, hall):

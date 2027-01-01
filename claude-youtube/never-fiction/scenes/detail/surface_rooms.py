@@ -38,12 +38,15 @@ def pale_zinc(T, z0=0.0, top=0.5, much=0.5):
     return T.lay(k, color=(0.40, 0.41, 0.40), rough=0.75, metal=0.15)
 
 
-def salt(T, z0, top=0.75, much=0.5):
-    """Brick near the ground: pale salt in clouds where the wall dries out, a lost corner here and there, green in the shade of the foot."""
+def salt(T, z0, top=0.75, much=0.5, spare=None):
+    """Brick near the ground: pale salt in clouds where the wall dries out, a lost corner here and there, green in the shade of the foot.
+    spare: (middle, half sizes) of a place that is looked after: no green there, and half of the rest."""
+    if spare: free = T.ball(*spare).ramp(0.0, 0.5, 1.0, 0.0); green, much = free * much, (free * 0.5 + 0.5) * much
+    else: green = much
     z = T.xyz()[2] - z0; n = T.noise(T.pos(), 2.2, 5, 0.66); fine = T.noise(T.pos(), 90.0, 3, 0.7)
     band = z.ramp(0.05, 0.28) * z.ramp(0.45 * top, top, 1.0, 0.0)
     T.lay(band * n.ramp(0.44, 0.62) * fine.ramp(0.28, 0.66) * much, color=(0.46, 0.45, 0.42), rough=0.95)
-    T.lay(z.ramp(0.0, 0.30, 1.0, 0.0) * n.ramp(0.36, 0.60) * 0.55 * much, color=(0.060, 0.070, 0.036), rough=0.9)
+    T.lay(z.ramp(0.0, 0.30, 1.0, 0.0) * n.ramp(0.36, 0.60) * 0.55 * green, color=(0.060, 0.070, 0.036), rough=0.9)
     e = T.edge(0.007) * T.broken(7.0, 60.0).ramp(0.50, 0.60)
     return T.lay(e * 0.75 * much, tint=(1.45, 1.38, 1.30), rough=0.95, height=e * -1.0, depth=0.002)
 
@@ -53,7 +56,7 @@ def drive_night(cam=None):
     """The street and the drive by their ground; our house by its weather."""
     surface_ground.drive_night(cam)
     brick, render, sill, frame, paint, bins, post, kerb, wood = (worn(n) for n in ("brick red", "render #C9C3B4", "sill", "upvc #D9DBD7", "paint #16382F", ("plastic #1E3A2C", "plastic #35383B", "plastic #5B2E20"), "painted metal #2A2D31", "kerb", ("timber #5E5145", "timber #564A3E")))
-    for T in brick: salt(T, 0.18, 0.95, 0.8)
+    for T in brick: salt(T, 0.18, 0.95, 0.8, spare=((4.10, -5.7, 0.35), (2.2, 1.2, 1.0)))                     # the low wall where people leave flowers
     for T in render: T.lay(T.noise(T.stretch(T.pos(), (1.0, 1.0, 0.14)), 5.0, 5, 0.66).ramp(0.50, 0.72) * 0.30, tint=(0.66, 0.68, 0.62))
     for T in sill: T.lay(T.up().ramp(0.5, 0.9) * T.broken(7.0, 70.0).ramp(0.35, 0.60) * 0.65, color=(0.075, 0.080, 0.055), rough=0.9)
     for T in frame: T.yellow(0.5).lay(T.nook(0.012) * 0.8, color=(0.10, 0.105, 0.085), rough=0.85)
@@ -111,7 +114,7 @@ def lockers(cam=None):
 
 
 def teaching_lab(cam=None):
-    """Thirty students an hour: bags along the benches, feet on the rail, rings on the top, a board never wiped clean."""
+    """Thirty students an hour: bags along the benches, feet on the rail, a top rubbed pale along its edge, a board never wiped clean."""
     top, board, seat, pipe, floor, wallx, wally, alu, black, frame, teal = (worn(n) for n in ("bench top", "cupboard", "stool seat", "steel", "lab floor", "lab wall x", "lab wall y", "alu", "black plastic", "frame white", "tray teal"))
     for T in top:
         T.lay(T.edge(0.006) * T.broken(6.0, 90.0).ramp(0.48, 0.60) * 0.85, color=(0.155, 0.155, 0.150), rough=0.6)
@@ -135,8 +138,6 @@ def teaching_lab(cam=None):
     for T in frame: T.yellow(0.4).dusty(0.015, 0.7); T.knocked(0.004, 0.35)
     for T in teal: T.dusty(0.01, 0.5)
     M = Marks(); up = (0, 0, 1); face = worn("board face")
-    for k, (x, y, d) in enumerate(((0.26, 1.42, 0.088), (-0.02, 2.08, 0.078), (0.30, 3.02, 0.088), (0.12, 0.42, 0.094))): M.put("ring", (x, y, 0.89), (d, d), up, ("bench top",), (0.120, 0.120, 0.112), seed=50 + k, much=0.85)
-    M.put("wipe", (0.05, 1.30, 0.89), (0.62, 0.34), up, ("bench top",), (0.105, 0.108, 0.108), turn=28, seed=55, much=0.5)
     for k, (x, z, w, h, t) in enumerate(((-0.42, 1.60, 0.84, 0.46, 9), (0.56, 1.46, 0.90, 0.42, -6), (0.10, 1.84, 0.70, 0.34, 4))): M.put("wipe", (x, 7.17, z), (w, h), (0, -1, 0), ("board face",), (0.36, 0.40, 0.45), turn=t, seed=60 + k, much=0.55)
     for k, (x, y, a) in enumerate(((1.30, 2.50, 20), (0.95, 3.35, 110), (1.62, 1.60, 64), (1.10, 1.20, 150))): M.put("scuff", (x, y, 0.0), (0.50, 0.12), up, ("lab floor",), (0.022, 0.022, 0.023), turn=a, seed=70 + k)
     for k, y in enumerate((0.9, 2.3, 3.6)): M.put("scuff", (0.014, y, 0.34), (0.50, 0.20), (1, 0, 0), ("cupboard",), SOLE, seed=80 + k)

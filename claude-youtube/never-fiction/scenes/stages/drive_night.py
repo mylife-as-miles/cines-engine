@@ -100,7 +100,7 @@ CAMERAS = {
     "neighbours": view((4.20, -13.00, 1.55), 74.0, 0.0, 32, 0.060, 8.0, None, state="evening"),
     "grey": view((-6.40, -13.20, 1.50), 33.0, 0.0, 30, 0.060, 8.0, None, state="afternoon"),
     "car_sharp": view((-3.30, -8.60, 0.95), 29.0, 0.0, 60, 0.020, 2.0, "her_tail", state="mist"),
-    "far_window": view((-4.60, -6.60, 1.62), 57.0, 0.0, 60, 0.030, 2.8, "far_focus", state="mist"),
+    "far_window": view((-3.75, -4.15, 1.66), 84.5, 0.0, 60, 0.075, 2.8, "far_focus", state="mist", gold=()),                # across her roof and down the road: between two dark houses, a third
     "glass": view((-1.95, -1.25, 1.50), 148.0, -6.0, 45, 0.0, 4.0, "her_screen", state="mist", gold=("front",)),
     "car_back": view((-1.15, -10.20, 0.95), 4.0, 0.0, 50, 0.020, 4.0, "her_tail", state="mist", gold=("rear",)),
     "glass_gold": view((-3.25, -6.75, 1.30), 38.0, 0.0, 50, 0.0, 3.2, "her_side", state="mist"),
@@ -127,11 +127,16 @@ for q in PLAN:
     n, s = q.split(" ", 1)
     CAMERAS[q.replace(" ", "_")] = dict(CAMERAS[n], base=n, state={"blue": "lit" if n == "every_window" else "blue", "low gold sun": "morning", "mist grows": "mist"}.get(s, s))
 
+CAMERAS["step_guest"] = dict(CAMERAS["step"], base="step", state="mist", who=(("guest", "step"),))          # 3.11a: the same step once more, with the guest on it
+for n, who in (("officers", ("officer_a", "officer_b")), ("officer_car", ("officer_a",))):
+    for q in (n, n + "_blue"):
+        CAMERAS[q]["who"] = tuple((w, "stand") for w in who)                               # finished people of ../cast_link.py, each on their <who>_spot
+
 # who stands where, in which shot: x, y and the way they face, in degrees right of north (towards the house)
 SPOTS = {
     "step": dict(guest=(-1.98, -0.66, 0.0)),
-    "officers": dict(officer_a=(-2.30, -1.05, 6.0), officer_b=(-1.48, -1.45, -12.0)),
-    "officer_car": dict(officer_a=(-2.02, -5.15, 62.0)),
+    "officers": dict(officer_a=(-1.46, -1.55, 14.0), officer_b=(-2.58, -1.15, 24.0)),
+    "officer_car": dict(officer_a=(-2.02, -5.15, 46.0)),
 }
 
 # things that only some hours or some shots need; each is built when a camera first asks for it
@@ -150,7 +155,7 @@ def _maker(name):
     if name == "headlights":
         return hr.headlights()
     if name == "far_gold":
-        return hr.far_window(58.0, 34.6, 20.0)
+        return hr.far_window(72.3, -1.0, -78.0)
     if name == "tape":
         a, b = (-4.55, be(-4.55) + 0.14), (3.10, be(3.1) + 0.14)
         za, zb = float(st.ground(*a)) + 0.62, float(st.ground(*b)) + 0.44
@@ -249,8 +254,9 @@ XMAS = ((1.0, 0.030, 0.040), (0.040, 0.80, 0.16), (0.050, 0.16, 1.0), (1.0, 0.10
 
 
 def build(cast=True):
-    """Everything; `cast` is ignored: there is nobody here."""
+    """Everything; the people of a shot come in with its camera (people())."""
     t0 = time.time()
+    SET["cast"] = cast
     lt.leash(float(os.environ.get("LEASH", 5.5)))
     told = lambda s: print(f"  {s} {time.time() - t0:.0f} s, {lt.rss()[0]:.2f} GB", flush=True)
     # ---- the ground
@@ -268,7 +274,7 @@ def build(cast=True):
     cars.place(her, *HER_AT, 90.0, st.ground)
     red = cars.car("red", cars.RED, mt.car_mats("red", "#370B0C", 0.20, 1.30))
     cars.place(red, *RED_AT, 270.6, st.ground)                                             # he backed in: it stands nose out, hers nose in, so nobody takes them for two of a kind
-    for n, q in (("flower_focus", (4.1, -5.7, 0.7)), ("her_focus", (-1.25, -4.2, 1.15)), ("her_tail", (-1.05, -5.62, 0.95)), ("her_side", (-1.25, -3.85, 1.20)), ("her_screen", (-0.60, -3.25, 1.20)), ("far_focus", (58.0, 34.0, 4.0))):
+    for n, q in (("flower_focus", (4.1, -5.7, 0.7)), ("her_focus", (-1.25, -4.2, 1.15)), ("her_tail", (-1.05, -5.62, 0.95)), ("her_side", (-1.25, -3.85, 1.20)), ("her_screen", (-0.60, -3.25, 1.20)), ("far_focus", (72.0, -1.3, 5.2))):
         g.empty(n, q)
     for who in ("guest", "officer_a", "officer_b"):
         g.empty(who + "_spot", (-1.98, -0.66, 0.0))
@@ -483,6 +489,17 @@ def stand(n):
             o.location, o.rotation_euler = (x, y, z), (0, 0, math.radians(180 - face))
 
 
+def people(who):
+    """These people stand on their marks, the others are not in the picture. Without the cast (--nocast) nobody comes."""
+    have = SET.setdefault("people", {})
+    for w, how in who if SET.get("cast") else ():
+        if (w, how) not in have:
+            import cast_link
+            have[w, how] = cast_link.place(w, how, at=w + "_spot")
+    for k, p in have.items():
+        p.show(k in who)
+
+
 def show(name, on):
     for o in SET["parts"].get(name, []):
         o.hide_render = o.hide_viewport = not on
@@ -522,6 +539,8 @@ def prepare(res):
     cam.data.shift_y = cfg.get("shift_y", 0.0)
     cam.data.clip_end = 900.0
     dress(n, cfg.get("state"))
+    bpy.context.view_layer.update()
+    people(cfg.get("who", ()))
     for o in bpy.data.objects:
         if "pane" in o:
             o.hide_render = o["pane"] not in cfg["gold"] or "gold" not in lt.groups()

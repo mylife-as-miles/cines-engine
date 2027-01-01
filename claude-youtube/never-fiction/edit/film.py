@@ -188,7 +188,7 @@ def look(cut, take, size, out):
         how = M.of(hold, s)
         if p["source"] in ("a", "real"):
             f, t0 = (P(p["file"]), p.get("from", 0) / FPS) if p["source"] == "a" else (P(p["clip"]), C.load(os.path.join(HERE, "real.json"))[p["row"]]["from"] + p["offset"])
-            row = [check.grab(f, t0 + i / FPS, size) for i in at]
+            row = [check.grab(f, round(t0 * FPS) + i, size) for i in at]
         else:
             frame, vf, note = still(s, M.spec(cut["shots"], k), size, how)
             for i in at: row.append(np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{size[0]}x{size[1]}", "-i", "-", "-vf", vf + ",format=rgb24", "-f", "rawvideo", "-"], input=frame(i).tobytes(), capture_output=True, check=True).stdout, np.uint8).reshape(size[1], size[0], 3))
@@ -309,7 +309,7 @@ def main():
         if wait:
             if ready: segments(cut, ready, size, a.again)
             print(f"{len(ready)} of {len(take)} shots are final. Not joined; it waits for:\n" + "\n".join(f"  {i:7s} {w}" for i, w in wait.items())); sys.exit(4)
-    film_cut, more = cut, 0
+    film_cut, more, late = cut, 0, []
     if a.spare: cut, more, late = spare(cut, take[-1]); without += [i for i in late if i not in without]
     files, notes = segments(cut, take, size, a.again)
     def note(head, lines):
@@ -328,7 +328,7 @@ def main():
     elif a.lead_in: print("no lead-in: the shot before is not final yet")
     if not a.silent:
         import mix
-        sound, heard = mix.make(film_cut, t0, t1, os.path.join(OUT, "sound", name), without); note("SOUND", ["  " + x for x in heard])
+        sound, heard = mix.make(film_cut, t0, t1, os.path.join(OUT, "sound", name), without, late); note("SOUND", ["  " + x for x in heard])
         if a.soft_end: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin", "-c:a", "pcm_s24le", soft], check=True); sound = soft
     join(files, sound, f)
     n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take) + extra

@@ -35,13 +35,13 @@ NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "steam": 0.0, "candle_a": 0
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 CAMERAS = {
     "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="pane_mark", fstop=4.5, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
-    "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
+    "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, over=1.17, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),      # over: as wide as the clip's way needs it and a little more
     "window_evening": dict(loc=(-0.08, -0.36, 1.14), aim=(-0.665, 1.20, 1.185), lens=42, focus="pane_mark", fstop=4.0, state="two", cam="window", finals="evening", gains=EVENING, final_res=BIG),
     "wide_two": dict(loc=(0.74, -2.78, 1.42), aim=(0.24, 0.35, 0.86), lens=33, focus="her_mark", fstop=4.0, state="two", hide=("wall_near", "cupboard", "lamp"), finals="evening", gains=EVENING, states={"night": NIGHT}, final_res=BIG),
     "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
     "candle": dict(loc=(-0.235, -0.755, 1.130), aim=(-0.222, 0.35, 0.938), lens=42, focus="candle_a_at", fstop=3.0, state="two", finals="evening", gains=EVENING,
                    shift={"candle_her stick_her": (-0.030, 0.036, 0.0)}, big={"candle_a": 1.52}, final_res=BIG),      # the flame lives: a tenth of the picture's height
-    "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, state="two held", finals="evening", gains=EVENING, final_res=BIG),
+    "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, over=1.13, state="two held", finals="evening", gains=EVENING, final_res=BIG),
 }
 # the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
 _lace, _front = ("lace", "curtain_"), ("front", "fir_ bauble foil_ sweet_thread star spray stool bucket pot cactus")      # the lace breathes; the fir and the cactus stand before it

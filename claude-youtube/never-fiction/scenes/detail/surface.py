@@ -166,7 +166,7 @@ class Marks:
         key = (m["art"], *m["size"], m["seed"])
         if key not in self.pics:
             q = surface_art.ARTS[m["art"]](*m["size"], m["seed"]); im = bpy.data.images.new("mark " + " ".join(map(str, key)), q.shape[1], q.shape[0], alpha=True, float_buffer=True, is_data=True)
-            im.alpha_mode = "CHANNEL_PACKED"; im.pixels.foreach_set(q.ravel()); im.update(); im.pack(); self.pics[key] = im
+            im.alpha_mode = "CHANNEL_PACKED"; im.pixels.foreach_set(q.ravel()); im.update(); self.pics[key] = im
         return self.pics[key]
 
     def lay(self, skins):
@@ -195,7 +195,9 @@ def shared_hall(cam=None):
     gloss, paper, green, rail, carpet, vinyl, plug, steel = (worn(n) for n in ("gloss", "woodchip", "door green inside", "varnish", "carpet", "floor vinyl", "plastic in #D8D3C4", "metal in"))
     for T in gloss:
         z = T.xyz()[2]; shin = T.math("MODULO", z, UP).ramp(0.45, 1.25, 1.0, 0.25)                         # cases and shoes: the lower half gets it
-        T.yellow(0.45).dusty(0.018, 0.75).knocked(0.005, 0.60, where=shin)
+        y = LONG + 0.077; hand = T.ball((0.99, y, UP + 1.0), (0.12, 0.06, 0.24)).max(T.ball((W + 0.077, 5.11, UP + 1.0), (0.06, 0.12, 0.24)))          # the door edges beside the two handles upstairs
+        T.yellow(0.45).dusty(0.018, 0.75).knocked(0.005, 0.60, where=shin.max(hand))
+        T.lay(T.ball((1.085, y, UP + 0.96), (0.085, 0.03, 0.13)) * T.broken(22.0, 130.0).ramp(0.53, 0.60) * 0.75, color=(0.34, 0.31, 0.245), rough=0.66)             # keys and nails have been through the paint beside the plate
         T.low(0.0, 0.20, 0.35)
     for T in paper:
         z = T.math("MODULO", T.xyz()[2], UP); T.dusty(0.05, 0.40)
@@ -214,8 +216,7 @@ def shared_hall(cam=None):
     y = LONG + 0.077
     M.put("grime", (1.085, y, UP + 0.99), (0.26, 0.34), (0, -1, 0), door, GREASE, much=1.0, seed=3)
     M.put("scuff", (1.27, y, UP + 0.085), (0.40, 0.13), (0, -1, 0), door, (0.045, 0.045, 0.045), seed=5).put("scuff", (1.55, y, UP + 0.13), (0.30, 0.16), (0, -1, 0), door, (0.05, 0.05, 0.05), much=0.8, turn=8, seed=8)
-    M.put("scrape", (1.42, y, UP + 0.66), (0.50, 0.11), (0, -1, 0), door, (0.16, 0.14, 0.11), turn=-5, seed=4)
-    for k, x in enumerate((1.27, 1.48)): M.put("tape", (x, y, UP + 1.52), (0.066, 0.030), (0, -1, 0), door, (0.24, 0.21, 0.15), WHITE_OLD, turn=(-4, 3)[k], seed=6 + k)
+    M.put("scrape", (1.50, y, UP + 0.58), (0.34, 0.08), (0, -1, 0), door, (0.16, 0.14, 0.11), much=0.6, turn=-5, seed=4)
     x = W + 0.077; M.put("grime", (x, 5.02, UP + 0.99), (0.24, 0.32), (-1, 0, 0), side, GREASE, much=1.0, seed=9).put("scuff", (x, 4.74, UP + 0.11), (0.40, 0.14), (-1, 0, 0), side, (0.05, 0.05, 0.05), seed=10)
     M.put("holes", (0.60, LONG, UP + 1.58), (0.12, 0.09), (0, -1, 0), wall, (0.20, 0.19, 0.17), FILLER, deep=0.0012, seed=2).put("scrape", (0.52, LONG, UP + 0.74), (0.55, 0.12), (0, -1, 0), wall, (0.13, 0.12, 0.10), turn=4, seed=12)
     M.put("dents", (0.62, LONG - 0.016, UP + 0.045), (0.42, 0.07), (0, -1, 0), low, (0.28, 0.20, 0.12), deep=0.002, seed=5).put("scuff", (0.45, LONG - 0.016, UP + 0.045), (0.34, 0.07), (0, -1, 0), low, (0.05, 0.05, 0.05), seed=15)

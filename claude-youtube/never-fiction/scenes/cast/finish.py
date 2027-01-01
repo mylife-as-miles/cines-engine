@@ -1862,7 +1862,8 @@ def legs_laid(G, joints, skin, low=0.050, top=0.41, over=0.15, seed=7, shoes=(),
             y2 = 0.20                                              # what is too long there is pushed up into one soft fold
             z2 = z1 - (y1 - y2) * s
             z = np.where(y < y2, np.maximum(z, floor + (z2 - floor) * np.clip(y / y2, 0, 1)), z)
-            r = r + 0.10 * np.clip(floor - low, 0, 0.06) * np.exp(-((y - 0.075) / 0.030) ** 2) * (0.7 + 0.3 * np.sin(3 * phi + ph[1]))
+            up_ = np.clip((floor - low) / 0.030, 0, 1)             # and there the small ripples of the rest would stand in sharp teeth
+            r = r - 0.85 * bend * up_ + 0.11 * np.clip(floor - low, 0, 0.06) * np.exp(-((y - 0.085) / 0.040) ** 2) * (0.75 + 0.25 * np.sin(2 * phi + ph[1]))
         aim = np.c_[mid_xy + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1) + [0, 0.004], z + 0.004 * np.sin(phi + ph[5]) * np.clip(1 - y / 0.1, 0, 1)]
         k = np.clip((top - y) / over, 0, 1)
         k = (k * k * (3 - 2 * k))[:, None]

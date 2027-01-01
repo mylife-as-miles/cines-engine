@@ -90,6 +90,11 @@ new production; add to it after one.
 | A finished picture was full of white specks: the denoiser had run out of memory and given up without an error | `never-fiction/scenes/grain_raw.py` measures the grain of every final before it is graded, and `shoot.py` stops on a bad one; give large outdoor places more memory |
 | A new check looked for a picture under one name while some places add the time of day to theirs, and a good render ended with an error | Try a new check on one picture of every place before it goes into the tool that all of them use |
 | Walnut crumbs on a pale cloth came out dark red-brown, in a film about a murder | No small dark red-brown thing on a light ground in such a film, whatever it is meant to be; ask how a stranger would read it |
+| A bowl of oranges smeared at the picture's edge near the end of a move: the cut-out layer in front was only as wide as the picture | Measure before the render how far every layer must reach past the border for its move, draw it that wide, and let the mover stop when a layer's own edge comes into the picture |
+| A finished half of a render was lost: background jobs are cut off after a fixed time, and the time spent waiting in line counted | `tools/render_line.sh`: a job that has waited too long ends before it starts, says so, and keeps its place when it is handed in again; one picture per job |
+| Three sharp little teeth in a trouser hem went to the author because they were taken for folds | For every figure look enlarged at the head, both hands, the hem, and both trouser ends from inside and outside, before it is sent |
+| Headphones lying on a shelf, seen edge-on in the dark, looked like a knife or a pistol | Look at every dark shape at phone size and ask what a stranger would take it for; in a crime film nothing may look like a weapon unless it is meant and told |
+| Paving slabs and bricks with soft shading looked puffed up like cushions | Hard building materials are flat with sharp joints; their life comes from uneven heights, chipped edges, damp and dirt, not from rounding every piece |
 
 ## Protecting people
 

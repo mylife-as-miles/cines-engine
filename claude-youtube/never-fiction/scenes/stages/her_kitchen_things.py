@@ -316,7 +316,7 @@ def other_place(o):
     """The table before the evening: the second place, across from hers, as plain as hers."""
     hx, hy = -1.036, -0.600
     ware.plate("plate_his", hx, hy, o(hx, hy), "plate", turn=-50)
-    ware.fork("fork_his", hx - 0.158, hy - 0.010, o(hx - 0.158, hy - 0.010, -0.0003), -2)
+    ware.fork("fork_his", hx - 0.176, hy - 0.006, o(hx - 0.176, hy - 0.006, -0.0003), -3)      # clear of the plate's rim and of the cloth's edge: one fork, not two things
     ware.knife("knife_his", hx + 0.158, hy - 0.008, o(hx + 0.158, hy - 0.008, -0.0002), 2)
     mug("mug_his", (hx + 0.142, hy + 0.148, o(hx + 0.142, hy + 0.148)), -20, "mug his", r=0.043, h=0.086)
 

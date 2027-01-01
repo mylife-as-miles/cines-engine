@@ -358,41 +358,5 @@ def plant(loc, seed=5):
     return p
 
 
-def headphones(loc, rz=0.0):
-    """Over-ear headphones lying on their side: band, two padded cups."""
-    p = holder("headphones", loc, rz)
-    for s in (-1, 1):
-        c = holder("cup", (s * 0.071, 0.0, 0.0225), 0, p)
-        c.rotation_euler = (math.radians(4 * s), math.radians(7 * s), 0)
-        lathe("cup shell", [(0, 0.020), (0.022, 0.0195), (0.034, 0.014), (0.0385, 0.005), (0.0385, -0.003), (0, -0.003)], M["black plastic"], 44, parent=c, smooth=50)
-        lathe("cup pad", [(0.016, -0.006), (0.022, -0.004), (0.036, -0.0035), (0.0405, -0.010), (0.0395, -0.018), (0.032, -0.0215), (0.023, -0.019), (0.018, -0.012), (0.016, -0.006)], M["foam black"], 44, parent=c, smooth=70)
-        tube("yoke", [(s * 0.000, 0.040, 0.0225), (s * 0.006, 0.062, 0.0225), (s * 0.002, 0.082, 0.021)], 0.0042, M["chrome"], parent=p, loc=(s * 0.071, 0, 0), seg=10)
-    pts = [(0.073 * math.cos(a), 0.080 + 0.088 * math.sin(a), 0.0205) for a in np.linspace(0, math.pi, 25)]
-    from hospital_bay_kit import frames
-    sec = [(-0.0035, -0.0125), (0.0035, -0.0125), (0.0050, 0.0), (0.0035, 0.0125), (-0.0035, 0.0125), (-0.0050, 0.0)]
-    rings = []
-    for x, y, z in pts:
-        r = np.array([x, y - 0.080, 0.0])
-        r /= np.linalg.norm(r)
-        rings.append([(x + r[0] * a, y + r[1] * a, z + b) for a, b in sec])
-    loft("band", rings, M["foam black"], parent=p, smooth=50)
-    del frames
-    return p
-
-
-def jar(loc):
-    """A screw-top jar with coins and keys' worth of nothing in it."""
-    p = holder("jar", loc)
-    lathe("jar glass", [(0, 0.0), (0.030, 0.0), (0.034, 0.004), (0.0345, 0.078), (0.029, 0.088), (0.029, 0.098), (0.0268, 0.098), (0.0268, 0.088), (0.0320, 0.077), (0.0315, 0.006), (0, 0.005)], M["jar glass"], 56, parent=p, smooth=50)
-    lathe("jar lid", [(0, 0.1018), (0.026, 0.1018), (0.0312, 0.0993), (0.0318, 0.0885), (0.0300, 0.0885), (0.0300, 0.0974), (0, 0.0981)], M["jar lid"], 56, parent=p, smooth=35)
-    rng = random.Random(8)
-    for k in range(34):
-        c = lathe("coin", [(0, 0), (0.0100, 0), (0.0105, 0.0006), (0.0100, 0.0014), (0, 0.0014)], M["chrome"] if k % 3 else M["copper"], 20, parent=p, smooth=30)
-        r, a = 0.019 * math.sqrt(rng.random()), rng.uniform(0, 6.28)
-        c.location = (r * math.cos(a), r * math.sin(a), 0.0062 + 0.0011 * k)
-        c.rotation_euler = (rng.uniform(-.35, .35), rng.uniform(-.35, .35), 0)
-    return p
-
-
-__all__ = ["build_mats", "easy_chair", "slats", "rucksack", "mug", "plant", "headphones", "jar", "CHAIR", "wood", "upholstery", "canvas"]
+__all__ = ["build_mats", "easy_chair", "slats", "rucksack", "mug", "plant", "CHAIR", "wood", "upholstery", "canvas"]
 del grid, smooth, sweep, cloth

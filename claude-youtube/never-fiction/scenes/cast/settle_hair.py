@@ -147,9 +147,10 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
     path = os.path.join(OUT, "hair", f"{cid}-{name or pose}.npz")
     if "tied" in k:                                                # combed back and held: nothing falls
         hd = Head(a["skin"].astype(float), np.array(json.loads(str(a["joints"]))["head"]), skin)
-        lo, hi = hd.o - 0.24, hd.o + 0.26
+        lo, hi = hd.o - [0.40, 0.40, 0.24], hd.o + [0.40, 0.40, 0.26]       # wide enough not to cut the shoulders open at the side
+        low = hd.o - [0.24, 0.24, 0.075]                           # the head and its neck alone
         F = Field(triangles(os.path.join(OUT, "cloth", f"{cid}-{name or pose}-parts.npz")), [(skin, skin_t)], lo, hi)
-        X, R, C = tied(P0[:, 0], hd, Field([], [(skin, skin_t)], lo, hi), F, k["tied"], rng, samples, log)
+        X, R, C = tied(P0[:, 0], hd, Field([], [(skin, skin_t)], low, hd.o + [0.24, 0.24, 0.26]), F, k["tied"], rng, samples, log, (skin, skin_t))
         os.makedirs(os.path.dirname(path), exist_ok=True)
         np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
         log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")

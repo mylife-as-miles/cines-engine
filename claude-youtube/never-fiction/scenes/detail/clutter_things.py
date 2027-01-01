@@ -1,5 +1,8 @@
 """The small things themselves, in real sizes, with real thickness: no name, no word, no brand on any of them.
-Each builder makes one thing at the origin, its resting face down at z = 0, ready for clutter_lay.Around.put; those that bend to the ground take the Around."""
+Each builder makes one thing at the origin, its resting face down at z = 0, ready for clutter_lay.Around.put; those that bend to the ground take the Around.
+
+Rule: no small dark red-brown thing on a light ground, in any place: in this film a dark fleck on a pale cloth or floor is read as blood. Crumbs are paler than
+what they fell from, earth and leaves are grey or sandy, coins are of the pale kind, hair ties are slate."""
 import math
 
 import bpy
@@ -15,14 +18,14 @@ PALETTE = {  # name: kind, colour (linear), roughness
     "graphite": ("plastic", (0.030, 0.031, 0.034), 0.45), "cedar": ("plastic", (0.420, 0.255, 0.140), 0.80), "pencil green": ("plastic", (0.020, 0.075, 0.050), 0.24),
     "pencil black": ("plastic", (0.014, 0.015, 0.018), 0.22), "pencil blue": ("plastic", (0.025, 0.060, 0.130), 0.24), "pencil dip": ("plastic", (0.300, 0.310, 0.300), 0.30),
     "pen cap": ("plastic", (0.018, 0.030, 0.085), 0.30), "rubber grey": ("plastic", (0.360, 0.365, 0.350), 0.85), "band": ("plastic", (0.330, 0.215, 0.120), 0.62),
-    "wire": ("metal", (0.52, 0.53, 0.54), 0.24), "copper coin": ("metal", (0.270, 0.125, 0.070), 0.42), "nickel coin": ("metal", (0.460, 0.455, 0.430), 0.34), "key steel": ("metal", (0.420, 0.410, 0.380), 0.30),
+    "wire": ("metal", (0.52, 0.53, 0.54), 0.24), "nickel coin": ("metal", (0.460, 0.455, 0.430), 0.34), "key steel": ("metal", (0.420, 0.410, 0.380), 0.30),
     "cable black": ("plastic", (0.016, 0.017, 0.019), 0.48), "cable white": ("plastic", (0.480, 0.485, 0.465), 0.45), "plug black": ("plastic", (0.018, 0.019, 0.021), 0.40),
-    "plug white": ("plastic", (0.500, 0.505, 0.485), 0.38), "cord": ("cloth", (0.030, 0.038, 0.050), 0.95), "hair tie": ("cloth", (0.040, 0.026, 0.030), 0.95), "lens cloth": ("cloth", (0.110, 0.125, 0.140), 0.95),
-    "tea towel": ("cloth", (0.420, 0.400, 0.350), 0.95), "beech": ("plastic", (0.330, 0.190, 0.095), 0.70), "crumb": ("plastic", (0.300, 0.190, 0.095), 0.95), "crumb dark": ("plastic", (0.120, 0.070, 0.035), 0.95),
-    "earth": ("plastic", (0.028, 0.020, 0.015), 0.98), "grit": ("plastic", (0.150, 0.140, 0.125), 0.95), "fluff": ("cloth", (0.165, 0.165, 0.165), 1.0), "card": ("plastic", (0.300, 0.310, 0.300), 0.75),
-    "note cover": ("plastic", (0.050, 0.060, 0.066), 0.60), "pages": ("plastic", (0.500, 0.495, 0.450), 0.95), "tissue": ("cloth", (0.620, 0.620, 0.600), 1.0), "dead leaf": ("plastic", (0.095, 0.048, 0.022), 0.55),
-    "box": ("plastic", (0.150, 0.190, 0.190), 0.62), "peg wood": ("plastic", (0.400, 0.265, 0.145), 0.80), "nut shell": ("plastic", (0.210, 0.120, 0.060), 0.90), "herb leaf": ("plastic", (0.045, 0.095, 0.035), 0.60),
-    "twine": ("plastic", (0.330, 0.215, 0.110), 0.90), "damp leaf": ("plastic", (0.052, 0.026, 0.013), 0.30), "card crumb": ("plastic", (0.230, 0.165, 0.100), 0.95), "honesty": ("plastic", (0.520, 0.460, 0.340), 0.42),
+    "plug white": ("plastic", (0.500, 0.505, 0.485), 0.38), "cord": ("cloth", (0.030, 0.038, 0.050), 0.95), "hair tie": ("cloth", (0.034, 0.040, 0.052), 0.95), "lens cloth": ("cloth", (0.110, 0.125, 0.140), 0.95),
+    "tea towel": ("cloth", (0.210, 0.200, 0.175), 0.95), "beech": ("plastic", (0.330, 0.190, 0.095), 0.70), "crumb": ("plastic", (0.480, 0.375, 0.235), 0.95),
+    "earth": ("plastic", (0.066, 0.064, 0.058), 0.98), "grit": ("plastic", (0.150, 0.140, 0.125), 0.95), "fluff": ("cloth", (0.165, 0.165, 0.165), 1.0), "card": ("plastic", (0.300, 0.310, 0.300), 0.75),
+    "note cover": ("plastic", (0.050, 0.060, 0.066), 0.60), "pages": ("plastic", (0.500, 0.495, 0.450), 0.95), "tissue": ("cloth", (0.620, 0.620, 0.600), 1.0), "dead leaf": ("plastic", (0.185, 0.155, 0.095), 0.60),
+    "box": ("plastic", (0.150, 0.190, 0.190), 0.62), "peg wood": ("plastic", (0.400, 0.265, 0.145), 0.80), "nut shell": ("plastic", (0.435, 0.297, 0.140), 0.90), "herb leaf": ("plastic", (0.045, 0.095, 0.035), 0.60),
+    "twine": ("plastic", (0.440, 0.320, 0.170), 0.90), "damp leaf": ("plastic", (0.120, 0.102, 0.062), 0.34), "card crumb": ("plastic", (0.330, 0.275, 0.190), 0.95), "honesty": ("plastic", (0.520, 0.460, 0.340), 0.42),
 }
 
 

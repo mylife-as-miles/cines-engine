@@ -922,6 +922,8 @@ class Sheets:
         self.at = mx, my
         out = dec(cv2.remap(enc(lin), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT))
         cover = np.zeros((mv.H, mv.W), np.float32)
+        past = lambda u, v, W, H: (u < -1.5) | (u > W + 0.5) | (v < -1.5) | (v > H + 0.5)
+        over = past(mx, my, self.p.w, self.p.h).astype(np.float32) if check is not None else None       # where the frame looks past the picture's border
         for q in reversed(self.sheets):
             at = self._from(q, e)
             if at is None:
@@ -938,10 +940,17 @@ class Sheets:
             y = np.where((y < 0) & ends[0], 0, np.where((y > h - 1) & ends[1], h - 1, y)).astype(np.float32)
             A = np.clip(cv2.remap(a, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0), 0, 1)[..., None]
             C = dec(cv2.remap(enc(f), x, y, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE))
+            if over is not None:
+                over[box] = over[box] * (1 - A[..., 0]) + past(sx, sy, self.p.w, self.p.h) * A[..., 0]
             out[box] = out[box] * (1 - A) + C * A
             cover[box] = np.maximum(cover[box], A[..., 0])
         if check is not None:
             self._check(check, e, mx, my, cover)
+            n = int((over > 0.02).sum())
+            y, x = np.nonzero(over > 0.02)
+            print(f"BORDER {check}: {n} pixels from past the still's border" + (f", x {x.min()}-{x.max()}, y {y.min()}-{y.max()}" if n else ""), flush=True)
+            if n > 30:
+                raise SystemExit("the camera goes past the border of the still: render it wider, or go less far")
         return out
 
     def _check(self, what, e, mx, my, cover):

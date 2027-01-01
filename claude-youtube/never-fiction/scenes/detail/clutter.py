@@ -28,7 +28,7 @@ def student_room(cam=None):
     # the shelf: what comes out of pockets, earth and a dead leaf under the plant
     a, z = Around("student_room", (W - 0.26, 2.58, 1.44), (W, 3.66, 1.80), real), 1.50
     a.put(t.pencil("shelf pencil", 0.118, "pencil black"), (W - 0.182, 3.235, z), rz=84, turn=7, reach=0.006)
-    a.put(t.coin("shelf coin", 0.0259, 0.0019, "copper coin"), (W - 0.172, 3.085, z), reach=0.008)
+    a.put(t.coin("shelf coin", 0.0259, 0.0019, "nickel coin"), (W - 0.172, 3.085, z), reach=0.008)
     a.put(t.coin("shelf coin 2", 0.0214, 0.0017, "nickel coin", 7), (W - 0.160, 3.075, z), reach=0.012, gap=None, lean=9)
     a.put(t.paper_clip("shelf clip"), (W - 0.190, 3.372, z), reach=0.010)
     t.rubber_band(a, "shelf band", (W - 0.196, 3.020), z, 0.015)
@@ -41,7 +41,7 @@ def student_room(cam=None):
     a.put(t.pen_cap("desk pen cap"), (1.985, 3.440, z), rz=70, turn=25, reach=0.014, round_=True)
     for k, (x, y) in enumerate(((2.085, 3.470), (2.115, 3.505), (2.075, 3.520))):
         a.put(t.paper_clip(f"desk clip {k + 1}"), (x, y, z), reach=0.012, gap=0.001)
-    for k, (d, h, m, s) in enumerate(((0.0245, 0.00185, "nickel coin", 0), (0.0203, 0.00165, "copper coin", 0), (0.0180, 0.0017, "nickel coin", 0))):
+    for k, (d, h, m, s) in enumerate(((0.0245, 0.00185, "nickel coin", 0), (0.0203, 0.00165, "nickel coin", 0), (0.0180, 0.0017, "nickel coin", 0))):
         a.put(t.coin(f"desk coin {k + 1}", d, h, m, s), (1.085 + 0.022 * k, 3.440 + 0.010 * (k % 2), z), reach=0.014, gap=None if k == 2 else 0.001, lean=9)
     a.bits("desk crumbs", 60, (1.440, 3.455, z), (0.120, 0.028), (0.0005, 0.0026), t.M("crumb"))
     # the floor: the charger by the chair, what fell, dust where nobody vacuums
@@ -82,19 +82,18 @@ def while_(words):
 
 
 def her_kitchen(cam=None):
-    """Her kitchen is clean: no dust, nothing forgotten. Only what hands have just put down, and the crumbs of a meal."""
+    """Her kitchen is clean: no dust, nothing forgotten. Only what hands have just put down, and shell where nuts were cracked."""
     X, Z = 1.36, 0.742
     table = (-X, -0.80, Z - 0.06), (-0.70, 0.20, Z + 0.22)
     a = Around("her_kitchen", *table, while_("dusk"), only="dusk")
     a.bits("nut crumbs", 26, (-1.030, -0.205, Z), (0.040, 0.030), (0.0007, 0.0045), t.M("nut shell"), flat=0.35, step=0.006, long=1.8)
     a.bits("nut splinters", 6, (-1.020, -0.215, Z), (0.032, 0.024), (0.0050, 0.0085), t.M("nut shell"), flat=0.24, step=0.006, long=1.7)
-    a = Around("her_kitchen", *table, while_("night"), only="night -place")
-    a.bits("bread crumbs", 22, (-0.800, -0.020, Z), (0.045, 0.050), (0.0007, 0.0034), t.M("crumb"), step=0.006)
+    # at night nothing: the dinner under the cover was not eaten, so there are no crumbs on the table
     # the worktop by the door: a tea towel folded once more, the spoon laid across it to dry
     a, z = Around("her_kitchen", (0.74, -0.80, 0.84), (X, -0.05, 1.20)), 0.905
-    cloth = a.put(t.folded("tea towel", 0.215, 0.165, 4, 0.0019, "tea towel", 4, 1.3), (0.985, -0.395, z), rz=12, turn=5, reach=0.01, lean=4)
+    cloth = a.put(t.folded("tea towel", 0.215, 0.165, 4, 0.0019, "tea towel", 4, 1.3), (0.930, -0.375, z), rz=12, turn=5, reach=0.01, lean=4)
     if cloth:
-        a.put(t.spoon("spoon by the towel"), (1.000, -0.385, z + 0.012), rz=58, turn=6, gap=None, lean=9, reach=0.01)
+        a.put(t.spoon("spoon by the towel"), (0.945, -0.365, z + 0.012), rz=58, turn=6, gap=None, lean=9, reach=0.01)
     # the window sill, where she stands: two pegs from the line above it, the tie out of her hair, a leaf and a little earth by the pot
     a, z = Around("her_kitchen", (-0.42, 1.42, 1.02), (0.76, 1.64, 1.40)), 1.080
     a.put(t.peg("sill peg"), (0.040, 1.500, z), rz=24, turn=12, reach=0.012)
@@ -118,11 +117,11 @@ def suitcase_hall(cam=None):
     a = Around("suitcase_hall", (-0.56, -0.46, 0.40), (-0.24, 0.66, 0.62))
     z = 0.452
     w = [(-0.345, 0.178), (-0.322, 0.196), (-0.318, 0.226), (-0.338, 0.246), (-0.352, 0.232), (-0.340, 0.212), (-0.312, 0.204)]
-    t.line_of(a, "twine end", curve(w, 10), 0.00115, "twine", z, seg=7)
-    t.line_of(a, "twine end 2", curve([(-0.302, -0.150), (-0.312, -0.172), (-0.306, -0.196)], 10), 0.00115, "twine", z, seg=7)
+    t.line_of(a, "loose twine", curve(w, 10), 0.00115, "twine", z, seg=7)
+    t.line_of(a, "loose twine 2", curve([(-0.302, -0.150), (-0.312, -0.172), (-0.306, -0.196)], 10), 0.00115, "twine", z, seg=7)
     a, z = Around("suitcase_hall", (0.40, -0.55, 0.78), (0.56, 0.38, 0.95)), 0.820
     a.put(t.coin("hall coin", 0.0245, 0.00185, "nickel coin"), (0.452, 0.040, z), reach=0.006)
-    a.put(t.coin("hall coin 2", 0.0203, 0.00165, "copper coin"), (0.474, 0.022, z), reach=0.006, gap=0.001)
+    a.put(t.coin("hall coin 2", 0.0203, 0.00165, "nickel coin"), (0.474, 0.022, z), reach=0.006, gap=0.001)
     a, z = Around("suitcase_hall", (-0.56, 0.55, -0.03), (0.56, 1.75, 0.20)), 0.0
     a.bits("grit by the mat", 80, (0.060, 1.230, z), (0.190, 0.110), (0.0007, 0.0036), t.M("grit"), step=0.006)
     a.bits("grit on the mat", 60, (0.020, 1.500, 0.017), (0.170, 0.100), (0.0007, 0.0036), t.M("grit"), step=0.008)

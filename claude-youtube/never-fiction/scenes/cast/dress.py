@@ -22,7 +22,8 @@ FABRIC = {
     "shirt": dict(weave=("plain", 0.00050, 0.00005), slub=(0.012, 0.00005), rough=0.72, sheen=0.05, stitch=0.0055, fleck=0.02, seam=0.0006),
     "cotton": dict(weave=("twill", 0.00090, 0.00013), slub=(0.006, 0.00008), rough=0.85, sheen=0.1, stitch=0.006, fleck=0.07, seam=0.0010),
     "work": dict(weave=("twill", 0.00105, 0.00016), slub=(0.006, 0.00010), rough=0.87, sheen=0.1, stitch=0.0230, fleck=0.09, seam=0.0015, worn=1.5),
-    "scrubs": dict(weave=("plain", 0.00055, 0.00006), slub=(0.010, 0.00012), rough=0.86, sheen=0.08, stitch=0.0220, stitch2=0.0165, fleck=0.03, seam=0.0008),
+    "scrubs": dict(weave=("plain", 0.00095, 0.00020), slub=(0.0045, 0.00022), rough=0.90, sheen=0.12, stitch=0.0220, stitch2=0.0165, fleck=0.07, seam=0.0009, melange=0.06,
+                   crumple=(0.050, 0.0017), press=(0.235, 0.290, 0.00030)),
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "sweat": dict(weave=("knit", 0.0015, 0.00013), slub=(0.007, 0.00012), rough=0.93, sheen=0.28, stitch=0.021, fleck=0.05, seam=0.0015, melange=0.07, rib=(0.0036, 0.00085)),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
@@ -218,6 +219,27 @@ def fabric(name, colour, kind):
         add(math("ADD", math("MULTIPLY", fine, 0.00030), math("MULTIPLY", cross, 0.00022)))
         add(math("MULTIPLY", felt, 0.00055))
         b.inputs["Sheen Roughness"].default_value = 0.52
+    if f.get("crumple"):                                         # washed and worn cotton: small creases, many where the body bends, hardly any elsewhere
+        size, deep = f["crumple"]
+        bent = attr("crease").outputs["Fac"]
+        for k, (sc, part) in enumerate(((size, 1.0), (size * 0.46, 0.55))):
+            n5 = nt.nodes.new("ShaderNodeTexNoise")
+            m5 = nt.nodes.new("ShaderNodeMapping")
+            m5.inputs["Scale"].default_value = (1 / sc * 0.62, 1 / sc, 1)
+            m5.inputs["Rotation"].default_value = (0, 0, 0.5 + 0.9 * k)
+            nt.links.new(uv.outputs[0], m5.inputs["Vector"])
+            nt.links.new(m5.outputs[0], n5.inputs["Vector"])
+            n5.inputs["Scale"].default_value, n5.inputs["Detail"].default_value, n5.inputs["Distortion"].default_value = 1.0, 1.0, 0.7
+            fold = math("POWER", math("SUBTRACT", 1.0, math("MINIMUM", 1.0, math("ABSOLUTE", math("MULTIPLY_ADD", n5.outputs[0], 5.0, -2.5)))), 1.7)
+            add(math("MULTIPLY", fold, math("MULTIPLY", math("MULTIPLY_ADD", bent, 1.0, 0.16 if k == 0 else 0.05), deep * part)))
+    if f.get("press"):                                           # lay folded in its packet: a faint line every hand and a half
+        pu, pv, deep = f["press"]
+        n6 = nt.nodes.new("ShaderNodeTexNoise")
+        nt.links.new(uv.outputs[0], n6.inputs["Vector"])
+        n6.inputs["Scale"].default_value = 9.0
+        for q, p, o in ((u, pu, 0.13), (v, pv, 0.31)):
+            off = math("MULTIPLY", math("ABSOLUTE", math("SUBTRACT", math("FRACT", math("ADD", math("DIVIDE", q, p), o)), 0.5)), p)
+            add(math("MULTIPLY", math("EXPONENT", math("DIVIDE", off, -0.0026)), math("MULTIPLY", n6.outputs[0], deep * 2)))
     if f["seam"]:
         d = attr("seam").outputs["Fac"]
         g = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", d, 0.0012), 2), -1))
@@ -243,6 +265,19 @@ def fabric(name, colour, kind):
         nt.links.new(h, bump.inputs["Height"])
         nt.links.new(bump.outputs[0], b.inputs["Normal"])
     return m
+
+
+def bends(P, J):
+    """Where a body bends and cloth creases: under the arms, before the elbows, behind the knees, under the seat; 0 to 1 for every point."""
+    at = {k: np.array(v) for k, v in J.items()}
+    w = np.zeros(len(P))
+    for sd in "lr":
+        S, E, H, K = (at[f"{k}_{sd}"] for k in ("upperarm", "lowerarm", "thigh", "calf"))
+        mid = (at["spine_03"] * [1, 1, 0] + [0, 0, S[2]]) if "spine_03" in at else S * [0, 1, 1]
+        for c, r, k in ((S + (mid - S) * 0.16 + [0, 0.02, -0.085], 0.075, 1.0), (S + (E - S) * 0.62, 0.065, 0.55), (K + [0, 0.045, 0.0], 0.070, 1.0),
+                        (H + [0, 0.085, -0.075], 0.060, 0.55), (S * [1, 1, 0] * 0.72 + [0, 0, H[2] + 0.21], 0.075, 0.5)):
+            w = np.maximum(w, k * np.exp(-(np.linalg.norm(P - c, axis=1) / r) ** 2))
+    return w
 
 
 def mesh_object(name, P, T, uv, seam, edge, trim, material):
@@ -280,6 +315,10 @@ def dress(cid, pose, holder=None, body=None, wear=(), name=None):
             g = lambda k: q[f"{i}_{k}"]  # noqa: E731, B023
             m = fabric(f"{cid} {p['key']}" + ("" if p["kind"] not in ("button", "metal", "leather", "scarf_yarn") else f" {p['kind']}"), tone(cid, p["key"]), p["kind"])
             objs.append(mesh_object(f"{cid}_{p['name']}", g("P"), g("T"), g("uv"), g("seam"), g("edge"), g("trim"), m))
+            if FABRIC[p["kind"]].get("crumple"):
+                J = json.loads(str(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["joints"]))
+                a = objs[-1].data.attributes.new("crease", "FLOAT", "POINT")
+                a.data.foreach_set("value", bends(g("P").astype(float), J).astype(np.float32))
     if body is not None:
         hid = np.flatnonzero(d["hidden"])
         assert len(d["hidden"]) == len(body.data.vertices), (len(d["hidden"]), len(body.data.vertices))

@@ -100,6 +100,14 @@ def arrange(c):
     bpy.data.objects["left wall"].visible_camera = True
     for o in chair.children_recursive:
         o.hide_render = False
+    k = c.get("light_at")                                                           # the screen's light alone stands elsewhere, the set is not in the picture
+    if k:
+        at, to = Vector(k["loc"]), Vector(k["aim"]) - Vector(k["loc"])
+        right = Vector((to.y, -to.x, 0)).normalized()                                # of somebody who looks along with the light
+        for i, o in enumerate(lamps):
+            o.data.energy = k.get("watts", 9.0)
+            o.matrix_world = Matrix.Translation(at - right * ((i % 3 - 1) * W_ / 3) + Vector((0, 0, (i // 3 - 0.5) * H_ / 2))) @ to.to_track_quat("-Z", "Z").to_matrix().to_4x4()
+        bpy.context.view_layer.update()
     k = c.get("corner")
     if not k:
         return

@@ -33,9 +33,9 @@ P = lambda *a: os.path.join(ROOT, *a)
 DB = lambda x: 10 * np.log10(np.maximum(x, 1e-12))
 
 
-def grab(f, t, size):
-    """One picture of a film as RGB."""
-    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(t, 0):.4f}", "-i", f, "-frames:v", "1", "-vf", f"scale={size[0]}:{size[1]}:flags=area:in_color_matrix=bt709:in_range=tv,format=rgb24", "-f", "rawvideo", "-"], capture_output=True)
+def grab(f, k, size):
+    """Picture k of a film (0 is the first) as RGB. Seeking goes to half a picture before it: a time on the picture or just after it gives the next one."""
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max((k - .5) / FPS, 0):.4f}", "-i", f, "-frames:v", "1", "-vf", f"scale={size[0]}:{size[1]}:flags=area:in_color_matrix=bt709:in_range=tv,format=rgb24", "-f", "rawvideo", "-"], capture_output=True)
     return np.frombuffer(r.stdout, np.uint8).reshape(size[1], size[0], 3) if len(r.stdout) == size[0] * size[1] * 3 else np.zeros((size[1], size[0], 3), np.uint8)
 
 
@@ -113,7 +113,7 @@ def pictures(film, info, cut, take, bad, see):
             if r < clip_check.STEADY: (see if s["picture"]["source"] == "real" else bad)(f"{s['id']}: the grain beats, {r:.2f} (0.85 or more is steady), its strength {g:.2f}")
     for s in shots:                                                   # borders, at full size
         for i in (0, s["frames"] - 1):
-            a = grab(film, (s["start"] - f0 + i) / FPS, (W, H)).astype(np.float32) @ LUMA; b = border(a)
+            a = grab(film, s["start"] - f0 + i, (W, H)).astype(np.float32) @ LUMA; b = border(a)
             if b: (see if s["picture"]["source"] in ("a", "real") else bad)(f"{s['id']}: perhaps the border of the picture, {', '.join(b)}, in its {'last' if i else 'first'} frame"); break
     return f0
 
@@ -156,7 +156,7 @@ def sheets(film, cut, take, size=(320, 180), a_page=20):
     """Two shots to a row, three frames each."""
     f0, rows, told = cut["shots"][take[0]]["start"], [], []; base = os.path.splitext(film)[0]
     for k in take:
-        s = cut["shots"][k]; rows.append([grab(film, (s["start"] - f0 + i + .01) / FPS, size) for i in (0, s["frames"] // 2, s["frames"] - 1)])
+        s = cut["shots"][k]; rows.append([grab(film, s["start"] - f0 + i, size) for i in (0, s["frames"] // 2, s["frames"] - 1)])
     for old in range(1, 40):
         if os.path.exists(f"{base}_sheet_{old}.jpg"): os.remove(f"{base}_sheet_{old}.jpg")
     for p in range(0, len(rows), a_page):
