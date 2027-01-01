@@ -967,6 +967,133 @@ def longer_sleeves(G, by, joints=None):
         G.P[v] += a * (by * w * w * (3 - 2 * np.minimum(w, 1)))[:, None]
 
 
+def cuffs_to(G, joints, skin, ends, ease=0.0035, over=None, up=0.21, seed=5):
+    """A knitted cuff that has ridden up or crumpled is drawn down the forearm to where it belongs and sits round it again;
+    the sleeve above comes after it, less and less up to the elbow. ends: where its free edge lies, metres from the wrist along the
+    arm (minus = before the wrist). over: how much thicker that arm is there, a bandage under the cuff."""
+    for sd, end in ends.items():
+        i = G.names.index(f"cuff_{sd}")
+        E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
+        u = unit(W - E)
+        e1 = unit(np.cross(u, [0.0, 0.0, 1.0]))
+        e2 = np.cross(u, e1)
+        mine = np.flatnonzero(G.piece == i)
+        v, first = np.unique(G.T[mine].ravel(), return_index=True)
+        q = G.K[mine][:, :, :2].reshape(-1, 2)[first]
+        high, wide = -q[:, 1].min(), np.ptp(q[:, 0])
+        rel = G.P[v] - W
+        now = np.arctan2(rel @ e2, rel @ e1)
+        best = max((abs(np.exp(1j * (now - sg * 2 * np.pi * q[:, 0] / wide)).sum()), sg) for sg in (1, -1))[1]
+        th = best * 2 * np.pi * q[:, 0] / wide + np.angle(np.exp(1j * (now - best * 2 * np.pi * q[:, 0] / wide)).sum())
+        t = end - (high + q[:, 1]) * 0.96
+        s, n = skin - W, 72
+        st = s @ u
+        sr = np.c_[s @ e1, s @ e2]
+        ok = np.hypot(*sr.T) < 0.056
+        A, S = np.linspace(-np.pi, np.pi, n, endpoint=False), np.arange(end - high - 0.006, end + 0.012, 0.004)
+        R = []
+        for a in S:                                                # the arm's outline, station by station
+            m = ok & (np.abs(st - a) < 0.007)
+            c = np.cos(A[:, None] - A[None])
+            reach_ = (sr[m] @ np.stack([np.cos(A), np.sin(A)])).max(0)
+            R.append(np.where(c > 0.05, reach_[None] / np.maximum(c, 0.05), np.inf).min(1))
+        R = np.array(R)
+        wrist = np.argmin(np.abs(S + 0.034))                       # the heel of a bent hand does not open the cuff
+        R[wrist:] = np.minimum(R[wrist:], R[wrist] + 0.003)
+        for _ in range(4):
+            R = (np.roll(R, 1, 1) + 2 * R + np.roll(R, -1, 1)) / 4
+            R[1:-1] = (R[:-2] + 2 * R[1:-1] + R[2:]) / 4
+        fi, fa = np.clip((t - S[0]) / 0.004, 0, len(S) - 1.001), ((th + np.pi) % (2 * np.pi)) / (2 * np.pi) * n
+        a, b = fi.astype(int), fa.astype(int)
+        x, y = fi - a, fa - b
+        r = (1 - x) * ((1 - y) * R[a, b % n] + y * R[a, (b + 1) % n]) + x * ((1 - y) * R[a + 1, b % n] + y * R[a + 1, (b + 1) % n])
+        rng = np.random.default_rng(seed + ord(sd))
+        soft = sum(np.sin(k * th + rng.random() * 6.28 + 20 * t) * 0.0010 / k for k in (2, 3, 5))
+        r = r + ease + (over or {}).get(sd, 0.0) + soft + 0.0035 * np.clip((end - 0.030 - t) / 0.030, 0, 1)
+        new = W + np.outer(t, u) + np.outer(r * np.cos(th), e1) + np.outer(r * np.sin(th), e2)
+        top_ = q[:, 1] > -1e-4
+        # the sleeve above it: the whole end goes down the arm with it, and its last hand's breadth is laid round the arm
+        # again by its pattern, a little full, with the small gathers where it is taken into the cuff
+        sname = f"sleeve_{sd}"
+        mine = np.flatnonzero(G.piece == G.names.index(sname))
+        sv, first = np.unique(G.T[mine].ravel(), return_index=True)
+        p = G.K[mine][:, :, :2].reshape(-1, 2)[first]
+        cut = {k: np.array(G.info["cut"][f"{sname}:{k}"]) for k in ("hem", "front", "back")}
+        side = {k: cut[k][np.argsort(cut[k][:, 1])] for k in ("front", "back")}
+        y = p[:, 1] - cut["hem"][:, 1].mean()
+        xa, xb = (np.interp(p[:, 1], side[k][:, 1], side[k][:, 0]) for k in ("back", "front"))
+        part_ = np.clip((p[:, 0] - xa) / (xb - xa), 0, 1) * 2 * np.pi
+        both, ia, ib = np.intersect1d(sv, v[top_], return_indices=True)
+        z = [np.exp(1j * (th[top_][ib] - sg * part_[ia])).sum() for sg in (1, -1)]
+        sg = 1 if abs(z[0]) > abs(z[1]) else -1
+        phi = sg * part_ + np.angle(z[0] if sg == 1 else z[1])
+        w = np.clip(1 - np.maximum(y, 0) / up, 0, 1)
+        keep = np.isin(sv, v)
+        shift = (new[top_] - G.P[v[top_]]).mean(0)
+        P = G.P[sv] + shift * (w * w * (3 - 2 * w))[:, None]
+        ty = end - high * 0.96 - np.maximum(y, 0) * 0.90
+        ax = (P - W) @ u
+        rim = np.hypot(r[top_] * np.cos(th[top_]), r[top_] * np.sin(th[top_])).mean()
+        arm_ = ok & (st < end - high + 0.01) & (st > end - high - 0.12)
+        girth = np.interp(-ty, *(lambda b: (b, [np.percentile(np.hypot(*sr[arm_ & (np.abs(st + c) < 0.012)].T), 85) for c in b]))(np.linspace(high - end, high - end + 0.10, 6)))
+        full = 0.0040 + 0.0065 * np.sin(np.pi * np.clip(y / 0.10, 0, 0.5)) + np.exp(-y / 0.022) * (0.0016 * np.sin(11 * phi + 1.7 * np.sin(2 * phi)) + 0.0011 * np.sin(17 * phi + 2)) * np.clip(y / 0.004, 0, 1)
+        rr = np.maximum(girth, rim - 0.004) + full
+        aim = W + np.outer(ty, u) + np.outer(rr * np.cos(phi), e1) + np.outer(rr * np.sin(phi), e2)
+        k = np.clip((0.085 - y) / 0.055, 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None]
+        G.P[sv[~keep]] = ((1 - k) * P + k * aim)[~keep]
+        G.P[v] = new
+        fair(G, W + u * (end - high - 0.045), 0.085, 10)
+        G.P[v] = np.where((q[:, 1] > -0.004)[:, None], G.P[v] * 0.5 + new * 0.5, new)
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def stand_off(P, T, onto, seats=(), deep=0.035, rounds=14, passes=3, log=None):
+    """The fit, by signed distance: every cloth point that lies nearer than it may to what it is worn over (or inside it) goes
+    out along the distance's gradient, its neighbours go with it, and after every light smoothing it is asked again.
+    onto: [(closed or open surface, distance)], seats: boxes ((low), (high)) the cloth cannot be in."""
+    E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0)
+    cnt = np.bincount(E.ravel(), minlength=len(P))[:, None]
+
+    def near(Q):
+        out, n_in = np.zeros_like(Q), 0
+        for s, gap in onto:
+            f, n, h, ok = s.closest(Q + out, deep + 0.01)
+            beside = np.linalg.norm(Q + out - f - n * h[:, None], axis=1)
+            m = ok & (h < gap) & (h > -deep) & (beside < 0.004 + 0.4 * np.abs(h))
+            out += n * np.where(m, gap - h, 0)[:, None]
+            n_in += int((m & (h < 0)).sum())
+        for lo, hi in seats:                                       # up on to the seat, never through its top
+            q = Q + out
+            m = (q > lo).all(1) & (q < hi).all(1) & (hi[2] - q[:, 2] < 0.05)
+            out[m, 2] += (hi[2] - q[m, 2]) * 0.9
+        return out, n_in
+
+    def even(V, k):
+        s = np.zeros_like(V)
+        np.add.at(s, E[:, 0], V[E[:, 1]])
+        np.add.at(s, E[:, 1], V[E[:, 0]])
+        return V * (1 - k) + k * s / np.maximum(cnt, 1)
+    move, before = np.zeros_like(P), near(P)[1]
+    for p in range(passes):
+        for _ in range(rounds):
+            push, _n = near(P + move)
+            move = move + push
+            move = np.where((np.abs(push).sum(1) > 0)[:, None], even(move, 0.15), even(move, 0.5))
+        bad = spikes(P + move, T) > 0.0040                         # what stands out as a point is smoothed into the cloth, then asked again
+        if bad.any():
+            Q, w = P + move, bad.astype(float)[:, None]
+            for _ in range(6):
+                w = np.maximum(w, even(w, 1.0))
+            for _ in range(20):
+                Q = Q + np.clip(w, 0, 1) * 0.5 * (even(Q, 1.0) - Q)
+            move = Q - P
+    push, after = near(P + move)
+    if log:
+        log(f"inside something before: {before} points, after: {after}; moved {1000 * np.linalg.norm(move, axis=1).max():.0f} mm at most")
+    return P + move + push
+
+
 def wrap_ready(G, out=0.0030, sleeves=0.0):
     """The belt soft and flat, the cloth drawn in under it and gathered above and below."""
     if sleeves:
@@ -1425,6 +1552,30 @@ def even_press(G, was, most=0.022, rounds=40, log=print):
     log(f"  pressed under, {1000 * np.linalg.norm(d, axis=1).max():.0f} mm at most; points standing out more than 4 mm: {int((spikes(G.P, G.T) > 0.004).sum())}")
 
 
+def legs_hang(G, joints, free=0.016):
+    """Standing, a trouser leg hangs round its own shin: an end that the drape has left beside the shoe goes back over it."""
+    if joints["thigh_l"][2] - joints["calf_l"][2] < 0.30:
+        return []
+    said = []
+    for sd in "lr":
+        v = np.unique(G.T[np.isin(G.piece, [i for i, n in enumerate(G.names) if n.endswith(f"_{sd}")])])
+        F_, C = np.array(joints[f"foot_{sd}"]), np.array(joints[f"calf_{sd}"])
+        z0 = G.P[v, 2].min()
+        zs = np.arange(z0 + 0.01, C[2] - 0.02, 0.02)
+        off = []
+        for z in zs:
+            q = G.P[v][np.abs(G.P[v, 2] - z) < 0.016][:, :2]
+            bone = C[:2] + (F_ - C)[:2] * np.clip((C[2] - z) / (C[2] - F_[2]), 0, 1)
+            d = (q.min(0) + q.max(0)) / 2 - bone if len(q) > 8 else np.zeros(2)
+            far = np.linalg.norm(d)
+            off.append(d * max(0, 1 - free / max(far, 1e-9)) * np.clip((C[2] - 0.05 - z) / 0.15, 0, 1))
+        off = gauss(np.c_[np.array(off), np.zeros(len(off))], 0.02, 0.04)[:, :2]
+        said.append(1000 * np.linalg.norm(off, axis=1).max())
+        G.P[v, :2] -= np.stack([np.interp(G.P[v, 2], zs, off[:, k], right=0) for k in (0, 1)], 1)
+    G.N = D.vertex_normals(G.P, G.T)
+    return said
+
+
 def press_under(G, over, gap, most=None):
     was = G.P
     G.P = tuck(G.P, G.T, over, gap)
@@ -1497,6 +1648,11 @@ def soft_heads(G, radius=0.030, rounds=50):
     fair(G, np.vstack(P), radius, rounds)
 
 
+def spec_of(cid, pose):
+    import os
+    return json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cast_spec.json")))["characters"][cid]["poses"].get(pose, {})
+
+
 def outfit(cid, pose, names, name=None, log=print):
     """Finish and layer one character's draped garments: a list of parts, innermost first, and which skin to hide.
     name: what this outfit is called, when the same pose is worn with and without a coat."""
@@ -1513,6 +1669,8 @@ def outfit(cid, pose, names, name=None, log=print):
     for n in names:
         if "prepare" in how[n]:
             how[n]["prepare"](G[n])
+        if "cuffs_to" in how[n] and "coat" not in names and "cuff_l" in G[n].names:
+            cuffs_to(G[n], joints, skin, how[n]["cuffs_to"], over=how[n].get("dressed", {}).get(pose.split("_")[0]))
         if how[n].get("even_seams"):
             clean_seams(G[n], log=log)
         if "soft_heads" in how[n]:
@@ -1549,12 +1707,21 @@ def outfit(cid, pose, names, name=None, log=print):
     for n in names:                                                # a trouser leg breaks over the shoe, not into it
         if how[n]["key"] == "trousers":
             standing = joints["thigh_l"][2] - joints["calf_l"][2] > 0.30
+            if "coat" not in names:
+                log(f"  {n}: the ends of the legs went back over the shoes by {np.round(legs_hang(G[n], joints))} mm")
             for o in on_feet:
                 was = G[n].P
                 G[n].P = lift_off(was, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
                 if standing:                                     # off the shoe itself; a boot's shaft is inside the leg and not seen
                     G[n].P = was + (G[n].P - was) * np.clip((0.150 - was[:, 2:]) / 0.040, 0, 1)
             legs_apart(G[n], joints)
+            G[n].N = D.vertex_normals(G[n].P, G[n].T)
+    if "coat" not in names:                                        # from the skin outwards, each layer clear of what is under it
+        seats = np.array(spec_of(cid, pose).get("props", {}).get("seat", []), float).reshape(-1, 2, 3)
+        seats = [s for s in seats if s[1][2] > 0.2]
+        for k, n in enumerate(names):
+            onto = [(body_, how[n].get("off", 0.003))] + [(Solid(G[o].P, G[o].T), 0.0015 + how[o].get("thick", 0.0025) * 0.5 + how[n].get("thick", 0.0025) * 0.5) for o in names[:k]]
+            G[n].P = stand_off(G[n].P, G[n].T, onto, seats, log=lambda t, n=n: log(f"  fit of the {n}: {t}"))
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
     solids, parts = {}, []
     for k in range(len(names) - 1, -1, -1):                        # outermost first: what lies under gives way

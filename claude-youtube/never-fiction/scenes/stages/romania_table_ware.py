@@ -182,7 +182,7 @@ def wax():
     o = k.obj(nt)
     _, _, z = k.xyz(nt, o)                                         # a candle's own z = 0 is its top
     n = k.nz(nt, o, 30.0, 3)
-    k.put(nt, k.mix(nt, n, (0.690, 0.490, 0.255), (0.760, 0.580, 0.340)), b.inputs["Base Color"])
+    k.put(nt, k.mix(nt, n, (0.740, 0.520, 0.310), (0.800, 0.610, 0.400)), b.inputs["Base Color"])
     k.set_(b, rough=0.38, spec=0.4, sss=0.85, sss_scale=0.006)
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.55, 0.26)
     k.put(nt, k.mix(nt, k.ramp(nt, z, -0.034, 0.002), (1.0, 0.22, 0.030), (1.0, 0.44, 0.115)), b.inputs["Emission Color"])
@@ -504,7 +504,7 @@ def alive(thing, path, rest, amount, period, phase):
             n.strength, n.scale, n.phase, n.depth = amount * 2, period, phase, 1
 
 
-def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0.0, 0.0), turn=0.0, low=0.0):
+def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0.0, 0.0), turn=0.0, low=0.0, run=None):
     """A burning candle standing at x, y, z (its foot), some of it run down its side. Returns the flame's place. `low`: one more lamp so many metres
     further down, for a shot in which it burns down (romania_table_move: burn)."""
     rng = np.random.default_rng(seed)
@@ -519,6 +519,11 @@ def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0
         end = h - L
         bead = 1 + 1.3 * np.exp(-((Z - end - 0.002) / 0.0035) ** 2)
         R = R + 0.0014 * np.exp(-(d / w) ** 2) * (smooth((Z - end) / 0.003) * bead)[:, None]
+    if run:                                                        # one that everybody sees: (which way, how long), wandering a little, thin above and fat where it stopped
+        an, end = math.radians(run[0]), h - run[1]
+        d = np.angle(np.exp(1j * (a - an - 0.16 * np.sin(Z[:, None] / 0.014) - 0.05 * np.sin(Z[:, None] / 0.0047))))
+        w = 0.15 + 0.13 * np.exp(-((Z - end - 0.004) / 0.006) ** 2) + 0.10 * smooth((Z - h + 0.012) / 0.010)
+        R = R + (0.0021 + 0.0022 * np.exp(-((Z - end - 0.0032) / 0.0042) ** 2))[:, None] * np.exp(-(d / w[:, None]) ** 2) * smooth((Z - end) / 0.0030)[:, None]
     R = R * (1 + 0.012 * noise(a[None] * 2.0, Z[:, None] / 0.012, seed))
     lip = 0.0020 * np.maximum(0, np.sin(a * 2 + rng.uniform(0, 6))) + 0.0012 * np.sin(a * 3 + rng.uniform(0, 6))
     V = [np.stack([R[i] * np.cos(a), R[i] * np.sin(a), np.full(n, Z[i] - h) + lip * smooth((q[i] - 0.93) / 0.07)], 1) for i in range(rows)]

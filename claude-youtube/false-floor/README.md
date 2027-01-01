@@ -86,6 +86,7 @@ and two or three looks as still pictures. Ask before anything that costs money.
 - No media, audio, renders, character geometry or other people's files.
 - No protected name or place in any file. Keep the words in a private list and run
   `PRIVATE_WORDS=~/private_words.txt python3 claude-youtube/false-floor/tools/privacy_check.py` before every commit.
+- `tools/clip_check.py clip.mp4 sheet.png` looks at a finished clip (length, brightness, movement, six frames); with two clips and the frames used of the first, it measures whether the cut between them jumps.
 
 ## 5. What carries over from the last film, and what is written new
 

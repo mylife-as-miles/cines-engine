@@ -224,7 +224,7 @@ class Between:
         return np.maximum(o, 0)
 
 
-def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, **PRINT), t1 - t0, path, (w, h), t0)
+def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, **{**PRINT, "grain": 0}), t1 - t0, path, (w, h), t0, vf="grain")      # only the film's grain: no light is ever added to her photograph
 
 
 if __name__ == "__main__":

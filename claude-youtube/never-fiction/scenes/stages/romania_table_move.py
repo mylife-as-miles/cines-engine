@@ -12,9 +12,9 @@ Flames, steam and snow are drawn between the planes, where they stand.
 push: how much larger the thing in focus is at the end (less than nothing: the camera backs out); arc: degrees round it (+: to the right). A still is
 the picture as it was rendered (the middle of the way), or the one at `u`. `but` leaves planes out (what stands behind them is really there).
 `lamp=1>0.4` travels over the shot, `homes=1>0@2.0+0.15` 2 s after its start within 0.15 s, `phone=0>1@0.7+0.1>0@2.6+0.4` comes and goes. A shot
-cut in two runs from..to of one way.
+cut in two: [whole=9.6,2.875] this clip is the part of one way of 9.6 s that begins at 2.875 s.
 
-What else may move: [sway=lace:0.022] a plane that hangs breathes, its foot by so many metres; [burn=candle_her:0.05] a candle grows shorter by so
+What else may move: [sway=lace:0.022] a plane that hangs breathes, its foot by so many metres; [draws=candle_a:0.16@1.5+3] a flame draws itself up once; [burn=candle_her:0.05] a candle grows shorter by so
 much over the shot and its light comes from lower down; [slide=sun] the light goes from <sun>_1 over <sun> to <sun>_3; [car=0.4 car_for=3 car_gain=1]
 a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz).
 """
@@ -326,17 +326,24 @@ ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-aq-mode", "3",
           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart"]      # as edit/film.py has it
 
 
-def film(W, path, seconds, fps=24, t0=1.0, first=0.0, last=1.0, gains=None, exposure=0.0, grade=None, ends=(True, True)):
+def film(W, path, seconds, fps=24, t0=1.0, first=0.0, last=1.0, gains=None, exposure=0.0, grade=None, ends=(True, True), whole=None):
     """gains(seconds since the start, share of the shot) -> {group: gain}."""
     n = int(round(seconds * fps))
-    u = first + (last - first) * curve(n, *ends)
+    if whole:                                                      # this clip is a part of one longer way: (its seconds, where in it this clip begins)
+        long, at = int(round(whole[0] * fps)), int(round(whole[1] * fps))
+        u = first + (last - first) * curve(max(long, at + n), *ends)[at:at + n]
+    else:
+        u = first + (last - first) * curve(n, *ends)
     w, h = W.size
-    g = (grade or lay.GRADE).replace("noise=alls", "noise=all_seed=7:alls").replace("allf=u", "allf=t+u")
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", g + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                          "-threads", os.environ.get("OMP_NUM_THREADS", "2"), *ENCODE, path], stdin=subprocess.PIPE)
+    p = end = None
     for i in range(n):
         lin = W.frame(float(u[i]), t0 + i / fps, gains(i / fps, i / max(1, n - 1)) if gains else None, i / max(1, n - 1), i / fps)
-        p.stdin.write(lay.sharp(lay.picture(lin, exposure, seed=i)).tobytes())
+        px = lay.sharp(lay.picture(lin, exposure, seed=i))
+        if p is None:
+            end = lay.Finish(path, px, grade)
+            p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", end.vf + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                                  "-threads", os.environ.get("OMP_NUM_THREADS", "2"), *ENCODE, path], stdin=subprocess.PIPE)
+        p.stdin.write(end.glow(px).tobytes())
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg failed")
@@ -382,8 +389,16 @@ def main(argv):
     secs, fps, t, u, a0, a1, ex = take("seconds", 4.0), take("fps", 24), take("t", 1.0), take("u", 0.5), take("from", 0.0), take("to", 1.0), take("exposure", float(P.meta.get("exposure", 0.0)))
     but, deep = tuple(q for q in arg.pop("but", "").split(",") if q), arg.pop("depth", None)
     ends = tuple(q == "soft" for q in arg.pop("ends", "soft,soft").split(","))
+    whole = num(arg.pop("whole")) if "whole" in arg else None
     pairs = lambda n: {a: float(b) for a, b in (q.split(":") for q in arg.pop(n, "").split(",") if q)}
     sway, burn, slide = pairs("sway"), pairs("burn"), tuple(q for q in arg.pop("slide", "").split(",") if q)
+    for q in [q for q in arg.pop("draws", "").split(",") if q]:    # draws=candle_a:0.16@1.5+3.0: this flame draws itself up by so much, from so many seconds on, for so long
+        n, _, v = q.partition(":")
+        much, _, when = v.partition("@")
+        s0, _, d = when.partition("+")
+        for it in P.meta["alive"]:
+            if it["name"] == n:
+                it.setdefault("lift", []).append((float(much), float(s0) + (t if dst.endswith(".mp4") else float(os.environ.get("T0", "1"))), float(d)))
     passing = None
     if "car" in arg:
         import her_kitchen_sweep as sweep
@@ -397,7 +412,7 @@ def main(argv):
     W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing)
     at = (lambda s, x: {n: f(s, x) for n, f in timed.items()}) if timed else None
     if dst.endswith(".mp4"):
-        film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends)
+        film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends, whole=whole)
         return
     since = t - float(os.environ.get("T0", "1"))                   # a single picture out of a shot that begins at 1 s
     x = float(np.clip(since / secs, 0, 1))

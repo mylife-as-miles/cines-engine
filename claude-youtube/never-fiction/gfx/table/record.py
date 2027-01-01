@@ -532,7 +532,7 @@ class Between:
         return np.maximum(o, 0)
 
 
-def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, ev=-1.0, glow=.03, grain=.010, **LOOK), t1 - t0, path, (w, h), t0)
+def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, ev=-1.0, glow=0 if name == "custody" else .03, grain=0, **LOOK), t1 - t0, path, (w, h), t0, vf="grain")      # no light is added round his photograph
 
 
 def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, grain=.010, **LOOK)

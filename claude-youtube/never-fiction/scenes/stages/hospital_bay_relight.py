@@ -266,43 +266,60 @@ def tv_tiles(look, nx=3, ny=2, wob=(0.0, 0.0)):
     return g
 
 
-def unlike(a, b):
-    """How differently two shots light a wall: brightness and colour together."""
-    p, q = (np.array(LOOKS[k][0]) * LOOKS[k][3] + 0.01 for k in (a, b))
-    return float(np.abs(np.log(p / q)).max())
+def measured():
+    """The light of a real screen, 24 values a second (scenes/tv_light.py measures it from a film of our own): [(h, 3)], one for every shot
+    of that film that is long enough. A screen is white, never gold: what was warm in the film is taken back to neutral here."""
+    out, d = [], os.path.join(OUT, "..", "light")
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else ():
+        if f.startswith("tv_") and f.endswith(".json"):
+            a = np.array(json.load(open(os.path.join(d, f)))["rgb"], float)
+            y = a @ np.array([0.2126, 0.7152, 0.0722])
+            cut = [0, *(np.nonzero(np.abs(np.diff(y)) > 0.16)[0] + 1), len(a)]
+            out += [a[i:j] for i, j in zip(cut, cut[1:]) if j - i > 30]
+    white = []
+    for a in out:
+        y = (a @ np.array([0.2126, 0.7152, 0.0722]))[:, None]
+        h = a / y
+        h = np.minimum(h, h[:, 2:] * np.array([1.0, 1.03, 1.0])) * np.array([0.95, 0.98, 1.05])       # neither red nor green over blue: a screen's white is cool
+        white.append(np.minimum(y, 1.9) ** 0.72 * h / (h @ np.array([0.2126, 0.7152, 0.0722]))[:, None])
+    return white
 
 
 def tv(t, seed=1, offset=0.0, stop=None, off=None, least=0.34):
-    """The set's light at every moment of a clip. One programme for the whole film: the same seed gives the same cuts, so a clip that
-    begins at `offset` carries on where the last one ended. least: no shot gives the wall less light than this (and none is black), so that the wall can
-    always be read."""
-    rng = np.random.default_rng(seed)
+    """The set's light at every moment of a clip: the measured light of a screen, cut as quickly as television is. One programme for the whole
+    film: the same seed gives the same cuts, so a clip that begins at `offset` carries on where the last one ended. Each picture is brighter on one
+    side, so the shadows jump with the cuts. least: no shot gives the wall less light than this, so that the wall can always be read."""
+    rng, film = np.random.default_rng(seed), measured()
+    if not film:
+        raise SystemExit("no measured television light in out/light (scenes/tv_light.py)")
+    mid = [a.mean(0) for a in film]
     t = np.asarray(t, float) + offset
     if stop is not None:
         t = np.minimum(t, offset + float(stop))
-    names, order, at, last = [k for k in LOOKS if k not in ("black", "red")], [], -3.0, None
+    order, at, last = [], -3.0, None
     while at < t[-1] + 2:
-        k = names[rng.integers(len(names))]
-        dur, black, sx, sy, lv = rng.uniform(0.75, 2.5), rng.random() < 0.10, rng.uniform(-0.5, 0.5), rng.uniform(-0.3, 0.3), rng.uniform(0.85, 1.2)
-        if k == last or (last and unlike(k, last) < 0.5):                           # two shots in a row must not look alike on the wall
+        k = int(rng.integers(len(film)))
+        dur, tx, ty, lv, a0 = rng.uniform(0.75, 2.5), rng.uniform(-0.55, 0.55), rng.uniform(-0.25, 0.45), rng.uniform(0.86, 1.14), rng.random()
+        if last is not None and (k == last or np.abs(np.log(mid[k] / mid[last])).max() < 0.45):        # two shots in a row must not look alike on the wall
             continue
-        if black and least < 0.05:
-            order.append((at, "black", 0, 0, 1))
-            at += 0.25
-        order.append((at, k, sx, sy, lv))
-        at += dur
-        last = k
-    out = []
-    for i, v in enumerate(t):
-        a, k, sx, sy, lv = [o for o in order if o[0] <= v][-1]
-        u = v - a
-        g = tv_tiles(k, wob=(sx * math.sin(u * 0.9 + sx * 9), sy * math.sin(u * 0.7 + sy * 7)))
-        lv *= 1 + 0.10 * math.sin(u * 2.1 + sx * 20) + 0.05 * math.sin(u * 5.3 + sy * 31)
+        order.append((at, k, tx, ty, lv, a0))
+        at, last = at + dur, k
+    out, grid = [], [(i - 1.0, 2.0 * j - 1.0) for j in range(2) for i in range(3)]
+    for v in t:
+        a, k, tx, ty, lv, a0 = [o for o in order if o[0] <= v][-1]
+        u, f = v - a, film[k]
+        rgb = f[min(int(a0 * max(0, len(f) - 62)) + int(u * 24), len(f) - 1)]
+        other = mid[(k + 1) % len(film)] / mid[(k + 1) % len(film)].max()
+        g = {}
+        for n, (x, y) in enumerate(grid, 1):
+            s = (tx + 0.10 * math.sin(u * 0.9 + a0 * 9)) * x + (ty + 0.08 * math.sin(u * 0.7 + a0 * 7)) * y
+            g[f"tv{n}"] = rgb * max(0.08, 1 + s) * (1 - 0.16 * (1 - other) * (s < 0))
+        lv *= 1 + 0.06 * math.sin(u * 2.1 + a0 * 20) + 0.03 * math.sin(u * 5.3 + a0 * 31)             # something moves in the picture
         seen = lv * float(np.mean(list(g.values()), 0) @ np.array([0.2126, 0.7152, 0.0722]))
         lv *= max(1.0, least / max(seen, 1e-6))
         if off is not None:                                                         # the backlight dies in two pictures
             lv *= float(np.interp(v - offset - float(off), [0.0, 0.03, 0.09], [1.0, 0.22, 0.0]))
-        out.append({q: [c * lv for c in w] for q, w in g.items()})
+        out.append({q: [float(c * lv) for c in w] for q, w in g.items()})
     return out
 
 
@@ -811,18 +828,18 @@ def clip(npz, out, o):
 
 # ---------------------------------------------------------------- the shots of the plan that this tool makes
 ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", seed=5)
-RUN = dict(ROOM, run="2.00a", offset=540.42)                                        # one stretch of the programme under four shots: the light carries on over the cuts
+RUN = dict(ROOM, run="2.00a", offset=981.88)                                        # one stretch of the programme under four shots: the light carries on over the cuts
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 LAB = dict(npz="teaching_lab/final_{cam}_day.layers.npz")
 SHOTS = {
     "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks"),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
-    "0.05a": dict(ROOM, offset=502.67), "2.00a": RUN, "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
+    "0.05a": dict(ROOM, offset=949.17), "2.00a": RUN, "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
     "2.04a": dict(LAB, program="cloud", life="breathes"), "2.04b": dict(LAB, program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.05a": dict(npz="student_room/final_{cam}_day.layers.npz", program="cloud"),
     "2.08a": dict(npz="lockers/final_{cam}_night.layers.npz", program="wake", names="t8,t7,t6,t5,t4,t3,t2,t1", found=0.9, life="breathes"),
-    "2.10a": dict(ROOM, offset=312.5, stop=1.25),
-    "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", offset=357.58, off=0.75),
+    "2.10a": dict(ROOM, offset=1116.04, stop=1.25),
+    "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", offset=564.17, off=0.75),
     "2.20a": dict(STREET), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", force=0.8),
 }
 EDIT = os.path.join(HERE, "..", "..", "edit")

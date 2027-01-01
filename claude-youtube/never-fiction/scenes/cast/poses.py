@@ -29,7 +29,7 @@ LYING = fingers(10, 17, 7, thumb=(4, 8), opposition=6, spread=0)                
 HOLDS_PHONE = fingers(30, 46, 20, fan=(0.95, 1.0, 1.04, 1.1), thumb=(14, 22), opposition=30, spread=-4)
 GRIPS = fingers(58, 72, 34, fan=(0.94, 1.0, 1.03, 1.06), thumb=(16, 24), opposition=40, spread=-6)      # closed round something as thick as a broomstick
 BOTH_PHONE = fingers(26, 40, 18, fan=(0.9, 1.0, 1.06, 1.12), thumb=(12, 20), opposition=10, spread=-4)
-AT_EAR = fingers(34, 44, 18, fan=(0.9, 1.0, 1.04, 1.1), thumb=(10, 16), opposition=34, spread=-2)
+AT_EAR = fingers(6, 11, 5, fan=(0.9, 1.0, 1.08, 1.2), thumb=(8, 14), opposition=26, spread=-3)      # nearly flat behind the phone
 PARTS_HAIR = fingers(24, 26, 10, fan=(0.9, 1.0, 1.0, 1.0), thumb=(2, 6), opposition=8, spread=2)
 
 

@@ -478,7 +478,7 @@ def street():
 
 
 def far_lights():
-    """Two lights over the road, each in the soft ring that wet air and a misted pane put round it: a street lamp and one small window somebody has lit. Only for the eye: they give no light here."""
+    """Two lights over the road, each as soft as wet air and a misted pane make it: a street lamp and one small window somebody has lit. Only for the eye: they give no light here."""
     for n, at, r, soft, rgb, much in (("far_light_1", (5.70, 13.6, 3.85), 1.50, 0.30, (0.62, 0.74, 0.80), 1.9), ("far_light_2", (7.20, 13.6, 3.30), 1.10, 0.20, (1.0, 0.56, 0.22), 0.55)):
         m = bpy.data.materials.new(n)
         m.use_nodes = True
@@ -487,10 +487,9 @@ def far_lights():
         u, v, _ = k.xyz(nt, k.uvs(nt))
         q = k.add(nt, k.math_(nt, "POWER", k.math_(nt, "ABSOLUTE", k.sub(nt, u, 0.5)), 2.0), k.math_(nt, "POWER", k.math_(nt, "ABSOLUTE", k.sub(nt, v, 0.5)), 2.0))
         core = k.math_(nt, "EXPONENT", k.mul(nt, q, -((2 * r / soft) ** 2)))
-        ring = k.mul(nt, k.ramp(nt, k.math_(nt, "SQRT", q), 0.5, 0.0, soft=True), 0.10)
         e, tr, both = k.node(nt, "ShaderNodeEmission"), k.node(nt, "ShaderNodeBsdfTransparent"), k.node(nt, "ShaderNodeAddShader")
         e.inputs["Color"].default_value = (*rgb, 1)
-        k.put(nt, k.mul(nt, k.add(nt, core, ring), much), e.inputs["Strength"])
+        k.put(nt, k.mul(nt, core, much), e.inputs["Strength"])
         nt.links.new(e.outputs[0], both.inputs[0])
         nt.links.new(tr.outputs[0], both.inputs[1])
         nt.links.new(both.outputs[0], nt.nodes["Material Output"].inputs["Surface"])

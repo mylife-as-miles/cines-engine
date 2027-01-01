@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import romania_table_alive as live  # noqa: E402
 
 OCIO = glob.glob("/root/venv-bpy/lib/python3*/site-packages/bpy/*/datafiles/colormanagement/luts/AgX_Base_sRGB.cube")
-HALO = ((2.2, 0.040), (8.0, 0.034), (30.0, 0.034), (110.0, 0.026))               # (sigma in pixels at 1080 lines, share): light scattered in a lens
+HALO = ((2.2, 0.040),)      # (sigma in pixels at 1080 lines, share): the lens alone; the glow round lamps and flames is the edit's (edit/halo.py)
 GRADE = ("curves=r='0/0.010 0.25/0.232 0.5/0.518 0.78/0.822 1/0.995':g='0/0.014 0.25/0.236 0.5/0.505 0.78/0.795 1/0.980':"
          "b='0/0.032 0.25/0.250 0.5/0.492 0.78/0.755 1/0.945',"
          "eq=saturation=1.16,format=rgb24,vignette=angle=PI/9,noise=alls=10:allf=u")     # shoot.py's print, for the desk
@@ -235,6 +235,20 @@ def develop(layers, gains, exposure, path, meta=None, t=0.0):
     write(picture(mix(layers, gains, meta, t), exposure), path)
 
 
+class Finish:
+    """What every clip gets before it is a clip, in the film's order: the glow round its lights (edit/halo.py), the print, the grain that moves (edit/grain.py)."""
+
+    def __init__(s, path, first, grade=None):
+        import zlib
+        edit = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "edit"))
+        if edit not in sys.path:
+            sys.path.append(edit)
+        import grain
+        import halo
+        s.glow = halo.halo
+        s.vf = grain.moving(grade or GRADE, zlib.crc32(os.path.basename(path).encode()) % 9973, grain.level(s.glow(first)))
+
+
 def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0, move=None, crisp=False, extra=None):
     """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot; or a function of the
     seconds since its start. `move(q)`: the camera's way at the share q of the shot, a function of the picture. `extra(s)`: more light in the
@@ -245,15 +259,19 @@ def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start
     rest = {n: a for n, a in layers.items() if n not in still}
     h, w, _ = fixed.shape
     N = int(round(seconds * fps))
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", (grade or GRADE).replace("allf=u", "allf=t+u") + ",format=yuv420p",
-                          "-c:v", "libx264", "-crf", "13", "-preset", "medium", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", path], stdin=subprocess.PIPE)
+    p = end = None
     for i in range(N):
         q = i / max(1, N - 1)
         g = {n: (np.asarray(v["from"], float) * (1 - q) + np.asarray(v["to"], float) * q if isinstance(v, dict) else v(i / fps) if callable(v) else v) for n, v in gains.items()}
         lin = fixed + mix(rest, g, meta, start + i / fps)
         more = extra(i / fps) if extra else None
         px = picture(lin if more is None else lin + more, exposure, seed=i, move=move and move(q))
-        p.stdin.write((sharp(px) if crisp else px).tobytes())
+        px = sharp(px) if crisp else px
+        if p is None:
+            from romania_table_move import ENCODE
+            end = Finish(path, px, grade)
+            p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", end.vf + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", *ENCODE, path], stdin=subprocess.PIPE)
+        p.stdin.write(end.glow(px).tobytes())
     p.stdin.close()
     if p.wait():
         raise RuntimeError("ffmpeg failed")
@@ -736,6 +754,7 @@ def in_planes(c, path, samples, res, tmp, exposure, threshold=None):
             bpy.data.objects.remove(o)
         plan = c["planes"]
         for it in items:
+            it["size"] = it.get("size", 1.0) * c.get("big", {}).get(it["name"], 1.0)      # a taller flame for a picture that is about it
             it["plane"] = plan[pick(plan, it["name"])][0]
         P = render_planes(plan, samples, wide, tmp, threshold)
         if c.get("sweep"):
@@ -797,6 +816,10 @@ def install(cameras, grade=None, exposure=0.0):
         for o in flames:
             o.visible_camera = o.visible_transmission = False
         try:
+            if c.get("also") and os.environ.get("ALSO"):           # a shot of its own kind, made by its own file instead of the still
+                import importlib
+                importlib.import_module(c["also"]).shoot(c, path, samples, res, tmp, kw.get("noise_threshold"))
+                return
             if c.get("planes"):
                 return from_planes(c, name, in_planes(c, path, samples, res, tmp, exposure, kw.get("noise_threshold")), path, res, c.get("t", 1.0))
             cam = lens(res)

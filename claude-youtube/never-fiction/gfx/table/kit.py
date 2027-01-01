@@ -87,7 +87,10 @@ def thread(pins, tight, seed=1, slack=.20, r=.50, tails=(None, None), quiver=0.0
         e0, e1 = ha * np.exp(-u * L / 5.5) if ends[0] else 0 * u, hb * np.exp(-(1 - u) * L / 5.5) if ends[1] else 0 * u; low = rest + (hold - rest) * np.clip(e0 + e1, 0, 1); z = low * (1 - w ** 1.6) + hold * w ** 1.6
         if k and ends[0]:                                                # round the needle
             g = np.linspace(0, 2 * np.pi, 16); a0 = math.atan2(-q[1], -q[0]); out.append(np.stack([a[0] + np.cos(a0 + g) * (PIN["stem"] + r), a[1] + np.sin(a0 + g) * (PIN["stem"] + r), rest + (hold - .6 - rest + 1.2 * g / 6.2832) * ha], 1))
-        out.append(np.concatenate([along - q[None] * (PIN["stem"] + r) * (1 if ends[0] else 0), z[:, None]], 1)[1:-1])
+        last = k == len(ways) - 1 and tails[1] is None; R = PIN["stem"] + r; off = np.full(n, 1.0 if ends[0] else 0.0); off = np.maximum(off, np.clip((u - .72) / .28, 0, 1) ** 2 * (3 - 2 * np.clip((u - .72) / .28, 0, 1))) if last else off
+        out.append(np.concatenate([along - q[None] * R * off[:, None], z[:, None]], 1)[1:n if last else -1])
+        if last:
+            g = np.linspace(0, 1, 26)[1:]; a0 = math.atan2(-q[1], -q[0]); w_ = a0 + np.sign(-q[0] * d[1] + q[1] * d[0]) * g * 2 * np.pi * 1.35; f = R * (1 + .9 * np.clip((g - .80) / .20, 0, 1) ** 2); out.append(np.stack([b[0] + np.cos(w_) * f, b[1] + np.sin(w_) * f, z[-1] + (1.3 * np.clip(g / .7, 0, 1) - 1.7 * np.clip((g - .78) / .22, 0, 1)) * hb], 1))
     c = np.concatenate(out)
     if upto < 1:
         L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]); x = max(L[-1] * upto, 2.0); k = max(2, int(np.searchsorted(L, x))); f = (x - L[k - 1]) / max(L[k] - L[k - 1], 1e-6) if k < len(L) else 1; c = np.concatenate([c[:k], [c[k - 1] + (c[min(k, len(c) - 1)] - c[k - 1]) * f]])

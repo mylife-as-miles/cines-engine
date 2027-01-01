@@ -39,7 +39,8 @@ CAMERAS = {
     "window_evening": dict(loc=(-0.08, -0.36, 1.14), aim=(-0.665, 1.20, 1.185), lens=42, focus="pane_mark", fstop=4.0, state="two", cam="window", finals="evening", gains=EVENING, final_res=BIG),
     "wide_two": dict(loc=(0.74, -2.78, 1.42), aim=(0.24, 0.35, 0.86), lens=33, focus="her_mark", fstop=4.0, state="two", hide=("wall_near", "cupboard", "lamp"), finals="evening", gains=EVENING, states={"night": NIGHT}, final_res=BIG),
     "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
-    "candle": dict(loc=(-0.17, -0.80, 1.13), aim=(-0.325, 0.35, 0.935), lens=48, focus="candle_a_at", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
+    "candle": dict(loc=(-0.235, -0.755, 1.130), aim=(-0.222, 0.35, 0.938), lens=42, focus="candle_a_at", fstop=3.0, state="two", finals="evening", gains=EVENING,
+                   shift={"candle_her stick_her": (-0.030, 0.036, 0.0)}, big={"candle_a": 1.52}, final_res=BIG),      # the flame lives: a tenth of the picture's height
     "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_mark", fstop=3.2, state="two held", finals="evening", gains=EVENING, final_res=BIG),
 }
 # the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
@@ -52,7 +53,7 @@ for _n in ("window", "window_evening"):
     CAMERAS[_n].update(planes=(_out, _room, _lace, _front, ("chairs", "chair_ cushion"), _table, ("things", THINGS)))
 CAMERAS["chair"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("near", "his_glass_held warm_bowl cover steam loaf_ sweet_loaf slice_ nut_bowl walnut"), ("things", THINGS)), back="near")
 CAMERAS["place"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("things", THINGS), ("near", "chair_his")), back="near")
-CAMERAS["candle"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("things", THINGS)), back="things")
+CAMERAS["candle"].update(planes=(_out, _room, _lace, _front, _hers, _table, ("things", THINGS.replace("stick_ candle_", "stick_her candle_her").replace("his_ ", "")), ("candle", "candle_a stick_a"), ("near", "his_")), back="candle near")
 for _c in CAMERAS.values():                                        # the lamp of the burnt-down candle waits for its shot
     _c["gains"] = dict(_c["gains"], candle_her_3=0.0)
 EXPOSURE = 0.0
@@ -151,7 +152,7 @@ def table_things(on, flat):
     k.only("held", lambda: ware.stem_glass("his_glass_held", -0.233, -0.150, o(-0.233, -0.150), 0.0))      # the picture of the other chair looks past it, not through it
     # light
     z = o(-0.400, 0.075)
-    FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=3.2, size=1.0, lean=(0.05, -0.03))
+    FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=3.2, size=1.0, lean=(0.05, -0.03), run=(-139.0, 0.056))
     k.empty("candle_a_at", FLAMES["a"])
     z = o(0.158, 0.262)
     FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=3.2, size=1.05, lean=(0.03, -0.05), low=0.045)

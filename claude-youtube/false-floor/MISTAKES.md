@@ -72,6 +72,9 @@ new production; add to it after one.
 | A wristwatch was used to show the time; it read as another hour, and as a watch advert | Time is shown by the clock on a wall or by plain figures, and only where the record gives it |
 | Dark corners were laid over the finished picture, so a lamp near the edge turned grey | Darken corners with the light of the scene; the print carries only a trace |
 | The narrator was recorded speaking a judge's and two officers' words in the first person, because the stand-in lines were taken from the script with the real voices, not from the script of the cut | Every recording starts from the script the cut was made with (`out/edit/script_now.json`); a line that waits for a real voice has its own reported wording there. `--also`, which reads a real speaker's row aloud, is for tests only |
+| On 1 January 2027 a quick look at a join loaded 255 full HD frames at once; the machine ran out of memory and ended a helper's render | A check of pictures or clips holds two frames at a time, never all of them (`tools/clip_check.py`) |
+| The same ended render still wrote "exit 0" in its log, and would have been taken for done | A script says it is finished only after testing that the picture is there (`set -o pipefail`, then `test -s`) |
+| The first ground test measured everything rightly and changed 0.3 of 255 | A before and after that shows no visible difference is reported as that, and not sent as an improvement |
 
 ## Protecting people
 

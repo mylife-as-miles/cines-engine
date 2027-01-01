@@ -97,6 +97,8 @@ def shoot(a):
     sk.reset()
     mod = importlib.import_module(A["stage"])
     mod.build()
+    import detail
+    detail.dress(A["stage"], A["cam"])
     sc = bpy.context.scene
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     c = mod.CAMERAS[A["cam"]]

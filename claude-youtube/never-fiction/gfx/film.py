@@ -1,6 +1,7 @@
 """What all moving graphics of this film share: the print (linear light to a picture, the same curve Blender's stills get), the
 unseen television, and the writer that turns draw(t) into a clip. Linear HDR in, 8 bit sRGB out."""
 import math
+import re
 import os
 import subprocess
 import sys
@@ -81,15 +82,24 @@ def television(t, nx=4, ny=2, seed=11):
 def ease(a, b, t): u = min(max((t - a) / (b - a), 0.0), 1.0); return u * u * (3 - 2 * u)
 
 
+def film_grain(kept, picture):
+    """edit/grain.py's grain alone, as an ffmpeg filter: its strength is the one of scenes/shoot.py's GRADE. kept: the same grain for every turn of a clip."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "edit")); import grain
+    if not kept.exists(): kept.write_text(grain.moving(re.findall(r"noise=alls=\d+:allf=u", (Path(__file__).resolve().parents[1] / "scenes/shoot.py").read_text())[0], "{seed}", grain.level(picture())).lstrip(","))
+    return kept.read_text()
+
+
 def still(img, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(path), img[..., ::-1]); print("wrote", path, img.shape[1::-1], "mean luma %.0f" % (img @ np.array([.2126, .7152, .0722])).mean(), flush=True)
 
 
 def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12, vf=None):
     """draw(t, w, h, frame) -> 8 bit RGB. Written in resumable parts, so a stopped job goes on where it was. vf: a grade (ffmpeg) for
-    pictures that have not been printed yet ({seed} in it: another number for every part, so the grain never repeats)."""
+    pictures that have not been printed yet ({seed} in it: another number for every part, so the grain never repeats). vf="grain": the picture is
+    printed, only the film's own grain is missing (edit/grain.py, as strong as the stages' pictures have it)."""
     w, h = size; path = Path(path); tmp = Path(__file__).resolve().parents[1] / "out/gfx/parts" / f"{path.parent.name}_{path.stem}"; path.parent.mkdir(parents=True, exist_ok=True); tmp.mkdir(parents=True, exist_ok=True); n = round(seconds * FPS); names = []
     enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
+    if vf == "grain": vf = film_grain(tmp / "grain.txt", lambda: draw(t0 + n // 2 / FPS, w, h, n // 2))
     for a in range(0, n, part):
         f = tmp / f"p{a:05d}.mp4"; names.append(f)
         if f.exists(): continue

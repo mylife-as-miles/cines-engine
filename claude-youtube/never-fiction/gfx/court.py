@@ -88,7 +88,8 @@ class Court:
         o /= 255; w_ = s.far.frame(u)[..., 0].astype(np.float32) / s.kz; hw, hh = s.w // 3, s.h // 3; d = cv2.resize(np.where(w_ > .004, 1 / np.maximum(w_ * w_, 1e-4), 0), (hw, hh), interpolation=cv2.INTER_NEAREST).astype(np.float32)
         e, r, up, f, fl = s.eye(u); k_ = 1 / (fl / 3); h = shafts(d, e, r, up, f, k_, k_, tuple(s.sun), *s.win, t); h = cv2.resize(cv2.GaussianBlur(h, (0, 0), 1.1), (s.w, s.h), interpolation=cv2.INTER_CUBIC)
         h = s.q["haze"] * light * (1 - np.exp(-.115 * np.maximum(h, 0))) * .62; air = .020 * (1 - np.exp(-np.minimum(np.where(w_ > .004, 1 / np.maximum(w_ * w_, 1e-4), 18), 18) / 9)) * (.5 + .5 * light); o = o + (1 - o) * (h[..., None] * GOLDLESS + air[..., None] * np.array((.86, .94, 1.0), np.float32))
-        return (np.clip(s.specks(o, t, e, r, up, f, fl, 1 / np.maximum(w_ * w_, 1e-4), light), 0, 1) * 255 + .5).astype(np.uint8)
+        import halo
+        return halo.halo((np.clip(s.specks(o, t, e, r, up, f, fl, 1 / np.maximum(w_ * w_, 1e-4), light), 0, 1) * 255 + .5).astype(np.uint8))
 
     def curve(s, n):
         import moves as V
@@ -112,4 +113,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; size = tuple(int(q) for q in opt("--size", "1920x1080").split("x"))
     if a[0] == "still": printed(Court(next(k for k, v in SHOTS.items() if v["cam"] == a[1]), size, opt("--plates", "final_")).frame(float(a[2])), a[3])
     else:
-        for k in a[1:]: C = Court(k); F.clip(lambda t, w, h, i: C.frame(t), C.seconds + 1.0, ROOT / f"out/clips/{k}.mp4", size, vf=grade())
+        for k in a[1:]: C = Court(k); F.clip(lambda t, w, h, i: C.frame(t), C.seconds + 1.0, ROOT / f"out/clips/{k}.mp4", size, vf=grade(C.frame(C.seconds / 2)))

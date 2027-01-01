@@ -165,13 +165,23 @@ def steps(t, T, **_):
     return g
 
 
+def sweep(t, T, amount=1.0, **_):
+    """The patrol car's lamp comes up the well and passes over wall and door, from left to right, twice; between, almost nothing."""
+    g, far = {}, 8
+    for t0, k in ((0.9, 0.85), (3.35, 1.0)):
+        c = -2.2 + (t - t0) / 1.15 * (far + 3.4)
+        for i in range(far):
+            g[f"sweep{i}"] = g.get(f"sweep{i}", 0.02) + k * float(np.exp(-((i - c) / 1.25) ** 2))
+    return {n: v * amount for n, v in g.items()}
+
+
 def pulse(t, T, turns=1.15, **_):
     ph = (t * turns * 2) % 1.0
     d = min(ph, 1 - ph)
     return {"blue": 1.5 * math.exp(-(d / 0.16) ** 2) + 0.05}
 
 
-PROGRAMMES = dict(hold=lambda t, T, **_: {}, beacon=beacon, arrive=arrive, sets=sets, steps=steps, pulse=pulse)
+PROGRAMMES = dict(hold=lambda t, T, **_: {}, sweep=sweep, beacon=beacon, arrive=arrive, sets=sets, steps=steps, pulse=pulse)
 
 
 class Film:
@@ -209,7 +219,27 @@ class Film:
         return out
 
 
+def pictures(lst, out, deliver, fps):
+    """A clip from finished pictures (16 bit, before the print), one path a line; a picture may come again and again."""
+    import cv2
+    P = open(lst).read().split()
+    W, H = (int(v) for v in deliver.split("x"))
+    h, w = cv2.imread(P[0], cv2.IMREAD_UNCHANGED).shape[:2]
+
+    def read():
+        last = None
+        for p in P:
+            if p != last:
+                q = cv2.imread(p, cv2.IMREAD_UNCHANGED)[..., 2::-1]
+                q, last = (q.astype(np.uint16) * 257 if q.dtype == np.uint8 else q).copy(order="C"), p
+            yield q
+    n = roll(read(), (w, h), out, f"scale={W}:{H}:flags=lanczos" + (",unsharp=5:5:0.35:5:5:0" if W > w else ""), float(fps), (W, H))
+    print(f"CLIP {out}: {n} pictures printed")
+
+
 def main(a):
+    if a[0] == "pictures":
+        return pictures(*a[1:5])
     o = lambda k, d: a[a.index(k) + 1] if k in a else d
     files, out, name = a[0].split(","), os.path.abspath(a[1]), a[2]
     T, fps = float(o("--seconds", 4.5)), float(o("--fps", 24))

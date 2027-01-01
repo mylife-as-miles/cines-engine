@@ -209,7 +209,8 @@ def main(a):
     tmp = tempfile.mkdtemp(prefix="breathclip_")
     lut = mv.cube(os.path.join(tmp, "agx.cube"))
     enc = lambda x: (np.clip((np.log2(np.maximum(x, 2.0 ** mv.LO)) - mv.LO) / (mv.HI - mv.LO), 0, 1) * 65535 + 0.5).astype(np.uint16)
-    vf = f"lut3d=file={lut}:interp=tetrahedral" + (",unsharp=5:5:0.35:5:5:0" if W > w else "") + ("" if "--nograde" in a else "," + mv.grade())
+    look = f"lut3d=file={lut}:interp=tetrahedral" + (",unsharp=5:5:0.35:5:5:0" if W > w else "")
+    vf = look + ("" if "--nograde" in a else "," + mv.grade())
     src = ["-f", "rawvideo", "-pix_fmt", "rgb48le", "-s", f"{W}x{H}", "-r", f"{fps:g}", "-i", "-"]
     if "--still" in a:
         t, png = float(o("--still", 0)), a[a.index("--still") + 2]
@@ -217,12 +218,7 @@ def main(a):
         print("BREATH still", png)
         return
     N = int(round((T + float(o("--tail", 0))) * fps))
-    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf, "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for i in range(N):
-        p.stdin.write(enc(frame(i / fps)).tobytes())
-    p.stdin.close()
-    if p.wait():
-        raise RuntimeError("ffmpeg failed")
+    mv.roll((enc(frame(i / fps)) for i in range(N)), (W, H), out, look, fps, (W, H), "--nograde" not in a)
     print(f"BREATH {out}: {N} pictures, {N / fps:g} s")
 
 

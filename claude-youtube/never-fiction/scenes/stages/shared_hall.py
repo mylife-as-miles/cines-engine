@@ -65,7 +65,7 @@ CAMERAS = {
     "front_door": aimed((0.44, 3.60, 1.36), (0.80, 0.0, 1.33), 32, 0.030, 4.0, "f_door", state="night"),
     "stairs": aimed((0.33, 0.24, 1.46), (1.00, 3.00, 1.80), 24, 0.0, 5.6, "f_stairs", state="night"),
     "key": aimed((0.600, 0.370, 1.420), (0.408, -0.016, 1.338), 62, 0.0, 4.0, "f_latch", state="night"),
-    "mat": aimed((0.545, 0.880, 0.150), (0.712, 0.270, 0.062), 38, 0.03, 2.8, "f_key", state="night"),
+    "mat": aimed((0.612, 0.434, 0.068), (0.690, 0.165, 0.032), 38, 0.03, 8.0, "f_key", state="night"),
     "guest": aimed((0.80, -1.08, 1.53), (0.94, 1.20, 1.53), 32, 0.060, 2.8, "guest_spot", state="night", focus_up=1.45),
     "door_in": aimed((0.28, 4.95, 1.28), (0.92, 0.2, 1.28), 28, -0.035, 5.6, "f_door", state="night"),
     "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", state="night"),
@@ -84,6 +84,7 @@ SPOTS = {                                                  # x, y, floor, the wa
 }
 LINE = ("line0", "line1", "line2")
 UPSTAIRS = ("landing", "door_line")
+SWEEP = tuple(f"sweep{i}" for i in range(8))
 RISE_L, RISE_R = "rise_left", "rise_right"                  # the hall lamp coming up the stairs, past the spindles, or up the well itself
 STATES = {
     "night": dict(groups=("bulb", "pane", "street", "air")),
@@ -92,7 +93,7 @@ STATES = {
 }
 GAINS = dict()
 STATE_GAINS = {"evening": dict(bulb=0.45)}
-TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=3.4, pane=1.5)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
+TRIM = {"landing": dict(blue=0.0, rise_left=0.60, rise_right=0.20), "door_line": dict(rise_left=0.32, rise_right=0.14), "mat": dict(bulb=2.6, pane=1.5)}                          # upstairs the patrol light is one touch on the right-hand frame (touch), nowhere else
 STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
 SET = {}
 
@@ -200,19 +201,30 @@ def build(cast=True):
         o.visible_glossy = False                                                                 # a lamp nobody sees must not stand mirrored in the paint of the door
         lt.group(name, o)
     # under the front door: the street lamp through the gap, a thin cold line, as there is a white one upstairs
-    a, b = d0 + 0.066, d1 - 0.066
-    strip = g.obj("sill_strip", g.mesh("sill", [(a, -0.014, 0.0282), (b, -0.014, 0.0282), (b, -0.014, 0.0365), (a, -0.014, 0.0365)], [(0, 1, 2, 3)], mats=emitter("light under the front door", (0.74, 0.87, 1.0), 9.0)))
+    a, b, cold_ = d0 + 0.066, d1 - 0.066, (0.74, 0.87, 1.0)
+    parts, V, F, rake = ((0.0, 0.34), (0.365, 0.71), (0.722, 1.0)), [], [], []                     # the draught strip and the bristles close it in two places
+    for u0, u1 in parts:
+        x0, x1, k = a + (b - a) * u0, a + (b - a) * u1, len(V)
+        V += [(x0, -0.014, 0.0292), (x1, -0.014, 0.0298), (x1, -0.014, 0.0324), (x0, -0.014, 0.0320)]
+        F.append((k, k + 1, k + 2, k + 3))
+        rake.append(g.area(f"sill_rake{k}", ((x0 + x1) / 2, 0.016, 0.0345), (x1 - x0, 0.0025), 1.7 * (x1 - x0) / (b - a), cold_, ((x0 + x1) / 2, 0.24, 0.014)))
+    strip = g.obj("sill_strip", g.mesh("sill", V, F, mats=emitter("light under the front door", cold_, 0.62)))
     strip.visible_diffuse = strip.visible_shadow = False
-    low = g.area("sill_in", ((a + b) / 2, 0.016, 0.040), (b - a, 0.008), 1.1, (0.74, 0.87, 1.0), ((a + b) / 2, 0.9, -0.02), glossy=False)
-    lt.group("sill", strip, low)
+    lt.group("sill", strip)
+    lt.group("rake", *rake)                                                                       # low over the mat: gone within twenty centimetres
     lt.group("touch", g.spot("touch", (1.66, 2.30, UP + 0.55), 60.0, (0.03, 0.17, 1.0), (1.850, 5.30, UP + 1.20), 6.5, 1.0, 0.05))
+    # the patrol car's lamp through the glass downstairs and up the well: one wide soft beam in eight places, side by side, each
+    # its own group, so that a clip can let it pass over wall and door (SWEEP=1 renders these alone)
+    for i, name in enumerate(SWEEP):
+        o = g.spot(name, (0.70, 1.55, UP + 0.05), 260.0, (0.03, 0.17, 1.0), (-0.70 + 0.46 * i, LONG, UP + 1.05), 34, 1.0, 0.10)
+        o.visible_glossy = False
+        lt.group(name, o)
     lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))
-    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (0.700, 0.318, 0.025)), ("f_shelf", (0.06, 1.52, 0.95))):
+    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (0.692, 0.168, 0.025)), ("f_shelf", (0.06, 1.52, 0.95))):
         g.empty(n, p)
     for who in ("guest", "officer_a", "officer_b"):
         g.empty(who + "_spot", (1.10, 1.04, 0.0))
-    SET["key"], _ = hs.dropped_key()
-    SET["drop"] = [o for o in bpy.data.objects if o.parent == SET["key"]]
+    SET["key"], SET["tag"], SET["drop"] = hs.dropped_key()
     w = bpy.data.worlds.new("hall")
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -249,6 +261,7 @@ def pose(n, t, state="night"):
         p, r = hs.key_fall(t - 0.58)
         key = t > 0.45
         SET["key"].location, SET["key"].rotation_euler = p, r
+        SET["tag"].rotation_euler.y = -math.radians(hs.tag_lift(t - 0.58))
     elif n == "guest":
         door = 97.0
     if state == "police" and n == "mat":
@@ -274,7 +287,9 @@ def dress(n):
     """Turn the hall to the state of this camera (a name of CAMERAS, or of the plan)."""
     state, n = os.environ.get("STATE") or CAMERAS[n].get("state", "night"), CAMERAS[n].get("base", n)
     k = STATES[state]
-    names = k["groups"] + (((RISE_L, RISE_R) + (("touch",) if state == "police" else ())) if n in UPSTAIRS else ("sill",) if n == "mat" and state == "night" else ())
+    names = k["groups"] + (((RISE_L, RISE_R) + (("touch",) if state == "police" else ())) if n in UPSTAIRS else ("sill", "rake") if n == "mat" and state == "night" else ())
+    if os.environ.get("SWEEP"):
+        names = SWEEP
     door = pose(n, float(os.environ.get("AT", STILL.get(n, 0.0))), state)
     lt.use(names)
     for o in bpy.data.objects:
@@ -300,6 +315,10 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     bpy.context.view_layer.update()
     lt.settings(spp, res, noise_threshold, 9, clamp=3.0)
     sc.cycles.diffuse_bounces = 5
+    if os.environ.get("SWEEP"):
+        lt.layers(res, keep=f"sweep_{n}_{state}")
+        lt.write_png(path, np.zeros((8, 8, 3), np.float32))
+        return
     L = lt.layers(res, keep=f"shared_hall_{n}_{state}")
     mix = dict(GAINS, **STATE_GAINS.get(state, {}), **TRIM.get(n, {}))
     mix["pane"] = mix.get("pane", 1.0) * max(0.12, 1.0 - door / 45.0)                            # the glass turns away from the street as the door opens

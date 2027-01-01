@@ -65,8 +65,9 @@ def stripes(name, ground, line, pitch=0.030, width=0.011, axis=1):
 
 
 def screen_mat():
-    """A telephone's screen: black glass with the smears of a thumb on it. Its own light (a cold even glow, no picture, no word, no sign) is
-    the light group `phone`, which every picture but one leaves out."""
+    """A telephone's screen: black glass with the smears of a thumb on it. Its own light is the light group `phone`, which every picture but one
+    leaves out: a telephone that wakes, dark at the edges, a soft cool nothing for a picture, and on it one lighter bar with round ends where a message
+    would be. No word, no clock, no sign."""
     m = bpy.data.materials.new("blank screen")
     m.use_nodes = True
     nt = m.node_tree
@@ -77,9 +78,18 @@ def screen_mat():
     x, y, _ = k.xyz(nt, o)
     smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.46, 0.66)
     k.put(nt, k.ramp(nt, smear, 0.0, 1.0, 0.055, 0.24), b.inputs["Roughness"])
-    r = k.math_(nt, "SQRT", k.add(nt, k.math_(nt, "POWER", k.mul(nt, x, 9.0), 2.0), k.math_(nt, "POWER", k.mul(nt, y, 5.0), 2.0)))
-    k.put(nt, k.mix(nt, k.ramp(nt, r, 0.0, 0.75), (0.60, 0.76, 1.0), (0.42, 0.60, 0.95)), b.inputs["Emission Color"])
-    k.put(nt, k.ramp(nt, r, 0.0, 0.8, 1.15, 0.85), b.inputs["Emission Strength"])
+
+    def inside(hx, hy, r, cy=0.0, soft=0.0006):
+        """1 in a box with round corners (half sizes, metres), 0 outside it."""
+        a = k.math_(nt, "MAXIMUM", k.sub(nt, k.math_(nt, "ABSOLUTE", x), hx - r), 0.0)
+        c = k.math_(nt, "MAXIMUM", k.sub(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, y, cy)), hy - r), 0.0)
+        d = k.sub(nt, k.math_(nt, "SQRT", k.add(nt, k.mul(nt, a, a), k.mul(nt, c, c))), r)
+        return k.ramp(nt, d, soft, -soft, soft=True)
+    lit, bar = inside(0.0300, 0.0680, 0.0085, soft=0.0022), inside(0.0245, 0.0078, 0.0070, 0.0250)
+    far = k.ramp(nt, k.add(nt, y, k.mul(nt, k.nz(nt, o, 16.0, 2), 0.03)), -0.055, 0.075, soft=True)      # lighter towards its head, like a sky
+    c = k.mix(nt, far, (0.055, 0.105, 0.230), (0.190, 0.330, 0.560))
+    k.put(nt, k.mix(nt, bar, c, (0.640, 0.760, 0.900)), b.inputs["Emission Color"])
+    k.put(nt, k.mul(nt, lit, k.ramp(nt, bar, 0.0, 1.0, 0.30, 0.34)), b.inputs["Emission Strength"])
     return m
 
 
@@ -161,7 +171,7 @@ def materials():
     p = ware.k_plain
     M.update({
         "runner": runner_mat(1.10), "screen": screen_mat(), "hills": card("postcard", "hills"), "flake": paper_flake(),
-        "mug cream": rr.glaze("mug cream", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10), "mug blue": rr.glaze("mug blue", (0.050, 0.135, 0.200), (0.022, 0.066, 0.110), 0.10),
+        "mug his": his_mug(), "mug cream": rr.glaze("mug cream", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10), "mug blue": rr.glaze("mug blue", (0.050, 0.135, 0.200), (0.022, 0.066, 0.110), 0.10),
         "coffee": coffee_mat(), "cigarette": cigarette_mat(), "dial": dial_mat(), "clock rim": rr.glaze("clock rim", (0.240, 0.036, 0.026), (0.120, 0.016, 0.012), 0.16), "clock hand": room.plastic("clock hand", (0.030, 0.016, 0.010), 0.35, 0.0),
         "clock pane": ware.clear("clock pane", (0.985, 0.985, 0.975), 1.45, smear=0.25, shadow=0.95), "oat rib": soft.knit("oat rib", (0.440, 0.300, 0.160), (0.520, 0.370, 0.215), 0.0082), "horn": room.plastic("horn button", (0.120, 0.060, 0.028), 0.22, 0.2),
         "tea": ware.clear("tea", (0.420, 0.120, 0.022), 1.33, smear=0.0, shadow=0.6), "phone edge": ware.metal("phone edge", (0.420, 0.400, 0.370), 0.24, (0.300, 0.280, 0.250), 0.15, False), "phone rim": room.plastic("phone rim", (0.004, 0.0045, 0.006), 0.07, 0.2), "pottery small": ware.porcelain("pottery small", "pottery", 0.048, 0.14, gold=False),
@@ -219,6 +229,38 @@ def runner():
         i = int(np.argmin(d))
         return float(P[i, 2]) + 0.0006 if d[i] < 0.012 else t["h"]
     return on
+
+
+def his_mug():
+    """The cream mug he has had for years: a thin blue line painted round its rim by hand and half rubbed away by drinking, the glaze gone thin on the
+    lip, and one small old chip where the clay shows."""
+    m = rr.glaze("mug his", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    was = {n: b.inputs[n].links[0].from_socket for n in ("Base Color", "Roughness", "Normal")}
+    o = k.obj(nt)
+    x, y, z = k.xyz(nt, o)
+    wob = k.mul(nt, k.sub(nt, k.nz(nt, o, 45.0, 3), 0.5), 0.0016)
+    off = k.math_(nt, "ABSOLUTE", k.sub(nt, k.add(nt, z, wob), 0.0806))
+    worn = k.ramp(nt, k.nz(nt, o, 95.0, 4, 0.65), 0.34, 0.56, 0.10, 0.92)
+    c = k.mix(nt, k.mul(nt, k.ramp(nt, off, 0.00105, 0.00065), worn), was["Base Color"], (0.040, 0.075, 0.135))
+    c = k.mix(nt, k.mul(nt, k.ramp(nt, k.add(nt, z, wob), 0.0838, 0.0856), k.ramp(nt, k.nz(nt, o, 60.0, 3), 0.35, 0.60, 0.25, 0.80)), c, (0.330, 0.215, 0.120))
+    a, r = math.radians(-128), 0.0428
+    d2 = 0.0
+    for q, p, s in ((x, r * math.cos(a), 1.0), (y, r * math.sin(a), 1.0), (z, 0.0857, 1.35)):
+        e = k.mul(nt, k.sub(nt, q, p), s)
+        d2 = k.add(nt, d2, k.mul(nt, e, e))
+    d = k.add(nt, k.math_(nt, "SQRT", d2), k.mul(nt, k.sub(nt, k.nz(nt, o, 330.0, 3), 0.5), 0.0016))
+    chip, lip = k.ramp(nt, d, 0.0046, 0.0041), k.ramp(nt, d, 0.0054, 0.0046)
+    c = k.mix(nt, k.mul(nt, lip, 0.6), c, (0.130, 0.082, 0.048))
+    k.put(nt, k.mix(nt, chip, c, (0.480, 0.365, 0.240)), b.inputs["Base Color"])
+    rough = k.node(nt, "ShaderNodeMix")
+    k.put(nt, chip, rough.inputs[0])
+    nt.links.new(was["Roughness"], rough.inputs[2])
+    rough.inputs[3].default_value = 0.85
+    nt.links.new(rough.outputs[0], b.inputs["Roughness"])
+    k.bump(nt, b, k.sub(nt, k.mul(nt, k.nz(nt, o, 420.0, 3), k.mul(nt, chip, 0.3)), chip), 0.8, 0.0012, was["Normal"])
+    return m
 
 
 def mug(name, loc, turn=0.0, m="mug cream", r=0.0405, h=0.091, fill=0.0):
@@ -288,7 +330,7 @@ def other_place(o):
     ware.plate("plate_his", hx, hy, o(hx, hy), "plate", turn=-50)
     ware.fork("fork_his", hx - 0.158, hy - 0.010, o(hx - 0.158, hy - 0.010), -2)
     ware.knife("knife_his", hx + 0.158, hy - 0.008, o(hx + 0.158, hy - 0.008), 2)
-    mug("mug_his", (hx + 0.142, hy + 0.148, o(hx + 0.142, hy + 0.148)), -20, "mug cream", r=0.043, h=0.086)
+    mug("mug_his", (hx + 0.142, hy + 0.148, o(hx + 0.142, hy + 0.148)), -20, "mug his", r=0.043, h=0.086)
 
 
 def dinner_kept(o):
@@ -305,7 +347,7 @@ def dinner_kept(o):
 
 def waiting(o):
     """Where somebody sat and waited: tea gone cold, and the telephone, face up and dark."""
-    mug("mug_cold", (-0.800, -0.120, o(-0.800, -0.120)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
+    mug("mug_cold", (-0.800, -0.120, o(-0.800, -0.120)), -25, "mug his", r=0.043, h=0.086, fill=0.55)
     x, y, t = PHONE
     phone((x, y, o(x, y, 0.0004)), t)
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
@@ -321,7 +363,7 @@ ASH = (-0.930, -0.200)
 
 def coffee(o):
     """Two friends' coffee: both mugs full and steaming, the saucer that serves as an ashtray between them, a walnut already cracked."""
-    for i, ((x, y, t), m, r, h) in enumerate(zip(CUPS, ("mug blue", "mug cream"), (0.0405, 0.043), (0.091, 0.086))):
+    for i, ((x, y, t), m, r, h) in enumerate(zip(CUPS, ("mug blue", "mug his"), (0.0405, 0.043), (0.091, 0.086))):
         z = o(x, y)
         mug(f"cup_{i}", (x, y, z), t, m, r=r, h=h)
         k.lathe(f"cup_coffee_{i}", [(0.0, h * 0.800), (r * 0.60, h * 0.800), (r * 0.900, h * 0.802), (r * 0.918, h * 0.812)], M["coffee"], 64).location = (x, y, z)

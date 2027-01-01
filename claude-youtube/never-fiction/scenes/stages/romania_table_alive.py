@@ -113,7 +113,13 @@ def flame_now(item, t):
     air = 0.05 + 0.20 * max(0.0, wander(t, 0.23, s + 60)) ** 2
     high = 1 + 0.036 * math.sin(3 * p) + 0.020 * math.cos(5 * p) + air * 0.060 * math.sin(5 * p) + 0.030 * wander(t, 0.5, s + 10)
     strength = 1 + 0.022 * math.sin(4 * p) + air * 0.080 * math.sin(6 * p)
-    return dict(phase=p, draft=air, high=high, strength=strength, sway=0.060 * wander(t, 0.42, s + 20) + 0.26 * air * wander(t, 1.1, s + 30), gives=1 + 0.55 * (high - 1) + 0.80 * (strength - 1))
+    up = 0.0
+    for much, begins, lasts in item.get("lift", ()):               # the one thing that happens in a shot: it draws itself up, a little quicker than it sinks back
+        q = (t - begins) / lasts
+        if 0 < q < 1:
+            up += much * math.sin(math.pi * q ** 0.80) ** 2
+    high, strength = high * (1 + up), strength * (1 + 0.20 * up)
+    return dict(phase=p, draft=air, high=high, strength=strength, sway=0.060 * wander(t, 0.42, s + 20) + 0.26 * air * wander(t, 1.1, s + 30), gives=1 + 0.40 * (high - 1) + 0.80 * (strength - 1))
 
 
 def flame_state(item, t):
@@ -140,7 +146,7 @@ def flame(cam, item, layers, t, out, bright=1.0):
     if body is not None:
         one = item["size"] * 0.0315 / 1.11                         # metres in one unit of the flame
         I = body.look((gx - x0) / px / one, ((y0 - gy) / px + 0.0018) / one, cam, flame_now(item, t), item.get("lean", (0.0, 0.0)))
-        I = 1.35 * I.reshape(d - c, S, b - a, S, 3).mean((1, 3)).astype(np.float32)
+        I = np.array((1.30, 1.08, 0.74), np.float32) * I.reshape(d - c, S, b - a, S, 3).mean((1, 3)).astype(np.float32)
         out[c:d, a:b] += disc_blur(I, r) * see[..., None] * bright
         return
     Z = (y0 - gy) / px / tilt + 0.0018

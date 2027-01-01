@@ -183,6 +183,9 @@ def kerbs():
     return B.obj("kerbs", mt.concrete("#96928A", 0.28, True, "kerb", 0.70, 0.12), shade=False)
 
 
+CRACKED = (132, 139)                                       # two that have gone, near where one stands
+
+
 def footways(near):
     """Flags, 600 x 900 (three across), sunk and tipped here and there, a broken one, one place made good with tarmac."""
     rs = np.random.RandomState(33)
@@ -195,16 +198,16 @@ def footways(near):
             step = 0.605 * (R / rad if 0 < s < ARC else 1.0)
             k += 1
             for c in range(2):
-                l0 = HALF + KERB + c * w + 0.005
-                l1 = l0 + w - 0.010
+                l0 = HALF + KERB + c * w + 0.0035
+                l1 = l0 + w - 0.007
                 off = step * 0.5 * (c % 2)
-                a, b = s + off + 0.005, s + off + step - 0.005
+                a, b = s + off + 0.0035, s + off + step - 0.0035
                 q = [at(a, side * l0), at(b, side * l0), at(b, side * l1), at(a, side * l1)]
                 z = [float(ground(*p)) for p in q]
                 tip = np.clip(rs.normal(0, 0.0006, 2), -0.0012, 0.0012)                        # almost level: a step of 3 mm is a lot on a pavement
                 sink = -min(abs(rs.normal(0, 0.0008)) + (0.0015 if rs.uniform() > 0.955 else 0), 0.0022)
                 P = np.array([(*p, zz + sink + t) for p, zz, t in zip(q, z, (-tip[0] - tip[1], tip[0] - tip[1], tip[0] + tip[1], -tip[0] + tip[1]))])
-                if rs.uniform() > 0.94:                                                       # cracked across
+                if rs.uniform() > 0.94 or (side > 0 and c == 1 and k in CRACKED):                                                       # cracked across
                     t0, t1 = rs.uniform(0.3, 0.7, 2)
                     m0, m1 = P[0] + (P[1] - P[0]) * t0, P[3] + (P[2] - P[3]) * t1
                     e = (P[1] - P[0]) / np.linalg.norm(P[1] - P[0]) * 0.003
@@ -212,17 +215,17 @@ def footways(near):
                     r = rs.uniform(0, 1, (1, 4))
                     for q4 in ((P[0], m0 - e, m1 - e, P[3]), (m0 + e + dz, P[1] + dz, P[2] + dz, m1 + e + dz)):
                         q4 = np.array(q4)
-                        B.slabs(q4 if side > 0 else q4[::-1], 0.05, 0.004, rnd=r)
+                        B.slabs(q4 if side > 0 else q4[::-1], 0.05, 0.0016, rnd=r)
                 else:
-                    B.slabs(P if side > 0 else P[::-1], 0.05, 0.0035 + 0.003 * rs.uniform())
+                    B.slabs(P if side > 0 else P[::-1], 0.05, 0.0014 + 0.0012 * rs.uniform())
             s += step
     B.obj("flags", mt.concrete("#8F8A80", 0.24, True, "flags", 0.62, 0.10, stains=1.0), shade=False)
     # what shows in the joints, and the land beyond
     for side in (1, -1):
         ss = np.linspace(S0, S1, 420)
-        V = [(*at(q, side * l), float(ground(*at(q, side * l))) - 0.016) for q in ss for l in (HALF + 0.05, HALF + 0.9, HALF + FOOT + 0.02)]
+        V = [(*at(q, side * l), float(ground(*at(q, side * l))) - 0.0045) for q in ss for l in (HALF + 0.05, HALF + 0.9, HALF + FOOT + 0.02)]
         F = g.grid_quads(420, 3)
-        g.obj("joint_bed", g.mesh("joint_bed", V, F, mats=mt.soil(), shade=True))
+        g.obj("joint_bed", g.mesh("joint_bed", V, F, mats=mt.joint_dirt(), shade=True))
 
 
 def plots(hole):

@@ -244,8 +244,9 @@ def concrete(tone="#8D8A81", amount=0.50, parts=True, name="concrete", porous=1.
         kr, _, _ = T.sep(kc, rgb=True)
         c = T.times(c, 1.0 - wet_ * 0.42 * stains)
         c = T.mix(old * 0.42 * stains, c, (0.060, 0.050, 0.038))
+        h = h * 0.45 + grit.ramp(0.08, 0.42, 1.0, 0.0) * 0.40 + T.noise(P, 420, 2, 0.6) * 0.15
         c = T.mix((gum * 0.385).ramp(0.011, 0.016, 1.0, 0.0) * kr.over(0.45) * 0.7 * stains, c, (0.045, 0.045, 0.045))
-    return finish(T, c, 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15, porous=porous, sheen=sheen)
+    return finish(T, c, (0.98 - h * 0.30) if stains else 0.86, damp(T, amount), T.bumped(h, 0.0026), film_rough=0.15, porous=porous, sheen=sheen)
 
 
 # ---------------------------------------------------------------- the ground
@@ -314,6 +315,18 @@ def drive():
     T.set(color=c, rough=T.fmix(fill, T.fmix(rain, 0.84, T.fmix(soak, 0.58, 0.30)), 0.045), coat=soak * 0.40, coat_rough=0.24, normal=T.bumped(h, 0.0034, T.fmix(fill, T.fmix(soak, 1.0, 0.7), 0.04)))
     T.put(T.b.inputs["Coat IOR"], 1.33)
     return T.m
+
+
+@keep("joints")
+def joint_dirt():
+    """What fills the joints of a pavement: black dirt, moss in the damp ones, a little sand."""
+    T = Mat("joint dirt")
+    P = T.pos()
+    n = T.noise(P, 60, 4, 0.66)
+    c = T.stops(n, (0.3, (0.012, 0.011, 0.009)), (0.55, (0.034, 0.030, 0.023)), (0.8, (0.085, 0.076, 0.060)))
+    moss = T.noise(P, 1.9, 4, 0.62).ramp(0.48, 0.60) * n.ramp(0.35, 0.60)
+    c = T.mix(moss * 0.9, c, T.stops(T.noise(P, 240, 2, 0.6), (0.3, (0.016, 0.030, 0.008)), (0.7, (0.050, 0.082, 0.022))))
+    return finish(T, c, 0.95, None, T.bumped(n * 0.6 + T.noise(P, 300, 2, 0.6) * 0.4, 0.004), sheen=0.05)
 
 
 @keep("soil")
@@ -593,7 +606,7 @@ def _dirt(T, P, z):
     return (z.ramp(0.20, 0.78, 0.92, 0.10) + (n - 0.5) * 0.85 - run.ramp(0.52, 0.70) * 0.30).ramp(0.22, 0.95)
 
 
-def car_paint(name, hexa, metallic, dust=1.0, livery=False, shine=False):
+def car_paint(name, hexa, metallic, dust=1.0, livery=False, shine=False, gloss=1.0):
     """Paint under lacquer, road film, and the rain on it: beads close together on what faces the sky, a few on the flanks,
     and the clean lines they have drawn running down."""
     T = Mat(name)
@@ -620,7 +633,7 @@ def car_paint(name, hexa, metallic, dust=1.0, livery=False, shine=False):
     flat = T.bumped(T.noise(P, 46, 2, 0.5), 0.00016)
     nm = T.bumped(bead, 0.0021, near, flat)
     bloom = w * lie * near.inv() * 0.5                                            # from afar the beads are a soft bloom
-    T.set(color=col, rough=T.fmix(d, 0.34, 0.62), metal=T.fmix(d, metallic, 0.05), coat=T.fmix(d, 1.0, T.fmix(w, 0.25, 0.80)),
+    T.set(color=col, rough=T.fmix(d, 0.34 if gloss == 1.0 else 0.58, 0.62 if gloss == 1.0 else 0.80), metal=T.fmix(d, metallic, 0.05), coat=T.fmix(d, 1.0, T.fmix(w, 0.25, 0.80)) * gloss,
           coat_rough=(T.fmix(d, 0.018, T.fmix(w, 0.30, 0.10)) + bloom * 0.22), spec=0.5, normal=nm)
     T.put(T.b.inputs["Coat Normal"], nm)
     if shine:                                                                     # what the lacquer mirrors: a pale strip of sky along the shoulder, and one hard star of the lamp on the edge of the roof
@@ -822,7 +835,7 @@ def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.
             T.set(color=col, rough=rough, metal=metal, spec=spec, coat=coat, coat_rough=0.05)
             return T.m
         return finish(T, T.mix(_dirt(T, P, T.oxyz()[2]) * soil * dust, col, (0.050, 0.047, 0.042)), rough, damp(T, film or 0.3, P=P, lie=(0.3, 0.9), big=2.0, mid=9), None, porous=0.0, beads=beads, P=P, metal=metal, spec=spec)
-    paint = car_paint(f"{tag} paint", hexa, metallic, dust, shine=tag == "her")
+    paint = car_paint(f"{tag} paint", hexa, metallic, dust, shine=tag == "her", gloss=0.22 if tag == "red" else 1.0)              # his stays a shape: no lamp stands in its bonnet
     k = (0.85, 0.88, 0.88) if tag == "her" else (0.36, 0.38, 0.39)                       # his lamps are off: clear glass over grey, a dull glint at most
     return dict(
         paint=paint, paint_low=paint, void=dark(0.003), black=plain("black", (0.016, 0.017, 0.018), 0.50, film=0.4, beads=0.8),

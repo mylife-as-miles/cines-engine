@@ -43,6 +43,8 @@ def main(a):
     sk.reset()
     sc = bpy.context.scene
     mod.build()
+    import detail
+    detail.dress(stage, cam)
     sc = bpy.context.scene
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     c = mod.CAMERAS[cam]
@@ -103,18 +105,15 @@ def main(a):
         order.append(done[q])
     lst = os.path.join(keep, f"{stage}_{cam}.txt")
     with open(lst, "w") as h:
-        for p in order:
-            h.write(f"file '{p}'\nduration {1 / fps:.6f}\n")
-    crisp = ",unsharp=5:5:0.35:5:5:0" if W > res[0] else ""
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"fps={fps:g},scale={W}:{H}:flags=lanczos{crisp}," + grade(), "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium", "-crf", "14",
-                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], check=True)
+        h.write("\n".join(order) + "\n")
+    subprocess.run(["/root/venv-gfx/bin/python", os.path.join(HERE, "drive_night_move.py"), "pictures", lst, out, f"{W}x{H}", f"{fps:g}"], check=True)       # glow, print and grain
     print(f"CLIP {out}: {n} pictures, {len(done)} of them rendered, {time.time() - t0:.0f} s", flush=True)
 
 
 def movers(mod, hall):
     if hall:
         L = mod.hs.LATCH
-        return [L[k] for k in ("hinge", "knob", "flap", "bolt") if L.get(k)] + [mod.SET["key"]]
+        return [L[k] for k in ("hinge", "knob", "flap", "bolt") if L.get(k)] + [mod.SET["key"], mod.SET["tag"]]
     return [mod.SET["hinge"]]
 
 

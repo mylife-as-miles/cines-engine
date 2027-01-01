@@ -29,7 +29,8 @@ PARCEL = (-0.412, -0.015, -76.0)                                   # on the benc
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 CAMERAS = {
     "coat_on": dict(loc=(0.22, -1.62, 1.46), aim=(-0.05, 0.60, 1.28), lens=34, focus="maria_back", fstop=3.5, state="night", spots={"maria": ((0.0, 0.25, 0.0), 0.0)}, final_res=BIG),
-    "door_open": dict(loc=(0.06, -1.62, 1.20), aim=(-0.03, 1.70, 1.13), lens=30, focus="maria_back", fstop=4.0, state="night open", spots={"maria": ((0.08, 2.02, -0.004), 0.0)}, final_res=BIG),
+    "door_open": dict(loc=(0.075, -2.43, 1.22), aim=(0.055, 1.00, 0.860), lens=31, focus="maria_back", fstop=4.0, state="night open", spots={"maria": ((0.115, 0.500, 0.0), 0.0)}, cast={"maria": "door"}, second=1.0,
+                      also="suitcase_hall_open", final_res=BIG),                                                       # she stands inside, clear of the leaf; it opens before her
     "hook": dict(loc=(0.37, -0.66, 1.70), aim=(-0.50, 0.15, 1.585), lens=40, focus="hook_mark", fstop=3.5, state="morning", sun=(15.0, 17.5), gains={"blue": 1.6, "door": 1.2}, final_res=BIG),
     "parcel": dict(loc=(0.34, -0.80, 1.02), aim=(-0.42, 0.03, 0.525), lens=42, focus="parcel_mark", fstop=3.5, state="morning", sun=(15.0, 20.0), gains={"sun": 1.35, "door": 3.5, "blue": 3.0}, final_res=BIG),
     "case": dict(loc=(0.34, -0.52, 0.62), aim=(-0.235, 1.05, 0.370), lens=34, focus="case_mark", fstop=3.5, state="morning", sun=(15.0, 14.0), gains={"sun": 1.30, "door": 1.3, "blue": 3.4}, final_res=BIG),
@@ -43,6 +44,7 @@ _out, _case, _bench, _parcel = ("out", "outside pavement_ road terrace garden_wa
 CAMERAS["hook"]["planes"] = (_out, ("room", ""), ("board", "hook_ hanger_ key_thread spare_key umbrella"))
 for _n in ("parcel", "case"):
     CAMERAS[_n]["planes"] = (_out, ("room", ""), _case, _bench, _parcel, ("near", "umbrella"))
+CAMERAS["door_open"]["planes"] = (_out, ("room", ""), _case, _bench, ("maria", "cast_maria"))
 for _c in CAMERAS.values():
     _c["gains"] = {**GAINS[_c["state"].split()[0]], **_c.get("gains", {})}
 
@@ -92,7 +94,11 @@ def build(cast=True):
 
     def leaves():
         k.only("morning night -open", lambda: (room.leaf(), room.chain()))
-        k.only("open", lambda: (room.leaf(88.0), room.chain(False)))
+        was = set(bpy.data.objects)
+        k.only("open", lambda: room.leaf(88.0))
+        for o in set(bpy.data.objects) - was:
+            o["leaf"] = True
+        k.only("open", lambda: room.chain(False))
 
     def hooks():
         at.update(room.rail())

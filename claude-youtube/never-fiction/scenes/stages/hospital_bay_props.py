@@ -4,6 +4,7 @@ import math
 
 import bpy
 import numpy as np
+from mathutils import Matrix, Vector
 
 import hospital_bay_cloth as cloth
 from hospital_bay_kit import (M, Noise, bevel, dup, fillet, frames, grid, holder, lathe, light, loft, mesh, only, prism, quads, rbox, round_rect, smooth,
@@ -428,14 +429,45 @@ def people():
 PHONE = (0.58, 0.79, 1.00)
 
 
-def phone_light(him):
-    """The cast's own student holds a phone: the lamp goes to its screen and shines the way the screen does."""
+def alone(lamp, objs, blocks=None):
+    """This lamp lights only these things, and only these (or blocks) throw a shadow in it."""
+    for what, those in (("receiver_collection", objs), ("blocker_collection", objs if blocks is None else blocks)):
+        c = bpy.data.collections.new(f"{lamp.name} {what[:5]}")
+        for o in those:
+            c.objects.link(o)
+        setattr(lamp.light_linking, what, c)
+
+
+def phone_light(him, eye=(0.55, 0.15, 1.22), away=-14.0, tip=25.0):
+    """The cast's own student holds a phone. He turns `away` degrees about his seat, so that only ear, neck and hair are seen; the phone is
+    tipped towards the picture's eye, and its light falls on his bandage, his sleeves and the front of his hood. Two lamps are his alone: a low cool
+    one from our side of the bay (group "fill"), and the corridor's along his shoulder and hood (group "edge")."""
     from hospital_bay_layers import group
+    seat = him.root.matrix_world.translation.copy()
+    him.root.matrix_world = Matrix.Translation(seat) @ Matrix.Rotation(math.radians(away), 4, "Z") @ Matrix.Translation(-seat) @ him.root.matrix_world
+    bpy.context.view_layer.update()
+    m, way = him.phone.matrix_world.copy(), him.screen()[1]
+    axis = way.cross((Vector(eye) - m.translation).normalized())
+    him.phone.matrix_world = Matrix.Translation(m.translation) @ Matrix.Rotation(math.radians(tip), 4, axis) @ Matrix.Translation(-m.translation) @ m
+    bpy.context.view_layer.update()
     at, way = him.screen()
     a = bpy.data.objects["phone"]
     a.location, a.rotation_euler = at + way * 0.006, way.to_track_quat("-Z", "Y").to_euler()
-    him.glow(5.0, PHONE)
+    him.glow(2.5, PHONE)
     group("phone", him.phone)
+    his = [o for o in him.objects if o.type in ("MESH", "CURVES") and not o.get("never_rendered")]
+    skin = [o for o in his if o is not him.phone]
+    bed = [bpy.data.objects[n] for n in ("sheet", "blanket") if n in bpy.data.objects]
+    b = light("screen on him", "AREA", at + way * 0.012, 1.2, PHONE, (0.060, 0.130), aim=at + way, spread=175)
+    alone(b, skin)
+    group("screen", b)
+    back = him.joint("spine_03") if "spine_03" in him.rig.pose.bones else seat + Vector((0, 0, 1.2))
+    f = light("our lamp", "AREA", back + Vector((-0.30, -2.35, -0.25)), 300.0, (0.80, 1.00, 0.97), (0.60, 0.45), aim=back + Vector((0, 0, 0.05)), spread=120)
+    alone(f, his + bed, his)
+    group("fill", f)
+    e = light("corridor on him", "AREA", back + Vector((1.75, 2.10, 0.85)), 260.0, (0.72, 0.93, 1.00), (0.25, 0.90), aim=back + Vector((0, 0, 0.15)), spread=120)
+    alone(e, skin)
+    group("edge", e)
 
 
 def figure(at=SEAT, phone=True):

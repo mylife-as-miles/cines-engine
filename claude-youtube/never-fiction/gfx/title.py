@@ -31,21 +31,26 @@ ROWS = [("THE", "MURDER", .050), ("THAT", "WAS NEVER", .085), ("", "FICTION", .0
 # where the block stands: the foot of its last row at the trunk's axis (picture, 0..1), how far off (m), how far it turns away (degrees, its
 # right end further off), the height of the small capitals left of the trunk (m) and the space between them (of their height), from the axis to
 # the small words and to the big ones (m), how wide the big ones are, all three alike (m), the air between two rows (m), the letters' depth (m)
-PUT = dict(at=(.6716, .5596), far=17.0, turn=13.0, cap=.356, track=.040, left=.262, right=.222, wide=4.00, air=.142, thick=.058, weight=650)
+PUT = dict(at=(.6716, .5596), far=17.0, turn=13.0, cap=.280, track=.040, left=.262, right=.222, wide=4.00, air=.142, thick=.058, weight=650)
 LAMP = (6.1, 4.95, 12.9)                                                    # the street lamp's light: metres right of the camera, above it, before it
+TALL = .356                                                                  # what the mist's height is measured in (m)
 COLD, SHADE, MIST = np.array((.775, .905, 1.0), np.float32), np.array((.060, .078, .092), np.float32), np.array((.300, .368, .405), np.float32)
 SHIFT = .090                                                                # the camera's lens is shifted up by this much of its width
 MOVE = {"truck": -.56, "hold": [.45, .55], "wall": 48.0}                     # the camera goes this far to the left (m): the trunk slides about 20 pixels against the letters; the sky stands 48 m off
 CROWN = (1046, 1672, 405)                                                   # where the bare crowns are, of 1920: from, to, down to
 BEATS = (.50, 2.25, 4.07)                                                  # when a row comes out of the mist (s): the bowed metal, then the clock's two strokes (audio/score/score.py, cue "maria")
+COURSE = 9.1                                                                # a course of bricks beside the door (pixels of 1920)
+BOX = (36, 360, 1260, 900)                                                  # where the cars stand between their street and the camera, and a little more
 OPEN = .95                                                                  # how long that takes
 SECONDS = next(q["sec"] for q in json.loads((ROOT / "design/shotplan.json").read_text())["shots"] if q["id"] == "0.07a")
 
 
-def grade():
-    """The film's print, read from scenes/shoot.py (which only Blender can import); its grain moves here."""
+def grade(rgb):
+    """The film's print, read from scenes/shoot.py (which only Blender can import), with the film's grain (edit/grain.py) as strong as this picture
+    asks for."""
+    import grain
     t = ast.parse((ROOT / "scenes" / "shoot.py").read_text()); g = next(ast.literal_eval(n.value) for n in t.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "GRADE")
-    return g.replace("noise=alls", "noise=all_seed={seed}:alls").replace("allf=u", "allf=t+u")
+    return grain.moving(g, "{seed}", grain.level(rgb))
 
 
 def setting(px=200):
@@ -84,6 +89,41 @@ def drift(w, h, seed):
     return np.clip(.5 + .4 * o / math.sqrt(s), 0, 1)
 
 
+def wall(b, z):
+    """The street without the second car either, as far as the camera sees round it: under its outline the house goes on downwards, every column as it
+    is just above (bricks by whole courses, the door, the pipe). Also where that car is."""
+    k = b.shape[1] / 1920; b, z = b.copy(), z.copy(); x0, x1, y0, y1 = (round(q * k) for q in (600, 1019, 480, 736)); pane = round(822 * k); hid = np.zeros(z.shape, np.float32)
+    for x in range(x1 - 1, x0 - 1, -1):
+        low = y0 if x < 880 * k else round(560 * k); col = z[2 * low:2 * y1, 2 * x:2 * x + 2].min(1); near = np.flatnonzero((col > 0) & (col < 10.8))      # the roof over the door begins at 11 m
+        if not len(near): continue
+        t = low + near[0] // 2 - max(2, round(3 * k)); y = np.arange(t, y1); hid[2 * low + near[0]:, 2 * x:2 * x + 2] = 1
+        n = round((1 if x < 858 * k else 2) * COURSE * k)      # the window's post, or the bond of the bricks, which comes again every second course
+        if x < pane: b[t:y1, x] = b[t:y1, pane + (pane - x) % max(3, round(10 * k))]                                       # the dark pane under the window's bar
+        else: b[t:y1, x] = b[t - n + (y - t) % n, x]
+        z[2 * t:2 * y1, 2 * x:2 * x + 2] = np.median(z[2 * (t - n):2 * t, 2 * x:2 * x + 2])
+    return b, z, hid
+
+
+def part(D, box):
+    """A Dolly that draws only a box of the frame (pixels from the top left), in the canvases of the first one."""
+    class Part(D.Dolly):
+        def frame(s, u, pic=None):
+            x0, y0, x1, y1 = box; S = D.SS; fb = (s.behind, s.front, s.out); s.out.use(); s.c.clear(0, 0, 0, 1)
+            for q, k, h in ((s.behind, S, s.h * S), (s.front, S, s.h * S), (s.out, 1, s.h)): q.scissor = (x0 * k, h - y1 * k, (x1 - x0) * k, (y1 - y0) * k)
+            try: return super().frame(u, pic)
+            finally:
+                for q in fb: q.scissor = None
+
+        def close(s, fb, R=4):
+            import moderngl
+            H, K = s.h * D.SS, s.w * D.SS; x0, y0, x1, y1 = (v * D.SS for v in box); v = (x0, H - y1, x1 - x0, y1 - y0); w = np.frombuffer(fb.read(viewport=v, components=1, attachment=1, dtype="f4"), np.float32).reshape(v[3], v[2]); y, x = np.nonzero(D.close_(w, R, .6 / s.px)); s.cracks = len(y)
+            if not len(y): return
+            y, x = y[:400000], x[:400000]; W, a = np.zeros((H, K), np.float32), np.zeros((H, K, 4), np.uint8); cut = np.s_[v[1]:v[1] + v[3], v[0]:v[0] + v[2]]; W[cut] = w; a[cut] = np.frombuffer(fb.read(viewport=v, components=4), np.uint8).reshape(v[3], v[2], 4)
+            o = np.zeros((len(y), 6), np.float32); n = D.slits(W, a, y + v[1], x + v[0], R, .6 / s.px, o)
+            if n: s.dots.write(o[:n].tobytes()); fb.use(); s.dv.render(moderngl.POINTS, vertices=n)
+    return Part
+
+
 class Title:
     def __init__(s, size=(1920, 1080), still=False):
         import depth as E
@@ -93,7 +133,18 @@ class Title:
         if found: z, meta = E.load(found, size); s.f = meta["lens_mm"] / meta["sensor_mm"] * s.w
         x, y = PUT["at"]; s.P0 = s.true(x * s.w, y * s.h, PUT["far"]); t = math.radians(PUT["turn"]); s.along, s.up, s.n = np.array((math.cos(t), 0, math.sin(t))), np.array((0, 1.0, 0)), np.array((math.sin(t), 0, -math.cos(t)))
         s.lamp = np.array(LAMP); s.face = s.light(); s.a = s.m = None; s.mask = s.before(z)
-        if z is not None: z = calm(z); s.a = D.Dolly(a, z, meta, MOVE); s.m = D.Dolly(np.ascontiguousarray(np.repeat((s.mask * 255 + .5).astype(np.uint8)[..., None], 3, -1)), z, meta, MOVE, gl=s.a.c, first=s.a)
+        if z is not None:
+            z = calm(z); two = [PLATE.with_name(PLATE.stem + "_back" + q) for q in (".png", ".depth.npz")]; s.b = None; her = np.zeros_like(s.mask)
+            full = lambda m: cv2.resize(m.astype(np.float32), size, interpolation=cv2.INTER_AREA); pic = lambda *c: np.ascontiguousarray((np.dstack(c) * 255 + .5).astype(np.uint8))
+            s.a = D.Dolly(a, z, meta, MOVE)
+            if all(q.exists() for q in two):                   # the street once more without her car, and once without either: what the camera uncovers behind them. Each is a whole picture, so no seam shows
+                b = cv2.imread(str(two[0]))[..., ::-1]; b = np.ascontiguousarray(cv2.resize(b, size, interpolation=cv2.INTER_AREA) if b.shape[1] > s.w else b); zb = calm(E.load(["near", str(two[1])], size)[0]); c = wall(b, zb)
+                c, zc, hid = c; her, other = full((z > 0) & ((zb <= 0) | (z < zb * .97))), full(hid); no = np.zeros_like(her); q = s.w / 1920; s.box = [round(v * q) for v in BOX]; P = part(D, s.box)
+                s.b, s.c, s.mb = (P(a_, z_, meta, MOVE, gl=s.a.c, first=s.a) for a_, z_ in ((b, zb), (c, zc), (pic(other, no, no), zb)))
+                for d in (s.b, s.c, s.mb): d.behind, d.front, d.out = s.a.behind, s.a.front, s.a.out
+                x0, y0, x1, y1 = s.box; yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); s.inside = np.clip(np.minimum(np.minimum(xx - x0, x1 - xx), np.minimum(yy - y0, y1 - yy)) / (24 * q), 0, 1)[..., None]
+            else: print("title: no picture of what lies behind the car yet", flush=True)
+            s.m = D.Dolly(pic(s.mask, her, her), z, meta, MOVE, gl=s.a.c, first=s.a)
         s.cloud = [drift(1024, 400, k) for k in (11, 12)]; u = lambda m: m / PUT["cap"]; k = 1920 / s.w; q = s.spot(0, 0)[0]; r = s.spot(u(PUT["right"] + PUT["wide"]), 0)[0]; m = np.linalg.norm(s.spot(0, 1)[0] - q) / PUT["cap"] * k
         print(f"title: zoom {s.a.zoom if s.a else 1:.3f}; big capitals {' '.join(f'{h * m:.0f}' for h in s.rows)}, small ones {PUT['cap'] * m:.0f} px of 1080; foot {q[0] * k:.0f},{q[1] * k:.0f}; the block ends at {r[0] * k:.0f},{r[1] * k:.0f}; depth {'yes' if found else 'not yet'}", flush=True)
 
@@ -117,7 +168,7 @@ class Title:
         """What of the street stands nearer than the letters: 1 where it covers them."""
         if z is None:                                       # only until the depth is there: the trunk and the hedge, by hand
             m = np.zeros((1080, 1920), np.uint8); cv2.fillPoly(m, [np.array([(1281, 0), (1292, 0), (1292, 400), (1300, 712), (1279, 712), (1278, 420)])], 255); cv2.fillPoly(m, [np.array([(1112, 620), (1240, 616), (1420, 612), (1695, 610), (1700, 780), (1100, 800)])], 255); return cv2.resize(cv2.GaussianBlur(m, (0, 0), .8), (s.w, s.h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
-        H, W = z.shape; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dx = ((xx + .5) / W * s.w - s.w / 2) / s.f; t = math.tan(math.radians(PUT["turn"])); own = (s.P0[2] - t * s.P0[0]) / (1 - t * dx); return cv2.resize(((z > 0) & (z < own - .25)).astype(np.float32), (s.w, s.h), interpolation=cv2.INTER_AREA)
+        H, W = z.shape; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dx = ((xx + .5) / W * s.w - s.w / 2) / s.f; t = math.tan(math.radians(PUT["turn"])); own = (s.P0[2] - t * s.P0[0]) / (1 - t * dx); m = ((z > 0) & (z < own - .25)).astype(np.float32); k = W / 1920; m[round(300 * k):round(596 * k), round(1301 * k):round(1725 * k)] = 0; return cv2.resize(m, (s.w, s.h), interpolation=cv2.INTER_AREA)      # no twig bites into a letter: right of the trunk and above the hedge nothing covers them
 
     def lay(s, pic, at, back=0.0, k=2):
         """A picture of the block put where the block stands."""
@@ -125,9 +176,18 @@ class Title:
         if scale > 1.2: pic = cv2.GaussianBlur(pic, (0, 0), .40 * scale)
         return cv2.resize(cv2.warpPerspective(pic, cv2.getPerspectiveTransform(src, (q * k - .5).astype(np.float32)), (s.w * k, s.h * k), flags=cv2.INTER_LINEAR), (s.w, s.h), interpolation=cv2.INTER_AREA)
 
+    def street(s, u):
+        """The street at u of the move (0..1), and how much of it is trunk and twigs."""
+        if s.m is None: return s.plate, s.mask
+        o, m = s.a.frame(u), s.m.frame(u).astype(np.float32) / 255
+        if s.b is not None: q = s.mb.frame(u)[..., :1].astype(np.float32) / 255; o = (s.b.frame(u) * q + s.c.frame(u) * (1 - q)) * (v := (1 - m[..., 1:2]) * s.inside) + o * (1 - v); o = np.clip(o + .5, 0, 255).astype(np.uint8)
+        return o, m[..., 0]
+
     def frame(s, t, seconds=None):
         """The finished frame at second t, before the print (8 bit RGB)."""
-        u_ = t / (seconds or SECONDS + 1.0); o = (s.a.frame(u_) if s.a else s.plate).astype(np.float32) / 255; cover = s.m.frame(u_)[..., 0].astype(np.float32) / 255 if s.m else s.mask; yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); K = s.w / 1920
+        import halo
+        u_ = t / (seconds or SECONDS + 1.0); o, cover = s.street(u_); o = halo.halo(o).astype(np.float32) / 255;      # the lamp, the gold window and the wet glints spread a little, as in every picture of the film; the letters' own light is added below, cold
+        yy, xx = np.mgrid[0:s.h, 0:s.w].astype(np.float32); K = s.w / 1920
         lx, ly = s.w * .945, -s.h * .06; near = np.exp(-np.hypot(xx - lx, (yy - ly) * .8) / (s.w * .34)); near_ = cover; haze = MIST * (.42 + 1.15 * near)[..., None]                      # the mist is as bright as the lamp makes it there
         fl = lambda c, v0, sx, sy, oy: cv2.remap(c, np.mod((xx / s.w * sx + v0 * t) * c.shape[1], c.shape[1] - 1), np.clip((yy / s.h * sy + oy), 0, 1) * (c.shape[0] - 1), cv2.INTER_LINEAR); n1, n2 = fl(s.cloud[0], .010, .85, .9, .0), fl(s.cloud[1], .017, 1.35, 1.2, -.1); cl = .55 * n1 + .45 * n2
         p = np.array([F.ease(b - .12, b - .12 + OPEN, t) for b in BEATS], np.float32); out = s.lay(np.repeat((p @ s.band)[:, None], s.ink.shape[1], 1).astype(np.float32), u_); out = np.clip(1.7 * out - .7 * np.clip(.5 + 1.6 * (cl - .5), 0, 1), 0, 1); out = out * out * (3 - 2 * out); cover = 1 - (1 - cover) * out      # a row that is not out yet is mist
@@ -139,21 +199,21 @@ class Title:
         # the letters, from their backs to their fronts
         v = (1 - cover)[..., None]; n = 6; keep = .80                                                                                              # how much of them comes through the mist between us
         for i in range(n, 0, -1): b = (s.lay(s.ink, u_, PUT["thick"] * i / n) * .96)[..., None] * v; o = o * (1 - b) + b * (SHADE * keep + haze * .30 * (1 - keep))
-        b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .62 * face) * 1.36 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.10 * cv2.GaussianBlur(glow, (0, 0), 7 * K) + .07 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
+        b = a[..., None] * v; o = o * (1 - b) + b * (face / (1 + .62 * face) * 1.36 * keep + haze * (1 - keep)); glow = a[..., None] * face * v; o = o + (.07 * cv2.GaussianBlur(glow, (0, 0), 6 * K) + .05 * cv2.GaussianBlur(glow, (0, 0), 26 * K))
         # mist in front of them: a low pool round their feet, and at first a bank that covers them
-        foot = s.spot(0, 0, 0, u_)[0]; cap = PUT["cap"] / s.P0[2] * s.f; low = (yy - foot[1]) / cap
-        side_ = np.clip((xx / s.w - .490 + .16 * (cl - .5)) / .15, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
-        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = float(p.mean()); bank = (1 - g) * np.clip((low + 9.4 + 3.6 * (cl - .5)) / 4.2, 0, 1) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - near_))[..., None]
+        foot = s.spot(0, 0, 0, u_)[0]; cap = TALL / s.P0[2] * s.f; low = (yy - foot[1]) / cap
+        side_ = np.clip((xx / s.w - .525 + .16 * (cl - .5)) / .17, 0, 1) * np.clip((1.02 - xx / s.w) / .10, 0, 1); side_ = side_ * side_ * (3 - 2 * side_)
+        pool = np.clip((low + .66 + 1.9 * (cl - .5)) / 1.0, 0, 1); pool = pool * pool * (3 - 2 * pool) * np.clip((2.8 - low) / 1.7, 0, 1) * (.48 + .62 * cl); g = float(p.mean()); bank = (1 - g) * (lambda q: q * q * (3 - 2 * q))(np.clip((low + 11.0 + 9.0 * (cl - .5)) / 8.5, 0, 1)) * np.clip((2.6 - low) / 1.6, 0, 1) * np.clip(.62 + .9 * (cl - .5) + .36 * (1 - g), 0, .97); m = 1 - (1 - np.clip(pool, 0, .88)) * (1 - bank); m = (m * side_ * (1 - near_))[..., None]
         o = o * (1 - m) + m * haze * (1.42 + 1.3 * (cl[..., None] - .45))
         return (np.clip(o, 0, 1) * 255 + .5).astype(np.uint8)
 
 
 def printed(a, path, seed=1):
-    raw = str(path) + ".raw.png"; Path(path).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(raw, a[..., ::-1]); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf", grade().format(seed=seed), str(path)], check=True); os.remove(raw); print("wrote", path)
+    raw = str(path) + ".raw.png"; Path(path).parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(raw, a[..., ::-1]); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-vf", grade(a).format(seed=seed), str(path)], check=True); os.remove(raw); print("wrote", path)
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; size = tuple(int(q) for q in opt("--size", "1920x1080").split("x"))
     if a[0] == "still": printed(Title(size, True).frame(float(a[1])), a[2])
-    elif a[0] == "final": T = Title(); F.clip(lambda t, w, h, i: T.frame(t), SECONDS + 1.0, ROOT / "out/clips/0.07a.mp4", size, vf=grade())
-    else: T = Title(size); t0, t1 = float(opt("--from", 0)), float(opt("--to", SECONDS)); F.clip(lambda t, w, h, i: T.frame(t), t1 - t0, a[1], size, t0, vf=grade())
+    elif a[0] == "final": T = Title(); F.clip(lambda t, w, h, i: T.frame(t), SECONDS + 1.0, ROOT / "out/clips/0.07a.mp4", size, vf=grade(T.frame(5.5)))
+    else: T = Title(size); t0, t1 = float(opt("--from", 0)), float(opt("--to", SECONDS)); F.clip(lambda t, w, h, i: T.frame(t), t1 - t0, a[1], size, t0, vf=grade(T.frame(min(t1, 5.5))))

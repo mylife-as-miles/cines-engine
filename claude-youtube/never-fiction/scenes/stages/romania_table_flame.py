@@ -59,9 +59,9 @@ def _through(X, Y, right, up, fwd, phase, draft, strength, height, lx, ly, sway,
                 soot = hot * (1 - _step(-0.022, 0.003, edge)) * _step(0.0, 0.038, R) * (1 - _step(0.975, 1.12, h))
                 heat = _bell((h - 0.42) / 0.35) * (1 - 0.33 * _step(-0.06, 0.0, edge))
                 e = soot * (11 + 10 * heat) * strength
-                r0 += tr * dt * (e + 0.095 * blue)
-                g0 += tr * dt * (e * (0.225 + 0.405 * heat) + 0.71 * blue)
-                b0 += tr * dt * (e * (0.012 + 0.180 * heat) + 4.75 * blue)
+                r0 += tr * dt * (e + 0.045 * blue)
+                g0 += tr * dt * (e * (0.225 + 0.405 * heat) + 0.30 * blue)
+                b0 += tr * dt * (e * (0.012 + 0.180 * heat) + 1.90 * blue)
                 tr *= math.exp(-dt * (1.65 * soot + 0.18 * blue))
             out[j, i, 0], out[j, i, 1], out[j, i, 2] = r0, g0, b0
     return out

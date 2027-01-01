@@ -211,10 +211,12 @@ def layers(vf, n, size):
 
 
 def waits(s):
-    """Why a shot is not final yet, or nothing. edit/waiting.json: {shot: "YYYY-MM-DD HH:MM" (UTC)}: what is older than this is an old version."""
+    """Why a shot is not final yet, or nothing. edit/waiting.json: {shot: "YYYY-MM-DD HH:MM" (UTC)}: what is older than this is an old version;
+    {shot: "clip"}: it is being filmed, a still will not do."""
     p, old = s["picture"], C.load(os.path.join(HERE, "waiting.json"), {}).get(s["id"])
     if p["source"] == "real": return None
     if p["source"] not in "ab": return "no final picture yet" + (f" (now: {p['file']})" if p.get("file") else "")
+    if old == "clip": return None if p["source"] == "a" else "it is being filmed: no clip yet"
     if old and os.path.getmtime(P(p["file"])) < calendar.timegm(time.strptime(old, "%Y-%m-%d %H:%M")): return f"{p['file']} is the old version"
     if p["source"] == "b" and not p.get("depth") and s["place"] != "photo": return f"{p['file']} has no depth"
 

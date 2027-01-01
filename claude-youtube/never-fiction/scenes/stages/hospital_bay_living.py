@@ -21,12 +21,12 @@ sys.path[:0] = [HERE, os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "
 OUT = os.path.join(HERE, "..", "..", "out", "stages")
 TV = tuple(f"tv{k}" for k in range(1, 7))
 SHOTS = {
-    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=9, apart=("flicker",)),
+    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=9, apart=("flicker", "phone", "screen", "fill")),
     "2.01a": dict(place="student_room", cam="him", final="final_him_tv", who="student", keys=13, apart=TV),
     "2.04a": dict(place="teaching_lab", cam="him", final="final_him_day", who="student", keys=9, apart=("day", "sky")),
     "2.08a": dict(place="lockers", cam="wide", final="final_wide_night", who="student", keys=9, apart=tuple(f"t{k}" for k in range(1, 9))),
     "2.20a": dict(place="pavement", cam="empty", final="final_empty_one_in_the_morning", who="student", walk=((4.6, 14.2), (1.2, 22.4)), spp=48),
-    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="student", keys=7, apart=("flicker",)),
+    "2.27b": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="student", keys=7, apart=("flicker", "phone", "screen", "fill")),
     "2.27b nurse": dict(place="hospital_bay", cam="him_far", final="final_him_far_night", who="nurse", walk=((1.95, 12.6), (1.15, 19.4)), apart=("flicker",), spp=48),
 }
 STEP = 0.72                                                                         # metres from heel to heel
@@ -49,6 +49,8 @@ def main():
     import hospital_bay_layers as ll
     mod = importlib.import_module(s["place"])
     mod.build()
+    import detail
+    detail.dress(s["place"], s["cam"])
     sc, W, H = bpy.context.scene, *res
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     c = mod.CAMERAS[s["cam"]]
@@ -110,11 +112,35 @@ def main():
             raise RuntimeError(f"box {b} came back as {rest.shape}")
         return {n: np.minimum(v, 6e4).astype(np.float16) for n, v in got.items()}
 
+    def lay(b, edge=12):
+        """The figure changed, the picture did not: this box anew, all its lamps apart, laid into the kept layers, with its depth."""
+        who.second(0.0)
+        r = sc.render
+        r.use_border = r.use_crop_to_border = True
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (b[0] + 0.25) / W, (b[2] + 0.25) / W, (H - b[3] + 0.25) / H, (H - b[1] + 0.25) / H
+        L = ll.render_layers(spp, res, c.get("skip", ()), noise=float(opt("--noise-threshold", 0.03)))
+        r.use_border = r.use_crop_to_border = False
+        old = ll.kept(out + ".layers.npz")
+        h, w = b[3] - b[1], b[2] - b[0]
+        one = lambda n, lo, hi: np.minimum(np.where(lo, 1e3, np.arange(n) + 0.5), np.where(hi, 1e3, n - np.arange(n) - 0.5))
+        q = np.clip(np.minimum(one(h, b[1] == 0, b[3] == H)[:, None], one(w, b[0] == 0, b[2] == W)[None]) / edge, 0, 1)
+        m = (q * q * (3 - 2 * q))[..., None]
+        for n, v in L.items():
+            k = old.setdefault(n, np.zeros((H, W, 3), np.float32))
+            k[b[1]:b[3], b[0]:b[2]] = k[b[1]:b[3], b[0]:b[2]] * (1 - m) + v * m
+        ll.keep(out + ".layers.npz", old)
+        ll.LAST["depth"] = ll.clean_depth()
+        ll.write_depth(out + ".png")
+        ll.write_camera(out + ".png", exposure=c.get("exposure", -2.0), gains={n: [float(q) for q in np.atleast_1d(v)] for n, v in gains.items()})
+        print(f"LAID {b} into {out}.layers.npz", flush=True)
+
     def live(path, samples, r_, *_, **__):
         """Takes the place of the stage's render: everything of its camera is set by now."""
         sc.render.use_persistent_data = True
         t0, pts = time.time(), corners()
         keep = {"_res": np.array([W, H])}
+        if "--lay" in a:
+            return lay(box(pts, (0.12, 0.10, 0.12, 0.10)))
         if not walk:
             b = box(pts, (0.12, 0.10, 0.12, 0.10))
             ks = np.linspace(0, 1, s["keys"])

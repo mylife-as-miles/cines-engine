@@ -36,7 +36,7 @@ def hand_frame(rig, sd):
     a = unit(m - w)
     c = at("index_01") - at("pinky_01")
     c = unit(c - a * (c @ a))
-    p = np.cross(c, a) if sd == "l" else np.cross(a, c)
+    p = np.cross(a, c) if sd == "l" else np.cross(c, a)            # the side the fingers close to (measured on all eight people)
     return w, a, c, p, float(np.linalg.norm(m - w))
 
 
@@ -114,6 +114,10 @@ def in_hand(rig, sd, how="read"):
     z = unit(p)
     x = np.cross(up, z)
     at = w + a * L * 1.02 + c * 0.012 + p * 0.027
+    if how != "read":                                              # flat fingers behind it, its upper end at their tips
+        up = unit(up + 0.10 * p)
+        z = unit(p - up * (p @ up))
+        x, at = np.cross(up, z), w + a * L * 1.02 + c * 0.006 + p * 0.0265
     M = np.eye(4)
     M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = x, up, z, at
     return M
@@ -122,7 +126,7 @@ def in_hand(rig, sd, how="read"):
 def between(rig):
     """A phone held in both hands: between the two palms, its screen to the face."""
     f = {sd: hand_frame(rig, sd) for sd in "lr"}
-    grip = {sd: w + a * L * 1.02 + c * 0.008 + p * 0.016 for sd, (w, a, c, p, L) in f.items()}
+    grip = {sd: w + a * L * 1.02 + c * 0.008 - p * 0.016 for sd, (w, a, c, p, L) in f.items()}
     x = unit(grip["l"] - grip["r"])
     at = (grip["l"] + grip["r"]) / 2
     eyes = np.array(rig.matrix_world @ rig.pose.bones["head"].head) + [0, 0, 0.05]
@@ -177,6 +181,7 @@ def dressing(rig, body, sd, wide=0.050, layer=0.00075, seed=4):
     """A gauze bandage wound round palm and wrist in a figure of eight, the fingers free from their middle joints on."""
     P, lead = skin_of(body)
     w, a, c, p, L = hand_frame(rig, sd)
+    p = -p
     near = np.linalg.norm(P - w, axis=1) < 0.20
     own = np.array([n.endswith(f"_{sd}") and (n.startswith(("hand", "lowerarm", "wrist")) or "metacarpal" in n or any(
         n.startswith(f"{f}_01") for f in ("index", "middle", "ring", "pinky"))) for n in lead])
@@ -218,7 +223,8 @@ def dressing(rig, body, sd, wide=0.050, layer=0.00075, seed=4):
         x = np.clip(sc[i] + cross * wide * dt[i] / size[i] * np.sign(dt[i]), S[0], S[-1])
         q = th[i] - cross * wide * ds[i] / size[i] / r0[i] * np.sign(dt[i])
         pull = sum(np.sin(cross * (26 + 9 * j) + run[i] * (38 + 17 * j) * (0.2 if j < 4 else 1) + ph[j, 0]) / (j + 2) for j in range(7)) * 0.00032      # drawn into small folds along its length
-        r = look(R, x, q) + look(H, x, q) + 0.0006 + pull + 0.0005 * (np.abs(cross) > 0.42)
+        ends = np.clip(np.minimum(x - (sc.min() - wide / 2), sc.max() + wide / 2 - x) / 0.012, 0, 1)      # both ends close round the hand
+        r = look(R, x, q) + look(H, x, q) * ends * ends * (3 - 2 * ends) + 0.0006 + pull + 0.0005 * (np.abs(cross) > 0.42)
         V.append(w[None] + a * x[:, None] + c * (mid[0] + r * np.cos(q))[:, None] + p * (mid[1] + r * np.sin(q))[:, None])
         uv.append(np.c_[np.full(11, run[i]), cross * wide])
         if i > 60:                                                 # what was laid a good half turn ago now lies beneath
@@ -232,7 +238,7 @@ def dressing(rig, body, sd, wide=0.050, layer=0.00075, seed=4):
     F = [(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(len(t) - 1) for j in range(m - 1)]
     o = add(f"dressing_{sd}", V, F, [gauze()], uv=uv)
     md = o.modifiers.new("thick", "SOLIDIFY")
-    md.thickness, md.offset = 0.0005, 0.0
+    md.thickness, md.offset = 0.0008, 0.0
     sb = o.modifiers.new("soft", "SUBSURF")
     sb.levels = sb.render_levels = 1
     return o

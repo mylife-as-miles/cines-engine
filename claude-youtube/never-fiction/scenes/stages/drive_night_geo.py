@@ -91,8 +91,9 @@ def mesh(name, V, quads=None, tris=None, polys=None, mats=None, mi=None, attrs=N
     if uv is not None:
         ul = me.uv_layers.new(name="UVMap")
         ul.data.foreach_set("uv", np.asarray(uv, np.float32)[L].ravel())
-    if shade or normals is not None:
-        me.shade_smooth()
+    me.shade_smooth()
+    if sharp is None and not shade and normals is None:
+        sharp = 35                                                                # faces are smooth unless told otherwise: without this every slab, brick and board is shaded like a cushion
     if sharp is not None:
         me.set_sharp_from_angle(angle=math.radians(sharp))
     if normals is not None:

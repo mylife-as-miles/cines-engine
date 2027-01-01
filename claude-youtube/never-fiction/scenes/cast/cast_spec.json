@@ -1145,7 +1145,7 @@
      "tone": "#232a38"
     },
     "hoodie": {
-     "tone": "#2C322D"
+     "tone": "#566158"
     }
    },
    "recut": {
@@ -1285,22 +1285,22 @@
      },
      "digits": {
       "right": {
-       "indexMcp": 30.6,
-       "indexPip": 41.8,
-       "indexDip": 17.1,
-       "middleMcp": 34.0,
-       "middlePip": 44.0,
-       "middleDip": 18.0,
-       "ringMcp": 35.4,
-       "ringPip": 44.9,
-       "ringDip": 18.4,
-       "pinkyMcp": 37.4,
-       "pinkyPip": 46.2,
-       "pinkyDip": 18.9,
-       "thumbMcp": 10,
-       "thumbIp": 16,
-       "opposition": 34,
-       "fingerSpread": -2
+       "indexMcp": 5.4,
+       "indexPip": 10.4,
+       "indexDip": 4.8,
+       "middleMcp": 6.0,
+       "middlePip": 11.0,
+       "middleDip": 5.0,
+       "ringMcp": 6.5,
+       "ringPip": 11.4,
+       "ringDip": 5.2,
+       "pinkyMcp": 7.2,
+       "pinkyPip": 12.1,
+       "pinkyDip": 5.5,
+       "thumbMcp": 8,
+       "thumbIp": 14,
+       "opposition": 26,
+       "fingerSpread": -3
       },
       "left": {
        "indexMcp": 13.7,
@@ -1476,22 +1476,22 @@
      },
      "digits": {
       "right": {
-       "indexMcp": 30.6,
-       "indexPip": 41.8,
-       "indexDip": 17.1,
-       "middleMcp": 34.0,
-       "middlePip": 44.0,
-       "middleDip": 18.0,
-       "ringMcp": 35.4,
-       "ringPip": 44.9,
-       "ringDip": 18.4,
-       "pinkyMcp": 37.4,
-       "pinkyPip": 46.2,
-       "pinkyDip": 18.9,
-       "thumbMcp": 10,
-       "thumbIp": 16,
-       "opposition": 34,
-       "fingerSpread": -2
+       "indexMcp": 5.4,
+       "indexPip": 10.4,
+       "indexDip": 4.8,
+       "middleMcp": 6.0,
+       "middlePip": 11.0,
+       "middleDip": 5.0,
+       "ringMcp": 6.5,
+       "ringPip": 11.4,
+       "ringDip": 5.2,
+       "pinkyMcp": 7.2,
+       "pinkyPip": 12.1,
+       "pinkyDip": 5.5,
+       "thumbMcp": 8,
+       "thumbIp": 14,
+       "opposition": 26,
+       "fingerSpread": -3
       },
       "left": {
        "indexMcp": 21.6,
@@ -1546,22 +1546,22 @@
      },
      "digits": {
       "right": {
-       "indexMcp": 30.6,
-       "indexPip": 41.8,
-       "indexDip": 17.1,
-       "middleMcp": 34.0,
-       "middlePip": 44.0,
-       "middleDip": 18.0,
-       "ringMcp": 35.4,
-       "ringPip": 44.9,
-       "ringDip": 18.4,
-       "pinkyMcp": 37.4,
-       "pinkyPip": 46.2,
-       "pinkyDip": 18.9,
-       "thumbMcp": 10,
-       "thumbIp": 16,
-       "opposition": 34,
-       "fingerSpread": -2
+       "indexMcp": 5.4,
+       "indexPip": 10.4,
+       "indexDip": 4.8,
+       "middleMcp": 6.0,
+       "middlePip": 11.0,
+       "middleDip": 5.0,
+       "ringMcp": 6.5,
+       "ringPip": 11.4,
+       "ringDip": 5.2,
+       "pinkyMcp": 7.2,
+       "pinkyPip": 12.1,
+       "pinkyDip": 5.5,
+       "thumbMcp": 8,
+       "thumbIp": 14,
+       "opposition": 26,
+       "fingerSpread": -3
       },
       "left": {
        "indexMcp": 21.6,

@@ -526,6 +526,11 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         b0, back = npz.replace(".layers.npz", ".back0.layers.npz"), None
         if os.environ.get("REUSE") and os.path.exists(npz):
             layers = kept(npz)
+            f = os.path.join(os.path.dirname(out), stem + ".camera.json")
+            if os.path.exists(f):                                                    # developed again: the clip must know with what
+                d = json.load(open(f))
+                d.update(exposure=c.get("exposure", exposure), gains={n: [float(q) for q in np.atleast_1d(v)] for n, v in c.get("gains", {}).items()})
+                json.dump(d, open(f, "w"))
             if os.path.exists(b0):
                 back = kept(b0)
                 back = (back, back.pop("_hold"), None)

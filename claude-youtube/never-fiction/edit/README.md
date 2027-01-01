@@ -9,6 +9,7 @@ Everything that is finished, cut into the film at any moment. Run from the film'
 | A part, silent, small | `GFXPY edit/film.py --from 0.01 --to 0.07 --size 960x540 --silent` |
 | **The opening**, 0:00 to the end of the title, 1920x1080 and a phone copy | `edit/opening.sh` (on the shared machine `HEAVY=<the queue> edit/opening.sh`) |
 | The title card on its own, with its music, a phone copy and a still | `edit/opening.sh title` |
+| Any finished clip on its own, with one unbroken stretch of her tune and the room of its place, without narrator and effects (4.20a the candle, 3.08c the car window) | `edit/opening.sh single 4.20a` |
 | How fast our pictures move, beside the last film | `GFXPY edit/speed.py --ours`, or `edit/speed.py FILM.mp4` |
 | The film and a copy for a telephone | `GFXPY edit/film.py --phone` |
 | Is it right? | `GFXPY edit/check.py out/film/never_fiction.mp4` (the same `--from`, `--to`, `--as-planned` as film.py had) |

@@ -52,6 +52,8 @@ t1 = time.time()
 sk.reset()
 mod = importlib.import_module(stage)
 mod.build(cast="--nocast" not in a)
+import detail  # noqa: E402  (wear, small things, light through things: detail/README.md)
+detail.dress(stage, cam_name)
 t2 = time.time()
 print(f"SHOOT build {t2 - t1:.1f} s", flush=True)
 

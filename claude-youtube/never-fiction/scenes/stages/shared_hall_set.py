@@ -220,16 +220,34 @@ def dropped_key():
     r = g.tube("dropped_ring", ring, 0.00075, mm.metal("#A9A9A6", 0.25), res=2)
     w = math.radians(152)
     R = np.array(((math.cos(w), -math.sin(w), 0), (math.sin(w), math.cos(w), 0), (0, 0, 1.0)))
-    c = np.array((-0.0165, 0.0035, 0.0)) + R @ np.array((0.030, 0.0, 0.0016))
-    B.boxes([c], [(0.0215, 0.0130, 0.0013)], 1, c=0.0011, R=R)
-    B.rod(c + R @ np.array((-0.0175, 0, 0.0012)), c + R @ np.array((-0.0175, 0, 0.0016)), 0.0024, None, 2, 14)
-    o = B.obj("dropped_key_brass", [mm.metal("#B9AE8C", 0.22), mm.plastic("#DAD6CA", 0.35), mm.metal("#A9A9A6", 0.3)], shade=True, sharp=32)
+    metals = [mm.metal("#B9AE8C", 0.22), mm.plastic("#DAD6CA", 0.35), mm.metal("#A9A9A6", 0.3)]
+    tag = g.empty("dropped_tag", (-0.0165, 0.0035, 0.0016))                                        # the tag hangs on the ring by itself and comes to rest last
+    tag.rotation_euler.z, tag.parent = w, e
+    Tg = Parts(92)
+    Tg.box((0.0085, -0.0130, -0.0013), (0.0515, 0.0130, 0.0013), 1, 0.0011)
+    Tg.rod((0.0125, 0, 0.0010), (0.0125, 0, 0.0016), 0.0024, None, 2, 14)
+    o = B.obj("dropped_key_brass", metals, shade=True, sharp=32)
+    p = Tg.obj("dropped_tag_plate", metals, shade=True, sharp=32)
     for q in (o, r):
         q.parent = e
-    return e, [o, r]
+    p.parent = tag
+    return e, tag, [o, r, p]
 
 
-def key_fall(t, rest=(0.690, 0.318, 0.0185), yaw=0.55):
+def tag_lift(t):
+    """How far the tag stands up from the mat, in degrees, t seconds after the key left the slot."""
+    t1 = math.sqrt(2 * (LATCH["slot"][2] - 0.0405) / 9.81)
+    if t < t1:
+        return 30.0 + 24.0 * math.sin(max(t, 0) * 21)
+    u = t - t1
+    if u < 0.30:                                                                                   # the key hops and tips over; the tag is thrown up
+        return 30.0 + 34.0 * math.sin(min(u / 0.30, 1.0) * math.pi * 0.62)
+    k = min((u - 0.30) / 0.17, 1.0)                                                                # it falls flat, claps once, lies
+    a = (30.0 + 34.0 * math.sin(math.pi * 0.62)) * (1 - k * k)
+    return a + (5.0 * abs(math.sin((u - 0.47) * 26)) * math.exp(-(u - 0.47) * 13) if u > 0.47 else 0.0)
+
+
+def key_fall(t, rest=(0.690, 0.165, 0.0185), yaw=0.55):
     """Where the key is t seconds after it leaves the slot: (x, y, z), (rx, ry, rz). It falls, strikes the mat on its blade,
     hops once, tips over and lies still; after 1.1 s nothing moves."""
     p0 = np.array(LATCH["slot"])

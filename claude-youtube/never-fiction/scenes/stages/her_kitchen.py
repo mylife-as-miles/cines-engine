@@ -28,7 +28,7 @@ _cx, _cy, _cz, _cr = things.CLOCK
 _phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.505, 0.055, 0.711), lens=27, focus="phone_mark", fstop=2.8, state="night near", final_res=BIG, gains={"lamp": 0.82, "bounce": 0.80, "shade": 0.58, "street": 0.5})
 CAMERAS = {
     # night
-    "phone": dict(_phone, states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
+    "phone": dict(_phone, states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "pool": 1.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
     "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
     "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
@@ -60,9 +60,9 @@ CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}   
 for _n in ("ceiling", "day"):             # a light goes by outside, a car's or the sun's (her_kitchen_sweep)
     CAMERAS[_n]["sweep"] = ((-1.5, 1.5), (-2.1, 1.75), (-0.05, 2.45))
 GROUPS = [("k_pane", "shade"), ("far_light_1", "street"), ("far_light_2", "homes"), ("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
-          ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone", "phone")]
-GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "head": 0.0},
-         "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "head": 0.0}}
+          ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone_pool", "pool"), ("phone", "phone")]
+GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "pool": 0.0, "head": 0.0},
+         "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "pool": 0.0, "head": 0.0}}
 for _n, _c in CAMERAS.items():
     _c["gains"] = {**GAINS[_c.get("light") or _c["state"].split()[0]], **_c.get("gains", {})}
 
@@ -79,6 +79,8 @@ def light():
         bpy.data.objects[n].visible_glossy = False
     x, y, _ = things.PHONE
     k.light("phone_glow", "AREA", (x, y, room.TABLE["h"] + 0.022), (0.66, 0.80, 1.0), 0.16, (x, y, 2.0), shape="RECTANGLE", size=0.064, size_y=0.140)
+    o = k.light("phone_pool", "AREA", (x, y, room.TABLE["h"] + 0.125), (0.58, 0.77, 1.0), 0.030, (x, y, 0.0), shape="DISK", size=0.10)      # what it does to the cloth round it, as one would see it
+    o.visible_camera = o.visible_glossy = False
     k.empty("sill_mark", (0.15, room.Y1 + 0.02, 1.30))
     k.empty("partner_back", (0, 0, 1.3))
     k.empty("maria_back", (0, 0, 1.3))

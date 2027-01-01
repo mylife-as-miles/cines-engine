@@ -598,11 +598,28 @@ def by_camera(cameras, prepare):
             spot(who, at, facing)
             if os.environ.get("STANDIN"):
                 stand_in(who, at, facing, c.get("pose", {}).get(who, ""))
+        if c.get("cast") and not os.environ.get("STANDIN"):
+            import home_people
+            home_people.come(n, c)
         prepare(n, c)
+        import romania_table_layers as la
+        moved = []
+        for words, by in c.get("shift", {}).items():               # {"begins begins": (dx, dy, dz)}: a thing stands a little elsewhere for this camera
+            for o in [o for o in bpy.data.objects if o.parent is None and o.name.startswith(tuple(words.split()))]:
+                moved.append((o, o.location.copy()))
+                o.location = [p + q for p, q in zip(o.location, by)]
+            for it in [it for it in la.MOVING if it["name"].startswith(tuple(words.split())) and "at" in it]:
+                moved.append((it, it["at"]))
+                it["at"] = tuple(p + q for p, q in zip(it["at"], by))
         bpy.context.view_layer.update()
         try:
             return inner(path, *a, **kw)
         finally:
+            for o, was in moved:
+                if isinstance(o, dict):
+                    o["at"] = was
+                else:
+                    o.location = was
             for o in [o for o in bpy.data.objects if o.name.startswith("standin_")]:
                 bpy.data.objects.remove(o)
     for n, c in cameras.items():                                   # every place is also marked for good: <who>_spot.<camera>
