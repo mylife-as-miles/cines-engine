@@ -118,6 +118,17 @@ def length_along(X):
     return np.c_[np.zeros(len(X)), np.cumsum(np.linalg.norm(np.diff(X, axis=1), axis=-1), 1)]
 
 
+def sparse(X, lab, who, at=0.62):
+    """0 to 1 for every lock: 1 where a few hairs are spread so far that what they lie on glints through them."""
+    i = int(at * X.shape[1])
+    m = lab.max() + 1
+    c = middle(X, lab, who)[:, i]
+    n = np.bincount(lab[who], minlength=m)
+    wide = np.sqrt(np.bincount(lab[who], ((X[who, i] - c[lab[who]]) ** 2).sum(1), m) / np.maximum(n, 1))
+    thick = n / np.maximum(wide, 0.002)
+    return np.where(n > 8, smooth((0.75 - thick / np.median(thick[n > 8])) / 0.45), 0.0)
+
+
 def groom(X, S, hang, need, k, head, inside, field, bare, rng, log=print):
     """Returns the hairs, their lengths, which are kept, the lock and the strand each belongs to, where each is cut
     (length from the root), and the few that fly loose. k: the person's numbers (cast_spec.json, blender.hair)."""
@@ -162,6 +173,8 @@ def groom(X, S, hang, need, k, head, inside, field, bare, rng, log=print):
     if veil.any():
         much[-1] = 0.88
         mid[big == a - 1], few[big == a - 1] = mid[one[0]], few[one[0]]
+    thin = sparse(X, big, who)                                      # hair lying thinly on a shoulder sticks together
+    much = much + (0.90 - much) * thin
     for lab, m, lo, hi in ((few, rng.uniform(0.45, 0.70, f), 0.08, 0.45), (mid, rng.uniform(0.30, 0.60, b), 0.18, 0.70), (big, much, 0.25, 0.84)):
         G = middle(X, lab, who)
         X = X + (G[lab] - X) * (m[lab][:, None] * smooth((p - lo) / (hi - lo)) * hang * free_[:, None])[..., None]

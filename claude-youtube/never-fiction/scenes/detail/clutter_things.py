@@ -221,8 +221,9 @@ def hair_tie(a, name, at, z, size=0.023):
 
 
 # ---------------------------------------------------------------- cloth and wood
-def folded(name, a=0.16, b=0.14, layers=4, t=0.0016, m="lens cloth", seed=1, puff=1.0):
-    """A cloth folded in a zigzag and put down: soft round folds on two sides, open edges that do not quite meet on the others."""
+def folded(name, a=0.16, b=0.14, layers=4, t=0.0016, m="lens cloth", seed=1, puff=1.0, loose=0.0, band=None):
+    """A cloth folded in a zigzag and put down: soft round folds on two sides, open edges that do not quite meet on the others.
+    loose: how far (m) the layers lie off each other; band: the colour of two woven bands across its upper end."""
     N = Noise(seed)
     g = np.random.RandomState(seed)
     gap = t * 1.25
@@ -241,9 +242,39 @@ def folded(name, a=0.16, b=0.14, layers=4, t=0.0016, m="lens cloth", seed=1, puf
         up = S[:, 1] / max(gap * (layers - 1), 1e-6)
         wave = (N.fbm(S[:, 0] * 22 + 4, y * 22 + 0.6 * S[:, 2], 3) + 1) * 0.0016 * puff * up
         P[j] = np.column_stack([S[:, 0] + 0.0012 * N(y * 60, S[:, 2] * 1.3), np.full(len(S), y * (1 - 0.012 * S[:, 2])) + 0.0015 * N(S[:, 0] * 40, S[:, 2] * 2.1), S[:, 1] + wave + t / 2])
+    if loose:
+        k, x, y = S[:, 2][None, :], P[..., 0].copy(), P[..., 1].copy()
+        off = np.array([g.uniform(-1, 1, 3) for _ in range(layers + 1)])
+        d = np.stack([np.interp(k, np.arange(layers + 1), off[:, i]) for i in range(3)], -1)
+        P[..., 0] = x + loose * (0.5 * d[..., 0] + 5.0 * d[..., 2] * y)
+        P[..., 1] = y + loose * (d[..., 1] - 5.0 * d[..., 2] * x + 0.5 * N(x * 9 + 3, k * 0.7))
     o = grid(name, P, M(m), thick=t)
     o.modifiers["thick"].offset = 0.0
+    if band:
+        banded(o, np.repeat((S[:, 2] >= layers - 1.02)[None, :] * (a / 2 - S[:, 0])[None, :], len(ys), 0), band)
     return o
+
+
+def banded(o, d, rgb):
+    """Two woven bands across a cloth; d is each point's way from the cloth's end (0: none of it)."""
+    o.data.attributes.new("from_end", "FLOAT", "POINT").data.foreach_set("value", np.ascontiguousarray(d, np.float32).ravel())
+    m = o.data.materials[0].copy()
+    o.data.materials[0] = m
+    nt = m.node_tree
+    at, ramp, mix = (nt.nodes.new("ShaderNode" + k) for k in ("Attribute", "ValToRGB", "Mix"))
+    at.attribute_name = "from_end"
+    e = ramp.color_ramp
+    e.interpolation = "CONSTANT"
+    for q, v in ((0.030, 1), (0.046, 0), (0.054, 1), (0.059, 0)):
+        e.elements.new(q).color = (v, v, v, 1)
+    e.elements[0].color = e.elements[-1].color = (0, 0, 0, 1)
+    nt.links.new(at.outputs["Fac"], ramp.inputs[0])
+    mix.data_type = "RGBA"
+    base = nt.nodes["Principled BSDF"].inputs["Base Color"]
+    nt.links.new(ramp.outputs[0], mix.inputs[0])
+    nt.links.new(base.links[0].from_socket, mix.inputs[6])
+    mix.inputs[7].default_value = (*rgb, 1)
+    nt.links.new(mix.outputs[2], base)
 
 
 def spoon(name="wooden spoon", L=0.300):

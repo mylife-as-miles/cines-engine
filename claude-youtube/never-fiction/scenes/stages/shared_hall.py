@@ -65,7 +65,7 @@ CAMERAS = {
     "front_door": aimed((0.44, 3.60, 1.36), (0.80, 0.0, 1.33), 32, 0.030, 4.0, "f_door", state="night"),
     "stairs": aimed((0.33, 0.24, 1.46), (1.00, 3.00, 1.80), 24, 0.0, 5.6, "f_stairs", state="night"),
     "key": aimed((0.600, 0.370, 1.420), (0.408, -0.016, 1.338), 62, 0.0, 4.0, "f_latch", state="night"),
-    "mat": view((0.634, 0.331, 0.1465), 163.8, -25.5, 38, 0.0, 11.0, "f_key", state="night"),            # down at the keys at 33 degrees: edge-on, a key is a blade
+    "mat": view((0.634, 0.331, 0.1430), 163.8, -25.5, 38, 0.0, 11.0, "f_key", state="night"),            # down at the key at 31 degrees: edge-on, a key is a blade
     "guest": aimed((0.80, -1.08, 1.53), (0.94, 1.20, 1.53), 32, 0.060, 2.8, "guest_spot", state="night", focus_up=1.45),
     "door_in": aimed((0.28, 4.95, 1.28), (0.92, 0.2, 1.28), 28, -0.035, 5.6, "f_door", state="night"),
     "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", state="night"),
@@ -285,6 +285,8 @@ def pose(n, t, state="night"):
     L["bolt"].location.x = 0.0150 * draw
     for o in SET["drop"]:
         o.hide_render = not key
+    if n == "mat":
+        hs.press()
     return door
 
 

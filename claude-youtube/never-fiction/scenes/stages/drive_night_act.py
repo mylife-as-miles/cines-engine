@@ -74,7 +74,7 @@ def her_at(t, home=(-0.60, -3.90)):
 def lamps(t):
     """What burns on her car: head lamps, tail (running, braking, then only red plastic), gold."""
     head = 1.0 if t < OUT else math.exp(-(t - OUT) / 0.055)
-    brake = ease(0.85, 0.97, t) * (1.0 if t < OUT - 0.10 else math.exp(-(t - OUT + 0.10) / 0.06))
+    brake = ease(0.85, 0.97, t) * (1.0 if t < OUT - 0.25 else math.exp(-(t - OUT + 0.25) / 0.06))      # the foot is off the pedal before the lamps go: the head lamps are the last
     return dict(head=head, tail=0.10 + 0.32 * head + 0.75 * brake, gold=1.6)
 
 
@@ -103,7 +103,7 @@ def shoot(a):
     sc = bpy.context.scene
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     c = mod.CAMERAS[A["cam"]]
-    cam = sk.camera(c["loc"], c["aim"], lens=c.get("lens", 35), focus=c.get("focus") if c.get("focus") in bpy.data.objects else None, fstop=c.get("fstop", 4.0))
+    cam = sk.camera(c["loc"], c["aim"], lens=c.get("lens", 35), focus=c["focus"] if c.get("focus") and c["focus"] in bpy.data.objects else None, fstop=c.get("fstop", 4.0))
     cam["stage_camera"] = A["cam"]
     cam.data.shift_y = c.get("shift_y", 0.0)
     hall = A["stage"] == "shared_hall"
@@ -134,6 +134,16 @@ def shoot(a):
         import drive_night_hours as hr
         her = mod.SET["her"]
         root = her.root
+        for m in {her.M["paint"], her.M["paint_low"]}:                                        # nobody has told what colour it was: here it is dark, its lights and its outline
+            nt = m.node_tree
+            for nd in [q for q in nt.nodes if q.type == "BSDF_PRINCIPLED"]:
+                i, k = nd.inputs["Base Color"], nt.nodes.new("ShaderNodeVectorMath")
+                k.operation, k.inputs[1].default_value = "MULTIPLY", (0.16, 0.15, 0.15)
+                if i.is_linked:
+                    nt.links.new(i.links[0].from_socket, k.inputs[0])
+                else:
+                    k.inputs[0].default_value = i.default_value[:3]
+                nt.links.new(k.outputs[0], i)
         for q in bpy.data.objects:                                                            # one sum of the quiet lights, in the strengths of the mix
             if not q.lightgroup or q.lightgroup in ("tail", "gold"):
                 continue
@@ -161,7 +171,7 @@ def shoot(a):
             for q in wheels:
                 q.rotation_euler = (0, roll0[q] - left / 0.288, math.radians(turn) if q.location.x > 0 else 0.0)
 
-        lamp_at = [(8.3, -6.95, 5.5), (-8.68, -13.22, 5.5)]
+        lamp_at = [(8.3, -6.95, 5.5), (-8.68, -13.22, 5.5), (-12.0, -7.0, 5.6)]
 
         def box(t):
             """Round the car, its shadows and its mirror on the wet ground."""

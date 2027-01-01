@@ -306,13 +306,17 @@ def window():
     y = Y1 + w["deep"] - 0.035
     x0, x1, z0, z1, f = w["x0"], w["x1"], w["z0"], w["z1"], 0.058
     mid = x1 - 0.40
-    V = dict(l=((x0, x0 + f), (z0, z1)), r=((x1 - f, x1), (z0, z1)), b=((x0, x1), (z0, z0 + f)), t=((x0, x1), (z1 - f, z1)), m=((mid - f / 2, mid + f / 2), (z0, z1)))
+    # the upright bars go all the way; the others end inside them and lie half a millimetre deeper (two faces in one place made a black square in every corner)
+    e = 0.012
+    V = dict(l=((x0, x0 + f), (z0, z1)), r=((x1 - f, x1), (z0, z1)), b=((x0 + f - e, x1 - f + e), (z0, z0 + f)), t=((x0 + f - e, x1 - f + e), (z1 - f, z1)), m=((mid - f / 2, mid + f / 2), (z0 + f - e, z1 - f + e)))
     for n, (xx, zz) in V.items():
-        k.span("k_frame_" + n, xx, (y - 0.035, y + 0.035), zz, M["upvc"], 0.006)
+        s = 0.0 if n in "lr" else 0.0010 if n == "m" else 0.0005
+        k.span("k_frame_" + n, xx, (y - 0.035 + s, y + 0.035 - s), zz, M["upvc"], 0.006 if n in "lr" else 0.003)
     q = 0.042                                                      # the casement's own frame stands proud
     a, b = mid + f / 2, x1 - f
-    for n, xx, zz in (("l", (a, a + q), (z0 + f, z1 - f)), ("r", (b - q, b), (z0 + f, z1 - f)), ("b", (a, b), (z0 + f, z0 + f + q)), ("t", (a, b), (z1 - f - q, z1 - f))):
-        k.span("k_sash_" + n, xx, (y - 0.052, y + 0.02), zz, M["upvc"], 0.006)
+    for n, xx, zz in (("l", (a, a + q), (z0 + f, z1 - f)), ("r", (b - q, b), (z0 + f, z1 - f)), ("b", (a + q - e, b - q + e), (z0 + f, z0 + f + q)), ("t", (a + q - e, b - q + e), (z1 - f - q, z1 - f))):
+        s = 0.0 if n in "lr" else 0.0005
+        k.span("k_sash_" + n, xx, (y - 0.052 + s, y + 0.02 - s), zz, M["upvc"], 0.006 if n in "lr" else 0.003)
     k.span("k_handle_plate", (a + 0.008, a + 0.032), (y - 0.062, y - 0.050), (1.50, 1.60), M["upvc"], 0.004)
     k.sweep("k_handle", k.curve([(a + 0.020, y - 0.062, 1.55), (a + 0.020, y - 0.088, 1.55), (a + 0.020, y - 0.092, 1.535), (a + 0.020, y - 0.092, 1.43)], 6), k.rrect(0.016, 0.011, 0.004, 3), M["upvc"], up=(1, 0, 0))
     for n, (p0, p1), (s0, s1), (u0, u1) in (("big", (x0 + f, mid - f / 2), (z0 + f, z1 - f), (0.0, 1.0)), ("small", (a + q, b - q), (z0 + f + q, z1 - f - q), (0.65, 1.0))):

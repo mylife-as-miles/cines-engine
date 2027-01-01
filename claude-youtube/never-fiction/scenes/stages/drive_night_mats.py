@@ -796,7 +796,7 @@ def _tail(name, ember=0.0):
     return T.m
 
 
-def _plate(name, ground=(0.54, 0.345, 0.016), mid=0.760, film=0.34):
+def _plate(name, ground=(0.54, 0.345, 0.016), mid=0.760, film=0.34, ink=0.80):
     """A British plate after a wet December: yellow at the back of a car, white at its front, a sheeting that throws light back;
     road film over it, splashed from below, in the shade of the bar above. Where the characters stand there are only smeared
     dark marks, seven of them in two groups: it is a plate, and there is nothing on it to read, near or far."""
@@ -817,7 +817,7 @@ def _plate(name, ground=(0.54, 0.345, 0.016), mid=0.760, film=0.34):
     patch = T.noise(T.stretch(P, (1.0, 40.0, 9.0)), 1.0, 2, 0.5).ramp(0.30, 0.62, 0.60, 1.0)     # no stroke across, no bow: soft blots, wiped downwards
     run = T.noise(T.stretch(P, (1.0, 46.0, 2.6)), 1.0, 4, 0.62)
     dirt = (film + (T.noise(P, 11, 5, 0.62) - 0.5) * 0.85 + up.ramp(0.0, 0.60, 0.34, 0.0) + side * 0.16 - run.ramp(0.50, 0.72) * 0.16).clamp()
-    c = T.mix((marks * patch * 0.80).clamp(), ground, (0.016, 0.016, 0.015))
+    c = T.mix((marks * patch * ink).clamp(), ground, (0.016, 0.016, 0.015))
     c = T.mix(dirt * 0.80, c, T.mix(T.noise(P, 60, 3, 0.6).ramp(0.3, 0.7), (0.046, 0.041, 0.033), (0.090, 0.079, 0.062)))
     c = T.times(c, up.ramp(0.50, 1.0, 1.0, 0.45) * side.ramp(0, 1, 1.0, 0.82))
     T.set(color=c, rough=0.55, spec=0.30)
@@ -846,7 +846,7 @@ def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.
         glass_side=car_glass(f"{tag} side glass", "side", (0.62, 0.72, 0.70), feet[0], own, 0.26),
         glass_rear=car_glass(f"{tag} rear glass", "rg", (0.55, 0.66, 0.64), feet[1], own, 0.24),
         glass_front=car_glass(f"{tag} windscreen", "ws", (0.70, 0.80, 0.77), feet[2], own, 0.27, ((-0.22, 1.300, 0.08, 0.42), (0.17, 1.255, 0.36, 0.30), (-0.03, 1.340, 0.62, 0.36)) if tag == "her" else ()),
-        plate_rear=_plate(f"{tag} plate"), plate_front=_plate(f"{tag} front plate", (0.62, 0.63, 0.60) if tag == "her" else (0.24, 0.245, 0.235), 0.470, 0.26), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
+        plate_rear=_plate(f"{tag} plate"), plate_front=_plate(f"{tag} front plate", (0.62, 0.63, 0.60) if tag == "her" else (0.24, 0.245, 0.235), 0.470, 0.26, 0.80 if tag == "her" else 0.38), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
         mirror=plain("mirror", (0.80, 0.82, 0.84), 0.02, 1.0), tyre=plain("tyre", (0.0048, 0.0048, 0.0052), 0.78, spec=0.22, film=0.04, soil=0.04),
         trim=plain("wheel trim", lin(trim), 0.34, 0.35, film=0.2, beads=0.5, soil=0.25), cloth=plain("seat cloth", (0.045, 0.050, 0.060), 0.95, spec=0.2),
         cabin=plain("cabin plastic", (0.022, 0.023, 0.025), 0.62))

@@ -343,13 +343,15 @@ def main(a):
     sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
     import moves
     n = int(round(T * FPS))
-    U = moves.curve(n)
+    U = np.zeros(n) if "--hold" in a else moves.curve(n)                                            # 2.28a: the opening's picture once more, the camera still
     big = lambda q: np.maximum(cv2.resize(q, (W, H), interpolation=cv2.INTER_CUBIC), 0)            # noqa: E731
     enc = lambda x: (np.clip((np.log2(np.maximum(x, 2.0 ** mv.LO)) - mv.LO) / (mv.HI - mv.LO), 0, 1) * 65535 + 0.5).astype(np.uint16)      # noqa: E731
 
     def picture(j, blue=True):
         t = j / FPS
         how = acting(t, T)
+        if "--hold" in a:                                                                           # he only breathes
+            how = dict(how, s=0.0, head=0.0)
         M, _ = S.maps(float(U[j]), **how)
         g = {k: (v if blue else 0.0) for k, v in mv.sweep(t, T, amount).items()}
         return S.mixed(M, [big(f.frame(g)) for f in F], min(max(how["s"], 0.0), 1.0))

@@ -13,6 +13,7 @@ import warp as wp
 from scipy.spatial import cKDTree
 
 import drape as D
+from lasts import last, two_shoes
 from patterns.cloth import Piece, curve, length, line, mesh, resample
 
 FAR = 1.0
@@ -1786,6 +1787,40 @@ def even_press(G, was, most=0.022, rounds=40, log=print):
     log(f"  pressed under, {1000 * np.linalg.norm(d, axis=1).max():.0f} mm at most; points standing out more than 4 mm: {int((spikes(G.P, G.T) > 0.004).sum())}")
 
 
+def under_the_hem(G, top, joints, gap=0.006, fade=0.13, log=print):
+    """Loose trousers stand out at the side seams, and there they came through the jumper over them: round the hips they are laid in
+    under its hem, all along one soft line that runs out a hand's breadth below. Returns the triangles that are above that hem."""
+    from scipy.ndimage import gaussian_filter1d, maximum_filter1d, minimum_filter1d
+    c = np.array(joints["pelvis"])[:2] + [0, -0.03]
+    K = top.P[np.unique(top.T[~np.isin(top.piece, [i for i, q in enumerate(top.names) if q.startswith(("sleeve", "cuff"))])])]
+    pol = lambda P: (np.degrees(np.arctan2(P[:, 0] - c[0], c[1] - P[:, 1])), np.linalg.norm(P[:, :2] - c, axis=1))      # noqa: E731
+    at = np.arange(-180, 180, 3.0)
+    (ak, rk), (ag, rg) = pol(K), pol(G.P)
+    hem, lim, need = np.zeros(len(at)), np.zeros(len(at)), np.zeros(len(at))
+    near = lambda a, b, w: np.abs((a - b + 180) % 360 - 180) < w   # noqa: E731
+    for i, a in enumerate(at):
+        m = near(ak, a, 4)
+        hem[i] = K[m, 2].min() if m.any() else np.nan
+    hem = np.interp(at, at[np.isfinite(hem)], hem[np.isfinite(hem)], period=360)
+    hem = gaussian_filter1d(hem, 1.0, mode="wrap")
+    for i, a in enumerate(at):
+        m, q = near(ak, a, 4) & (np.abs(K[:, 2] - hem[i] - 0.015) < 0.020), near(ag, a, 4) & (np.abs(G.P[:, 2] - hem[i] - 0.015) < 0.027)
+        lim[i] = rk[m].min() - gap if m.any() else 9.0
+        need[i] = max(0, rg[q].max() - lim[i]) if q.any() else 0
+    need = gaussian_filter1d(maximum_filter1d(need, 5, mode="wrap"), 1.3, mode="wrap")
+    of = lambda v, a: np.interp(a, at, v, period=360)              # noqa: E731
+    h, n_, l_ = of(hem, ag), of(need, ag), of(minimum_filter1d(lim, 3, mode="wrap"), ag)
+    w = np.clip((G.P[:, 2] - h + 0.005 + fade) / fade, 0, 1)
+    w = w * w * (3 - 2 * w)
+    out = np.clip((rg - (l_ - 0.040)) / np.maximum(n_ + 0.040, 1e-6), 0, 1.3)      # the cloth next to the leg stays where it is
+    d = np.minimum(n_, 0.040) * w * out
+    G.P = G.P.copy()
+    G.P[:, :2] -= (G.P[:, :2] - c) / np.maximum(rg, 1e-6)[:, None] * d[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+    log(f"  trousers: laid in under the hem of the jumper by {1000 * d.max():.0f} mm at most")
+    return (G.P[:, 2] > h + 0.014)[G.T].all(1)
+
+
 def legs_hang(G, joints, free=0.016):
     """Standing, a trouser leg hangs round its own shin: an end that the drape has left beside the shoe goes back over it."""
     if joints["thigh_l"][2] - joints["calf_l"][2] < 0.30:
@@ -1941,7 +1976,13 @@ def editor_worn(cid, pose):
     items = json.loads(str(d["index"]))
     for i, g in enumerate(items):
         g["P"], g["T"] = d[f"{i}:P"].astype(float), d[f"{i}:T"].astype(int)
-    return items, [Solid(d[f"last_{s}:P"], d[f"last_{s}:T"]) for s in "lr" if f"last_{s}:P" in d.files]
+    shoes = [g["P"] for g in items if g["shoe"]]
+    if not shoes:
+        return items, []
+    J = {k: np.array(v) for k, v in json.loads(str(np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["joints"])).items()}
+    Q = np.vstack(shoes)
+    left = two_shoes(Q, [J["foot_l"], J["foot_r"]], [J["ball_l"], J["ball_r"]])
+    return items, [Solid(*last(Q[m])) for m in (left, ~left) if m.sum() > 50]
 
 
 def in_the_leg(P, G, joints, up=0.014):
@@ -2111,7 +2152,10 @@ def outfit(cid, pose, names, name=None, log=print):
         seats = np.array(spec_of(cid, pose).get("props", {}).get("seat", []), float).reshape(-1, 2, 3)
         seats = [s for s in seats if s[1][2] > 0.2]
         for k, n in enumerate(names):
-            onto = [(body_, how[n].get("off", 0.003))] + [(Solid(G[o].P, G[o].T), 0.0015 + how[o].get("thick", 0.0025) * 0.5 + how[n].get("thick", 0.0025) * 0.5) for o in names[:k]]
+            under_ = {o: G[o].T for o in names[:k]}
+            if n == "top" and "trousers" in under_ and how["trousers"].get("hips"):      # the spare width of loose trousers does not push a dent out of the
+                under_["trousers"] = np.zeros((0, 3), int)          # jumper: they give way to it (under_the_hem), not the other way round
+            onto = [(body_, how[n].get("off", 0.003))] + [(Solid(G[o].P, under_[o]), 0.0015 + how[o].get("thick", 0.0025) * 0.5 + how[n].get("thick", 0.0025) * 0.5) for o in names[:k] if len(under_[o])]
             G[n].P = stand_off(G[n].P, G[n].T, onto, seats, log=lambda t, n=n: log(f"  fit of the {n}: {t}"))
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
     solids, parts, bare = {}, [], set()
@@ -2127,12 +2171,16 @@ def outfit(cid, pose, names, name=None, log=print):
             press_under(G[n], over_, how[o].get("thick", 0.0025) + how[n].get("under", 0.002), 0.012 if o == "coat" and how[n]["key"] == "trousers" else None)
             if how[n]["key"] == "trousers" and o != "coat":
                 even_press(G[n], was)
+        if how[n].get("hips") and "top" in names[k + 1:] and "coat" not in names:
+            how[n]["above"] = under_the_hem(G[n], G["top"], joints, log=log)
         if k < len(names) - 1 and "neck_fair" in how[n]:             # where nothing lies over it, it stays clear of the skin all the same
             over_ = np.zeros(len(G[n].P), bool)
             for o in names[k + 1:]:
                 over_ |= solids[o].ray(G[n].P - G[n].N * 0.004, G[n].N, 0.07)[0] >= 0
             far_ = cKDTree(G[n].P[~over_]).query(G[n].P)[0] if (~over_).any() else np.full(len(over_), 1.0)
             w_ = np.clip(1 - far_ / 0.018, 0, 1)[:, None]
+            rim = min(boundary_loops(G[n].T), key=lambda q: -G[n].P[q][:, 2].mean())      # its edge one even curve again, after the piece over it pressed on it
+            fair(G[n], G[n].P[rim], 0.022, 90, keep=True)
             was = G[n].P
             G[n].P = was + (lift_off(was, G[n].T, body_, 0.0032, rounds=8, deep=0.006) - was) * w_
             G[n].N = D.vertex_normals(G[n].P, G[n].T)
@@ -2147,6 +2195,8 @@ def outfit(cid, pose, names, name=None, log=print):
             drop |= covered(g.P, g.T, solids[o], deep=h.get("margin", 0.025))
         for o in outer_:
             drop |= covered(g.P, g.T, o, deep=h.get("margin", 0.025))
+        if h.get("above") is not None:
+            drop |= h["above"]
         banded = None                                            # a waistband that is under the top nearly all round is not seen: it goes as a whole
         if how[n]["key"] == "trousers" and names[k + 1:] and "coat" not in names[k + 1:] and "band" in g.names:
             banded = g.piece == g.names.index("band")

@@ -26,6 +26,7 @@ from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import beyond_rig as br  # noqa: E402
+from lasts import last  # noqa: E402
 from skeleton import Joints, joint_angles, pose_rig  # noqa: E402
 
 OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
@@ -191,48 +192,6 @@ def garment_of(o):
     """What the editor says a mesh belongs to: {id, type, name}, or None for the body, eyes and hair."""
     g = o.get("ultrahumanGarment")
     return {k: str(g[k]) for k in ("id", "type", "name") if k in g.keys()} if g is not None else None
-
-
-def outline(q):
-    """Convex outline of flat points, counter-clockwise."""
-    q = np.unique(np.round(q, 6), axis=0)
-    q = q[np.lexsort((q[:, 1], q[:, 0]))]
-
-    def half(r):
-        h = []
-        for p in r:
-            while len(h) > 1 and (h[-1][0] - h[-2][0]) * (p[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (p[0] - h[-2][0]) <= 0:
-                h.pop()
-            h.append(p)
-        return h[:-1]
-    return np.array(half(q) + half(q[::-1]))
-
-
-def last(P, step=0.007, n=72):
-    """One shoe's outer form as a closed solid: its outline at every height, from the sole to its top edge."""
-    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    u = np.stack([np.cos(a), np.sin(a)], 1)
-    rings = []
-    for z in np.linspace(P[:, 2].min(), P[:, 2].max(), int(np.ptp(P[:, 2]) / step) + 2):
-        h = P[np.abs(P[:, 2] - z) < 0.9 * step, :2]
-        if len(h) < 10:
-            continue
-        h = outline(h)
-        c = (h.min(0) + h.max(0)) / 2
-        e = np.roll(h, -1, 0) - h
-        m = np.stack([e[:, 1], -e[:, 0]], 1) / np.maximum(np.linalg.norm(e, axis=1, keepdims=True), 1e-9)
-        away, d = m @ u.T, ((h - c) * m).sum(1)[:, None]
-        r = np.where(away > 1e-6, d / np.maximum(away, 1e-6), np.inf).min(0)
-        rings.append(np.c_[c + u * r[:, None], np.full(n, z)])
-    R = np.array(rings)
-    k = len(R)
-    i, j = np.meshgrid(np.arange(k - 1), np.arange(n), indexing="ij")
-    q = (i * n + j).ravel()
-    w = (i * n + (j + 1) % n).ravel()
-    T = np.vstack([np.stack([q, w, w + n], 1), np.stack([q, w + n, q + n], 1)])
-    lo, hi, r = k * n, k * n + 1, np.arange(n)
-    T = np.vstack([T, np.stack([np.full(n, lo), (r + 1) % n, r], 1), np.stack([np.full(n, hi), (k - 1) * n + r, (k - 1) * n + (r + 1) % n], 1)])
-    return np.vstack([R.reshape(-1, 3), R[0].mean(0), R[-1].mean(0)]), T
 
 
 def worn(cid, pose, meshes):

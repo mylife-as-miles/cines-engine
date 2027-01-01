@@ -49,6 +49,8 @@ class FaceDown:
         s.h = H.Hand(e, sleeve=HIS, skin=(.80, .98, 1.14)); s.c = cradle(s.h); s.l = laid(s.h, s.c); s.still = [R.oak(e)]; s.lit = dict(kind=5, tex=e.tex(np.full((4, 4, 3), 1.0, np.float16)), rough=.1, glow=0.0); s.at = s.cue["turn"]
         u = np.linspace(0, 1, 33); z = np.array([s.need(q) for q in u]); z[-1] = 3.9; w = np.pad(z, 6, mode="edge"); w = np.array([w[i:i + 7].max() for i in range(len(w) - 6)]); w = np.convolve(np.pad(w, 3, mode="edge"), np.hanning(9)[1:-1] / np.hanning(9).sum(), "valid")[3:-3]; k = np.clip((u - .80) / .20, 0, 1); s.path = u, w * (1 - k * k * (3 - 2 * k)) + z * k * k * (3 - 2 * k)
 
+    dull = dict(R.PHONE, rough=.62, spec=.012)
+
     def need(s, u):
         """How high the phone's middle must be at u so that neither it nor the hand nor the cuff goes into the table. What is further off than
         NEAR (the sleeve's end, in the dark) may sink."""
@@ -69,10 +71,11 @@ class FaceDown:
     def moving(s, t):
         a = t - s.at; u = ease(0, 1.02, a); M = s.root(u); M = M @ T3(0, 0, .0004 * math.sin(t * 1.7) * (1 - u)) @ Rx(.25 * math.sin(t * 1.3) * (1 - u)); w = ease(.80, 1.0, a); p = s.hold(u, w, M)
         if a > 1.08: q = dict(H.placed(H.opened(s.l, 1.1, (0, 0, -16)), M), wrist=p["wrist"]); p = H.between(p, q, ease(1.08, 1.42, a)); v = ease(1.26, 2.25, a) ** 1.25; p = dict(p, at=np.array(p["at"]) + v * np.array((150, -300, 78)), along=np.array(p["along"]) + v * np.array((-.10, 0, .25)))
-        return R.phone(s.engine, M @ DOWN, dict(s.lit, glow=1.1 * s.glow(t), base=(1, 1, 1))) + s.h.items(**p)
+        ph = [dict(q, mat=s.dull) if q["mat"] is R.PHONE else q for q in R.phone(s.engine, M @ DOWN, dict(s.lit, glow=1.1 * s.glow(t), base=(1, 1, 1)))]      # a dull edge: a bright one drew a white line between the fingers, where the hand's shadow lies
+        return ph + s.h.items(**p)
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((8 - 4 * u, -14, 92 - 46 * ease(s.at, s.at + 1.1, t)), .800 - .016 * u, 33, 176 - 3.2 * u); return dict(eye=eye, at=at, mm=62, fstop=6.3, focus=reach(eye, at, (8, 0, 70 - 30 * ease(s.at, s.at + 1.0, t))))
-    def light(s, t): M = s.root(ease(0, 1.02, t - s.at)); return dict(lamp=lamp((.240, .160, .400), (.020, .010, .040), 56, 14.0, t), room=(.050, .058, .068), wall=(.018, .020, .024), ground=(.030, .017, .010), screen=shine(M, np.array((.74, .93, 1.0)) * (16.0 + 44.0 * (1 - ease(0, 1.0, t - s.at))) * s.glow(t)))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((8 - 4 * u, -14, 92 - 46 * ease(s.at, s.at + 1.1, t)), .688 - .014 * u, 33, 176 - 3.2 * u); return dict(eye=eye, at=at, mm=62, fstop=6.3, focus=reach(eye, at, (8, 0, 70 - 30 * ease(s.at, s.at + 1.0, t))))
+    def light(s, t): M = s.root(ease(0, 1.02, t - s.at)); return dict(lamp=lamp((.240, .160, .400), (.020, .010, .040), 60, 26.0, t), room=(.095, .108, .125), wall=(.030, .033, .040), ground=(.030, .017, .010), screen=shine(M, np.array((.74, .93, 1.0)) * (16.0 + 44.0 * (1 - ease(0, 1.0, t - s.at))) * s.glow(t)))
 
 # ---------------------------------------------------------------- the owner
 class OwnerPicksUp:

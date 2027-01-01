@@ -23,7 +23,7 @@ from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
 from bob import bob  # noqa: E402
-from groom import groom, smooth, turned  # noqa: E402
+from groom import groom, smooth, sparse, turned  # noqa: E402
 from solid import Field  # noqa: E402
 from tied import Head, stubble, tied  # noqa: E402
 
@@ -271,10 +271,17 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         if "tone" in k:                                            # brown-black: every lock a little lighter or darker, tips a little lighter
             v = np.exp(0.24 * rng.standard_normal(big.max() + 1))[big] * np.exp(0.16 * rng.standard_normal(mid.max() + 1))[mid] * np.exp(0.14 * rng.standard_normal(len(X)))
             C = np.array(k["tone"])[None, None] * v[:, None, None] * (1 + k.get("tips", 0.35) * smooth((S / S[:, -1:] - 0.45) / 0.55))[..., None]
+    clear = 0.0012
+    if long and not scarf:                                         # no ledge at the height of the chin; and clear of a light jumper, which would
+        from fall import one_fall                                  # glint through the strands wherever one dips into it
+        X, clear = one_fall(X, head, log=log), 0.0034
+        thin = sparse(X, big, np.flatnonzero(~inside))[big] * ~inside
+        R = R * (1 + 0.8 * thin[:, None])
+        log(f"  hair: {int((thin > 0.3).sum())} hairs in thin locks made stronger")
     for _ in range(3):
         o = ~inside
         h, g = after.at(X[o])
-        X[o] += g * (np.clip(0.0012 + 0.5 * need[o] * hang[o] - h, 0, 0.02) * np.minimum(1, hang[o] * 3))[..., None]
+        X[o] += g * (np.clip(clear + 0.5 * need[o] * hang[o] - h, 0, 0.02) * np.minimum(1, hang[o] * 3))[..., None]
     if inside.any():                                               # the caught ones end inside it
         h, _ = after.at(X[inside])
         deep = (h < -0.016) & (X[inside][..., 2] < head[2] + 0.01)

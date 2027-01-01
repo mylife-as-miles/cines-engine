@@ -362,6 +362,8 @@ def chair():
         o.modifiers.new("sub", "SUBSURF").render_levels = 1
         md = o.modifiers.new("thick", "SOLIDIFY")
         md.thickness, md.offset = 0.0016, 0.0
+        if n == "hoodie":
+            only("clothes", o)                                                       # one sleeve stands out stiffly: only where a camera asks for it
 
 
 def lamps():

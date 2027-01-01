@@ -144,6 +144,45 @@ def curtain(seed=4, rail=1.40, cloth=2.55, high=1.90, hooks=18):
     return cache(STAGE, "curtain", _curtain, seed, rail, cloth, high, hooks)
 
 
+HOLD = {}                                                                          # V, F of the hand and the arm that hold it: read from the placed figure, never kept here
+
+
+def _held(key, wide, grip, along, width, radius, frames):
+    """The curtain as it was left, drawn to `wide` metres, and its free edge gathered in a fist: `width` metres of cloth run through the
+    point `grip` in the direction `along` (downward) as a bundle of `radius`. Above it the pull goes up to the hooks, below it hangs free."""
+    c = curtain()
+    P = c["P"].astype(float).copy()
+    nv, nu = P.shape[:2]
+    k = wide / 1.400
+    P[..., 0] = np.maximum(P[..., 0] + 1.400, 0.006) * k
+    P[..., 1] *= min(1.18, k ** -0.55)
+    s = c["uv"][0, :, 0]
+    g, d = np.array(grip, float), np.array(along, float)
+    d /= np.linalg.norm(d)
+    a = np.cross(d, (0.0, 1.0, 0.0))                                                # across the fist: the layers lie side by side along a, each runs to and fro along b
+    a /= np.linalg.norm(a)
+    b = np.cross(d, a)
+    cols = np.nonzero(s <= width)[0]
+    mid = P[:, cols, 2].mean(1)
+    rows = np.nonzero(np.abs(mid - g[2]) < 0.026)[0]
+    end, pins = P.copy(), {(nv - 1) * nu + int(round(h)): 1.0 for h in np.linspace(0, nu - 1, len(c["hooks"]))}
+    for j in rows:
+        t = (g[2] - mid[j]) / -d[2]
+        for n, i in enumerate(cols):
+            u = (n + 0.5) / len(cols) * 2 - 1                                       # the free edge is the layer on the far side
+            r = radius * math.sqrt(max(0.0, 1 - (0.94 * u) ** 2))
+            end[j, i] = g + d * t + a * (radius * 0.94 * u) * (1 if a[0] < 0 else -1) + b * r * (1 if n % 2 else -1)
+            pins[int(j * nu + i)] = 1.0
+    print(f"CURTAIN held: {len(cols)} columns, {len(rows)} rows at {mid[rows].round(3)}", flush=True)
+    V = simulate(P.reshape(-1, 3), quads(nv, nu), frames=frames, pins=pins, end=end.reshape(-1, 3), move=(1, int(frames * 0.45)), colliders=[(HOLD["V"], HOLD["F"])] if HOLD else (),
+                 mass=0.22, tension=22.0, shear=5.0, bend=0.30, damping=5.0, bend_damp=0.6, air=2.0, quality=7, self_dist=0.0016, friction=3.0)
+    return dict(P=V.reshape(nv, nu, 3).astype(np.float32), uv=c["uv"])
+
+
+def held(key, wide, grip, along, width=0.20, radius=0.009, frames=90):
+    return cache(STAGE, "held", _held, key, round(wide, 4), tuple(round(float(q), 4) for q in grip), tuple(round(float(q), 4) for q in along), width, radius, frames)
+
+
 # ---------------------------------------------------------------- the mattress the rest lies on
 BED = dict(half=0.325, foot=-0.985, hinge=0.16, back=0.79, tilt=34.0, top=0.800, thick=0.090, soft=0.055)
 

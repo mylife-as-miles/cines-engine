@@ -266,12 +266,52 @@ def flat_key(name, bow, blade, width, cuts, hole, mat, thick=0.0021):
         L += [(x, -w), (x + 0.30 * step, -w + d), (x + 0.58 * step, -w + d), (x + 0.90 * step, -w)]
     L += [(x0 + blade - 0.0028, -w), (x0 + blade, -0.18 * width), (x0 + blade - 0.0010, 0.10 * width), (x0 + blade - 0.0036, w), (x0 + 0.0006, w), (x0, w + 0.0012)]
     o = plate(name, [L, circle((0.0, 0.0), hole, 28)], thick, mat)
-    return o, x0, blade
+    return o, x0, blade, np.array(L)
+
+
+FLAT, COIR = [], {}                                                                                 # what lies flat on the mat: (object, outline, half its thickness); the mat as it stands by itself
+
+
+def press():
+    """The mat under the key: bristles that stand where the key or its tag is are bent flat under it, the ones beside it stand on past
+    its edge and through its ring. Worked out from where the key is now, so they give when it lands and come back when it hops."""
+    P = COIR["P"]
+    o, n = P.copy(), 0
+    bpy.context.view_layer.update()
+    for ob, line, half in FLAT:
+        M = np.array(ob.matrix_world)
+        if ob.hide_render or M[2, 3] > 0.060:
+            continue
+        up = 1.0 if M[2, 2] > 0 else -1.0                                                            # which of its sides looks down
+        Mi = np.linalg.inv(M)
+        c = np.flatnonzero(np.hypot(o[:, 0, 0] - M[0, 3], o[:, 0, 1] - M[1, 3]) < 0.060)
+        H = o[c]
+        S_ = np.stack([H[:, 0] + (H[:, 1] - H[:, 0]) * q for q in (0.35, 0.7, 1.0)] + [H[:, 1] + (H[:, 2] - H[:, 1]) * q for q in (0.33, 0.67, 1.0)], 1)
+        q = S_ @ Mi[:3, :3].T + Mi[:3, 3]
+        x, y, h = q[..., 0], q[..., 1], q[..., 2] * up
+        A, B_ = line, np.roll(line, -1, 0)
+        ins = np.zeros(x.shape, bool)
+        for (x0, y0), (x1, y1) in zip(A, B_):
+            if y0 != y1:
+                ins ^= ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
+        first = np.where(ins.any(1), ins.argmax(1), 0)
+        row = np.arange(len(c))
+        bad = (ins & (h > -half - 0.0004)).any(1) & (h[row, first] < half)                           # it would stand in the metal; what leans over the edge from outside may
+        L = H[bad] @ Mi[:3, :3].T + Mi[:3, 3]
+        L[:, 1:, 2] = up * np.minimum(L[:, 1:, 2] * up, -half - 0.0005)
+        W = L @ M[:3, :3].T + M[:3, 3]
+        W[:, 0], W[..., 2] = H[bad][:, 0], np.maximum(W[..., 2], 0.0085)
+        o[c[bad]] = W
+        n += int(bad.sum())
+    hc = COIR["obj"].data
+    hc.attributes["position"].data.foreach_set("vector", o.astype(np.float32).ravel())
+    hc.update_tag()
+    return n
 
 
 def dropped_key():
-    """The guest's keys: the one for the front door, a smaller one, and a round card tag with a tin rim, all three hanging on one
-    ring and fanned out, so that from above it can be nothing but a bunch of keys. Modelled flat; returns the empty that carries it."""
+    """The guest's key, one, with a round card tag with a tin rim off to its side, both on one ring. Modelled flat; returns the empty
+    that carries it."""
     e = g.empty("dropped_key", (0, 0, 0))
     mid, r_ = np.array((-0.0165, 0.0035, 0.0016)), 0.0105                                           # the ring
     a = np.linspace(0, 2 * math.pi, 40)
@@ -283,9 +323,9 @@ def dropped_key():
     out = []
     for k, turn in ((1.0, 0.0), (0.985, 1.1)):                                                      # a split ring: two turns of flat wire
         out.append(g.tube(f"dropped_ring{turn:.0f}", np.stack([mid[0] + r_ * k * np.cos(a), mid[1] + r_ * k * np.sin(a), mid[2] + 0.0005 * (turn > 0) + 0.0006 * np.sin(a * 2 + turn)], 1), 0.00062, nickel, res=2))
-    for name, at, lean, z, roll, spec in (("dropped_key_door", 8.0, 4.0, 0.0011, 173.0, dict(bow=0.0122, blade=0.0300, width=0.0084, cuts=(0.0016, 0.0031, 0.0012, 0.0027, 0.0019), hole=0.0037, mat=brass)),
-                                         ("dropped_key_small", -74.0, -6.0, 0.0024, 7.0, dict(bow=0.0090, blade=0.0200, width=0.0062, cuts=(0.0012, 0.0022, 0.0010), hole=0.0026, mat=nickel, thick=0.0017))):
-        o, x0, blade = flat_key(name, **spec)
+    for name, at, lean, z, roll, spec in (("dropped_key_door", 8.0, 4.0, 0.0011, 177.0, dict(bow=0.0122, blade=0.0300, width=0.0084, cuts=(0.0016, 0.0031, 0.0012, 0.0027, 0.0019), hole=0.0037, mat=brass)),):
+        o, x0, blade, line = flat_key(name, **spec)
+        FLAT[:] = [(o, line, spec.get("thick", 0.0021) / 2)]
         p = mid + r_ * np.array((math.cos(math.radians(at)), math.sin(math.radians(at)), 0))
         o.location, o.rotation_euler = (p[0], p[1], z), (math.radians(roll), math.radians(2.0), math.radians(at + lean))
         out.append(o)
@@ -301,6 +341,7 @@ def dropped_key():
     tag.rotation_euler.z, tag.parent = w, e
     c = r_ + 0.0088
     card = plate("dropped_tag_card", [circle((c, 0), 0.0116, 56), circle((r_, 0), 0.0017, 20)], 0.0009, mm.paper("#CFC9B8", 0.6), 0.0001)
+    FLAT.append((card, circle((c, 0), 0.0123, 40), 0.0006))
     rim = g.tube("dropped_tag_rim", np.stack([c + 0.0117 * np.cos(a), 0.0117 * np.sin(a), 0 * a], 1), 0.00062, nickel, res=2)
     for q in out:
         q.parent = q.parent or e
@@ -309,19 +350,20 @@ def dropped_key():
 
 
 def tag_lift(t):
-    """How far the tag stands up from the mat, in degrees, t seconds after the key left the slot."""
+    """How far the tag stands up from the mat, in degrees, t seconds after the key left the slot. Never beyond 32: at 56 the camera
+    would see it on its edge, a bright thin blade."""
     t1 = math.sqrt(2 * (LATCH["slot"][2] - 0.0405) / 9.81)
     if t < t1:
-        return 30.0 + 24.0 * math.sin(max(t, 0) * 21)
+        return 18.0 + 12.0 * math.sin(max(t, 0) * 21)
     u = t - t1
     if u < 0.19:                                                                                   # the keys hop and lie down; the tag is thrown up
-        return 30.0 + 34.0 * math.sin(min(u / 0.19, 1.0) * math.pi * 0.62)
+        return 14.0 + 18.0 * math.sin(min(u / 0.19, 1.0) * math.pi * 0.62)
     k = min((u - 0.19) / 0.15, 1.0)                                                                # it falls flat, claps once, lies
-    a = (30.0 + 34.0 * math.sin(math.pi * 0.62)) * (1 - k * k)
+    a = (14.0 + 18.0 * math.sin(math.pi * 0.62)) * (1 - k * k)
     return a + (5.0 * abs(math.sin((u - 0.34) * 26)) * math.exp(-(u - 0.34) * 13) if u > 0.34 else 0.0)
 
 
-REST, YAW = (0.690, 0.126, 0.0185), math.radians(54)                                                # where they lie, and how they are turned: the big key points forty degrees past the camera
+REST, YAW = (0.690, 0.126, 0.0150), math.radians(54)                                                # where they lie, and how they are turned: the big key points forty degrees past the camera
 
 
 def key_fall(t, rest=REST, yaw=YAW):
@@ -349,7 +391,7 @@ def key_fall(t, rest=REST, yaw=YAW):
     k = min(1.0, (u - hop) / 0.16)
     f = k * k * (3 - 2 * k)
     p = np.array(rest) + (hit - np.array(rest)) * np.array((0.2, 0.2, 0)) * (1 - f)
-    p[2] = rest[2] + 0.006 * (1 - f) * abs(math.cos(k * 7))
+    p[2] = rest[2] + 0.006 * (1 - f) * abs(math.cos(k * 7)) - 0.0012 * math.sin(math.pi * min(k * 1.4, 1.0))      # a little deeper than it stays: the bristles give and come back
     return tuple(p), (math.radians(348 + 12 * f), math.radians(6 * (1 - f) + 2.2 * f), yaw + 0.05 * (1 - f))
 
 
@@ -728,7 +770,8 @@ def mat_coir(x0, x1, y0, y1):
     T = Mat("coir")
     tone = T.attr("tone")
     T.set(color=T.stops(tone, (0.0, lin("#3A2A1A")), (0.5, lin("#6F5434")), (1.0, lin("#97774D"))), rough=0.9)
-    g.hair("mat", np.full(n, 3), V.reshape(-1, 3), np.tile((0.00055, 0.0005, 0.0003), n), T.m, rs.uniform(0, 1, n))
+    COIR["P"] = V
+    COIR["obj"] = g.hair("mat", np.full(n, 3), V.reshape(-1, 3), np.tile((0.00055, 0.0005, 0.0003), n), T.m, rs.uniform(0, 1, n))
 
 
 def small(B):

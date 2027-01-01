@@ -99,7 +99,7 @@ GLOW = {
 CAMERAS = {
     "title": view((-5.10, -10.30, 0.55), 50.0, 0.0, 35, 0.090, 4.0, "her_focus", state="mist"),
     "arrive": view((0.30, -13.00, 1.30), -2.0, 0.0, 35, 0.070, 5.6, None, state="mist", gold=("rear",), hide=("her",), no_mirror=True),    # from across the road: his car on the drive, room for hers; she comes with drive_night_act.py
-    "upstairs": view((-3.60, -14.20, 1.60), 8.0, 0.0, 40, 0.200, 5.6, None, state="mist", hide=("her",), no_mirror=True),          # she has not arrived yet
+    "upstairs": view((-0.90, -10.80, 1.35), 9.6, 0.0, 33, 0.087, 5.6, None, state="mist", hide=("her",), no_mirror=True),          # she has not arrived yet: the same evening, a little nearer, his window in the middle
     "neighbours": view((4.20, -13.00, 1.55), 74.0, 0.0, 32, 0.060, 8.0, None, state="evening"),
     "grey": view((-6.40, -13.20, 1.50), 33.0, 0.0, 30, 0.060, 8.0, None, state="afternoon"),
     "car_sharp": view((-3.30, -8.60, 0.95), 29.0, 0.0, 60, 0.020, 2.0, "her_tail", state="mist"),
@@ -144,7 +144,7 @@ SPOTS = {
 
 # things that only some hours or some shots need; each is built when a camera first asks for it
 PATROL_AT = (2.9, -10.0, 8.0)
-NEEDS = {"far_window": ("far_gold",), "step": ("porch",), "morning": ("tape_street", "flowers"), "flowers": ("tape", "flowers")}
+NEEDS = {"upstairs": ("side_lamp",), "arrive": ("side_lamp",), "far_window": ("far_gold",), "step": ("porch",), "morning": ("tape_street", "flowers"), "flowers": ("tape", "flowers")}
 
 
 def _maker(name):
@@ -153,6 +153,8 @@ def _maker(name):
         return hr.patrol(_instance, SET["red"], *PATROL_AT)
     if name == "inside":
         return hr.inside()
+    if name == "side_lamp":
+        return side_lamp()
     if name == "porch":
         return hr.porch()
     if name == "headlights":
@@ -188,7 +190,7 @@ STATES = {
     "afternoon": dict(sky="grey", groups=("sky", "xmas"), her_mist=0.0, red_mist=0.0, wet=0.45, hide=("her", "red")),
     "morning": dict(sky="morning", groups=("sky", "sun"), her_mist=0.0, red_mist=0.0, wet=0.0, hide=("her", "red")),
 }
-ALSO = {"step": ("porch",), "far_window": ("far",)}
+ALSO = {"upstairs": ("side", "side_car"), "arrive": ("side", "side_car"), "step": ("porch",), "far_window": ("far",)}
 ALIAS = {"frost": "mist", "day": "afternoon"}
 
 # strengths of the light groups in the mix (linear); a state, then a camera, may have its own
@@ -197,7 +199,8 @@ STATE_GAINS = {
     "blue": {f"blue{i}": k for i, k in enumerate((1.0, 0.25, 0.0, 0.0, 0.0, 0.25))},
     "lit": {f"blue{i}": k for i, k in enumerate((0.6, 1.0, 0.25, 0.0, 0.0, 0.0))},
 }
-TRIM = {"flowers": dict(sky=3.0)}                                                         # the wall lies in the shade of the houses, the sun only in the windows across
+EVENING_OF = dict(near_wall=0.5, near_car=0.10, near_glass=0.04, side=4.0, side_car=3.0)                 # the evening she came (1.08a, 1.08b): the lamp from the left carries it; her car stays dark
+TRIM = {"upstairs": EVENING_OF, "arrive": EVENING_OF, "flowers": dict(sky=3.0)}                                                         # the wall lies in the shade of the houses, the sun only in the windows across
 
 SET = {}
 
@@ -360,6 +363,29 @@ def second_lamp(ours):
         g.only_on(o, things, "lit by " + name)
         lt.group(name, o)
         SET[name] = o
+
+
+WARM = (1.0, 0.74, 0.50)                                                                   # an old lamp, paler than her gold
+
+
+def side_lamp():
+    """A street lamp outside the picture on the left: its light lies slantwise over the brick, through a bare tree that is not in
+    the picture either. His car gets a narrow edge of light of its own, so that one counts it at once."""
+    pl.tree("tree_side", -5.9, -3.5, 7.2, 0.085, 12, pl.CHERRY)
+    trees = [o for o in bpy.data.objects if o.name.split(".")[0].startswith("tree_side")]
+    for o in trees:
+        o.visible_camera = o.visible_glossy = o.visible_diffuse = o.visible_transmission = False
+    cars_ = set(family(SET["her"].root)) | set(SET["her"].parts) | set(SET["red"].parts)
+    o = g.spot("side_lamp", (-12.0, -7.0, 5.6), 2600, WARM, (1.2, 0.0, 2.6), 62, 1.0, 0.06)
+    o.visible_glossy = False                                                               # no point of it in a pane: that would be somebody
+    g.only_on(o, [q for q in bpy.data.objects if q.type in ("MESH", "CURVE", "CURVES") and q not in cars_], "side lamp on")
+    lt.group("side", o)
+    x, y = RED_AT
+    e = g.area("side_car_edge", (x - 0.3, -0.35, 4.3), (2.6, 0.16), 60, WARM, (x, y - 0.4, 1.2))
+    g.only_on(e, [q for q in SET["red"].parts if q.type == "MESH" and q not in SET["red"].glass], "his car")
+    g.blocked_by(e, SET["red"].parts[:0], "nothing in its way")
+    lt.group("side_car", e)
+    return trees + [o, e]
 
 
 def neighbours():
@@ -552,6 +578,12 @@ def prepare(res):
     for tag in GHOST:                                                                      # what is behind a car, with its shadow still there: for a camera that moves past it
         for o in SET["parts"][tag]:
             o.visible_camera = False
+    for o in bpy.data.objects:
+        if o.name.split(".")[0] == "bin":                                                  # from the front their shadow on the fence sits there like an animal
+            o.visible_shadow = n not in ("upstairs", "arrive")
+        if o.name.startswith("ours_curtain0bed"):                                          # his window: nothing drawn, no light, the darkest of them all
+            o.hide_render = n in ("upstairs", "arrive")
+    SET["near_wall"].visible_glossy = not cfg.get("no_mirror", False)                      # in the front door's glass its mirror was a face
     for o in SET["lantern"]:                                                               # seen in a dark pane, the lamp would be taken for somebody's light
         o.visible_glossy = not cfg.get("no_mirror", False)
     bpy.context.view_layer.update()

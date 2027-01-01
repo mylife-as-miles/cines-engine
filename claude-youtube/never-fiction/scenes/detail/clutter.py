@@ -89,9 +89,9 @@ def her_kitchen(cam=None):
     # at night nothing: the dinner under the cover was not eaten, so there are no crumbs on the table
     # the worktop by the door: a tea towel folded once more, the spoon laid across it to dry
     a, z = Around("her_kitchen", (0.74, -0.80, 0.84), (X, -0.05, 1.20)), 0.905
-    cloth = a.put(t.folded("tea towel", 0.215, 0.165, 4, 0.0019, "tea towel", 4, 1.3), (0.930, -0.375, z), rz=12, turn=5, reach=0.01, lean=4)
+    cloth = a.put(t.folded("tea towel", 0.215, 0.165, 3, 0.0015, "tea towel", 4, 1.5, loose=0.006, band=(0.028, 0.085, 0.082)), (0.930, -0.375, z), rz=12, turn=5, reach=0.01, lean=4)
     if cloth:
-        a.put(t.spoon("spoon by the towel"), (0.945, -0.365, z + 0.012), rz=58, turn=6, gap=None, lean=9, reach=0.01)
+        a.put(t.spoon("spoon by the towel"), (0.945, -0.365, z + 0.007), rz=58, turn=6, gap=None, lean=9, reach=0.01)
     # the window sill, where she stands: two pegs from the line above it, the tie out of her hair, a leaf and a little earth by the pot
     a, z = Around("her_kitchen", (-0.42, 1.42, 1.02), (0.76, 1.64, 1.40)), 1.080
     a.put(t.peg("sill peg"), (0.040, 1.500, z), rz=24, turn=12, reach=0.012)

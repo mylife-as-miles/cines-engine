@@ -41,6 +41,10 @@ def hands(c):
     """Before a camera's render: the clock, the shape behind the curtain, things that camera should not see."""
     hs.set_clock(c.get("time", WHEN), c.get("second"))
     hs.draw(c.get("curtain", -1.175))
+    held = bpy.data.objects.get("curtain held")                                                 # the same curtain, in her hand
+    if held:
+        held.hide_render = "nurse" not in c.get("show", ())
+        bpy.data.objects["curtain"].hide_render = not held.hide_render
     props.shade(c.get("shade") == "sit")
     for o in bpy.data.objects:
         if o.get("only"):
@@ -51,7 +55,7 @@ def hands(c):
         if (c.get("hide") and o.name.startswith(c["hide"])) or o.get("only") in c.get("unseen", ()):     # still there for the light, not for us
             o.visible_camera, o["hid"] = False, True
         if o.type in ("MESH", "CURVES"):
-            o.pass_index = 0 if not c.get("deep") else 2 if o.get("only") == "nurse" else 1 if o.name == "curtain" else 0
+            o.pass_index = 0 if not c.get("deep") else 2 if o.get("only") == "nurse" else 1 if o.name in ("curtain", "curtain held") else 0
 
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
@@ -87,5 +91,7 @@ def build(cast=True):
     him = person("student", "trolley", "student_spot", CAMERAS)
     if him:
         props.phone_light(him)
-    person("nurse", "curtain", "nurse_spot", CAMERAS)
+    nurse = person("nurse", "curtain", "nurse_spot", CAMERAS)
+    if nurse:
+        bpy.data.collections["curtain only"].objects.link(hs.hold(nurse, CAMERAS["nurse"]["curtain"]))
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

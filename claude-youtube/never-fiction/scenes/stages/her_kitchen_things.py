@@ -161,7 +161,7 @@ def materials():
         "runner": runner_mat(1.10), "screen": screen_mat(), "hills": card("postcard", "hills"), "flake": paper_flake(),
         "mug his": his_mug(), "mug cream": rr.glaze("mug cream", (0.620, 0.560, 0.420), (0.500, 0.430, 0.300), 0.10), "mug blue": rr.glaze("mug blue", (0.050, 0.135, 0.200), (0.022, 0.066, 0.110), 0.10),
         "coffee": coffee_mat(), "cigarette": cigarette_mat(), "dial": dial_mat(), "clock rim": rr.glaze("clock rim", (0.240, 0.036, 0.026), (0.120, 0.016, 0.012), 0.16), "clock hand": room.plastic("clock hand", (0.030, 0.016, 0.010), 0.35, 0.0),
-        "clock pane": ware.clear("clock pane", (0.985, 0.985, 0.975), 1.45, smear=0.25, shadow=0.95), "oat rib": soft.knit("oat rib", (0.440, 0.300, 0.160), (0.520, 0.370, 0.215), 0.0082), "horn": room.plastic("horn button", (0.120, 0.060, 0.028), 0.22, 0.2),
+        "clock pane": clock_glass(), "oat rib": soft.knit("oat rib", (0.440, 0.300, 0.160), (0.520, 0.370, 0.215), 0.0082), "horn": room.plastic("horn button", (0.120, 0.060, 0.028), 0.22, 0.2),
         "tea": ware.clear("tea", (0.420, 0.120, 0.022), 1.33, smear=0.0, shadow=0.6), "phone edge": ware.metal("phone edge", (0.420, 0.400, 0.370), 0.24, (0.300, 0.280, 0.250), 0.15, False), "phone rim": room.plastic("phone rim", (0.004, 0.0045, 0.006), 0.07, 0.2), "pottery small": ware.porcelain("pottery small", "pottery", 0.048, 0.14, gold=False),
         "table top": ware.varnish("table top lie", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.30, (0.520, 0.330, 0.170)), "table leg": ware.varnish("table leg up", (0.430, 0.240, 0.105), (0.230, 0.105, 0.040), 0.34),
         "oat knit": soft.knit("oat knit", (0.420, 0.285, 0.150), (0.520, 0.370, 0.215), 0.0046), "jersey": stripes("striped jersey", (0.560, 0.520, 0.440), (0.030, 0.050, 0.095)),
@@ -171,7 +171,7 @@ def materials():
         "cord white": p("line", (0.560, 0.540, 0.470), 0.6), "peg wood": p("peg wood", (0.480, 0.320, 0.170), 0.7, scale=90.0), "peg blue": room.plastic("peg blue", (0.050, 0.150, 0.260), 0.4), "peg red": room.plastic("peg red", (0.360, 0.050, 0.040), 0.4),
         "soap": ware.clear("washing-up liquid", (0.280, 0.620, 0.200), 1.38, smear=0.0, shadow=0.7), "sponge": p("sponge", (0.620, 0.420, 0.080), 0.9, var=0.3, scale=420.0, bump=1.0, dist=0.003), "scourer": p("scourer", (0.030, 0.120, 0.060), 0.95, var=0.4, scale=600.0, bump=1.0, dist=0.002),
         "kettle": room.plastic("kettle", (0.520, 0.480, 0.380), 0.22, 0.6), "herb": soft.leaf("basil", (0.045, 0.130, 0.030), (0.080, 0.200, 0.045)), "basket": p("basket", (0.330, 0.200, 0.090), 0.7, var=0.4, scale=120.0, bump=0.9, dist=0.003),
-        "magnet rose": room.plastic("magnet rose", (0.690, 0.400, 0.390), 0.25, 0.3), "magnet yellow": room.plastic("magnet yellow", (0.780, 0.640, 0.200), 0.3, 0.3), "magnet green": room.plastic("magnet green", (0.070, 0.230, 0.090), 0.3, 0.3),
+        "magnet rose": room.plastic("magnet rose", (0.690, 0.400, 0.390), 0.25, 0.3), "magnet yellow": room.plastic("magnet yellow", (0.780, 0.640, 0.200), 0.3, 0.3), "magnet green": room.plastic("magnet green", (0.300, 0.470, 0.280), 0.3, 0.3),
         "magnet blue": room.plastic("magnet blue", (0.060, 0.170, 0.360), 0.3, 0.3), "magnet white": room.plastic("magnet white", (0.640, 0.620, 0.560), 0.3, 0.3), "pendant bulb": k.glow_mat("pendant bulb", GOLD, 34.0),
         "enamel white": rr.glaze("enamel white", (0.640, 0.620, 0.550), (0.540, 0.520, 0.440), 0.14)})
 
@@ -594,6 +594,23 @@ def magnets(yf):
 
 
 CLOCK = (room.X0 + 0.004, 0.560, 1.800, 0.158)                     # on the lamp's wall, past her chair; as large as the one in the hospital
+
+
+def clock_glass():
+    """The clock's glass, seen through from everywhere: a twentieth of the room in it from the front, a tenth from the side. (As real glass its single skin was
+    the inside of a block for whoever stood aside, and that is a full mirror: nobody saw a clock.)"""
+    m = bpy.data.materials.new("clock pane")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, g, mx, lw = (k.node(nt, q) for q in ("ShaderNodeBsdfTransparent", "ShaderNodeBsdfGlossy", "ShaderNodeMixShader", "ShaderNodeLayerWeight"))
+    t.inputs[0].default_value = (0.975, 0.975, 0.965, 1)
+    g.inputs["Roughness"].default_value = 0.05
+    k.put(nt, k.ramp(nt, lw.outputs["Facing"], 0.30, 0.95, 0.045, 0.13), mx.inputs[0])
+    nt.links.new(t.outputs[0], mx.inputs[1])
+    nt.links.new(g.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
 
 
 def clock():

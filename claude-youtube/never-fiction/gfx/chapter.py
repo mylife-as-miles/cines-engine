@@ -30,12 +30,13 @@ from prints import font  # noqa: E402
 CACHE = Path("/tmp/claude-0/s/649034347245/scratchpad/gfx/chapter")
 PAINT = np.array((.085, .080, .078), np.float32)                     # how much light the paint gives back, as a part of what the wall gives back
 # at: where the name's foot begins (picture, 0..1); flat: a piece of bare wall there (x0, y0, x1, y1), from which the wall's plane is taken; cap: metres
-NAMES = {"2.00a": dict(text="A Student", at=(.612, .176), flat=(.31, .06, .66, .28), cap=.137, lets=.30, comes=(.708, .85), goes=(5.125, .95)), "3.00a": dict(text="The Same Night", at=(.060, .470), flat=(.03, .30, .19, .50), cap=.052)}
+NAMES = {"2.00a": dict(text="A Student", at=(.612, .176), flat=(.31, .06, .66, .28), cap=.137, lets=.30, comes=(.708, .85), goes=(5.125, .95)), "3.00a": dict(text="The Same Night", at=(.062, .592), flat=(.03, .30, .19, .50), cap=.136, lets=.45, comes=(.708, .85), goes=(5.125, .95))}
 
 
-def painted(name, z, f, up, over=1.0):
-    """How much of each sample is paint (0..1), for a picture with this depth (metres along the axis), lens (pixels) and the world's up as the camera
-    has it (right, up, ahead). over: how much wider this picture is than the frame it was planned for."""
+def stand(name, z, f, up, over=1.0):
+    """Where the name stands on its wall, in metres and in the camera's own axes (right, up, ahead), and its letters as a flat print: for a picture with
+    this depth (metres along the axis), lens (pixels) and the world's up as the camera has it. over: how much wider this picture is than the frame it
+    was planned for."""
     h, w = z.shape; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); ray = np.dstack([(xx + .5 - w / 2) / f, -(yy + .5 - h / 2) / f, np.ones_like(z)]); into = lambda x, y: ((x - .5) / over + .5, (y - .5) / over + .5)
     a, b = into(*name["flat"][:2]), into(*name["flat"][2:]); q = np.s_[round(a[1] * h):round(b[1] * h):3, round(a[0] * w):round(b[0] * w):3]; P = (ray * z[..., None])[q].reshape(-1, 3); P = P[z[q].ravel() > 0]; ok = np.ones(len(P), bool)
     for _ in range(6): c = P[ok].mean(0); n = np.linalg.svd(P[ok] - c, full_matrices=False)[2][2]; d = np.abs((P - c) @ n); ok = d < max(.012, 1.5 * np.median(d))
@@ -43,10 +44,21 @@ def painted(name, z, f, up, over=1.0):
     px = 240; t = font("serif", 100, 500); cap = -t.getBounds([t.unicharToGlyph(ord("H"))])[0].top(); t = font("serif", 100 * px / cap, 500); W, H = math.ceil(t.measureText(name["text"]) + .04 * px * len(name["text"])) + px, 2 * px; s = skia.Surface.MakeRasterN32Premul(W, H); k = s.getCanvas(); k.clear(0); X = px * .3
     for i, ch in enumerate(name["text"]): k.drawString(ch, X, px * 1.4, t, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); X += t.measureText(name["text"][:i + 1]) - t.measureText(name["text"][:i]) + .04 * px
     a = s.toarray()[..., 3].astype(np.float32) / 255; wear = cv2.GaussianBlur(np.random.default_rng(5).standard_normal((H, W)).astype(np.float32), (0, 0), 5); a *= np.clip(.95 + .9 * wear / wear.std() * .06, 0, 1)
-    m = name["cap"] / px; to = lambda i, j: (lambda p: (p[0] / p[2] * f + w / 2, -p[1] / p[2] * f + h / 2))(O + u * (i - px * .3) * m + v * (px * 1.4 - j) * m); dst = np.array([to(i, j) for i, j in ((0, 0), (W, 0), (W, H), (0, H))]); S = 4
-    big = cv2.GaussianBlur(a, (0, 0), max(.3, .32 * W / np.linalg.norm(dst[1] - dst[0]))); M = cv2.getPerspectiveTransform(np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32) - .5, (dst * S - .5).astype(np.float32)); o = cv2.resize(cv2.warpPerspective(big, M, (w * S, h * S), flags=cv2.INTER_LINEAR), (w, h), interpolation=cv2.INTER_AREA)
-    on = np.abs((ray * z[..., None] - c) @ n) < .05; print(f"name: wall {c[2]:.2f} m off, capitals {np.linalg.norm(dst[3] - dst[0]) / 2 * 1080 / h * over:.0f} px of 1080, from {(dst[0][0] - w / 2) * over / w + .5:.3f} to {(dst[1][0] - w / 2) * over / w + .5:.3f}", flush=True)
-    return o * cv2.GaussianBlur(on.astype(np.float32), (0, 0), .7)
+    m = name["cap"] / px; at = lambda i, j: O + u * (i - px * .3) * m + v * (px * 1.4 - j) * m; on = np.abs((ray * z[..., None] - c) @ n) < .05
+    return dict(a=a, px=px, corners=np.array([at(i, j) for i, j in ((0, 0), (W, 0), (W, H), (0, H))]), ends=np.array([at(px * .3, px * .9), at(X, px * .9)]), caps=np.array([at(i, j) for i in (px * .3, X) for j in (px * .4, px * 1.4)]), on=cv2.GaussianBlur(on.astype(np.float32), (0, 0), .7), far=c[2])
+
+
+def seen(g, f, size, R=np.eye(3), T=np.zeros(3), say=False):
+    """The name as a camera sees it that stands at T and is turned by R (the first camera's axes: right, down, ahead): how much of each pixel is paint."""
+    w, h = size; d = np.array([1.0, -1.0, 1.0]); to = lambda p: (lambda q: np.stack([q[:, 0] / q[:, 2] * f + w / 2, q[:, 1] / q[:, 2] * f + h / 2], 1))((p * d - T) @ np.asarray(R).T); dst = to(g["corners"]); H, W = g["a"].shape; S = 4
+    if say: c, e = to(g["caps"]), to(g["ends"]); print(f"name: wall {g['far']:.2f} m off, capitals {np.linalg.norm(c[1] - c[0]) * 1080 / h:.0f} px of 1080 at its beginning and {np.linalg.norm(c[3] - c[2]) * 1080 / h:.0f} at its end, from ({e[0][0] / w:.3f} {e[0][1] / h:.3f}) to ({e[1][0] / w:.3f} {e[1][1] / h:.3f})", flush=True)
+    big = cv2.GaussianBlur(g["a"], (0, 0), max(.3, .32 * W / np.linalg.norm(dst[1] - dst[0]))); M = cv2.getPerspectiveTransform(np.array([(0, 0), (W, 0), (W, H), (0, H)], np.float32) - .5, (dst * S - .5).astype(np.float32))
+    return cv2.resize(cv2.warpPerspective(big, M, (w * S, h * S), flags=cv2.INTER_LINEAR), (w, h), interpolation=cv2.INTER_AREA)
+
+
+def painted(name, z, f, up, over=1.0):
+    """How much of each sample of this picture is paint (0..1); what stands before the wall covers it."""
+    g = stand(name, z, f, up, over); return seen(g, f * 1.0, z.shape[::-1], say=True) * g["on"]
 
 
 def paint(a, m): return (a.astype(np.float32) * (1 - m[..., None] * (1 - PAINT))).astype(a.dtype)

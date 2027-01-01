@@ -33,7 +33,7 @@ CAMERAS = {
     # 2.14: it wakes. Close, so that what is on the glass can be read on a telephone too; the way in is long, so the picture has a wide margin
     "phone_lights": dict(_phone, loc=(-1.0844, -0.6886, 0.8892), aim=(-0.727, 0.1143, 0.4121), lens=28, fstop=7.0, over=1.24, final_res=(1600, 900), gains={"lamp": 0.27, "bounce": 0.27, "shade": 0.30, "street": 0.5},
                          states={"lit": {"phone": 18.0, "pool": 2.4, "phone_picture": 5.0, "lamp": 0.24, "bounce": 0.24}}),
-    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, over=1.24, state="night", final_res=BIG),      # over: how wide the clip's way needs it (home_places/margin.py), and two in a hundred more
+    "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, over=1.24, state="night", time=22.20, final_res=BIG),      # over: how wide the clip's way needs it (home_places/margin.py), and two in a hundred more
     "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
     "clock": dict(loc=(_cx + 1.55, _cy + 0.21, _cz - 0.195), aim=(_cx, _cy, _cz - 0.020), lens=85, focus="clock_mark", fstop=5.6, state="night", final_res=BIG),

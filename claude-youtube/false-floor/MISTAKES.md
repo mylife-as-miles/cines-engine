@@ -100,6 +100,7 @@ new production; add to it after one.
 | A message appeared on a phone while the narrator was still asking the question it answers | Words on a screen appear when they are read, at the earliest in the pause before; the word times of the recorded line are measured before the shot is filmed, not after |
 | A strip of light under a door was even and pure white and looked like a neon tube | A gap of light is uneven: brighter in one place, broken by the brush or the floor, and it lights the first centimetres in front of it |
 | Falling snow was drawn into the still picture, so some flakes would have hung in the air while others fell | Whatever moves in the shot must not be in the still layer behind it; compare the first and the last picture enlarged |
+| Two big pictures started into the same free memory, both grew to 5 GB a minute later, and the machine ended both of them | The line counts what running jobs will still need (`LINE_PEAK` in `tools/render_line.sh`), not only what is free at this moment |
 
 ## Protecting people
 

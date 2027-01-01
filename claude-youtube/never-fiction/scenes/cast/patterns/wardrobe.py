@@ -169,7 +169,7 @@ def _finish():
     work = dict(jeans, kind="cotton", laid=True)
     hivis = dict(key="jacket", kind="shell", thick=0.0018, folds=dict(high=1.1, size=0.95), off=0.006, under=0.003, smooth=2, details=lambda g, x: f.finish_jacket_shell(g, tapes=((0.16, 0.285), (0.52, 0.645))))
     return {
-        ("maria", "trousers"): dict(wool, laid=True),
+        ("maria", "trousers"): dict(wool, laid=True, hips=True),
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, cuffs_to=dict(l=-0.018, r=-0.018), margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,

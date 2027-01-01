@@ -9,6 +9,7 @@ held, and only the grain lives.
 --lead       seconds of the clip before the clock starts.        --rate  how fast the clock runs.
 --step 2     renders every second picture of the movement only and shows each twice (a look, not a final).
 --keep       keeps the developed pictures there, and uses those it finds: a job that was stopped goes on where it was.
+--land 0.9   (mat) the moment the key strikes the mat, in seconds of the clip, instead of --move.
 --rest f     the kept layers of the finished still (LAYERS_DIR), in which everything lies still: then only a box round the thing that
              moves (SET["drop"]) is rendered, with the still's own samples, and the rest of the picture stays rock steady. Before
              the thing is in the picture the same picture without it is used, which is rendered once.
@@ -57,6 +58,10 @@ def main(a):
     camera["stage_camera"] = cam
     camera.data.shift_y, camera.data.clip_start = c.get("shift_y", 0.0), 0.02
     base = c.get("base", cam)
+    if "--land" in a:                                                                            # the key strikes the mat so many seconds into the clip; 0.65 s later nothing moves
+        hit = 0.58 + (2 * (mod.hs.LATCH["slot"][2] - mod.hs.REST[2] - 0.022) / 9.81) ** 0.5
+        m0, m1 = hit - float(o("--land", 0.9)), hit + 0.66
+        print(f"CLIP the key lands at {hit:.3f} s of the stage's clock: {m0:.3f} to {m1:.3f}", flush=True)
     hall = stage == "shared_hall"
     if hall:
         _, state, _ = mod.dress(cam)

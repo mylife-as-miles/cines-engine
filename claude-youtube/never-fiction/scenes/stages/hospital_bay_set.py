@@ -505,6 +505,54 @@ def draw(x1):
     bpy.data.objects["curtain"].scale = (k, min(1.18, k ** -0.55), 1.0)               # the folds open as it is pulled wide
 
 
+def hold(p, x1, fist=(-0.298, -0.405, 1.406), along=(-0.08, -0.33, -0.94)):
+    """The curtain in the closed right hand of the placed figure p, drawn to x1. fist, along: the middle of the fist and the way the cloth
+    goes down through it, in the figure's own axes. A second mesh, which only the camera with her in it sees; draw() leaves it alone."""
+    import hashlib
+    from mathutils import Vector
+    import hospital_bay_cloth as cloth
+    m, o0 = p.root.matrix_world, np.array((X0 + 0.025, YF + 0.02, RAIL_Z - 0.040 - 1.90))
+    g, d = np.array(m @ Vector(fist)), np.array(m.to_3x3() @ Vector(along))
+    dg, V, F, n = bpy.context.evaluated_depsgraph_get(), [], [], 0
+    for o in p.objects:                                                             # what the cloth has to go round: arm, sleeve, hand without the inside of the fist
+        if o.type != "MESH" or o.get("never_rendered"):
+            continue
+        box = np.array([o.matrix_world @ Vector(q) for q in o.bound_box])
+        if box[:, 1].max() < g[1] - 0.25 or box[:, 2].max() < 0.95:
+            continue
+        e = o.evaluated_get(dg)
+        me = e.to_mesh()
+        v = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", v)
+        M4 = np.array(o.matrix_world)
+        v = v.reshape(-1, 3) @ M4[:3, :3].T + M4[:3, 3]
+        me.calc_loop_triangles()
+        f = np.empty(len(me.loop_triangles) * 3, np.int32)
+        me.loop_triangles.foreach_get("vertices", f)
+        f = f.reshape(-1, 3)
+        q = v[f].mean(1)
+        f = f[(q[:, 1] > g[1] - 0.24) & (np.abs(q[:, 2] - g[2]) < 0.45) & (np.linalg.norm(q - g, axis=1) > 0.032)]
+        e.to_mesh_clear()
+        if len(f):
+            V.append(v)
+            F.append(f + n)
+            n += len(v)
+    V, F = np.concatenate(V), np.concatenate(F)
+    u, i = np.unique(F, return_inverse=True)
+    cloth.HOLD.update(V=V[u] - o0, F=i.reshape(-1, 3))
+    key = hashlib.sha1(np.round(V[u], 3).tobytes()).hexdigest()[:12]
+    c = cloth.held(key, x1 - o0[0], g - o0, d)
+    cu = grid("curtain held", c["P"], M["curtain"], uv=c["uv"])
+    cu.location = o0
+    P = c["P"].astype(float) + o0
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromPolygons([tuple(q) for q in V[u]], [tuple(int(k) for k in q) for q in i.reshape(-1, 3)])
+    near = np.array([tree.find_nearest(Vector(q))[3] or 9.0 for q in P.reshape(-1, 3)[np.linalg.norm(P.reshape(-1, 3) - g, axis=1) < 0.5]])
+    row = P[np.argmin(np.abs(P[:, :16, 2].mean(1) - g[2])), :16]
+    print(f"CURTAIN in the hand: {1000 * np.linalg.norm(row.mean(0) - g):.1f} mm from the middle of the fist, {1000 * np.linalg.norm(row - row.mean(0), axis=1).max():.0f} mm from its own axis at most; nearest to the arm {1000 * near.min():.1f} mm", flush=True)
+    return cu
+
+
 def extra_mats():
     """What only the building needs."""
     from hospital_bay_kit import Mat
