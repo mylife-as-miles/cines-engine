@@ -37,6 +37,8 @@ car's side 34, the gold found at once at 480 pixels):
     Aim: the brick 25 to 32 and falling off towards the far top corner, her car's side 33 to 38, under 10 % of the picture below 12
     (Rec.709 luma of the graded picture); the gold is the warmest thing there, and it is gone before the edge of its pane.
     GHOST=her makes the picture behind her car (its shadow stays), for a camera that moves past it: final_title_mist_back.
+    OVER=1.15 takes the picture that much wider to both sides with the same size of things in it (give --res and --deliver as much
+    wider too), for a camera that moves sideways: its middle is the picture as it always was. drive_night_title.py films from it.
     LEASH (GB, 5.5) stops this job before it takes a neighbour's memory; DEPTH_ONLY=<dir> writes only a picture's depth.
 """
 import math
@@ -70,6 +72,7 @@ ONLY = tuple(filter(None, os.environ.get("ONLY", "").split(",")))               
 PASSES = [(tuple(filter(None, q.split("#")[0].split("@")[0].split(","))), tuple(float(v) for v in q.split("#")[0].split("@")[1].split(",")) if "@" in q else None, q.split("#")[1] if "#" in q else None)
           for q in filter(None, os.environ.get("PASSES", "").split(";"))]
 GHOST = tuple(filter(None, os.environ.get("GHOST", "").split(",")))                        # cars the camera looks through (her, red)
+OVER = float(os.environ.get("OVER", 1))
 GOLD = (1.0, 0.62, 0.26)                                    # on the blue-grey of breath it reads as the lamp in her kitchen
 COLD = (0.74, 0.87, 1.0)
 HER_AT, RED_AT = (-0.60, -3.90), (1.75, -2.95)
@@ -194,7 +197,7 @@ STATE_GAINS = {
     "blue": {f"blue{i}": k for i, k in enumerate((1.0, 0.25, 0.0, 0.0, 0.0, 0.25))},
     "lit": {f"blue{i}": k for i, k in enumerate((0.6, 1.0, 0.25, 0.0, 0.0, 0.0))},
 }
-TRIM = {}
+TRIM = {"flowers": dict(sky=3.0)}                                                         # the wall lies in the shade of the houses, the sun only in the windows across
 
 SET = {}
 
@@ -536,7 +539,8 @@ def prepare(res):
     name = sc.camera.get("stage_camera", "title")
     cfg, cam = CAMERAS[name], sc.camera
     n = cfg.get("base", name)
-    cam.data.shift_y = cfg.get("shift_y", 0.0)
+    cam.data.sensor_width = 36 * OVER
+    cam.data.shift_y = cfg.get("shift_y", 0.0) / OVER                                      # the shift is counted in widths
     cam.data.clip_end = 900.0
     dress(n, cfg.get("state"))
     bpy.context.view_layer.update()
@@ -597,7 +601,7 @@ def gains(text):
 
 def deep(where, name):
     """The picture's depth as tools/dolly.py reads it: <name>.depth.npz and .depth.json."""
-    dp.save(where, name, "drive_night", solid=("side glass", "rear glass", "windscreen", "pane"), hide=("garland",), more=dict(her=[list(q) for q in SET["her"].root.matrix_world]))
+    dp.save(where, name, "drive_night", res=(int(round(3840 * OVER)) // 2 * 2, 2160), solid=("side glass", "rear glass", "windscreen", "pane"), hide=("garland",), more=dict(her=[list(q) for q in SET["her"].root.matrix_world]))
 
 
 def some(path, spp, res, noise_threshold):
@@ -651,7 +655,7 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
         lt.settings(8, (640, 360), 0.05, 6)
         lt.develop(lt.layers((640, 360), keep=f"proof_{n}_{k}"), mix, os.path.splitext(path)[0] + "_proof.png", exposure)
     lt.settings(spp, res, noise_threshold, int(os.environ.get("DN_BOUNCES", 7)))
-    L = lt.layers(res, keep=f"drive_night_{n}_{k}" + "".join("_" + q for q in ONLY))
+    L = lt.layers(res, keep=f"drive_night_{n}_{k}" + "".join("_" + q for q in ONLY) + ("_back" if GHOST else "") + ("_wide" if OVER != 1 else ""))
     lt.develop(L, mix, path, exposure)
     name = os.path.splitext(os.path.basename(path))[0]
     if name.startswith("final_") or os.environ.get("DEPTH"):

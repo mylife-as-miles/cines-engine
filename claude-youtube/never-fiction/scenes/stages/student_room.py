@@ -490,12 +490,13 @@ CAMERAS = {
     "chair": dict(BACK, gains=OFF),
     "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
     # the same light from nearer by and from the right, so that it falls off along the shelf
-    "shelf": dict(loc=(1.72, 2.38, 1.80), aim=(W - 0.10, 3.16, 1.575), lens=42, focus="pot", fstop=2.8, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.35, hall=0.10)), states=STATES, before=things_for,
-                  light_at=dict(loc=(2.06, 1.66, 1.42), aim=(W, 2.86, 1.58), watts=4.2)),
+    "shelf": dict(loc=(1.72, 2.38, 1.88), aim=(W - 0.10, 3.16, 1.565), lens=42, focus="pot", fstop=2.8, gains=dict(NIGHT, **seen("sea:-0.6:0.3")).__or__(dict(street=0.22, hall=0.05)), states=STATES, before=things_for,
+                  light_at=dict(loc=(2.05, 1.84, 1.50), aim=(W - 0.10, 2.76, 1.62), watts=1.5, spread=66)),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
     "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),
 }
+CAMERAS["shelf_near"] = dict(CAMERAS["shelf"], aim=(W - 0.15, 3.02, 1.575), lens=118, fstop=5.6, focus=None)                    # a look at the things themselves, never in the film
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))
 for c_ in CAMERAS.values():                                                          # lamps that are dark in a picture cost it no time
     c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall", "back") if c_["gains"].get("day") else ("day", "sky") + (("street", "out") if "corner" in c_ else ("back",))

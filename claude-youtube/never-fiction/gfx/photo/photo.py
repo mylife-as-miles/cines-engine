@@ -8,8 +8,8 @@ print: its blacks stay the file's blacks. The camera comes slowly closer until h
     <gfx python> gfx/photo/photo.py clip  [first|name|tune] out.mp4   [--size 1920x1080] [--n 40] [--step 4] [--from 0] [--to SECONDS]
     <gfx python> gfx/photo/photo.py check [first|name|tune] T        # her colours in the finished frame against the file
 
-first: in the opening. name: the start of her chapter, closer, her name on the wall beside her. tune: the last picture of the film, hours on,
-held to the last note; the plan cuts it into two rows (4.17a, 4.22a) which run on without a seam: the second starts where the first ends.
+first: in the opening. name: the start of her chapter, closer and from her other side: she is right of the middle, the sun lies on the wall on
+her left, the frame cuts the print only at its foot. tune: the last picture of the film, hours on, held to the last note; the plan cuts it into two rows (4.17a, 4.22a) which run on without a seam: the second starts where the first ends.
 The picture is never cropped, cut out, retouched or recoloured (surfaces.py); do not grade these shots again in the edit.
 Lengths in metres: x right, y away from the camera, z up; the print's foot stands at x = 0, the wall is y = 0.
 """
@@ -36,7 +36,7 @@ SHOTS = dict(
                eye=((.0378, -.4699, .1229), (.034, -.446, .120)), at=((.002, -.0198, .0745), (.0, -.020, .0742)), mug=0),
     tune=dict(seconds=11.0, sun=(44.0, 17.0), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.385, open=(.25, .62), sway=.0035, drift=-.012, gap=.024, cloth=(.02, .18), amb=(.200, .195, .185),
                eye=((-.030, -.452, .096), (-.030, -.452, .096)), at=((.0, -.020, .0752), (.0, -.020, .0752)), mug=0))
-SHOTS["name"] = dict(SHOTS["first"], seconds=4.7, eye=((.0466, -.4423, .1121), (.0465, -.4300, .1110)), at=((.0425, -.020, .0755), (.0425, -.020, .0755)), mug=0, name=1, drift=.006)
+SHOTS["name"] = dict(SHOTS["first"], seconds=5.0, eye=((-0.0441, -0.3888, 0.135), (-0.0427, -0.3689, 0.1318)), at=((-0.0183, -0.02, 0.0764), (-0.0183, -0.02, 0.0764)), mug=0, name=0, drift=.010)       # straight in, 5.7 %: the same direction at both ends
 IDS = {"0.03a": ("first", 0.0), "1.01a": ("name", 0.0), "4.17a": ("tune", 0.0), "4.22a": ("tune", 3.0)}
 
 VERT = """#version 450

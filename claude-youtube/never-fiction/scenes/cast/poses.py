@@ -25,7 +25,7 @@ def fingers(mcp, pip, dip, thumb=(8, 11), opposition=12, spread=-8, fan=(0.72, 0
 
 
 EASY = fingers(19, 30, 11)                                                       # hanging
-LOOSE = fingers(8, 15, 6, thumb=(3, 7), opposition=8)                            # hanging, nearly open
+LOOSE = dict(fingers(0, 0, 7, thumb=(5, 9), opposition=8), indexMcp=1, middleMcp=3, ringMcp=8, pinkyMcp=10, indexPip=14, middlePip=7, ringPip=3, pinkyPip=7)                            # hanging, nearly open
 LYING = fingers(10, 17, 7, thumb=(4, 8), opposition=6, spread=0)                 # resting on something flat
 HOLDS_PHONE = fingers(30, 46, 20, fan=(0.95, 1.0, 1.04, 1.1), thumb=(14, 22), opposition=30, spread=-4)
 GRIPS = fingers(58, 72, 34, fan=(0.94, 1.0, 1.03, 1.06), thumb=(16, 24), opposition=40, spread=-6)      # closed round something as thick as a broomstick
@@ -184,7 +184,8 @@ def worktop_lean(sk, edge=0.345, top=0.905):
                **arms("r", clavicle=(0, -5, -5), upperarm=(-4, 16, -16), lowerarm=(0, 0, 22), hand=(20, 0, -44)), "neck_01": (0, 0, 4), "head": (6, 0, 2)})
     want += [point(grip("l"), [0.235 * k, -edge - 0.050, top + 0.030]), pointing(palm("l"), (-0.05, 0.10, -1), 9), pointing(along("l"), (-0.10, -0.97, -0.10), 12),
              point(grip("r"), [-0.255 * k, -edge - 0.046, top + 0.030]), pointing(palm("r"), (0.05, 0.10, -1), 9), pointing(along("r"), (0.18, -0.96, -0.10), 12)]
-    return Pose(st, f + ARM("l") + ARM("r"), want, dict(left=fingers(6, 12, 6, thumb=(2, 6), opposition=0, spread=10), right=fingers(8, 14, 6, thumb=(2, 6), opposition=0, spread=6)),
+    # the hands lie flat: measured on the skin against the board at `top`; the fit above sets the arms, then hand_l [37.01, 19.21, -21.59] and hand_r [31.74, 20.49, -23.63]
+    return Pose(st, f + ARM("l") + ARM("r"), want, {"left": {"indexMcp": -45.8, "indexPip": -1.4, "indexDip": 2.0, "middleMcp": -40.4, "middlePip": -11.4, "middleDip": 2.0, "ringMcp": -41.1, "ringPip": -12.4, "ringDip": 2.0, "pinkyMcp": -50.1, "pinkyPip": -1.0, "pinkyDip": 2.0, "thumbMcp": 2, "thumbIp": 6, "opposition": 0, "fingerSpread": 16, "thumbSpread": -35.9, "thumbBase": 15.2, "thumbRoll": 4.5}, "right": {"indexMcp": -45.9, "indexPip": -1.5, "indexDip": 2.0, "middleMcp": -40.7, "middlePip": -11.5, "middleDip": 2.0, "ringMcp": -41.8, "ringPip": -12.3, "ringDip": 2.0, "pinkyMcp": -50.8, "pinkyPip": -1.0, "pinkyDip": 2.0, "thumbMcp": 2, "thumbIp": 6, "opposition": 0, "fingerSpread": 16, "thumbSpread": -35.6, "thumbBase": 17.0, "thumbRoll": 4.7}},
                 note=worktop_lean.__doc__)
 
 

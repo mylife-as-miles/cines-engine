@@ -220,10 +220,10 @@ class Field:
             F = N.math("MULTIPLY", N.ramp(w, 0.25, 0.85), N.ramp(N.noise(P, 21, 4), 0.38, 0.66))
             for b in s._skins(mat): s._lay(N, b, fine, D, G, W, N.math("MULTIPLY", F, low))
 
-    def pave(s, slabs, kerbs=(), road=(), gutter=None, seams=("flags",), lichen=26, gum=0.9, seed=11):
+    def pave(s, slabs, kerbs=(), road=(), gutter=None, seams=("flags",), lichen=26, gum=0.9, seed=11, damp=1.0):
         """The paving away from walls: slabs are darker and duller along some of their edges, dry in patches, carry lichen; the gutter keeps silt.
         slabs, kerbs, road: materials; seams: the meshes whose outlines are the joints; gutter(x, y): metres from the kerb's face out into the road, below 0 on the footway;
-        lichen, gum: spots for each square metre."""
+        lichen, gum: spots for each square metre; damp: 0 where the slabs have their own patches."""
         hit = np.zeros((s.h, s.w), bool)
         for o in bpy.data.objects:
             if o.type == "MESH" and not o.hide_render and o.name.split(".")[0] in seams: s._slice(o.data, np.array(o.matrix_world), hit, (-0.012,))
@@ -240,7 +240,7 @@ class Field:
             r = (0.005 + 0.017 * rs.uniform() ** 2.5 if old else rs.uniform(0.009, 0.017)) / s.cell; q = int(r + 2); i0, i1, j0, j1 = max(int(y) - q, 0), min(int(y) + q + 1, s.h), max(int(x) - q, 0), min(int(x) + q + 1, s.w)
             jj, ii = np.meshgrid(np.arange(j0, j1), np.arange(i0, i1)); a = np.arctan2(ii - y, jj - x); v = np.clip(r * (1 + 0.16 * np.sin(3 * a + k) + 0.10 * np.sin(5 * a + 2 * k)) - np.hypot(ii - y, jj - x) + 0.5, 0, 1); z = P[i0:i1, j0:j1]
             np.copyto(z, np.maximum(z, v * rs.uniform(0.45, 1.0)) if old else np.where(v > 0, -v, z))
-        px = np.stack([E * out, G, W * out, P * out * 0.5 + 0.5], 2).astype(np.float32)                         # spots: above one half lichen, below it gum
+        px = np.stack([E * out, G, W * out * damp, P * out * 0.5 + 0.5], 2).astype(np.float32)                         # spots: above one half lichen, below it gum
         for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:] = (0.0, 0.0, 0.0, 0.5)
         im = picture(s.name + " paving", px); s.silt = G if not gutter else G * (road_ > 0.006)                       # crumbs lie in the gutter, never on the kerb's rounded edge
         for mat in s._mats((*slabs, *kerbs, *road)):

@@ -23,13 +23,11 @@ def real(o):
 
 
 def student_room(cam=None):
-    """His room. He eats, sits and types here and puts nothing away, but there is not much: a pencil, coins out of a pocket, a charger on the floor by the chair."""
+    """His room. He eats, sits and types here and puts nothing away, but there is not much: a pencil, a clip, a charger on the floor by the chair."""
     W, D = 3.05, 3.95
-    # the shelf: what comes out of pockets, earth and a dead leaf under the plant
+    # the shelf: small things put down among the books, earth under the plant
     a, z = Around("student_room", (W - 0.26, 2.58, 1.44), (W, 3.66, 1.80), real), 1.50
     a.put(t.pencil("shelf pencil", 0.118, "pencil black"), (W - 0.182, 3.235, z), rz=84, turn=7, reach=0.006)
-    a.put(t.coin("shelf coin", 0.0259, 0.0019, "nickel coin"), (W - 0.172, 3.085, z), reach=0.008)
-    a.put(t.coin("shelf coin 2", 0.0214, 0.0017, "nickel coin", 7), (W - 0.160, 3.075, z), reach=0.012, gap=None, lean=9)
     a.put(t.paper_clip("shelf clip"), (W - 0.190, 3.372, z), reach=0.010)
     t.rubber_band(a, "shelf band", (W - 0.196, 3.020), z, 0.015)
     a.bits("plant crumbs", 34, (W - 0.118, 3.205, z), (0.032, 0.036), (0.0006, 0.0032), t.M("earth"), keep=((W - 0.105, 3.215, 0.032),))

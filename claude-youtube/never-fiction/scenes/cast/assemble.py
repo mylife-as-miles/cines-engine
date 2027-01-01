@@ -226,6 +226,10 @@ if __name__ == "__main__":
     if spec.get("holds") or spec.get("dressing"):
         import things
         objs += things.give(a.cid, a.pose, spec, holder, next(o for o in holder.children_recursive if o.type == "ARMATURE"), body)
+    keep = SPEC[a.cid].get("blender", {}).get("palms")
+    if keep:
+        import palms
+        palms.soften(body, a.cid, keep)
     import whole
     bpy.context.view_layer.update()
     whole.stop_if_not(holder)

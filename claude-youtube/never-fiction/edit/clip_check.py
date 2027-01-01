@@ -23,8 +23,8 @@ import numpy as np  # noqa: E402
 from cut import clip_length  # noqa: E402
 
 STEADY = .85
-LIGHT = (30, 140)                                                     # mean brightness of a shot
-BRIGHTER = {"0.03a": 150}                                             # her photograph in gold: the one bright picture of the opening, after the dark phone. Decided by the lead; she is not darkened for a rule
+LIGHT = (30, 120)                                                     # mean brightness of a shot: a day picture may reach 120
+BRIGHTER = {}                                                         # {shot: its own upper limit}, when the lead decides so
 AT = ((.1, .1), (.1, .8), (.8, .1), (.8, .8), (.45, .05), (.45, .9))      # patches of 96 pixels; the strongest and the weakest do not count
 
 

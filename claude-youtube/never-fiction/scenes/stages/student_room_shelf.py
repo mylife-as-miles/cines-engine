@@ -25,8 +25,8 @@ def build_mats():
         m.bump(fine, 0.25, 0.0004)
     pages("pages standing", (3.0, 620.0, 3.0))
     pages("pages lying", (3.0, 3.0, 620.0))
-    mats.metal("coin copper", (0.66, 0.31, 0.17), 0.24, dull=0.25)
-    mats.metal("coin dull", (0.36, 0.20, 0.12), 0.40, dull=0.4)
+    mats.plastic("coin copper", (0.62, 0.27, 0.13), 0.30, 0.3, dirt=0.25, spec=0.9)      # worn bronze in a dark room: its colour, and a light on the rim; bare metal would only mirror the dark
+    mats.plastic("coin dull", (0.34, 0.16, 0.085), 0.42, 0.4, dirt=0.3, spec=0.7)
     mats.metal("bracket steel", (0.34, 0.37, 0.38), 0.42, dull=0.25)
     mats.plastic("book band", (0.52, 0.50, 0.42), 0.6, 0.2)
     mats.plastic("crease", (0.46, 0.44, 0.38), 0.9, 0.3)
@@ -81,7 +81,8 @@ def flat_book(n, t, a, b, o):
 def jar(loc):
     """A screw-top jar, and the copper that nobody takes to a shop: a few coins without a face, one leaning on the glass."""
     p = holder("jar", loc)
-    lathe("jar glass", [(0, 0.0), (0.030, 0.0), (0.034, 0.004), (0.0345, 0.078), (0.029, 0.088), (0.029, 0.098), (0.0268, 0.098), (0.0268, 0.088), (0.0320, 0.077), (0.0315, 0.006), (0, 0.005)], M["jar glass"], 56, parent=p, smooth=50)
+    glass = lathe("jar glass", [(0, 0.0), (0.030, 0.0), (0.034, 0.004), (0.0345, 0.078), (0.029, 0.088), (0.029, 0.098), (0.0268, 0.098), (0.0268, 0.088), (0.0320, 0.077), (0.0315, 0.006), (0, 0.005)], M["jar glass"], 56, parent=p, smooth=50)
+    glass.visible_shadow = False                                                     # the light goes through to the coins
     lathe("jar lid", [(0, 0.1018), (0.026, 0.1018), (0.0312, 0.0993), (0.0318, 0.0885), (0.0300, 0.0885), (0.0300, 0.0974), (0, 0.0981)], M["jar lid"], 56, parent=p, smooth=35)
     rng, z = random.Random(8), 0.0054
     small, large = (0.0102, 0.0016), (0.0129, 0.0019)
@@ -90,11 +91,11 @@ def jar(loc):
         r, t = size
         c = lathe("coin", [(0, 0.0003), (r - 0.0014, 0.0003), (r - 0.0010, 0), (r - 0.0003, 0), (r, 0.0003), (r, t - 0.0003), (r - 0.0003, t), (r - 0.0010, t), (r - 0.0014, t - 0.0003), (0, t - 0.0003)], M[m], 36, parent=p, smooth=30)
         c.location, c.rotation_euler = at, tuple(math.radians(q) for q in tilt)
-    for k, (n, r, turn) in enumerate(((4, 0.0184, 20), (4, 0.0176, 62), (3, 0.0165, 5), (3, 0.0150, 70), (1, 0.004, 0))):
+    for k, (n, r, turn) in enumerate(((5, 0.0188, 20), (4, 0.0178, 62), (5, 0.0186, 5), (4, 0.0172, 70), (5, 0.0180, 31), (4, 0.0165, 8), (3, 0.0150, 50), (3, 0.0130, 100))):
         for i in range(n):
             a = math.radians(turn + 360 * i / n + rng.uniform(-6, 6))
-            coin(large if (i + k) % 3 == 0 and k else small, (r * math.cos(a), r * math.sin(a), z + 0.0021 * k), (rng.uniform(-3, 3), rng.uniform(-3, 3), 0), "coin dull" if (i + 2 * k) % 4 == 1 else "coin copper")
-    coin(large, (-0.0205, -0.0085, 0.0262), (0, -62, 24))                            # on its edge against the glass, its face to the room and to the light
+            coin(large if (i + k) % 3 == 0 and k else small, (r * math.cos(a), r * math.sin(a), z + 0.0023 * k), (rng.uniform(-5, 5), rng.uniform(-5, 5), 0), "coin dull" if (i + 2 * k) % 4 == 1 else "coin copper")
+    coin(large, (-0.0205, -0.0085, 0.0335), (0, -62, 24))                            # on its edge against the glass, its face to the room and to the light
     return p
 
 
@@ -130,11 +131,11 @@ def shelf(W):
     y += (t2 + 0.0008) / math.cos(a)
     y += h3 * math.sin(b) - h3 * math.cos(b) * math.tan(a) + 0.0005
     book("book a", t3, h3, 0.126, (x - 0.002, y, z), 14.5)
-    print(f"SHELF books from {y0 + 0.03:.3f} to {y + t3 / math.cos(b):.3f}, the jar stands at {y0 + 0.455:.3f}", flush=True)
+    print(f"SHELF books from {y0 + 0.03:.3f} to {y + t3 / math.cos(b):.3f}, the jar stands at {y0 + 0.480:.3f}", flush=True)
     for k, (n, t) in enumerate((("book g", 0.030), ("book b", 0.022))):
         flat_book(n, t, 0.205, 0.140, holder("flat book", (W - 0.110, y1 - 0.155, z + sum((0.030, 0.022)[:k])), 90 + (4, -7)[k]))
-    things.plant((W - 0.105, y1 - 0.405, z))
-    jar((W - 0.095, y0 + 0.455, z))
+    things.plant((W - 0.120, y1 - 0.395, z))
+    jar((W - 0.155, y0 + 0.480, z))                                                  # in front, out of the books' shadow
     lathe("pen tin", [(0, 0), (0.036, 0), (0.037, 0.003), (0.037, 0.098), (0.0355, 0.099), (0.0350, 0.006), (0, 0.006)], M["bed steel"], 48, loc=(W - 0.10, y1 - 0.295, z))
     for k in range(5):
         a, r = 1.3 * k, 0.018

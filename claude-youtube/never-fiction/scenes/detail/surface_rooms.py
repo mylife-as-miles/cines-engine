@@ -183,16 +183,15 @@ def her_kitchen(cam=None):
     for T in legs: T.lay(T.xyz()[2].ramp(0.03, 0.22, 1.0, 0.0) * T.edge(0.005) * T.broken().ramp(0.40, 0.58) * 0.7, tint=(1.5, 1.42, 1.3), rough=0.6)
     for T in door:
         x, y, z = T.xyz(); T.lay(every(T, x, 0.503, 0.040, (0.03, 0.13)) * (z - 0.79).abs().ramp(0.03, 0.12, 1.0, 0.0) * T.broken(9.0, 48.0).ramp(0.25, 0.6) * 0.5, color=(0.018, 0.040, 0.030), rough=0.24)
-        core(T, 0.0022, 0.6).lay(z.ramp(0.0, 0.20, 1.0, 0.0) * T.broken(4.0, 40.0).ramp(0.42, 0.66) * 0.35, color=(0.055, 0.062, 0.055), rough=0.7)
-    for T in cold: T.yellow(0.35).lay(T.nook(0.012) * 0.55, color=(0.12, 0.115, 0.09), rough=0.8); chipped(T, (0.16, 0.16, 0.155), 0.003, 0.7, 0.60)
-    for T in hot: T.lay(T.nook(0.014) * 0.6, color=(0.075, 0.066, 0.046), rough=0.7)
+        core(T, 0.0022, 0.6).lay(z.ramp(0.0, 0.20, 1.0, 0.0) * T.broken(4.0, 40.0).ramp(0.42, 0.66) * 0.18, color=(0.055, 0.062, 0.055), rough=0.7)
+    for T in cold: T.yellow(0.35).lay(T.nook(0.012) * 0.30, color=(0.12, 0.115, 0.09), rough=0.8); chipped(T, (0.16, 0.16, 0.155), 0.003, 0.7, 0.60)
+    for T in hot: T.lay(T.nook(0.014) * 0.30, color=(0.075, 0.066, 0.046), rough=0.7)                                                   # she wipes it every evening: only what a cloth cannot reach
     for T in frame: T.yellow(0.35).lay(T.nook(0.012) * 0.6, color=(0.13, 0.125, 0.10), rough=0.85)
     for T in top: core(T, 0.0025, 0.7)
     for T in knit:
         pill = T.noise(T.pos(), 260.0, 2, 0.6).ramp(0.66, 0.74) * T.noise(T.pos(), 9.0, 3).ramp(0.42, 0.62); T.lay(pill * 0.6, tint=(1.22, 1.22, 1.20), height=pill, depth=0.0012)
     M = Marks(); up = (0, 0, 1); on = ("table top lie",)
     M.put("ring", (-0.775, -0.615, 0.7445), (0.078, 0.078), up, on, (0.30, 0.205, 0.120), seed=5, much=0.60, thick=0.006)
-    M.put("grime", (-0.81, 0.878, 0.52), (0.14, 0.22), (0, -1, 0), ("fridge enamel",), (0.20, 0.185, 0.145), seed=6, much=0.6, thick=0.02)
     M.lay([T for q in (table, legs, door, cold, hot, frame, top, knit) for T in q])
 
 

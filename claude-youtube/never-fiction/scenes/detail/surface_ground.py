@@ -36,7 +36,9 @@ def pavement(cam=None):
     F.foot("edging", "lamp column", "coursed brick", "brick", "step stone")
     F.cushions()
     F.grit(1500)
-    return [F]
+    Q = gf.Field((5.3, 5.0, 7.72, 20.0), ground=flags, cell=0.0075, name="far side")                                 # the slabs bring their own damp patches and joints full of dirt: only worn edges, lichen, silt in the gutter
+    Q.pave(("flag",), ("granite kerb",), ("blue paver", "asphalt"), lambda x, y: ps.ROAD - x, seams=("flags", "flags far", "kerb"), damp=0.0, seed=12)
+    return [F, Q]
 
 
 GROUND = {"drive_night": drive_night, "pavement": pavement}

@@ -2162,6 +2162,25 @@ def outfit(cid, pose, names, name=None, log=print):
     for o in on_feet:                                              # a foot is inside its shoe whatever the rays say
         _, _, h_, ok = o.closest(skin, 0.3)
         hid |= ok & (h_ < 0.004) & (skin[:, 2] < o.P[:, 2].max() - 0.025)
+    # what can be looked at between the pieces as they are now, parts of them left out, is shown again: collarbones beside a neckline
+    chest = np.array(joints["neck_01"])
+    ask = np.flatnonzero(hid & (np.linalg.norm(skin - chest, axis=1) < 0.30) & (w.arm[near] < 0.5))
+    if len(ask):
+        whole_ = Solid(np.vstack([p["P"] for p in parts]).astype(float), np.vstack([p["T"] + o for p, o in zip(parts, np.cumsum([0] + [len(p["P"]) for p in parts]))]))
+        n_ = N[ask]
+        e1 = unit(np.cross(n_, [0.31, 0.17, 0.93]))
+        e2 = np.cross(n_, e1)
+        seen_ = np.zeros(len(ask), bool)
+        for tilt, turns in ((0, 1), (28, 6), (52, 8)):
+            for q in np.linspace(0, 2 * np.pi, turns, endpoint=False):
+                r_ = n_ * np.cos(np.radians(tilt)) + (e1 * np.cos(q) + e2 * np.sin(q)) * np.sin(np.radians(tilt))
+                t, _ = whole_.ray(skin[ask] - n_ * 0.003, r_, 0.60)
+                seen_ |= t < 0
+        show = ask[seen_]
+        if len(show):
+            back_ = np.flatnonzero(hid & (cKDTree(skin[show]).query(skin)[0] < 0.012))
+            hid[back_] = False
+            log(f"  skin: {len(show)} points near the neckline could be looked at between the pieces, {len(back_)} shown again")
     log(f"  skin: {int(hid.sum())} of {len(hid)} points hidden")
     path = os.path.join(folder, f"{cid}-{name or pose}-parts.npz")
     arr = {"hidden": hid, "skin": skin.astype(np.float32), "skin_T": skin_t.astype(np.int32), "index": json.dumps([{k: p[k] for k in ("name", "key", "kind")} for p in parts])}

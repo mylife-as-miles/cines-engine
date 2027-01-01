@@ -33,7 +33,7 @@ CAMERAS = {
                       also="suitcase_hall_open", final_res=BIG),                                                       # she stands inside, clear of the leaf; it opens before her
     "hook": dict(loc=(0.37, -0.66, 1.70), aim=(-0.50, 0.15, 1.585), lens=40, focus="hook_mark", fstop=3.5, state="morning", sun=(15.0, 17.5), gains={"blue": 1.6, "door": 1.2}, final_res=BIG),
     "parcel": dict(loc=(0.34, -0.80, 1.02), aim=(-0.42, 0.03, 0.525), lens=42, focus="parcel_mark", fstop=3.5, state="morning", sun=(15.0, 20.0), gains={"sun": 1.35, "door": 3.5, "blue": 3.0}, final_res=BIG),
-    "case": dict(loc=(0.34, -0.52, 0.62), aim=(-0.235, 1.05, 0.370), lens=34, focus="case_mark", fstop=3.5, state="morning", sun=(15.0, 14.0), gains={"sun": 1.30, "door": 1.3, "blue": 3.4}, final_res=BIG),
+    "case": dict(loc=(0.34, -0.52, 0.62), aim=(-0.235, 1.05, 0.370), lens=34, focus="case_mark", fstop=3.5, over=1.20, state="morning", sun=(15.0, 14.0), gains={"sun": 1.30, "door": 1.3, "blue": 3.4}, final_res=BIG),
 }
 EXPOSURE = 0.0
 GROUPS = [("sun_was", "sun_1"), ("sun_will", "sun_3"), ("sun", "sun"), ("door_sky", "door"), ("under_door", "door"), ("outside", "door"), ("blue_house", "blue"), ("lamp_glass", "street"), ("lamp_", "lamp"), ("hall_gold", "hall"), ("street_in", "street"), ("street_lamp", "street"),

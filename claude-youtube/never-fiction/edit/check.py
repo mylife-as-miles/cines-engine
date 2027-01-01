@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Looks at a finished cut before anybody else does.
 
-    <gfx python> edit/check.py FILM.mp4 [--from 0.01 --to 0.07] [--as-planned] [--spare] [--without 0.06] [--no-sheet]
+    <gfx python> edit/check.py FILM.mp4 [--from 0.01 --to 0.07] [--as-planned] [--spare] [--without 0.06] [--lead-in 1] [--no-sheet]
 
 Give it the same --from, --to, --as-planned, --spare and --without that film.py had. It says what is wrong and ends with "ALL GOOD" or the number of faults.
 Faults      a wrong length, size, frame rate, colour tag or number of frames; times that do not run on evenly; decode errors; black or frozen
-            frames; a cut that is not where the list has it; a shot with a mean luma under 30 or over 140 (0.03a: 150, see clip_check.py); the border of a picture in the
+            frames; a cut that is not where the list has it; a shot with a mean luma under 30 or over 120 (clip_check.py; real footage is only reported, it is never changed); the border of a picture in the
             frame; a voice line that is cut short, runs into the next one or is not where it should be; loudness other than -14 LUFS, a true
             peak above -1.5 dBTP; music in a silence; grain that beats because the encoder starves it (clip_check.py, full size only).
 To look at  a jump inside a shot (a light that goes out is one); sound that is not there yet; everything in out/film/missing.txt.
@@ -91,8 +91,8 @@ def pictures(film, info, cut, take, bad, see):
         a, b = s["start"] - f0, min(s["end"] - f0, len(luma)); l, m = luma[a:b], moved[a + 1:b]
         if not len(l): bad(f"{s['id']} is not in the film"); continue
         if l.min() < 6: bad(f"{s['id']} is black from {(a + int(np.argmax(l < 6))) / FPS:.2f} s")
-        elif l.mean() < 30: bad(f"{s['id']} is too dark: mean luma {l.mean():.0f}")
-        elif l.mean() > clip_check.BRIGHTER.get(s["id"], clip_check.LIGHT[1]): bad(f"{s['id']} is too bright: mean luma {l.mean():.0f}")
+        elif l.mean() < clip_check.LIGHT[0]: (see if s["picture"]["source"] == "real" else bad)(f"{s['id']} is too dark: mean luma {l.mean():.0f}")
+        elif l.mean() > clip_check.BRIGHTER.get(s["id"], clip_check.LIGHT[1]): (see if s["picture"]["source"] == "real" else bad)(f"{s['id']} is too bright: mean luma {l.mean():.0f}")
         same, run, most = m < .02, 0, 3 if H >= 1080 else 1e9 if re.match("still|$", s["move"]) else 16       # a small test loses its grain in the encoder: there a slow move may rest a while
         for i, q in enumerate(same):
             run = run + 1 if q else 0
@@ -167,11 +167,13 @@ def sheets(film, cut, take, size=(320, 180), a_page=20):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b")
-    a.add_argument("--as-planned", action="store_true"); a.add_argument("--no-sheet", action="store_true"); a.add_argument("--spare", action="store_true"); a.add_argument("--without", default=""); a = a.parse_args()
+    a.add_argument("--as-planned", action="store_true"); a.add_argument("--no-sheet", action="store_true"); a.add_argument("--spare", action="store_true"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a = a.parse_args()
     import film as F
     cut = json.load(open(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"), encoding="utf8")); take = F.shots_of(cut, a.a, a.b)
     silent = [x for x in a.without.split(",") if x]
     if a.spare: cut, _, late = F.spare(cut, take[-1]); silent += late
+    if a.lead_in and take[0]:                                         # the last moment of the shot before stands in front, as film.py --lead-in puts it there
+        k = take[0] - 1; n = min(round(a.lead_in * FPS), cut["shots"][k]["frames"]); s = cut["shots"][k]; cut = dict(cut, shots=cut["shots"][:k] + [dict(s, start=s["end"] - n, frames=n)] + cut["shots"][k + 1:]); take = [k, *take]
     cut = dict(cut, rows=[r for r in cut["rows"] if r["id"] not in silent])
     faults, notes = [], []; bad = lambda x: (faults.append(x), print("WRONG  " + x, flush=True)); see = lambda x: (notes.append(x), print("look   " + x, flush=True))
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", a.film], capture_output=True, text=True, check=True).stdout)

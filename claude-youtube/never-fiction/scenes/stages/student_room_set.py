@@ -105,7 +105,7 @@ def arrange(c):
         at, to = Vector(k["loc"]), Vector(k["aim"]) - Vector(k["loc"])
         right = Vector((to.y, -to.x, 0)).normalized()                                # of somebody who looks along with the light
         for i, o in enumerate(lamps):
-            o.data.energy = k.get("watts", 9.0)
+            o.data.energy, o.data.spread = k.get("watts", 9.0), math.radians(k.get("spread", 125))
             o.matrix_world = Matrix.Translation(at - right * ((i % 3 - 1) * W_ / 3) + Vector((0, 0, (i // 3 - 0.5) * H_ / 2))) @ to.to_track_quat("-Z", "Z").to_matrix().to_4x4()
         bpy.context.view_layer.update()
     k = c.get("corner")

@@ -293,7 +293,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
     for k in ("silent", "phone", "as-planned", "again", "final", "spare"): a.add_argument("--" + k, action="store_true")
-    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a.add_argument("--soft-end", type=float, default=0); a = a.parse_args()
+    a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a.add_argument("--soft-end", type=float, default=0); a.add_argument("--soft-start", type=float, default=0); a = a.parse_args()
     without = [x for x in a.without.split(",") if x]
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
@@ -329,7 +329,8 @@ def main():
     if not a.silent:
         import mix
         sound, heard = mix.make(film_cut, t0, t1, os.path.join(OUT, "sound", name), without, late); note("SOUND", ["  " + x for x in heard])
-        if a.soft_end: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin", "-c:a", "pcm_s24le", soft], check=True); sound = soft
+        ways = [f"afade=t=in:d={a.soft_start}:curve=hsin"] * bool(a.soft_start) + [f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin"] * bool(a.soft_end)
+        if ways: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", ",".join(ways), "-c:a", "pcm_s24le", soft], check=True); sound = soft
     join(files, sound, f)
     n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take) + extra
     print(f"{f}: {n} frames, {n / FPS:.2f} s" + ("" if n == want else f"   WRONG: the cut has {want}"))

@@ -40,15 +40,15 @@ CAMERAS = {
     "maria_reaches": dict(loc=(-0.25, -1.85, 1.55), aim=(-1.00, -0.45, 0.92), lens=32, focus="phone_mark", fstop=3.2, state="night reach", hide=("k_wall_near",),
                           spots={"maria": ((-1.030, -0.960, 0.0), 0.0)}, pose={"maria": "sit reach"}, final_res=BIG),
     "partner_stands": dict(loc=(0.35, -2.35, 1.45), aim=(-0.75, 0.0, 1.05), lens=30, focus="partner_back", fstop=3.5, state="night up", hide=("k_wall_near",),
-                           spots={"partner": ((-0.300, -0.450, 0.0), 42.0)}, pose={"partner": "phone"}, final_res=BIG),
-    "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.500, 0.0), 0.0)}, final_res=BIG),
+                           spots={"partner": ((-0.300, -0.450, 0.0), 42.0)}, pose={"partner": "phone"}, cast={"partner": "phone"}, final_res=BIG),
+    "partner_window": dict(loc=(1.05, -1.74, 1.50), aim=(0.135, 1.45, 1.38), lens=38, focus="partner_back", fstop=3.5, state="night", spots={"partner": ((0.550, 0.440, 0.0), 0.0)}, cast={"partner": "window"}, final_res=BIG),
     # dusk
     "cups": dict(loc=(-0.330, -1.060, 1.120), aim=(-0.963, -0.198, 0.800), lens=48, focus="cups_mark", fstop=3.2, state="dusk", final_res=BIG),
     "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, over=1.23, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
     "maria_window": dict(loc=(1.05, -1.42, 1.45), aim=(-0.28, 0.62, 1.34), lens=30, focus="maria_back", fstop=3.5, state="dusk", spots={"maria": ((-0.080, 0.480, 0.0), 0.0)}, final_res=BIG),
     # the same night from the road
-    "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, final_res=BIG),
+    "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, cast={"partner": "phone"}, final_res=BIG),
 }
 EXPOSURE = 0.0
 # the same pictures in depth, far to near (romania_table_layers.render_planes): each plane by how its things' names begin
@@ -59,6 +59,10 @@ _things = ("things", "dinner cover k_fork k_napkin mug_ k_knife phone k_bowl cle
 for _n in ("phone", "phone_lights", "cups", "cups_close", "place", "place_dusk"):
     CAMERAS[_n].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other k_chair_hers_now pendant")))
 CAMERAS["wide"].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other"), ("lamp", "pendant")))
+for _n in ("partner_window", "partner_stands"):                    # somebody in it: a plane of their own, before all of it
+    CAMERAS[_n].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other k_chair_hers_now pendant"), ("him", "cast_partner")))
+CAMERAS["from_street"].update(planes=(("inside", ""), ("him", "cast_partner"), ("sill", "clothes_line line_ pillowcase peg_ sock rack_ kettle sink_ tap_ soap_ sponge scourer jar wooden_spoon spoon_ herb_ paper_flake k_sill k_reveal"),
+                                              ("front", "k_sash k_frame k_gasket k_pane k_handle front_ up_ pavement_ road lamp_ car_ garden_wall t_ terrace far_light_ night_back")))      # from the road: the room, somebody in it, what hangs at the window, the house
 CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}      # 3.01a, the camera stands still: day, dusk and night go over the same table
 for _n in ("ceiling", "day"):             # a light goes by outside, a car's or the sun's (her_kitchen_sweep)
     CAMERAS[_n]["sweep"] = ((-1.5, 1.5), (-2.1, 1.75), (-0.05, 2.45))

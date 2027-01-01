@@ -22,8 +22,8 @@ FABRIC = {
     "shirt": dict(weave=("plain", 0.00050, 0.00005), slub=(0.012, 0.00005), rough=0.72, sheen=0.05, stitch=0.0055, fleck=0.02, seam=0.0006),
     "cotton": dict(weave=("twill", 0.00090, 0.00013), slub=(0.006, 0.00008), rough=0.85, sheen=0.1, stitch=0.006, fleck=0.07, seam=0.0010),
     "work": dict(weave=("twill", 0.00105, 0.00016), slub=(0.006, 0.00010), rough=0.87, sheen=0.1, stitch=0.0230, fleck=0.09, seam=0.0015, worn=1.5),
-    "scrubs": dict(weave=("plain", 0.00095, 0.00020), slub=(0.0045, 0.00022), rough=0.90, sheen=0.12, stitch=0.0220, stitch2=0.0165, fleck=0.07, seam=0.0009, melange=0.06,
-                   crumple=(0.050, 0.0017), press=(0.235, 0.290, 0.00030)),
+    "scrubs": dict(weave=("plain", 0.00060, 0.00012), slub=(0.0045, 0.00020), rough=0.90, sheen=0.12, stitch=0.0220, stitch2=0.0165, fleck=0.07, seam=0.0009, melange=0.06,
+                   crumple=(0.050, 0.0014), press=(0.235, 0.290, 0.00030)),
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "sweat": dict(weave=("knit", 0.0015, 0.00013), slub=(0.007, 0.00012), rough=0.93, sheen=0.28, stitch=0.021, fleck=0.05, seam=0.0015, melange=0.07, rib=(0.0036, 0.00085)),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
@@ -222,7 +222,7 @@ def fabric(name, colour, kind):
     if f.get("crumple"):                                         # washed and worn cotton: small creases, many where the body bends, hardly any elsewhere
         size, deep = f["crumple"]
         bent = attr("crease").outputs["Fac"]
-        for k, (sc, part) in enumerate(((size, 1.0), (size * 0.46, 0.55))):
+        for k, (sc, part) in enumerate(((size, 1.0), (size * 0.46, 0.40))):
             n5 = nt.nodes.new("ShaderNodeTexNoise")
             m5 = nt.nodes.new("ShaderNodeMapping")
             m5.inputs["Scale"].default_value = (1 / sc * 0.62, 1 / sc, 1)

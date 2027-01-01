@@ -61,7 +61,7 @@ def hairline(r0, mesh):
     return cKDTree(bare).query(r0)[0], m, far
 
 
-def soft_edge(r0, mesh, toward, rng, tone, s, n=5200, out=0.0075, into=0.012):
+def soft_edge(r0, mesh, toward, rng, tone, s, n=7600, out=0.0085, into=0.019):
     """The fine short hair along the nape and round the ears, where combed-back hair begins. toward(points) -> the way it is combed."""
     P, T = mesh
     from scipy.spatial import cKDTree
@@ -110,9 +110,11 @@ def tied(roots, head, skin, cloth, k, rng, s=46, log=print, mesh=None):
     skin_ = (head.into(mesh[0]), mesh[1])
     first = r0                                                     # the combed hair does not begin in one edge: its roots thin out over a centimetre and a half
     e = hairline(r0, skin_)[0]
-    stay = rng.random(len(r0)) < 0.10 + 0.90 * smooth((e - 0.0015) / 0.013)
+    side = smooth((np.abs(r0[:, 0]) - 0.035) / 0.030) * (r0[:, 2] < 0.07)      # wider behind the ears, where a hard edge shows most
+    stay = rng.random(len(r0)) < 0.10 + 0.90 * smooth((e - 0.0015) / (0.013 + 0.008 * side))
     r0, e = r0[stay], e[stay]
-    thin = 0.42 + 0.58 * smooth(e / 0.014)
+    side = side[stay]
+    thin = 0.38 + 0.62 * smooth(e / (0.014 + 0.008 * side))
     n = len(r0)
     # the tie: behind the nape, its band one and a half centimetres off the skin
     line = np.c_[np.zeros(60), np.linspace(0.02, 0.14, 60), np.full(60, tall)]

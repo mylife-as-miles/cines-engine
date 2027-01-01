@@ -23,8 +23,9 @@ for p in (os.path.join(HERE, "..", "..", "..", "noir-kit"), os.path.join(HERE, "
 import numpy as np  # noqa: E402
 
 FPS = 24
-STOP = 2.50                                                 # she stands still (seconds into the shot)
-OUT = 2.84                                                  # the lamps go out
+SHOT = 3.125                                                # 1.08b in the cut: 75 pictures
+STOP = 0.676 * SHOT                                         # she stands still (seconds into the shot): where the sound has it
+OUT = 0.845 * SHOT                                          # the lamps go out
 ACTS = {
     "arrival": dict(stage="drive_night", cam="arrive_mist", last=STOP),
     "stairs": dict(stage="shared_hall", cam="landing_police", last=6.1),
@@ -98,7 +99,7 @@ def shoot(a):
     mod = importlib.import_module(A["stage"])
     mod.build()
     import detail
-    detail.dress(A["stage"], A["cam"])
+    detail.dress(A["stage"], A["cam"])                                                       # the same things as in the still it lies on
     sc = bpy.context.scene
     sc.render.threads_mode, sc.render.threads = "FIXED", int(os.environ.get("OMP_NUM_THREADS", 2))
     c = mod.CAMERAS[A["cam"]]
@@ -115,7 +116,7 @@ def shoot(a):
         n, state = mod.prepare(res)
         mix = dict(mod.GAINS, **mod.STATE_GAINS.get(state, {}), **mod.TRIM.get(n, {}))
     with open(os.path.join(keep, "mix.json"), "w") as h:
-        json.dump({k: float(v) for k, v in mix.items()}, h)
+        json.dump(dict({k: float(v) for k, v in mix.items()}, STOP=STOP), h)                 # another moment for her stop needs no new picture: mix() goes through these faster or slower
     world = sc.world
     move, make = [], None
 
@@ -242,6 +243,7 @@ def mix(a):
     act, keep, base, out = a[0], a[1], a[2], os.path.abspath(a[3])
     gains = json.load(open(os.path.join(keep, "mix.json")))
     gains.update({q.split(":")[0]: float(q.split(":")[1]) for q in o("--mix", "").split(",") if ":" in q})
+    pace = gains.pop("STOP", STOP) / STOP
     L = over(base.split(","))
     still = sum(L[n] * gains.get(n, 1.0) for n in L if gains.get(n, 1.0) and not n.startswith("head"))
     h, w = still.shape[:2]
@@ -263,7 +265,7 @@ def mix(a):
         return seen[i]
 
     def frame(t):
-        P = parts(int(round(t * FPS)))
+        P = parts(int(round(t * (pace if act == "arrival" else 1.0) * FPS)))
         lin = still
         if "car" in P:
             x0, y0, x1, y1 = P["car"]["BOX"] * (w, h, w, h)

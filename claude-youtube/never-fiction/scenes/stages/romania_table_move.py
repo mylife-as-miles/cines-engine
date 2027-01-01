@@ -248,17 +248,28 @@ class Way:
         n = R @ ax
         return dict(c, loc=(np.array(c["loc"], float) + T @ ax).tolist(), right=n[0].tolist(), up=(-n[1]).tolist(), fwd=n[2].tolist(), f=s.fo, res=list(s.size), focus=c["focus"] - s.dolly * (u - 0.5) * s.zp)
 
+    def reach(s, p, R, T, more=6):
+        """The part of the frame in which this plane may be seen from the moved camera: its four borders at its nearest and its farthest, turned and
+        shifted as the camera is. (Once only the shift was counted and not the turn: a towel far behind lost its end in a straight line.)"""
+        w, h = s.size
+        x0, y0, x1, y1 = p["box"]
+        xs, ys = np.meshgrid((np.linspace(x0, x1, 9) - s.ws / 2) / s.fs, (np.linspace(y0, y1, 9) - s.hs / 2) / s.fs)
+        d = np.stack([xs.ravel(), ys.ravel(), np.ones(xs.size)], 1)
+        X, Y = [], []
+        for W in np.percentile(p["W"], (0, 1, 50, 99, 100)):
+            q = (d - np.asarray(T)[None] * float(W)) @ R.T             # (ray / W - T) seen by the second camera, times W
+            ok = q[:, 2] > 1e-3
+            X.append(q[ok, 0] / q[ok, 2] * s.fo + w / 2)
+            Y.append(q[ok, 1] / q[ok, 2] * s.fo + h / 2)
+        X, Y = np.concatenate(X), np.concatenate(Y)
+        return max(0, int(X.min()) - more), max(0, int(Y.min()) - more), min(w, int(math.ceil(X.max())) + more), min(h, int(math.ceil(Y.max())) + more)
+
     def maps(s, p, R, T, still):
         """Which place of the plane each pixel of the frame shows: two maps, and the part of the frame they are for."""
         w, h = s.size
         x0, y0, x1, y1 = p["box"]
         W = p["W"]
-        e = 2 + 0 if still else 2 + int(math.ceil(np.linalg.norm(T) * s.fo * float(W.max()) * 1.3 + 0.02 * w * abs(1 - 1 / max(1e-3, 1 - abs(s.dolly) / 2))))
-        k = s.fo / s.fs
-        ox = lambda v: (v - s.ws / 2) * k + w / 2
-        oy = lambda v: (v - s.hs / 2) * k + h / 2
-        X0, X1 = max(0, int(ox(x0)) - e), min(w, int(math.ceil(ox(x1))) + e)
-        Y0, Y1 = max(0, int(oy(y0)) - e), min(h, int(math.ceil(oy(y1))) + e)
+        X0, Y0, X1, Y1 = s.reach(p, R, T)
         if p["whole"]:
             X0, Y0, X1, Y1 = 0, 0, w, h
         if X1 - X0 < 2 or Y1 - Y0 < 2:
@@ -399,6 +410,11 @@ class Way:
                     if int(bad.sum()) > 30:
                         g = float(d[bad].max())
                         out.append((round(float(u), 3), p["name"], side, round(g * s.fo / s.fs, 1), round(float(bad.mean()) * (X1 - X0) * (Y1 - Y0) / (w * h), 5), round(s.over * (1 + 2 * g / half), 3)))
+                for side, v, cut in (("left", there[:, 0], X0 > 0), ("right", there[:, -1], X1 < w), ("top", there[0], Y0 > 0), ("bottom", there[-1], Y1 < h)):
+                    inside = (mx > 0) & (mx < pw - 1) & (my > 0) & (my < ph - 1)
+                    at = {"left": inside[:, 0], "right": inside[:, -1], "top": inside[0], "bottom": inside[-1]}[side]
+                    if cut and int((v & at).sum()) > 3:                # the part of the frame it is drawn in was taken too small
+                        out.append((round(float(u), 3), p["name"], side + "*", 0.0, round(float((v & at).sum()) / (w * h), 5), round(s.over, 3)))
                 seen[Y0:Y1, X0:X1] *= 1 - a
         return out
 
@@ -506,6 +522,11 @@ def main(argv):
     if "car" in arg:
         import her_kitchen_sweep as sweep
         passing = sweep.passing(src.replace(".planes.npz", ".sweep.npz"), float(arg.pop("car")), take("car_for", 3.4), take("car_gain", 0.5), arg.pop("car_way", ""))
+    for q in [q for q in arg.pop("fall", "").split(",") if q]:     # fall=snow:0.7:0.3:1.15: how fast, how slanted and how large these flakes are
+        n, v, lean, size_ = (q.split(":") + ["0.16", "1"])[:4]
+        for it in P.meta["alive"]:
+            if it["name"] == n:
+                it.update(speed=float(v), lean=float(lean), size=it.get("size", 1.0) * float(size_))
     hum, swing = float(arg.pop("hum", 0.0)), float(arg.pop("swing", 0.0))
     creep = {a: (b, float(c), d) for a, b, c, d in (q.split(":") for q in arg.pop("creep", "").split(",") if q)}
     if swing and not any("lamp_2" in p["groups"] for p in P.meta["planes"]):      # a picture from before the lamp was a pair

@@ -2,6 +2,7 @@
 (Stitches, loose threads, dents in the table's edge and an uneven saucer were tried and taken out: no picture showed them.)"""
 import bpy
 import numpy as np
+from mathutils.kdtree import KDTree
 
 from detail import shape_tools as t
 from detail.shape_tools import N3, objects, smooth
@@ -38,6 +39,7 @@ def runner():
         eu, ev = np.minimum(U, W - U), np.minimum(Q, L - Q)
         e = np.minimum(eu, ev)
         thick = smooth(0.0, 0.0011, e + 0.0006) * (1 - smooth(0.0060, 0.0084, e))           # 1 where the cloth lies double
+        thick *= smooth(0.0005, 0.0060, pressed(P, float(np.median(P[..., 2]))))             # and is pressed flat where a fork or a mug lies across it
         # sewn cloth pulls: the edge runs in and out by a millimetre or two, and puckers a little between the stitches
         sway = 0.0016 * N3.sum(np.stack([Q * 1.0, np.where(U > W / 2, 3.0, 8.0), 0 * Q], -1), 11.0, 3)
         end = 0.0018 * N3.sum(np.stack([U * 1.0, np.where(Q > L / 2, 5.0, 1.0), 0 * Q], -1), 12.0, 3)
@@ -67,9 +69,8 @@ def runner():
                 mod.vertex_group, mod.thickness_vertex_group, mod.thickness = "hem", mod.thickness / 0.0021, 0.0021
 
 
-def standing(xy, z):
-    """How far a place on the table is from the nearest thing that stands on it."""
-    d = np.full(xy.shape[:-1], 1.0)
+def things(z):
+    """What stands or lies on the cloth, in any hour of this table, with its world box."""
     for o in bpy.data.objects:
         if o.type != "MESH" or o.hide_render or o.name.startswith(("runner", "k_", "steam", "smoke", "cast_")):
             continue
@@ -77,7 +78,34 @@ def standing(xy, z):
         B = B @ M[:3, :3].T + M[:3, 3]
         a, b = B.min(0), B.max(0)
         if a[2] < z + 0.012 and b[2] > z - 0.004 and (b - a)[:2].max() < 0.5:
-            d = np.minimum(d, np.linalg.norm(np.maximum(np.maximum(a[:2] - xy, xy - b[:2]), 0), axis=-1))
+            yield o, M, a, b
+
+
+def pressed(P, z):
+    """How far each point of the cloth is from the underside of a thing that touches it."""
+    S = [np.full((1, 3), 9.0)]
+    for o, M, _, _ in things(z):
+        V = t.points(o) @ M[:3, :3].T + M[:3, 3]
+        C = np.array([np.mean(V[list(f.vertices)], 0) for f in o.data.polygons]).reshape(-1, 3)
+        E = np.empty(len(o.data.edges) * 2, np.int32)
+        o.data.edges.foreach_get("vertices", E)
+        E = V[E.reshape(-1, 2)]
+        W = np.concatenate([V, C] + [E[:, 0] + (E[:, 1] - E[:, 0]) * f for f in (0.2, 0.4, 0.6, 0.8)])
+        S.append(W[W[:, 2] < z + 0.004])
+    S = np.concatenate(S)
+    S = np.unique(np.round(S[:, :2] / 0.0015).astype(int), axis=0) * 0.0015
+    T = KDTree(len(S))
+    for i, (x, y) in enumerate(S):
+        T.insert((x, y, 0.0), i)
+    T.balance()
+    return np.array([T.find((x, y, 0.0))[2] for x, y in P[..., :2].reshape(-1, 2)]).reshape(P.shape[:-1])
+
+
+def standing(xy, z):
+    """How far a place on the table is from the nearest thing that stands on it."""
+    d = np.full(xy.shape[:-1], 1.0)
+    for _, _, a, b in things(z):
+        d = np.minimum(d, np.linalg.norm(np.maximum(np.maximum(a[:2] - xy, xy - b[:2]), 0), axis=-1))
     return d
 
 
