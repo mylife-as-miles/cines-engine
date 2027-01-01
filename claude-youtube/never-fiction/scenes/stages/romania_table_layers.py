@@ -598,7 +598,7 @@ def boxes(cam, Z, shift=0.045):
         on = Z[i] > 0
         if not on.any():
             continue
-        g = int(math.ceil(float(np.max(live.coc(cam, np.percentile(Z[i][on], (3, 97))))) / 2)) + 3
+        g = int(math.ceil(float(np.max(live.coc(cam, np.percentile(Z[i][on], (0.5, 99.5))))) * 0.6)) + 6
         see = (_round(on, g) > 0) & ~cover
         if see.any():
             y, x = np.nonzero(see.any(1))[0], np.nonzero(see.any(0))[0]

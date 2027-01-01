@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Looks at a finished cut before anybody else does.
 
-    <gfx python> edit/check.py FILM.mp4 [--from 0.01 --to 0.07] [--as-planned] [--no-sheet]
+    <gfx python> edit/check.py FILM.mp4 [--from 0.01 --to 0.07] [--as-planned] [--spare] [--without 0.06] [--no-sheet]
 
-Give it the same --from, --to and --as-planned that film.py had. It says what is wrong and ends with "ALL GOOD" or the number of faults.
+Give it the same --from, --to, --as-planned, --spare and --without that film.py had. It says what is wrong and ends with "ALL GOOD" or the number of faults.
 Faults      a wrong length, size, frame rate, colour tag or number of frames; times that do not run on evenly; decode errors; black or frozen
             frames; a cut that is not where the list has it; a shot with a mean luma under 30 or over 140 (0.03a: 150, see clip_check.py); the border of a picture in the
             frame; a voice line that is cut short, runs into the next one or is not where it should be; loudness other than -14 LUFS, a true
@@ -167,9 +167,12 @@ def sheets(film, cut, take, size=(320, 180), a_page=20):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("film"); a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b")
-    a.add_argument("--as-planned", action="store_true"); a.add_argument("--no-sheet", action="store_true"); a = a.parse_args()
+    a.add_argument("--as-planned", action="store_true"); a.add_argument("--no-sheet", action="store_true"); a.add_argument("--spare", action="store_true"); a.add_argument("--without", default=""); a = a.parse_args()
     import film as F
     cut = json.load(open(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"), encoding="utf8")); take = F.shots_of(cut, a.a, a.b)
+    silent = [x for x in a.without.split(",") if x]
+    if a.spare: cut, _, late = F.spare(cut, take[-1]); silent += late
+    cut = dict(cut, rows=[r for r in cut["rows"] if r["id"] not in silent])
     faults, notes = [], []; bad = lambda x: (faults.append(x), print("WRONG  " + x, flush=True)); see = lambda x: (notes.append(x), print("look   " + x, flush=True))
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", a.film], capture_output=True, text=True, check=True).stdout)
     pictures(a.film, info, cut, take, bad, see); sounds(a.film, info, cut, take, bad, see)

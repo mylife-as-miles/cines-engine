@@ -101,6 +101,44 @@ def spread_depth(z, near, far_px, scale):
     return np.maximum(w1, np.minimum(w2, cv2.dilate(w1, el(k))))
 
 
+def along(a, spread):
+    """The edge of a plane made even along itself and left as sharp as it is across. The light is cleaned in the render, the edge is not: two dozen looks
+    for each pixel, a little more here and a little less there, and enlarged that is a row of small steps."""
+    g = cv2.GaussianBlur(a, (0, 0), 0.8)
+    x, y = cv2.Sobel(g, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(g, cv2.CV_32F, 0, 1, ksize=3)
+    b = lambda q: cv2.GaussianBlur(q, (0, 0), 1.6)
+    xx, yy, xy = b(x * x), b(y * y), b(x * y)
+    th = 0.5 * np.arctan2(2 * xy, xx - yy) + np.pi / 2             # along the edge
+    sure = np.sqrt((xx - yy) ** 2 + 4 * xy * xy) / (xx + yy + 1e-6)      # 1 on a clean edge, 0 in a corner or on a tip
+    L = np.clip((sure - 0.55) / 0.35, 0, 1) * (2.2 + spread / 6)
+    Y, X = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    c, s_ = (np.cos(th) * L).astype(np.float32), (np.sin(th) * L).astype(np.float32)
+    out, n = np.zeros_like(a), 0.0
+    for k in np.linspace(-2, 2, 9):
+        w = math.exp(-k * k / 2)
+        out += w * cv2.remap(a, X + np.float32(k) * c, Y + np.float32(k) * s_, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        n += w
+    return np.clip(out / n, 0, 1)
+
+
+def run_out(box, a, S, V, W, z, size, spread):
+    """A blurred thing that the edge of its plane cuts off goes on for as far as the lens spreads it, and fades."""
+    n = int(math.ceil(0.5 * spread)) + 6
+    cut = lambda v: bool(((v > 0.01) & (v < 0.6)).any())
+    x0, y0, x1, y1 = box
+    L, R, T, B = (n if inner and cut(v) else 0 for v, inner in ((a[:, 0], x0 > 0), (a[:, -1], x1 < size[0]), (a[0], y0 > 0), (a[-1], y1 < size[1])))
+    if not (L or R or T or B):
+        return box, a, S, V, W, z
+    pad = ((T, B), (L, R))
+    a_, S, W, z = np.pad(a, pad, "edge"), np.pad(S, pad + ((0, 0),), "edge"), np.pad(W, pad, "edge"), np.pad(z, pad)
+    V = np.pad(V, ((0, 0),) + pad + ((0, 0),), "edge") if len(V) else V
+    h, w = a_.shape
+    past = np.hypot(np.maximum(np.maximum(L - np.arange(w), np.arange(w) - (w - 1 - R)), 0)[None], np.maximum(np.maximum(T - np.arange(h), np.arange(h) - (h - 1 - B)), 0)[:, None])
+    end = np.exp(-past / max(1.0, spread / 7)) * np.clip((n - past) / 4, 0, 1)
+    end = np.where(a_ < 0.6, end, 1.0).astype(np.float32)
+    return (x0 - L, y0 - T, x1 + R, y1 + B), a_ * end, S * end[..., None], V * end[..., None] if len(V) else V, W, z
+
+
 class Planes:
     """The file: one dict for each plane (name, box, alpha, depth, light), from far to near."""
 
@@ -162,7 +200,12 @@ class Way:
             w = 1.0 / np.maximum(d[(d > 0) & (d < 1e5)], 1e-3) if ((d > 0) & (d < 1e5)).any() else np.array([0.1])
             apart = far * float(np.percentile(w, 98) - np.percentile(w, 2)) / 2
             W = spread_depth(d, co, 0.8 * apart, s.ws / 1920)
-            s.P.append(dict(name=p["name"], box=(x0, y0, x1, y1), S=S, V=V, vary=vary_, a=np.ones(S.shape[:2], np.float32) if a is None else np.clip(a, 0, 1), W=W, z=d, whole=a is None,
+            box, al = (x0, y0, x1, y1), np.ones(S.shape[:2], np.float32) if a is None else np.clip(a, 0, 1)
+            if a is not None:
+                spread = float(live.coc(c, 1.0 / max(float(np.median(w)), 1e-3)))
+                al = along(al.astype(np.float32), spread)
+                box, al, S, V, W, d = run_out(box, al, S, V, W, d, (s.ws, s.hs), spread)
+            s.P.append(dict(name=p["name"], box=box, S=S, V=V, vary=vary_, a=al, W=W, z=d, whole=a is None,
                             items=[it for it in s.meta.get("alive", []) if it.get("plane") == p["name"]], code=None))
         if s.passing is not None:
             d = s.passing.depth

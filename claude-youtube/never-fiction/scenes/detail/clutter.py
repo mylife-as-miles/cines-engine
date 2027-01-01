@@ -87,6 +87,7 @@ def her_kitchen(cam=None):
     table = (-X, -0.80, Z - 0.06), (-0.70, 0.20, Z + 0.22)
     a = Around("her_kitchen", *table, while_("dusk"), only="dusk")
     a.bits("nut crumbs", 26, (-1.030, -0.205, Z), (0.040, 0.030), (0.0007, 0.0045), t.M("nut shell"), flat=0.35, step=0.006, long=1.8)
+    a.bits("nut splinters", 6, (-1.020, -0.215, Z), (0.032, 0.024), (0.0050, 0.0085), t.M("nut shell"), flat=0.24, step=0.006, long=1.7)
     a = Around("her_kitchen", *table, while_("night"), only="night -place")
     a.bits("bread crumbs", 22, (-0.800, -0.020, Z), (0.045, 0.050), (0.0007, 0.0034), t.M("crumb"), step=0.006)
     # the worktop by the door: a tea towel folded once more, the spoon laid across it to dry

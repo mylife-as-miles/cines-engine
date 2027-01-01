@@ -151,7 +151,7 @@ def landing():
     SET["hinge"] = hs.pivot("room_hinge", (U2[1] + OFF[0] - 0.002, 0.002, 0.0))
     hs.hang(door, SET["hinge"])
     B = Parts(85)                                                                            # the room's side of it: lever and turn
-    fd = Frame((0, -0.003, 0), X, Y)
+    fd = Frame((0, -0.0059, 0), X, Y)
     k, lz = ps.DOOR[0] + 0.058, 1.00
     B.box((k - 0.021, 0.0, lz - 0.085), (k + 0.021, 0.006, lz + 0.085), 0, 0.002, fd)
     B.rod(fd(k, 0.006, lz + 0.020), fd(k, 0.050, lz + 0.020), 0.0095, None, 0, 14)

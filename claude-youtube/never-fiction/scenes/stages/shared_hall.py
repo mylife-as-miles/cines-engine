@@ -170,7 +170,7 @@ def build(cast=True):
     hs.radiator(0.0, 1.02, 1.94)
     hs.shelf(0.96, 2.00, 0.90)
     hs.post(0.095, 1.62, 0.9004)
-    hs.dish(0.088, 1.20, 0.9004)
+    hs.dish(0.088, 1.20, 0.8960)
     hs.key_rack(0.0, 1.30, 1.32)
     hk = hs.hooks(2.38, 3.40, 1.70)
     hs.coat("parka", hk[0], 0.98, 0.215, mm.fabric("#26324A", 900, 0.72, 0.15, 0.20, tag="parka"), 3, hood=True, lining=mm.fabric("#3A3F48", 300, 0.95, 0.5, 0.2, 0.8, 0.002, "lining"))

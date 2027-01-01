@@ -209,7 +209,7 @@ def shelf():
         while x < stop:
             t, h, d = rng.uniform(0.014, 0.042), rng.uniform(0.165, 0.245), rng.uniform(0.120, 0.165)
             lean = rng.uniform(0.0, 0.02) if x < stop - 0.06 else -0.16
-            b = k.empty("f_book", (x + t / 2 + (0.02 if lean < -0.1 else 0), Y1 - 0.020 - d / 2 - rng.uniform(0.0, 0.03), zs + 0.0005), 0.0)
+            b = k.empty("f_book", (x + t / 2 + (0.02 if lean < -0.1 else 0), Y1 - 0.020 - d / 2 - rng.uniform(0.0, 0.03), zs + 0.0001), 0.0)
             b.rotation_euler = (0, lean, rng.normal(0, 0.012))
             k.block("f_book_boards", (t, d, h), (0, 0, h / 2), M[f"book {rng.integers(7)}"], 0.0022, parent=b)
             k.block("f_book_pages", (t - 0.005, d - 0.003, h - 0.008), (0, 0.0035, h / 2), M["page"], 0.0004, parent=b)
@@ -230,7 +230,7 @@ def on_the_sill():
     yy = Y1 - 0.005
     # an aloe in a clay pot
     x = -0.235
-    k.lathe("f_pot", k.curve([(0.0, 0.0), (0.040, 0.0), (0.052, 0.078), (0.058, 0.080), (0.059, 0.098), (0.053, 0.099), (0.050, 0.086), (0.0, 0.084)], 4), M["pot"], 56).location = (x, yy, z)
+    k.lathe("f_pot", k.curve([(0.0, 0.0), (0.040, 0.0), (0.052, 0.078), (0.058, 0.080), (0.059, 0.098), (0.053, 0.099), (0.050, 0.086), (0.0, 0.084)], 4), M["pot"], 56).location = (x, yy, z + 0.0049)
     k.mesh("f_soil", *k.place_all(*k.ball_geo(1.0, 30, 12), loc=(x, yy, z + 0.083), scale=(0.049, 0.049, 0.008)), M["soil"])
     rng = np.random.default_rng(3)
     for i in range(17):
@@ -244,7 +244,7 @@ def on_the_sill():
         k.sweep("f_aloe", P, np.stack([np.stack([w_ / 2 * np.cos(np.linspace(0, 2 * np.pi, 14, endpoint=False)), w_ * 0.20 * np.sin(np.linspace(0, 2 * np.pi, 14, endpoint=False)) - w_ * 0.10 * np.cos(np.linspace(0, 2 * np.pi, 14, endpoint=False)) ** 2], 1) for w_ in wd]), M["aloe"], up=(0, 0, 1))
     # honesty in a blue jar: dry stalks with their silver coins
     x = 0.560
-    k.lathe("f_jar", k.curve([(0.0, 0.0), (0.030, 0.0), (0.044, 0.030), (0.046, 0.070), (0.030, 0.112), (0.021, 0.128), (0.026, 0.142), (0.022, 0.142), (0.018, 0.126), (0.0, 0.120)], 5), M["blue jar"], 60).location = (x, yy - 0.005, z)
+    k.lathe("f_jar", k.curve([(0.0, 0.0), (0.030, 0.0), (0.044, 0.030), (0.046, 0.070), (0.030, 0.112), (0.021, 0.128), (0.026, 0.142), (0.022, 0.142), (0.018, 0.126), (0.0, 0.120)], 5), M["blue jar"], 60).location = (x, yy - 0.005, z + 0.0017)
     parts, coins = [], []
     V, F = k.ball_geo(1.0, 16, 8)
     for i in range(7):

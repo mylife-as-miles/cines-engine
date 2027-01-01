@@ -428,7 +428,7 @@ def suitcase(x, y, turn):
                 o.location, o.rotation_euler = (0.012, q * 0.0095, -c["foot"] + 0.0236), (math.pi / 2, 0, 0)
                 k.block("case_arm", (0.030, 0.0045, 0.036), (0.005, q * 0.0175, -0.030), M["case trim"], 0.002, rot=(0, 0.35, 0), parent=w)
     # the ribbon: once round the grip, tied, two ends
-    top = P[len(P) // 2] + (0.030, 0, 0)
+    top = P[len(P) // 2] + (0.030, 0, -0.0016)                    # it lies on the grip and hangs a little loose under it
     a = np.linspace(0, 2 * np.pi * 1.02, 30)
     k.ribbon("case_ribbon", np.stack([top[0] + 0.0009 * a, 0.0185 * np.cos(a), top[2] + 0.0105 * np.sin(a)], 1), (1, 0, 0), 0.026, M["ribbon"], parent=g)
     kn = k.mesh("case_ribbon_knot", *k.place_all(*k.ball_geo(1.0, 24, 14), loc=(top[0] + 0.002, -0.0235, top[2] - 0.002), scale=(0.0125, 0.0075, 0.0100)), M["ribbon"], uv=np.tile((0.013, 0.02), (k.ball_geo(1.0, 24, 14)[0].shape[0], 1)), parent=g)

@@ -26,6 +26,11 @@ NS = Noise(41)
 
 
 # ---------------------------------------------------------------- materials of this room
+def shade(hexa, k):
+    """A plain colour, darker or lighter: what a colour ramp's stop needs (T.times gives a node)."""
+    return tuple(min(v * k, 1.0) for v in lin(hexa)[:3])
+
+
 @keep("pile")
 def pile(hexa="#77706A"):
     """Cheap twist carpet, hoovered before the guest comes: the pile leans one way, then the other, in long strips."""
@@ -38,7 +43,7 @@ def pile(hexa="#77706A"):
     ends = T.noise(T.comb(q * 3.7, y * 0.4, 0.0), 1.0, 1).ramp(0.35, 0.65, 0.5, 1.0)
     tuft = T.noise(P, 420, 2, 0.75)
     fleck = T.noise(P, 190, 2, 0.6)
-    c = T.stops(fleck, (0.30, T.times(lin(hexa), 0.62)), (0.5, lin(hexa)), (0.68, T.times(lin("#A19A92"), 1.0)))
+    c = T.stops(fleck, (0.30, shade(hexa, 0.62)), (0.5, lin(hexa)), (0.68, lin("#A19A92")))
     c = T.times(c, tuft.ramp(0.2, 0.8, 0.55, 1.38) * T.noise(P, 2.2, 4, 0.6).ramp(0.2, 0.8, 0.86, 1.08))
     c = T.times(c, T.fmix(ends, 1.0, strip.ramp(0, 1, 0.84, 1.14, False)))
     c = T.mix(worn * 0.35, c, T.times(lin("#6B6560"), tuft.ramp(0.2, 0.8, 0.7, 1.2)))
@@ -287,7 +292,7 @@ def towel(G, at=(1.44, -0.20), yaw=8.0, size=(0.300, 0.440)):
     C = np.stack([p, p + nr * l + side * l * 0.3, p + nr * l * 0.9 + side * l * 0.8], 1)
     T = Mat("terry loops")
     r = T.attr("tone")
-    T.set(color=T.stops(r, (0.0, T.times(lin("#9A5A5C"), 0.55)), (0.5, lin("#9A5A5C")), (1.0, T.times(lin("#A96B6B"), 1.25))), rough=0.95, sheen=0.3)
+    T.set(color=T.stops(r, (0.0, shade("#9A5A5C", 0.55)), (0.5, lin("#9A5A5C")), (1.0, shade("#A96B6B", 1.25))), rough=0.95, sheen=0.3)
     hh = g.hair("towel_loops", np.full(n, 3), C.reshape(-1, 3), np.tile((0.00022, 0.0002, 0.00014), n), T.m, rs.uniform(0, 1, n))
     hh.location = o.location
     return o, hm + 4 * s
@@ -327,7 +332,7 @@ def lamp(at):
     B.rod((x, y, z + 0.180), (x, y, z + 0.235), 0.0145, 0.0145, 0, 28)
     B.rod((x, y, z + 0.196), (x, y, z + 0.204), 0.0185, 0.0185, 0, 28)
     for a in (0.3, 0.3 + 2 * math.pi / 3, 0.3 + 4 * math.pi / 3):
-        B.rod((x + 0.018 * math.cos(a), y + 0.018 * math.sin(a), z + 0.200), (x + 0.060 * math.cos(a), y + 0.060 * math.sin(a), z + 0.352), 0.0013, None, 1, 8)
+        B.rod((x + 0.018 * math.cos(a), y + 0.018 * math.sin(a), z + 0.200), (x + 0.0700 * math.cos(a), y + 0.0700 * math.sin(a), z + 0.352), 0.0013, None, 1, 8)
     B.obj("lamp_holder", [mm.plastic("#D8D2C0", 0.35), mm.metal("#B8B6AE", 0.35)], shade=True, sharp=32)
     o = g.lathe("lamp_bulb", [(0.001, 0.305), (0.014, 0.302), (0.0235, 0.290), (0.0265, 0.275), (0.0235, 0.258), (0.0150, 0.240), (0.0135, 0.232), (0.001, 0.231)], mm.plastic("#DDDDD8", 0.25), 36, (x, y, z), sharp=70)
     n = 72 * 8
@@ -481,7 +486,7 @@ def curtains(m=None):
             xr = x0 + 0.01 + (x1 - x0 - 0.02) * i / folds + 0.004 * math.sin(i * 2.3)
             a = np.linspace(0, 2 * math.pi, 29)[:-1]
             sw = 0.16 * math.sin(i * 1.9 + seed)
-            P = np.stack([xr + 0.0165 * np.sin(a) * sw, y + 0.0165 * np.cos(a), zp - 0.0055 + 0.0165 * np.sin(a)], 1)
+            P = np.stack([xr + 0.0165 * np.sin(a) * sw, y + 0.0165 * np.cos(a), zp - 0.0064 + 0.0165 * np.sin(a)], 1)
             g.tube("curtain_ring", P, 0.0017, mm.metal("#9D9B94", 0.3), closed=True, res=2)
     B = Parts(96)
     B.rod((0.470, y, zp), (2.345, y, zp), 0.0085, None, 0, 20)

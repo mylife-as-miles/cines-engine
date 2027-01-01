@@ -1762,7 +1762,7 @@ def legs_hang(G, joints, free=0.016):
     return said
 
 
-def legs_laid(G, joints, skin, low=0.050, top=0.30, over=0.16, seed=7, log=print):
+def legs_laid(G, joints, skin, low=0.050, top=0.41, over=0.15, seed=7, log=print):
     """The last foot of a trouser leg laid round the shin again by its pattern, hanging straight down to the shoe: the drape
     often leaves an end flattened, folded or standing off beside the boot. Above `top` metres from the hem the drape stays."""
     rng, said = np.random.default_rng(seed), []
@@ -1803,12 +1803,13 @@ def legs_laid(G, joints, skin, low=0.050, top=0.30, over=0.16, seed=7, log=print
         phi = sg * th + np.angle(z_[sg])
         y1 = top + 0.02
         z1 = P[np.abs(y - y1) < 0.02, 2].mean()
-        s = min(1.0, (z1 - low) / y1)
+        s = min(1.07, (z1 - low) / y1)                             # a little short: let down, a little long: it breaks over the instep
         z = z1 - (y1 - y) * s
         front = np.cos(phi + np.pi / 2)                            # +1 at the shin, -1 at the calf
         ph = rng.random(6) * 6.28
-        bend = (0.0024 + 0.05 * (1 - s)) * np.exp(-((y - 0.085) / 0.065) ** 2) * np.sin(2 * np.pi * y / 0.060 + 1.1 * np.sin(phi + ph[0]) + ph[1]) * (0.55 + 0.45 * front)
+        bend = (0.0026 + 0.09 * max(0, 1 - s)) * np.exp(-((y - 0.085) / 0.065) ** 2) * np.sin(2 * np.pi * y / 0.060 + 1.1 * np.sin(phi + ph[0]) + ph[1]) * (0.55 + 0.45 * front)
         soft = 0.0030 * np.sin(2 * phi + ph[2] + 5 * y) + 0.0022 * np.sin(3 * phi + ph[3] - 7 * y) + 0.0012 * np.sin(5 * phi + ph[4] + 9 * y)
+        soft = soft + 0.0024 * np.sin(2 * np.pi * (y + 0.028 * np.sin(phi + ph[0])) / 0.105 + ph[1] + phi) * np.exp(-((y - 0.24) / 0.10) ** 2)      # a few slanting ones down the calf
         r = wide / (2 * np.pi) + bend + soft
         aim = np.c_[axis(z) + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1) + [0, 0.004], z + 0.004 * np.sin(phi + ph[5]) * np.clip(1 - y / 0.1, 0, 1)]
         k = np.clip((top - y) / over, 0, 1)
@@ -1920,6 +1921,8 @@ def outfit(cid, pose, names, name=None, log=print):
             close_sleeves(G[n], joints)
         if "folds" in how[n]:
             body_folds(G[n], joints, **how[n]["folds"])
+            no_pits(G[n], log=log)
+        elif how[n].get("pits"):
             no_pits(G[n], log=log)
         if how[n].get("short"):
             even_hems(G[n])

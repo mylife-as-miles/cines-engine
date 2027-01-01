@@ -33,7 +33,9 @@ elif [ "${1:-}" = title ]; then
   mkdir -p out/send; cp "$O/title.mp4" "out/send/The title.mp4"; cp "$O/title_phone.mp4" "out/send/The title - phone.mp4"; cp "$O/title.png" "out/send/The title.png"; ls -la out/send/The\ title*
 else
   python3 edit/cut.py --quiet; run $locked $PY audio/tools/parts.py --out out/score/stems_voice --only effects || exit      # the effects lie where the pictures have them today
-  film --from 0.01 --to 0.07 --without 0.06 --out "$O/opening.mp4" || exit
-  film --from 0.01 --to 0.07 --out "$O/opening_narrator.mp4" || exit
-  for f in opening opening_narrator; do run $locked $PY edit/check.py "$O/$f.mp4" --from 0.01 --to 0.07; done
+  # As a piece of its own it holds the whole title to the end of its clip and the music rings out; in the film the next sentence begins there.
+  film --from 0.01 --to 0.07 --spare --soft-end 0.8 --without 0.06 --out "$O/opening.mp4" || exit
+  film --from 0.01 --to 0.07 --spare --soft-end 0.8 --out "$O/opening_narrator.mp4" || exit
+  run $locked $PY edit/check.py "$O/opening.mp4" --from 0.01 --to 0.07 --spare --without 0.06
+  run $locked $PY edit/check.py "$O/opening_narrator.mp4" --from 0.01 --to 0.07 --spare
 fi

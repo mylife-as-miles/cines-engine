@@ -286,7 +286,7 @@ def draws_curtain(sk):
     """A nurse at the free edge of a curtain she has just drawn: the right hand is closed on it, 1.40 m high, 0.38 m before her
     and 0.31 m to her right; the other arm hangs."""
     k, st, f, want = standing(sk, "l", free=(0.165, -0.075), soft=-14)
-    st.update({**arms("r", clavicle=(0, -8, -9), upperarm=(-26, -4, -36), lowerarm=(0, 0, -48), hand=(-6, 0, 2)), **hanging("l", -8, 12, 8), "head": (-9, 1, 2)})
+    st.update({**arms("r", clavicle=(0, -8, -9), upperarm=(-26, -4, -36), lowerarm=(0, 0, -48), hand=(-6, 0, 2)), **hanging("l", -8, 13, 8, 19), "head": (-9, 1, 2)})      # the arm hangs clear of a wide straight top
     want += [point(grip("r"), [-0.31, -0.38, 1.40], 0.010), pointing(palm("r"), (0.92, 0.25, 0.0), 16), pointing(along("r"), (0.02, -0.76, 0.64), 18)]
     return Pose(st, f + ARM("r"), want, dict(left=EASY, right=fingers(48, 62, 28, fan=(0.95, 1, 1.03, 1.06), thumb=(10, 18), opposition=46)), note=draws_curtain.__doc__)
 

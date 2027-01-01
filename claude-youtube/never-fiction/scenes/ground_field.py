@@ -11,7 +11,9 @@ measured once. Light, shade and bounce need no field here: Cycles follows the re
     F.grit(1500)                                           # small stones and crumbs that collect along it
 
 How much grows where is worked out once, in numbers, and kept in one picture (red mould, green moss, blue damp, alpha the ground's height);
-a material only reads it and adds one fine noise for the ragged edge. Joints between slabs are the stage's own affair: nothing is added there.
+a material only reads it and adds one fine noise for the ragged edge. Joints between slabs are the stage's own affair: nothing is added in them.
+
+    F.pave(("flags",), ("kerb",), ("road",), gutter)       # the paving itself: grime along the slabs' edges, damp that dries in patches, lichen, gum, silt in the gutter
 """
 import math
 
@@ -92,16 +94,16 @@ class Field:
         s.z = np.asarray(ground(gx, gy), np.float32)
         s.name, s.grown = name, {}
 
-    def _slice(s, me, M, hit):
+    def _slice(s, me, M, hit, levels=LEVELS):
         me.calc_loop_triangles(); nt = len(me.loop_triangles)
         if not nt: return 0
         v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
         t = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("vertices", t); t = t.reshape(-1, 3)
         x0, y0, x1, y1 = s.box; h = v[:, 2] - np.asarray(s.ground(v[:, 0], v[:, 1])); H = h[t]
         xs, ys = v[t, 0], v[t, 1]
-        ok = (H.min(1) < LEVELS[-1]) & (H.max(1) > LEVELS[0]) & (xs.max(1) > x0) & (xs.min(1) < x1) & (ys.max(1) > y0) & (ys.min(1) < y1)
+        ok = (H.min(1) < levels[-1] + 1e-6) & (H.max(1) > levels[0] - 1e-6) & (xs.max(1) > x0) & (xs.min(1) < x1) & (ys.max(1) > y0) & (ys.min(1) < y1)
         t, H = t[ok], H[ok]; total = 0
-        for L in LEVELS:
+        for L in levels:
             q = (H.min(1) < L) & (H.max(1) >= L)
             if not q.any(): continue
             T, D = t[q], H[q] - L; P = np.full((len(T), 3, 2), np.nan)
@@ -207,6 +209,47 @@ class Field:
             F = N.math("MULTIPLY", N.ramp(w, 0.25, 0.85), N.ramp(N.noise(P, 21, 4), 0.38, 0.66))
             for b in s._skins(mat): s._lay(N, b, fine, D, G, W, N.math("MULTIPLY", F, low))
 
+    def pave(s, slabs, kerbs=(), road=(), gutter=None, seams=("flags",), lichen=26, gum=0.9, seed=11):
+        """The paving away from walls: slabs are darker and duller along some of their edges, dry in patches, carry lichen; the gutter keeps silt.
+        slabs, kerbs, road: materials; seams: the meshes whose outlines are the joints; gutter(x, y): metres from the kerb's face out into the road, below 0 on the footway;
+        lichen, gum: spots for each square metre."""
+        hit = np.zeros((s.h, s.w), bool)
+        for o in bpy.data.objects:
+            if o.type == "MESH" and not o.hide_render and o.name.split(".")[0] in seams: s._slice(o.data, np.array(o.matrix_world), hit, (-0.012,))
+        near = lambda d, to: (lambda t: t * t * (3 - 2 * t))(np.clip(1 - d / np.maximum(to, 1e-4), 0, 1)); step = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1)
+        d = distances(hit, int(0.12 / s.cell)) * s.cell; broad, mid = s._fbm(0.9, seed), s._fbm(0.10, seed + 1)
+        E = near(d, 0.010 + 0.085 * step(0.35, 0.85, broad) * (0.35 + 0.9 * mid)) ** 0.8 * (0.35 + 0.65 * step(0.30, 0.60, broad))
+        W = step(0.47, 0.60, s._fbm(0.62, seed + 2) * 0.75 + s._fbm(0.09, seed + 3) * 0.25); G = np.zeros_like(E); X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; out = np.ones_like(E)
+        if gutter:
+            a = np.asarray(gutter(*np.meshgrid(X, Y)), np.float32); G = near(a, 0.05 + 0.24 * broad + 0.10 * mid) ** 0.6 * (a > -0.03); out = np.clip(-a / 0.02, 0, 1)
+        rs = np.random.RandomState(seed); P = np.zeros_like(E); area = (s.box[2] - s.box[0]) * (s.box[3] - s.box[1]); bed = step(0.50, 0.72, s._fbm(0.45, seed + 4)) ** 1.5; n = int(area * (lichen * 5 + gum))
+        for k, (x, y) in enumerate(zip(rs.uniform(0, s.w - 1, n), rs.uniform(0, s.h - 1, n))):                     # lichen + , gum -
+            old = k >= area * gum
+            if old and rs.uniform() > bed[int(y), int(x)]: continue
+            r = (0.005 + 0.017 * rs.uniform() ** 2.5 if old else rs.uniform(0.009, 0.017)) / s.cell; q = int(r + 2); i0, i1, j0, j1 = max(int(y) - q, 0), min(int(y) + q + 1, s.h), max(int(x) - q, 0), min(int(x) + q + 1, s.w)
+            jj, ii = np.meshgrid(np.arange(j0, j1), np.arange(i0, i1)); a = np.arctan2(ii - y, jj - x); v = np.clip(r * (1 + 0.16 * np.sin(3 * a + k) + 0.10 * np.sin(5 * a + 2 * k)) - np.hypot(ii - y, jj - x) + 0.5, 0, 1); z = P[i0:i1, j0:j1]
+            np.copyto(z, np.maximum(z, v * rs.uniform(0.45, 1.0)) if old else np.where(v > 0, -v, z))
+        px = np.stack([E * out, G, W * out, P * out], 2).astype(np.float32)
+        for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:] = 0.0
+        im = bpy.data.images.new(s.name + " paving", s.w, s.h, alpha=True, float_buffer=True, is_data=True); im.alpha_mode = "CHANNEL_PACKED"; im.pixels.foreach_set(px.ravel()); im.update(); im.pack(); s.paving = px
+        for mat in s._mats((*slabs, *kerbs, *road)):
+            N = _Nodes(mat); P_ = N.new("ShaderNodeNewGeometry").outputs["Position"]; m = N.new("ShaderNodeMapping", vector_type="TEXTURE"); N.put(m.inputs["Vector"], P_); m.inputs["Location"].default_value = (*s.box[:2], 0); m.inputs["Scale"].default_value = (s.box[2] - s.box[0], s.box[3] - s.box[1], 1)
+            t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0]); c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"]); e, g_, w = c.outputs; p = t.outputs["Alpha"]
+            fine = N.noise(P_, 190, 3); rag = N.math("MULTIPLY", N.math("SUBTRACT", fine, 0.5), 0.8)
+            for b in s._skins(mat):
+                col, ro = _was(b.inputs["Base Color"]), _was(b.inputs["Roughness"])
+                if s._mats(road) and mat in s._mats(road):                                                # silt: fine, dark, dull, a little higher than the tarmac
+                    k = N.ramp(N.math("ADD", g_, rag), 0.24, 0.66); col = N.mix(N.math("MULTIPLY", k, 0.95), col, N.mix(fine, (0.014, 0.011, 0.008, 1), (0.080, 0.064, 0.044, 1))); ro = N.lerp(k, ro, 0.95)
+                    N.put(b.inputs["Coat Weight"], N.math("MULTIPLY", _was(b.inputs["Coat Weight"]), N.math("SUBTRACT", 1.0, k))); N.put(b.inputs["Specular IOR Level"], N.lerp(k, _was(b.inputs["Specular IOR Level"]), 0.15)); h = N.math("MULTIPLY", k, N.math("ADD", N.math("MULTIPLY", fine, 0.8), 0.3))
+                else:
+                    k = N.ramp(N.math("ADD", e, N.math("MULTIPLY", rag, 0.9)), 0.16, 0.80); col = N.tint(N.math("MULTIPLY", w, 0.62), col, (0.50, 0.51, 0.50, 1)); ro = N.lerp(N.math("MULTIPLY", w, 0.6), ro, 0.46)
+                    col = N.mix(N.math("MULTIPLY", k, 0.78), col, N.mix(fine, (0.020, 0.018, 0.014, 1), (0.075, 0.070, 0.056, 1))); ro = N.lerp(k, ro, 0.93)
+                    old, new = N.ramp(N.math("ADD", p, N.math("MULTIPLY", rag, 0.7)), 0.25, 0.55), N.ramp(N.math("MULTIPLY", p, -1.0), 0.3, 0.7); col = N.mix(N.math("MULTIPLY", old, 0.72), col, N.mix(fine, (0.20, 0.21, 0.18, 1), (0.47, 0.48, 0.42, 1))); col = N.mix(N.math("MULTIPLY", new, 0.8), col, (0.045, 0.045, 0.047, 1))
+                    ro = N.lerp(old, ro, 0.95); h = N.math("SUBTRACT", N.math("ADD", N.math("MULTIPLY", old, 0.35), N.math("MULTIPLY", new, 0.3)), N.math("MULTIPLY", N.math("MULTIPLY", k, fine), 0.3))
+                N.put(b.inputs["Base Color"], col); N.put(b.inputs["Roughness"], ro); u = N.new("ShaderNodeBump"); u.inputs["Distance"].default_value = 0.004; u.inputs["Strength"].default_value = 0.8; N.put(u.inputs["Height"], h)
+                if b.inputs["Normal"].is_linked: N.put(u.inputs["Normal"], _was(b.inputs["Normal"]))
+                N.put(b.inputs["Normal"], u.outputs[0])
+
     def foot(s, *names, rise=0.14, moss=0.05):
         """What stands there: splashed mud, a green film fading upward, and some moss at the very bottom."""
         im = s.grow()[0]
@@ -232,9 +275,9 @@ class Field:
         b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.2; u = N.new("ShaderNodeBump"); u.inputs["Distance"].default_value = 0.0035; N.put(u.inputs["Height"], f); N.put(b.inputs["Normal"], u.outputs[0])
         me.materials.append(m); o = bpy.data.objects.new("moss", me); bpy.context.scene.collection.objects.link(o); return o
 
-    def grit(s, count=1500, size=(0.0016, 0.0062), reach=0.05, seed=4, where=None):
-        """Small stones and crumbs, thick along things, thin away from them. where: only in this box."""
-        rs = np.random.RandomState(seed); k = np.exp(-s.d / reach) * (s.d > s.cell * .5); g = rs.uniform(0, 1, (s.h // 9 + 2, s.w // 9 + 2)); k *= np.kron(g, np.ones((9, 9)))[:s.h, :s.w] ** 2
+    def grit(s, count=1500, size=(0.0016, 0.0062), reach=0.05, seed=4, where=None, along=None):
+        """Small stones and crumbs, thick along things, thin away from them. where: only in this box; along: a map of its own, how thick where."""
+        rs = np.random.RandomState(seed); k = np.exp(-s.d / reach) * (s.d > s.cell * .5) if along is None else along.astype(np.float64); g = rs.uniform(0, 1, (s.h // 9 + 2, s.w // 9 + 2)); k *= np.kron(g, np.ones((9, 9)))[:s.h, :s.w] ** 2
         if where:
             X = s.box[0] + (np.arange(s.w) + .5) * s.cell; Y = s.box[1] + (np.arange(s.h) + .5) * s.cell; k *= ((X > where[0]) & (X < where[2]))[None] * ((Y > where[1]) & (Y < where[3]))[:, None]
         c = np.cumsum(k.ravel()); i = np.searchsorted(c, rs.uniform(0, c[-1], count)); iy, ix = np.divmod(i, s.w)

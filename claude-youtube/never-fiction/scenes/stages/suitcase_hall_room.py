@@ -349,7 +349,7 @@ def right_wall():
     ware.bowl("key_dish", x - 0.082, 0.130, zt, 0.056, 0.026, "pottery", turn=20)
     rng = np.random.default_rng(4)
     for i in range(3):
-        g = k.empty("key_at", (x - 0.086 + 0.006 * i, 0.128 + 0.006 * i, zt + 0.018 + 0.0028 * i), 40 + 55 * i, tilt=(rng.uniform(-8, 8), rng.uniform(-8, 8)))
+        g = k.empty("key_at", (x - 0.086 + 0.006 * i, 0.128 + 0.006 * i, zt + 0.0169 + 0.0027 * i), 40 + 55 * i, tilt=(rng.uniform(-8, 8), rng.uniform(-8, 8)))
         an = np.linspace(0, 2 * np.pi, 24, endpoint=False)
         k.tube("key_bow", np.stack([0.0095 * np.cos(an) - 0.020, 0.0085 * np.sin(an), np.zeros(24)], 1), 0.0014, M["key"], 8, parent=g, closed=True)
         k.block("key_blade", (0.032, 0.0062, 0.0020), (0.0045, 0, 0), M["key"], 0.0005, parent=g)

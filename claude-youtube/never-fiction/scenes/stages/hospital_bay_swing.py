@@ -89,6 +89,7 @@ class Cloth:
         have = B.sum(-1) > 0
         self.under = np.where((reach & have)[..., None], B, A)                              # behind the cloth: the plate without it
         self.top, self.she, self.mask = A, she[..., None], mask
+        self.soiled, self.worst, self.seen = (mask > 0.02) & ~(reach & have), 0, 0.0       # where the picture behind the cloth still has the cloth in it
         ys, xs = np.nonzero(reach)
         self.box = (ys.min(), ys.max() + 1, xs.min(), xs.max() + 1)
 
@@ -121,6 +122,9 @@ class Cloth:
         c = np.maximum(cv2.remap(self.colour[y0:y1, x0:x1], px, py, **near), 0)
         a = np.clip(cv2.remap(self.mask[y0:y1, x0:x1], px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0, 1)[..., None]
         shade = np.clip(1.0 - 0.95 * cv2.remap(slope.astype(np.float32), px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0.72, 1.28)[..., None]
+        bare = (a[..., 0] < 0.95) & (self.she[y0:y1, x0:x1, 0] < 0.95)
+        self.worst = max(self.worst, int((bare & self.soiled[y0:y1, x0:x1]).sum()))
+        self.seen = max(self.seen, float((bare & (self.mask[y0:y1, x0:x1] > 0.5)).sum()) / self.mask.size)
         out = self.under.copy()
         out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a) + c * shade * a
         out = out * (1 - self.she) + self.top * self.she
@@ -129,6 +133,13 @@ class Cloth:
         for s, w in rl.BLOOM:
             o += w * self.p._blur(top, s * self.h / 1080.0)
         return self.p.print(np.maximum(o, 0.0))
+
+
+def sound(q):
+    """Nothing that the cloth uncovers may come from a picture that had the cloth or her in it."""
+    print(f"CHECK the cloth uncovers at most {100 * q.seen:.2f} % of the picture, all of it from the plate without it; {q.worst} pixels come from a picture with the cloth still in it", flush=True)
+    if q.worst > 20:
+        raise SystemExit("the clip would show the cloth twice")
 
 
 def make(full, cloth, bare, out, seconds=5.6, fps=24.0, size=(1920, 1080), gains=None, force=1.0, still=None):
@@ -140,16 +151,19 @@ def make(full, cloth, bare, out, seconds=5.6, fps=24.0, size=(1920, 1080), gains
     if still:
         for t, png in still:
             rl.write(big(q.picture(t)), png, sharp + grade)
-        return
+        return sound(q)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    part = out.replace(".mp4", ".part.mp4")
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade.replace("allf=u", "allf=t+u") + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", part], stdin=subprocess.PIPE)
     n = int(round(seconds * fps))
     for i in range(n):
         pipe.stdin.write(rl.raw(big(q.picture(i / fps)), 7 + i).tobytes())
     pipe.stdin.close()
     if pipe.wait():
         raise SystemExit("ffmpeg failed")
+    sound(q)
+    os.replace(part, out)
     print("SWING", out, n, "pictures", flush=True)
 
 

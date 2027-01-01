@@ -616,9 +616,9 @@ def knife(name, x, y, z, turn, m="steel"):
     u = np.linspace(0, 1, 26)
     edge, back = -0.0085 * np.sin(np.pi * np.clip(0.18 + 0.66 * u, 0, 1)) ** 0.7 * (1 - u ** 7 * 0.45), 0.0070 - 0.0035 * u ** 4
     yy = -0.008 + 0.112 * u
-    V = []
-    for z0, dz in ((0.0034, 0.0), (0.0034, 0.0012)):
-        V += [np.stack([edge, yy, np.full(26, z0 + dz * 0.5)], 1), np.stack([back, yy, np.full(26, z0 + dz)], 1)]
+    V, low = [], 0.0034 - 0.0031 * u                             # the blade comes down to the cloth at its tip: the handle is the thick end
+    for dz in (0.0, 0.0012):
+        V += [np.stack([edge, yy, low + dz * 0.5], 1), np.stack([back, yy, low + dz], 1)]
     V = np.concatenate(V)
     i = np.arange(25)
     F = np.concatenate([np.stack([i + 52, i + 78, i + 79, i + 53], 1), np.stack([i, i + 1, i + 27, i + 26], 1), np.stack([i, i + 52, i + 53, i + 1], 1), np.stack([i + 26, i + 27, i + 79, i + 78], 1), np.array([[25, 77, 103, 51], [0, 26, 78, 52]])])

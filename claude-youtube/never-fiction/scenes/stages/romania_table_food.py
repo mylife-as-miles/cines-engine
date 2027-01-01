@@ -404,7 +404,7 @@ def half_shell(name, loc, rot, seed=1, kernel=False, parent=None):
         u = V / np.linalg.norm(V, axis=1, keepdims=True)
         g = np.abs(fractal(u[:, 0] * 2.4 + seed, u[:, 2] * 2.2 + u[:, 1] * 1.5, 450 + seed, 3)) * 2
         d = 1 - 0.22 * np.clip(1 - g * 2.2, 0, 1) - 0.25 * np.exp(-(u[:, 0] / 0.10) ** 2)
-        k.mesh(name + "_nut", u * d[:, None] * np.array((0.0128, 0.0105, 0.0155)) - (0, 0.001, 0), G, M["kernel"], parent=h)
+        k.mesh(name + "_nut", u * d[:, None] * np.array((0.0128, 0.0105, 0.0155)) - (0, 0.0044, 0), G, M["kernel"], parent=h)
     return h
 
 

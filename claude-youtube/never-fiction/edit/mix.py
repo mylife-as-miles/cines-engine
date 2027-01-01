@@ -98,7 +98,9 @@ def parts(cut, n, say):
 
 
 def key(cut, without=()):
-    st = lambda f: [f, os.path.getsize(f), int(os.path.getmtime(f))] if os.path.exists(f) else [f]
+    def st(f):                                                        # what is in them, not when they were written: parts that come out the same need no new mix
+        if not os.path.exists(f): return [f]
+        with open(f, "rb") as h: return [os.path.basename(f), hashlib.file_digest(h, "sha1").hexdigest()]
     files = [P(r["file"]) for r in cut["rows"] if r.get("file")] + [P(r["clip"]["file"]) for r in cut["rows"] if r.get("clip")] + [os.path.join(folder(cut), x) for x in [p + ".wav" for p in PARTS] + ["stems.json"]]
     return hashlib.sha1(json.dumps([VERSION, VOICE, FILM, PEAK, cut["frames"], [[r["id"], r["t"], r["said"], r.get("voice"), r.get("clip")] for r in cut["rows"]], [st(f) for f in files], sorted(without)], sort_keys=True).encode()).hexdigest()
 

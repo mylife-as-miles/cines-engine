@@ -11,6 +11,7 @@ its length, its move or its print has changed. --silent leaves the sound out, --
 shots that are ready and says what it waits for. --without 0.06 leaves the narrator's line of that row out (a real voice that is there is heard).
 --lead-in 1.2 begins so many seconds earlier, with the end of the shot before, if that one is final.
 --soft-end 1.3 lets the sound go in the last seconds: for a part that is looked at alone, because in the film the music goes on there.
+--spare lets the last shot run on to the end of its clip, without the words that begin there in the film: for a part that is shown alone.
 --look sheet.png makes no film: it puts the first, middle and last frame of every shot into one picture, in seconds.
 
 On the shared machine (it stops after GFX_BUDGET seconds and goes on in its next turn):
@@ -161,9 +162,9 @@ def make(s, spec, size, f, hold):
     words = captions(s)
     over = lambda vf: ["-vf", f"{vf},{TO_YUV}"] if not words else [x for q in words for x in ("-i", q)] + ["-filter_complex", layers(vf, len(words), size), "-map", "[v]"]
     if p["source"] == "a":
-        have = frames_in(P(p["file"]))
+        late = p.get("from", 0); have = frames_in(P(p["file"])) - late
         if have < n: note = f"its clip has {have} pictures, the cut needs {n}: the last one is held for {(n - have) / FPS:.1f} s"
-        cmd = ["-i", P(p["file"]), *over(f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30")]
+        cmd = ["-i", P(p["file"]), *over((f"trim=start_frame={late},setpts=PTS-STARTPTS," if late else "") + f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30")]
     elif p["source"] == "real":                                       # real footage: as it is, whole, on a dark ground if it has another shape
         a = C.load(os.path.join(HERE, "real.json"))[p["row"]]
         cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(p["clip"]), *over(f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30")]
@@ -186,7 +187,7 @@ def look(cut, take, size, out):
         s = cut["shots"][k]; p, n = s["picture"], s["frames"]; row = []; at = (0, n // 2, n - 1)
         how = M.of(hold, s)
         if p["source"] in ("a", "real"):
-            f, t0 = (P(p["file"]), 0.0) if p["source"] == "a" else (P(p["clip"]), C.load(os.path.join(HERE, "real.json"))[p["row"]]["from"] + p["offset"])
+            f, t0 = (P(p["file"]), p.get("from", 0) / FPS) if p["source"] == "a" else (P(p["clip"]), C.load(os.path.join(HERE, "real.json"))[p["row"]]["from"] + p["offset"])
             row = [check.grab(f, t0 + i / FPS, size) for i in at]
         else:
             frame, vf, note = still(s, M.spec(cut["shots"], k), size, how)
@@ -220,9 +221,17 @@ def waits(s):
     if p["source"] not in "ab": return "no final picture yet" + (f" (now: {p['file']})" if p.get("file") else "")
     if rule.startswith("clip") and p["source"] != "a": return "it is being filmed: no clip yet"
     old = rule.removeprefix("clip").strip()
-    if p["source"] == "a" and (n := C.clip_length(P(p["file"]))) < s["frames"]: return f"{p['file']} cannot be read" if not n else f"{p['file']} has {n} pictures, the cut needs {s['frames']}"
+    if p["source"] == "a" and (n := C.clip_length(P(p["file"]))) < s["frames"] + p.get("from", 0): return f"{p['file']} cannot be read" if not n else f"{p['file']} has {n} pictures, the cut needs {s['frames'] + p.get('from', 0)}"
     if old and os.path.getmtime(P(p["file"])) < calendar.timegm(time.strptime(old, "%Y-%m-%d %H:%M")): return f"{p['file']} is the old version"
     if p["source"] == "b" and not p.get("depth") and s["place"] != "photo": return f"{p['file']} has no depth"
+
+
+def spare(cut, k):
+    """The cut with shot k running on to the end of its clip, for a piece that is shown on its own; how many frames that adds; the rows that would begin in them."""
+    s = cut["shots"][k]; n = C.clip_length(P(s["picture"]["file"])) - s["picture"].get("from", 0) - s["frames"] if s["picture"]["source"] == "a" else 0
+    if n <= 0: return cut, 0, []
+    long = dict(s, frames=s["frames"] + n, end=s["end"] + n, seconds=round((s["frames"] + n) / FPS, 3), piece="_spare")
+    return dict(cut, shots=cut["shots"][:k] + [long] + cut["shots"][k + 1:]), n, [r["id"] for r in cut["rows"] if s["end"] / FPS - .03 <= r["t"] < (s["end"] + n) / FPS]
 
 
 def frames_in(f):
@@ -245,17 +254,18 @@ def segments(cut, take, size, again=False):
     book = os.path.join(d, "made.json"); made = C.load(book, {})
     hold, out, new = M.settings(), [], 0
     for k in take:
-        s = cut["shots"][k]; spec = M.spec(cut["shots"], k); f = os.path.join(d, s["id"] + ".mp4")
+        s = cut["shots"][k]; spec = M.spec(cut["shots"], k); name = s["id"] + s.get("piece", ""); f = os.path.join(d, name + ".mp4")
         how = M.of(hold, s)
         key = hashlib.sha1(json.dumps(recipe(s, spec, size, how), sort_keys=True).encode()).hexdigest()[:16]
         out.append(f)
-        if not again and made.get(s["id"], [0])[0] == key and os.path.exists(f): continue
+        if not again and made.get(name, [0])[0] == key and os.path.exists(f): continue
         if new and time.time() - START > BUDGET: print(f"gives the machine back after {time.time() - START:.0f} s, {len(out) - 1} of {len(take)} shots are there", flush=True); sys.exit(3)
         t = time.time(); note = make(s, spec, size, f + ".part.mp4", how); os.replace(f + ".part.mp4", f)
-        made[s["id"]] = [key, note]; new += 1
+        made[name] = [key, note]; new += 1
         json.dump(made, open(book + ".tmp", "w"), indent=0, sort_keys=True); os.replace(book + ".tmp", book)
         print(f"{s['id']:7s} {s['frames']:4d} frames  {s['picture']['source']:4s} {s['place']}/{s['cam']}  {s['move'] or 'footage'}  {time.time() - t:.1f} s{'  ' + note if note else ''}", flush=True)
-    return out, [f"  {cut['shots'][k]['id']:7s} {made[cut['shots'][k]['id']][1]}" for k in take if made[cut["shots"][k]["id"]][1]]
+    names = [(cut["shots"][k]["id"], cut["shots"][k]["id"] + cut["shots"][k].get("piece", "")) for k in take]
+    return out, [f"  {i:7s} {made[x][1]}" for i, x in names if made[x][1]]
 
 
 # ------------------------------------------------------------------------------------------------ the film
@@ -282,7 +292,7 @@ def phone(f, out, kbits=1600):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--from", dest="a"); a.add_argument("--to", dest="b"); a.add_argument("--only"); a.add_argument("--size", default="1920x1080")
-    for k in ("silent", "phone", "as-planned", "again", "final"): a.add_argument("--" + k, action="store_true")
+    for k in ("silent", "phone", "as-planned", "again", "final", "spare"): a.add_argument("--" + k, action="store_true")
     a.add_argument("--out"); a.add_argument("--look", metavar="PICTURE"); a.add_argument("--without", default=""); a.add_argument("--lead-in", type=float, default=0); a.add_argument("--soft-end", type=float, default=0); a = a.parse_args()
     without = [x for x in a.without.split(",") if x]
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
@@ -299,6 +309,8 @@ def main():
         if wait:
             if ready: segments(cut, ready, size, a.again)
             print(f"{len(ready)} of {len(take)} shots are final. Not joined; it waits for:\n" + "\n".join(f"  {i:7s} {w}" for i, w in wait.items())); sys.exit(4)
+    film_cut, more = cut, 0
+    if a.spare: cut, more, late = spare(cut, take[-1]); without += [i for i in late if i not in without]
     files, notes = segments(cut, take, size, a.again)
     def note(head, lines):
         if lines: open(os.path.join(OUT, f"missing{'_planned' if a.as_planned else ''}.txt"), "a", encoding="utf8").write(f"\n{head}\n" + "\n".join(lines) + "\n")
@@ -316,7 +328,7 @@ def main():
     elif a.lead_in: print("no lead-in: the shot before is not final yet")
     if not a.silent:
         import mix
-        sound, heard = mix.make(cut, t0, t1, os.path.join(OUT, "sound", name), without); note("SOUND", ["  " + x for x in heard])
+        sound, heard = mix.make(film_cut, t0, t1, os.path.join(OUT, "sound", name), without); note("SOUND", ["  " + x for x in heard])
         if a.soft_end: soft = os.path.join(OUT, "sound", name + "_soft.wav"); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", sound, "-af", f"afade=t=out:st={t1 - t0 - a.soft_end:.4f}:d={a.soft_end}:curve=hsin", "-c:a", "pcm_s24le", soft], check=True); sound = soft
     join(files, sound, f)
     n, want = frames_in(f), sum(cut["shots"][k]["frames"] for k in take) + extra

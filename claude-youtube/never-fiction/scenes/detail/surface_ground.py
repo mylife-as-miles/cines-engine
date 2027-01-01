@@ -19,10 +19,12 @@ def drive_night(cam=None):
     import drive_night_street as st
     F = gf.Field((-5.6, -10.6, 14.5, 0.6), ground=st.ground, skip=("leaf", "leaves", "grass", "puddle", "kerb", "tape", "flower", "bouquet", "flag", "joint", "plot", "weed", "shrub", "manhole", "gully", "tyre", "patrol"), on=("flags", "drive", "kerbs"))
     paved = lambda x, y: np.abs(np.abs(st.lane(x, y)[1]) - st.HALF - st.FOOT / 2 - 0.05) < st.FOOT / 2                      # the footways only
+    F.pave(("flags",), ("kerb",), ("road",), lambda x, y: st.HALF - np.abs(st.lane(x, y)[1]), seams=("flags", "kerbs"))
     F.weather("flags", "drive concrete", "kerb")
     F.foot("galvanised", "metal paint", "brickwork", "brick", "edging")
     F.cushions(where=(2.6, -9.0, 14.0, -2.0), keep=paved)
     F.grit(2200, where=(1.0, -9.5, 12.5, -2.0))
+    F.grit(3600, (0.0014, 0.0050), seed=5, along=F.paving[..., 1] ** 2)                                                 # silt and crumbs in the gutter
     return [F]
 
 

@@ -4,7 +4,8 @@
   "at: row -> seconds. instead: how long a real recording's row was while the narrator stood in for it; when the recording comes, everything after it moves by the difference.",
   "Written again when the music is written for another cut.",
   "joined: shots whose length in frames the next shot's clip goes on from, because both are one move. If one changes, the next clip must be filmed again; edit/cut.py says so.",
-  "picture leads: shots whose picture comes in so many frames before their row, in the pause after the sentence before. Only the cut moves: rows, voices and music stay. A sound that belongs to the picture goes with it: make the effects again (parts.py --only effects)."
+  "picture leads: shots whose picture comes in so many frames before their row, in the pause after the sentence before. Only the cut moves: rows, voices and music stay. A sound that belongs to the picture goes with it: make the effects again (parts.py --only effects).",
+  "picture waits: the other way round, so many frames after the plan's cut: the picture before stays. 0.05b: the kitchen comes in the pause before 'So what did he leave out?'. If the clip is joined to the next one, it starts so much later in itself that it still ends where the next one goes on."
  ],
  "at": {
   "0.07": 35.566,
@@ -45,6 +46,9 @@
  },
  "picture leads": {
   "0.02a": 16
+ },
+ "picture waits": {
+  "0.05b": 23
  },
  "joined": {
   "0.05b": [69, "0.06a"],

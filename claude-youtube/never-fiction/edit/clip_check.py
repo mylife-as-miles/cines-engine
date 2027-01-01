@@ -89,7 +89,7 @@ def clip(f, want):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("clips", nargs="+"); a.add_argument("--sheet"); a = a.parse_args()
-    need = {s["id"]: s["frames"] for s in json.load(open(os.path.join(HERE, "cut.json"), encoding="utf8"))["shots"]}; fine, rows = True, []
+    need = {s["id"]: s["frames"] + s["picture"].get("from", 0) for s in json.load(open(os.path.join(HERE, "cut.json"), encoding="utf8"))["shots"]}; fine, rows = True, []
     for f in a.clips:
         ok, n = clip(f, need.get(os.path.splitext(os.path.basename(f))[0])); fine &= ok
         if a.sheet and n: import check; rows.append([check.grab(f, i / 24, (640, 360)) for i in (0, n // 2, n - 1)])

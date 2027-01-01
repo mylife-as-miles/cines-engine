@@ -298,7 +298,7 @@ def laid(on):
         k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
     k.only("night street set", lambda: dinner_kept(o))
     k.only("night street set -near", lambda: mug("mug_hers", (-1.172, -0.115, o(-1.172, -0.115)), 145, "mug blue"))
-    k.only("night street set -near", lambda: ware.knife("k_knife", -1.180, 0.015, o(-1.180, 0.015), 180 - 2))
+    k.only("night street set -near", lambda: ware.knife("k_knife", -1.184, 0.034, o(-1.184, 0.034, -0.0009), 180 - 2))
     k.only("night street -place", lambda: waiting(o))
     k.only("set", lambda: other_place(o))
     k.only("dusk", lambda: coffee(o))
@@ -316,8 +316,8 @@ def other_place(o):
     """The table before the evening: the second place, across from hers, as plain as hers."""
     hx, hy = -1.036, -0.600
     ware.plate("plate_his", hx, hy, o(hx, hy), "plate", turn=-50)
-    ware.fork("fork_his", hx - 0.158, hy - 0.010, o(hx - 0.158, hy - 0.010), -2)
-    ware.knife("knife_his", hx + 0.158, hy - 0.008, o(hx + 0.158, hy - 0.008), 2)
+    ware.fork("fork_his", hx - 0.158, hy - 0.010, o(hx - 0.158, hy - 0.010, -0.0003), -2)
+    ware.knife("knife_his", hx + 0.158, hy - 0.008, o(hx + 0.158, hy - 0.008, -0.0002), 2)
     mug("mug_his", (hx + 0.142, hy + 0.148, o(hx + 0.142, hy + 0.148)), -20, "mug his", r=0.043, h=0.086)
 
 
@@ -329,8 +329,8 @@ def dinner_kept(o):
     up = ware.plate("cover", hx + 0.003, hy - 0.002, z + 0.0243 + 0.0236, "plate", turn=-35)
     up.rotation_euler = (math.pi + math.radians(0.9), math.radians(0.7), math.radians(35))
     k.empty("cover_mark", (hx, hy - 0.05, z + 0.045))
-    ware.fork("k_fork", hx + 0.166, hy + 0.004, o(hx + 0.166, hy + 0.004) + 0.0086, 180 + 2)
-    soft.folded_napkin("k_napkin", (hx + 0.168, hy + 0.002, o(hx + 0.168, hy + 0.002)), 86, w=0.145, d=0.082)
+    ware.fork("k_fork", hx + 0.166, hy + 0.004, o(hx + 0.166, hy + 0.004) + 0.0072, 180 + 2)
+    soft.folded_napkin("k_napkin", (hx + 0.168, hy + 0.002, o(hx + 0.168, hy + 0.002, 0.0)), 86, w=0.145, d=0.082)
 
 
 def waiting(o):
@@ -489,12 +489,13 @@ def clutter():
     for i in range(6):
         b = rng.uniform(0, 6.28)
         tip = np.array((x + 0.075 * math.cos(b), y + 0.055 * math.sin(b), z + rng.uniform(0.26, 0.31)))
-        foot = np.array((x - 0.030 * math.cos(b), y - 0.030 * math.sin(b), z + 0.012))
+        foot = np.array((x - 0.030 * math.cos(b), y - 0.030 * math.sin(b), z + 0.0064))
         k.tube("wooden_spoon", [foot, foot + (tip - foot) * 0.80, tip], [0.0052, 0.0058, 0.0050], M["peg wood"], 10)
         o = k.mesh("spoon_head", *k.ball_geo(1.0, 20, 12), M["peg wood"])
         o.location, o.scale, o.rotation_euler = tip, (0.024, 0.007, 0.034), (0.15, 0.1, b + 1.57)
     # the rack with the washing-up of one dinner
-    x, y = -0.390, 1.160
+    x, y, top = -0.390, 1.160, z
+    z -= 0.0080                                                    # its wires stand on the worktop
     for i in range(9):
         xx = x - 0.160 + 0.040 * i
         k.tube("rack_wire", k.curve([(xx, y - 0.140, z + 0.030), (xx, y - 0.135, z + 0.012), (xx, y, z + 0.010), (xx, y + 0.135, z + 0.012), (xx, y + 0.140, z + 0.030)], 4), 0.0019, M["chrome"], 6)
@@ -506,19 +507,20 @@ def clutter():
     for i, (dx, r, m) in enumerate(((-0.095, 0.118, "plate"), (-0.015, 0.118, "plain white"))):
         o = ware.plate(f"rack_plate_{i}", x + dx, y + 0.005, z + 0.012 + r * 0.985, m, r)
         o.rotation_euler = (0, math.radians(82), 0.03 * i)
-    g = mug("rack_mug", (x + 0.105, y + 0.055, z + 0.104), 30, "mug cream")
+    g = mug("rack_mug", (x + 0.105, y + 0.055, z + 0.1045), 30, "mug cream")
     g.rotation_euler = (math.pi, 0, 0.5)
-    o = ware.tumbler("rack_glass", x + 0.110, y - 0.055, z + 0.112)
+    o = ware.tumbler("rack_glass", x + 0.110, y - 0.055, z + 0.1121)
     o.rotation_euler = (math.pi, 0, 0)
+    z = top
     # washing-up liquid, sponge
     x, y = 0.475, 1.375
     k.lathe("soap_bottle", k.curve([(0.0, 0.0), (0.027, 0.0), (0.030, 0.006), (0.030, 0.110), (0.022, 0.150), (0.012, 0.165), (0.012, 0.172), (0.0, 0.172)], 5), M["soap"], 48).location = (x, y, z)
     k.lathe("soap_cap", [(0.0, 0.172), (0.0135, 0.172), (0.0135, 0.188), (0.006, 0.194), (0.005, 0.206), (0.0, 0.206)], M["magnet white"], 24).location = (x, y, z)
-    k.block("sponge", (0.095, 0.060, 0.026), (0.560, 1.300, z + 0.018), M["sponge"], 0.006, rot=(0, 0, 0.35))
-    k.block("scourer", (0.095, 0.060, 0.007), (0.560, 1.300, z + 0.0345), M["scourer"], 0.002, rot=(0, 0, 0.35))
+    k.block("sponge", (0.095, 0.060, 0.026), (0.560, 1.300, z + 0.0173), M["sponge"], 0.006, rot=(0, 0, 0.35))
+    k.block("scourer", (0.095, 0.060, 0.007), (0.560, 1.300, z + 0.0338), M["scourer"], 0.002, rot=(0, 0, 0.35))
     # on the sill: a pot of basil
-    x, y, zs = -0.250, 1.515, room.WIN["z0"]
-    k.lathe("herb_pot", k.curve([(0.0, 0.0), (0.034, 0.0), (0.045, 0.070), (0.049, 0.072), (0.049, 0.084), (0.044, 0.084), (0.042, 0.072), (0.0, 0.070)], 4), M["pot"], 44).location = (x, y, zs)
+    x, y, zs = -0.250, 1.493, room.WIN["z0"]
+    k.lathe("herb_pot", k.curve([(0.0, 0.0), (0.034, 0.0), (0.045, 0.070), (0.049, 0.072), (0.049, 0.084), (0.044, 0.084), (0.042, 0.072), (0.0, 0.070)], 4), M["pot"], 44).location = (x, y, zs + 0.0049)
     parts = []
     for i in range(95):
         a, r = rng.uniform(0, 6.28), 0.065 * math.sqrt(rng.random())

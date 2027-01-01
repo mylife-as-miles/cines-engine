@@ -384,7 +384,7 @@ def jar(loc):
     """A screw-top jar with coins and keys' worth of nothing in it."""
     p = holder("jar", loc)
     lathe("jar glass", [(0, 0.0), (0.030, 0.0), (0.034, 0.004), (0.0345, 0.078), (0.029, 0.088), (0.029, 0.098), (0.0268, 0.098), (0.0268, 0.088), (0.0320, 0.077), (0.0315, 0.006), (0, 0.005)], M["jar glass"], 56, parent=p, smooth=50)
-    lathe("jar lid", [(0, 0.1085), (0.026, 0.1085), (0.0312, 0.1060), (0.0318, 0.092), (0.0300, 0.092), (0.0300, 0.1040), (0, 0.1050)], M["jar lid"], 56, parent=p, smooth=35)
+    lathe("jar lid", [(0, 0.1018), (0.026, 0.1018), (0.0312, 0.0993), (0.0318, 0.0885), (0.0300, 0.0885), (0.0300, 0.0974), (0, 0.0981)], M["jar lid"], 56, parent=p, smooth=35)
     rng = random.Random(8)
     for k in range(34):
         c = lathe("coin", [(0, 0), (0.0100, 0), (0.0105, 0.0006), (0.0100, 0.0014), (0, 0.0014)], M["chrome"] if k % 3 else M["copper"], 20, parent=p, smooth=30)

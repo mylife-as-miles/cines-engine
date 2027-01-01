@@ -111,10 +111,14 @@ def look_up(K, A, B, T, Q, at, R, s, sh, w, h, hi, him, first, tol):
 CONE = 1920 / 36.0 * (22 / 4.0) * 22 / (2923 - 22)                                            # the lens's softness: pixels of a 1920 picture x |z - 2.92| / z
 
 
+LINE = np.s_[852:908, 904:1214]
+
+
 @nb.njit(parallel=True, cache=True)
-def borders(Z, scale, out, inn):
+def borders(Z, him, scale, out, inn):
     """Where a nearer thing ends before a farther one, and the pixels beside that line which a print mixes from both (out: on the
-    far thing, inn: on the near one, in pixels of a 1920 picture, more where the lens is soft). Gives marks and the near thing's depth."""
+    far thing, inn: on the near one, in pixels of a 1920 picture, more where the lens is soft). Only what moves against what lies behind
+    it: him, and things far before others; a handle or a groove in the door stays as printed. Gives marks and the near thing's depth."""
     h, w = Z.shape
     J, Mk, N = np.zeros((h, w), np.uint8), np.zeros((h, w), np.uint8), np.zeros((h, w), np.float32)
     for band in nb.prange(8):
@@ -126,6 +130,8 @@ def borders(Z, scale, out, inn):
                         continue
                     a, b = Z[y, x], Z[y1, x1]
                     if abs(a - b) <= 0.022 + 3 * min(abs(a - Z[y0, x0]), abs(b - Z[y2, x2])):
+                        continue
+                    if not (him[y, x] or him[y1, x1]) and abs(a - b) < 0.4:
                         continue
                     J[y, x] = J[y1, x1] = 1
                     near, far = min(a, b), max(a, b)
@@ -144,8 +150,9 @@ def borders(Z, scale, out, inn):
 
 
 @nb.njit(parallel=True, cache=True)
-def beside(want, good, Z, him, far):
-    """For every wanted pixel the nearest good one of the same surface (own depth, him or the place): flat index, -1 if none."""
+def beside(want, good, Z, him, K, N, far):
+    """For every wanted pixel the nearest good one of the same surface (own depth, him or the place, and for the place the same way
+    it faces, N of triangle K): flat index, -1 if none."""
     h, w = Z.shape
     I = np.full((h, w), -1, np.int32)
     for y in nb.prange(h):
@@ -159,7 +166,11 @@ def beside(want, good, Z, him, far):
                 for k in range(-r, r + 1):
                     for yy, xx in ((y - r, x + k), (y + r, x + k), (y + k, x - r), (y + k, x + r)):
                         if 0 <= yy < h and 0 <= xx < w and good[yy, xx] and him[yy, xx] == him[y, x] and abs(Z[yy, xx] - Z[y, x]) < 0.05 * Z[y, x]:
-                            d = (yy - y) ** 2 + (xx - x) ** 2
+                            d = (yy - y) ** 2 + (xx - x) ** 2 + (200 * (Z[yy, xx] - Z[y, x])) ** 2    # a groove is not the board beside it
+                            if not him[y, x]:
+                                a, b = K[y, x], K[yy, xx]
+                                c = N[a, 0] * N[b, 0] + N[a, 1] * N[b, 1] + N[a, 2] * N[b, 2]
+                                d += 400 * (1 - c)
                             if d < best:
                                 best, I[y, x] = d, yy * w + xx
     return I
@@ -206,15 +217,29 @@ class Shot:
         self.at = [np.concatenate([self.V, so.way(self.MV, **p)]) for p in so.POSES]
         self.cams = [frame_of(c) for c in so.CAMS]
         self.size = (W, H)
+        a, b, c = (np.concatenate([self.V, self.MV])[self.T[:, i]] for i in range(3))
+        self.N = np.cross(b - a, c - a).astype(np.float32)
+        self.N /= np.maximum(np.linalg.norm(self.N, axis=1, keepdims=True), 1e-12)
         self.plate, self.silver = [], []
         for P, c in zip(self.at, so.CAMS):
             Z, K, _, _ = draw(seen(P, c, *self.size), self.T, *self.size, 8)
             him = K >= self.first
             self.silver.append(((self.kind[np.maximum(K, 0)] == 1) & (K >= 0)).astype(np.float32))
-            J, Mk, _ = borders(Z, 1.0, 3.2, 2.6)
+            J, Mk, _ = borders(Z, him, 1.0, 3.2, 2.6)
+            Mk[:, :9] = 1                                                                           # a stick just outside the picture is soft into it
             E = np.pad(Z, 1, mode="edge")
             slope = np.minimum(abs(E[1:-1, 2:] - Z), abs(Z - E[1:-1, :-2])) + np.minimum(abs(E[2:, 1:-1] - Z), abs(Z - E[:-2, 1:-1]))
-            self.plate.append((beside(Mk == 1, Mk == 0, Z, him, 24), cv2.dilate(J, np.ones((3, 3), np.uint8)), Z + 1.5 * slope, him))
+            round_ = cv2.dilate(Z, np.ones((3, 3), np.uint8))
+            hi = np.maximum(Z + 1.5 * slope, np.where((round_ - Z < 0.4) & ~him, round_, 0))
+            Mk[LINE], J[LINE], hi[LINE] = 0, 0, Z[LINE] + 0.25                                      # the light under the door glows into what is beside it: left as printed
+            n = self.N[np.maximum(K, 0)]                                                            # near the lens a stick's top runs softly into the rail: no clean colour there
+            fold = np.zeros(Z.shape, np.uint8)
+            fold[:, 1:] |= (n[:, 1:] * n[:, :-1]).sum(-1) < 0.4
+            fold[1:] |= (n[1:] * n[:-1]).sum(-1) < 0.4
+            fold = cv2.dilate(fold * (Z < 1.7).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+            I = beside(Mk == 1, (Mk == 0) & (fold == 0), Z, him, K, self.N, 24)
+            hi[:, :9][I[:, :9] < 0] = -1                                                            # nothing clean left at the picture's edge: not seen
+            self.plate.append((I, cv2.dilate(J, np.ones((3, 3), np.uint8)), hi, him))
 
     def maps(self, u, **how):
         """For the picture at camera u (0..1) and this state of him: for each plate x, y and whether it sees; and where he is."""
@@ -222,23 +247,34 @@ class Shot:
         P = np.concatenate([self.V, so.way(self.MV, **how)])
         Z, K, A, B = draw(seen(P, between(u), w, h), self.T, w, h, 8)
         M = [look_up(K, A, B, self.T, Q, c[0], c[1], c[2], c[3], *self.size, d[2], d[3], self.first, 0.03) for Q, c, d in zip(self.at, self.cams, self.plate)]
-        self.Z, self.him = Z, K >= self.first
-        _, self.soft, self.near = borders(Z, float(self.fine), 1.5, 1.5)
+        self.Z, self.him, self.K = Z, K >= self.first, K
+        _, self.soft, self.near = borders(Z, self.him, float(self.fine), 1.5, 1.5)
         return M, K
 
     def mixed(self, M, lin, s):
         """The two plates (linear, already W x H) laid on the shapes and mixed: s of the second. Each plate first gets clean edges
         (what a print mixes at an outline is taken from the same surface beside it); the outline itself is drawn anew here."""
         tot, den = None, None
-        good = np.maximum(M[0][2], M[1][2]) > 0.5
+        c0, c1 = M[0][2] > 0.5, M[1][2] > 0.5
+        good, both = c0 | c1, c0 & c1
         for (X, Y, C), L, k, (I, J, _, _) in zip(M, lin, (1 - s, s), self.plate):
             L = taken(L, I)
-            g = (C * (k + 0.004)).astype(np.float32)
+            g = np.where(C > 0.5, k + 0.004, C * 1e-5).astype(np.float32)                           # what a plate does not see counts only where nobody sees it
             hard = cv2.remap(J, X, Y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)[..., None] > 0
             p = np.where(hard, cv2.remap(L, X, Y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE), cv2.remap(L, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)) * g[..., None]
             tot, den = (p, g) if tot is None else (tot + p, den + g)
-        q = taken((tot / den[..., None]).astype(np.float32), beside(~good, good, self.Z, self.him, 110))
-        f = self.fine                                                                               # the lens: near things end softly, he almost sharply
+        q, f = (tot / den[..., None]).astype(np.float32), self.fine
+        lost = np.where(c0 & ~c1, s, np.where(c1 & ~c0, 1 - s, 0.0))                                 # seen by one plate alone, in which his shadow lies elsewhere:
+        lost = np.clip((lost - 0.08) / 0.4, 0, 1).astype(np.float32)                                # a narrow strip takes the light of what lies beside it
+        I = beside(lost > 0, both, self.Z, self.him, self.K, self.N, 12 * f)
+        at = np.flatnonzero(I.ravel() >= 0)
+        of = I.ravel()[at]
+        w = q.shape[1]
+        far = np.hypot(at // w - of // w, at % w - of % w) / f
+        g = (lost.ravel()[at] * np.clip((11 - far) / 5, 0, 1))[:, None]
+        v = q.reshape(-1, 3)
+        v[at] = v[at] * (1 - g) + v[of] * g
+        q = taken(q, beside(~good, good, self.Z, self.him, self.K, self.N, 110))                                    # the lens: near things end softly, he almost sharply
         m = cv2.GaussianBlur(self.soft.astype(np.float32), (0, 0), 0.6 * f)
         n = np.where(self.near > 0, self.near, 2.5)
         k = np.clip((CONE * np.abs(n - 2.923) / n - 1.0) / 5.0, 0, 1).astype(np.float32)
@@ -339,5 +375,35 @@ def main(a):
             print(f"  {j / FPS:.2f} s mean {(t[-1] @ np.array((.0722, .7152, .2126))).mean():.1f}", flush=True)
         cv2.imwrite(o("--sheet", ""), np.vstack([np.hstack(t[k:k + 3]) for k in range(0, 12, 3)]))
         return
-    k = mv.roll((enc(picture(j)) for j in range(n)), (W, H), out, vf, FPS, (W, H))
+    if "--share" in a:                                                                              # "k/n": my share of the pictures, kept beside the others; who ends last prints them all
+        i, m = (int(q) for q in o("--share", "").split("/"))
+        keep = o("--keep", "")
+        os.makedirs(keep, exist_ok=True)
+        mine = os.path.join(keep, f"share{i}.u16")
+        with open(mine + ".part", "wb") as fh:
+            for j in range(n * i // m, n * (i + 1) // m):
+                fh.write(enc(picture(j)).tobytes())
+                if j % 12 == 0:
+                    print(f"  picture {j}", flush=True)
+        os.replace(mine + ".part", mine)
+        P = [os.path.join(keep, f"share{q}.u16") for q in range(m)]
+        if not all(os.path.exists(q) for q in P):
+            print("OFFICER share", i, "done", flush=True)
+            return
+        try:
+            os.mkdir(os.path.join(keep, "printing"))
+        except FileExistsError:
+            return
+
+        def pictures():
+            for q in P:
+                x = np.memmap(q, np.uint16, "r").reshape(-1, H, W, 3)
+                for y in x:
+                    yield np.array(y)
+        k = mv.roll(pictures(), (W, H), out, vf, FPS, (W, H))
+        for q in P:
+            os.remove(q)
+        os.rmdir(os.path.join(keep, "printing"))
+    else:
+        k = mv.roll((enc(picture(j)) for j in range(n)), (W, H), out, vf, FPS, (W, H))
     print(f"OFFICER film {out}: {k} pictures", flush=True)

@@ -84,6 +84,9 @@ new production; add to it after one.
 | The same ended render still wrote "exit 0" in its log, and would have been taken for done | A script says it is finished only after testing that the picture is there (`set -o pipefail`, then `test -s`) |
 | The first ground test measured everything rightly and changed 0.3 of 255 | A before and after that shows no visible difference is reported as that, and not sent as an improvement |
 | The opening's shots and a title stood behind long renders with the same rank, and the machine worked for later chapters first | What the author waits for gets rank 1, by itself; the line is read again whenever something new is promised |
+| Four helpers put 24 jobs in line at once; a waiting job is stopped after two hours, so many died without having started | A helper queues only what can start within the hour, one job each while the line is long; the line is the lead's to order |
+| A sheet of enlarged details looked clean, and the whole picture still had a pale patch on a bed and torn scraps at a door frame | Look at the details and at the whole picture, at the first, the middle and the last frame that the cut shows |
+| An opening cut fell in the middle of a phrase | Compare every cut with the words; where a question is asked, the answer's picture arrives in the pause before it |
 
 ## Protecting people
 

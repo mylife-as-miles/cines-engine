@@ -40,6 +40,7 @@ PAUSE = 0.45                                                         # after a l
 HIS_VOICE = ("2.21", "2.24", "2.26", "4.03")                         # rows in which he himself is heard: 4.16 speaks of his voice
 AFTER_REAL = {"4.03": 0.5}                                           # half a second of nothing before the cut to gold; other recordings: PAUSE
 INSTEAD = {"2.27b": ("hospital_bay", "him_far", "night")}            # a shot whose picture has another name than the plan gives it (the lead, 1 January)
+BEFORE = 6 / 24                                                       # seconds of picture and room before the first word: telephones and websites swallow the first tenth, and the ear needs a moment
 MARKS = {"2.08b": {"lets go": 0.30, "strikes": 1.35, "strikes again": 1.50}, "2.10a": {"the television stops": 1.25}, "2.29a": {"the television goes off": 0.75}}      # seconds into a clip, for the sound
 LANDS = {"2.08b": ("strikes", 0.30)}                                 # this mark comes so many seconds after the row's last word: the shot starts where that makes it start
 P = lambda *a: os.path.join(ROOT, *a)
@@ -250,6 +251,8 @@ def build(as_planned=False):
     real = {k: v for k, v in (load(os.path.join(HERE, "real.json"), {}) or {}).items() if not k.startswith("_")}
     rows, gone = rows_now(script, takes_now(), real, as_planned)
     if not as_planned: rows = settle(rows, load(os.path.join(HERE, "keep.json")))
+    for r in rows: r.update(t=r["t"] + BEFORE, said=r["said"] + BEFORE, end=r["end"] + BEFORE)       # everything moves together; keep.json's times are the ones without it
+    for g in gone: g["t"] = round(g["t"] + BEFORE, 3)
     by = {}
     frame = lambda t: int(round(t * FPS + 1e-6))
     plan = [dict(q, **dict(zip(("place", "cam", "state"), INSTEAD[q["id"]]))) if q["id"] in INSTEAD else q for q in plan]
@@ -277,11 +280,15 @@ def build(as_planned=False):
             m = {**table_marks.get({"2.22a": "owner_phone_days"}.get(q["id"], cam), {}), **MARKS.get(q["id"], {})} if place != "real" else {}
             if m: s["marks"] = m
             shots.append(s)
-    leads = {} if as_planned else (load(os.path.join(HERE, "keep.json")) or {}).get("picture leads", {})
-    for before, s in zip(shots, shots[1:]):                           # the picture is there before its words
-        n = leads.get(s["id"], 0)
-        if n: assert 0 < n < before["end"] - before["start"], f"keep.json: {s['id']} cannot come {n} frames earlier"; before["end"] -= n; s["start"] -= n
+    shots[0]["start"] = 0
+    keep = {} if as_planned else load(os.path.join(HERE, "keep.json")) or {}
+    for before, s in zip(shots, shots[1:]):                           # the picture is there before its words, or waits for a pause
+        n = keep.get("picture leads", {}).get(s["id"], 0) - keep.get("picture waits", {}).get(s["id"], 0)
+        if n: before["end"] -= n; s["start"] -= n; assert before["end"] > before["start"] and s["end"] > s["start"], f"keep.json: {s['id']} cannot come {n} frames earlier"
     for s in shots: s.update(frames=s["end"] - s["start"], seconds=round((s["end"] - s["start"]) / FPS, 3))
+    for s in shots:                                                   # a clip that the next one goes on from ends where that one begins: a shorter shot starts later in it
+        late = keep.get("joined", {}).get(s["id"], [0])[0] - s["frames"]
+        if late > 0 and s["picture"]["source"] == "a": s["picture"]["from"] = late
     # one move through several shots
     for i, s in enumerate(shots):
         before = on.get(s["id"])
@@ -437,8 +444,8 @@ def missing(cut, f):
         if note: L.append(f"  {s['id']:7s} {name:44s} {'; '.join(note)}")
     halves_ = [(a, b) for a, b in zip(S, S[1:]) if b.get("goes_on") == "same camera" and (a["picture"]["source"] == "a") != (b["picture"]["source"] == "a")]
     if halves_: L += ["", "ONE MOVE, TWO SOURCES  look at the cut: one half is a finished clip, the other is moved here"] + [f"  {a['id']} > {b['id']}" for a, b in halves_]
-    now = {s["id"]: s["frames"] for s in S}
-    torn = [f"  {i} has {now[i]} frames, {after} was filmed to go on after {n}: film it again" for i, (n, after) in (load(os.path.join(HERE, "keep.json")) or {}).get("joined", {}).items() if i in now and now[i] != n]
+    now, skip = {s["id"]: s["frames"] for s in S}, {s["id"]: s["picture"].get("from", 0) for s in S}
+    torn = [f"  {i} has {now[i]} frames, {after} was filmed to go on after {n}: film it again" for i, (n, after) in (load(os.path.join(HERE, "keep.json")) or {}).get("joined", {}).items() if i in now and now[i] + skip[i] != n]
     if torn and not cut["as_planned"]:
         L += ["", "ONE MOVE, NO LONGER JOINED"] + torn
         print("\n".join(["a clip no longer goes on from the one before it:"] + torn), file=sys.stderr)

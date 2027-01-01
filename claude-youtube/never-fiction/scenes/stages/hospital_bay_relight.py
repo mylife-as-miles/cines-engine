@@ -442,8 +442,9 @@ def _warp():
 
     @numba.njit(cache=False)
     def fill(mx, my, z, reach):
-        """What the camera newly sees behind an edge: the farther neighbour goes on, mirrored."""
+        """What the camera newly sees behind an edge: the farther neighbour goes on, mirrored. Also how wide each gap is."""
         H, W = z.shape
+        gap = np.zeros((H, W), np.int32)
         for j in range(H):
             i = 0
             while i < W:
@@ -456,6 +457,7 @@ def _warp():
                 l, r = i - 1, e
                 left = l >= 0 and (r >= W or z[j, l] <= z[j, r])
                 for c in range(i, e):
+                    gap[j, c] = e - i
                     if left:
                         o = max(l - (c - l), 0)
                         if abs(mx[j, o] - mx[j, l]) > 2.0 * (c - l) + 2 or z[j, o] <= 0:
@@ -467,8 +469,15 @@ def _warp():
                             o = r
                         mx[j, c], my[j, c] = mx[j, o], my[j, o]
                 i = e
-        return mx, my
-    return lay, fill
+        return mx, my, gap
+
+    def across(mx, my, z, reach):
+        """A gap is closed along its shorter way: beside an upright edge from the side, under a level one from above or below."""
+        ay, ax, g2 = fill(my.T.copy(), mx.T.copy(), z.T.copy(), reach)
+        mx, my, g1 = fill(mx, my, z, reach)
+        up = g2.T < g1
+        return np.where(up, ax.T, mx), np.where(up, ay.T, my)
+    return lay, across
 
 
 def curve(t, over, start=True, end=True):
@@ -769,7 +778,8 @@ def spread(a, w):
         a, w = cv2.resize(a, (v, h), interpolation=cv2.INTER_AREA).reshape(h, v, -1), cv2.resize(w, (v, h), interpolation=cv2.INTER_AREA)
         big = np.maximum(w, 1e-6) / np.maximum(np.minimum(w * 2, 1), 1e-6)              # half a pixel full is enough to speak for it
         a, w = a / big[..., None], np.minimum(w * 2, 1)
-    f = a / np.maximum(w, 1e-6)[..., None]
+    mean = a.reshape(-1, a.shape[-1]).sum(0) / max(float(w.sum()), 1e-6)
+    f = a + (1 - np.minimum(w, 1))[..., None] * mean
     for a, w in reversed(steps):
         f = a + (1 - np.minimum(w, 1))[..., None] * cv2.resize(f, (w.shape[1], w.shape[0]), interpolation=cv2.INTER_LINEAR).reshape(*w.shape, -1)
     return f
@@ -864,7 +874,7 @@ class Sheets:
         dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
         flow = [dis.calc(tone[k], tone[k + 1], None) for k in range(len(tone) - 1)]
         y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-        q.update(steps=steps, flow=flow, gx=x, gy=y, box=cut)
+        q.update(steps=steps, flow=flow, gx=x, gy=y, box=cut, a=steps[0][0], F=steps[0][1])
         print(f"LIFE {len(steps)} steps of {w}x{h}, the largest step {max(np.percentile(np.hypot(*np.moveaxis(f, -1, 0)), 99.5) for f in flow):.1f} pixels", flush=True)
 
     def _now(self, q, gain, s):
@@ -909,6 +919,7 @@ class Sheets:
         if hand:
             hand.lay(lin, g, t)
         mx, my, *_ = mv.maps(e)
+        self.at = mx, my
         out = dec(cv2.remap(enc(lin), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT))
         cover = np.zeros((mv.H, mv.W), np.float32)
         for q in reversed(self.sheets):
@@ -1007,6 +1018,15 @@ class Walk:
         return e
 
 
+def route(o):
+    """The move's numbers. --arc: so much of the circle that the editor's rule gives."""
+    spec = o.get("--move", "")
+    spec = dict(spec) if isinstance(spec, dict) else numbers(spec)
+    if "--arc" in o and spec:
+        spec["arc"] = spec.get("arc", 0.0) * float(o["--arc"])
+    return spec
+
+
 def way(i):
     """<final>.way.json: where the clip's camera is in every picture of shot i, for hospital_bay_living.py."""
     npz, sec, o = ready(i, {})
@@ -1016,8 +1036,8 @@ def way(i):
         h, w = z[z.files[0]].shape[:2]
     t = np.arange(int(round(fps * float(o["--seconds"])))) / fps
     e = curve(t, sec, *(float(v) > 0 for v in o.get("--soft", "1/1").split("/")))
-    spec = o.get("--move", {})
-    mv = Move(spec if isinstance(spec, dict) else numbers(spec), npz, (1920, 1080), (w, h), float(o["--lens"]), cam["shift"], o.get("--plane"), e[-1], o.get("--zoom"))
+    apart = os.path.exists(npz.replace(".layers.npz", ".sheets.npz"))                # then the clip starts at the still itself, as in clip()
+    mv = Move(route(o), npz, (1920, 1080), (w, h), float(o["--lens"]), cam["shift"], o.get("--plane"), e[-1], None if apart else o.get("--zoom"), 0.0 if apart else 0.5)
     F = np.array(cam["looks"], float)
     R0 = np.cross(F, (0, 0, 1.0))
     R0 /= np.linalg.norm(R0)
@@ -1028,7 +1048,7 @@ def way(i):
         B, C = R @ A, np.array(cam["loc"]) + T @ A
         m = np.eye(4)
         m[:3, 0], m[:3, 1], m[:3, 2], m[:3, 3] = B[0], -B[1], -B[2], C
-        rows.append(dict(camera=np.round(m, 7).tolist(), lens=cam["lens"] * mv.room, shift=[cam["shift"][0] * mv.room, cam["shift"][1] * mv.room]))
+        rows.append(dict(camera=np.round(m, 7).tolist(), lens=cam["lens"] * (mv.room + mv.grow * k), shift=[v * (mv.room + mv.grow * k) for v in cam["shift"]]))
     json.dump(dict(fps=fps, over=sec, pictures=rows), open(npz.replace(".layers.npz", ".way.json"), "w"))
     print("WAY", i, len(rows), "pictures, enlarged", round(mv.room, 3), flush=True)
 
@@ -1045,8 +1065,7 @@ def clip(npz, out, o):
     whole = o.get("--program") in ("tv", "screen", "beacon", "wake", "walk")        # these say how bright a lamp is; the others how much of its light in the still is left
     base = {**{k: v for k, v in kept.get("gains", {}).items() if not (whole and k in frames[0])}, **parse(o.get("--gains"))}
     W, H = (int(v) for v in o.get("--deliver", f"{p.w}x{p.h}").split("x"))
-    spec = o.get("--move", "")
-    spec = spec if isinstance(spec, dict) else numbers(spec)
+    spec = route(o)
     goes = any(spec.get(k) for k in ("dolly", "arc", "truck", "lift"))
     boxes = o.get("--wind")
     span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
@@ -1077,7 +1096,8 @@ def clip(npz, out, o):
 
     def picture(i, g):
         if sheets:
-            return sheets.print(sheets.light(g, way[i], how[i] if lives else None, hand, t[i], f"picture {i}" if i in (len(t) - 1, int(round(span * fps)) - 1) or only else None))
+            d = sheets.print(sheets.light(g, way[i], how[i] if lives else None, hand, t[i], f"picture {i}" if i in (len(t) - 1, int(round(span * fps)) - 1) or only else None))
+            return walker.lay(d, i, g, *sheets.at) if walker else d
         lin, blown = light(g), None
         if figure:
             figure.lay(lin, g, how[i])
@@ -1103,17 +1123,19 @@ def clip(npz, out, o):
         elif (W, H) != (p.w, p.h):
             d = cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4)
         return d
+    part = out.replace(".mp4", ".part.mp4")                                          # whole, or not there
     if only:                                                                         # some pictures by themselves, as they will be in the clip
         for i in only:
             write(np.clip(picture(i, frames[i]), 0, 1), out.replace(".mp4", f"_{i:03d}.png"), sharp + grade)
         return
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", part], stdin=subprocess.PIPE)
     for i, g in enumerate(frames):
         pipe.stdin.write(raw(np.clip(picture(i, g), 0, 1), 7 + i).tobytes())
     pipe.stdin.close()
     if pipe.wait():
         raise SystemExit("ffmpeg failed")
+    os.replace(part, out)
     print("RELIGHT", out, len(frames), "pictures", f"{W}x{H}", flush=True)
 
 
@@ -1124,7 +1146,7 @@ RUN = dict(ROOM, run="2.00a", offset=981.88)                                    
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 LAB = dict(npz="teaching_lab/final_{cam}_day.layers.npz")
 SHOTS = {
-    "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=121),
+    "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=127, arc=0.5),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
     "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.370,1.287,2.162"),                 # frames 9, 31, 52
     "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,

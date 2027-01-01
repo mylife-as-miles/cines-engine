@@ -288,7 +288,7 @@ def shelf():
     lathe("pen tin", [(0, 0), (0.036, 0), (0.037, 0.003), (0.037, 0.098), (0.0355, 0.099), (0.0350, 0.006), (0, 0.006)], M["bed steel"], 48, loc=(W - 0.10, y1 - 0.295, z))
     for k in range(5):
         a, r = 1.3 * k, 0.018
-        tube("pen", [(W - 0.10 + r * math.cos(a), y1 - 0.295 + r * math.sin(a), z + 0.008), (W - 0.10 + 1.7 * r * math.cos(a + 0.4), y1 - 0.295 + 1.7 * r * math.sin(a + 0.4), z + 0.135 + 0.010 * k)], 0.0038, M[("pen blue", "black plastic", "book b", "white plastic", "book c")[k]], seg=8)
+        tube("pen", [(W - 0.10 + r * math.cos(a), y1 - 0.295 + r * math.sin(a), z + 0.0064), (W - 0.10 + 1.7 * r * math.cos(a + 0.4), y1 - 0.295 + 1.7 * r * math.sin(a + 0.4), z + 0.135 + 0.010 * k)], 0.0038, M[("pen blue", "black plastic", "book b", "white plastic", "book c")[k]], seg=8)
 
 
 def book(n, t, h, d, at, lean):
@@ -480,7 +480,7 @@ def easy_chair():
     # a mug on the arm nearer to us, by day a rucksack on the bed where the cover is turned back
     left = (-f[1], f[0])                                                            # the sitter's left hand
     w = things.CHAIR["half"] - 0.022
-    only("mug", things.mug((x + left[0] * w + 0.10 * f[0], y + left[1] * w + 0.10 * f[1], things.CHAIR["arm"]), 130))
+    only("mug", things.mug((x + left[0] * w + 0.10 * f[0], y + left[1] * w + 0.10 * f[1], things.CHAIR["arm"] + 0.0037), 130))
     holder("arm_focus", (x + left[0] * w, y + left[1] * w, things.CHAIR["arm"]))
     only("rucksack", things.rucksack((BEDC[0] + 0.28, BEDC[1] + 0.22, 0.512), -24))
 

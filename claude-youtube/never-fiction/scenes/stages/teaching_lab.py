@@ -420,7 +420,7 @@ def island():
         lathe("gas post", [(0.030, 0), (0.030, 0.006), (0.014, 0.014), (0.012, 0.075), (0.019, 0.082), (0.019, 0.108), (0.010, 0.116), (0, 0.117)], M["steel"], 32, loc=(-0.335, y, TOP))
         for s in (-1, 1):
             tube("gas nozzle", [(-0.335, y + s * 0.014, TOP + 0.096), (-0.335, y + s * 0.050, TOP + 0.098), (-0.335, y + s * 0.085, TOP + 0.086)], [0.0075, 0.0070, 0.0045], M["steel"], seg=14)
-            rbox("gas lever", (0.045, 0.010, 0.010), (-0.317, y + s * 0.032, TOP + 0.117), M["tray teal"], 0.003, 2)
+            rbox("gas lever", (0.045, 0.010, 0.010), (-0.317, y + s * 0.032, TOP + 0.1092), M["tray teal"], 0.003, 2)
 
 
 def island_two():
@@ -470,8 +470,8 @@ def sidebench():
     tube("swan neck", [(x0 + 0.065, sy, TOP + 0.01), (x0 + 0.065, sy, TOP + 0.30), (x0 + 0.095, sy, TOP + 0.385), (x0 + 0.175, sy, TOP + 0.395), (x0 + 0.225, sy, TOP + 0.335), (x0 + 0.230, sy, TOP + 0.265)], 0.0105, M["steel"], bend=0.09, seg=18)
     lathe("tap nozzle", [(0.0115, 0.0), (0.0125, -0.006), (0.0090, -0.040), (0.0065, -0.052), (0.0045, -0.052)], M["steel"], 24, loc=(x0 + 0.230, sy, TOP + 0.268))
     for s in (-1, 1):
-        tube("tap lever", [(x0 + 0.065, sy + s * 0.012, TOP + 0.060), (x0 + 0.072, sy + s * 0.050, TOP + 0.066), (x0 + 0.085, sy + s * 0.125, TOP + 0.074)], [0.008, 0.006, 0.0075], M["steel"], seg=12)
-        lathe("tap dot", [(0, 0.001), (0.005, 0.0)], M["cap red" if s > 0 else "box blue"], 16, loc=(x0 + 0.086, sy + s * 0.120, TOP + 0.083))
+        tube("tap lever", [(x0 + 0.065, sy + s * 0.004, TOP + 0.060), (x0 + 0.072, sy + s * 0.050, TOP + 0.066), (x0 + 0.085, sy + s * 0.125, TOP + 0.074)], [0.008, 0.006, 0.0075], M["steel"], seg=12)
+        lathe("tap dot", [(0, 0.001), (0.005, 0.0)], M["cap red" if s > 0 else "box blue"], 16, loc=(x0 + 0.086, sy + s * 0.120, TOP + 0.0808))
     # what was left there
     for k, (x, y, c) in enumerate(((-3.14, 3.80, "bottle blue"), (-3.20, 3.93, "bottle pink"), (-3.10, 4.05, "bottle clear"), (-3.17, 1.95, "bottle clear"), (-3.10, 2.08, "bottle blue"))):
         bottle(x, y, c, 20 * k)
@@ -492,7 +492,7 @@ def sidebench():
 def bottle(x, y, c, rz):
     """A wash bottle with its bent spout."""
     h = holder("bottle", (x, y, TOP), rz)
-    lathe("bottle body", [(0, 0.002), (0.034, 0.002), (0.038, 0.006), (0.0385, 0.030), (0.0385, 0.120), (0.036, 0.138), (0.024, 0.156), (0.0175, 0.160), (0.0175, 0.168)], M[c], 48, parent=h, smooth=45)
+    lathe("bottle body", [(0, 0.0008), (0.034, 0.0), (0.038, 0.004), (0.0385, 0.030), (0.0385, 0.120), (0.036, 0.138), (0.024, 0.156), (0.0175, 0.160), (0.0175, 0.168)], M[c], 48, parent=h, smooth=45)
     lathe("bottle cap", [(0.0205, 0.162), (0.0210, 0.164), (0.0210, 0.180), (0.0195, 0.183), (0.006, 0.186), (0, 0.186)], M["cap red" if c == "bottle pink" else "white plastic"], 40, parent=h)
     tube("bottle spout", [(0, 0, 0.180), (0, 0, 0.222), (0.016, 0, 0.246), (0.062, 0, 0.238), (0.088, 0, 0.226)], [0.0036, 0.0036, 0.0034, 0.0026, 0.0014], M["white plastic"], bend=0.012, parent=h, seg=10)
 
