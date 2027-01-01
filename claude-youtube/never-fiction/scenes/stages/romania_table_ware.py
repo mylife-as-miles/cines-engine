@@ -8,6 +8,7 @@ import bpy  # first
 import numpy as np
 
 import romania_table_kit as k
+import romania_table_layers as la
 import romania_table_shape as sh
 from romania_table_kit import M, CANDLE, smooth, fractal, noise
 
@@ -394,8 +395,11 @@ def tumbler(name, x, y, z, fill=0.0, drink="water", r=0.034, h=0.098):
     return ob
 
 
+BOTTLE_TOP = 0.297                                                 # where the cork's middle sits in the neck
+
+
 def bottle(name, x, y, z, fill=0.55):
-    """House wine in an old green bottle, no label, a cork stood beside it."""
+    """House wine in an old green bottle, no label."""
     inner = k.curve([(0.0, 0.0180), (0.018, 0.0130), (0.0305, 0.0085), (0.0338, 0.0200), (0.0340, 0.1000), (0.0338, 0.1750), (0.0290, 0.2050), (0.0160, 0.2300), (0.0108, 0.2500), (0.0100, 0.3010)], 6)
     outer = k.curve([(0.0118, 0.3030), (0.0146, 0.3000), (0.0146, 0.2900), (0.0130, 0.2870), (0.0134, 0.2500), (0.0190, 0.2310), (0.0325, 0.2070), (0.0368, 0.1770), (0.0370, 0.1000), (0.0368, 0.0120), (0.0340, 0.0010), (0.0290, 0.0), (0.0160, 0.0070), (0.0, 0.0120)], 6)
     ob = k.lathe(name, [(max(0.0, q[0]), q[1]) for q in np.concatenate([inner, outer])], M["green glass"], 80)
@@ -475,7 +479,8 @@ def candle(name, x, y, z, h=0.20, r=0.0108, seed=1, watts=1.0, size=1.0, lean=(0
     k.tube(name + "_wick", w + np.array((x, y, z + h)), np.linspace(0.00085, 0.00065, len(w)), M["wick"], 8)
     k.tube(name + "_ember", w[-5:] + np.array((x, y, z + h)), 0.00078, M["wick glow"], 8)
     p = (x, y, z + h + 0.0052)
-    flame(name + "_flame", p, size, lean, seed)
+    flame(name + "_flame", p, size, lean, seed)                    # this one is for mirrors and glasses; the one we look at is drawn by romania_table_alive
+    la.moving("flame", name, at=p, size=size, lean=lean, seed=seed, light=name, wide=0.060 * size, low=0.007, high=0.066 * size)
     li = k.light(name + "_light", "POINT", (x + lean[0] * 0.01, y + lean[1] * 0.01, z + h + 0.022 * size), CANDLE, watts, shadow_soft_size=0.0085)
     alive(li.data, "energy", watts, 0.10 * watts, 13.0, seed * 7.1)
     return (x, y, z + h + 0.020 * size)

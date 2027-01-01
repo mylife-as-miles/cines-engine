@@ -1,15 +1,25 @@
-"""Stage: the inside of the ordinary shared house of `drive_night`, the same night: a narrow hall with one cheap ceiling light,
-the street's cold lamp broken up in the front door's patterned glass, stairs with a worn carpet, coats, the post. Invented;
-nobody there; clean and ordinary, nothing in it that says anything happened. Doors carry no numbers: the keys do.
+"""Stage: the inside of the ordinary shared house of `drive_night`: a narrow hall with one cheap ceiling light, the street's
+cold lamp broken up in the front door's patterned glass, stairs with a worn carpet, coats, the post; upstairs a short landing
+and a shut bedroom door. Invented; nobody there; clean and ordinary. Doors carry no numbers: the keys do.
 
-Cameras
-    door_in   down the hall to the front door, its glass lit from the street
-    stairs    from the mat, low, up the stairs
-    landing   the upstairs passage: a bedroom door standing a hand's width open, only dark inside
-    shelf     the post and the keys, the door's cold glass out of focus behind
+What the narration says of this hall is never shown, and the pictures do not deny it either: `stairs`, `guest` and
+`front_door` are framed above the floor.
 
-Light groups: bulb (the ceiling light), street (the glass and what it throws), air (a breath of fill). `street` can breathe
-(a car's lights far off), `bulb` can flicker.
+Cameras (state)
+    landing     (police)   coming up the stairs: a shut door, white light under it, room for an officer's back
+    door_line   (evening)  the same door from the carpet: a line of light
+    front_door  (night)    the front door swinging shut, the street's light going out of the hall with it
+    stairs      (night)    the hall, empty, one cheap light
+    key         (night)    the night latch from inside: somebody outside turns a key, so the knob turns and the bolt draws back
+    mat         (night)    low over the mat: a key with a plain tag drops into the picture and lies still
+                (police)   STATE=police: the same key, the same place, the door open, blue light, room for boots
+    guest       (night)    from the doorstep: the guest at the foot of the stairs, seen from behind
+    door_in, shelf         spares
+
+Moving things run on one clock: pose(camera, t) sets everything to t seconds; AT=<t> in the environment does it for a still.
+Lights that can move without a new render are light groups: bulb (can flicker), pane (the street in the glass), street (what
+comes through the open door), blue (the patrol light), line0..line2 (a step behind the door darkens one after the other), air.
+SPOTS says who stands where; the empties guest_spot, officer_a_spot, officer_b_spot go there, -y of the empty is their front.
 """
 import math
 import os
@@ -39,20 +49,48 @@ def aimed(loc, aim, lens, shift=0.0, fstop=4.0, focus=None, **kw):
     return dict(loc=loc, aim=aim, lens=lens, shift_y=shift, fstop=fstop, focus=focus, **kw)
 
 
+def view(loc, az, el, lens, shift=0.0, fstop=4.0, focus=None, **kw):
+    """Look az degrees to the right of +y (into the house), el up."""
+    a, e = math.radians(az), math.radians(el)
+    return aimed(loc, (loc[0] + 10 * math.sin(a) * math.cos(e), loc[1] + 10 * math.cos(a) * math.cos(e), loc[2] + 10 * math.sin(e)), lens, shift, fstop, focus, **kw)
+
+
 CAMERAS = {
-    "door_in": aimed((0.28, 4.95, 1.28), (0.92, 0.2, 1.28), 28, -0.035, 5.6, "f_door", final_res=(1920, 1080)),
-    "stairs": aimed((0.33, 0.42, 1.02), (1.30, 3.30, 1.02), 24, 0.16, 5.6, "f_stairs", final_res=(1920, 1080)),
-    "landing": aimed((0.66, 5.05, UP + 1.38), (0.40, 1.9, UP + 1.38), 32, -0.045, 4.0, "f_landing", final_res=(1920, 1080)),
-    "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", final_res=(1920, 1080)),
+    "landing": view((1.52, 3.18, UP + 0.93), -10.0, -4.5, 24, 0.0, 4.0, "f_room", state="police"),
+    "door_line": aimed((0.90, 4.36, UP + 0.17), (1.33, 5.40, UP + 0.13), 32, 0.03, 2.8, "f_line", state="evening"),
+    "front_door": aimed((0.44, 3.60, 1.36), (0.80, 0.0, 1.33), 32, 0.030, 4.0, "f_door", state="night"),
+    "stairs": aimed((0.33, 0.24, 1.46), (1.00, 3.00, 1.80), 24, 0.0, 5.6, "f_stairs", state="night"),
+    "key": aimed((0.600, 0.370, 1.420), (0.408, -0.016, 1.338), 62, 0.0, 4.0, "f_latch", state="night"),
+    "mat": aimed((0.545, 0.880, 0.150), (0.712, 0.270, 0.062), 38, 0.03, 2.8, "f_key", state="night"),
+    "guest": aimed((0.80, -1.08, 1.53), (0.94, 1.20, 1.53), 32, 0.060, 2.8, "guest_spot", state="night", focus_up=1.45),
+    "door_in": aimed((0.28, 4.95, 1.28), (0.92, 0.2, 1.28), 28, -0.035, 5.6, "f_door", state="night"),
+    "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", state="night"),
 }
-GAINS = dict(bulb=1.0, street=1.0, air=1.0)
+for c in CAMERAS.values():
+    c["final_res"] = (1920, 1080)
+
+SPOTS = {                                                  # x, y, floor, the way they face (degrees right of +y)
+    "landing": dict(officer_a=(0.84, 4.70, UP, 28.0)),
+    "guest": dict(guest=(1.10, 1.04, 0.0, 12.0)),
+    "key": dict(guest=(0.66, -0.62, 0.0, 0.0)),
+    "mat": dict(officer_a=(0.92, -0.30, 0.0, 4.0), officer_b=(0.52, -0.85, -0.15, 0.0)),
+}
+LINE = ("line0", "line1", "line2")
+STATES = {
+    "night": dict(groups=("bulb", "pane", "street", "air")),
+    "evening": dict(groups=("bulb", "pane", "street", "air") + LINE),
+    "police": dict(groups=("bulb", "pane", "street", "air", "blue") + LINE),
+}
+GAINS = dict()
+STATE_GAINS = {"evening": dict(bulb=0.45)}
 TRIM = {}
+STILL = {"front_door": 1.45, "key": 1.10, "mat": 4.0}      # the moment a still shows, in seconds
+SET = {}
 
 
 def build(cast=True):
     t0 = time.time()
-    for n in ("bulb", "street", "air"):
-        lt.group(n)
+    lt.leash(float(os.environ.get("LEASH", 3.0)))
     paper, upper, ceil = mm.woodchip("#CDC3A8", 0.6), mm.woodchip("#C3BFAE", 0.4), mm.emulsion("#D8D4C8", 0.1)
     X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
     d0, d1, dh = hs.DOOR
@@ -96,7 +134,7 @@ def build(cast=True):
     hs.panel("up_ceiling", (0, well, UP + HU), X, Y, (W, LONG - well), [], ceil)
     nx = hs.SX0 - 0.018
     hs.worn_floor("up_floor", 0, nx + 0.02, well, 4.16, UP, mm.carpet(kind="hall"), [(0.48, well), (0.48, 4.2)], 0.24, (40, 110))
-    hs.worn_floor("up_floor2", 0, W, 4.12, LONG, UP + 0.0006, mm.carpet(kind="hall"), [(0.48, 4.0), (0.62, 4.6), (1.5, 4.5)], 0.26, (60, 60))
+    hs.worn_floor("up_floor2", 0, W, 4.12, LONG + 0.07, UP + 0.0006, mm.carpet(kind="hall"), [(0.48, 4.0), (0.62, 4.6), (1.5, 4.5)], 0.26, (60, 60))
     hs.skirting(B, uf, 0, nx, gaps=[(U1[0] - 0.07, U1[1] + 0.07)])
     hs.skirting(B, ub, 0, W, gaps=[(U2[0] - 0.07, U2[1] + 0.07)])
     hs.skirting(B, ur, 4.16, LONG, gaps=[(U3[0] - 0.07, U3[1] + 0.07)])
@@ -106,16 +144,15 @@ def build(cast=True):
     hs.casing(B, ur, *U3, 0, 1.98)
     B.obj("woodwork", mm.gloss("#D3CDBA", 0.5), shade=True, sharp=32)
     # ---- doors
-    _, glass, (gc, gw, gh) = hs.front_door(front, d0, d1, dh)
+    _, glass, blue, (gc, gw, gh), hinge = hs.front_door(front, d0, d1, dh)
+    hs.outside()
     hs.leaf("door_front_room", right, *D1, 0, 1.98, 1)
     hs.leaf("door_back_room", back, *D2, 0, 1.98, 0)
     hs.leaf("door_kitchen", right, *D3, 0, 1.98, 0)
-    hs.leaf("door_up_back", ub, *U2, 0, 1.98, 1)
+    hs.leaf("door_up_back", ub, *U2, 0, 1.98, 1, foot=0.0115)                                    # the room of `plain_room`
+    SET["line"] = hs.light_under(ub, *U2, 0.0115)
     hs.leaf("door_up_side", ur, *U3, 0, 1.98, 0)
-    hs.leaf("door_ajar", uf, *U1, 0, 1.98, 0, math.radians(7.4))                                 # a hand's width: 98 mm
-    dark = mt.dark(0.0015)
-    g.obj("dark_room", g.mesh("dark_room", [(x, y, z) for x in (-0.6, 1.6) for y in (well - 2.4, well - 0.125) for z in (UP, UP + 2.3)],
-                              [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (0, 2, 6, 4), (1, 5, 7, 3)], mats=dark))
+    hs.leaf("door_up_front", uf, *U1, 0, 1.98, 0)
     hs.stairs()
     hs.under_cupboard()
     # ---- what is left in a hall
@@ -139,9 +176,22 @@ def build(cast=True):
     side = g.point("bulb_side", (0.50, 2.18, H - 0.115), 4.0, BULB, 0.06)                          # what the drum gives sideways, up the well
     lt.group("bulb", shade, lamp, side)
     cold = g.area("street_in", (gc[0], 0.012, gc[2]), (gw * 0.96, gh * 0.96), 10.0, COLD, (gc[0] - 0.25, 1.6, 0.05), glossy=False)
-    lt.group("street", cold, glass)
-    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.1, 2.0, 0.9)), ("f_landing", (0.5, well, UP + 1.1)), ("f_shelf", (0.06, 1.52, 0.95))):
+    cold_blue = g.area("blue_in", (gc[0], 0.013, gc[2]), (gw * 0.96, gh * 0.96), 9.0, (0.03, 0.17, 1.0), (gc[0] + 0.5, 2.2, 2.0), glossy=False)
+    for o in (cold, cold_blue):
+        hs.hang(o, hinge)
+    lt.group("pane", cold, glass)
+    lt.group("blue", cold_blue, blue)
+    # the street lamp of drive_night, and a patrol car's light, for when the door stands open
+    lamp_out = g.spot("lamp_out", (10.9, -6.4, 4.9), 2600, (0.74, 0.87, 1.0), (0.7, 0.3, 0.5), 60, 0.4, 0.11)
+    near_out = g.area("sky_out", (1.6, -3.2, 3.4), (3.0, 2.0), 22.0, (0.55, 0.78, 1.0), (0.7, 0.4, 0.8), glossy=False)
+    lt.group("street", lamp_out, near_out)
+    lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))
+    for n, p in (("f_door", (0.8, 0.0, 1.3)), ("f_stairs", (1.0, 2.4, 1.4)), ("f_room", (1.36, LONG, UP + 0.4)), ("f_line", (1.33, LONG, UP + 0.02)), ("f_latch", tuple(hs.LATCH["knob_at"])), ("f_key", (0.700, 0.318, 0.025)), ("f_shelf", (0.06, 1.52, 0.95))):
         g.empty(n, p)
+    for who in ("guest", "officer_a", "officer_b"):
+        g.empty(who + "_spot", (1.10, 1.04, 0.0))
+    SET["key"], _ = hs.dropped_key()
+    SET["drop"] = [o for o in bpy.data.objects if o.parent == SET["key"]]
     w = bpy.data.worlds.new("hall")
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -149,15 +199,87 @@ def build(cast=True):
     bg.inputs[0].default_value, bg.inputs[1].default_value = (0.16, 0.30, 0.42, 1), 0.05
     w.lightgroup = "air"
     sk.render = render
-    print(f"  hall {time.time() - t0:.0f} s, {sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')} faces", flush=True)
+    print(f"  hall {time.time() - t0:.0f} s", flush=True)
+    lt.weigh(6)
+
+
+# ---------------------------------------------------------------- what moves
+def ease(a, b, x):
+    t = min(max((x - a) / (b - a), 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def pose(n, t, state="night"):
+    """Everything that moves in the shot of camera n, t seconds in."""
+    L = hs.LATCH
+    door = knob = draw = flap = 0.0
+    key = False
+    if n == "front_door":                                                                        # it swings, slows on the air in the hall, and shuts
+        k = min(max(t / 2.9, 0.0), 1.0)
+        door = 64.0 * (1 - k) ** 1.35 * (1 + 0.25 * k)
+        draw = 1.0 - ease(2.86, 2.93, t)
+    elif n == "key":
+        knob = 74.0 * ease(0.55, 1.25, t) + 8.0 * ease(1.30, 1.42, t)
+        draw = ease(0.70, 1.28, t)
+        door = 5.0 * ease(1.75, 2.6, t)
+    elif n == "mat":
+        key = True
+        flap = 46.0 * ease(0.25, 0.52, t) * (1 - ease(0.66, 0.80, t)) + 5.0 * math.sin(max(t - 0.80, 0) * 34) * math.exp(-max(t - 0.80, 0) * 9) * (t > 0.80)
+        p, r = hs.key_fall(t - 0.58)
+        key = t > 0.45
+        SET["key"].location, SET["key"].rotation_euler = p, r
+    elif n == "guest":
+        door = 97.0
+    if state == "police" and n == "mat":
+        door = 86.0
+    L["hinge"].rotation_euler.z = -math.radians(door)
+    L["knob"].rotation_euler.y = math.radians(knob)
+    L["flap"].rotation_euler.x = math.radians(max(flap, 0.0))
+    L["bolt"].location.x = 0.0150 * draw
+    for o in SET["drop"]:
+        o.hide_render = not key
+    return door
+
+
+def stand(n):
+    for who in ("guest", "officer_a", "officer_b"):
+        p = SPOTS.get(n, {}).get(who)
+        if p:
+            o = bpy.data.objects[who + "_spot"]
+            o.location, o.rotation_euler = p[:3], (0, 0, math.radians(180 - p[3]))
+
+
+def dress(n):
+    state = os.environ.get("STATE") or CAMERAS[n].get("state", "night")
+    k = STATES[state]
+    door = pose(n, float(os.environ.get("AT", STILL.get(n, 0.0))), state)
+    lt.use(k["groups"])
+    for o in bpy.data.objects:
+        if o.type == "LIGHT":
+            o.hide_render = bool(o.lightgroup) and o.lightgroup not in k["groups"]
+    for name in ("line0", "line1", "line2"):
+        bpy.data.objects[name].hide_render = name not in k["groups"]
+    for name in ("front_door_blue", "blue_in"):                                                  # an open door has the street itself, not its picture in the glass
+        bpy.data.objects[name].hide_render = "blue" not in k["groups"] or door > 30
+    stand(n)
+    return state, door
+
+
+def clay_state(n, c):
+    dress(n)
 
 
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
     sc = bpy.context.scene
-    n = sc.camera.get("stage_camera", "door_in")
+    n = sc.camera.get("stage_camera", "stairs")
+    state, door = dress(n)
     sc.camera.data.shift_y = CAMERAS[n].get("shift_y", 0.0)
     sc.camera.data.clip_start = 0.02
+    bpy.context.view_layer.update()
     lt.settings(spp, res, noise_threshold, 9, clamp=3.0)
     sc.cycles.diffuse_bounces = 5
-    L = lt.layers(res, keep=f"shared_hall_{n}")
-    lt.develop(L, dict(GAINS, **TRIM.get(n, {})), path, exposure, halo=((4, 0.03), (16, 0.03), (60, 0.025)))
+    L = lt.layers(res, keep=f"shared_hall_{n}_{state}")
+    mix = dict(GAINS, **STATE_GAINS.get(state, {}), **TRIM.get(n, {}))
+    mix["pane"] = mix.get("pane", 1.0) * max(0.12, 1.0 - door / 45.0)                            # the glass turns away from the street as the door opens
+    mix.update({a.split(":")[0]: float(a.split(":")[1]) for a in os.environ.get("MIX", "").split(",") if ":" in a})
+    lt.develop(L, mix, path, exposure, halo=((4, 0.03), (16, 0.03), (60, 0.025)))

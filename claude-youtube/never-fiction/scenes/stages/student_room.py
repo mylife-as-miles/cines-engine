@@ -316,7 +316,13 @@ def bed():
     V, F = cloth.slab(cloth.BED["L"], cloth.BED["W"], cloth.BED["thick"], cloth.BED["r"])
     mesh("mattress", V, F, M["fitted sheet"], smooth=70, parent=o)
     c = cloth.sheet()
-    grid("fitted", c["P"].astype(float) + (0, 0, 0.002), M["fitted sheet"], uv=c["uv"], parent=o, sub=1)
+    P = c["P"].astype(float) + (0, 0, 0.002)
+    for k, half in ((0, cloth.BED["L"] / 2 + 0.006), (1, cloth.BED["W"] / 2 + 0.006)):   # a corner that worked loose is tucked in again
+        over = np.maximum(np.abs(P[..., k]) - half, 0)
+        P[..., k] = np.sign(P[..., k]) * (np.minimum(np.abs(P[..., k]), half) + 0.014 * (1 - np.exp(-over / 0.03)))
+    edge = np.maximum(np.maximum(np.abs(P[..., 0]) - cloth.BED["L"] / 2 + 0.06, np.abs(P[..., 1]) - cloth.BED["W"] / 2 + 0.06), 0) / 0.06
+    P[..., 2] = np.where(P[..., 2] > 0.010, 0.010 + (P[..., 2] - 0.010) * np.clip(1 - edge, 0, 1), P[..., 2])
+    grid("fitted", P, M["fitted sheet"], uv=c["uv"], parent=o, sub=1)
     d = cloth.duvet()
     mesh("duvet", d["V"], d["F"].astype(int), M["duvet cover"], smooth=179, uv=d["uv"], parent=o)
     import hospital_bay_cloth as hc
@@ -457,6 +463,7 @@ def easy_chair():
     left = (-f[1], f[0])                                                            # the sitter's left hand
     w = things.CHAIR["half"] - 0.022
     only("mug", things.mug((x + left[0] * w + 0.10 * f[0], y + left[1] * w + 0.10 * f[1], things.CHAIR["arm"]), 130))
+    holder("arm_focus", (x + left[0] * w, y + left[1] * w, things.CHAIR["arm"]))
     only("rucksack", things.rucksack((BEDC[0] + 0.28, BEDC[1] + 0.22, 0.512), -24))
 
 
@@ -498,7 +505,7 @@ CAMERAS = {
     "wall_day": dict(WALL, gains=DAY, show=UP),
     "him": dict(BACK, gains=tv("sea"), states=STATES),
     "chair": dict(BACK, gains=OFF),
-    "arm": dict(loc=(1.90, 1.28, 1.02), aim=(1.37, 2.26, 0.60), lens=45, focus="student_spot", fstop=2.8, gains=tv("sea"), states=STATES, before=things_for),
+    "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, gains=tv("sea"), states=STATES, before=things_for),
     "shelf": dict(loc=(1.72, 2.38, 1.62), aim=(W - 0.10, 3.16, 1.60), lens=42, focus="pot", fstop=2.8, gains=tv("room"), states=STATES, before=things_for),
     "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),

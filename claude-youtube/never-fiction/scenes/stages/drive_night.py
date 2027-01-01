@@ -1,6 +1,6 @@
 """Stage: a quiet English cul-de-sac a few nights before Christmas: mild, wet, everything damp, nobody about. One invented
-house with a short drive; on the drive a small pale-blue hatchback, empty, its lights off. It is Maria's: a thin gold light
-lies on its misted glass and its roof, from somewhere that is not that house. Nothing else here is ever gold. Close behind it
+house with a short drive; on the drive a small pale-blue hatchback, empty, its lights off. It is Maria's: a soft gold glow
+lies in its misted window glass, from somewhere that is not that house. Nothing else here is ever gold. Close behind it
 his hired car, small, dark red, never sharp, never gold: it stood there before she came.
 
 There is no number, no street name, no sign; the plates are blank; no make of car, no real street.
@@ -39,6 +39,7 @@ from mathutils import Vector  # noqa: E402
 import setkit as sk  # noqa: E402
 import drive_night_car as cars  # noqa: E402
 import drive_night_geo as g  # noqa: E402
+import drive_night_hours as hr  # noqa: E402
 import drive_night_house as hs  # noqa: E402
 import drive_night_light as lt  # noqa: E402
 import drive_night_mats as mt  # noqa: E402
@@ -60,8 +61,14 @@ def view(loc, az, el, lens, shift=0.0, fstop=4.0, focus=None, **kw):
     return dict(loc=loc, aim=aim, lens=lens, shift_y=shift, fstop=fstop, focus=focus, **kw)
 
 
-# glass: which pane mirrors the gold (a point on it in the car's frame), how large and how far the lit window is that it mirrors
-SIDE, FRONT = ((-0.05, 0.66, 1.21), (1.5, 1.9), 9.0), ((0.62, 0.10, 1.20), (1.6, 2.1), 9.0)
+# The gold: a warm window somewhere across the road, lying in the mist of her glass as one soft whole glow. It falls on her
+# window glass alone, never on paint. Each pane: a point on it (the car's frame), the way it faces, and how far the glow
+# reaches from there to half its strength, across and up. A camera names the panes that carry it (gold=...).
+GLOW = {
+    "side": ((-0.70, 0.655, 1.215), (0.04, 0.958, 0.286), (0.205, 0.150)),                  # the rear door's window
+    "rear": ((-1.593, 0.10, 1.220), (-0.850, 0.0, 0.527), (0.270, 0.150)),
+    "front": ((0.619, 0.12, 1.190), (0.507, 0.0, 0.862), (0.320, 0.210)),
+}
 CAMERAS = {
     "title": view((-5.10, -10.30, 0.55), 50.0, 0.0, 35, 0.090, 4.0, "her_focus", state="mist"),
     "arrive": view((-3.90, -4.60, 1.40), 14.0, 0.0, 32, 0.030, 5.6, None, state="cold"),
@@ -70,8 +77,8 @@ CAMERAS = {
     "grey": view((-6.40, -13.20, 1.50), 33.0, 0.0, 30, 0.060, 8.0, None, state="afternoon"),
     "car_sharp": view((-3.30, -8.60, 0.95), 29.0, 0.0, 60, 0.020, 2.0, "her_tail", state="cold"),
     "far_window": view((-4.60, -6.60, 1.62), 57.0, 0.0, 60, 0.030, 2.8, "far_focus", state="cold"),
-    "glass": view((-1.95, -1.25, 1.50), 148.0, -6.0, 45, 0.0, 4.0, "her_screen", state="mist", glass=FRONT),
-    "car_back": view((-1.15, -10.20, 0.95), 4.0, 0.0, 50, 0.020, 4.0, "her_tail", state="mist"),
+    "glass": view((-1.95, -1.25, 1.50), 148.0, -6.0, 45, 0.0, 4.0, "her_screen", state="mist", gold=("front",)),
+    "car_back": view((-1.15, -10.20, 0.95), 4.0, 0.0, 50, 0.020, 4.0, "her_tail", state="mist", gold=("rear",)),
     "glass_gold": view((-3.25, -6.75, 1.30), 38.0, 0.0, 50, 0.0, 3.2, "her_side", state="mist"),
     "step": view((-2.45, -4.90, 1.45), 6.0, 0.0, 40, 0.020, 4.0, "guest_spot", state="mist"),
     "officers": view((-4.60, -12.60, 1.50), 13.0, 0.0, 50, 0.040, 5.6, None, state="blue"),
@@ -87,7 +94,7 @@ CAMERAS = {
     "far": view((-25.5, -52.0, 1.9), 29.0, 2.0, 45, 0.0, 8.0, None, state="mist"),
 }
 for c in CAMERAS.values():
-    c.setdefault("glass", SIDE)
+    c.setdefault("gold", ("side",))
     c["final_res"] = (1920, 1080)
 
 # who stands where, in which shot: x, y and the way they face, in degrees right of north (towards the house)
@@ -97,7 +104,37 @@ SPOTS = {
     "officer_car": dict(officer_a=(-2.02, -5.15, 62.0)),
 }
 
-NIGHT = ("lamp", "street", "sky", "gold", "home", "tv", "xmas")
+# things that only some hours or some shots need; each is built when a camera first asks for it
+PATROL_AT = (2.9, -10.0, 8.0)
+NEEDS = {"far_window": ("far_gold",), "step": ("porch",), "arrive": ("headlights",)}
+
+
+def _maker(name):
+    be = st._back_edge
+    if name == "patrol":
+        return hr.patrol(_instance, SET["red"], *PATROL_AT)
+    if name == "inside":
+        return hr.inside()
+    if name == "porch":
+        return hr.porch()
+    if name == "headlights":
+        return hr.headlights()
+    if name == "far_gold":
+        return hr.far_window(58.0, 34.6, 20.0)
+    if name == "tape":
+        a, b = (-4.55, be(-4.55) + 0.14), (3.10, be(3.1) + 0.14)
+        za, zb = float(st.ground(*a)) + 0.62, float(st.ground(*b)) + 0.44
+        return hr.tape([((*a, za + 0.10), (*b, zb + 0.16), 0.11), ((*a, za - 0.16), (*b, zb - 0.02), 0.15)])
+    if name == "flowers":
+        x, y = 4.10, be(4.1) + 0.14
+        z = float(st.ground(x, y)) + FLOWER_Z
+        bpy.data.objects["flower_focus"].location = (x + 0.08, y, z + 0.15)
+        return hr.flowers(x, y, z, 0.05)
+    raise KeyError(name)
+
+
+FLOWER_Z = 0.458                                           # the top of the bricks on edge that cap the low wall
+NIGHT = ("lamp", "street", "sky", "gold", "tail", "home", "tv", "xmas")
 BLUE = tuple(f"blue{i}" for i in range(6))
 STATES = {
     "cold": dict(sky="night", groups=NIGHT, her_mist=0.22, red_mist=0.80, wet=1.0),
@@ -108,7 +145,7 @@ STATES = {
     "afternoon": dict(sky="grey", groups=("sky", "xmas"), her_mist=0.0, red_mist=0.0, wet=0.45, hide=("her", "red")),
     "morning": dict(sky="morning", groups=("sky", "sun"), her_mist=0.0, red_mist=0.0, wet=0.0, hide=("her", "red"), show=("tape", "flowers")),
 }
-ALSO = {"arrive": tuple(f"head{i}" for i in range(6))}
+ALSO = {"arrive": tuple(f"head{i}" for i in range(6)), "step": ("porch",), "far_window": ("far",)}
 ALIAS = {"frost": "mist", "day": "afternoon"}
 
 # strengths of the light groups in the mix (linear); a state, then a camera, may have its own
@@ -168,7 +205,8 @@ XMAS = ((1.0, 0.030, 0.040), (0.040, 0.80, 0.16), (0.050, 0.16, 1.0), (1.0, 0.10
 def build(cast=True):
     """Everything; `cast` is ignored: there is nobody here."""
     t0 = time.time()
-    told = lambda s: print(f"  {s} {time.time() - t0:.0f} s", flush=True)
+    lt.leash(float(os.environ.get("LEASH", 4.0)))
+    told = lambda s: print(f"  {s} {time.time() - t0:.0f} s, {lt.rss()[0]:.2f} GB", flush=True)
     # ---- the ground
     st.road(CAMERAS["wide"]["loc"])
     st.kerbs()
@@ -184,7 +222,7 @@ def build(cast=True):
     cars.place(her, *HER_AT, 90.0, st.ground)
     red = cars.car("red", cars.RED, mt.car_mats("red", "#5E1517", 0.20, 1.15))
     cars.place(red, *RED_AT, 90.6, st.ground)
-    for n, q in (("her_focus", (-1.25, -4.2, 1.15)), ("her_tail", (-1.05, -5.62, 0.95)), ("her_side", (-1.25, -3.85, 1.20)), ("her_screen", (-0.60, -3.25, 1.20)), ("far_focus", (58.0, 34.0, 4.0))):
+    for n, q in (("flower_focus", (4.1, -5.7, 0.7)), ("her_focus", (-1.25, -4.2, 1.15)), ("her_tail", (-1.05, -5.62, 0.95)), ("her_side", (-1.25, -3.85, 1.20)), ("her_screen", (-0.60, -3.25, 1.20)), ("far_focus", (58.0, 34.0, 4.0))):
         g.empty(n, q)
     for who in ("guest", "officer_a", "officer_b"):
         g.empty(who + "_spot", (-1.98, -0.66, 0.0))
@@ -223,16 +261,22 @@ def build(cast=True):
         told("plants")
     if "far" not in SKIP:
         beyond()
-    # ---- gold: on her glass, her roof, the frames between; nothing else
-    tops = [o for o in her.parts if any(k in o.name for k in ("glass", "roof", "frame", "spoiler", "ditch", "mirror", "rubber", "post"))]
-    gold = g.area("gold_light", (-13.0, -7.9, 3.0), (1.2, 2.0), 60, GOLD, (-0.9, -3.9, 1.42), spread=32, glossy=False)
-    g.only_on(gold, tops, "her gold")
-    lt.group("gold", gold)
-    SET["tops"] = tops
+    # ---- gold: in the mist of her window glass, nowhere else
+    bpy.context.view_layer.update()
+    M = np.array(her.root.matrix_world)
+    for pane, (c, n, (hw, hh)) in GLOW.items():
+        c, n = M[:3, :3] @ np.array(c) + M[:3, 3], M[:3, :3] @ np.array(n)
+        o = hr.beam("gold_" + pane, tuple(c + n * 5.0), tuple(c), 4000, GOLD, 40, hr.pane_glow(hw / 5.0, hh / 5.0), 0.02)
+        g.only_on(o, her.glass, "her glass")
+        g.blocked_by(o, her.glass[:1], "no shade in the gold")
+        o["pane"] = pane
+        lt.group("gold", o)
+    lt.group("tail", *[o for o in her.parts if "tail_lens" in o.name or "high_lamp" in o.name])
     SET["air"] = lt.fog((-62, -72, -0.6), (88, 84, 13.0), 0.0085)
     SET["lights"] = [o for o in bpy.data.objects if o.type == "LIGHT"]
     sk.render = render
     told("all")
+    lt.weigh()
 
 
 def neighbours():
@@ -373,9 +417,11 @@ def show(name, on):
 def dress(n):
     """Turn the whole set to the hour of this camera (or of STATE)."""
     k = STATES[state_of(n)]
+    want = set(k.get("show", ())) | set(NEEDS.get(n, ())) | ({"her", "red"} - set(k.get("hide", ())))
+    for name in want - set(SET["parts"]):
+        SET["parts"][name] = _maker(name)
     for name in SET["parts"]:
-        default = name in ("her", "red")
-        show(name, name in k.get("show", ()) or (default and name not in k.get("hide", ())))
+        show(name, name in want)
     mt.turn(wet=k["wet"], her_mist=float(os.environ.get("MIST", k["her_mist"])), red_mist=k["red_mist"], run=float(os.environ.get("RUN", 0.0)))
     names = tuple(k["groups"]) + ALSO.get(n, ())
     lt.use(names)
@@ -391,35 +437,6 @@ def clay_state(n, c):
     dress(n if n in CAMERAS else "title")
 
 
-def gold_card(cfg, cam):
-    """The lit window that her glass mirrors: gold panes between glazing bars, seen by her glass alone."""
-    her = SET["her"]
-    M = np.array(her.root.matrix_world)
-    Mi = np.linalg.inv(M)
-    (px, py, pz), (W, H), dist = cfg["glass"]
-    o = Mi[:3, :3] @ np.array(cam.location) + Mi[:3, 3]
-    h = her.hit(tuple(o), tuple(np.array((px, py, pz)) - o))
-    if h is None:
-        return None
-    p, n = h
-    d = p - o
-    d /= np.linalg.norm(d)
-    r = d - 2 * (d @ n) * n
-    w = lambda v: M[:3, :3] @ v
-    ctr, rw = M[:3, :3] @ (p + r * dist) + M[:3, 3], w(r)
-    R = np.array(Vector(-rw).to_track_quat("Z", "Y").to_matrix())
-    B = g.Parts(1)
-    for i in range(2):
-        for j in range(3):
-            a = np.array(((i - 0.5) * W / 2, (j - 1) * H / 3, 0))
-            B.boxes([ctr + R @ a], [(W / 4 - 0.035, H / 6 - 0.03, 0.002)], 0, c=0.0005, R=R)
-    k = B.obj("gold_card", emitter("gold window", GOLD, 26.0, True))
-    k.visible_camera = k.visible_diffuse = k.visible_shadow = k.visible_volume_scatter = k.visible_transmission = False
-    g.only_on(k, SET["tops"], "her gold")
-    lt.group("gold", k)
-    return k
-
-
 def prepare(res):
     """Set the scene for the camera that stands there."""
     sc = bpy.context.scene
@@ -428,19 +445,27 @@ def prepare(res):
     cam.data.shift_y = cfg.get("shift_y", 0.0)
     cam.data.clip_end = 900.0
     dress(n)
-    old = bpy.data.objects.get("gold_card")
-    if old:
-        bpy.data.objects.remove(old)
-    bpy.context.view_layer.update()
-    if "gold" in lt.groups():
-        gold_card(cfg, cam)
+    for o in bpy.data.objects:
+        if "pane" in o:
+            o.hide_render = o["pane"] not in cfg["gold"] or "gold" not in lt.groups()
     bpy.context.view_layer.update()
     return n
 
 
+def gains(text):
+    """"sky:1.6,gold:0.8" as numbers."""
+    return {a.split(":")[0]: float(a.split(":")[1]) for a in text.split(",") if ":" in a}
+
+
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
+    """PROOF=1 first makes a small quick picture beside the real one; MIX="sky:1.6,gold:0.8" overrides the mix."""
     n = prepare(res)
     k = state_of(n)
+    mix = dict(GAINS, **STATE_GAINS.get(k, {}), **TRIM.get(n, {}))
+    mix.update(gains(os.environ.get("MIX", "")))
+    if os.environ.get("PROOF"):
+        lt.settings(8, (640, 360), 0.05, 6)
+        lt.develop(lt.layers((640, 360), keep=f"proof_{n}_{k}"), mix, os.path.splitext(path)[0] + "_proof.png", exposure)
     lt.settings(spp, res, noise_threshold, int(os.environ.get("DN_BOUNCES", 7)))
     L = lt.layers(res, keep=f"drive_night_{n}_{k}")
-    lt.develop(L, dict(GAINS, **STATE_GAINS.get(k, {}), **TRIM.get(n, {})), path, exposure)
+    lt.develop(L, mix, path, exposure)

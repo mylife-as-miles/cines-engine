@@ -9,6 +9,7 @@ import bpy  # first
 import numpy as np
 
 import romania_table_kit as k
+import romania_table_layers as la
 import romania_table_shape as sh
 from romania_table_kit import M, smooth, fractal, noise
 
@@ -348,7 +349,7 @@ def curtain():
 
 # ---------------------------------------------------------------- outside
 def yard():
-    """A yard at dusk under snow: a fence of laths, a plum tree, a neighbour's low roof with one window lit, more snow in the air."""
+    """A yard at dusk under snow: a fence of laths, a plum tree, a neighbour's low roof with one window lit, snow in the air."""
     n = 90
     x, y = np.meshgrid(np.linspace(-9, 7, n), np.linspace(Y1 + 0.45, 17, n))
     z = 0.10 + 0.22 * fractal(x / 2.4, y / 2.4, 320, 3) + 0.16 * np.exp(-((y - 6.6) / 0.6) ** 2) + 0.010 * y
@@ -373,14 +374,11 @@ def yard():
     k.mesh("neighbour_roof", [(hx - 2.8, hy - 0.4, 2.35), (hx + 3.2, hy - 0.4, 2.35), (hx + 3.2, hy + 1.8, 4.0), (hx - 2.8, hy + 1.8, 4.0)], np.array([[0, 1, 2, 3]]), M["snow"])
     k.span("neighbour_window", (hx + 0.75, hx + 1.35), (hy - 0.02, hy), (1.0, 1.75), M["far window"], 0)
     k.span("chimney", (hx - 1.2, hx - 0.75), (hy + 1.3, hy + 1.75), (3.2, 4.45), M["neighbour"], 0)
-    # flakes, sharp ones near, soft ones far
-    V, F = k.ball_geo(0.0042, 6, 4)
-    parts = []
-    for i in range(900):
-        d = rng.uniform(0.5, 6.0)
-        q = np.array((rng.uniform(-1.5, 1.5) * (1 + 0.5 * d) - 0.75 - 0.35 * d, Y1 + 0.45 + d, rng.uniform(0.3, 3.4)))
-        parts.append((V * rng.uniform(0.6, 1.4) + q, F))
-    k.mesh("flakes", *k.join(parts), M["snow"])
+    # the air outside: its flakes are drawn by romania_table_alive, so they fall
+    w = WIN
+    y = Y1 + 0.345 + 0.03
+    la.moving("snow", "snow", light="window", seed=5, count=620, glass=Y1 + 0.345, box=((-5.2, 2.6), (Y1 + 0.42, Y1 + 7.5), (0.1, 3.9)), far=(0.085, 0.170, 0.360), warm=(0.55, 0.30, 0.10),
+              pane=[[w["x0"], y, w["z0"]], [w["x1"], y, w["z0"]], [w["x1"], y, w["z1"]], [w["x0"], y, w["z1"]]])
 
 
 def tree(at, height, seed):

@@ -68,12 +68,12 @@ def casing(B, fr, u0, u1, z0, h, depth=0.12, w=0.062):
         B.box((a, -0.075, z0), (b, -0.045, z0 + h), 0, 0.002, fr)
 
 
-def leaf(name, fr, u0, u1, z0, h, hinge=0, angle=0.0, m=None, lock=True, inward=True):
+def leaf(name, fr, u0, u1, z0, h, hinge=0, angle=0.0, m=None, lock=True, inward=True, foot=0.006):
     """A flush room door with a lever, its plate and a night-latch cylinder. hinge 0: at u0, 1: at u1. angle opens it away
     from the hall. Numbers are on the keys, never on a door."""
     B = Parts(int(abs(u0 * 97 + z0 * 31)) + 3)
     w = u1 - u0 - 0.006
-    B.box((0.003, -0.040, 0.006), (w, -0.003, h - 0.004), 0, 0.003)
+    B.box((0.003, -0.040, foot), (w, -0.003, h - 0.004), 0, 0.003)
     k = w - 0.055
     lz = 1.00
     B.box((k - 0.021, -0.003, lz - 0.085), (k + 0.021, 0.003, lz + 0.085), 1, 0.002)               # plate, spindle, lever
@@ -97,17 +97,44 @@ def leaf(name, fr, u0, u1, z0, h, hinge=0, angle=0.0, m=None, lock=True, inward=
     return o
 
 
+def hang(o, *chain):
+    """Parent a thing that is modelled in place to a chain of empties that are still at rest."""
+    from mathutils import Matrix
+    o.parent = chain[-1]
+    o.matrix_parent_inverse = Matrix.Translation(-chain[-1].matrix_world.translation)
+    return o
+
+
+def pivot(name, loc, parent=None):
+    """An empty to turn things about, itself hung on another."""
+    from mathutils import Matrix
+    e = g.empty(name, loc)
+    bpy.context.view_layer.update()
+    if parent is not None:
+        e.parent = parent
+        e.matrix_parent_inverse = Matrix.Translation(-parent.matrix_world.translation)
+        bpy.context.view_layer.update()
+    return e
+
+
+LATCH = {}                                                                                       # the moving parts of the front door
+
+
 def front_door(fr, u0, u1, h):
-    """The street door from inside: the same rails and glass as outside, its flap, night latch, chain and weather bar."""
+    """The street door from inside: the same rails and glass as outside, its letter flap, night latch, chain and weather bar.
+    Frame and leaf are apart. LATCH: hinge (turn z by -angle: it opens into the hall), flap (turn x), knob (turn y),
+    bolt (move x: + draws it back), tail (the chain's end)."""
+    F = Parts(60)
     B = Parts(61)
-    bx = lambda a, b, c, e, d0, d1, m=0, ch=0.003: B.box((a, d0, c), (b, d1, e), m, ch, fr)
+    at = lambda P: (lambda a, b, c, e, d0, d1, m=0, ch=0.003: P.box((a, d0, c), (b, d1, e), m, ch, fr))
+    fx, bx = at(F), at(B)
     fw = 0.060
-    bx(u0, u0 + fw, 0, h, -0.075, 0.004, 1)
-    bx(u1 - fw, u1, 0, h, -0.075, 0.004, 1)
-    bx(u0 + fw, u1 - fw, h - fw, h, -0.075, 0.004, 1)
+    fx(u0, u0 + fw, 0, h, -0.075, 0.004, 1)
+    fx(u1 - fw, u1, 0, h, -0.075, 0.004, 1)
+    fx(u0 + fw, u1 - fw, h - fw, h, -0.075, 0.004, 1)
     a, b, c, e = u0 + fw + 0.003, u1 - fw - 0.003, 0.030, h - fw - 0.003
     d0, d1 = -0.060, -0.016
-    bx(a, b, 0.0, 0.028, -0.07, 0.012, 2, 0.004)
+    fx(a, b, 0.0, 0.028, -0.07, 0.012, 2, 0.004)
     st, Hh = 0.105, e - c
     gz0, gz1, lz = c + Hh * 0.50, e - 0.115, c + Hh * 0.40
     bx(a, a + st, c, e, d0, d1)
@@ -123,28 +150,150 @@ def front_door(fr, u0, u1, h):
     for p_, q_, r_, t_ in ((a + st, b - st, gz0, gz0 + 0.014), (a + st, b - st, gz1 - 0.014, gz1), (a + st, a + st + 0.014, gz0, gz1), (b - st - 0.014, b - st, gz0, gz1)):
         bx(p_, q_, r_, t_, d1 - 0.020, d1 + 0.001, 0, 0.005)
     lm = (lz + gz0) / 2
-    bx(m0 - 0.140, m0 + 0.140, lm - 0.036, lm + 0.036, d1, d1 + 0.006, 2, 0.003)                  # inner flap over the letter slot
-    bx(m0 - 0.126, m0 + 0.126, lm - 0.028, lm + 0.026, d1 + 0.005, d1 + 0.010, 2, 0.003)
+    bx(m0 - 0.140, m0 + 0.140, lm - 0.036, lm + 0.036, d1, d1 + 0.004, 2, 0.002)                  # the letter slot: its plate, and the dark of the slot
+    bx(m0 - 0.112, m0 + 0.112, lm - 0.019, lm + 0.019, d1 + 0.0035, d1 + 0.0046, 3, 0.0005)
+    Fl = Parts(59)
+    Fl.box((m0 - 0.126, d1 + 0.0050, lm - 0.028), (m0 + 0.126, d1 + 0.0080, lm + 0.026), 0, 0.0025, fr)
+    Fl.rod(fr(m0 - 0.126, d1 + 0.0085, lm + 0.026), fr(m0 + 0.126, d1 + 0.0085, lm + 0.026), 0.0034, None, 0, 12)
+    for q in (-0.126, 0.126):
+        bx(m0 + q - 0.006, m0 + q + 0.006, lm + 0.018, lm + 0.034, d1 + 0.003, d1 + 0.012, 2, 0.002)
     k = a + 0.055                                                                                 # the latch is on the far side from the hinges
-    bx(k - 0.040, k + 0.046, 1.30, 1.385, d1, d1 + 0.028, 2, 0.008)                                # night latch: body, knob, snib
-    B.rod(fr(k + 0.008, d1 + 0.028, 1.343), fr(k + 0.008, d1 + 0.052, 1.343), 0.017, 0.015, 2, 20)
-    bx(k + 0.028, k + 0.036, 1.325, 1.338, d1 + 0.027, d1 + 0.034, 2, 0.002)
-    bx(u0 + fw - 0.030, u0 + fw + 0.004, 1.302, 1.383, 0.002, 0.026, 2, 0.006)                     # its keep on the frame
-    bx(k - 0.030, k + 0.075, 1.165, 1.187, d1, d1 + 0.010, 2, 0.003)                               # chain track; the chain hangs
+    zl = 1.343
+    bx(k - 0.040, k + 0.046, zl - 0.043, zl + 0.043, d1, d1 + 0.027, 2, 0.007)                     # night latch: its case, two screws, the snib's slot
+    bx(k - 0.034, k + 0.040, zl - 0.037, zl + 0.037, d1 + 0.0265, d1 + 0.0285, 2, 0.0012)
+    for dz in (-0.029, 0.029):
+        B.rod(fr(k - 0.026, d1 + 0.028, zl + dz), fr(k - 0.026, d1 + 0.0302, zl + dz), 0.0042, 0.0036, 2, 14)
+        B.boxes([fr(k - 0.026, d1 + 0.0303, zl + dz)], [(0.0036, 0.0003, 0.0006)], 3, c=0.0001)
+    bx(k + 0.027, k + 0.036, zl - 0.014, zl + 0.014, d1 + 0.0280, d1 + 0.0290, 3, 0.0005)
+    bx(k + 0.0285, k + 0.0345, zl - 0.001, zl + 0.008, d1 + 0.028, d1 + 0.0345, 2, 0.0015)
+    fx(u0 + fw - 0.030, u0 + fw + 0.004, zl - 0.041, zl + 0.041, 0.002, 0.026, 2, 0.005)            # its keep on the frame, hollow where the bolt goes in
+    fx(u0 + fw - 0.004, u0 + fw + 0.0046, zl - 0.021, zl + 0.021, 0.006, 0.022, 3, 0.0005)
+    Kn = Parts(58)                                                                                # the knob: a rose, a neck, a wing to turn it by
+    kc = (k + 0.006, zl)
+    for r0, r1, y0, y1 in ((0.0175, 0.0170, 0.0285, 0.0310), (0.0092, 0.0084, 0.0310, 0.0400), (0.0150, 0.0162, 0.0400, 0.0425), (0.0162, 0.0140, 0.0425, 0.0480)):
+        Kn.rod(fr(kc[0], d1 + y0, kc[1]), fr(kc[0], d1 + y1, kc[1]), r0, r1, 0, 32)
+    Kn.boxes([fr(kc[0], d1 + 0.0530, kc[1])], [(0.0036, 0.0062, 0.0168)], 0, c=0.0022)
+    Bo = Parts(57)
+    Bo.box((u0 + fw - 0.010, d1 + 0.0225, zl - 0.0165), (k - 0.036, d1 + 0.0375, zl + 0.0165), 0, 0.0016, fr)
+    bx(k - 0.030, k + 0.075, 1.165, 1.187, d1, d1 + 0.010, 2, 0.003)                               # chain track; the chain hangs from the frame
     L = [fr(u0 + fw - 0.016, 0.012, 1.18) + np.array((0.002 * math.sin(i * 2.2), 0.006 * math.sin(i * 0.5), -0.0105 * i)) for i in range(15)]
     for i in range(14):
-        p, q = L[i], L[i + 1]
-        B.rod(p, q, 0.0032, None, 2, 6)
+        F.rod(L[i], L[i + 1], 0.0032, None, 2, 6)
     B.beam(fr(k - 0.005, d1 + 0.024, lm + 0.002), fr(k + 0.100, d1 + 0.026, lm), 0.018, 0.014, 2, c=0.005)
     bx(k - 0.022, k + 0.022, lm - 0.07, lm + 0.10, d1, d1 + 0.007, 2, 0.003)
     bx(a + 0.01, b - 0.01, 0.040, 0.075, d1, d1 + 0.016, 2, 0.003)                                 # brush strip at the foot
     for z in (0.30, 1.05, 1.80):                                                                  # hinges
-        B.rod(fr(b + 0.004, -0.010, z - 0.05), fr(b + 0.004, -0.010, z + 0.05), 0.0065, None, 2, 12)
-    o = B.obj("front_door", [mm.door_green(), mm.gloss("#D8D3C2", 0.4), mm.metal("#A79C80", 0.30)], shade=True, sharp=32)
+        F.rod(fr(b + 0.004, -0.010, z - 0.05), fr(b + 0.004, -0.010, z + 0.05), 0.0065, None, 2, 12)
+    brass = mm.metal("#A79C80", 0.30)
+    F.obj("front_frame", [mm.door_green(), mm.gloss("#D8D3C2", 0.4), brass, mm.plastic("#060606", 0.7)], shade=True, sharp=32)
+    hinge = pivot("front_hinge", tuple(fr(b + 0.004, -0.010, 0)))
+    flap = pivot("front_flap", tuple(fr(m0, d1 + 0.0085, lm + 0.026)), hinge)
+    knob = pivot("front_knob", tuple(fr(kc[0], d1 + 0.03, kc[1])), hinge)
+    o = hang(B.obj("front_door", [mm.door_green(), mm.gloss("#D8D3C2", 0.4), brass, mm.plastic("#060606", 0.7)], shade=True, sharp=32), hinge)
+    hang(Fl.obj("front_flap_plate", brass, shade=True, sharp=32), flap)
+    hang(Kn.obj("front_knob_brass", mm.metal("#B09A62", 0.24), shade=True, sharp=32), knob)
+    bolt = hang(Bo.obj("front_bolt", mm.metal("#B9AE8C", 0.22), shade=True, sharp=32), hinge)
     p, q = a + st + 0.010, b - st - 0.010
     V = [fr(p, -0.038, gz0 + 0.008), fr(q, -0.038, gz0 + 0.008), fr(q, -0.038, gz1 - 0.008), fr(p, -0.038, gz1 - 0.008)]
-    gl = g.obj("front_door_glass", g.mesh("front_door_glass", V, [(0, 1, 2, 3)], mats=mm.door_glass(3.0), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]))
-    return o, gl, (np.mean(V, 0), q - p, gz1 - gz0)
+    gl = hang(g.obj("front_door_glass", g.mesh("front_door_glass", V, [(0, 1, 2, 3)], mats=mm.door_glass(3.0), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])), hinge)
+    V2 = [v + np.array((0, 0.0015, 0)) for v in V]                                                # the same pane once more, for blue light only
+    bl = hang(g.obj("front_door_blue", g.mesh("front_door_blue", V2, [(0, 1, 2, 3)], mats=mm.glass_blue(5.0), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])), hinge)
+    bl.visible_shadow = False
+    LATCH.update(hinge=hinge, flap=flap, knob=knob, bolt=bolt, slot=np.array((m0, d1 + 0.010, lm - 0.004)), knob_at=fr(kc[0], d1 + 0.05, kc[1]))
+    return o, gl, bl, (np.mean(V, 0), q - p, gz1 - gz0), hinge
+
+
+def dropped_key():
+    """The guest's key on its ring with a plain tag, modelled flat about its own middle; returns the empty that carries it."""
+    e = g.empty("dropped_key", (0, 0, 0))
+    B = Parts(91)
+    M = np.eye(3)
+    key(B, (-0.004, 0.0, 0.0012), 0, M, 7, 0)
+    a = np.linspace(0, 2 * math.pi, 26)
+    ring = np.stack([-0.0165 + 0.0105 * np.cos(a), 0.0035 + 0.0105 * np.sin(a), 0.0016 + 0.0008 * np.sin(a * 2)], 1)
+    r = g.tube("dropped_ring", ring, 0.00075, mm.metal("#A9A9A6", 0.25), res=2)
+    w = math.radians(152)
+    R = np.array(((math.cos(w), -math.sin(w), 0), (math.sin(w), math.cos(w), 0), (0, 0, 1.0)))
+    c = np.array((-0.0165, 0.0035, 0.0)) + R @ np.array((0.030, 0.0, 0.0016))
+    B.boxes([c], [(0.0215, 0.0130, 0.0013)], 1, c=0.0011, R=R)
+    B.rod(c + R @ np.array((-0.0175, 0, 0.0012)), c + R @ np.array((-0.0175, 0, 0.0016)), 0.0024, None, 2, 14)
+    o = B.obj("dropped_key_brass", [mm.metal("#B9AE8C", 0.22), mm.plastic("#DAD6CA", 0.35), mm.metal("#A9A9A6", 0.3)], shade=True, sharp=32)
+    for q in (o, r):
+        q.parent = e
+    return e, [o, r]
+
+
+def key_fall(t, rest=(0.690, 0.318, 0.0185), yaw=0.55):
+    """Where the key is t seconds after it leaves the slot: (x, y, z), (rx, ry, rz). It falls, strikes the mat on its blade,
+    hops once, tips over and lies still; after 1.1 s nothing moves."""
+    p0 = np.array(LATCH["slot"])
+    g_ = 9.81
+    zt = rest[2] + 0.022
+    t1 = math.sqrt(2 * (p0[2] - zt) / g_)
+    if t <= 0:
+        return tuple(p0), (math.radians(8), math.radians(84), yaw)
+    hit = np.array((rest[0] + 0.018, rest[1] - 0.045, zt))
+    if t < t1:
+        k = t / t1
+        p = p0 + (hit - p0) * np.array((k, k, 0))
+        p[2] = p0[2] - g_ * t * t / 2
+        return tuple(p), (math.radians(8 + 150 * k), math.radians(84 - 30 * k), yaw + 0.9 * (1 - k))
+    u = t - t1
+    hop = 0.17                                                                                    # seconds in the air the second time
+    if u < hop:
+        k = u / hop
+        p = hit + (np.array(rest) - hit) * np.array((0.8 * k, 0.8 * k, k))
+        p[2] = hit[2] + (rest[2] + 0.006 - hit[2]) * k + 4 * 0.030 * k * (1 - k)
+        return tuple(p), (math.radians(158 + 190 * k), math.radians(54 - 48 * k), yaw + 0.25 * (1 - k))
+    k = min(1.0, (u - hop) / 0.16)
+    f = k * k * (3 - 2 * k)
+    p = np.array(rest) + (hit - np.array(rest)) * np.array((0.2, 0.2, 0)) * (1 - f)
+    p[2] = rest[2] + 0.006 * (1 - f) * abs(math.cos(k * 7))
+    return tuple(p), (math.radians(348 + 12 * f), math.radians(6 * (1 - f) + 2.2 * f), yaw + 0.05 * (1 - f))
+
+
+def light_under(fr, u0, u1, gap, rgb=(0.92, 0.97, 1.0), strength=16.0, power=0.55):
+    """Plain white light under a shut door: the bright gap itself and what it throws over the carpet, in three parts side by
+    side (light groups line0, line1, line2), so that somebody's step can darken one after the other."""
+    import drive_night_light as lt
+    from drive_night_nodes import emitter
+    out = []
+    w = (u1 - u0 - 0.012) / 3
+    for i in range(3):
+        a, b = u0 + 0.006 + w * i, u0 + 0.006 + w * (i + 1)
+        V = [fr(a, -0.046, 0.0), fr(b, -0.046, 0.0), fr(b, -0.046, gap + 0.004), fr(a, -0.046, gap + 0.004)]
+        o = g.obj(f"line{i}", g.mesh("line", V, [(0, 1, 2, 3)], mats=emitter("light under the door", rgb, strength)))
+        o.visible_diffuse = o.visible_shadow = False
+        c = fr((a + b) / 2, -0.036, gap * 0.55)
+        li = g.area(f"line_light{i}", tuple(c), (w, gap * 0.8), power, rgb, tuple(np.array(fr((a + b) / 2, 1.0, gap * 0.55 - 0.02))), glossy=True)
+        lt.group(f"line{i}", o, li)
+        out += [o, li]
+    return out
+
+
+def outside():
+    """What one sees and feels of the street when the front door stands open: step, wet drive, dark garden, cold sky."""
+    import drive_night_house as dh
+    import drive_night_mats as mt
+    import drive_night_light as lt
+    fr = Frame((0, -0.215, 0), (1, 0, 0), (0, -1, 0))
+    B = Parts(95)
+    d0, d1, h = DOOR
+    hole = [(d0 - 0.004, d1 + 0.004, -0.02, h + 0.004)]
+    dh.brick_wall(B, fr, -0.28, 2.60, -0.15, 2.85, hole, m=0, seed=3)
+    dh.backing(B, fr, -0.28, 2.60, -0.15, 2.85, hole, m=1)
+    for a, b in ((d0 - 0.10, d0), (d1, d1 + 0.10)):                                             # the brick returns beside the frame
+        B.box((a, -0.215, -0.02), (b, -0.074, h), 1, 0.002)
+    B.box((d0 - 0.10, -0.215, h), (d1 + 0.10, -0.074, h + 0.10), 1, 0.002)
+    B.box((d0 - 0.10, -0.62, -0.17), (d1 + 0.10, -0.07, -0.004), 2, 0.014)                       # the step
+    B.obj("outer_wall", [mt.brick("red"), mt.mortar(), mt.concrete("#8B877E", 0.55, True, "sill")])
+    X, Y = np.meshgrid(np.linspace(-7, 9, 60), np.linspace(-11, -0.1, 50), indexing="ij")
+    Z = -0.165 + 0.012 * (NS.fbm(X * 0.8, Y * 0.8, 3) - 0.5)
+    g.obj("outer_ground", g.mesh("outer_ground", np.stack([X, Y, Z], -1).reshape(-1, 3), g.grid_quads(60, 50), mats=mt.concrete("#6E6B64", 0.72, False, "outer ground"), shade=True))
+    V = [(-9, -11, -0.3), (11, -11, -0.3), (11, -11, 7.5), (-9, -11, 7.5)]
+    card = g.obj("outer_dark", g.mesh("outer_dark", V, [(0, 1, 2, 3)], mats=mm.night_street(), uv=[(0, 0), (1, 0), (1, 1), (0, 1)]))
+    lt.group("street", card)
+    return card
 
 
 # ---------------------------------------------------------------- the stairs

@@ -1,9 +1,13 @@
-"""romania_table: a family's front room in a small town in the south of Romania, Christmas, the last blue of the afternoon in the window. The
-table is laid for four and nobody has begun: the plates are clean, the hot dish is under a cloth to keep it warm, somebody has cracked a few
-walnuts and taken off their glasses. Across the table, lit by its own candle, is the place they are waiting for. We stand where there is
-no chair: between us and her plate the cloth is bare.
+"""romania_table: a family's front room in a small town in the south of Romania, Christmas. The fir, the stove, a rug on the wall, a low window
+on a yard under snow. Nobody is ever seen in this room.
 
-Everything gold in the film is here. Cameras: wide, chair, window, door, candle. The flames, the steam and the snow move with the frame.
+The table stands there in two ways (a camera's `state`):
+  family   the last blue of the afternoon. Laid for four, the chairs pushed in, candles lit, the hot dish under a cloth: nobody has come yet.
+  two      evening. Laid for two, face to face, and nothing else that speaks of other people.
+Later the same night one candle is left (the picture `wide_two_night`: the same render, other gains); its right half is calm, for the end cards.
+
+Everything gold in the film is here. Cameras: window, wide (family); wide_two, place, candle, chair (two). Flames, steam and snow are drawn
+into the light afterwards (romania_table_alive.py) and move.
 """
 import math
 import os
@@ -24,16 +28,20 @@ import romania_table_ware as ware
 from romania_table_kit import M, CANDLE, GOLD, SNOW
 
 HER = (-0.10, 0.205)                                               # the middle of her plate
+FACING = (-0.165, -0.325)                                          # the other of the two, across the table from hers
+EVENING = {"window": (0.34, 0.42, 0.58), "snow": 0.55}
+NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "candle_a": 0.0, "lamp": 0.0, "small": 0.55}
 CAMERAS = {
-    "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, final_res=(1920, 1080)),
-    "chair": dict(loc=(0.300, -0.880, 1.100), aim=(-0.085, 0.420, 0.862), lens=45, focus="her_plate", fstop=3.2, final_res=(1920, 1080)),
-    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="orange_top", fstop=3.5),
-    "door": dict(loc=(2.52, 1.30, 1.55), aim=(-0.28, -0.06, 0.86), lens=38, focus="her_mark", fstop=4.5),
-    "candle": dict(loc=(0.178, -0.165, 0.900), aim=(0.122, 0.262, 0.902), lens=60, focus="her_candle", fstop=3.2),
+    "wide": dict(loc=(0.95, -2.62, 1.50), aim=(-0.12, 0.25, 0.86), lens=33, focus="her_mark", fstop=4.0, state="family", hide=("wall_near", "cupboard", "lamp"), final_res=(1920, 1080)),
+    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="candle_a_at", fstop=3.5, state="family", final_res=(1920, 1080)),
+    "wide_two": dict(loc=(0.74, -2.78, 1.42), aim=(0.24, 0.35, 0.86), lens=33, focus="her_mark", fstop=4.0, state="two", hide=("wall_near", "cupboard", "lamp"), gains=EVENING, states={"night": NIGHT}, final_res=(1920, 1080)),
+    "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", gains=EVENING, final_res=(1920, 1080)),
+    "candle": dict(loc=(0.03, -0.80, 1.05), aim=(-0.315, 0.35, 0.935), lens=48, focus="candle_a_at", fstop=3.2, state="two", gains=EVENING, final_res=(1920, 1080)),
+    "chair": dict(loc=(0.53, -0.58, 1.09), aim=(-0.10, 0.62, 0.885), lens=43, focus="her_mark", fstop=3.2, state="two", gains=EVENING, final_res=(1920, 1080)),
 }
 EXPOSURE = 0.0
 FLAMES = {}
-GROUPS = [("candle_her", "her_candle"), ("candle", "candles"), ("lamp", "lamp"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
+GROUPS = [("candle_her", "candle_her"), ("candle_a", "candle_a"), ("candle_b", "candle_b"), ("lamp", "lamp"), ("sky", "window"), ("window", "window"), ("far", "window"), ("neighbour", "window"), ("yard", "window")]
 
 
 def light():
@@ -66,70 +74,27 @@ def dusk():
     o.visible_diffuse = o.visible_shadow = False
 
 
-def drifting(nt, v, speed, start=(0.0, 0.0, 0.0), scale=(1.0, 1.0, 1.0)):
-    """The vector v carried along by `speed` units every ten seconds of film (24 frames each), for ever."""
-    mp = k.node(nt, "ShaderNodeMapping")
-    nt.links.new(v, mp.inputs["Vector"])
-    mp.inputs["Scale"].default_value = scale
-    for f in (1, 241):
-        mp.inputs["Location"].default_value = [q + d * (f - 1) / 240 for q, d in zip(start, speed)]
-        mp.inputs["Location"].keyframe_insert("default_value", frame=f)
-    act = nt.animation_data.action
-    for c in (act.fcurves if hasattr(act, "fcurves") else [c for la in act.layers for s in la.strips for b in s.channelbags for c in b.fcurves]):
-        c.extrapolation = "LINEAR"
-        for q in c.keyframe_points:
-            q.interpolation = "LINEAR"
-    return mp.outputs[0]
+def steam(name, x, y, z, seed, high=0.30, wide=0.26, strength=0.020, light="candle_her"):
+    """Warm air over a dish, drawn at the desk. Lit by the flame that stands behind it."""
+    layers.moving("steam", name, at=(x, y, z), wide=wide, low=0.0, high=high, seed=seed, strength=strength, colour=(1.0, 0.80, 0.56), foot=0.42, light=light)
 
 
-def steam(x, y, z, seed, size=0.16, strength=0.10):
-    """Warm air above the hot dish: two or three thin veils that turn slowly. They move with the frame."""
-    m = bpy.data.materials.new(f"steam {seed}")
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
-    uv = k.uvs(nt)
-    u, v, _ = k.xyz(nt, uv)
-    warp = k.nz(nt, drifting(nt, uv, (0.0, -2.2, 1.3), (seed * 3.1, 0.0, seed)), 2.2, 2)
-    p = k.vec(nt, k.add(nt, u, k.mul(nt, k.sub(nt, warp, 0.5), 0.9)), k.mul(nt, v, 0.55), float(seed))
-    n = k.nz(nt, drifting(nt, p, (0.0, -1.6, 0.9)), 4.2, 4, 0.55)
-    edge = k.mul(nt, k.ramp(nt, k.math_(nt, "ABSOLUTE", k.sub(nt, u, 0.5)), 0.46, 0.10, soft=True), k.mul(nt, k.ramp(nt, v, 0.0, 0.16, soft=True), k.ramp(nt, v, 1.0, 0.30, soft=True)))
-    a = k.mul(nt, k.mul(nt, k.ramp(nt, n, 0.46, 0.74, soft=True), edge), strength)
-    d, t, tr, mx, s2 = (k.node(nt, q) for q in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeMixShader"))
-    d.inputs[0].default_value = t.inputs[0].default_value = (0.95, 0.95, 0.95, 1)
-    s2.inputs[0].default_value = 0.5
-    nt.links.new(d.outputs[0], s2.inputs[1])
-    nt.links.new(t.outputs[0], s2.inputs[2])
-    k.put(nt, a, mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1])
-    nt.links.new(s2.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    nu, nv = 14, 22
-    U, W = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
-    an = seed * 1.1 + 0.9 * W
-    r = size * (0.55 + 0.25 * W) * (U - 0.5) * 2
-    V = np.stack([x + r * np.cos(an) + 0.03 * np.sin(4 * W + seed), y + r * np.sin(an) + 0.02 * np.cos(3 * W + seed), z + W * size * 2.6], -1).reshape(-1, 3)
-    o = k.mesh("steam", V, k.grid_faces(nu, nv), m, uv=np.stack([U, W], -1).reshape(-1, 2))
-    o.visible_shadow = o.visible_diffuse = False
-    k.subdiv(o)
-
-
-def place_setting(at, turn, on, hers=False, seed=1, glass=(0.148, 0.150), wine=0.0):
-    """A clean place as somebody sits at it: plate, fork left, knife and spoon right, glass at the knife's tip. Hers has the good napkin on
-    the plate and lies as straight as a hand can lay it; the others were put down quickly. `turn`: the way the sitter looks (0 = +y)."""
+def place_setting(at, turn, on, hers=False, seed=1, glass=(0.148, 0.150), wine=0.0, name=None):
+    """A clean place as somebody sits at it: plate, fork left, knife and spoon right, glass at the knife's tip. `hers`: the good napkin on the
+    plate, and everything as straight as a hand can lay it; the others were put down quickly. `turn`: the way the sitter looks (0 = +y)."""
     rng = np.random.default_rng(seed)
     a = math.radians(turn)
     R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
     at = np.array(at)
     q = lambda x, y: at + R @ np.array((x, y))
     j = (lambda s: 0.0) if hers else (lambda s: float(rng.normal(0, s)))
-    n = "her" if hers else f"p{seed}"
+    n = name or ("her" if hers else f"p{seed}")
     z = on(*at) + 0.0008
     ware.plate(n + "_plate", *at, z, "plate", turn=turn if hers else rng.uniform(0, 360))
     x, y = q(-0.156 + j(0.004), -0.012 + j(0.006))
     if hers:
-        soft.folded_napkin("her_napkin", (*at, z + 0.0074), turn + 2.0)
-        ware.fork("her_fork", x, y, on(x, y) + 0.0008, turn + 0.8)
+        soft.folded_napkin(n + "_napkin", (*at, z + 0.0074), turn + 2.0)
+        ware.fork(n + "_fork", x, y, on(x, y) + 0.0008, turn + 0.8)
     else:
         t = turn + 90 + j(4.0)
         soft.folded_napkin(n + "_napkin", (x, y, on(x, y) + 0.0004), t, 0.165, 0.058, m="napkin plain")
@@ -149,15 +114,20 @@ def table_things(on, flat):
     o = lambda x, y, up=0.0006: on(x, y) + up
     place_setting(HER, 180, on, hers=True, seed=5)
     k.empty("her_mark", (HER[0], 0.72, 0.80))
-    place_setting((-0.285, -0.320), 0, on, seed=1, glass=(0.050, 0.168), wine=0.30)
-    place_setting((-0.585, -0.030), -90, on, seed=3)
-    place_setting((0.690, -0.055), 90, on, seed=4, glass=None)
-    ware.tumbler("p4_glass", 0.582, -0.238, o(0.582, -0.238), 0.62)
+
+    def others():
+        place_setting((-0.285, -0.320), 0, on, seed=1, glass=(0.050, 0.168))
+        place_setting((-0.585, -0.030), -90, on, seed=3)
+        place_setting((0.690, -0.055), 90, on, seed=4, glass=None)
+        ware.tumbler("p4_glass", 0.582, -0.238, o(0.582, -0.238))
+        z = o(0.590, 0.288)
+        ware.candle("candle_b", 0.590, 0.288, ware.stick("stick_b", 0.590, 0.288, z, 0.128), h=0.105, seed=12, watts=1.4, size=0.95, lean=(-0.06, 0.02))
+    k.only("family", others)
+    k.only("two", lambda: place_setting(FACING, 0, on, hers=True, seed=3, name="his"))
     # light
     z = o(-0.400, 0.075)
     FLAMES["a"] = ware.candle("candle_a", -0.400, 0.075, ware.stick("stick_a", -0.400, 0.075, z, 0.150), h=0.165, seed=11, watts=1.5, size=1.0, lean=(0.05, -0.03))
-    z = o(0.590, 0.288)
-    FLAMES["b"] = ware.candle("candle_b", 0.590, 0.288, ware.stick("stick_b", 0.590, 0.288, z, 0.128), h=0.105, seed=12, watts=1.4, size=0.95, lean=(-0.06, 0.02))
+    k.empty("candle_a_at", FLAMES["a"])
     z = o(0.158, 0.262)
     FLAMES["her"] = ware.candle("candle_her", 0.158, 0.262, ware.saucer_stick("stick_her", 0.158, 0.262, z, 200), h=0.098, r=0.0118, seed=13, watts=1.6, size=1.05, lean=(0.03, -0.05))
     k.empty("her_candle", FLAMES["her"])
@@ -166,8 +136,7 @@ def table_things(on, flat):
     z = o(x, y)
     ware.bowl("warm_bowl", x, y, z, 0.122, 0.068)
     soft.covered("cover", x, y, z, r=0.122, h=0.068, heap=0.032)
-    for i in range(2):
-        steam(x - 0.03 + 0.05 * i, y + 0.02 * i, z + 0.112, 11 + i, 0.11, 0.075)
+    steam("steam", x, y, z + 0.085, 3)
     # the sweet loaf on its board, two slices cut so that the swirl shows
     x, y = 0.412, -0.262
     z = o(x, y)
@@ -190,35 +159,20 @@ def table_things(on, flat):
     z = o(x, y)
     ware.bowl("nut_bowl", x, y, z, 0.072, 0.040, turn=80)
     food.walnuts([(x + 0.040 * math.cos(a), y + 0.040 * math.sin(a), z + 0.030) for a in np.linspace(0, 5.4, 6)] + [(x, y - 0.001, z + 0.028), (x - 0.015, y + 0.005, z + 0.052), (x + 0.017, y - 0.009, z + 0.053)])
-    # waiting: a few shells and a pair of glasses at the near place, half an orange at the end
-    x, y = -0.475, -0.300
-    ware.spectacles("reading_glasses", x, y - 0.010, o(x, y) + 0.0006, 24)
-    rng = np.random.default_rng(8)
-    for i, (x, y, kn) in enumerate(((-0.090, -0.205, False), (-0.068, -0.222, False), (-0.100, -0.233, True), (-0.490, -0.395, False), (-0.465, -0.408, False))):
-        food.half_shell(f"shell_{i}", (x, y, o(x, y) + 0.0148), (rng.normal(math.pi / 2, 0.2), 0, rng.uniform(0, 6.28)), seed=1 + i % 3, kernel=kn)
-    food.walnuts([(-0.450, -0.380, o(-0.450, -0.38) + 0.0165), (-0.045, -0.262, o(-0.045, -0.262) + 0.0165)], seed=9)
-    for i in range(3):
-        food.segment(f"segment_{i}", (0.520 + 0.017 * i, -0.085 + 0.010 * i, o(0.52, -0.08) + 0.0125), (math.pi / 2 - 0.1, 0.25 * i, 0.5 + 0.4 * i))
-    for i, (x, y, rot, s) in enumerate(((0.545, -0.125, (0.2, 0.1, 0.4), 1.0), (0.505, -0.128, (2.9, 0.1, 1.4), 0.8))):
-        food.peel_piece(f"peel_{i}", (x, y, o(x, y) + (0.0 if abs(rot[0]) < 1 else 0.012)), rot, s, seed=i + 2, curl=0.9)
-    ware.bottle("wine_bottle", 0.742, 0.288, o(0.742, 0.288), 0.62)
-    c = k.mesh("cork", *k.lathe_geo([(0.0, -0.019), (0.0095, -0.019), (0.0108, -0.017), (0.0112, 0.014), (0.0102, 0.0185), (0.0, 0.019)], 24), M["cork"])
-    c.location, c.rotation_euler = (0.668, 0.205, o(0.668, 0.205) + 0.0110), (math.pi / 2, 0, 0.7)
+    # two walnuts that rolled away; the bottle is still corked: nobody has begun
+    food.walnuts([(0.235, 0.055, o(0.235, 0.055) + 0.0165), (0.168, -0.118, o(0.168, -0.118) + 0.0165)], seed=9)
+    ware.bottle("wine_bottle", 0.742, 0.288, o(0.742, 0.288), 1.0)
+    c = k.mesh("cork", *k.lathe_geo([(0.0, -0.019), (0.0094, -0.019), (0.0098, 0.006), (0.0108, 0.010), (0.0108, 0.0165), (0.0098, 0.0185), (0.0, 0.0190)], 24), M["cork"])
+    c.location = (0.742, 0.288, o(0.742, 0.288) + ware.BOTTLE_TOP)
     food.crumbs([(-0.520, 0.190, o(-0.52, 0.19), 0.05, 30)])
     food.crumbs([(0.340, -0.290, o(0.412, -0.262) + 0.0172, 0.045, 90), (0.235, -0.320, o(0.235, -0.32), 0.04, 14)], seed=12, m="crumb dark")
 
 
 def chairs():
-    hers = ware.chair("chair_her", (HER[0], 0.640), 180)
-    soft.cushion(hers)
-    at = {"nl": ((-0.325, -0.900), 10), "l": ((-1.090, -0.090), -80), "r": ((1.215, 0.030), 101)}
-    for n, (p, t) in at.items():
-        ware.chair("chair_" + n, p, t)
-    p, t = at["r"]
-    o, P, nu, nv = soft.over_chair("shawl", p, t, 0.62, 1.05, "shawl", slip=0.04, front=0.38, seed=3, step=0.015, skew=0.10, mass=0.45, bend=1.2, t=0.0042)
-    soft.fringe(P, nu, nv, "shawl")
-    p, t = at["l"]
-    soft.over_chair("apron", p, t, 0.50, 0.70, "apron", slip=-0.05, front=0.45, seed=5, skew=-0.12, mass=0.2, bend=0.3)
+    """Pushed in and straight: people are expected. Hers has the cushion."""
+    soft.cushion(ware.chair("chair_her", (HER[0], 0.632), 180))
+    k.only("family", lambda: (ware.chair("chair_l", (-1.005, -0.036), -89), ware.chair("chair_nl", (-0.290, -0.765), 2), ware.chair("chair_r", (1.085, -0.052), 91)))
+    k.only("two", lambda: ware.chair("chair_his", (FACING[0], -0.752), 0))
 
 
 def finish():
@@ -233,9 +187,10 @@ def finish():
 
 
 def by_lamp():
-    """Every lamp a light group: the candles, hers, the lamp behind us, the window; `small` is the fir's bulbs and the stove's embers."""
+    """Every lamp a light group: each candle, the lamp behind us, the window; `small` is the fir's bulbs and the stove's embers."""
     layers.group_all(GROUPS, "small")
     layers.install(CAMERAS, None, EXPOSURE)
+    k.by_camera(CAMERAS, lambda n, c: None)
 
 
 def build(cast=True):

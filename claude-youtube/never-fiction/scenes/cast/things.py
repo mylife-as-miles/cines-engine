@@ -119,6 +119,20 @@ def in_hand(rig, sd, how="read"):
     return M
 
 
+def between(rig):
+    """A phone held in both hands: between the two palms, its screen to the face."""
+    f = {sd: hand_frame(rig, sd) for sd in "lr"}
+    grip = {sd: w + a * L * 1.02 + c * 0.008 + p * 0.016 for sd, (w, a, c, p, L) in f.items()}
+    x = unit(grip["l"] - grip["r"])
+    at = (grip["l"] + grip["r"]) / 2
+    eyes = np.array(rig.matrix_world @ rig.pose.bones["head"].head) + [0, 0, 0.05]
+    z = unit(eyes - at)
+    z = unit(z - x * (z @ x))
+    M = np.eye(4)
+    M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = x, np.cross(z, x), z, at + z * 0.006
+    return M
+
+
 # ------------------------------------------------------------------------------------------------ the dressing
 def reach(Q, n):
     """Distance from the origin to the convex outline of flat points, in n directions."""
@@ -256,7 +270,7 @@ def give(cid, pose, spec, holder, rig, body):
     """Everything a pose of cast_spec.json puts in or on somebody's hands."""
     out = []
     for side, what in spec.get("holds", {}).items():
-        out.append(phone(f"{cid}_phone", in_hand(rig, side[0], "ear" if what == "phone at the ear" else "read")))
+        out.append(phone(f"{cid}_phone", between(rig) if side == "both" else in_hand(rig, side[0], "ear" if what == "phone at the ear" else "read")))
     if spec.get("dressing"):
         out.append(dressing(rig, body, spec["dressing"][0]))
         out[-1].name = f"{cid}_dressing"

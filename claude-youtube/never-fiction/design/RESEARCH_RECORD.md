@@ -54,7 +54,7 @@ New or more exact than `FACTS.md`. Saturday 20 to Sunday 21 December 2025.
 | 10.20pm | A camera records her car arriving. Police have released pictures of it pulling up | [PA evening](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html), [PA midday](https://uk.news.yahoo.com/killer-obsessed-dexter-showed-no-122831248.html) | Two or more outlets (PA); the judge says "by 10.22pm" (15) |
 | after that | "Her partner then made attempts to contact her and it was very unusual that he was unable to contact her" | [PA](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html) | Two or more outlets (PA, police on the record) |
 | "in the hours after she went missing" | Her partner and a friend "made attempts to find her" | [PA](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html) | Two or more outlets (PA) |
-| the same hours | He drove around the area she had named, ringing her phone. He rang his brother, the brother rang the friend, the friend rang the police † | [The Mind Detective](https://joniejohnstonpsyd.substack.com/p/the-dexter-kill-room) | One outlet, not confirmed. The judge's shorter version: he contacted the friend, she alerted the police (30) |
+| the same hours | He drove around the area she had named, ringing her phone. Through a relative he reached the friend, and the friend rang the police † | [The Mind Detective](https://joniejohnstonpsyd.substack.com/p/the-dexter-kill-room) | One outlet, not confirmed. The judge's shorter version: he contacted the friend, she alerted the police (30) |
 | time not published | The friend's call. Police grade Maria high risk, because of her work and because it was so unusual that no one could reach her | [PA](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html) | The call: court document (30). The grade: two or more outlets (PA) |
 | what that means | "High risk" is the top grade: serious harm is judged very likely, and it normally calls for an immediate response † | [College of Policing](https://www.college.police.uk/app/missing-persons/risk-identification-assessment-and-management) | Official guidance. It does not prove what was done that night |
 | about 12.20 to 12.30am | He leaves, about two hours after she arrived, and walks about a mile | [PA](https://uk.news.yahoo.com/copycat-dexter-killer-jailed-life-123156954.html), [Birmingham Live](https://uk.news.yahoo.com/midlands-student-no-criminal-record-053200918.html) ("20 minutes") | Two or more outlets |
@@ -84,8 +84,8 @@ It was Christmas week. The judge says that at this time Maria "travelled every y
 
 | Fact | Source | Confidence |
 | --- | --- | --- |
-| Born in Alexandria, in Teleorman county, southern Romania † | [CrimeHunter](https://www.crimehunter.com/benjamin-day-dexter-murder-sentencing/), [Jurnalul](https://jurnalul.ro/stiri/externe/visul-spulberat-al-mariei-romanca-ucisa-cu-cruzime-in-anglia-voia-sa-devina-mama-1046601.html) | Two or more outlets (probably one interview) |
-| An only child. Her mother died in 2023; they were very close and she "never fully recovered" † | [BoomAround](https://boomaround.com/2026/10/12/benjamin-day-guilty-plea-dexter-kill-room-murder-maria-saceanu/), [Click](https://click.ro/actualitate/national/ultimul-telefon-al-mariei-saceanu-romanca-ucisa-2563553.html) | Two or more outlets (one interview, her cousin) |
+| Born in Romania. Her home town is left out of the film and of these files, so nobody is led to her father | [Police, December 2026](https://www.westmidlands.police.uk/news/west-midlands/news/news/2026/december/benjamin-day-jailed-for-murder-of-maria-saceanu/) | Official |
+| Her family gave the Romanian press some private details of her life. They are not in the film and not written down here | | |
 | Came to England in 2021 "to make a better life for herself and her family" † | [Police, December 2026](https://www.westmidlands.police.uk/news/west-midlands/news/news/2026/december/benjamin-day-jailed-for-murder-of-maria-saceanu/) | Two or more outlets; 2021 is also in [CBS](https://www.cbsnews.com/news/dexter-murder-benjamin-day-maria-saceanu/) |
 | She was 19 or 20 when she came (24 when she died) | [CPS](https://www.cps.gov.uk/west-midlands/news/cps-statement-benjamin-william-days-guilty-plea-murder-maria-saceanu) for her age | A sum, not a quotation |
 | Lived in London first, then the West Midlands † | [BoomAround](https://boomaround.com/2026/10/12/benjamin-day-guilty-plea-dexter-kill-room-murder-maria-saceanu/), [The Mind Detective](https://joniejohnstonpsyd.substack.com/p/the-dexter-kill-room) (came with her best friend) | Two or more outlets for London; one for the friend |
@@ -121,9 +121,8 @@ or it was only read to the court, so check before showing her speaking. One more
 
 ## 6. Who Ina Suci is
 
-She was family to Maria, and her statement was read out in court for the family. Two or more outlets describe the relation
-the same way; one (CBS) has it turned round, and Maria was an only child. **We don't write the relation down, in the film or
-in these files:** beside her full name it would point to Maria's partner, who is a private person.
+She was family to Maria, and her statement was read out in court for the family. The outlets don't agree on how they were
+related. **We don't write the relation down, in the film or in these files.**
 
 Safe wording: "Ina Suci was family to her", or "Ina Suci, who spoke for the family".
 
@@ -190,7 +189,7 @@ If the film uses one line, use the first. **Give no share killed by strangers:**
 | "Convicted on 4 December", or "the jury found him guilty" | He pleaded guilty on 6 October and was sentenced on 4 December. Even the CPS text says "verdict" | [Judge, 1](https://www.judiciary.uk/wp-content/uploads/2026/12/R-v-Benjamin-Day.pdf), [CPS](https://www.cps.gov.uk/west-midlands/news/cps-statement-benjamin-william-days-guilty-plea-murder-maria-saceanu) | Court document |
 | "2.20pm" or "Saturday 21 December" | A misprint for 2.20am; the 21st was a Sunday | [ITV](https://uk.news.yahoo.com/forensic-science-student-jailed-dexter-121908505.html), [Birmingham Live](https://uk.news.yahoo.com/midlands-student-no-criminal-record-053200918.html) | Two or more outlets for 2.20am |
 | Anything about a pregnancy | No source says it of Maria. Machine-made summaries mix her up with somebody else | The Romanian press, read through searches | Two or more outlets (one interview) |
-| "Maria's brother", or "her mother told the court" | She is reported to be an only child, and her mother died in 2023 | [BoomAround †](https://boomaround.com/2026/10/12/benjamin-day-guilty-plea-dexter-kill-room-murder-maria-saceanu/) | Two or more outlets (one interview) |
+| Any wording that names a parent, a brother or a sister of hers as the one who spoke in court | The outlets contradict each other. "Family" is safe | | |
 | The star of the programme called this murder "horrifying" | He said it in 2012, about a case in Canada | [People](https://uk.news.yahoo.com/dexter-obsessed-man-stabbed-woman-181612542.html) | One outlet |
 | He ran a football account online | Not verified by anyone | [IBTimes UK †](https://www.ibtimes.co.uk/unverified-claims-link-benjamin-day-football-account-1840125) | One outlet, which says so itself |
 | "Oldbury murder" pictures of flowers and family without checking | Another young woman was killed in Oldbury in November 2025. Those tributes are hers | [Police †](https://www.westmidlands.police.uk/news/west-midlands/news/news/2025/november/man-charged-with-murder-after-woman-dies-in-oldbury/) | Official police release |
@@ -228,9 +227,9 @@ BBC, the Guardian, the Irish Times, AOL, the Romanian sites, the smaller sites, 
 Midlands Police site shows a bot check, so I left it. Everything from those is marked †. No fact here came from saved memory.
 
 **Checked a second time, 1 January 2027, by the lead, through separate searches** (still from search extracts, so still
-marked †): her father gave the judge a statement and asked that it stay private (UKNIP and another outlet); Ina Suci
+marked †): her father gave the judge a statement and asked that it not be read in public (UKNIP and another outlet); Ina Suci
 was family to Maria and her statement was read to the court (the BBC report as carried by Yahoo); the cousin
-missed a call at about 8pm that night; Maria was an only child from Alexandria whose mother died in 2023. The figure of
+missed a call at about 8pm that night. The figure of
 180 people murdered from 1990 to 2016, 110 of them while working, is confirmed from the paper's own abstract. Not
 confirmed a second time: that she was packing to travel. The film says what the judge says: she went home every year.
 (Later the same day it was confirmed: section 15.)

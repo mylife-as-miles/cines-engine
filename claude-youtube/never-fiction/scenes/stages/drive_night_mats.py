@@ -267,10 +267,10 @@ def road():
     col = T.times(col, T.fmix(w, 1.35, soak.ramp(0, 1, 0.86, 0.58, False)) * fill.ramp(0, 1, 1.0, 0.62, False))
     rough = T.fmix(fill, T.fmix(w, 0.80, T.fmix(soak, 0.44, 0.24)), 0.035)
     bump = T.bumped(h, 0.0052, T.fmix(fill, T.fmix(patch.over(0.5), 1.0, 0.6) * T.fmix(w * soak, 1.0, 0.55), 0.02))
-    bump = T.bumped(T.noise(F, 24, 3, 0.55), 0.0016, fill.inv() * 0.8, bump)
+    bump = T.bumped(T.noise(F, 24, 3, 0.55), 0.0007, fill.inv() * 0.8, bump)
     T.set(color=col, rough=rough, spec=0.5, coat=w * soak * 0.45, coat_rough=0.20, normal=bump)
     T.put(T.b.inputs["Coat IOR"], 1.33)
-    T.put(T.b.inputs["Coat Normal"], T.bumped(T.noise(F, 11, 3, 0.55), 0.0022))
+    T.put(T.b.inputs["Coat Normal"], T.bumped(h, 0.0016, 0.7, T.bumped(T.noise(F, 5, 2, 0.5), 0.0006)))
     return T.m
 
 
@@ -486,6 +486,91 @@ def lit_curtain(hexa, strength, folds=26.0, top=0.65):
     return T.m
 
 
+@keep("obscurelit")
+def lit_obscure(strength):
+    """The same patterned glass with a hall light on behind it."""
+    T = Mat("obscure glass lit")
+    x, y, z = T.sep(T.pos())
+    d, c = T.vor(T.comb(x, z, 0.0), 62, ("Distance", "Color"))
+    r, g, b = T.sep(c, rgb=True)
+    u, v, _ = T.sep(T.uv())
+    k = d.ramp(0.0, 0.62, 1.0, 0.30) * r.ramp(0, 1, 0.55, 1.30, False) * v.ramp(0.0, 1.0, 0.55, 1.15)
+    T.surface(T.shader("ShaderNodeEmission", Color=(0.84, 1.0, 0.86), Strength=k * strength))
+    return T.m
+
+
+@keep("bluelens")
+def blue_lens():
+    T = Mat("blue lens")
+    x, y, z = T.oxyz()
+    rib = (y * 2 * math.pi / 0.012).sin() * 0.5 + 0.5
+    T.set(color=(0.010, 0.040, 0.30), rough=0.12, spec=0.6, normal=T.bumped(rib, 0.0015))
+    return T.m
+
+
+@keep("tape")
+def tape_cloth():
+    """Thin plastic tape, blue and white bars on the slant, nothing printed."""
+    T = Mat("police tape")
+    u, v, _ = T.sep(T.uv())
+    f = ((u + v * 0.070) / 0.155).fract()
+    k = f.ramp(0.495, 0.505) * f.ramp(0.985, 0.995, 1.0, 0.0)
+    c = T.mix(k, (0.62, 0.65, 0.68), (0.020, 0.085, 0.36))
+    cr = T.noise(T.comb(u * 30.0, v * 2.0, 0.0), 1.0, 3, 0.6)
+    nm = T.bumped(cr, 0.0022)
+    df = T.shader("ShaderNodeBsdfPrincipled", **{"Base Color": c, "Roughness": 0.30, "Normal": nm})
+    tl = T.shader("ShaderNodeBsdfTranslucent", Color=c)
+    T.surface(T.blend(0.38, df, tl))
+    return T.m
+
+
+@keep("petal")
+def petal(hexa):
+    T = Mat("petal " + hexa)
+    r, g, b, a = T.rnd()
+    u, v, _ = T.sep(T.uv())
+    c = T.mix(g.inv() * 0.5 + (1.0 - u) * 0.25, lin(hexa), lin("#C9C88A"))
+    c = T.times(c, r.ramp(0, 1, 0.86, 1.08, False) * u.ramp(0.0, 0.6, 0.72, 1.0))
+    df = T.shader("ShaderNodeBsdfPrincipled", **{"Base Color": c, "Roughness": 0.6, "Sheen Weight": 0.15})
+    tl = T.shader("ShaderNodeBsdfTranslucent", Color=c)
+    T.surface(T.blend(0.40, df, tl))
+    return T.m
+
+
+@keep("card")
+def card(hexa, kind=1):
+    """A card in its folder: soft colour, a faint shape, a few lines of pen that are only the look of writing."""
+    T = Mat(f"card {hexa} {kind}")
+    u, v, _ = T.sep(T.uv())
+    q = T.comb(u, v, 0.0)
+    base = T.times(lin(hexa), T.noise(q, 6, 3, 0.6).ramp(0.2, 0.8, 0.93, 1.03))
+    row = v * 11.0
+    wob = T.noise(T.comb(u * 34.0, row.floor() * 3.7, kind * 5.0), 1.0, 3, 0.7)
+    pen = ((row.fract() - 0.5) * 0.5 - (wob - 0.5) * 0.62).abs().ramp(0.030, 0.060, 1.0, 0.0)
+    words = T.noise(T.comb(u * 9.0, row.floor() * 1.9, kind * 3.0), 1.0, 1).ramp(0.36, 0.40)
+    hi = 0.62 if kind != 3 else 0.84
+    field = u.ramp(0.12, 0.13) * u.ramp(0.80, 0.84, 1.0, 0.0) * v.ramp(0.12, 0.13) * v.ramp(hi, hi + 0.02, 1.0, 0.0)
+    c = T.mix(pen * words * field * 0.55, base, (0.05, 0.06, 0.13))
+    if kind != 3:
+        d = ((u - 0.5) * (u - 0.5) * 0.52 + (v - 0.79) * (v - 0.79)).sqrt() + (T.noise(q, 9, 3, 0.6) - 0.5) * 0.06
+        c = T.mix(d.ramp(0.075, 0.105, 1.0, 0.0) * 0.7, c, lin("#A9545C" if kind == 1 else "#7E93B4"))
+    T.set(color=c, rough=0.55)
+    return T.m
+
+
+@keep("sleeve")
+def sleeve():
+    """A clear plastic folder: nothing but its shine."""
+    T = Mat("clear folder")
+    fn = T.n("ShaderNodeFresnel")
+    fn.inputs["IOR"].default_value = 1.50
+    gl = T.shader("ShaderNodeBsdfGlossy", Color=(1, 1, 1), Roughness=0.055)
+    hz = T.shader("ShaderNodeBsdfDiffuse", Color=(0.66, 0.70, 0.74))
+    tr = T.shader("ShaderNodeBsdfTransparent", Color=(0.94, 0.955, 0.965))
+    T.surface(T.blend((S(T, fn.outputs[0]) * 1.5).clamp(), T.blend(0.07, tr, hz), gl))
+    return T.m
+
+
 # ---------------------------------------------------------------- the two cars
 def _dirt(T, P, z):
     """Road film on a car in December: heavy at the sills and behind the wheels, thin above, washed into streaks by the rain."""
@@ -494,7 +579,7 @@ def _dirt(T, P, z):
     return (z.ramp(0.20, 0.78, 0.92, 0.10) + (n - 0.5) * 0.85 - run.ramp(0.52, 0.70) * 0.30).ramp(0.22, 0.95)
 
 
-def car_paint(name, hexa, metallic, dust=1.0):
+def car_paint(name, hexa, metallic, dust=1.0, livery=False):
     """Paint under lacquer, road film, and the rain on it: beads close together on what faces the sky, a few on the flanks,
     and the clean lines they have drawn running down."""
     T = Mat(name)
@@ -502,6 +587,13 @@ def car_paint(name, hexa, metallic, dust=1.0):
     x, y, z = T.oxyz()
     w = dial(T, "wet")
     base = T.times(lin(hexa), T.noise(P, 1400, 1).ramp(0.3, 0.7, 0.86, 1.14))
+    if livery:                                                                     # two rows of squares along the flanks, no word
+        tc = T.once("tc", lambda: T.n("ShaderNodeTexCoord"))
+        _, ny, _ = T.sep(S(T, tc.outputs["Normal"]))
+        row, colm = ((z - 0.500) / 0.205).floor(), (x / 0.340).floor()
+        sq = ((row + colm) * 0.5).fract().over(0.25)
+        on = ny.abs().over(0.55) * z.over(0.500) * z.under(0.910)
+        base = T.mix(on, base, T.mix(sq, (0.60, 0.74, 0.03), (0.012, 0.050, 0.30)))
     d = _dirt(T, P, z) * dust
     col = T.mix(d * T.fmix(w, 0.66, 0.50), base, (0.060, 0.056, 0.050))
     lie = T.up().ramp(0.10, 0.80)
@@ -518,6 +610,11 @@ def car_paint(name, hexa, metallic, dust=1.0):
           coat_rough=(T.fmix(d, 0.018, T.fmix(w, 0.30, 0.10)) + bloom * 0.22), spec=0.5, normal=nm)
     T.put(T.b.inputs["Coat Normal"], nm)
     return T.m
+
+
+@keep("patrol")
+def patrol_paint():
+    return car_paint("patrol paint", "#C9CDD0", 0.10, 0.75, True)
 
 
 def car_glass(name, edge, tint, foot, tag, reach=0.30, runs=()):
@@ -571,7 +668,7 @@ def car_glass(name, edge, tint, foot, tag, reach=0.30, runs=()):
     return T.m
 
 
-def _lens(name, colours, rounds=()):
+def _lens(name, colours, rounds=(), ember=0.0):
     """A lamp lens, unlit: coloured plastic over its bowl, ribbed inside. colours: (height, colour) stops from below;
     rounds: (distance from the middle of the car, height, radius) of the round reflectors seen behind it."""
     T = Mat(name)
@@ -603,7 +700,14 @@ def _lens(name, colours, rounds=()):
     tr = T.shader("ShaderNodeBsdfTransparent", Color=col)
     body = T.shader("ShaderNodeBsdfPrincipled", **{"Base Color": T.times(col, 0.55), "Roughness": 0.35, "Normal": nm})
     film = T.shader("ShaderNodeBsdfDiffuse", Color=(0.060, 0.056, 0.050))
-    T.surface(T.blend(_dirt(T, P, z) * 0.45, T.blend(S(T, fn.outputs[0]), T.blend(0.62, tr, body), gl), film))
+    sh = T.blend(_dirt(T, P, z) * 0.45, T.blend(S(T, fn.outputs[0]), T.blend(0.62, tr, body), gl), film)
+    if ember:                                                                     # unlit, but its reflector gives a little back: dull red
+        em = T.shader("ShaderNodeEmission", Color=(1.0, 0.030, 0.016), Strength=z.ramp(0.822, 0.830) * (ribs * 0.7 + 0.45) * ember)
+        add = T.n("ShaderNodeAddShader")
+        T.nt.links.new(sh, add.inputs[0])
+        T.nt.links.new(em, add.inputs[1])
+        sh = add.outputs[0]
+    T.surface(sh)
     return T.m
 
 
@@ -622,12 +726,12 @@ def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.
     red, amber, clear_c = (0.36, 0.012, 0.010), (0.42, 0.12, 0.012), (0.62, 0.66, 0.66)
     plate = Mat(f"{tag} plate")                                            # a blank plate under road film
     P = plate.obj()
-    col = plate.mix((plate.noise(P, 14, 4, 0.6).ramp(0.30, 0.70) * 0.55 + 0.35).clamp(), lin("#A99A56"), (0.060, 0.056, 0.048))
+    col = plate.mix((plate.noise(P, 14, 4, 0.6).ramp(0.30, 0.70) * 0.45 + 0.50).clamp(), lin("#8D875F"), (0.052, 0.052, 0.050))
     plate.set(color=col, rough=0.42)
     return dict(
         paint=paint, paint_low=paint, void=dark(0.003), black=plain("black", (0.016, 0.017, 0.018), 0.50, film=0.4, beads=0.8),
         black_gloss=plain("black gloss", (0.008, 0.008, 0.009), 0.12), rubber=plain("rubber", (0.012, 0.012, 0.013), 0.55),
-        steel=plain("steel", (0.40, 0.40, 0.41), 0.4, 1.0), lamp_red=_lens(f"{tag} tail lens", [(0.66, clear_c), (0.762, amber), (0.826, red)], [(0.712, 0.905, 0.046), (0.712, 0.795, 0.027)]),
+        steel=plain("steel", (0.40, 0.40, 0.41), 0.4, 1.0), lamp_red=_lens(f"{tag} tail lens", [(0.66, clear_c), (0.762, amber), (0.826, red)], [(0.712, 0.905, 0.046), (0.712, 0.795, 0.027)], 0.055 if tag == "her" else 0.0),
         lamp_clear=_lens(f"{tag} head lens", [(0.60, (0.85, 0.88, 0.88)), (0.95, (0.85, 0.88, 0.88))], [(0.50, 0.700, 0.055), (0.66, 0.705, 0.040)]), lamp_bowl=plain("bowl", (0.55, 0.56, 0.57), 0.22, 1.0),
         lamp_bowl_red=plain("tail bowl", (0.50, 0.50, 0.50), 0.30, 0.9),
         glass_side=car_glass(f"{tag} side glass", "side", (0.62, 0.72, 0.70), feet[0], own, 0.26),

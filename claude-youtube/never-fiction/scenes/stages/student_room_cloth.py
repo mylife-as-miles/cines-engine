@@ -102,14 +102,24 @@ def _duvet(seed, w, h, cell, stiff):
     return dict(P=V1.reshape(ny, nx, 3).astype(np.float32), u=u.astype(np.float32), v=v.astype(np.float32))
 
 
+def finer(P, k):
+    """A cubic B-spline through the rows of an array of points, k steps between two of them: softens as it fills in."""
+    n = len(P)
+    p = np.concatenate([2 * P[:1] - P[1:2], P, 2 * P[-1:] - P[-2:-1], 2 * P[-1:] - P[-2:-1]])
+    t = np.arange((n - 1) * k + 1) / k
+    i = np.minimum(t.astype(int), n - 1)
+    f = (t - i).reshape(-1, *([1] * (P.ndim - 1)))
+    w = ((1 - f) ** 3 / 6, (3 * f ** 3 - 6 * f ** 2 + 4) / 6, (-3 * f ** 3 + 3 * f ** 2 + 3 * f + 1) / 6, f ** 3 / 6)
+    return sum(a * p[i + j] for j, a in enumerate(w))
+
+
 def filled(P, u, v, t=0.021, seed=2, fine=3):
     """Put the filling into a settled sheet: an upper and a lower skin, thin at the seam, lumpy where it has moved about: (V, F, uv)."""
-    from scipy.interpolate import RectBivariateSpline
     N = Noise(seed)
     ny, nx, _ = P.shape
     w, h = u[0, -1] - u[0, 0], v[-1, 0] - v[0, 0]
     a, b = np.linspace(0, 1, (nx - 1) * fine + 1), np.linspace(0, 1, (ny - 1) * fine + 1)
-    Q = np.stack([RectBivariateSpline(np.linspace(0, 1, ny), np.linspace(0, 1, nx), P[..., k], kx=3, ky=3, s=0.00004 * nx * ny / 100)(b, a) for k in range(3)], -1)
+    Q = np.moveaxis(finer(np.moveaxis(finer(P, fine), 1, 0), fine), 1, 0)
     A, B = np.meshgrid(a, b)
     U, W = A * w, B * h
     n = np.cross(np.gradient(Q, axis=1), np.gradient(Q, axis=0))

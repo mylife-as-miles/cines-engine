@@ -10,6 +10,7 @@ import random
 import bpy
 import numpy as np
 
+import pavement_hedge as hedge
 from hospital_bay_kit import M, Mat, Noise, dup, grid, holder, lathe, light, loft, mesh, prism, quads, rbox, round_rect, span, tube
 from hospital_bay_layers import group
 from pavement_mats import LAMP
@@ -636,6 +637,25 @@ def sky():
     mx.inputs[1].default_value, mx.inputs[2].default_value = 2.2, -0.35
     nt.links.new(r.outputs[0], b.inputs[0])
     nt.links.new(mx.outputs[0], b.inputs[1])
+    # the same sky by day: a flat grey-blue winter cover, a little lighter low down. "day" 0 or 1 (daylight())
+    d = nt.nodes.new("ShaderNodeBackground")
+    rd = nt.nodes.new("ShaderNodeValToRGB")
+    e = rd.color_ramp.elements
+    e[0].position, e[0].color = 0.0, (0.700, 0.770, 0.800, 1)
+    e[1].position, e[1].color = 1.0, (0.470, 0.580, 0.690, 1)
+    nt.links.new(sx.outputs[2], rd.inputs[0])
+    md = nt.nodes.new("ShaderNodeMath")
+    md.operation = "MULTIPLY_ADD"
+    nt.links.new(n.outputs["Fac"], md.inputs[0])
+    md.inputs[1].default_value, md.inputs[2].default_value = 3.2, 4.0
+    nt.links.new(rd.outputs[0], d.inputs[0])
+    nt.links.new(md.outputs[0], d.inputs[1])
+    day, ms = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeMixShader")
+    day.name, day.outputs[0].default_value = "day", 0.0
+    nt.links.new(day.outputs[0], ms.inputs[0])
+    nt.links.new(b.outputs[0], ms.inputs[1])
+    nt.links.new(d.outputs[0], ms.inputs[2])
+    nt.links.new(ms.outputs[0], nt.nodes["World Output"].inputs[0])
     bpy.context.scene.world = w
     vl = bpy.context.view_layer
     if "sky" not in vl.lightgroups:
@@ -662,15 +682,19 @@ def build():
     sky()
     street()
     row("left", XL, 1, Y0, N_LEFT, lambda i: Y0 + i * UNIT < 15, 21, painted=(5,), rendered=(8,))
-    row("right", XR, -1, Y0 + 1.2, 13, lambda i: False, 33, painted=(4, 9), rendered=(6,))
+    row("right", XR, -1, hedge.Y1 + 0.95, 7, lambda i: False, 33, painted=(3,), rendered=(2,))     # before it, no houses: the hedge
+    hedge.build(ZH, EAVES, XR)
+    roof("back row", 44.0, -1, -14.0, 12, 51)
+    mesh("back wall", [(44, -14, 0), (44, 40, 0), (44, 40, ZH + EAVES), (44, -14, ZH + EAVES)], [(0, 3, 2, 1)], M["coursed brick"], smooth=None)
     shops()
     lamp_post(-0.62, 27.0, 1, "lamp far", 900.0)
     lamp_post(8.4, 54.0 - 1.6, -1, "lamp end", 1100.0)
     lamp_post(6.35, -6.5, -1, "lamp near", 900.0)
+    lamp_post(6.22, 10.6, -1, "lamp hedge", 900.0)
     pole(6.38, 27.0)
     bin_(-1.52, 11.30, ZK + 0.033, 96, "bin green", "bin green")
     bin_(-1.50, 11.95, ZK + 0.033, 84, "bin grey", "bin blue")
-    bin_(7.28, 15.8, ZK + 0.033, -92, "bin grey", "bin grey")
+    bin_(7.28, 22.9, ZK + 0.033, -92, "bin grey", "bin grey")
     span("cabinet", (-1.84, -1.44), (20.2, 21.5), (ZK, 1.42), M["cabinet green"], 0.012, 3)
     litter()
     wall_things()

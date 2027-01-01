@@ -170,7 +170,8 @@ class Engine:
         s.add = c.program(vertex_shader="#version 450\nvoid main(){vec2 u=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(u*2.-1.,0.,1.);}", fragment_shader="#version 450\nout vec4 o;uniform sampler2D a;uniform float k,lim;void main(){vec4 q=texelFetch(a,ivec2(gl_FragCoord.xy),0);o=q*k*min(1.,lim/max(max(q.r,max(q.g,q.b)),1e-6));}"); s.va = c.vertex_array(s.add, [])
         s.mesh, s.M0, s.mat, s.tx = {}, {}, {}, {}; z = np.load(CACHE / "table.npz"); s.stand = z["stand"]
         for k in z.files:
-            if k.endswith(".v"): n = k[:-2]; s.put(n, z[k], z[n + ".i"]); s.M0[n], s.mat[n] = z[n + ".m"], str(z[n + ".mat"])
+            if k.endswith(".v"):
+                n = k[:-2]; v = z[k].copy(); v[:, 3:6] *= -1 if "watch_dial" in n and v[:, 5].mean() < 0 else 1; s.put(n, v, z[n + ".i"]); s.M0[n], s.mat[n] = z[n + ".m"], str(z[n + ".mat"])
         r = np.random.default_rng(4); q = np.fft.irfft2(np.fft.rfft2(r.standard_normal((1024, 1024))) * np.exp(-.5 * (np.hypot(np.fft.fftfreq(1024)[:, None], np.fft.rfftfreq(1024)) / .11) ** 2)); gy, gx = np.gradient(q / q.std()); s.tx["tooth"] = s.tex(np.stack([np.clip(.5 + gx * .32, 0, 1), np.clip(.5 + gy * .32, 0, 1)], -1), repeat=True); s.tx["none"] = s.tex(np.zeros((2, 2, 1), np.uint8))
         s.baked = None
 

@@ -68,9 +68,9 @@ def stick(at, mat, tilt=(0, 0), up=0.0):
 
 
 # ---------------------------------------------------------------- the record: pins and thread
-HIS = [("1022pm", (-113, 44), -2.2), ("1250am", (-67, 39.5), 1.6), ("105am", (-21, 43), -1.0), ("335am", (48, 39), 2.4, 11.5)]
-THEIRS = [("blank_a", (-96, -13), 1.8), ("blank_b", (-50, -18), -2.6), ("220am", (-5, -14), 1.1), ("240am", (40, -19.5), -1.7)]
-END = (88, 13)
+HIS = [("1022pm", (-112, 58), -2.2), ("1250am", (-66, 53.5), 1.6), ("105am", (-20, 57), -1.0), ("335am", (47, 52), 2.4, 11.5)]
+THEIRS = [("blank_a", (-98, -43), 1.8), ("blank_b", (-52, -49), -2.6), ("220am", (-6, -44), 1.1), ("240am", (40, -50), -1.7)]
+END = (82, 6)
 LEANS = [(-5, 4), (3, -6), (-4, -3), (5, 5), (2, -5), (-6, 2), (4, 4), (-3, -5), (-4, 6)]
 
 
@@ -83,7 +83,7 @@ class Threads:
         s.still = [tag(*q) for q in HIS + THEIRS] + [tag("342am", END, -1.5)] + baize(e)
         for k, (n, p, *_) in enumerate(HIS + THEIRS): s.still += stick(p, WHITE if k < 4 else BRASS, LEANS[k])
         s.still += stick(END, WHITE, LEANS[8])
-        s.one, s.two = [(-190, 36)] + [q[1] for q in HIS] + [END], [(-190, -22)] + [q[1] for q in THEIRS] + [END]
+        s.one, s.two = [(-200, 50)] + [q[1] for q in HIS] + [END], [(-200, -52)] + [q[1] for q in THEIRS] + [END]
 
     def pull(s, t, t0, n=5, step=.50): return [1.0] + [ease(t0 + step * k, t0 + step * k + .62, t) for k in range(n - 1)]
 
@@ -93,8 +93,8 @@ class Threads:
             w = s.pull(t, t0); end = t0 + .5 * 3 + .62; q = .9 * math.exp(-max(t - end, 0) * 4.5) * math.sin(6.283 * 11 * t) * (t > end); v, i = K.thread(way[1:], w[1:], seed, .17, .60, (way[0], None), q); v[:, 2] += (.0011 if mat is SILK else 0); e.put(name, v, i); o.append(dict(mesh=name, M=np.eye(4), mat=mat))
         return o
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((16.5 - 4 * u, 8, 0), .386 * (1 + .10 * ease(-.8, s.seconds + .8, t)), 66, -5 + 3.5 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
-    def light(s, t): return dict(lamp=lamp((.155, .125, .355), (.034, .006, 0), 47, 21.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((10.5 - 2.5 * u, 2, 0), .388 * (1 + .10 * ease(-.8, s.seconds + .8, t)), 66, -4 + 3 * u); return dict(eye=eye, at=at, mm=50, fstop=11)
+    def light(s, t): return dict(lamp=lamp((.050, .112, .400), (.012, .003, 0), 60, 20.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
 
 
 # ---------------------------------------------------------------- phones
@@ -125,8 +125,8 @@ TIMES = json.loads((Path(__file__).with_name("times.json")).read_text())      # 
 
 class Message:
     """What is on a phone: words that are in the record, coming up as they are read."""
-    def __init__(s, e, name, lines, time_, wake, size=7.0, lead=9.0, top=40.0):
-        s.e, s.lines, s.time, s.size, s.lead, s.top = e, [q.split() for q in lines], time_, size, lead, top; T_ = TIMES[name]; s.when = T_["words"]; s.wake = T_.get("wake", wake); s.key = None; n = [len(q) for q in s.lines]; s.first = [s.when[sum(n[:i])] for i in range(len(n))]; assert len(s.when) == sum(n), name
+    def __init__(s, e, cue, lines, time_, size=7.0, lead=9.0, top=40.0):
+        s.e, s.lines, s.time, s.size, s.lead, s.top = e, [q.split() for q in lines], time_, size, lead, top; s.when = cue["words"]; s.wake = cue["wake"]; s.key = None; n = [len(q) for q in s.lines]; s.first = [s.when[sum(n[:i])] for i in range(len(n))]; assert len(s.when) == sum(n), (s.when, n)
 
     def on(s, t): return ease(s.wake, s.wake + .20, t) * (1 + .10 * math.exp(-max(t - s.wake - .2, 0) * 5))
 
@@ -147,33 +147,193 @@ class Message:
 
 class OwnerPhone:
     """0.02, 2.22 The owner's phone, face up on the dark oak: it lights, and his own words come up as they are read."""
-    what = ("keys", ["I already have", "the keys and", "won\u2019t be", "needing checking,", "thank you"], "3.35am"); seconds = 5.9; hours = 3 + 35 / 60; mid = (.0, .01, 0.0)
+    what = ("keys", ["I already have", "the keys and", "won\u2019t be needing", "checking,", "thank you"], "3.35am"); seconds = 5.9; hours = 3 + 35 / 60; mid = (.0, .0, 0.0)
 
     def __init__(s, e):
-        n, lines, tm = s.what; s.root = put(24, -16, -7.0); s.m = Message(e, "owner_phone:" + n, lines, tm, .3, *((6.7, 8.8, 32.0) if n == "keys" else (8.0, 10.2, 40.0))); s.still = phone(e, s.root, s.m.mat()) + clock(e, s.hours, put(-82, 46, 24) @ S3(.80)) + [oak(e)]
+        n, lines, tm = s.what; s.root = put(26, -18, -7.0); s.m = Message(e, s.cue, lines, tm, *((6.2, 8.5, 32.0) if n == "keys" else (8.0, 10.2, 40.0))); s.still = phone(e, s.root, s.m.mat()) + watch(e, s.hours, put(-66, -4, 26), 20.0) + [oak(e)]
         for it in s.still:
             if "phone_screen" in it["mesh"]: it["live"] = s.m.live
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-7 + 5.5 * u, 4, 0), .385 - .008 * u, 53, -6 + 3 * u); return dict(eye=eye, at=at, mm=80, fstop=9, focus=reach(eye, at, (22, 4, 8)))
-    def light(s, t): return dict(lamp=lamp((-.215, .120, .340), (-.085, .030, 0), 44, 9.0, t), room=(.020, .022, .026), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=s.m.light(s.root, t))
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-8 + 6 * u, 3, 0), .375 - .008 * u, 55, -5 + 3 * u); return dict(eye=eye, at=at, mm=80, fstop=9, focus=reach(eye, at, (22, 4, 8)))
+    def light(s, t): return dict(lamp=lamp((-.215, .120, .340), (-.075, .020, 0), 46, 11.0, t), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010))
 
 
 class OwnerPhoneDays(OwnerPhone): what = ("days", ["at least", "2 or 3 days"], "1.05am"); seconds = 6.7; hours = 1 + 5 / 60
 
 
-SHOTS = {"threads": Threads, "owner_phone": OwnerPhone, "owner_phone_days": OwnerPhoneDays}
+# ---------------------------------------------------------------- one sentence of the judge's, alone on a plain sheet
+def paper(at, rot, seed, size=(210, 297), tex="blank", up=0.0, map_=.5, **mat):
+    """A plain sheet, its middle at `at` (mm)."""
+    n = f"paper_{seed}"; return dict(mesh=n, M=put(*at, rot, up), mat=dict(kind=1, tex=tex, rough=.84, size=size, **mat), map=map_)
+
+
+def papers(e, *seeds, size=(210, 297), curl=(.9, .7)):
+    for k in seeds:
+        if f"paper_{k}" not in e.mesh: e.put(f"paper_{k}", *K.leaf(*size, k, curl, .35, step=4.0))
+
+
+def words(name, at, size, k=.97):
+    """An ink picture laid on a sheet: its middle at `at` (mm from the sheet's middle)."""
+    w, h = K.inksize(name); W, H = size; return dict(ink="ink_" + name, inkbox=((at[0] - w / 2 + W / 2) / W, (at[1] - h / 2 + H / 2) / H, W / w, H / h))
+
+
+class Sheet:
+    """A plain blank sheet with one line of the judge's on it. The lamp moves along the line."""
+    name_, seconds, rot, yaw, dist, sweep, start, end = "decision", 6.1, -3.5, 7.0, .292, (1.1, 4.9), -62, 22
+    mid = (.0, .02, 0.0); line_at = (0, 114)
+
+    def __init__(s, e):
+        papers(e, 31, 32, 33); x, y = s.line_at; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.still = [paper(c, s.rot, 31, up=.35, **words(s.name_, s.line_at, (210, 297))), paper((c[0] + 15, c[1] + 11), s.rot + 7.5, 32)] + [oak(e)]
+
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-2 + 4 * u, 3, 0), s.dist - .006 * u, 50, s.yaw - 2.5 * u); return dict(eye=eye, at=at, mm=85, fstop=7.1, focus=reach(eye, at, (0, 0, .6)))
+    def light(s, t): u = ease(*s.sweep, t); x = s.start + (s.end - s.start) * u; return dict(lamp=lamp((.075, .165, .300), (x * MM, .002 - .002 * u, 0), 25, 5.4, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
+
+
+class SheetProtect(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = "protect", 6.9, 4.0, -8.0, .262, (.9, 4.4), -70, 12
+class SheetHomicide(Sheet): name_, seconds, rot, yaw, dist, sweep, start, end = "homicide", 5.9, -2.0, 4.0, .280, (.5, 3.2), -60, 26
+
+
+# ---------------------------------------------------------------- calendar, watch
+class Calendar:
+    """2.12 A paper calendar. The lamp moves to the 20th."""
+    seconds = 5.0; mid = (.0, .0, 0.0)
+
+    def __init__(s, e):
+        papers(e, 41, size=K.CAL["size"], curl=(.8, 1.1)); x, y = K.day(20); s.rot = -5.0; r = math.radians(s.rot); c = (-(x * math.cos(r) - y * math.sin(r)), -(x * math.sin(r) + y * math.cos(r))); s.at = lambda n: (c[0] + K.day(n)[0] * math.cos(r) - K.day(n)[1] * math.sin(r), c[1] + K.day(n)[0] * math.sin(r) + K.day(n)[1] * math.cos(r))
+        s.still = [paper(c, s.rot, 41, K.CAL["size"], "calendar", .7), paper((c[0] + .5, c[1] - .8), s.rot - .15, 41, K.CAL["size"], up=.35), paper((c[0] - .4, c[1] - 1.5), s.rot + .15, 41, K.CAL["size"]), oak(e)]
+
+    def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((-10 + 6 * u, 6, 0), .335 - .018 * u, 54, 9 - 4 * u); return dict(eye=eye, at=at, mm=80, fstop=5.6, focus=reach(eye, at, (-2, 2, .8)))
+    def light(s, t): u = ease(.7, 4.1, t); a, b = np.array(s.at(8)), np.array(s.at(20)); p = a + (b - a) * u; return dict(lamp=lamp((.095, .150, .320), (p[0] * MM, p[1] * MM, 0), 24, 8.0, t), room=(.0135, .0150, .0180), wall=(.010, .010, .011), ground=(.030, .017, .010))
+
+
+def watch(e, hours, root, second=0.0):
+    m = hours * 60
+    def over(n): a = 30 * hours if "watch_hour" in n else 6 * (m % 60) if "watch_minute" in n else second if "watch_second" in n else None; return None if a is None else Rz(-a)
+    return things(e, "watch", root, over)
+
+
+class Dial:
+    """2.23 A plain watch. The minute hand goes from five past one to twenty to three: about an hour and a half."""
+    seconds = 3.5; a, b = 1 + 5 / 60, 2 + 40 / 60; mid = (.0, .0, 0.0)
+
+    def __init__(s, e):
+        papers(e, 31); s.root = put(0, 0, 14); al = watch(e, s.a, s.root); s.still = [it for it in al if not any(k in it["mesh"] for k in ("hour", "minute", "second", "glass"))] + [paper((96, 128), -11, 31), oak(e)]; s.hands = [n for n in e.mesh if n.startswith("watch/") and any(k in n for k in ("hour", "minute", "second", "glass"))]
+
+    def moving(s, t): h = s.a + (s.b - s.a) * ease(.35, 3.3, t); return [it for it in watch(s.engine, h, s.root, 6 * (17 + t * 8.0)) if it["mesh"] in s.hands]
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((1, 1, 5), .185 - .004 * u, 58, -10 + 3 * u); return dict(eye=eye, at=at, mm=90, fstop=9, focus=reach(eye, at, (0, 0, 6.3)))
+    def light(s, t): return dict(lamp=lamp((-.150, .135, .300), (0, 0, 0), 30, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
+
+
+# ---------------------------------------------------------------- gold pins close to
+class TwoPins:
+    """3.16 Two gold pins side by side: the blank slip, and 2.40am."""
+    seconds = 3.8; mid = (.0, .0, 0.0)
+
+    def __init__(s, e):
+        s.still = [tag("blank_b", (-26, 7), -2.6), tag("240am", (24, 4.5), 2.0)] + stick((-26, 7), BRASS, (4, 4)) + stick((24, 4.5), BRASS, (3, -5)) + baize(e)
+        v, i = K.thread([(-26, 7), (24, 4.5)], [1.0, 1.0, 1.0], 9, .17, .52, ((-150, 1), (88, 34))); v[:, 2] += .0011; e.put("thread_pair", v, i); s.still.append(dict(mesh="thread_pair", M=np.eye(4), mat=SILK))
+
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-3 + 4 * u, 1, 3), .262, 47, -9 + 4 * u); return dict(eye=eye, at=at, mm=80, fstop=7.1, focus=reach(eye, at, (0, 0, 2)))
+    def light(s, t): return dict(lamp=lamp((.120, .125, .300), (.004, .002, 0), 36, 11.0, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+
+
+# ---------------------------------------------------------------- three phones
+def face(e, name, rgb, top=1.25, foot=.75):
+    """A plain lit face: no words, no signs."""
+    if name not in e.tx: g = np.linspace(top, foot, 64, dtype=np.float32)[:, None, None]; e.tx[name] = e.tex(np.clip(K.P.srgb(np.clip(np.ones((64, 32, 3), np.float32) * g * np.array(rgb, np.float32), 0, 1)) * 255 + .5, 0, 255).astype(np.uint8), srgb=True)
+    return name
+
+
+class ThreePhones:
+    """3.08 Three plain phones in a row wake one after another, a call each: his in white, the two others' in gold."""
+    seconds = 8.6; mid = (.0, .0, 0.0); wide = 46.0; PLACES = [(-98, 2, 5.0), (2, -3, -3.0), (101, 4, -7.0)]; lit = [("white", (.52, .60, .64)), ("gold", (.86, .47, .12)), ("gold", (.86, .47, .12))]
+
+    def __init__(s, e):
+        s.still = [oak(e)]
+        for k, (x, y, r) in enumerate(s.PLACES):
+            on = s.lit[k]; ph = phone(e, put(x, y, r), dict(kind=5, tex=face(e, "face_" + on[0], on[1]), rough=.11, spec=.045))
+            for it in ph:
+                if "phone_screen" in it["mesh"]: it["live"] = lambda t, k=k: dict(glow=s.up(t, s.cue["on"][k]))
+            s.still += ph
+
+    @staticmethod
+    def up(t, a): return ease(a, a + .22, t) * (1 + .12 * math.exp(-max(t - a - .22, 0) * 4))
+    def camera(s, t): u = ease(-1.0, s.seconds + 1.0, t); eye, at = orbit((-16 + 26 * u, 4, 0), .470, 40, -9 + 6 * u); return dict(eye=eye, at=at, mm=48, fstop=5.6, focus=reach(eye, at, (0, -8, 8)))
+    def light(s, t): return dict(lamp=lamp((-.100, .170, .420), (.0, .010, 0), 52, 13.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
+
+
+# ---------------------------------------------------------------- the twelve pages
+class Twelve:
+    """4.00 Twelve pages, closed, squared up, the blank back page up. The chapter's name."""
+    seconds = 5.5; mid = (.0, .0, 0.0)
+
+    def __init__(s, e):
+        papers(e, 51, curl=(.5, .4)); r = np.random.default_rng(5); s.still = []
+        for k in range(12): top = k == 11; s.still.append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.32 * k, map_=.5 if top else 1.5, **(words("father", (-8, -88), (210, 297)) if top else {})))
+        s.still += [oak(e)]
+
+    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8, 1, 0), .430 - .015 * u, 33, -14 + 3 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))
+    def light(s, t): return dict(lamp=lamp((-.160, -.215, .345), (.004, .004, 0), 46, 8.0, t), room=(.022, .024, .028), wall=(.016, .016, .018), ground=(.030, .017, .010))
+
+
+# ---------------------------------------------------------------- his police photograph, once
+LOOK = dict(sat=1.18, lift=.018, con=.22)                                # how every table shot is printed
+CUST = (40.0, 40.0 * 1944 / 1674); EDGE = 3.2; WHITE_AT = 1.25            # the picture on its paper, its white border (mm); the light that shows as white
+
+
+def custody_print():
+    """out/archive/photos/day_custody_wmp.jpg as a small print: under the lamp's full light it shows its own colours, nothing changed."""
+    if not (K.P.TEX / "custody.npy").exists():
+        a = cv2.imread(str(K.P.ROOT / "out/archive/photos/day_custody_wmp.jpg")); a = cv2.resize(a, (1128, round(1128 * a.shape[0] / a.shape[1])), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255; L = F.untone(a, **LOOK) / 2.0 ** -1 / (WHITE_AT * 2); res = a.shape[1] / CUST[0]; e = round(EDGE * res); o = np.empty((a.shape[0] + 2 * e, a.shape[1] + 2 * e, 3), np.float32); o[:] = (.90, .885, .85); o[e:-e, e:-e] = np.where(L > .85, .85 + .15 * (1 - np.exp(-(L - .85) / .15)), L); np.save(K.P.TEX / "custody.npy", o.astype(np.float16)); print("custody print", o.shape, "brightest %.2f" % L.max())
+    return np.load(K.P.TEX / "custody.npy")
+
+
+class Custody:
+    """3.20 His police photograph as it is: a small print on paper, one among others on the green cloth, at the edge of the light. The camera
+    slides past it. Nothing lies on it, nothing is pinned to it."""
+    seconds = 6.1; mid = (.0, .0, 0.0); wide = 44.0
+
+    def __init__(s, e):
+        size = (CUST[0] + 2 * EDGE, CUST[1] + 2 * EDGE)
+        if "custody" not in e.tx: e.tx["custody"] = e.tex(custody_print())
+        if "print_c" not in e.mesh: e.put("print_c", *K.leaf(*size, 77, (.5, .4), .12, step=1.5))
+        papers(e, 31, 51); papers(e, 61, size=(148, 105), curl=(.8, .6)); papers(e, 62, size=(105, 74), curl=(.7, .5))
+        s.still = [dict(mesh="print_c", M=put(66, -18, -6.5), mat=dict(kind=1, tex="custody", rough=.60, size=size), map=.3), paper((-52, -28), 7.0, 61, (148, 105)), paper((-118, 34), -14, 62, (105, 74), up=1.6, base=(.86, .66, .42)), tag("335am", (26, 60), 3.0), tag("1250am", (-32, 64), -3.0)] + stick((26, 60), WHITE, (4, -4)) + stick((-32, 64), WHITE, (-5, 3)) + baize(e)
+
+    def camera(s, t): u = t / s.seconds; eye, at = orbit((-26 + 44 * u, 2, 0), .385, 58, -4); return dict(eye=eye, at=at, mm=55, fstop=8, focus=reach(eye, at, (0, 0, .5)))
+    def light(s, t): return dict(lamp=lamp((-.090, .145, .360), (-.048, .004, 0), 43, 11.5, t), room=ROOM, wall=(.055, .048, .040), ground=(.010, .020, .013))
+
+
+# ---------------------------------------------------------------- the small screen that is turned away from us
+class Monitor:
+    """4.02 The far end of the table: a small plain screen, its back to us, is switched on. Only its light is seen, on the oak."""
+    seconds = 4.8; on = .9; mid = (.03, .05, 0.0); turn = 38.0; wide = 46.0
+
+    def __init__(s, e):
+        if "mon" not in e.mesh: e.put("mon", *K.block(236, 15, 142, 1.6)); e.put("mon_foot", *K.block(92, 74, 5, 1.2)); e.put("mon_neck", *K.block(26, 9, 40, .8)); e.put("mon_face", *K.grid(np.stack(np.meshgrid(np.linspace(-112, 112, 3), [0.0], np.linspace(6, 136, 3)), -1).reshape(3, 3, 3).transpose(1, 0, 2) * MM))
+        papers(e, 61, size=(148, 105), curl=(.8, .6)); gx, gz = np.meshgrid(np.linspace(-900, 900, 19), np.linspace(-40, 900, 12)); e.put("back_wall", *K.grid(np.stack([gx, gx * 0 + 620, gz], -1) * MM)); s.root = put(58, 70, s.turn); dark = dict(kind=3, base=(.022, .022, .024), rough=.42); up = T3(0, 0, .030) @ Rx(-6)
+        s.still = [dict(mesh="mon", M=s.root @ up, mat=dark), dict(mesh="mon_foot", M=s.root, mat=dark), dict(mesh="mon_neck", M=s.root @ T3(0, .006, .002), mat=dark), paper((-128, -18), 12, 61, (148, 105)), dict(mesh="back_wall", M=np.eye(4), mat=dict(kind=3, base=(.30, .29, .27), rough=.9), map=3.0), oak(e)]; M = s.root @ up; s.M = M
+
+    def glow(s, t): a = max(t - s.on, 0); return ease(s.on, s.on + .12, t) * (1 + .5 * math.exp(-a * 9)) * (1 + .035 * math.sin(t * 2.3) + .025 * math.sin(t * 5.1 + 1) + .02 * math.sin(t * 9.7))
+    def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((-6, 70, 42), .760 - .024 * u, 24, -6 + 2 * u); return dict(eye=eye, at=at, mm=50, fstop=5.6, focus=reach(eye, at, (-10, 50, 60)))
+
+    def light(s, t):
+        M = s.M; return dict(lamp=lamp((-.220, -.060, .400), (-.135, -.060, 0), 40, 6.0, t), room=(.012, .014, .018), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=dict(at=(M @ np.array([0, .0085, .072, 1]))[:3], normal=M[:3, 1], x=M[:3, 0] * .224, y=M[:3, 2] * .130, rgb=np.array((.62, .86, 1.0)) * 34.0 * s.glow(t)))
+
+
+SHOTS = {"threads": Threads, "owner_phone": OwnerPhone, "owner_phone_days": OwnerPhoneDays, "sheet_decision": Sheet, "sheet_protect": SheetProtect, "sheet_homicide": SheetHomicide, "calendar": Calendar, "dial": Dial, "two_pins": TwoPins, "three_phones": ThreePhones, "twelve": Twelve, "custody": Custody, "monitor": Monitor}
 
 
 def shot(name, w, h):
-    if (name, w, h) not in _s: s = _s[name, w, h] = SHOTS[name](engine(w, h)); s.engine = engine(w, h); s.name = name
+    if (name, w, h) not in _s: c = SHOTS[name]; q = TIMES.get(name, {}); s = _s[name, w, h] = c.__new__(c); s.cue, s.seconds, s.engine, s.name = q, q.get("seconds", c.seconds), engine(w, h), name; s.__init__(engine(w, h))
     return _s[name, w, h]
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, con=.22, sat=1.18, glow=.03)
+def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, **LOOK)
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; w, h = (int(q) for q in opt("--size", "1920x1080").split("x"))
-    if a[0] == "list": print("\n".join(f"{k:18s} {c.seconds:5.1f} s  {(c.__doc__ or '').split('.')[0]}" for k, c in SHOTS.items()))
+    if a[0] == "list": print("\n".join(f"{k:18s} {TIMES.get(k, {}).get('seconds', c.seconds):5.1f} s  {(c.__doc__ or '').split('.')[0]}" for k, c in SHOTS.items()))
     elif a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, int(opt("--n", 40))), a[3])
-    else: t0 = float(opt("--from", 0)); n = int(opt("--n", 14)); F.clip(lambda t, w, h, i: draw(a[1], t, w, h, i, n), float(opt("--to", SHOTS[a[1]].seconds)) - t0, a[2], (w, h), t0)
+    else: t0 = float(opt("--from", 0)); n = int(opt("--n", 14)); F.clip(lambda t, w, h, i: draw(a[1], t, w, h, i, n), float(opt("--to", shot(a[1], w, h).seconds)) - t0, a[2], (w, h), t0)

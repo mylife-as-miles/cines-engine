@@ -238,6 +238,41 @@ def door_glass(strength=1.0, hot=(0.28, 0.74), size=0.42, cold=(0.52, 0.78, 1.0)
     return T.m
 
 
+@keep("nightstreet")
+def night_street(strength=1.0):
+    """The street behind an open door, far out of focus: dark hedges and roofs under a slightly lighter sky, two dim windows."""
+    T = Mat("night street")
+    u, v, _ = T.sep(T.uv())
+    n = T.noise(T.comb(u * 9.0, 0.0, 0.0), 1.0, 3, 0.6)
+    roof = 0.30 + (n - 0.5) * 0.16 + ((u * 5.0).fract() - 0.5).abs() * 0.10
+    sky = (v - roof).ramp(0.0, 0.03)
+    c = T.mix(sky, T.times((0.0045, 0.0080, 0.0115), T.noise(T.comb(u * 30.0, v * 20.0, 0.0), 1.0, 4, 0.6).ramp(0.2, 0.8, 0.4, 1.8)), T.stops(v, (0.3, (0.030, 0.052, 0.070)), (1.0, (0.014, 0.028, 0.042))))
+    for cu, cv, hu, hv, k in ((0.335, 0.20, 0.010, 0.022, (0.30, 0.16, 0.17)), (0.715, 0.235, 0.008, 0.018, (0.16, 0.22, 0.34))):
+        on = (u - cu).abs().ramp(hu, hu * 1.25, 1.0, 0.0) * (v - cv).abs().ramp(hv, hv * 1.2, 1.0, 0.0)
+        c = T.mix(on, c, k)
+    T.surface(T.shader("ShaderNodeEmission", Color=c, Strength=strength))
+    return T.m
+
+
+@keep("glassblue")
+def glass_blue(strength=5.0):
+    """Blue light from the street in the same patterned glass, laid over what is there already."""
+    T = Mat("door glass blue")
+    ux, uy, _ = T.sep(T.uv())
+    x, y, z = T.sep(T.obj())
+    d, cc = T.vor(T.comb(x, z, 0.0), 62, ("Distance", "Color"))
+    r, g, b = T.sep(cc, rgb=True)
+    dx, dy = ux - 0.66, (uy - 0.38) * 1.1
+    rad = (dx * dx + dy * dy).sqrt()
+    k = (rad.ramp(0.0, 0.75, 1.0, 0.16)) * d.ramp(0.0, 0.62, 1.0, 0.25) * r.ramp(0, 1, 0.45, 1.4, False)
+    em = T.shader("ShaderNodeEmission", Color=(0.030, 0.17, 1.0), Strength=k * strength)
+    add = T.n("ShaderNodeAddShader")
+    T.nt.links.new(em, add.inputs[0])
+    T.nt.links.new(T.shader("ShaderNodeBsdfTransparent", Color=(1, 1, 1)), add.inputs[1])
+    T.surface(add.outputs[0])
+    return T.m
+
+
 @keep("opal")
 def opal(rgb, strength):
     """A cheap opal plastic shade lit from within: brighter in its middle, dust lying in the bottom of it."""

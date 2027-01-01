@@ -840,6 +840,71 @@ def wrap_ready(G, out=0.0036):
         G.N = D.vertex_normals(G.P, G.T)
 
 
+def quilted(G, pitch=0.074, puff=0.0105, pucker=0.0019, skip=("stand",), seed=3):
+    """A padded jacket: stitched through to its lining in level lines, full between them, drawn into small puckers along each."""
+    rng = np.random.default_rng(seed)
+    add, cnt = np.zeros(len(G.P)), np.zeros(len(G.P))
+    for k, name in enumerate(G.names):
+        m = np.flatnonzero(G.piece == k)
+        x, y = G.K[m][:, :, 0], G.K[m][:, :, 1]
+        base = G.info.get("chest_line", 0.0) if not name.startswith(("sleeve", "cuff")) else 0.0
+        q = (y - base) / (0.5 * pitch if name in skip else pitch)
+        line_, f = np.round(q), np.abs(q - np.round(q)) * 2                       # 0 on a line, 1 half way between two
+        full = puff * (0.45 if name in skip else 1.0) * (1 - (1 - f) ** 2.4) ** 0.62
+        r = np.zeros_like(x)
+        for j in range(6):                                                        # every line is drawn up in its own way
+            w, ph = 2 * np.pi / rng.uniform(0.009, 0.030), rng.random(64) * 6.28
+            r += np.sin(x * w + ph[line_.astype(int) % 64]) / (1 + 0.5 * j)
+        v = full + pucker * r * np.exp(-f / 0.35) * np.clip(f / 0.06, 0, 1)
+        v = v * np.clip(G.K[m][:, :, 3] / 0.012, 0.15, 1) * np.clip(G.K[m][:, :, 2] / 0.010, 0.35, 1)      # thin at edges and seams
+        np.add.at(add, G.T[m], v)
+        np.add.at(cnt, G.T[m], 1)
+    G.P = G.P + G.N * (add / np.maximum(cnt, 1))[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+
+
+def ribbed(G, high=0.060):
+    """The foot of a closed jumper knitted as a rib."""
+    body = np.isin(G.piece, [i for i, n in enumerate(G.names) if n in ("front", "back")])
+    G.K[:, :, 4] = np.maximum(G.K[:, :, 4], body[:, None] * np.clip((G.info["hem"] + high - G.K[:, :, 1]) / 0.004, 0, 1))
+
+
+def tape(G, name, piece, y0, y1, key="tape", lift=0.0009, thick=0.0007, step=0.006):
+    """A level band of reflective tape sewn across a piece, from one side of it to the other."""
+    cut = np.vstack([np.array(v) for k, v in G.info["cut"].items() if k.split(":")[0] == piece])
+    rows = []
+    for y in np.linspace(y0, y1, 6):
+        a, b = cut[:-1], cut[1:]
+        hit = ((a[:, 1] - y) * (b[:, 1] - y) < 0) & (np.linalg.norm(b - a, axis=1) < 0.05)
+        x = a[hit, 0] + (y - a[hit, 1]) / (b[hit, 1] - a[hit, 1]) * (b[hit, 0] - a[hit, 0])
+        rows.append((x.min(), x.max()))
+    n = max(4, int((rows[0][1] - rows[0][0]) / step))
+    Q = np.vstack([np.stack([np.linspace(a, b, n), np.full(n, y)], 1) for (a, b), y in zip(rows, np.linspace(y0, y1, 6))])
+    X, N, _, _ = G.at(piece, Q, lift)
+    t = facing(X, grid_tris(6, n), N)
+    return sheet(name, key, "tape", np.stack([Q[:, 1] - y0, Q[:, 0]], 1), t, X, thick, stitched=True)
+
+
+def zipper(G, key, piece="front_l", width=0.016):
+    """The flap over a jacket's zip, down the edge of its front."""
+    e = np.array(G.info["cut"][f"{piece}:edge"])
+    return [strip(G, "zip_flap", key, "shell", piece, e, width, 0.0010, 0.0014, stitched=True)]
+
+
+def finish_jacket_shell(G, key="jacket", tapes=()):
+    """A zipped jacket; tapes: (lower, upper) heights of reflective bands round the body, as parts of its chest height."""
+    out = zipper(G, key)
+    z0, z1 = G.info["hem"], G.info["chest_line"]
+    for i, (a, b) in enumerate(tapes):
+        for p in ("back", "front_l", "front_r"):
+            out.append(tape(G, f"tape_{i}_{p}", p, z0 + a * (z1 - z0), z0 + b * (z1 - z0)))
+    if tapes:
+        for sd in "lr":
+            lo = np.array(G.info["cut"][f"sleeve_{sd}:hem"])[:, 1].mean()
+            out.append(tape(G, f"tape_sleeve_{sd}", f"sleeve_{sd}", lo * 0.56 - 0.025, lo * 0.56 + 0.025))
+    return out, []
+
+
 def flat_x(G, edge, y):
     """Where a pattern edge lies at a height, in the flat."""
     e = np.array(G.info["cut"][edge])

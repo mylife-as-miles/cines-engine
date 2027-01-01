@@ -35,14 +35,42 @@
     "stand": {
      "base": "contrapposto",
      "feet": {
-      "left": [-0.06, -0.02, 0, -6, 4],
-      "right": [0.085, 0.085, 0, 13, 10]
+      "left": [
+       -0.06,
+       -0.02,
+       0,
+       -6,
+       4
+      ],
+      "right": [
+       0.085,
+       0.085,
+       0,
+       13,
+       10
+      ]
      },
      "angles": {
-      "upperarm_l": [0, 11, 3],
-      "lowerarm_l": [0, 0, 13],
-      "upperarm_r": [0, 9, 2],
-      "lowerarm_r": [0, 0, 8]
+      "upperarm_l": [
+       0,
+       11,
+       3
+      ],
+      "lowerarm_l": [
+       0,
+       0,
+       13
+      ],
+      "upperarm_r": [
+       0,
+       9,
+       2
+      ],
+      "lowerarm_r": [
+       0,
+       0,
+       8
+      ]
      },
      "digits": {
       "left": {
@@ -86,14 +114,42 @@
     "walk": {
      "base": "stride",
      "feet": {
-      "left": [0.02, 0.235, -3, -6, 10],
-      "right": [0.03, -0.275, 20, -5, 16]
+      "left": [
+       0.02,
+       0.235,
+       -3,
+       -6,
+       10
+      ],
+      "right": [
+       0.03,
+       -0.275,
+       20,
+       -5,
+       16
+      ]
      },
      "angles": {
-      "upperarm_l": [0, 11, -5],
-      "lowerarm_l": [0, 0, 8],
-      "upperarm_r": [0, 9, 5],
-      "lowerarm_r": [0, 0, 12]
+      "upperarm_l": [
+       0,
+       11,
+       -5
+      ],
+      "lowerarm_l": [
+       0,
+       0,
+       8
+      ],
+      "upperarm_r": [
+       0,
+       9,
+       5
+      ],
+      "lowerarm_r": [
+       0,
+       0,
+       12
+      ]
      },
      "digits": {
       "left": {
@@ -132,6 +188,661 @@
        "opposition": 12,
        "fingerSpread": -8
       }
+     }
+    },
+    "rest": {
+     "base": "a",
+     "pelvis": 0.9248,
+     "angles": {
+      "pelvis": [
+       2.0,
+       3.5,
+       0.0
+      ],
+      "spine_01": [
+       -0.32,
+       -0.8,
+       0.0
+      ],
+      "spine_02": [
+       -0.4,
+       -1.0,
+       0.0
+      ],
+      "spine_03": [
+       -0.4,
+       -1.0,
+       0.0
+      ],
+      "spine_04": [
+       -0.44,
+       -1.1,
+       0.0
+      ],
+      "spine_05": [
+       -0.44,
+       -1.1,
+       0.0
+      ],
+      "neck_01": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "thigh_r": [
+       -2.68,
+       11.09,
+       -0.85
+      ],
+      "calf_r": [
+       0.0,
+       0.0,
+       -3.86
+      ],
+      "thigh_l": [
+       -2.89,
+       -3.19,
+       14.67
+      ],
+      "calf_l": [
+       0.0,
+       0.0,
+       -19.27
+      ],
+      "clavicle_l": [
+       0.0,
+       2.0,
+       -3.0
+      ],
+      "upperarm_l": [
+       -6.0,
+       20.0,
+       7.0
+      ],
+      "lowerarm_l": [
+       0.0,
+       0.0,
+       17.0
+      ],
+      "hand_l": [
+       -7.0,
+       0.0,
+       -4.0
+      ],
+      "clavicle_r": [
+       0.0,
+       2.0,
+       -3.0
+      ],
+      "upperarm_r": [
+       -6.0,
+       20.0,
+       5.0
+      ],
+      "lowerarm_r": [
+       0.0,
+       0.0,
+       23.0
+      ],
+      "hand_r": [
+       -9.0,
+       0.0,
+       -4.0
+      ],
+      "head": [
+       5.0,
+       1.0,
+       -5.0
+      ],
+      "foot_l": [
+       3.68,
+       0.34,
+       5.35
+      ],
+      "foot_r": [
+       1.81,
+       -7.45,
+       3.68
+      ]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 13.7,
+       "indexPip": 25.8,
+       "indexDip": 9.5,
+       "middleMcp": 18.1,
+       "middlePip": 29.2,
+       "middleDip": 10.7,
+       "ringMcp": 20.5,
+       "ringPip": 31.2,
+       "ringDip": 11.4,
+       "pinkyMcp": 22.4,
+       "pinkyPip": 32.7,
+       "pinkyDip": 12.0,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      },
+      "right": {
+       "indexMcp": 15.8,
+       "indexPip": 28.4,
+       "indexDip": 10.3,
+       "middleMcp": 20.9,
+       "middlePip": 32.2,
+       "middleDip": 11.7,
+       "ringMcp": 23.8,
+       "ringPip": 34.3,
+       "ringDip": 12.5,
+       "pinkyMcp": 26.0,
+       "pinkyPip": 36.0,
+       "pinkyDip": 13.1,
+       "thumbMcp": 8,
+       "thumbIp": 11,
+       "opposition": 12,
+       "fingerSpread": -8
+      }
+     },
+     "props": {}
+    },
+    "window": {
+     "base": "a",
+     "pelvis": 0.9232,
+     "angles": {
+      "pelvis": [
+       2.0,
+       3.5,
+       0.0
+      ],
+      "spine_01": [
+       -0.32,
+       -0.8,
+       0.0
+      ],
+      "spine_02": [
+       -0.4,
+       -1.0,
+       0.0
+      ],
+      "spine_03": [
+       -0.4,
+       -1.0,
+       0.0
+      ],
+      "spine_04": [
+       -0.44,
+       -1.1,
+       0.0
+      ],
+      "spine_05": [
+       -0.44,
+       -1.1,
+       0.0
+      ],
+      "neck_01": [
+       0.0,
+       -1.0,
+       0.0
+      ],
+      "thigh_r": [
+       0.41,
+       10.99,
+       -0.72
+      ],
+      "calf_r": [
+       0.0,
+       0.0,
+       -4.17
+      ],
+      "thigh_l": [
+       0.46,
+       -3.91,
+       14.77
+      ],
+      "calf_l": [
+       0.0,
+       0.0,
+       -20.84
+      ],
+      "clavicle_l": [
+       -0.77,
+       8.99,
+       -20.0
+      ],
+      "upperarm_l": [
+       31.02,
+       7.52,
+       -31.25
+      ],
+      "lowerarm_l": [
+       0.0,
+       0.0,
+       34.88
+      ],
+      "hand_l": [
+       31.99,
+       22.05,
+       -30.2
+      ],
+      "clavicle_r": [
+       1.37,
+       2.52,
+       -5.6
+      ],
+      "upperarm_r": [
+       25.66,
+       19.86,
+       -2.63
+      ],
+      "lowerarm_r": [
+       0.0,
+       0.0,
+       -52.15
+      ],
+      "hand_r": [
+       -7.4,
+       16.1,
+       7.2
+      ],
+      "head": [
+       12.0,
+       2.0,
+       -3.0
+      ],
+      "foot_l": [
+       0.12,
+       0.03,
+       6.68
+      ],
+      "foot_r": [
+       -1.47,
+       -7.63,
+       4.57
+      ]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 5.0,
+       "indexPip": 11.2,
+       "indexDip": 5.2,
+       "middleMcp": 6.6,
+       "middlePip": 12.7,
+       "middleDip": 5.8,
+       "ringMcp": 7.6,
+       "ringPip": 13.5,
+       "ringDip": 6.2,
+       "pinkyMcp": 8.3,
+       "pinkyPip": 14.2,
+       "pinkyDip": 6.5,
+       "thumbMcp": 2,
+       "thumbIp": 6,
+       "opposition": 0,
+       "fingerSpread": 8
+      },
+      "right": {
+       "indexMcp": 34.2,
+       "indexPip": 40.9,
+       "indexDip": 17.6,
+       "middleMcp": 36,
+       "middlePip": 42.0,
+       "middleDip": 18.0,
+       "ringMcp": 37.1,
+       "ringPip": 42.6,
+       "ringDip": 18.3,
+       "pinkyMcp": 38.2,
+       "pinkyPip": 43.3,
+       "pinkyDip": 18.5,
+       "thumbMcp": 8,
+       "thumbIp": 10,
+       "opposition": 30,
+       "fingerSpread": -8
+      }
+     },
+     "props": {}
+    },
+    "hall": {
+     "base": "a",
+     "pelvis": 0.925,
+     "angles": {
+      "pelvis": [
+       -2.0,
+       -3.5,
+       0.0
+      ],
+      "spine_01": [
+       0.32,
+       0.8,
+       0.0
+      ],
+      "spine_02": [
+       0.4,
+       1.0,
+       0.0
+      ],
+      "spine_03": [
+       0.4,
+       1.0,
+       0.0
+      ],
+      "spine_04": [
+       0.44,
+       1.1,
+       0.0
+      ],
+      "spine_05": [
+       0.44,
+       1.1,
+       0.0
+      ],
+      "neck_01": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "thigh_l": [
+       -1.35,
+       11.04,
+       -0.86
+      ],
+      "calf_l": [
+       0.0,
+       0.0,
+       -3.85
+      ],
+      "thigh_r": [
+       -0.48,
+       -3.8,
+       13.83
+      ],
+      "calf_r": [
+       0.0,
+       0.0,
+       -19.57
+      ],
+      "clavicle_l": [
+       -6.0,
+       9.0,
+       13.97
+      ],
+      "upperarm_l": [
+       -14.64,
+       -97.93,
+       -80.97
+      ],
+      "lowerarm_l": [
+       0.0,
+       0.0,
+       -106.68
+      ],
+      "hand_l": [
+       -6.32,
+       -19.6,
+       -32.76
+      ],
+      "clavicle_r": [
+       -5.93,
+       8.77,
+       14.0
+      ],
+      "upperarm_r": [
+       -27.46,
+       -97.97,
+       -68.52
+      ],
+      "lowerarm_r": [
+       0.0,
+       0.0,
+       -103.03
+      ],
+      "hand_r": [
+       -7.13,
+       -22.95,
+       -30.17
+      ],
+      "neck_02": [
+       0.0,
+       0.0,
+       -4.0
+      ],
+      "head": [
+       -5.0,
+       2.0,
+       -6.0
+      ],
+      "foot_l": [
+       0.5,
+       -7.38,
+       3.73
+      ],
+      "foot_r": [
+       1.18,
+       0.27,
+       6.38
+      ]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 21.6,
+       "indexPip": 24.7,
+       "indexDip": 9.5,
+       "middleMcp": 24.0,
+       "middlePip": 26.0,
+       "middleDip": 10.0,
+       "ringMcp": 24.0,
+       "ringPip": 26.0,
+       "ringDip": 10.0,
+       "pinkyMcp": 24.0,
+       "pinkyPip": 26.0,
+       "pinkyDip": 10.0,
+       "thumbMcp": 2,
+       "thumbIp": 6,
+       "opposition": 8,
+       "fingerSpread": 2
+      },
+      "right": {
+       "indexMcp": 21.6,
+       "indexPip": 24.7,
+       "indexDip": 9.5,
+       "middleMcp": 24.0,
+       "middlePip": 26.0,
+       "middleDip": 10.0,
+       "ringMcp": 24.0,
+       "ringPip": 26.0,
+       "ringDip": 10.0,
+       "pinkyMcp": 24.0,
+       "pinkyPip": 26.0,
+       "pinkyDip": 10.0,
+       "thumbMcp": 2,
+       "thumbIp": 6,
+       "opposition": 8,
+       "fingerSpread": 2
+      }
+     },
+     "props": {}
+    },
+    "table": {
+     "base": "a",
+     "pelvis": 0.5894,
+     "angles": {
+      "pelvis": [
+       -2.0,
+       -1.0,
+       -4.0
+      ],
+      "spine_01": [
+       -0.81,
+       2.12,
+       -2.85
+      ],
+      "spine_02": [
+       -0.76,
+       1.78,
+       -3.73
+      ],
+      "spine_03": [
+       -0.56,
+       1.45,
+       -3.74
+      ],
+      "spine_04": [
+       -0.51,
+       0.95,
+       -4.24
+      ],
+      "spine_05": [
+       -0.61,
+       0.3,
+       -4.36
+      ],
+      "neck_01": [
+       0.75,
+       0.16,
+       -6.29
+      ],
+      "neck_02": [
+       0.0,
+       0.0,
+       -5.0
+      ],
+      "head": [
+       -4.63,
+       -1.82,
+       -5.78
+      ],
+      "thigh_l": [
+       4.95,
+       5.5,
+       84.49
+      ],
+      "calf_l": [
+       0.0,
+       0.0,
+       -85.92
+      ],
+      "foot_l": [
+       3.77,
+       -4.36,
+       5.67
+      ],
+      "thigh_r": [
+       4.6,
+       8.31,
+       83.17
+      ],
+      "calf_r": [
+       0.0,
+       0.0,
+       -93.29
+      ],
+      "foot_r": [
+       3.88,
+       -6.17,
+       14.57
+      ],
+      "clavicle_l": [
+       0.91,
+       0.2,
+       -7.51
+      ],
+      "upperarm_l": [
+       45.84,
+       -11.05,
+       -24.99
+      ],
+      "lowerarm_l": [
+       0.0,
+       0.0,
+       -79.9
+      ],
+      "hand_l": [
+       64.98,
+       -8.2,
+       -10.16
+      ],
+      "clavicle_r": [
+       -1.38,
+       -1.41,
+       -11.79
+      ],
+      "upperarm_r": [
+       14.49,
+       0.92,
+       -57.28
+      ],
+      "lowerarm_r": [
+       0.0,
+       0.0,
+       -11.35
+      ],
+      "hand_r": [
+       50.78,
+       -5.9,
+       -17.46
+      ]
+     },
+     "digits": {
+      "left": {
+       "indexMcp": 7.2,
+       "indexPip": 14.6,
+       "indexDip": 6.0,
+       "middleMcp": 9.5,
+       "middlePip": 16.6,
+       "middleDip": 6.8,
+       "ringMcp": 10.8,
+       "ringPip": 17.7,
+       "ringDip": 7.3,
+       "pinkyMcp": 11.8,
+       "pinkyPip": 18.5,
+       "pinkyDip": 7.6,
+       "thumbMcp": 4,
+       "thumbIp": 8,
+       "opposition": 6,
+       "fingerSpread": 0
+      },
+      "right": {
+       "indexMcp": 5.8,
+       "indexPip": 13.8,
+       "indexDip": 6.0,
+       "middleMcp": 7.6,
+       "middlePip": 15.6,
+       "middleDip": 6.8,
+       "ringMcp": 8.6,
+       "ringPip": 16.6,
+       "ringDip": 7.3,
+       "pinkyMcp": 9.4,
+       "pinkyPip": 17.4,
+       "pinkyDip": 7.6,
+       "thumbMcp": 3,
+       "thumbIp": 8,
+       "opposition": 6,
+       "fingerSpread": 4
+      }
+     },
+     "props": {
+      "seat": [
+       [
+        -0.19,
+        -0.24,
+        0.41500000000000004
+       ],
+       [
+        0.19,
+        0.19,
+        0.455
+       ]
+      ],
+      "table": [
+       [
+        -0.6,
+        -1.2,
+        0.712
+       ],
+       [
+        0.6,
+        -0.18,
+        0.742
+       ]
+      ]
      }
     }
    },
@@ -196,15 +907,47 @@
     "stand": {
      "base": "contrapposto",
      "feet": {
-      "left": [-0.06, -0.02, 0, -6, 4],
-      "right": [0.09, 0.07, 0, 12, 9]
+      "left": [
+       -0.06,
+       -0.02,
+       0,
+       -6,
+       4
+      ],
+      "right": [
+       0.09,
+       0.07,
+       0,
+       12,
+       9
+      ]
      },
      "angles": {
-      "upperarm_l": [0, 12, 0],
-      "lowerarm_l": [0, 0, 4],
-      "upperarm_r": [0, 10, -2],
-      "head": [4, 0, -6],
-      "neck_01": [0, 0, -3]
+      "upperarm_l": [
+       0,
+       12,
+       0
+      ],
+      "lowerarm_l": [
+       0,
+       0,
+       4
+      ],
+      "upperarm_r": [
+       0,
+       10,
+       -2
+      ],
+      "head": [
+       4,
+       0,
+       -6
+      ],
+      "neck_01": [
+       0,
+       0,
+       -3
+      ]
      },
      "digits": {
       "left": {
@@ -247,81 +990,438 @@
     },
     "trolley": {
      "base": "a",
-     "pelvis": 0.9124,
+     "pelvis": 0.9121,
      "angles": {
-      "pelvis": [4.0, 2.0, 12.0],
-      "spine_01": [0.8, 0.64, -8.0],
-      "spine_02": [1.0, 0.8, -10.0],
-      "spine_03": [1.0, 0.8, -10.0],
-      "spine_04": [1.1, 0.88, -11.0],
-      "spine_05": [1.1, 0.88, -11.0],
-      "neck_01": [-1.99, -0.22, -8.53],
-      "neck_02": [-1.97, -0.25, -5.58],
-      "head": [-4.12, 1.05, -10.8],
-      "thigh_l": [-6.01, -17.86, 78.17],
-      "calf_l": [0.0, 0.0, -70.0],
-      "foot_l": [0.0, 0.0, -14.0],
-      "thigh_r": [-4.18, -5.91, 77.61],
-      "calf_r": [0.0, 0.0, -84.0],
-      "foot_r": [0.0, 0.0, -18.0],
-      "clavicle_l": [-0.6, 2.69, -6.71],
-      "upperarm_l": [-4.69, 12.82, -14.8],
-      "lowerarm_l": [0.0, 0.0, -47.19],
-      "hand_l": [-64.88, 23.67, -3.06],
-      "clavicle_r": [-0.68, 0.63, -9.93],
-      "upperarm_r": [12.9, 5.42, -26.09],
-      "lowerarm_r": [0.0, 0.0, -60.29],
-      "hand_r": [-50.74, 16.07, -16.46]
+      "pelvis": [
+       4.0,
+       2.0,
+       12.0
+      ],
+      "spine_01": [
+       1.28,
+       0.64,
+       -8.0
+      ],
+      "spine_02": [
+       1.6,
+       0.8,
+       -10.0
+      ],
+      "spine_03": [
+       1.6,
+       0.8,
+       -10.0
+      ],
+      "spine_04": [
+       1.76,
+       0.88,
+       -11.0
+      ],
+      "spine_05": [
+       1.76,
+       0.88,
+       -11.0
+      ],
+      "neck_01": [
+       0.66,
+       -0.3,
+       -7.53
+      ],
+      "neck_02": [
+       -0.31,
+       -0.27,
+       -4.5
+      ],
+      "head": [
+       3.89,
+       0.64,
+       -8.33
+      ],
+      "thigh_l": [
+       -6.02,
+       -12.98,
+       78.07
+      ],
+      "calf_l": [
+       0.0,
+       0.0,
+       -70.0
+      ],
+      "foot_l": [
+       0.0,
+       0.0,
+       -14.0
+      ],
+      "thigh_r": [
+       -4.18,
+       -5.91,
+       77.61
+      ],
+      "calf_r": [
+       0.0,
+       0.0,
+       -84.0
+      ],
+      "foot_r": [
+       0.0,
+       0.0,
+       -18.0
+      ],
+      "clavicle_l": [
+       -1.71,
+       1.5,
+       -10.77
+      ],
+      "upperarm_l": [
+       2.62,
+       8.99,
+       -42.81
+      ],
+      "lowerarm_l": [
+       0.0,
+       0.0,
+       -28.89
+      ],
+      "hand_l": [
+       -50.26,
+       20.42,
+       3.69
+      ],
+      "clavicle_r": [
+       -1.78,
+       9.0,
+       -20.0
+      ],
+      "upperarm_r": [
+       44.14,
+       -13.89,
+       -49.35
+      ],
+      "lowerarm_r": [
+       0.0,
+       0.0,
+       -38.48
+      ],
+      "hand_r": [
+       -79.31,
+       -9.76,
+       -38.48
+      ]
      },
      "digits": {
       "left": {
-       "indexMcp": 15.8,
-       "indexPip": 29.2,
-       "indexDip": 12.0,
-       "middleMcp": 20.9,
-       "middlePip": 33.1,
-       "middleDip": 13.7,
-       "ringMcp": 23.8,
-       "ringPip": 35.4,
-       "ringDip": 14.6,
-       "pinkyMcp": 26.0,
-       "pinkyPip": 37.1,
-       "pinkyDip": 15.3,
-       "thumbMcp": 4,
-       "thumbIp": 8,
-       "opposition": 12,
-       "fingerSpread": -8
+       "indexMcp": 23.4,
+       "indexPip": 38.0,
+       "indexDip": 17.1,
+       "middleMcp": 26.0,
+       "middlePip": 40.0,
+       "middleDip": 18.0,
+       "ringMcp": 27.6,
+       "ringPip": 41.2,
+       "ringDip": 18.5,
+       "pinkyMcp": 29.1,
+       "pinkyPip": 42.4,
+       "pinkyDip": 19.1,
+       "thumbMcp": 12,
+       "thumbIp": 20,
+       "opposition": 10,
+       "fingerSpread": -4
       },
       "right": {
-       "indexMcp": 28.5,
-       "indexPip": 44.9,
-       "indexDip": 19.5,
-       "middleMcp": 30.0,
-       "middlePip": 46.0,
-       "middleDip": 20.0,
-       "ringMcp": 31.2,
-       "ringPip": 46.9,
-       "ringDip": 20.4,
-       "pinkyMcp": 33.0,
-       "pinkyPip": 48.3,
-       "pinkyDip": 21.0,
-       "thumbMcp": 14,
-       "thumbIp": 22,
-       "opposition": 30,
+       "indexMcp": 23.4,
+       "indexPip": 38.0,
+       "indexDip": 17.1,
+       "middleMcp": 26.0,
+       "middlePip": 40.0,
+       "middleDip": 18.0,
+       "ringMcp": 27.6,
+       "ringPip": 41.2,
+       "ringDip": 18.5,
+       "pinkyMcp": 29.1,
+       "pinkyPip": 42.4,
+       "pinkyDip": 19.1,
+       "thumbMcp": 12,
+       "thumbIp": 20,
+       "opposition": 10,
        "fingerSpread": -4
       }
      },
      "props": {
       "seat": [
-       [-0.75, -0.13, 0.7000000000000001],
-       [0.75, 0.9, 0.8]
+       [
+        -0.75,
+        -0.13,
+        0.7000000000000001
+       ],
+       [
+        0.75,
+        0.9,
+        0.8
+       ]
       ]
-     }
+     },
+     "feet_off": true,
+     "holds": {
+      "both": "phone"
+     },
+     "dressing": "left"
     }
    },
    "blender": {
     "trousers": {
      "tone": "#232a38"
+    }
+   }
+  },
+  "partner": {
+   "behind": true,
+   "record": {
+    "name": "Cast partner",
+    "sex": "male",
+    "age": 26,
+    "height": 181,
+    "build": {
+     "fat": -0.15,
+     "muscle": 0.1,
+     "frame": 0.05
+    },
+    "tone": 0.22,
+    "eyes": "brown",
+    "hair": "crop-fade",
+    "hairColor": "#2a1e17",
+    "brows": "natural",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#34383d"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#4c5a52"
+     },
+     {
+      "id": "berryCourt",
+      "color": "#8d9194"
+     }
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#3c4047"
+    },
+    "top": {
+     "tone": "#7c7468"
+    }
+   }
+  },
+  "friend": {
+   "behind": true,
+   "record": {
+    "name": "Cast friend",
+    "sex": "female",
+    "age": 25,
+    "height": 169,
+    "build": {
+     "fat": 0.05,
+     "muscle": -0.1,
+     "frame": 0.0
+    },
+    "tone": 0.18,
+    "eyes": "hazel",
+    "hair": "wavy-bob",
+    "hairColor": "#553420",
+    "brows": "natural",
+    "lashes": "natural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#3a3b40"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#9b8f80"
+     },
+     {
+      "id": "berryCourt",
+      "color": "#b9b4aa"
+     }
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#33343a"
+    },
+    "top": {
+     "tone": "#c9c4ba"
+    },
+    "cardigan": {
+     "tone": "#a5744f"
+    }
+   }
+  },
+  "guest": {
+   "behind": true,
+   "record": {
+    "name": "Cast guest",
+    "sex": "male",
+    "age": 34,
+    "height": 177,
+    "build": {
+     "fat": 0.25,
+     "muscle": 0.1,
+     "frame": 0.1
+    },
+    "tone": 0.26,
+    "eyes": "brown",
+    "hair": "receding-crop",
+    "hairColor": "#2a2019",
+    "brows": "full",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#3b3a36"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#4a4f55"
+     },
+     "boots"
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#2f2c28"
+    },
+    "jacket": {
+     "tone": "#39485a"
+    }
+   }
+  },
+  "officer_a": {
+   "behind": true,
+   "record": {
+    "name": "Cast officer_a",
+    "sex": "male",
+    "age": 39,
+    "height": 186,
+    "build": {
+     "fat": 0.05,
+     "muscle": 0.25,
+     "frame": 0.2
+    },
+    "tone": 0.2,
+    "eyes": "blue",
+    "hair": "taper-fade",
+    "hairColor": "#4a3a2a",
+    "brows": "full",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#15171b"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#1b1e24"
+     },
+     "boots"
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#14161b"
+    },
+    "jacket": {
+     "tone": "#c8d22e"
+    }
+   }
+  },
+  "officer_b": {
+   "behind": true,
+   "record": {
+    "name": "Cast officer_b",
+    "sex": "female",
+    "age": 32,
+    "height": 170,
+    "build": {
+     "fat": 0.0,
+     "muscle": 0.15,
+     "frame": 0.05
+    },
+    "tone": 0.24,
+    "eyes": "grey",
+    "hair": "blunt-bob",
+    "hairColor": "#6a5138",
+    "brows": "natural",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#15171b"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#1b1e24"
+     },
+     "boots"
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#14161b"
+    },
+    "jacket": {
+     "tone": "#c8d22e"
+    }
+   }
+  },
+  "nurse": {
+   "behind": true,
+   "record": {
+    "name": "Cast nurse",
+    "sex": "female",
+    "age": 43,
+    "height": 164,
+    "build": {
+     "fat": 0.2,
+     "muscle": -0.05,
+     "frame": 0.05
+    },
+    "tone": 0.72,
+    "eyes": "brown",
+    "hair": "curly-bob",
+    "hairColor": "#17110e",
+    "brows": "softArch",
+    "lashes": "shortNatural",
+    "outfit": [
+     {
+      "id": "oxfordTrousers",
+      "color": "#2b6468"
+     },
+     {
+      "id": "knitCrew",
+      "color": "#2b6468"
+     },
+     {
+      "id": "berryCourt",
+      "color": "#d8d9d6"
+     }
+    ]
+   },
+   "poses": {},
+   "blender": {
+    "trousers": {
+     "tone": "#2c7278"
+    },
+    "top": {
+     "tone": "#2c7278"
     }
    }
   }

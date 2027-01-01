@@ -244,6 +244,22 @@ def follow(points, body0, faces, frames):
     return np.array(out)
 
 
+def opened(x, T, least=4e-10):
+    """No triangle without an area: the solver refuses them. A point of one that has shut goes a hair towards its neighbours."""
+    for _ in range(20):
+        shut = np.linalg.norm(np.cross(x[T[:, 1]] - x[T[:, 0]], x[T[:, 2]] - x[T[:, 0]]), axis=1) < least
+        if not shut.any():
+            break
+        s, n = np.zeros_like(x), np.zeros(len(x))
+        for a in range(3):
+            np.add.at(s, T[:, a], x[T].sum(1) - x[T[:, a]])
+            np.add.at(n, T[:, a], 2)
+        q = np.unique(T[shut])
+        x = x.copy()
+        x[q] += 0.15 * (s[q] / n[q][:, None] - x[q])
+    return x
+
+
 class Cloth:
     """One welded garment (or several layers in one scene) on a moving body."""
 
@@ -252,6 +268,7 @@ class Cloth:
         warp, weft, shear (0-100); per vertex bend and stretch factors, damping. folds: (left, right, a, b, angle,
         strength). tacks: (a, b, length, N/m)."""
         self.log = log
+        x = opened(np.asarray(x, float), tri)
         self.x = to_solver(x)
         self.tri = tri.astype(np.int32)
         n = len(x)
@@ -277,6 +294,8 @@ class Cloth:
         targets: pinned positions per frame, in self.pins order. quiet: stop early once the cloth moves less than this
         many mm (95th percentile) in a tenth of a second."""
         t0 = time.time()
+        if os.environ.get("QUICK"):                                # a rehearsal of the whole chain: a handful of steps, no result
+            steps = min(steps, int(os.environ["QUICK"]))
         B = [to_solver(b) for b in bodies] or [self.body]
         order = np.argsort(self.pins)
         G = [to_solver(t[order]) for t in targets] if targets is not None else None

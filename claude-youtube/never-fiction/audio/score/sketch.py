@@ -2,7 +2,8 @@
 """The listening sketch: about 90 seconds of the piece, twice, with the two versions of Maria's tune.
 
     <python with numpy, scipy, numba> audio/score/sketch.py [carol|lullaby ...]
-        -> out/score/sketch_A_carol.wav/.mp3, out/score/sketch_B_lullaby.wav/.mp3, sketch_report.json, sketch_*.png
+        -> out/score/sketch_A2_carol.wav/.mp3, out/score/sketch_B2_lullaby.wav/.mp3, sketch2_report.json, sketch_*.png
+(the first pair, sketch_A_carol and sketch_B_lullaby, had tunes that were too near to known ones)
 
 Everything before the full statement is the same music in both (same notes, same seeds), so the ear compares only the tune:
   bars 1-2    the title card: it comes up from nothing and settles again
@@ -26,7 +27,7 @@ import music as M
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OUT = os.path.join(ROOT, "out/score")
-NAMES = {"carol": "sketch_A_carol", "lullaby": "sketch_B_lullaby"}
+NAMES = {"carol": "sketch_A2_carol", "lullaby": "sketch_B2_lullaby"}
 TARGET, CEILING = -16.0, -1.5
 
 
@@ -55,7 +56,7 @@ def build(which, only=None):
     M.pulse(sc, ck, [S, S + 1, S + 2], [-11, -10.5, -12.5], tag="b", colour=False, answers=[("A2", "E4")])
     M.tune(sc, ck, which, list(range(8)), S, tag="all", gain=2.5, enter=8.0)
     M.hands(sc, ck, which, S, level=-1.0, tag="all", bass_from=3)
-    last = 3.0 if which == "lullaby" else 2.0
+    last = 3.0
     roll = [("D2", -11), ("A2", -14), ("D3", -15), ("F#3", -15), ("A3", -17)]
     for i, (p, g) in enumerate(roll):
         sc.note("hands", ck.t(S + 7, last), 8, p)
@@ -67,7 +68,7 @@ def build(which, only=None):
     if which == "carol":                                                  # an accordion two rooms away has the same tune in its fingers
         M.accordion(sc, ck, [(S + 4 + i, q, n, E.m(p) - 12, 62) for i in range(2) for q, n, p, _ in M.TUNE["carol"][4 + i]], "all", gain=-17)
     else:
-        M.cimbalom(sc, ck, [(S + 1, 3.0, 1.9, ["D4", "G4"], 52), (S + 3, 3.0, 1.9, ["E4", "A4"], 52), (S + 5, 3.0, 1.9, ["E4", "B3"], 50)], "all", gain=-17)
+        M.cimbalom(sc, ck, [(S + 1, 3.0, 1.9, ["D4", "G4"], 52), (S + 3, 3.0, 1.9, ["D4", "G4"], 52), (S + 5, 3.0, 1.9, ["C4", "E4"], 50)], "all", gain=-17)
     M.metal(sc, ck, [(S + 7, 3.2, 7.0, "D5", -23, 0.3), (S + 7, 4.2, 6.5, "A5", -28, -0.3)], "end")
     return ck, sc
 
@@ -132,7 +133,7 @@ def picture(x, ck, path, marks, width=1900):
 def main(which):
     os.makedirs(OUT, exist_ok=True)
     rep = {}
-    p = os.path.join(OUT, "sketch_report.json")
+    p = os.path.join(OUT, "sketch2_report.json")
     if os.path.exists(p):
         rep = json.load(open(p))
     for w in which:
@@ -146,7 +147,7 @@ def main(which):
         mp3 = os.path.join(OUT, name + ".mp3")
         import subprocess
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "libmp3lame", "-b:a", "256k", "-id3v2_version", "3", "-metadata",
-                        f"title=Score sketch {'A, carol' if w == 'carol' else 'B, lullaby'}", mp3], check=True)
+                        f"title=Score sketch {'A2, carol' if w == 'carol' else 'B2, lullaby'}", mp3], check=True)
         r = E.report(y, name)
         r["limiter_db"] = round(lim, 2)
         r["mp3_true_peak"] = round(E.true_peak(E.read(mp3)), 2)

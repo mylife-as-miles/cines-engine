@@ -26,6 +26,45 @@ def group(name, *objs):
         o.lightgroup = name
 
 
+def leash(gb=4.0):
+    """This process may not grow past gb: on a shared machine it is this job that stops, never a neighbour's."""
+    import resource
+    b = int(gb * 1024 ** 3)
+    resource.setrlimit(resource.RLIMIT_DATA, (b, b))
+
+
+def rss():
+    """Memory in use now and the most so far, in GB."""
+    d = dict(x.split(":", 1) for x in open("/proc/self/status").read().splitlines() if ":" in x)
+    return tuple(int(d[k].split()[0]) / 1048576 for k in ("VmRSS", "VmHWM"))
+
+
+def weigh(top=14):
+    """What the scene is made of: triangles per family of objects, each shared mesh once, and how often it is used."""
+    fam, seen = {}, {}
+    for o in bpy.context.scene.objects:
+        if o.type not in ("MESH", "CURVE") or o.hide_render:
+            continue
+        d = o.data
+        seen.setdefault(d.name, [o.name.split(".")[0], o, 0])[2] += 1
+    for name, (k, o, n) in seen.items():
+        if o.type == "MESH":
+            t = len(o.data.loops) - 2 * len(o.data.polygons)
+            for m in o.modifiers:
+                if m.type == "SUBSURF" and m.show_render:
+                    t = len(o.data.loops) * 2 * 4 ** max(m.render_levels - 1, 0)
+        else:
+            t = sum(len(sp.points) + len(sp.bezier_points) for sp in o.data.splines) * 2 * max(o.data.resolution_u, 1) * (4 * max(o.data.bevel_resolution, 1))
+        a = fam.setdefault(k, [0, 0, 0])
+        a[0] += t
+        a[1] += 1
+        a[2] += n
+    tot = sum(a[0] for a in fam.values())
+    print(f"WEIGHT {tot / 1e6:.2f} M triangles in {len(seen)} meshes; memory now {rss()[0]:.2f} GB, peak {rss()[1]:.2f} GB", flush=True)
+    for k, (t, m, n) in sorted(fam.items(), key=lambda q: -q[1][0])[:top]:
+        print(f"   {t / 1e6:6.2f} M  {k}  ({m} meshes, {n} objects)", flush=True)
+
+
 def groups():
     return [x.name for x in bpy.context.view_layer.lightgroups]
 
@@ -198,7 +237,7 @@ def develop(L, gains, path, exposure=0.0, halo=((3, 0.045), (11, 0.040), (38, 0.
     d = view(lin, exposure, look)
     write_png(path, d)
     lum = np.clip(d, 0, 1) * 255 @ np.array((0.2126, 0.7152, 0.0722), np.float32)
-    print(f"DEVELOP {os.path.basename(path)}: luma mean {lum.mean():.1f} median {np.median(lum):.0f} p90 {np.percentile(lum, 90):.0f} p99 {np.percentile(lum, 99):.0f}, under 12: {(lum < 12).mean() * 100:.0f} %", flush=True)
+    print(f"DEVELOP {os.path.basename(path)}: luma mean {lum.mean():.1f} median {np.median(lum):.0f} p90 {np.percentile(lum, 90):.0f} p99 {np.percentile(lum, 99):.0f}, under 12: {(lum < 12).mean() * 100:.0f} %; peak memory {rss()[1]:.2f} GB", flush=True)
     return d
 
 

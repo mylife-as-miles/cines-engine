@@ -2,20 +2,22 @@
 
     ~/venv-voice/bin/python audio/vo/tools/deess.py IN.wav OUT.wav      one file
     ~/venv-voice/bin/python audio/vo/tools/deess.py IN.wav              only measure it
-    from deess import deess, sting                                      for listen_copy.py and the film's mixer
+    from deess import deess; voice, _ = deess(voice, 48000)             for the film's mixer (listen_copy.py already has it)
 
 am_michael's strongest s is almost as loud as its vowels, which stings on a phone. Only the band of the s (4.3 to 12 kHz) is turned
-down, only while it is less than 8 dB under the vowels, by 6 dB at most: attack 1.5 ms, release 50 ms, looking 4 ms ahead. The rest
-of the sound is the same sample for sample (the band is taken out with a filter that has no delay; only the difference is subtracted).
-The threshold follows the voice's own vowels, so it works at any level: at -16 LUFS it is -22 dB. Use it on the whole joined voice,
-before the loudness gain and the limiter, never on the music or on the real voices.
+down, only when it comes too near the vowels (at -16 LUFS: when it passes -22 dB), by 6 dB at most. Attack 1.5 ms, release 50 ms,
+looking 4 ms ahead. The rest of the sound is the same sample for sample: the band is taken out with a filter that has no delay, and
+only the difference is subtracted. The threshold follows the voice's own vowels, so the level of the track and the silences in it do
+not matter. Use it on the narrator's whole track, mono, after the high-pass and before the gain and the limiter. Never on the music
+or on the real voices.
 
-Measured as: "vowels" = 120 to 3000 Hz, "s" = 4.5 to 11.5 kHz, both RMS in 20 ms steps; the vowels' level is the 95th percentile.
+What is measured: "vowels" = 120 to 3000 Hz, "s" = 4.5 to 11.5 kHz, both RMS in 20 ms steps. The printed vowel level is the 95th
+percentile of every step in the file, pauses included.
 """
 import sys
 import numpy as np
 
-UNDER, MOST, RATIO, ATTACK, RELEASE, AHEAD = 8.0, 6.0, 6.0, .0015, .050, .002      # dB under the vowels, dB, x:1, seconds
+UNDER, MOST, RATIO, ATTACK, RELEASE, AHEAD = 8.7, 6.0, 6.0, .0015, .050, .002      # dB under the vowels, dB, x:1, seconds
 CUT, S_BAND, V_BAND = (4300, 12000), (4500, 11500), (120, 3000)                   # Hz: turned down, measured as s, measured as vowels
 
 
@@ -37,7 +39,9 @@ def steps(x, sr, ms=20):
 
 
 def vowels(x, sr):
-    return float(np.percentile(steps(band(x, sr, *V_BAND, ms=40), sr), 95))
+    """the vowels' level while the voice is speaking: silences are left out, so a track with long gaps gives the same threshold"""
+    v = steps(band(x, sr, *V_BAND, ms=40), sr)
+    return float(np.percentile(v[v > v.max() - 50], 95))
 
 
 def deess(x, sr, vowel_db=None):

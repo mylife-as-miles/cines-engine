@@ -548,10 +548,13 @@ def shown(tag, state):
 
 def only(tag, fn):
     """Run a builder and mark what it makes: it is there only for cameras whose `state` shares a word with `tag` ("night dusk -reach")."""
-    was = set(bpy.data.objects)
+    import romania_table_layers as la
+    was, n = set(bpy.data.objects), len(la.MOVING)
     r = fn()
     for o in set(bpy.data.objects) - was:
         o["only"] = tag
+    for it in la.MOVING[n:]:
+        it["only"] = it["only"] or tag
     return r
 
 

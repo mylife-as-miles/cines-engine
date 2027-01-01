@@ -1,0 +1,108 @@
+"""Put a finished person into a set. The only way people enter a stage of this film.
+
+    import cast_link
+    him = cast_link.place("student", "trolley", at="student_spot")          # on a marked place of the set (an empty)
+    she = cast_link.place("maria", "window", loc=(-0.08, 0.48, 0), turn=180)     # or by numbers: turn in degrees about Z
+
+Everybody is a file scenes/cast/assemble.py makes, $CAST_OUT/<who>-<pose>.blend (outside Git: it holds Epic-derived geometry),
+and in it looks along -Y with the shoes on z = 0. A mark's -Y looks the way the person looks; the mark of somebody who sits is
+at the height of the seat, and place() sees to that by itself. Clothes and hair are draped for that one pose and for the seat and
+table of cast_spec.json ("props"): never bend, scale or re-pose a person, and give them furniture of those heights.
+
+him.root        the empty that carries them (already placed)          him.objects     everything that came with them
+him.show(False) hides them in the picture (and True shows them)       him.joint("hand_l")   where a joint is, in the world
+him.phone       the phone they hold, or None; him.glow(4.0) lights its screen, him.screen() gives its middle and the way it faces
+
+Maria and the student are seen from behind only: call him.behind(camera location) for every camera that has them in the picture;
+it raises when a camera stands less than 100 degrees from the way they face. Poses there are: cast_link.poses().
+"""
+import json
+import math
+import os
+
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
+SPEC = json.load(open(os.path.join(HERE, "cast", "cast_spec.json")))["characters"]
+
+
+def poses():
+    """{who: [pose, ...]} of everybody who is finished."""
+    have = {}
+    for who in SPEC:
+        for p in SPEC[who]["poses"]:
+            if os.path.exists(os.path.join(OUT, f"{who}-{p}.blend")):
+                have.setdefault(who, []).append(p)
+    return have
+
+
+class Person:
+    def __init__(self, who, pose):
+        self.who, self.pose, self.spec = who, pose, SPEC[who]["poses"].get(pose, {})
+        self.root, self.objects, self.phone, self.rig = None, [], None, None
+
+    def front(self):
+        """The way they face, level."""
+        d = self.root.matrix_world.to_3x3() @ Vector((0, -1, 0))
+        return Vector((d.x, d.y, 0)).normalized()
+
+    def joint(self, name):
+        return self.rig.matrix_world @ self.rig.pose.bones[name].head
+
+    def show(self, on=True):
+        for o in self.objects:
+            if not o.get("never_rendered"):
+                o.hide_render = not on
+
+    def behind(self, camera):
+        """How far a camera is from the way they face, in degrees; refuses what would show a face that is never shown."""
+        d = Vector(camera) - self.joint("head")
+        a = math.degrees(self.front().angle(Vector((d.x, d.y, 0)).normalized()))
+        if SPEC[self.who].get("behind") and a < 100:
+            raise ValueError(f"{self.who} is seen from behind only: this camera is {a:.0f} degrees from the way they face")
+        return a
+
+    def screen(self):
+        """(middle, way it faces) of the phone's screen, in the world."""
+        m = self.phone.matrix_world
+        return m @ Vector((0, 0, 0.004)), (m.to_3x3() @ Vector((0, 0, 1))).normalized()
+
+    def glow(self, strength, colour=(0.66, 0.82, 1.0)):
+        for s in self.phone.material_slots:
+            if s.material and s.material.name.startswith("phone screen"):
+                b = s.material.node_tree.nodes["Principled BSDF"]
+                b.inputs["Emission Color"].default_value = (*colour, 1)
+                b.inputs["Emission Strength"].default_value = strength
+
+
+def place(who, pose, at=None, loc=(0, 0, 0), turn=0.0, name=None):
+    path = os.path.join(OUT, f"{who}-{name or pose}.blend")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path} is not made yet (finished people: {poses()})")
+    with bpy.data.libraries.load(path, link=False) as (src, dst):
+        dst.objects = list(src.objects)
+    p = Person(who, pose)
+    col = bpy.data.collections.new(f"cast {who} {pose}")
+    bpy.context.scene.collection.children.link(col)
+    p.objects = [o for o in dst.objects if o is not None]
+    for o in p.objects:
+        col.objects.link(o)
+        if o.hide_render:
+            o["never_rendered"] = True
+    p.root = next(o for o in p.objects if o.parent is None and o.name.startswith(f"Cast {who}"))
+    p.rig = next(o for o in p.objects if o.type == "ARMATURE")
+    p.phone = next((o for o in p.objects if "phone" in o.name), None)
+    if at is not None:
+        mark = bpy.data.objects[at] if isinstance(at, str) else at
+        bpy.context.view_layer.update()
+        where, way = mark.matrix_world.translation.copy(), mark.matrix_world.to_euler().z
+        seat = p.spec.get("props", {}).get("seat")
+        if seat and where.z > 0.05:                                # the mark lies on the seat, the person's own z = 0 on the floor
+            where.z -= seat[1][2]
+    else:
+        where, way = Vector(loc), math.radians(turn)
+    p.root.matrix_world = Matrix.Translation(where) @ Matrix.Rotation(way, 4, "Z")
+    bpy.context.view_layer.update()
+    return p

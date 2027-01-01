@@ -98,7 +98,7 @@ def duvet():
     solid(m)
     fl = g.obj("floor", g.mesh("floor", [(-3, -3, 0), (5, -3, 0), (5, 3, 0), (-3, 3, 0)], [(0, 1, 2, 3)], mats=bpy.data.materials.new("f")))
     solid(fl)
-    n = (132, 136)
+    n = (68, 70)                                                                          # coarse: the stage subdivides it
     u, v = np.linspace(0, 1, n[0]), np.linspace(0, 1, n[1])
     U, Vv = np.meshgrid(u, v, indexing="ij")
     X = 0.30 + U * 1.98
@@ -108,8 +108,8 @@ def duvet():
     X, Y = X * math.cos(yaw) - Y * math.sin(yaw), X * math.sin(yaw) + Y * math.cos(yaw)
     Z = TOP + 0.055 + 0.050 * N.fbm(X * 1.7, Y * 1.7, 3) + 0.030 * np.exp(-((U - 0.05) / 0.06) ** 2)
     o = g.obj("duvet", g.mesh("duvet", np.stack([X, Y, Z], -1).reshape(-1, 3), g.grid_quads(*n), mats=bpy.data.materials.new("d")))
-    F = 110
-    cloth(o, 0.55, 18.0, 5.5, F, self_d=0.014, air=1.4)
+    F = 76
+    cloth(o, 0.55, 16.0, 3.2, F, self_d=0.0, air=1.2, quality=5)
     run(F, "duvet")
     return read(o).reshape(*n, 3)
 
@@ -119,7 +119,7 @@ def pillow(seed, press):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     fl = g.obj("bed", g.mesh("bed", [(-3, -3, TOP), (3, -3, TOP), (3, 3, TOP), (-3, 3, TOP)], [(0, 1, 2, 3)], mats=bpy.data.materials.new("f")))
     solid(fl, 0.004)
-    nx, ny = 46, 70
+    nx, ny = 30, 46
     N = g.Noise(seed)
     xs, ys = np.linspace(-0.235, 0.235, nx), np.linspace(-0.365, 0.365, ny)
     X, Y = np.meshgrid(xs, ys, indexing="ij")
@@ -137,8 +137,8 @@ def pillow(seed, press):
     q = lambda I: np.stack([I[:-1, :-1], I[1:, :-1], I[1:, 1:], I[:-1, 1:]], -1).reshape(-1, 4)
     Q = np.concatenate([q(idx_t), q(idx_b)[:, ::-1]])
     o = g.obj("pillow", g.mesh("pillow", V, Q, mats=bpy.data.materials.new("p"), shade=True))
-    F = 70
-    cloth(o, 0.35, 12.0, 0.35, F, self_d=0.0, pressure=press, air=3.0, quality=12, damp=18.0)
+    F = 50
+    cloth(o, 0.35, 12.0, 0.35, F, self_d=0.0, pressure=press, air=3.0, quality=6, damp=18.0)
     run(F, "pillow")
     return read(o), Q
 

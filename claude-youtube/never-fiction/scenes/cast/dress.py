@@ -29,12 +29,15 @@ FABRIC = {
     "scarf_yarn": dict(weave=None, slub=None, rough=0.95, sheen=0.45, stitch=None, fleck=0.0, seam=0.0),
     "flannel": dict(weave=("twill", 0.00085, 0.00010), slub=(0.005, 0.00007), rough=0.90, sheen=0.35, stitch=None, fleck=0.16, seam=0.0010, melange=0.16),
     "denim": dict(weave=("twill", 0.00100, 0.00014), slub=(0.004, 0.00008), rough=0.86, sheen=0.06, stitch=0.0065, fleck=0.12, seam=0.0016, melange=0.10),
+    "shell": dict(weave=("plain", 0.00045, 0.00003), slub=(0.016, 0.00022), rough=0.46, sheen=0.0, stitch=0.0060, fleck=0.02, seam=0.0009),
+    "padded": dict(weave=("plain", 0.00045, 0.00003), slub=(0.009, 0.00016), rough=0.44, sheen=0.0, stitch=None, fleck=0.02, seam=0.0012),
+    "tape": dict(weave=("plain", 0.0010, 0.00002), slub=None, rough=0.34, sheen=0.0, stitch=0.0025, fleck=0.0, seam=0.0, metal=0.55),
     "silk": dict(weave=("twill", 0.00070, 0.00010), slub=(0.02, 0.00004), rough=0.48, sheen=0.15, stitch=None, fleck=0.03, seam=0.0005),
     "leather": dict(weave=("grain", 0.0016, 0.00012), slub=(0.02, 0.0001), rough=0.45, sheen=0.0, stitch=0.0035, fleck=0.04, seam=0.0006),
     "button": dict(weave=None, slub=None, rough=0.32, sheen=0.0, stitch=None, fleck=0.0, seam=0.0),
     "metal": dict(weave=None, slub=None, rough=0.35, sheen=0.0, stitch=None, fleck=0.0, seam=0.0, metal=1.0),
 }
-FIXED = {"button": "#17181b", "hole": "#050505", "shirt button": "#d9d8d2", "metal": "#8c8c8a", "belt": "#141312", "socks": "#15161a"}
+FIXED = {"button": "#17181b", "hole": "#050505", "shirt button": "#d9d8d2", "metal": "#8c8c8a", "belt": "#141312", "socks": "#15161a", "tape": "#b4b8ba"}
 
 
 def srgb(h):

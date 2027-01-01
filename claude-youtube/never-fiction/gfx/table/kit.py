@@ -106,7 +106,7 @@ def felt(px=2048, mm=64.0, colour=(.0092, .0225, .0162)):
 
 TAG, BIG = (40.0, 21.0), (72.0, 27.0)
 TAGS = {"1022pm": "10.22pm", "1250am": "12.50am", "105am": "1.05am", "220am": "2.20am", "240am": "2.40am", "335am": "3.35am", "blank_a": "", "blank_b": "", "blank_c": "", "342am": "3.42am"}
-TAGPIN = {False: (0.0, 6.6), True: (-30.0, 0.0)}                         # where a pin goes through (the big tag: at its left)
+TAGPIN = {False: (0.0, 8.2), True: (-30.0, 0.0)}                         # where a pin goes through (the big tag: at its left)
 
 
 def tags(res=36):
@@ -116,10 +116,61 @@ def tags(res=36):
         a = P.sheet(wm, hm, res, 720 + 9 * i, (.870 - .010 * (i % 3), .838 - .012 * (i % 3), .762 - .018 * (i % 2)))
         if s:
             n = f.measureText(s)
-            def d(c, p): c.rotate(rot, w / 2, h / 2); big = name == "342am"; c.drawString(s, (w - n) / 2 + dx + (5.5 * res if big else 0), h * .5 + (size * .33 + (0 if big else hm * .135)) * res + dy, f, p)
+            def d(c, p): c.rotate(rot, w / 2, h / 2); big = name == "342am"; c.drawString(s, (w - n) / 2 + dx + (5.5 * res if big else 0), h * .5 + (size * .33 + (0 if big else hm * .172)) * res + dy, f, p)
             a = P.ink(a, P.mask(w, h, d), res, 730 + i)
         X, Y = (np.arange(w) + .5) / res, (np.arange(h) + .5) / res; e = lambda q, k: .12 + .09 * P.T.noise1(q, 13, 800 + 7 * i + k) + .03 * P.T.noise1(q, 1.9, 810 + 7 * i + k)
         al = np.clip(np.minimum(Y[:, None] - e(X, 0)[None], hm - e(X, 1)[None] - Y[:, None]) * res + .5, 0, 1) * np.clip(np.minimum(X[None] - e(Y, 2)[:, None], wm - e(Y, 3)[:, None] - X[None]) * res + .5, 0, 1); P.save("tag_" + name, a, al)
+
+
+QUOTES = {"decision": "\u201cmurder a stranger without getting caught\u201d", "protect": "\u201cattempts to protect herself\u201d", "homicide": "\u201cto try and get away with homicide\u201d"}
+PT = .3528                                                               # mm
+
+
+def blank(res=16):
+    """A plain sheet, A4."""
+    P.save("blank", P.sheet(210, 297, res, 940, (.850, .828, .770)))
+
+
+def line(name, text, pt=15.0, res=40, wght=430, face="serif"):
+    """Words as toner: how much of it covers the paper. Returns its size in mm; the picture is out/gfx/tex/ink_<name>.png."""
+    f = P.font(face, pt * PT * res, wght); w, h = int(f.measureText(text) + 6 * res), int(pt * PT * 1.9 * res); c = P.mask(w, h, lambda c, p: c.drawString(text, 3 * res, h * .66, f, p)); c = np.clip(c * (1 + .9 * (1 - c) * P.fbm(h, w, res, .09, 51, 2)), 0, 1) * np.clip(.965 + .03 * P.fbm(h, w, res, .6, 52, 3), .8, 1)
+    cv2.imwrite(str(P.TEX / f"ink_{name}.png"), (np.clip(c, 0, 1) * 255 + .5).astype(np.uint8)); print("wrote ink_" + name, w / res, h / res); return w / res, h / res
+
+
+def quotes():
+    for k, t in QUOTES.items(): line(k, t)
+    line("father", "Her Father", 30.0)
+
+
+def inksize(name): a = cv2.imread(str(P.TEX / f"ink_{name}.png"), cv2.IMREAD_GRAYSCALE); return a.shape[1] / 40, a.shape[0] / 40
+
+
+CAL = dict(size=(190.0, 150.0), cell=(24.0, 17.5), at=(11.0, 41.0))      # the sheet, a day, where the first day's corner is (from the top left)
+
+
+def day(n):
+    """Where a day of December 2025 stands on its sheet: mm from the sheet's middle, y up. The 1st was a Monday."""
+    c, r = (n - 1) % 7, (n - 1) // 7; w, h = CAL["size"]; return CAL["at"][0] + (c + .5) * CAL["cell"][0] - w / 2, h / 2 - (CAL["at"][1] + (r + .5) * CAL["cell"][1])
+
+
+def calendar(res=24):
+    """December 2025, a sheet of a plain paper calendar."""
+    (W, H), (cw, ch), (x0, y0) = CAL["size"], CAL["cell"], CAL["at"]; w, h = round(W * res), round(H * res); f, g, t = P.font("serif", 8.4 * res, 430), P.font("serif", 3.9 * res, 430), P.font("serif", 9.2 * res, 500)
+    def d(c, p):
+        c.drawString("December", x0 * res, 20 * res, t, p); s = "2025"; c.drawString(s, (x0 + 7 * cw) * res - t.measureText(s), 20 * res, t, p)
+        for k, s in enumerate(("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")): c.drawString(s, (x0 + (k + .5) * cw) * res - g.measureText(s) / 2, (y0 - 6.0) * res, g, p)
+        for n in range(1, 32): s = str(n); x, y = day(n); c.drawString(s, (x + W / 2) * res - f.measureText(s) / 2, (H / 2 - y) * res + 2.9 * res, f, p)
+        p.setStyle(skia.Paint.kStroke_Style); p.setStrokeWidth(.13 * res)
+        for k in range(6): c.drawLine(x0 * res, (y0 + k * ch) * res, (x0 + 7 * cw) * res, (y0 + k * ch) * res, p)
+    P.save("calendar", P.ink(P.sheet(W, H, res, 960, (.850, .826, .765)), P.mask(w, h, d), res, 961))
+
+
+def block(w, d, h, r=.8):
+    """A plain block (mm) standing on z = 0, edges a little round."""
+    V = []
+    for n, a, b, L in (((1, 0, 0), (0, 1, 0), (0, 0, 1), w), ((-1, 0, 0), (0, -1, 0), (0, 0, 1), w), ((0, 1, 0), (-1, 0, 0), (0, 0, 1), d), ((0, -1, 0), (1, 0, 0), (0, 0, 1), d), ((0, 0, 1), (1, 0, 0), (0, 1, 0), h), ((0, 0, -1), (1, 0, 0), (0, -1, 0), h)):
+        n, a, b = (np.array(q, float) for q in (n, a, b)); e = np.array([w, d, h]) / 2; A, B = abs(a @ e), abs(b @ e); u, v = np.meshgrid((-1, -1 + r / A, 1 - r / A, 1), (-1, -1 + r / B, 1 - r / B, 1)); q = (np.abs(u) > .999) | (np.abs(v) > .999); X = n * (abs(n @ e)) + u[..., None] * a * A + v[..., None] * b * B - n * (q * r * .55)[..., None]; N = n + ((np.abs(u) > .999) * np.sign(u))[..., None] * a * .9 + ((np.abs(v) > .999) * np.sign(v))[..., None] * b * .9; m, i = grid((X + np.array([0, 0, h / 2])) * MM); m[:, 3:6] = (N / np.linalg.norm(N, axis=-1, keepdims=True)).reshape(-1, 3); V.append((m, i))
+    return join(*V)
 
 
 SCREEN = P.SCREEN                                                        # a phone's lit face, mm

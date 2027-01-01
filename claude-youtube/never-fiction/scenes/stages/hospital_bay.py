@@ -52,13 +52,16 @@ def hands(c):
 
 DIP = dict(dip=dict(flicker=0.04), low=dict(flicker=0.38))
 QUIET = dict(phone=0.0, glow=0.0)                                                   # the cameras from before he sat there
-HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down",), gains=dict(exam=0.25))
+HIM = dict(aim=(-1.4005, 6.0, 1.22), lens=33, focus="student_spot", fstop=3.2, before=hands, states=DIP, curtain=-0.93, show=("rail_down",), gains=dict(exam=0.25, phone=0.0, glow=0.0))
+# the clock, full frame: always the same size in the same place, so that another clock can take over in the cut
+CX, CZ, CK = hs.CLOCK["x"], hs.CLOCK["z"], hs.CLOCK["size"] / 0.40
+CLOSE = dict(loc=(CX + 0.266 * CK, hs.YK - 1.922 * CK, CZ - 0.247 * CK), aim=(CX, hs.YK, CZ), lens=85, focus="clock", fstop=4.0, before=hands, gains=QUIET)
 CAMERAS = {
     "him": dict(HIM, loc=(0.80, 0.15, 1.22), shift=(0.0, -0.062)),
     "him_far": dict(HIM, loc=(1.78, -1.98, 1.22), aim=(-1.20, 6.0, 1.22), shift=(0.0, -0.050)),
     "nurse": dict(HIM, loc=(0.58, -0.20, 1.34), aim=(-1.42, 6.0, 1.34), lens=35, shift=(0.0, -0.070), curtain=-1.10),
-    "clock": dict(loc=(-1.754, 4.538, 1.933), aim=(-2.02, 6.46, 2.180), lens=85, focus="clock", fstop=4.0, before=hands, time=3.35, hide=("iv ",), gains=QUIET),
-    "clock_342": dict(loc=(-1.754, 4.538, 1.933), aim=(-2.02, 6.46, 2.180), lens=85, focus="clock", fstop=4.0, before=hands, time=3.42, second=12, hide=("iv ",), gains=QUIET),
+    "clock": dict(CLOSE, time=3.35),
+    "clock_342": dict(CLOSE, time=3.42, second=12),
     "corridor_police": dict(loc=(2.12, 0.90, 1.18), aim=(1.02, 9.0, 1.18), lens=32, focus="officer_a_spot", fstop=3.2, before=hands, states=DIP, shift=(0.0, -0.020), gains=QUIET),
     "wide": dict(loc=(0.90, 0.0, 1.22), aim=(-1.4868, 5.9077, 1.22), lens=28, focus="trolley", fstop=4.0, shift=(0.0, -0.055), before=hands, states=DIP, gains=QUIET),
     "bay": dict(loc=(-0.10, 1.40, 1.30), aim=(-1.53, 6.0, 1.06), lens=35, focus="blanket place", fstop=2.5, before=hands, states=DIP, hide=("shell", "leg", "foot", "brace"), gains=QUIET),

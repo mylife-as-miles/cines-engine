@@ -5,14 +5,20 @@ import os
 
 import numpy as np
 
-from .jacket import SUITING, jacket
-from .top import JERSEY, KNIT, POPLIN, RIB, top
+from .jacket import jacket
+from .top import JERSEY, KNIT, RIB, top
 from .trousers import COTTON, trousers
-from .wrapcoat import MELTON, wrap_coat
+from .wrapcoat import wrap_coat
 
 DENIM = dict(weight=380, warp=86, weft=82, shear=56, bend=11, stretch=1.3)
 FLANNEL = dict(weight=300, warp=78, weft=74, shear=50, bend=7.5, stretch=1.4)       # soft grey wool trousers
 LAMBSWOOL = dict(weight=340, warp=34, weft=26, shear=16, bend=2.6, stretch=0.7)     # a close rib jumper
+
+FLEECE = dict(weight=300, warp=52, weft=44, shear=30, bend=4.6, stretch=0.9)        # joggers
+WOOLKNIT = dict(weight=420, warp=30, weft=22, shear=14, bend=4.2, stretch=0.7)      # a big soft cardigan
+SHELL = dict(weight=250, warp=88, weft=86, shear=62, bend=9, stretch=1.3)           # a lined rain jacket
+PADDED = dict(weight=420, warp=80, weft=78, shear=56, bend=24, stretch=1.4)         # wadding between two nylons
+SCRUBS = dict(weight=170, warp=82, weft=80, shear=50, bend=4.0, stretch=1.2)        # washed poly-cotton
 
 COARSE = float(os.environ.get("COARSE", "1"))                   # a quick look: COARSE=1.4 sews with larger triangles
 
@@ -20,6 +26,12 @@ COARSE = float(os.environ.get("COARSE", "1"))                   # a quick look: 
 WEARS = {
     "maria": ["trousers", "top", "coat"],
     "student": ["trousers"],
+    "partner": ["trousers", "top"],
+    "friend": ["trousers", "top", "cardigan"],
+    "guest": ["trousers", "jacket"],
+    "officer_a": ["trousers", "jacket"],
+    "officer_b": ["trousers", "jacket"],
+    "nurse": ["trousers", "top"],
 }
 
 
@@ -88,12 +100,46 @@ def _top(w, over=(), room=0.001, hollow=0.025, **k):
     return dict(pattern=g, pad=room + w.hollows(w.crotch, w.armpit + 0.08, hollow), over=list(over))
 
 
+def _zipped(w, over=("trousers",), room=0.004, **k):
+    """A jacket closed with a zip up to its stand collar."""
+    g = top(w, **{"name": "jacket", "spacing": 0.0135 * COARSE, "opening": 0.008, "stand": 0.055, "stand_fit": 1.0, "front_low": 0.012, **k})
+    h = g.info["half"]
+    ys = np.arange(g.info["hem"] + 0.03, g.info["cf_neck"][1] - 0.01, 0.055)
+    near = [(("front_l", h, y), ("front_r", h, y), 0.006, 14.0) for y in ys]
+    return dict(pattern=g, pad=room + w.hollows(w.crotch, w.armpit + 0.10) + w.neck_wrap(0.004), near=near, over=list(over))
+
+
+def _officer(w, **k):
+    return _zipped(w, **{"cloth": SHELL, "chest_ease": 0.24, "waist_ease": 0.30, "hip_ease": 0.20, "hem": w.crotch - 0.055, "shoulder": 0.022, "arm_drop": 0.035,
+                         "arm_ease": 0.16, "wrist": 0.265, "stand": 0.060, **k})
+
+
 CUT = {
     ("maria", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLANNEL, hem=0.030, hem_width=0.285, knee_width=0.275, seat_ease=0.12),
     ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=0.16,
                                      hip_ease=0.06, hem=w.crotch + 0.075, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
                                      neck_stays=True, shoulder=0.020, arm_drop=0.020, arm_ease=0.10, wrist=0.235, cuff=(0.185, 0.065)),
     ("maria", "coat"): lambda w: _wrap(w),
+    ("partner", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLEECE, hem=0.020, hem_width=0.170, knee_width=0.215, seat_ease=0.13),
+    ("partner", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=KNIT, chest_ease=0.15, waist_ease=0.20, hip_ease=0.05, hem=w.crotch + 0.045,
+                                       stand=0.024, stand_fit=0.90, stand_cloth=RIB, front_low=0.006, neck_stays=True, shoulder=0.018, arm_drop=0.022, arm_ease=0.11,
+                                       wrist=0.26, cuff=(0.200, 0.065)),
+    ("friend", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLEECE, hem=0.020, hem_width=0.215, knee_width=0.220, seat_ease=0.10),
+    ("friend", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, sleeves=False, cloth=JERSEY, chest_ease=0.09, waist_ease=0.13, hip_ease=0.08,
+                                      hem=w.crotch + 0.05, stand=0.018, stand_fit=0.90, stand_cloth=RIB, front_low=0.012, neck_stays=True),
+    ("friend", "cardigan"): lambda w: _top(w, over=["trousers", "top"], room=0.003, name="cardigan", opening=-0.020, vneck=w.armpit - 0.07, cloth=WOOLKNIT, chest_ease=0.32,
+                                           waist_ease=0.40, hip_ease=0.30, hem=w.crotch - 0.110, back_drop=0.012, neck_seat=0.018, round_front=0.030, cuff=(0.205, 0.080),
+                                           wrist=0.31, arm_ease=0.17, shoulder=0.045, arm_drop=0.050),
+    ("guest", "trousers"): lambda w: _trousers(w, crease=False, cloth=COTTON, hem=0.030, hem_width=0.220, knee_width=0.235, seat_ease=0.095),
+    ("guest", "jacket"): lambda w: _zipped(w, cloth=PADDED, chest_ease=0.24, waist_ease=0.28, hip_ease=0.14, hem=w.crotch - 0.020, shoulder=0.016, arm_drop=0.030, arm_ease=0.17,
+                                           wrist=0.255, stand=0.066, room=0.006),
+    ("officer_a", "trousers"): lambda w: _trousers(w, crease=False, cloth=COTTON, hem=0.030, hem_width=0.215, knee_width=0.230, seat_ease=0.095),
+    ("officer_a", "jacket"): lambda w: _officer(w),
+    ("officer_b", "trousers"): lambda w: _trousers(w, crease=False, cloth=COTTON, hem=0.030, hem_width=0.205, knee_width=0.220, seat_ease=0.085),
+    ("officer_b", "jacket"): lambda w: _officer(w, hip_ease=0.16),
+    ("nurse", "trousers"): lambda w: _trousers(w, crease=False, cloth=SCRUBS, hem=0.030, hem_width=0.225, knee_width=0.235, seat_ease=0.12),
+    ("nurse", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=SCRUBS, chest_ease=0.16, waist_ease=0.24, hip_ease=0.13, hem=w.crotch - 0.020,
+                                     front_low=0.020, shoulder=0.006, arm_ease=0.12, wrist=0.40, sleeve_length=0.245),
     ("student", "trousers"): lambda w: _trousers(w, crease=False, cloth=DENIM, hem=0.035, hem_width=0.215, knee_width=0.225, seat_ease=0.075),
 }
 
@@ -108,11 +154,23 @@ def _finish():
 
     wool = dict(key="trousers", kind="flannel", thick=0.0018, margin=0.07, details=lambda g, x: f.finish_trousers(g))
     jeans = dict(key="trousers", kind="denim", thick=0.0016, margin=0.07, details=lambda g, x: f.finish_trousers(g, casual=True))
+    soft = dict(key="trousers", kind="jersey", thick=0.0018, margin=0.07)
+    work = dict(jeans, kind="cotton")
+    hivis = dict(key="jacket", kind="shell", thick=0.0018, under=0.003, smooth=2, details=lambda g, x: f.finish_jacket_shell(g, tapes=((0.16, 0.285), (0.52, 0.645))))
     return {
         ("maria", "trousers"): wool,
         ("maria", "top"): dict(key="top", kind="rib", thick=0.0026, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), details=lambda g, x: f.finish_top(g, key="top", kind="rib")),
         ("maria", "coat"): dict(key="coat", kind="coat", thick=0.0038, under=0.003, smooth=2, snug=False, prepare=f.wrap_ready, details=lambda g, x: f.finish_wrap(g, x)),
         ("student", "trousers"): jeans,
+        ("partner", "trousers"): soft, ("friend", "trousers"): soft,
+        ("partner", "top"): dict(key="top", kind="knit", thick=0.0026, smooth=2, margin=0.10, whole=True, neck_fair=0.035, trim=("stand", "cuff_l", "cuff_r"), prepare=f.ribbed),
+        ("friend", "top"): dict(key="top", kind="jersey", thick=0.0012, margin=0.10, neck_fair=0.035, trim=("stand",)),
+        ("friend", "cardigan"): dict(key="cardigan", kind="knit", thick=0.0036, smooth=2, trim=("cuff_l", "cuff_r"), set_in=dict(roll=0.0006, sink=0.0010),
+                                     details=lambda g, x: f.finish_cardigan(g, width=0.050)),
+        ("guest", "trousers"): work, ("officer_a", "trousers"): work, ("officer_b", "trousers"): work, ("nurse", "trousers"): dict(soft, kind="cotton"),
+        ("guest", "jacket"): dict(key="jacket", kind="padded", thick=0.0040, under=0.003, smooth=2, prepare=f.quilted, details=lambda g, x: f.finish_jacket_shell(g)),
+        ("officer_a", "jacket"): hivis, ("officer_b", "jacket"): hivis,
+        ("nurse", "top"): dict(key="top", kind="cotton", thick=0.0012, margin=0.10, neck_fair=0.030, details=lambda g, x: f.finish_top(g, key="top", kind="cotton", width=0.018)),
     }
 
 
@@ -123,4 +181,3 @@ class _Lazy(dict):
 
 
 FINISH = _Lazy()
-del SUITING, POPLIN, JERSEY, KNIT, COTTON, MELTON

@@ -1,0 +1,292 @@
+"""romania_table_alive: what moves in the home places, drawn at the desk into the kept light of one render (see romania_table_layers.py): candle
+flames, snow outside a window, the steam over a dish or a cup, the smoke of a cigarette left on a saucer. numpy only; cv2 and numba are used
+where they exist, for speed.
+
+Each moving thing was set down in Blender with a matte of its own (`m_<name>`: a clear pane that only says how much of it the camera can see,
+behind glasses, chairs and lace), so what is drawn here stands at its right place and depth, out of focus by the same lens. Time is in
+seconds; every thing is a plain function of time, so a picture can be made alone, in any order, or as a moving shot.
+"""
+import math
+
+import numpy as np
+
+from romania_table_shape import fractal, noise, smooth
+
+try:
+    import cv2
+except ImportError:
+    cv2 = None
+
+SHUTTER = 1 / 48
+
+
+# ---------------------------------------------------------------- the lens
+def project(cam, P):
+    """Points in the room to pixels (x, y) and depth along the axis."""
+    d = np.atleast_2d(np.asarray(P, float)) - np.array(cam["loc"])
+    z = d @ np.array(cam["fwd"])
+    zz = np.where(np.abs(z) < 1e-6, 1e-6, z)
+    return cam["res"][0] / 2 + cam["f"] * (d @ np.array(cam["right"])) / zz, cam["res"][1] / 2 - cam["f"] * (d @ np.array(cam["up"])) / zz, z
+
+
+def coc(cam, z):
+    """Diameter in pixels of the disc a point at depth z is spread over."""
+    if not cam.get("fstop"):
+        return 0.0 * np.asarray(z, float)
+    f, s = cam["mm"] / 1000.0, cam["focus"]
+    return f / cam["fstop"] * f / (s - f) * np.abs(z - s) / np.maximum(z, 1e-3) * cam["f"] / f
+
+
+def disc_blur(a, d):
+    """Spread a small picture (h, w) or (h, w, c) over a disc of diameter d pixels."""
+    if d < 0.6:
+        return a
+    n = int(math.ceil(d / 2 + 1))
+    y, x = np.mgrid[-n:n + 1, -n:n + 1].astype(np.float32)
+    k = np.clip(d / 2 + 0.5 - np.hypot(x, y), 0, 1)
+    k /= k.sum()
+    if cv2 is not None:
+        return cv2.filter2D(a, -1, k, borderType=cv2.BORDER_CONSTANT)
+    h, w = a.shape[:2]
+    H, W = h + 2 * n, w + 2 * n
+    b = a.reshape(h, w, -1)
+    K = np.fft.rfft2(k, (H, W))[..., None]
+    q = np.fft.irfft2(np.fft.rfft2(b, (H, W), axes=(0, 1)) * K, (H, W), axes=(0, 1))[n:n + h, n:n + w]
+    return q.reshape(a.shape).astype(np.float32)
+
+
+def wander(t, rate, seed):
+    """Smooth noise of time, about -1..1."""
+    return float(1.6 * noise(np.array([t * rate]), np.array([seed * 7.31]), 900 + seed)[0])
+
+
+def _window(res, x0, x1, y0, y1):
+    """A box of pixels cut to the picture: slices and pixel centres; None when it lies outside."""
+    a, b, c, d = int(math.floor(x0)), int(math.ceil(x1)) + 1, int(math.floor(y0)), int(math.ceil(y1)) + 1
+    a0, b0, c0, d0 = max(a, 0), min(b, res[0]), max(c, 0), min(d, res[1])
+    return None if a0 >= b0 or c0 >= d0 else (a0, b0, c0, d0)
+
+
+def cover(cam, item):
+    """How much of the matte's pane each pixel would see if nothing stood in front of it: its outline, spread by the lens."""
+    x, y, z = project(cam, item["pane"])
+    c = float(coc(cam, z.mean()))
+    p = c / 2 + 2
+    w = _window(cam["res"], x.min() - p, x.max() + p, y.min() - p, y.max() + p)
+    if w is None:
+        return None
+    a, b, c0, d = w
+    S = 3
+    gx, gy = np.meshgrid(a + (np.arange((b - a) * S) + 0.5) / S, c0 + (np.arange((d - c0) * S) + 0.5) / S)
+    inn = np.ones(gx.shape, bool)
+    area = sum(x[i] * y[(i + 1) % 4] - x[(i + 1) % 4] * y[i] for i in range(4))
+    for i in range(4):
+        j = (i + 1) % 4
+        inn &= ((x[j] - x[i]) * (gy - y[i]) - (y[j] - y[i]) * (gx - x[i])) * np.sign(area) >= 0
+    m = inn.reshape(d - c0, S, b - a, S).mean((1, 3)).astype(np.float32)
+    return w, disc_blur(m, c), c
+
+
+def seen(cam, item, layers):
+    """The share of a moving thing that the camera sees at each pixel of its box (1: nothing in front)."""
+    m = layers.get("m_" + item["name"])
+    q = cover(cam, item)
+    if m is None or q is None:
+        return None
+    (a, b, c, d), cov, r = q
+    s = np.clip(m[c:d, a:b, 2] / np.maximum(cov, 0.04), 0, 1) * smooth((cov - 0.02) / 0.06)
+    return (a, b, c, d), s.astype(np.float32), r
+
+
+# ---------------------------------------------------------------- a candle's flame
+def flame_state(item, t):
+    """How this flame stands at the time t: its height, its lean, how much light it gives (1 = at rest)."""
+    s = item["seed"]
+    slow, quick = wander(t, 0.9, s), wander(t, 5.5, s + 50)
+    high = 1 + 0.085 * slow + 0.040 * quick
+    return high, 0.085 * wander(t, 0.55, s + 20) + 0.030 * wander(t, 3.2, s + 30), 1 + 0.050 * slow + 0.030 * quick
+
+
+def flame(cam, item, layers, t, out, bright=1.0):
+    """Draw one flame: a hollow cone of glowing soot seen from the side. Dark round the wick, blue and nearly clear at the foot, gold where
+    we look through the most of it, orange at the thin rim and the tip."""
+    q = seen(cam, item, layers)
+    if q is None:
+        return
+    (a, b, c, d), see, r = q
+    x0, y0, z = (float(v[0]) for v in project(cam, item["at"]))
+    px = cam["f"] / z
+    high, sway, gives = flame_state(item, t)
+    h, R = item["size"] * 0.0315 * high, item["size"] * 0.0050 * (1.0 + 0.25 * (1 - high))
+    tilt = math.cos(math.asin(np.clip(cam["fwd"][2], -1, 1)))
+    S = max(1, int(math.ceil(5 / max(0.5, 2 * R * px)))) if r < 4 else 1
+    S = min(S, 6)
+    gx, gy = np.meshgrid(a + (np.arange((b - a) * S) + 0.5) / S, c + (np.arange((d - c) * S) + 0.5) / S)
+    Z = (y0 - gy) / px / tilt + 0.0018
+    T = Z / h
+    tc = np.clip(T, 0, 1)
+    lean = item.get("lean", (0.0, 0.0))
+    side = float(np.array(cam["right"])[:2] @ np.array(lean))
+    X = (gx - x0) / px - h * (side * tc ** 1.7 + sway * tc ** 1.9 + 0.012 * np.sin(2 * math.pi * (1.15 * tc - 7.5 * t)) * tc ** 2)
+    f = np.sin(math.pi * np.clip(tc, 0, 1) ** 0.60) ** 0.86 * (1 - 0.34 * tc)
+    ro = R * f / 0.80 + 1e-6
+    ri = ro * 0.74 * np.clip(1 - (tc / 0.46) ** 1.5, 0, 1)
+    on = (T > 0) & (T < 1)
+    full = np.sqrt(np.clip(ro ** 2 - X ** 2, 0, None))
+    hole = np.sqrt(np.clip(ri ** 2 - X ** 2, 0, None))
+    deep = np.clip(full / R, 0, 1)
+    e = smooth((tc - 0.10) / 0.34) * (1 - 0.45 * smooth((tc - 0.68) / 0.32))
+    L = (full - 0.90 * hole) / R * e * on
+    hot = smooth((deep - 0.10) / 0.60)[..., None]
+    col = np.array((1.0, 0.255, 0.026)) * (1 - hot) + np.array((1.0, 0.520, 0.150)) * hot
+    I = 7.6 * L[..., None] * col
+    rim = np.exp(-((np.abs(X) - 0.90 * ro) / (0.20 * R)) ** 2) * on
+    blue = smooth(tc / 0.05) * (1 - smooth((tc - 0.10) / 0.20))
+    I = I + (blue * (0.55 * rim + 0.12 * deep * on))[..., None] * np.array((0.050, 0.150, 1.0))
+    I = I.reshape(d - c, S, b - a, S, 3).mean((1, 3)).astype(np.float32)
+    out[c:d, a:b] += disc_blur(I, r) * see[..., None] * bright * gives
+
+
+# ---------------------------------------------------------------- snow
+def snow(cam, item, layers, t, out, bright=1.0):
+    """Big slow flakes in the dark outside a window. The near ones catch the gold of the room, the far ones only the blue; each is as soft as
+    the lens makes it and as long as the shutter."""
+    m = layers.get("m_" + item["name"])
+    if m is None:
+        return
+    rng = np.random.default_rng(item["seed"])
+    n = item["count"]
+    (xa, xb), (ya, yb), (za, zb) = item["box"]
+    u = rng.random((n, 8))
+    y = ya + (yb - ya) * u[:, 1] ** 1.25
+    v = 0.62 + 0.45 * u[:, 3]
+    P = np.stack([xa + (xb - xa) * np.mod(u[:, 0] + 0.16 * v * t / (xb - xa), 1.0), y, za + np.mod((zb - za) * u[:, 2] - v * t, zb - za)], 1)
+    ph = 6.28 * u[:, 4]
+    w = 1.3 + 1.6 * u[:, 5]
+    P[:, 0] += 0.055 * np.sin(w * t + ph)
+    P[:, 1] += 0.040 * np.cos(0.8 * w * t + 2 * ph)
+    vx = 0.16 * v + 0.055 * w * np.cos(w * t + ph)
+    x, yy, z = project(cam, P)
+    D = (0.0032 + 0.0058 * u[:, 6] ** 2.2) * item.get("size", 1.0) * cam["f"] / np.maximum(z, 0.1)
+    c = coc(cam, z)
+    wide = np.sqrt(D ** 2 + c ** 2 + 0.7 ** 2)
+    sx, sy = vx * SHUTTER * cam["f"] / np.maximum(z, 0.1), v * SHUTTER * cam["f"] / np.maximum(z, 0.1)
+    L = np.hypot(sx, sy)
+    A = np.minimum(1.0, 0.785 * D ** 2 / (0.785 * wide ** 2 + wide * L))
+    near = (1.0 / (1.0 + ((y - item["glass"]) / 0.75) ** 2))[:, None]
+    col = np.array(item["far"]) * (0.65 + 0.5 * u[:, 7:8]) + np.array(item["warm"]) * near
+    W, H = cam["res"]
+    ok = (z > 0.1) & (x > -40) & (x < W + 40) & (yy > -40) & (yy < H + 40)
+    add = np.zeros_like(out)
+    for i in np.nonzero(ok)[0]:
+        p = wide[i] / 2 + 1
+        q = _window((W, H), x[i] - abs(sx[i]) / 2 - p, x[i] + abs(sx[i]) / 2 + p, yy[i] - sy[i] / 2 - p, yy[i] + sy[i] / 2 + p)
+        if q is None:
+            continue
+        a, b, c0, d = q
+        vis = m[c0:d, a:b, 2]
+        if vis.max() < 0.02:
+            continue
+        gx = np.arange(a, b, dtype=np.float32)[None] + 0.5 - x[i]
+        gy = np.arange(c0, d, dtype=np.float32)[:, None] + 0.5 - yy[i]
+        s = np.clip((gx * -sx[i] + gy * sy[i]) / (L[i] ** 2 + 1e-6), -0.5, 0.5)
+        r = np.hypot(gx + s * sx[i], gy - s * sy[i])
+        add[c0:d, a:b] += (np.clip(wide[i] / 2 + 0.5 - r, 0, 1) * A[i])[..., None] * col[i]
+    out += add * m[..., 2:3] * bright
+
+
+# ---------------------------------------------------------------- steam and smoke
+def _tile(seed, n=256):
+    """A picture of soft noise that joins at all its edges."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    a = [fractal(x * 4 + 9 * seed + 4 * i, y * 4 + 4 * j, 700 + seed, 5, 0.55) for i, j in ((0, 0), (-1, 0), (0, -1), (-1, -1))]
+    u, v = smooth(x), smooth(y)
+    return ((a[0] * (1 - u) + a[1] * u) * (1 - v) + (a[2] * (1 - u) + a[3] * u) * v).astype(np.float32)
+
+
+_TILES = {}
+
+
+def _look(seed, u, v):
+    """Read a tile at u, v (any numbers)."""
+    if seed not in _TILES:
+        _TILES[seed] = _tile(seed)
+    T = _TILES[seed]
+    n = T.shape[0]
+    x, y = np.mod(u, 1.0) * n, np.mod(v, 1.0) * n
+    i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = x - i, y - j
+    i, j, i1, j1 = i % n, j % n, (i + 1) % n, (j + 1) % n
+    return (T[j, i] * (1 - fx) + T[j, i1] * fx) * (1 - fy) + (T[j1, i] * (1 - fx) + T[j1, i1] * fx) * fy
+
+
+def _pane_uv(cam, item, a, b, c, d):
+    """Pane coordinates (0..1 across, 0..1 up) of the pixels of a box; the pane is upright and faces the camera."""
+    x, y, _ = project(cam, item["pane"])                           # foot left, foot right, top right, top left
+    gx, gy = np.meshgrid(np.arange(a, b) + 0.5, np.arange(c, d) + 0.5)
+    v = (y[0] - gy) / (y[0] - y[3])
+    l, r = x[0] + (x[3] - x[0]) * v, x[1] + (x[2] - x[1]) * v
+    return (gx - l) / (r - l), v
+
+
+def steam(cam, item, layers, t, out, bright=1.0):
+    """Warm damp air: thin sheets that roll up at their edges, rise, widen and are gone."""
+    q = seen(cam, item, layers)
+    if q is None:
+        return
+    (a, b, c, d), see, r = q
+    u, v = _pane_uv(cam, item, a, b, c, d)
+    s, up = item["seed"], item.get("speed", 0.16) * t / item["high"]
+    wide = item.get("foot", 0.30) + (1 - item.get("foot", 0.30)) * np.clip(v, 0, 1) ** 0.8
+    x = (u - 0.5 - 0.10 * np.sin(2.2 * v + 0.35 * t + s) * v) / wide
+    k = item.get("fine", 1.0)
+    wx = _look(s, 0.42 * k * x + 0.1, 0.42 * v - 0.50 * up)
+    wy = _look(s + 1, 0.42 * k * x + 0.6, 0.42 * v - 0.44 * up)
+    n = _look(s + 2, 0.50 * k * x + 0.42 * wx + 0.013 * t, 0.30 * v - 0.36 * up + 0.34 * wy)
+    fold = np.exp(-(np.abs(n) / 0.085) ** 1.15) * 0.85 + 0.35 * smooth((n + 0.05) / 0.35)
+    gate = 0.72 + 0.42 * _look(s + 3, 0.03 * x + 0.2, 0.13 * v - 0.16 * up)
+    env = smooth((0.5 - np.abs(x)) / 0.42) * smooth(v / 0.10) * (1 - smooth((v - 0.12) / 0.82)) ** 1.3
+    I = (fold * env * np.clip(gate, 0, 1.3) * item["strength"] * bright)[..., None] * np.array(item["colour"])
+    out[c:d, a:b] += disc_blur(I.astype(np.float32), r) * see[..., None]
+
+
+def smoke(cam, item, layers, t, out, bright=1.0):
+    """The thread from a cigarette nobody is holding: one line for a hand's breadth, then it wavers, folds over and comes apart."""
+    q = seen(cam, item, layers)
+    if q is None:
+        return
+    (a, b, c, d), see, r = q
+    u, v = _pane_uv(cam, item, a, b, c, d)
+    s, up = item["seed"], item.get("speed", 0.20) * t / item["high"]
+    vv = v[:, :1]
+    I = np.zeros(u.shape)
+    for i, (amp, w0, a0, ph) in enumerate(((0.20, 0.0060, 1.0, 0.0), (0.24, 0.0042, 0.75, 0.31), (0.27, 0.0050, 0.40, 0.67))):
+        loose = smooth((vv - 0.16) / 0.62)
+        cx = 0.5 + loose * amp * 1.5 * _look(s + i, 0.10 * np.ones_like(vv) + 0.11 * i, 0.55 * vv - 0.60 * up) + 0.05 * vv * math.sin(0.5 * t + s) + smooth((vv - 0.10) / 0.3) * amp * 0.50 * _look(s + 5 + i, 0.37 * np.ones_like(vv) + 0.2 * i, 1.7 * vv - 1.9 * up)
+        bend = np.abs(np.gradient(cx[:, 0], np.maximum(np.gradient(vv[:, 0]), 1e-6) if vv[-1, 0] > vv[0, 0] else np.minimum(np.gradient(vv[:, 0]), -1e-6)))[:, None]
+        w = w0 + 0.030 * np.clip(vv - 0.10, 0, 1) ** 1.4
+        I += a0 * np.exp(-((u - cx) / w) ** 2) * (w0 / w) ** 0.72 * (1 + 0.9 * np.clip(bend, 0, 1.2)) * (1 if i == 0 else smooth((vv - 0.14) / 0.2))
+    env = smooth(v / 0.012) * (1 - smooth((v - 0.35) / 0.62))
+    I = (I * env * item["strength"] * bright)[..., None] * np.array(item["colour"])
+    out[c:d, a:b] += disc_blur(I.astype(np.float32), r) * see[..., None]
+
+
+DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke}
+
+
+def add(lin, layers, meta, gains, t=0.0):
+    """Everything that moves, into the picture `lin` (scene linear), at the time t. A thing's gain is gains["<name>"] (1 when not given)."""
+    for item in meta.get("alive", []):
+        g = gains.get(item["name"], 1.0)
+        if g:
+            DRAW[item["kind"]](meta["cam"], item, layers, t, lin, float(g))
+    return lin
+
+
+def breath(meta, t):
+    """{light group: factor} at the time t: each candle's own light rises and falls with its flame."""
+    out = {}
+    for item in meta.get("alive", []):
+        if item["kind"] == "flame" and item.get("light"):
+            out.setdefault(item["light"], []).append(flame_state(item, t)[2])
+    return {n: float(np.mean(v)) for n, v in out.items()}

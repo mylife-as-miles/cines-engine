@@ -83,10 +83,10 @@ def _array(path, res):
     return px.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
-def render_layers(samples, res, **kw):
-    """{group: (h, w, 3) scene linear}, each group denoised with the shared albedo and normal passes."""
+def render_layers(samples, res, skip=(), **kw):
+    """{group: (h, w, 3) scene linear}, each group denoised with the shared albedo and normal passes. skip: groups dark in this picture."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
-    names = groups()
+    names = [n for n in groups() if n not in skip]
     sc.render.engine = "CYCLES"
     vl.cycles.denoising_store_passes = True
     tmp = tempfile.mkdtemp(prefix="layers_", dir=TMP if os.path.isdir(TMP) else None)
@@ -275,7 +275,7 @@ def renderer(cameras, exposure, grade=GRADE, clip=(0.02, 400.0), bloom=BLOOM, **
         if os.environ.get("REUSE") and os.path.exists(npz):
             layers = kept(npz)
         else:
-            layers = render_layers(samples, res, **cy)
+            layers = render_layers(samples, res, c.get("skip", ()), **cy)
             if final or os.environ.get("LAYERS"):
                 keep(npz, layers)
         only = [s for s in os.environ.get("ONLY", "").split(",") if s]

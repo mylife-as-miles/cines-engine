@@ -42,12 +42,23 @@ def bloom(a, amount, knee=.7, radii=(3, 11, 38, 120)):
 _g = {}
 
 
+def tone(a, sat=1.10, lift=.018, con=0.0):
+    """The print's curve alone, without glow, corners and grain: linear light -> screen values 0..1."""
+    o = _agx(np.ascontiguousarray(a, np.float32), 1.0, sat, lift); return o + con * (o - .40) * np.clip(4 * o * (1 - o), 0, 1) if con else o
+
+
+def untone(rgb, n=24, **k):
+    """Screen values 0..1 -> the light that tone(**k) turns into exactly those: for photographs and film pictures that must keep their own colours."""
+    t = np.ascontiguousarray(rgb, np.float32); x = np.maximum(t, .003) ** 2.2 * 1.6
+    for i in range(n): y = np.maximum(tone(x, **k), 0); x = np.clip(x * ((t + .006) / (y + .006)) ** 1.5, 1e-5, 60)
+    return x
+
+
 def finish(a, frame=0, ev=0.0, sat=1.10, lift=.018, glow=.10, vig=.26, grain=.013, con=0.0):
     """Light to print. `frame` seeds the grain; `con` steepens the middle of the curve (papers lighter, shade deeper)."""
-    a = np.ascontiguousarray(np.maximum(a, 0), np.float32); a = bloom(a * 2.0 ** ev, glow) if glow else a * 2.0 ** ev; o = _agx(a, 1.0, sat, lift); h, w = o.shape[:2]
+    a = np.ascontiguousarray(np.maximum(a, 0), np.float32); a = bloom(a * 2.0 ** ev, glow) if glow else a * 2.0 ** ev; o = tone(a, sat, lift, con); h, w = o.shape[:2]
     if (h, w) not in _g:
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = ((xx / w - .5) ** 2 * 1.15 + (yy / h - .5) ** 2) * 2; _g[h, w] = (1 - vig * d ** 1.15)[..., None]
-    if con: o += con * (o - .40) * np.clip(4 * o * (1 - o), 0, 1)
     o *= _g[h, w]
     if grain:
         r = np.random.default_rng(frame * 7919 + 3); g = r.standard_normal((h, w), np.float32); g = .6 * g + .9 * cv2.GaussianBlur(g, (0, 0), .9 * h / 1080 + .25); l = o.mean(-1); o += (g * grain * (.35 + 1.3 * np.clip(l * (1 - l) * 4, 0, 1)) * .8)[..., None]

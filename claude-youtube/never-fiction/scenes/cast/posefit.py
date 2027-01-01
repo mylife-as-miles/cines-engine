@@ -50,7 +50,7 @@ class Skeleton(Joints):
         self.jt, self.w = np.array([self.node[j] for j in sk["joints"]])[jt], w / w.sum(1, keepdims=True)
         # sole points ride on the foot and the ball of the foot
         P = self.skin @ Y_UP.T
-        self.sole = []
+        self.sole, self.high = [], []                              # and how high each is above the lowest, standing in these shoes
         for sd, sg in (("l", 1), ("r", -1)):
             m = np.flatnonzero((P[:, 2] < 0.012) & (P[:, 0] * sg > 0))
             lead = self.jt[m, self.w[m].argmax(1)]
@@ -60,6 +60,7 @@ class Skeleton(Joints):
                 if len(own):
                     keep = own[np.unique(np.r_[P[own, 1].argmin(), P[own, 1].argmax(), P[own, 0].argmin(), P[own, 0].argmax()])]
                     self.sole.append((self.index[n], self.local(self.index[n], self.skin[keep])))
+                    self.high.append(P[keep, 2] - P[:, 2].min())
         self.shoe, worn = 0.0, os.path.join(OUT, "cloth", f"{cid}-a-worn.npz")
         if os.path.exists(worn):
             d = np.load(worn)
@@ -90,7 +91,7 @@ class Seen:
         self.W, self.X = self.fk = sk.forward(angles, few)
         self.down = 0.0
         if floor is True:
-            self.down = min((q @ self.W[i].T + self.X[i])[:, 1].min() for i, q in sk.sole) - sk.shoe
+            self.down = min(((q @ self.W[i].T + self.X[i])[:, 1] - h).min() for (i, q), h in zip(sk.sole, sk.high)) - sk.shoe
         elif floor is not False:                                   # feet off the ground: the height of the pelvis instead
             self.down = self.X[sk.index["pelvis"]][1] - floor
 
@@ -196,10 +197,10 @@ def flat_feet(l, r, out=(8, 8), tol=0.004):
         for sd, at, o, sg in (("l", l, out[0], 1), ("r", r, out[1], -1)):
             a = s.at(f"foot_{sd}")
             res += list((a[:2] - at) / tol)
-            for i, q in s.sk.sole:
+            for (i, q), h in zip(s.sk.sole, s.sk.high):
                 n = s.sk.names[i]
                 if n.endswith(f"_{sd}"):
-                    res += list(0.7 * ((Y_UP @ (q @ s.W[i].T + s.X[i] - [0, s.down, 0]).T)[2] - s.sk.shoe) / tol)
+                    res += list(0.7 * ((Y_UP @ (q @ s.W[i].T + s.X[i] - [0, s.down, 0]).T)[2] - s.sk.shoe - h) / tol)
             d = (s.at(f"ball_{sd}") - a)[:2]
             res.append((np.degrees(np.arctan2(sg * d[0], -d[1])) - o) / 3.0)
         return np.array(res)

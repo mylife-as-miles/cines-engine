@@ -9,6 +9,7 @@ import numpy as np
 import her_kitchen_room as room
 import romania_table_food as food
 import romania_table_kit as k
+import romania_table_layers as la
 import romania_table_room as rr
 import romania_table_shape as sh
 import romania_table_soft as soft
@@ -112,44 +113,9 @@ def cigarette_mat():
     return m
 
 
-def smoke(x, y, z, seed=5, height=0.52):
-    """The thread of smoke from a cigarette left alone: one thin blue-white line that wavers, folds over itself and comes apart. It moves."""
-    from romania_table import drifting
-    m = bpy.data.materials.new("smoke thread")
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.remove(nt.nodes["Principled BSDF"])
-    uv = k.uvs(nt)
-    u, v, _ = k.xyz(nt, uv)
-    total = None
-    for i, (amp, wid, a0) in enumerate(((0.30, 0.016, 0.75), (0.38, 0.011, 0.45))):
-        q = drifting(nt, k.vec(nt, float(i) * 3.1, k.mul(nt, v, 2.6), float(seed + i)), (0.0, -3.2, 0.25))
-        q2 = drifting(nt, k.vec(nt, float(i) * 1.7 + 9.0, k.mul(nt, v, 8.0), float(seed + 2 * i)), (0.0, -6.5, 0.5))
-        rise = k.ramp(nt, v, 0.02, 0.85, 0.02, 1.0, soft=True)
-        cx = k.add(nt, 0.5, k.mul(nt, rise, k.add(nt, k.mul(nt, k.sub(nt, k.nz(nt, q, 1.0, 2, 0.5), 0.5), amp * 2.2), k.mul(nt, k.sub(nt, k.nz(nt, q2, 1.0, 2, 0.5), 0.5), amp * 0.55))))
-        w = k.add(nt, wid * 0.5, k.mul(nt, k.math_(nt, "POWER", v, 1.5), wid * 5.5))
-        line = k.math_(nt, "EXPONENT", k.mul(nt, k.math_(nt, "POWER", k.math_(nt, "DIVIDE", k.sub(nt, u, cx), w), 2.0), -1.0))
-        thin = k.ramp(nt, v, 0.10, 0.95, a0, 0.05, soft=True)
-        p = k.mul(nt, line, thin)
-        total = p if total is None else k.add(nt, total, p)
-    a = k.mul(nt, k.mul(nt, total, k.ramp(nt, v, 1.0, 0.72, soft=True)), 0.42)
-    d, t, tr, mx, s2 = (k.node(nt, q) for q in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfTranslucent", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader", "ShaderNodeMixShader"))
-    d.inputs[0].default_value = t.inputs[0].default_value = (0.86, 0.92, 1.0, 1)
-    s2.inputs[0].default_value = 0.6
-    nt.links.new(d.outputs[0], s2.inputs[1])
-    nt.links.new(t.outputs[0], s2.inputs[2])
-    k.put(nt, a, mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1])
-    nt.links.new(s2.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
-    nu, nv = 9, 30
-    U, W = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv))
-    an = -0.75 + 0.5 * np.sin(2.2 * W)                             # the sheet it is drawn on turns a little, square to both cameras that see it
-    r = 0.13 * (U - 0.5)
-    V = np.stack([x + r * np.cos(an) * -1 + 0.012 * np.sin(5 * W), y + r * np.sin(an) + 0.010 * np.sin(3.1 * W), z + W * height], -1).reshape(-1, 3)
-    o = k.mesh("smoke_thread", V, k.grid_faces(nu, nv), m, uv=np.stack([U, W], -1).reshape(-1, 2))
-    o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
-    return o
+def smoke(x, y, z, seed=5, height=0.46):
+    """The thread of smoke from a cigarette left alone; the desk draws it (romania_table_alive.smoke)."""
+    la.moving("smoke", "smoke", at=(x, y, z), wide=0.17, low=0.0, high=height, seed=seed, strength=0.16, colour=(0.52, 0.66, 0.92), speed=0.17)
 
 
 def dial_mat():
@@ -286,17 +252,21 @@ def phone(loc, turn):
     return g
 
 
-PHONE = (-0.930, -0.395, 12.0)
+PHONE = (-0.955, -0.400, -9.0)
+
+
+BOWL = (-1.232, -0.315)
 
 
 def laid(on):
     """What is always there, and the two settings of the table: coffee for two on an afternoon, and the dinner kept warm that night."""
     o = lambda x, y, up=0.0005: on(x, y) + up
     # clementines, a few walnuts from home
-    z = o(-1.215, -0.265)
-    ware.bowl("k_bowl", -1.215, -0.265, z, 0.088, 0.052, turn=15)
+    bx, by = BOWL
+    z = o(bx, by)
+    ware.bowl("k_bowl", bx, by, z, 0.088, 0.052, turn=15)
     for i, (x, y, zz, r) in enumerate(((-0.030, -0.018, 0.040, 0.0270), (0.030, -0.020, 0.040, 0.0282), (0.002, 0.034, 0.040, 0.0275), (0.002, -0.004, 0.080, 0.0270))):
-        food.orange(f"clementine_{i}", (-1.215 + x, -0.265 + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
+        food.orange(f"clementine_{i}", (bx + x, by + y, z + zz), r, tuple(np.random.default_rng(40 + i).uniform(-1, 1, 3)), seed=i + 5)
     for n, x, y, m in (("salt", -1.285, -0.120, "enamel white"), ("pepper", -1.270, -0.075, "mug blue")):
         k.lathe(n, k.curve([(0.0, 0.0), (0.017, 0.0), (0.0185, 0.004), (0.016, 0.040), (0.0125, 0.052), (0.0135, 0.058), (0.0100, 0.068), (0.0, 0.070)], 5), M[m], 48).location = (x, y, o(x, y))
     k.only("night street", lambda: dinner_kept(o))
@@ -314,36 +284,35 @@ def dinner_kept(o):
     ware.fork("k_fork", hx + 0.158, hy + 0.012, o(hx + 0.158, hy + 0.012), 180 + 2)
     ware.knife("k_knife", hx - 0.158, hy + 0.010, o(hx - 0.158, hy + 0.01), 180 - 2)
     soft.folded_napkin("k_napkin", (hx + 0.205, hy - 0.075, o(hx + 0.205, hy - 0.075)), 82, w=0.13, d=0.085)
-    mug("mug_hers", (hx + 0.120, hy - 0.185, o(hx + 0.12, hy - 0.185)), 145, "mug blue")
-    mug("mug_cold", (-1.120, -0.560, o(-1.12, -0.56)), -40, "mug cream", r=0.043, h=0.086, fill=0.55)
+    mug("mug_hers", (hx - 0.150, hy - 0.120, o(hx - 0.15, hy - 0.12)), 145, "mug blue")
+    mug("mug_cold", (-0.800, -0.270, o(-0.80, -0.27)), -25, "mug cream", r=0.043, h=0.086, fill=0.55)
     x, y, t = PHONE
     phone((x, y, o(x, y, 0.0004)), t)
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
     # a saucer with a spoon and the squeezed bag
-    z = o(-1.235, -0.440)
-    saucer("saucer", -1.235, -0.440, z)
-    ware.spoon("k_spoon", -1.232, -0.428, z + 0.0085, 62, tilt=-3, size=0.72)
-    food.blob("teabag", (-1.245, -0.452, z + 0.0035), 0.018, "basket", 4, 0.28, 0.36)
-    food.walnuts([(-1.110, -0.300, o(-1.11, -0.3) + 0.0162), (-1.095, -0.262, o(-1.095, -0.262) + 0.0162)], seed=17)
+    sx, sy = -0.792, -0.470
+    z = o(sx, sy)
+    saucer("saucer", sx, sy, z)
+    ware.spoon("k_spoon", sx + 0.003, sy + 0.012, z + 0.0085, 62, tilt=-3, size=0.72)
+    food.blob("teabag", (sx - 0.010, sy - 0.012, z + 0.0035), 0.018, "basket", 4, 0.28, 0.36)
+    food.walnuts([(-1.118, -0.240, o(-1.118, -0.24) + 0.0162), (-1.135, -0.205, o(-1.135, -0.205) + 0.0162)], seed=17)
 
 
 def saucer(name, x, y, z):
     k.lathe(name, k.curve([(0.0, 0.0042), (0.022, 0.0040), (0.040, 0.0060), (0.056, 0.0118), (0.0575, 0.0118), (0.0570, 0.0100), (0.042, 0.0036), (0.030, 0.0), (0.027, 0.0), (0.0, 0.0014)], 5), M["enamel white"], 72).location = (x, y, z)
 
 
-CUPS = ((-0.985, -0.310, 150.0), (-0.868, -0.085, -35.0))          # the two mugs of an afternoon
-ASH = (-0.852, -0.262)
+CUPS = ((-1.030, -0.315, 150.0), (-0.835, -0.095, -35.0))          # the two mugs of an afternoon
+ASH = (-0.930, -0.200)
 
 
 def coffee(o):
     """Two friends' coffee: both mugs full and steaming, the saucer that serves as an ashtray between them, a walnut already cracked."""
-    from romania_table import steam
     for i, ((x, y, t), m, r, h) in enumerate(zip(CUPS, ("mug blue", "mug cream"), (0.0405, 0.043), (0.091, 0.086))):
         z = o(x, y)
         mug(f"cup_{i}", (x, y, z), t, m, r=r, h=h)
         k.lathe(f"cup_coffee_{i}", [(0.0, h * 0.800), (r * 0.60, h * 0.800), (r * 0.900, h * 0.802), (r * 0.918, h * 0.812)], M["coffee"], 64).location = (x, y, z)
-        steam(x - 0.004, y, z + h * 0.86, 21 + 2 * i, 0.040, 0.34)
-        steam(x + 0.006, y + 0.008, z + h * 0.90, 22 + 2 * i, 0.055, 0.20)
+        la.moving("steam", f"steam_{i}", at=(x, y, z + h * 0.84), wide=0.135, low=0.0, high=0.215, seed=21 + 4 * i, strength=0.055 - 0.010 * i, colour=(0.80, 0.84, 0.95), foot=0.44, speed=0.13)
     k.empty("cups_mark", (CUPS[0][0], CUPS[0][1], o(*CUPS[0][:2]) + 0.08))
     x, y = ASH
     z = o(x, y)

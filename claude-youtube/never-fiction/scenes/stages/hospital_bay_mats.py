@@ -479,7 +479,7 @@ def build():
     black("clock black", (0.014, 0.015, 0.016), 0.30)
     curtain()
     cotton("sheet")
-    cotton("pillowcase", (0.620, 0.680, 0.660), 0.75)
+    cotton("pillowcase", (0.440, 0.600, 0.930), 0.75)
     cellular()
     wipe_clean()
     lens_glass()

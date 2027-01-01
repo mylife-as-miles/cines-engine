@@ -1,5 +1,7 @@
 {
- "owner_phone:keys": {
+ "_": "Seconds of each shot and, inside it, when things happen: the moments of the voice. Change them here when the reading is final.",
+ "owner_phone": {
+  "seconds": 5.9,
   "wake": 0.2,
   "words": [
    0.35,
@@ -16,7 +18,8 @@
    4.75
   ]
  },
- "owner_phone:days": {
+ "owner_phone_days": {
+  "seconds": 6.7,
   "wake": 1.2,
   "words": [
    4.3,
@@ -25,6 +28,14 @@
    5.0,
    5.2,
    5.45
+  ]
+ },
+ "three_phones": {
+  "seconds": 8.6,
+  "on": [
+   2.1,
+   4.5,
+   6.8
   ]
  }
 }

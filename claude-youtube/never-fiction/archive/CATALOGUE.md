@@ -87,9 +87,9 @@ written report, and each entry says which.
   whose caption credits West Midlands Police. Looked at: one adult, alone, in an ordinary bedroom; no other person, name, address or place to read.
 
 ### M2. Ina Suci's words, BBC News clip
-- **Heard or shown:** the caption says: "Ahead of sentencing, the sister of Maria Saceanu's partner said 'losing her has
-  left a pain I cannot properly explain'. She added that the pair regularly chatted and talked about their future lives
-  together." (search)
+- **Heard or shown:** the caption quotes Ina Suci, who spoke for the family, ahead of the sentencing: "losing her has
+  left a pain I cannot properly explain". She added that the two regularly chatted and talked about their future
+  lives together (search).
 - **Not confirmed:** whether she is on camera, heard, or only quoted in text. Cameras could not film her in court.
 - **Released:** BBC News, about 4 December 2026. Length not known.
 - **Link:** https://www.tiktok.com/@bbcnews/video/7715433985245023510
@@ -202,7 +202,8 @@ Owner of everything here except D1, and of the 999 call as far as known: West Mi
 
 ### P7. His custody photograph
 - **Released:** West Midlands Police, October 2026. **Links:** PA page in M5; SWNS and CBS in M1.
-- **In the film:** once, as it is, at the sentence. No filter, no slow push.
+- **In the film:** once, as it is, when his name is first said (3.20): small, one paper among others, at the edge of the light. No filter, no slow push.
+- **Saved, 1 January 2027:** `out/archive/photos/day_custody_wmp.jpg`, 1674x1944, from the SWNS page, whose caption credits West Midlands Police. Git never sees it.
 
 ### P8. Photographs of the room's contents: they exist, and the brief says never
 - Plastic sheeting; tape; items on a surface, including blades (captions in PA and ITV, page). Listed so that nobody fetches
@@ -291,13 +292,9 @@ All search: open each file page, confirm author and licence, look for faces and 
 | L1 | Wolverhampton Combined Court Centre, outside | https://www.flickr.com/photos/ell-r-brown/16756105025 | Elliott Brown, 7 March 2015 | CC BY-SA 2.0, checked by Commons in 2015 | 4288x3216. **By size and licence, the best place picture here.** Same building: [Commons, eight files](https://commons.wikimedia.org/wiki/Category:Wolverhampton_Combined_Court_Centre) |
 | L2 | Tividale, canal aqueduct | https://commons.wikimedia.org/wiki/File:Tividale_Aqueduct_with_turbine_QF.jpg | Oosoom, 29 October 2008 | CC BY-SA 3.0 or GFDL | 3648x2736. No link to the case: only to say where Tividale is |
 | L3 | The same canal, recent | https://www.geograph.org.uk/photo/8423922 | Chris Allen, October 2026 | CC BY-SA 2.0 | size not seen |
-| L4 | Redditch Town Hall | https://commons.wikimedia.org/wiki/File:Redditch_Town_Hall_-_geograph.org.uk_-_3859367.jpg | Neil Theasby, 23 February 2014 | CC BY-SA 2.0 | more in [Redditch](https://commons.wikimedia.org/wiki/Category:Redditch) |
 | L5 | University of Worcester, City Campus | https://commons.wikimedia.org/wiki/File:University_of_Worcester,_City_Campus_-_geograph.org.uk_-_1743692.jpg | Philip Halling | CC BY-SA 2.0 | taken while it was being rebuilt: dated |
 | L6 | University of Worcester, main campus | https://commons.wikimedia.org/wiki/Category:University_of_Worcester | not shown | confirm | look for file 5676068, 1600x901. No free picture of its laboratories was found |
 | L7 | Russells Hall Hospital, main door | https://commons.wikimedia.org/wiki/File:Hospital_Entrance_-_geograph.org.uk_-_363896.jpg | Gordon Griffiths, 10 March 2007 | CC BY-SA 2.0: confirm | only 640x480; time of day not stated. Another site credits it to someone else: check the author. An 800x600 view (7847517) is in [the category](https://commons.wikimedia.org/wiki/Category:Russells_Hall_Hospital) |
-| L8 | Alexandria, Teleorman: the cathedral | https://commons.wikimedia.org/wiki/File:Alexandria,Teleorman_-_Catedrala_Episcopal%C4%83_%22_Sf._Alexandru%22.jpg | Costelk, 24 January 2011 | CC BY-SA 3.0 Romania | her home town **by Romanian press only** (section 7) |
-| L9 | Alexandria, the railway station | https://commons.wikimedia.org/wiki/File:Gara.Alexandria.2.jpg | Terraflorin, May 2011 | CC BY-SA 2.0 | a listed historic building. Could stand for coming home; town views in [Alexandria, Romania](https://commons.wikimedia.org/wiki/Category:Alexandria,_Romania) |
-| L10 | Teleorman County, relief map | https://commons.wikimedia.org/wiki/File:Judetul_Teleorman_3D_map.jpg | from NASA World Wind | public domain | for a map shot |
 
 No free night or snow picture of Dudley was found, and no free film of any of these places. The stages in `scenes/` should carry them; these are for reference and one or two real establishing stills.
 
@@ -311,7 +308,7 @@ No free night or snow picture of Dudley was found, and no free film of any of th
 | X4 | Cozonac, the Christmas bread | https://commons.wikimedia.org/wiki/File:Cozonac-cu-nuca-103.jpg | Vvssmmaann, 2016 | CC BY-SA 4.0 | reference for the laid table |
 | X5 | Sarmale with polenta | https://commons.wikimedia.org/wiki/File:Sarmale_with_mamalig%C4%83.jpg | not shown | CC BY-SA 3.0 | reference for the laid table |
 | X6 | Christmas in Romania, 24 files | https://commons.wikimedia.org/wiki/Category:Christmas_in_Romania | per file | per file | mostly Bucharest, 2018 |
-| X7 | Romanian villages in snow | https://www.pexels.com/search/romania%20winter/ | per file | Pexels licence: free, no credit needed | Harghita County, and Sovata at dusk: real Romania, but mountains, not the flat south named in section 7. **Avoid** the 4K "mountain village covered in snow" (7064865): its keywords name Turkey and Saudi Arabia |
+| X7 | Romanian villages in snow | https://www.pexels.com/search/romania%20winter/ | per file | Pexels licence: free, no credit needed | Harghita County, and Sovata at dusk: real Romania, but mountains: never say it is her home. **Avoid** the 4K "mountain village covered in snow" (7064865): its keywords name Turkey and Saudi Arabia |
 
 ## 7. For the fact-checker
 
@@ -322,9 +319,9 @@ No free night or snow picture of Dudley was found, and no free film of any of th
 - **How police met him:** the force says he "flagged down" its officers (October, ITV page); CBS, also citing the force, says he was "stopped by a
   police car". Safest: officers found him on the pavement in Dudley.
 - **"His notes":** a list on his phone, not paper.
-- **Ina Suci:** sister of Maria's partner (BBC and others, search); partner of Maria's brother (CBS, page). Still open. "Like a sister" to Maria is safe.
-- **Home region:** Alexandria, Teleorman County, appears only in Romanian newspapers (search), not in any court or police text. So do her mother's death in 2023 and her
-  having been an only child. That last point conflicts with CBS's "brother". Say "Romania" unless it is confirmed.
+- **Ina Suci:** the reports word her relation to Maria differently. We say she was family, and no more (`design/RESEARCH_RECORD.md` 6). "Like a sister" is safe.
+- **Where she came from:** say "Romania", no more. Her home town and what her family told the Romanian press are left out of the film and of
+  these files, so nobody is led to her father.
 - **Her name** is misspelt in some Birmingham Live captions. Correct: Saceanu; in Romanian, Săceanu.
 - **Two lead detectives:** Detective Inspector Matt Marston speaks in October, Detective Chief Inspector Samantha Lewis in December.
 

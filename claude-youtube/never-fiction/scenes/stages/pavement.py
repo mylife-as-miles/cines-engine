@@ -1,16 +1,17 @@
-"""Stage: a kerb at one in the morning. Brick terraces, closed shops far off, wet ground, a patrol car standing with its blue lights on.
+"""Stage: an ordinary street of the Midlands at one in the morning, and once by day. Nobody is in it.
 
-An ordinary street of the Midlands that is no street in particular: no name, no number, no word on car, shop or wall. It has rained.
-Nobody is here. The place for one is the kerb: SEAT, hips on the granite, feet in the gutter, looking across the road.
+Brick terraces on our side, across the road a long privet hedge with a worn place at its foot, a street lamp, closed shops far off.
+It has rained; the night is mild. No street in particular: no name, no number, no word on car, shop or wall.
 
-Cameras: wide (low over the wet road: the kerb, the terrace, the car and the shops), kerb (the empty place, near), light (only the
-blue passing over brick).
-Light groups: b1 .. b12 (the light bar's modules, 0 = ahead of the car, every 30 degrees clockwise), heads (the car's side lamps and
-dipped beams), lamp near (an LED lantern behind the camera), lamp far, lamp end (the lit one half way, the one by the shops), sky.
-The beacon turns without a second render: hospital_bay_relight.py clip <layers> out.mp4 --program beacon. Written beside a final:
-_s1 .. _s4 (four moments of a turn), _off (the bar dark between two flashes).
+Cameras: empty (the road, the lamp, the hedge), hedge (the worn place at its foot: nothing comes out of it), hedge_day (the same
+picture in plain daylight), police (low over the wet road: a patrol car, its blue lights on the walls), kerb, light (only the blue on brick).
+Places: student_spot on our kerb, officer_a_spot, officer_b_spot by the car.
+Light groups: lamp hedge (the lantern by the hedge), lamp near, lamp far, lamp end, sky, day sun; for the patrol car b1 .. b12 (the light
+bar's modules, 0 = ahead of the car, every 30 degrees clockwise) and heads.
+The beacon turns and the leaves move without a second render: hospital_bay_relight.py clip <layers> out.mp4 --program beacon; pavement_wind.py.
+Written beside a final of `police`: _s1 .. _s4 (four moments of a turn), _off (the bar dark between two flashes).
 
-    heavy <bpy python> -I scenes/shoot.py -- pavement wide out/stages/pavement/prev.png --res 960x540 --spp 24
+    heavy <bpy python> -I scenes/shoot.py -- pavement hedge out/stages/pavement/prev.png --res 960x540 --spp 24
 """
 import os
 import sys
@@ -27,6 +28,7 @@ import pavement_car as pc  # noqa: E402
 import pavement_mats as mats  # noqa: E402
 import pavement_set as ps  # noqa: E402
 import setkit as sk  # noqa: E402
+from hospital_bay_kit import holder, light, only, spot  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
@@ -42,11 +44,28 @@ def turn(a):
 STATES = {f"s{k + 1}": turn(a) for k, a in enumerate((20, 75, 160, 290))}
 STATES["off"] = {f"b{k + 1}": 0.0 for k in range(12)}
 MAIN = turn(48)
-NIGHT = {"lamp near": 1.0, "lamp far": 1.0, "lamp end": 1.0, "heads": 1.0, "sky": 1.0}
+BAR = tuple(f"b{k + 1}" for k in range(12))
+NIGHT = {"lamp near": 1.0, "lamp far": 1.0, "lamp end": 1.0, "lamp hedge": 1.0, "heads": 1.0, "sky": 1.0}
+
+
+def look(c):
+    """Before a camera's render: which cars stand in the street, night or day."""
+    for o in bpy.data.objects:
+        if o.get("only"):
+            o.hide_render = o["only"] not in c.get("show", ())
+    bpy.context.scene.world.node_tree.nodes["day"].outputs[0].default_value = float(c.get("day", 0))
+
+
+EMPTY = dict(before=look, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT), clip_end=400)
+HEDGE = dict(loc=(3.15, 7.95, 1.02), aim=(7.70, 12.50, 1.02), lens=35, focus="gap mark", fstop=4.0, shift=(0.0, -0.010), clip_end=400, before=look)
+POLICE = dict(before=look, show=("patrol", "parked"), skip=("day sun",), gains={**NIGHT, **MAIN}, states=STATES, clip_end=400)
 CAMERAS = {
-    "wide": dict(loc=(2.60, 0.60, 0.74), aim=(-1.04, 10.60, 0.74), lens=28, focus="seat mark", fstop=5.6, shift=(0.0, 0.030), gains={**NIGHT, **MAIN}, states=STATES, clip_end=400),
-    "kerb": dict(loc=(1.15, 1.70, 0.42), aim=(-0.73, 7.16, 0.30), lens=40, focus="seat mark", fstop=2.5, gains={**NIGHT, **MAIN}, states=STATES, clip_end=400),
-    "light": dict(loc=(0.90, 2.20, 1.45), aim=(ps.XL, 4.50, 1.86), lens=35, focus=None, fstop=5.6, gains={**NIGHT, **MAIN}, states=STATES, clip_end=400),
+    "empty": dict(EMPTY, loc=(1.15, -1.60, 1.12), aim=(4.70, 12.00, 1.12), lens=27, focus="gap mark", fstop=5.6, shift=(0.0, 0.085)),
+    "hedge": dict(HEDGE, show=(), skip=BAR + ("heads", "day sun"), gains=dict(NIGHT)),
+    "hedge_day": dict(HEDGE, show=(), skip=BAR + ("heads", "lamp near", "lamp far", "lamp end", "lamp hedge"), gains={}, day=1),
+    "police": dict(POLICE, loc=(2.60, 0.60, 0.74), aim=(-1.04, 10.60, 0.74), lens=28, focus="student_spot", fstop=5.6, shift=(0.0, 0.030)),
+    "kerb": dict(POLICE, loc=(1.15, 1.70, 0.42), aim=(-0.73, 7.16, 0.30), lens=40, focus="student_spot", fstop=2.5),
+    "light": dict(POLICE, loc=(0.90, 2.20, 1.45), aim=(ps.XL, 4.50, 1.86), lens=35, focus=None, fstop=5.6),
 }
 
 
@@ -56,10 +75,17 @@ def build(cast=True):
     ps.build()
     p = pc.car("patrol", "estate", (0.480, 0.525, 0.530), checks=(0.735, 0.905, -2.02, 1.02), patrol=True, steer=0.10, lamps="heads")
     pc.place(p, *CAR["at"], CAR["heading"], ps.ground)
+    only("patrol", p)
     for n, shape, rgb, x, y, h in (("parked a", "hatch", (0.020, 0.095, 0.110), 5.02, 22.6, -90.4), ("parked b", "estate", (0.230, 0.020, 0.030), 5.00, 28.6, -89.5), ("parked c", "hatch", (0.090, 0.105, 0.115), 0.95, 24.5, 90.6)):
         q = pc.car(n, shape, rgb)
         pc.place(q, x, y, h, ps.ground)
-    e = bpy.data.objects.new("seat mark", None)
-    e.location = SEAT["loc"]
-    bpy.context.scene.collection.objects.link(e)
+        only("parked", q)
+    spot("student_spot", SEAT["loc"], SEAT["faces"])
+    spot("officer_a_spot", (0.05, 7.9, ps.ZK), (-0.1, -1.0))
+    spot("officer_b_spot", (-0.95, 8.6, ps.ZK), (0.55, -0.83))
+    g = ps.hedge.GAP
+    holder("gap mark", (ps.hedge.XH, g["y"], ps.ZH + 0.35))
+    sun = light("day sun", "SUN", (0, 0, 20), 3.2, (0.97, 0.99, 1.00), radius=0.0, aim=(5.5, 6.0, 0.0))
+    sun.data.angle = 0.60
+    ll.group("day sun", sun)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE, clip=(0.05, 400.0))

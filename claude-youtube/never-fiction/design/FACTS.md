@@ -27,7 +27,7 @@ Court, 4 December 2026 (12 pages, paragraph numbers given; read in full). **CPS*
 
 | Fact | Source |
 | --- | --- |
-| Benjamin Day, of Redditch, Worcestershire. 19 then, 20 at sentence. "Stable and loving family background", no previous convictions | J 3, 33 |
+| Benjamin Day. 19 then, 20 at sentence. "Stable and loving family background", no previous convictions | J 3, 33 |
 | Student at the University of Worcester. Finished a first year of journalism; in June and July 2025 watched every episode of *Dexter*; in the summer applied to change to Forensic and Applied Biology | PA (police) |
 | The judge: he made "a conscious and deliberate decision" to copy the character "and murder a stranger without getting caught" | J 5 |
 | He had been thinking about it since the summer of 2025 | J 7 |

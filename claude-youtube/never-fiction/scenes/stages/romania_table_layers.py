@@ -7,12 +7,17 @@ pixel. (The way of hospital_bay_layers.py, in this lane's own copy.)
 
 In a camera dict, beside what shoot.py knows: `gains` {group: number or (r, g, b)}; `states` {suffix: {group: gain}}: more pictures, <out>_<suffix>.png.
 
+Flames, snow, steam and smoke are noted by the stage with `moving(kind, name, ...)`. The render only keeps a matte of each (light group
+m_<name>); romania_table_alive.py draws them into the light at any second of the shot.
+
 Outside Blender, with the graphics Python:
 
-    <gfx python> -I romania_table_layers.py <x.layers.npz> <out.png> [exposure] [lamp=1.3 window=2,2,2.4 ...]
+    <gfx python> -I romania_table_layers.py <x.layers.npz> <out.png> [exposure] [t=2.5] [lamp=1.3 window=2,2,2.4 ...]
+    <gfx python> -I romania_table_layers.py <x.layers.npz> <out.mp4> [exposure] [seconds=12] [fps=24] [lamp=1.3>0.9 ...]
 
-develops a kept render with other gains, grades it as shoot.py does and prints its luma. Blender's AgX is worked out here in numpy from its
-own table, so both ways give the same picture.
+develops a kept render with other gains, grades it as shoot.py does and prints its luma; an .mp4 is the shot with everything that moves in
+it, and `lamp=1.3>0.9` lets a gain travel from its first to its last frame. Blender's AgX is worked out here in numpy from its own table, so
+both ways give the same picture.
 """
 import glob
 import json
@@ -22,6 +27,9 @@ import subprocess
 import sys
 
 import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import romania_table_alive as live  # noqa: E402
 
 OCIO = glob.glob("/root/venv-bpy/lib/python3*/site-packages/bpy/*/datafiles/colormanagement/luts/AgX_Base_sRGB.cube")
 HALO = ((2.2, 0.040), (8.0, 0.034), (30.0, 0.034), (110.0, 0.026))               # (sigma in pixels at 1080 lines, share): light scattered in a lens
@@ -83,24 +91,117 @@ def blur(a, s):
     return np.fft.irfft2(np.fft.rfft2(b, axes=(0, 1)) * g, s=b.shape[:2], axes=(0, 1))[p:-p, p:-p].astype(np.float32)
 
 
-def mix(layers, gains):
+def mix(layers, gains, meta=None, t=0.0):
+    """The light of a picture: every group with its gain, each flame's own light as strong as the flame is at the time t, and what moves."""
+    flick = live.breath(meta, t) if meta else {}
     out = 0.0
     for n, a in layers.items():
-        out = out + a.astype(np.float32) * np.asarray(gains.get(n, 1.0), np.float32)
+        if not n.startswith("m_"):
+            out = out + a.astype(np.float32) * np.asarray(gains.get(n, 1.0), np.float32) * np.float32(flick.get(n, 1.0))
+    if meta:
+        g = dict(gains)
+        for it in meta.get("alive", []):                           # a flame is as bright as the light it gives
+            if it["name"] not in g and it.get("light") in g:
+                g[it["name"]] = float(np.mean(g[it["light"]]))
+        live.add(out, layers, meta, g, t)
     return out
 
 
-def develop(layers, gains, exposure, path, halo=HALO):
-    lin = mix(layers, gains)
-    s = lin.shape[0] / 1080.0
+def halo_(lin, s, halo=HALO):
     top = np.minimum(lin, 40.0)
+    out = lin
     for r, w in halo:
-        lin = lin + w * (blur(top, r * s) - top)
-    d = blur(agx(np.maximum(lin, 0.0), exposure), 0.50 * s)                       # a render is sharper than any lens
+        q = r * s
+        if live.cv2 is not None:                                   # the wide ones on a small copy: the same glow, a hundred times sooner
+            k = max(1, int(q / 3.0))
+            small = live.cv2.resize(top, None, fx=1 / k, fy=1 / k, interpolation=live.cv2.INTER_AREA) if k > 1 else top
+            b = live.cv2.GaussianBlur(small, (0, 0), q / k, borderType=live.cv2.BORDER_REFLECT)
+            b = live.cv2.resize(b, (top.shape[1], top.shape[0]), interpolation=live.cv2.INTER_CUBIC) if k > 1 else b
+        else:
+            b = blur(top, q)
+        out = out + w * (b - top)
+    return np.maximum(out, 0.0)
+
+
+def picture(lin, exposure, seed=7):
+    """Scene light to the eight bits of a picture."""
+    s = lin.shape[0] / 1080.0
+    d = agx_fast(halo_(lin, s), exposure) if live.cv2 is not None else agx(halo_(lin, s), exposure)
+    d = live.cv2.GaussianBlur(d, (0, 0), 0.50 * s) if live.cv2 is not None else blur(d, 0.50 * s)     # a render is sharper than any lens
     h, w, _ = d.shape
-    q = np.random.default_rng(7).random((h, w, 1), np.float32) - 0.5
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-", path],
-                   input=np.clip(np.round(d * 255.0 + q), 0, 255).astype(np.uint8).tobytes(), check=True)
+    q = np.random.default_rng(seed).random((h, w, 1), np.float32) - 0.5
+    return np.clip(np.round(d * 255.0 + q), 0, 255).astype(np.uint8)
+
+
+_FAST = None
+
+
+def agx_fast(lin, exposure=0.0):
+    """The same as agx(), by numba."""
+    global _FAST
+    if _FAST is None:
+        import numba as nb
+        xyz = np.array([[0.4123907993, 0.3575843394, 0.1804807884], [0.2126390059, 0.7151686788, 0.0721923154], [0.0193308187, 0.1191947798, 0.9505321522]])
+        egamut = np.array([[0.7053968501, 0.1640413283, 0.0810177487], [0.2801307241, 0.8202066415, -0.1003373656], [-0.1037815116, -0.0729072570, 1.2657465190]])
+        m = (np.linalg.inv(egamut) @ xyz).astype(np.float32)
+        y = np.maximum(_table(), 0.0) ** 2.4                       # the table in display light; the curve to sRGB is a table too
+        x = np.linspace(0, 1, 4097)
+        s = np.where(x <= 0.0031308 ** (1 / 2.4), 12.92 * x ** 2.4, 1.055 * np.maximum(x ** 2.4, 1e-12) ** (1 / 2.4) - 0.055).astype(np.float32)
+        y = (y ** (1 / 2.4)).astype(np.float32)
+
+        @nb.njit(parallel=True, fastmath=True, cache=False)
+        def run(a, k, m, L, s):
+            h, w, _ = a.shape
+            n = L.shape[0]
+            out = np.empty_like(a)
+            for j in nb.prange(h):
+                for i in range(w):
+                    r, g, b = a[j, i, 0] * k, a[j, i, 1] * k, a[j, i, 2] * k
+                    q0 = min(max((np.log2(max(m[0, 0] * r + m[0, 1] * g + m[0, 2] * b, 1e-10)) + 12.47393) / 25.0, 0.0), 1.0) * (n - 1)
+                    q1 = min(max((np.log2(max(m[1, 0] * r + m[1, 1] * g + m[1, 2] * b, 1e-10)) + 12.47393) / 25.0, 0.0), 1.0) * (n - 1)
+                    q2 = min(max((np.log2(max(m[2, 0] * r + m[2, 1] * g + m[2, 2] * b, 1e-10)) + 12.47393) / 25.0, 0.0), 1.0) * (n - 1)
+                    i0, i1, i2 = min(int(q0), n - 2), min(int(q1), n - 2), min(int(q2), n - 2)
+                    f0, f1, f2 = q0 - i0, q1 - i1, q2 - i2
+                    for c in range(3):
+                        v = 0.0
+                        for d2 in range(2):
+                            for d1 in range(2):
+                                for d0 in range(2):
+                                    v += (f0 if d0 else 1 - f0) * (f1 if d1 else 1 - f1) * (f2 if d2 else 1 - f2) * L[i2 + d2, i1 + d1, i0 + d0, c]
+                        p = min(max(v, 0.0), 1.0) * 4096
+                        e = min(int(p), 4095)
+                        out[j, i, c] = s[e] + (s[e + 1] - s[e]) * (p - e)
+            return out
+        _FAST = lambda a, ex: run(a.astype(np.float32), np.float32(2.0 ** ex), m, y, s)
+    return _FAST(lin, exposure)
+
+
+def write(px, path):
+    h, w, _ = px.shape
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-i", "-", path], input=px.tobytes(), check=True)
+
+
+def develop(layers, gains, exposure, path, meta=None, t=0.0):
+    write(picture(mix(layers, gains, meta, t), exposure), path)
+
+
+def film(layers, gains, exposure, path, meta, seconds, fps=24, grade=None, start=0.0):
+    """The shot itself. `gains` may hold (first, last) pairs marked by a dict {"from": g, "to": g}: they travel over the shot."""
+    still = [n for n in layers if not n.startswith("m_") and n not in {i.get("light") for i in meta.get("alive", [])} and not isinstance(gains.get(n), dict)]
+    fixed = mix({n: layers[n] for n in still}, gains)
+    rest = {n: a for n, a in layers.items() if n not in still}
+    h, w, _ = fixed.shape
+    N = int(round(seconds * fps))
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-", "-vf", (grade or GRADE).replace("allf=u", "allf=t+u") + ",format=yuv420p",
+                          "-c:v", "libx264", "-crf", "12", "-preset", "medium", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", path], stdin=subprocess.PIPE)
+    for i in range(N):
+        q = i / max(1, N - 1)
+        g = {n: (np.asarray(v["from"], float) * (1 - q) + np.asarray(v["to"], float) * q if isinstance(v, dict) else v) for n, v in gains.items()}
+        p.stdin.write(picture(fixed + mix(rest, g, meta, start + i / fps), exposure, seed=i).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("ffmpeg failed")
+    print(f"FILM {path} {N} frames {w}x{h}", flush=True)
 
 
 def luma(path, stamp=""):
@@ -118,8 +219,9 @@ def graded(path, grade=None):
 
 
 def kept(path):
+    """(layers, meta) of a kept render."""
     with np.load(path) as z:
-        return {n: z[n].astype(np.float32) for n in z.files}
+        return {n: z[n].astype(np.float32) for n in z.files if n != "meta"}, (json.loads(str(z["meta"])) if "meta" in z.files else None)
 
 
 # ---------------------------------------------------------------- in Blender
@@ -139,6 +241,64 @@ def group_all(rules, rest="room"):
     for o in bpy.data.objects:
         if o.type == "LIGHT" or (o.type == "MESH" and any(m and m.use_nodes and any(n.type == "EMISSION" or (n.type == "BSDF_PRINCIPLED" and (n.inputs["Emission Strength"].is_linked or n.inputs["Emission Strength"].default_value > 0)) for n in m.node_tree.nodes) for m in o.data.materials)):
             group(next((g for p, g in rules if o.name.startswith(p)), rest), o)
+
+
+MOVING = []
+
+
+def moving(kind, name, only="", **kw):
+    """Note a thing that the desk will draw: flame (at, size, lean, light, seed), steam and smoke (at, wide, high, ...), snow (pane, box, ...).
+    `only`: the camera states it belongs to, as in romania_table_kit.only. Upright things get a pane that faces each camera."""
+    MOVING.append(dict(kind=kind, name=name, only=only, **kw))
+
+
+def lens(res):
+    """The camera in plain numbers for the desk."""
+    import bpy
+    dg = bpy.context.evaluated_depsgraph_get()
+    c = bpy.context.scene.camera.evaluated_get(dg)
+    m, d = c.matrix_world, c.data
+    at, fwd = m.translation, -m.col[2].xyz.normalized()
+    o = d.dof.focus_object
+    return dict(loc=list(at), right=list(m.col[0].xyz.normalized()), up=list(m.col[1].xyz.normalized()), fwd=list(fwd), res=list(res), f=d.lens / 36.0 * res[0], mm=d.lens,
+                fstop=d.dof.aperture_fstop if d.dof.use_dof else 0.0, focus=(o.evaluated_get(dg).matrix_world.translation - at).dot(fwd) if o else d.dof.focus_distance)
+
+
+def mattes(cam, state):
+    """A clear pane that shines white to the eye alone, in a light group of its own, for everything that moves in this view."""
+    import bpy
+    import romania_table_kit as k
+    m = bpy.data.materials.get("matte")
+    if m is None:
+        m = bpy.data.materials.new("matte")
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        e, t, a, o = (nt.nodes.new(q) for q in ("ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeAddShader", "ShaderNodeOutputMaterial"))
+        nt.links.new(e.outputs[0], a.inputs[0])
+        nt.links.new(t.outputs[0], a.inputs[1])
+        nt.links.new(a.outputs[0], o.inputs["Surface"])
+        m.cycles.emission_sampling = "NONE"
+    obs, items = [], []
+    for it in MOVING:
+        if it["only"] and not k.shown(it["only"], state):
+            continue
+        q = {n: v for n, v in it.items() if n != "only"}
+        if "pane" not in q:
+            r = np.array([cam["right"][0], cam["right"][1], 0.0])
+            r /= np.linalg.norm(r)
+            a, w = np.array(q["at"], float), q["wide"] / 2
+            lo, hi = np.array((0, 0, q.get("low", 0.0))), np.array((0, 0, q["high"]))
+            q["pane"] = [list(map(float, p)) for p in (a - r * w - lo, a + r * w - lo, a + r * w + hi, a - r * w + hi)]
+        x, y, z = live.project(cam, q["pane"])
+        if z.min() < 0.05 or x.max() < -9 or x.min() > cam["res"][0] + 9 or y.max() < -9 or y.min() > cam["res"][1] + 9:
+            continue
+        ob = k.mesh("matte_" + q["name"], q["pane"], np.array([[0, 1, 2, 3]]), m, False)
+        ob.visible_diffuse = ob.visible_glossy = ob.visible_shadow = ob.visible_volume_scatter = False
+        group("m_" + q["name"], ob)
+        obs.append(ob)
+        items.append(q)
+    return obs, items
 
 
 def _array(path, res):
@@ -235,21 +395,34 @@ def install(cameras, grade=None, exposure=0.0):
             w.node_tree.nodes["Background"].inputs[1].default_value = 0.0
             sc.world = w
         tmp = tempfile.mkdtemp(prefix="home_layers_", dir=os.environ.get("LAYERS_TMP", "/tmp/claude-0/s/649034347245/scratchpad/home_places"))
+        panes = []
+        flames = [o for o in bpy.data.objects if o.name.endswith("_flame")]
+        for o in flames:
+            o.visible_camera = o.visible_transmission = False
         try:
-            L = render_layers(samples, res, tmp)
-            np.savez_compressed(path.replace(".png", ".layers.npz"), **{n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in L.items()})
+            cam = lens(res)
+            panes, items = mattes(cam, c.get("state", ""))
             base = c.get("gains", {})
-            develop(L, base, exposure, path)
+            meta = dict(cam=cam, alive=items, gains=base, states=c.get("states", {}), exposure=exposure)
+            L = render_layers(samples, res, tmp)
+            np.savez_compressed(path.replace(".png", ".layers.npz"), meta=np.array(json.dumps(meta)), **{n: np.minimum(a, 6.0e4).astype(np.float16) for n, a in L.items()})
+            develop(L, base, exposure, path, meta, c.get("t", 1.0))
             for s, more in c.get("states", {}).items():
                 p = path.replace(".png", f"_{s}.png")
-                develop(L, {**base, **more}, exposure, p)
-                graded(p, grade)
+                develop(L, {**base, **more}, exposure, p, meta, c.get("t", 1.0))
+                luma(graded(p, grade))
         except Exception:
             print("BROKEN layers: the plain render follows", flush=True)
             traceback.print_exc(file=sys.stdout)
+            for o in flames:
+                o.visible_camera = o.visible_transmission = True
+            for o in panes:
+                o.hide_render = True
             plain(path, samples, res, exposure=exposure, **kw)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+            for o in panes:
+                bpy.data.objects.remove(o)
         g = graded(path, grade)
         luma(g)
     sk.render = render
@@ -257,9 +430,17 @@ def install(cameras, grade=None, exposure=0.0):
 
 if __name__ == "__main__":
     src, dst = sys.argv[1:3]
-    ex = float(sys.argv[3]) if len(sys.argv) > 3 and "=" not in sys.argv[3] else 0.0
-    gn = {a.split("=")[0]: ([float(q) for q in a.split("=")[1].split(",")] if "," in a else float(a.split("=")[1])) for a in sys.argv[3:] if "=" in a}
-    Z = kept(src)
+    Z, meta = kept(src)
+    arg = dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a)
+    ex = next((float(a) for a in sys.argv[3:] if "=" not in a), (meta or {}).get("exposure", 0.0))
+    num = lambda s: [float(q) for q in s.split(",")] if "," in s else float(s)
+    gn = dict((meta or {}).get("gains", {}))
+    gn.update((meta or {}).get("states", {}).get(arg.pop("state", ""), {}))
+    secs, fps, t = float(arg.pop("seconds", 4)), int(arg.pop("fps", 24)), float(arg.pop("t", 1.0))
+    gn.update({n: dict(zip(("from", "to"), map(num, v.split(">")))) if ">" in v else num(v) for n, v in arg.items()})
     print("groups:", ", ".join(f"{n} {a.mean():.4f}" for n, a in Z.items()))
-    develop(Z, gn, ex, dst)
-    luma(graded(dst))
+    if dst.endswith(".mp4"):
+        film(Z, gn, ex, dst, meta or {}, secs, fps, start=t)
+    else:
+        develop(Z, gn, ex, dst, meta, t)
+        luma(graded(dst))

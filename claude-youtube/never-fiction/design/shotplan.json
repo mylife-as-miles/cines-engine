@@ -1,0 +1,1571 @@
+{
+ "name": "never-fiction",
+ "shots": [
+  {
+   "id": "0.01a",
+   "row": "0.01",
+   "t": 0,
+   "sec": 5.6,
+   "place": "hospital_bay",
+   "cam": "him",
+   "state": "night",
+   "who": [
+    "student"
+   ],
+   "see": "Through the gap in the curtain: his back on the trolley, the phone lighting the cloth. Over him the clock, 3.35.",
+   "move": "push 5%"
+  },
+  {
+   "id": "0.02a",
+   "row": "0.02",
+   "t": 5.6,
+   "sec": 4.1,
+   "place": "evidence_table",
+   "cam": "owner_phone",
+   "state": "lamp",
+   "who": [],
+   "see": "The owner's phone, face up on the dark oak. It lights. The whole message arrives as it is read, and we stop on “thank you”.",
+   "move": "slow drift right"
+  },
+  {
+   "id": "0.03a",
+   "row": "0.03",
+   "t": 9.7,
+   "sec": 9.1,
+   "place": "photo",
+   "cam": "first",
+   "state": "gold",
+   "who": [],
+   "see": "Her photograph, whole, lying in gold light.",
+   "move": "push 3%"
+  },
+  {
+   "id": "0.04a",
+   "row": "0.04",
+   "t": 18.8,
+   "sec": 5.1,
+   "place": "shared_hall",
+   "cam": "landing",
+   "state": "police",
+   "who": [
+    "officer_a"
+   ],
+   "see": "The landing from two steps down: a shut door with white light under it, an officer's back.",
+   "move": "rise 4%"
+  },
+  {
+   "id": "0.05a",
+   "row": "0.05",
+   "t": 23.9,
+   "sec": 2.95,
+   "place": "student_room",
+   "cam": "wall",
+   "state": "tv",
+   "who": [],
+   "see": "Television light going over a bare wall. We never see what is on.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "0.05b",
+   "row": "0.05",
+   "t": 26.85,
+   "sec": 2.95,
+   "place": "her_kitchen",
+   "cam": "phone",
+   "state": "night",
+   "who": [],
+   "see": "Hard cut to gold: a phone on a kitchen table, dark. A place is still set.",
+   "move": "push 3%"
+  },
+  {
+   "id": "0.06a",
+   "row": "0.06",
+   "t": 29.8,
+   "sec": 4.2,
+   "place": "her_kitchen",
+   "cam": "phone",
+   "state": "night",
+   "who": [],
+   "see": "The same shot goes on. The officer's words and their sound wave over a phone that isn't ringing.",
+   "move": "push goes on"
+  },
+  {
+   "id": "0.07a",
+   "row": "0.07",
+   "t": 34.0,
+   "sec": 6.5,
+   "place": "drive_night",
+   "cam": "title",
+   "state": "mist",
+   "who": [],
+   "see": "Her car from low by the kerb on a damp street: mist on the windows, gold in the glass. His rented car, small and dull red, is only a shape behind it. The title sits small and low.",
+   "move": "track left 6%"
+  },
+  {
+   "id": "1.01a",
+   "row": "1.01",
+   "t": 40.5,
+   "sec": 4.7,
+   "place": "photo",
+   "cam": "name",
+   "state": "gold",
+   "who": [],
+   "see": "Her photograph again, closer to the paper, her name set beside it in small quiet type.",
+   "move": "slide 3%"
+  },
+  {
+   "id": "1.02a",
+   "row": "1.02",
+   "t": 45.2,
+   "sec": 4.9,
+   "place": "her_kitchen",
+   "cam": "cups",
+   "state": "dusk",
+   "who": [],
+   "see": "Two cups on the same table at the end of an afternoon, steam, a thread of smoke from a saucer.",
+   "move": "push 4%"
+  },
+  {
+   "id": "1.02b",
+   "row": "1.02",
+   "t": 50.1,
+   "sec": 4.0,
+   "place": "her_kitchen",
+   "cam": "cups_close",
+   "state": "dusk",
+   "who": [],
+   "see": "Lower and closer: the two cups against the window as the blue comes up outside.",
+   "move": "drift left"
+  },
+  {
+   "id": "1.03a",
+   "row": "1.03",
+   "t": 54.1,
+   "sec": 6.6,
+   "place": "her_kitchen",
+   "cam": "cups_close",
+   "state": "dusk",
+   "who": [],
+   "see": "The same shot goes on. The steam thins out.",
+   "move": "drift goes on"
+  },
+  {
+   "id": "1.04a",
+   "row": "1.04",
+   "t": 60.7,
+   "sec": 6.7,
+   "place": "her_kitchen",
+   "cam": "maria_window",
+   "state": "dusk",
+   "who": [
+    "maria"
+   ],
+   "see": "Maria from behind at the window, her hair down her back, the lamp beside her.",
+   "move": "push 4%"
+  },
+  {
+   "id": "1.05a",
+   "row": "1.05",
+   "t": 67.4,
+   "sec": 3.09,
+   "place": "her_kitchen",
+   "cam": "place",
+   "state": "dusk",
+   "who": [],
+   "see": "The table set for two, one plate turned over another.",
+   "move": "push 2%"
+  },
+  {
+   "id": "1.05b",
+   "row": "1.05",
+   "t": 70.49,
+   "sec": 4.05,
+   "place": "romania_table",
+   "cam": "window",
+   "state": "blue hour",
+   "who": [],
+   "see": "Snow coming down past a small-paned window, a candle in front of it.",
+   "move": "still, the snow moves"
+  },
+  {
+   "id": "1.05c",
+   "row": "1.05",
+   "t": 74.54,
+   "sec": 4.76,
+   "place": "romania_table",
+   "cam": "wide",
+   "state": "blue hour",
+   "who": [],
+   "see": "The table behind it, laid for a family, candles lit. Nobody has come yet.",
+   "move": "pull back 5%"
+  },
+  {
+   "id": "1.06a",
+   "row": "1.06",
+   "t": 79.3,
+   "sec": 6.06,
+   "place": "suitcase_hall",
+   "cam": "coat_on",
+   "state": "night",
+   "who": [
+    "maria"
+   ],
+   "see": "Maria from behind in the hall: the camel coat already on, she lifts her hair out over the scarf.",
+   "move": "push 3%"
+  },
+  {
+   "id": "1.06b",
+   "row": "1.06",
+   "t": 85.36,
+   "sec": 4.04,
+   "place": "suitcase_hall",
+   "cam": "door_open",
+   "state": "night",
+   "who": [
+    "maria"
+   ],
+   "see": "The door open on a damp blue street, her back in the gold of the hall. The suitcase stays where it is.",
+   "move": "still"
+  },
+  {
+   "id": "1.07a",
+   "row": "1.07",
+   "t": 89.4,
+   "sec": 3.3,
+   "place": "her_kitchen",
+   "cam": "partner_window",
+   "state": "night",
+   "who": [
+    "partner"
+   ],
+   "see": "Her partner from behind at the gold window.",
+   "move": "push 3%"
+  },
+  {
+   "id": "1.08a",
+   "row": "1.08",
+   "t": 92.7,
+   "sec": 2.75,
+   "place": "drive_night",
+   "cam": "upstairs",
+   "state": "mist",
+   "who": [],
+   "see": "The house from across the road: one dark window upstairs, another car already in the driveway.",
+   "move": "push 3%"
+  },
+  {
+   "id": "1.08b",
+   "row": "1.08",
+   "t": 95.45,
+   "sec": 3.35,
+   "place": "drive_night",
+   "cam": "arrive",
+   "state": "mist",
+   "who": [],
+   "see": "Headlights swing over the brick and stop. They go out. We don't see her get out.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "2.00a",
+   "row": "2.00",
+   "t": 98.8,
+   "sec": 6.5,
+   "place": "student_room",
+   "cam": "wall",
+   "state": "tv",
+   "who": [],
+   "see": "Blue television light crossing a wall. The chapter's name in it.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "2.01a",
+   "row": "2.01",
+   "t": 105.3,
+   "sec": 5.9,
+   "place": "student_room",
+   "cam": "him",
+   "state": "tv",
+   "who": [
+    "student"
+   ],
+   "see": "Him from behind, half the height of the picture. The light slides over his shoulders.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.02a",
+   "row": "2.02",
+   "t": 111.2,
+   "sec": 3.6,
+   "place": "student_room",
+   "cam": "arm",
+   "state": "tv",
+   "who": [
+    "student"
+   ],
+   "see": "Closer: a sleeve, the arm of a chair, the light changing on it.",
+   "move": "drift right"
+  },
+  {
+   "id": "2.02b",
+   "row": "2.02",
+   "t": 114.8,
+   "sec": 3.6,
+   "place": "student_room",
+   "cam": "shelf",
+   "state": "tv",
+   "who": [],
+   "see": "A plain shelf of ordinary things with the same light going over them.",
+   "move": "drift right"
+  },
+  {
+   "id": "2.03a",
+   "row": "2.03",
+   "t": 118.4,
+   "sec": 5.3,
+   "place": "drive_night",
+   "cam": "neighbours",
+   "state": "evening",
+   "who": [],
+   "see": "A row of houses. Four windows with the same moving light. They go dark one by one. One doesn't.",
+   "move": "still, the windows change"
+  },
+  {
+   "id": "2.04a",
+   "row": "2.04",
+   "t": 123.7,
+   "sec": 6.27,
+   "place": "teaching_lab",
+   "cam": "him",
+   "state": "day",
+   "who": [
+    "student"
+   ],
+   "see": "A teaching lab in cold daylight: many stools, one of them taken. His back is small.",
+   "move": "track 6%"
+  },
+  {
+   "id": "2.04b",
+   "row": "2.04",
+   "t": 129.97,
+   "sec": 5.13,
+   "place": "teaching_lab",
+   "cam": "bench",
+   "state": "day",
+   "who": [],
+   "see": "Along the bench: a row of microscopes, the tubes coming on one after another.",
+   "move": "track goes on"
+  },
+  {
+   "id": "2.05a",
+   "row": "2.05",
+   "t": 135.1,
+   "sec": 7.7,
+   "place": "student_room",
+   "cam": "day",
+   "state": "day",
+   "who": [],
+   "see": "His room by day: a mug, a duvet, a rucksack. It could be anybody's.",
+   "move": "drift left"
+  },
+  {
+   "id": "2.06a",
+   "row": "2.06",
+   "t": 142.8,
+   "sec": 6.1,
+   "place": "evidence_table",
+   "cam": "sheet_decision",
+   "state": "lamp",
+   "who": [],
+   "see": "A plain sheet with one line on it. The lamp moves along the words: “murder a stranger without getting caught”.",
+   "move": "the light moves"
+  },
+  {
+   "id": "2.07a",
+   "row": "2.07",
+   "t": 148.9,
+   "sec": 6.4,
+   "place": "evidence_table",
+   "cam": "face_down",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "A phone on the oak. A hand turns it face down and leaves.",
+   "move": "still"
+  },
+  {
+   "id": "2.08a",
+   "row": "2.08",
+   "t": 155.3,
+   "sec": 6.19,
+   "place": "lockers",
+   "cam": "wide",
+   "state": "night",
+   "who": [
+    "student"
+   ],
+   "see": "A corridor of plain doors. He is far down it, from behind, and the lamps wake one by one as he walks.",
+   "move": "still, the lamps move"
+  },
+  {
+   "id": "2.08b",
+   "row": "2.08",
+   "t": 161.49,
+   "sec": 2.91,
+   "place": "lockers",
+   "cam": "door",
+   "state": "night",
+   "who": [],
+   "see": "A metal door comes down. Nothing is said over it.",
+   "move": "still"
+  },
+  {
+   "id": "2.10a",
+   "row": "2.10",
+   "t": 164.4,
+   "sec": 3.5,
+   "place": "student_room",
+   "cam": "wall",
+   "state": "tv",
+   "who": [],
+   "see": "The light on the wall stops dead, as if somebody had pressed pause.",
+   "move": "still"
+  },
+  {
+   "id": "2.11a",
+   "row": "2.11",
+   "t": 167.9,
+   "sec": 12.5,
+   "place": "real",
+   "cam": "judge_5",
+   "state": "",
+   "who": [],
+   "see": "The judge, filmed in court. His words and their sound wave.",
+   "move": "",
+   "alt": {
+    "place": "court",
+    "cam": "bench"
+   }
+  },
+  {
+   "id": "2.12a",
+   "row": "2.12",
+   "t": 180.4,
+   "sec": 5.2,
+   "place": "evidence_table",
+   "cam": "calendar",
+   "state": "lamp",
+   "who": [],
+   "see": "A paper calendar. The lamp moves to the 20th.",
+   "move": "the light moves"
+  },
+  {
+   "id": "2.12b",
+   "row": "2.12",
+   "t": 185.6,
+   "sec": 5.2,
+   "place": "drive_night",
+   "cam": "grey",
+   "state": "afternoon",
+   "who": [],
+   "see": "The house on a grey afternoon, the driveway empty.",
+   "move": "push 4%"
+  },
+  {
+   "id": "2.13a",
+   "row": "2.13",
+   "t": 190.8,
+   "sec": 5.0,
+   "place": "plain_room",
+   "cam": "back_out",
+   "state": "afternoon",
+   "who": [],
+   "see": "A plain bedroom: a made bed, a lamp, a curtain. The camera backs out of the door, and the door closes.",
+   "move": "pull back, door closes"
+  },
+  {
+   "id": "2.14a",
+   "row": "2.14",
+   "t": 195.8,
+   "sec": 3.35,
+   "place": "shared_hall",
+   "cam": "door_line",
+   "state": "evening",
+   "who": [],
+   "see": "The same door, shut, a line of light under it.",
+   "move": "still"
+  },
+  {
+   "id": "2.14b",
+   "row": "2.14",
+   "t": 199.15,
+   "sec": 3.35,
+   "place": "her_kitchen",
+   "cam": "phone_lights",
+   "state": "night",
+   "who": [],
+   "see": "Her kitchen. The phone on the table lights up, the one cold light in the gold.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.15a",
+   "row": "2.15",
+   "t": 202.5,
+   "sec": 4.2,
+   "place": "her_kitchen",
+   "cam": "maria_reaches",
+   "state": "night",
+   "who": [
+    "maria"
+   ],
+   "see": "Maria from behind at the table, her hand on the phone. The lamp is on her hair.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.15b",
+   "row": "2.15",
+   "t": 206.7,
+   "sec": 4.2,
+   "place": "drive_night",
+   "cam": "step",
+   "state": "mist",
+   "who": [],
+   "see": "On “a stranger's door”: the front door of the house from the path, a small porch light, nobody.",
+   "move": "push 2%"
+  },
+  {
+   "id": "2.17a",
+   "row": "2.17",
+   "t": 210.9,
+   "sec": 4.23,
+   "place": "drive_night",
+   "cam": "car_sharp",
+   "state": "mist",
+   "who": [],
+   "see": "Her car, sharp. The house behind it out of focus.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.17b",
+   "row": "2.17",
+   "t": 215.13,
+   "sec": 2.27,
+   "place": "drive_night",
+   "cam": "far_window",
+   "state": "mist",
+   "who": [],
+   "see": "Past the roof of the car, far off between the houses, one gold window.",
+   "move": "focus goes to it"
+  },
+  {
+   "id": "2.18a",
+   "row": "2.18",
+   "t": 217.4,
+   "sec": 4.5,
+   "place": "drive_night",
+   "cam": "glass",
+   "state": "mist grows",
+   "who": [],
+   "see": "Mist climbs her windscreen. The gold in the glass stays.",
+   "move": "the mist moves"
+  },
+  {
+   "id": "2.19a",
+   "row": "2.19",
+   "t": 221.9,
+   "sec": 7.9,
+   "place": "shared_hall",
+   "cam": "front_door",
+   "state": "night",
+   "who": [],
+   "see": "The hall from inside. The front door is swinging shut. Nobody, and we never show a wound.",
+   "move": "still, the door moves"
+  },
+  {
+   "id": "2.20a",
+   "row": "2.20",
+   "t": 229.8,
+   "sec": 6.1,
+   "place": "pavement",
+   "cam": "empty",
+   "state": "one in the morning",
+   "who": [],
+   "see": "An empty road under a street lamp, a hedge moving in the wind.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.21a",
+   "row": "2.21",
+   "t": 235.9,
+   "sec": 5.0,
+   "place": "pavement",
+   "cam": "hedge",
+   "state": "one in the morning",
+   "who": [],
+   "see": "The hedge. His own voice, its words and its sound wave. Nothing comes out of it.",
+   "move": "still, the leaves move"
+  },
+  {
+   "id": "2.22a",
+   "row": "2.22",
+   "t": 240.9,
+   "sec": 6.7,
+   "place": "evidence_table",
+   "cam": "owner_phone",
+   "state": "lamp",
+   "who": [],
+   "see": "The owner's phone again: 1.05am, and only the words we have, “at least 2 or 3 days”.",
+   "move": "slow drift right"
+  },
+  {
+   "id": "2.23a",
+   "row": "2.23",
+   "t": 247.6,
+   "sec": 2.88,
+   "place": "her_kitchen",
+   "cam": "phone",
+   "state": "night",
+   "who": [],
+   "see": "On “missing”: the dark phone on her table.",
+   "move": "push 2%"
+  },
+  {
+   "id": "2.23b",
+   "row": "2.23",
+   "t": 250.48,
+   "sec": 2.88,
+   "place": "teaching_lab",
+   "cam": "stool",
+   "state": "day",
+   "who": [],
+   "see": "On “student”: his stool in the lab, empty.",
+   "move": "push 2%"
+  },
+  {
+   "id": "2.23c",
+   "row": "2.23",
+   "t": 253.36,
+   "sec": 3.84,
+   "place": "evidence_table",
+   "cam": "dial",
+   "state": "lamp",
+   "who": [],
+   "see": "The watch. The minute hand moves.",
+   "move": "the hand moves"
+  },
+  {
+   "id": "2.24a",
+   "row": "2.24",
+   "t": 257.2,
+   "sec": 3.0,
+   "place": "real",
+   "cam": "bodycam_a",
+   "state": "",
+   "who": [],
+   "see": "The police's own film, as it is. Where it goes close on his hand, we only hear it.",
+   "move": "",
+   "alt": {
+    "place": "pavement",
+    "cam": "police"
+   }
+  },
+  {
+   "id": "2.25a",
+   "row": "2.25",
+   "t": 260.2,
+   "sec": 12.0,
+   "place": "real",
+   "cam": "bodycam_b",
+   "state": "",
+   "who": [],
+   "see": "It goes on after a cut you can see. We have heard the last sentence before.",
+   "move": "",
+   "alt": {
+    "place": "pavement",
+    "cam": "police"
+   }
+  },
+  {
+   "id": "2.26a",
+   "row": "2.26",
+   "t": 272.2,
+   "sec": 5.5,
+   "place": "real",
+   "cam": "bodycam_c",
+   "state": "",
+   "who": [],
+   "see": "The police film ends here.",
+   "move": "",
+   "alt": {
+    "place": "pavement",
+    "cam": "police"
+   }
+  },
+  {
+   "id": "2.27a",
+   "row": "2.27",
+   "t": 277.7,
+   "sec": 4.6,
+   "place": "hospital_bay",
+   "cam": "nurse",
+   "state": "night",
+   "who": [
+    "nurse",
+    "student"
+   ],
+   "see": "A nurse from behind draws the curtain. Past her, his back is a quarter of the picture.",
+   "move": "the curtain moves"
+  },
+  {
+   "id": "2.27b",
+   "row": "2.27",
+   "t": 282.3,
+   "sec": 4.6,
+   "place": "hospital_bay",
+   "cam": "him",
+   "state": "night",
+   "who": [
+    "student"
+   ],
+   "see": "The first shot of the film again, from further away. The clock is bigger than he is.",
+   "move": "push 3%"
+  },
+  {
+   "id": "2.28a",
+   "row": "2.28",
+   "t": 286.9,
+   "sec": 2.6,
+   "place": "shared_hall",
+   "cam": "landing",
+   "state": "police",
+   "who": [
+    "officer_a"
+   ],
+   "see": "The picture from the opening: the shut door, the white light under it, an officer's back. He thinks he's going back there.",
+   "move": "still"
+  },
+  {
+   "id": "2.29a",
+   "row": "2.29",
+   "t": 289.5,
+   "sec": 2.65,
+   "place": "student_room",
+   "cam": "chair",
+   "state": "tv goes off",
+   "who": [],
+   "see": "The light on his wall clicks off. An empty chair, a street lamp through the blind.",
+   "move": "still"
+  },
+  {
+   "id": "2.29b",
+   "row": "2.29",
+   "t": 292.15,
+   "sec": 1.32,
+   "place": "hospital_bay",
+   "cam": "clock",
+   "state": "night",
+   "who": [],
+   "see": "The hospital clock, full frame.",
+   "move": "still"
+  },
+  {
+   "id": "2.29c",
+   "row": "2.29",
+   "t": 293.47,
+   "sec": 1.32,
+   "place": "her_kitchen",
+   "cam": "clock",
+   "state": "night",
+   "who": [],
+   "see": "Match cut: a kitchen clock the same size in the same place, gold, at ten fifteen.",
+   "move": "still"
+  },
+  {
+   "id": "3.00a",
+   "row": "3.00",
+   "t": 294.8,
+   "sec": 6.5,
+   "place": "her_kitchen",
+   "cam": "wide",
+   "state": "night",
+   "who": [],
+   "see": "Her kitchen, the gold lamp, a place still set. The chapter's name.",
+   "move": "push 4%"
+  },
+  {
+   "id": "3.01a",
+   "row": "3.01",
+   "t": 301.3,
+   "sec": 3.7,
+   "place": "her_kitchen",
+   "cam": "ceiling",
+   "state": "night",
+   "who": [],
+   "see": "Headlights cross the kitchen wall and ceiling, and are gone.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "3.02a",
+   "row": "3.02",
+   "t": 305.0,
+   "sec": 3.2,
+   "place": "her_kitchen",
+   "cam": "phone",
+   "state": "night",
+   "who": [],
+   "see": "The phone on the table. Nothing happens to it. Two seconds more of nothing after the words.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.03a",
+   "row": "3.03",
+   "t": 308.2,
+   "sec": 7.1,
+   "place": "her_kitchen",
+   "cam": "partner_stands",
+   "state": "night",
+   "who": [
+    "partner"
+   ],
+   "see": "Her partner from behind, on his feet now, the phone at his ear, the set table in front of him.",
+   "move": "push 3%"
+  },
+  {
+   "id": "3.04a",
+   "row": "3.04",
+   "t": 315.3,
+   "sec": 3.4,
+   "place": "friend_room",
+   "cam": "friend",
+   "state": "night",
+   "who": [
+    "friend"
+   ],
+   "see": "Her friend from behind, a big cardigan, one lamp, a phone at her ear.",
+   "move": "push 4%"
+  },
+  {
+   "id": "3.05a",
+   "row": "3.05",
+   "t": 318.7,
+   "sec": 3.3,
+   "place": "friend_room",
+   "cam": "past",
+   "state": "night",
+   "who": [
+    "friend"
+   ],
+   "see": "She keeps her back to us. The camera goes past her to the dark window.",
+   "move": "slide past 8%"
+  },
+  {
+   "id": "3.05b",
+   "row": "3.05",
+   "t": 322.0,
+   "sec": 2.7,
+   "place": "evidence_table",
+   "cam": "no_time",
+   "state": "lamp",
+   "who": [],
+   "see": "The record. A gold pin goes in, and the slip of paper on it is blank.",
+   "move": "the pin goes in"
+  },
+  {
+   "id": "3.06a",
+   "row": "3.06",
+   "t": 324.7,
+   "sec": 5.9,
+   "place": "drive_night",
+   "cam": "car_back",
+   "state": "mist",
+   "who": [],
+   "see": "The back of her car in the dark. The plate is too dim to read.",
+   "move": "push 3%"
+  },
+  {
+   "id": "3.07a",
+   "row": "3.07",
+   "t": 330.6,
+   "sec": 4.3,
+   "place": "her_kitchen",
+   "cam": "from_street",
+   "state": "night",
+   "who": [
+    "partner"
+   ],
+   "see": "The kitchen from the street: one lit window, somebody standing in it.",
+   "move": "push 3%"
+  },
+  {
+   "id": "3.08a",
+   "row": "3.08",
+   "t": 334.9,
+   "sec": 4.65,
+   "place": "real",
+   "cam": "detective",
+   "state": "",
+   "who": [],
+   "see": "The detective, if the recording is hers on film; her words and their sound wave.",
+   "move": "",
+   "alt": {
+    "place": "her_kitchen",
+    "cam": "from_street"
+   }
+  },
+  {
+   "id": "3.08b",
+   "row": "3.08",
+   "t": 339.55,
+   "sec": 4.65,
+   "place": "her_kitchen",
+   "cam": "place",
+   "state": "night",
+   "who": [],
+   "see": "The place still set: a plate turned over another plate to keep it warm.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.08c",
+   "row": "3.08",
+   "t": 344.2,
+   "sec": 6.2,
+   "place": "drive_night",
+   "cam": "glass_gold",
+   "state": "mist",
+   "who": [],
+   "see": "On “she had been killed at that location”: her car, mist on the glass, gold in it.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.08ba",
+   "row": "3.08b",
+   "t": 350.4,
+   "sec": 9.0,
+   "place": "evidence_table",
+   "cam": "three_phones",
+   "state": "lamp",
+   "who": [],
+   "see": "Three plain phones in a row. The first lights, white: him. The second lights, gold: her friend. On “the third” the last one wakes, gold.",
+   "move": "track right 8%"
+  },
+  {
+   "id": "3.09a",
+   "row": "3.09",
+   "t": 359.4,
+   "sec": 3.9,
+   "place": "shared_hall",
+   "cam": "key",
+   "state": "night",
+   "who": [],
+   "see": "The front door from inside. A key turns in it.",
+   "move": "still, the lock moves"
+  },
+  {
+   "id": "3.10a",
+   "row": "3.10",
+   "t": 363.3,
+   "sec": 7.7,
+   "place": "shared_hall",
+   "cam": "guest",
+   "state": "night",
+   "who": [
+    "guest"
+   ],
+   "see": "The guest from behind at the foot of the stairs, coat on, standing still. We see his back, never what he sees.",
+   "move": "push 3%"
+  },
+  {
+   "id": "3.11a",
+   "row": "3.11",
+   "t": 371.0,
+   "sec": 3.91,
+   "place": "drive_night",
+   "cam": "step",
+   "state": "mist",
+   "who": [
+    "guest"
+   ],
+   "see": "The guest from behind on the front step, his breath in the damp air, the phone's light on his sleeve.",
+   "move": "the breath moves"
+  },
+  {
+   "id": "3.11b",
+   "row": "3.11",
+   "t": 374.91,
+   "sec": 3.19,
+   "place": "shared_hall",
+   "cam": "mat",
+   "state": "night",
+   "who": [],
+   "see": "The dark hall from inside. A key drops on the mat and lies still.",
+   "move": "still, the key falls"
+  },
+  {
+   "id": "3.12a",
+   "row": "3.12",
+   "t": 378.1,
+   "sec": 5.3,
+   "place": "evidence_table",
+   "cam": "owner_picks_up",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "The third phone lights and shakes on the oak. It doesn't ring. A hand picks it up.",
+   "move": "the phone moves"
+  },
+  {
+   "id": "3.13a",
+   "row": "3.13",
+   "t": 383.4,
+   "sec": 3.6,
+   "place": "drive_night",
+   "cam": "officers",
+   "state": "blue",
+   "who": [
+    "officer_a",
+    "officer_b"
+   ],
+   "see": "Two officers from behind at the front door. The camera stays in the street.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.14a",
+   "row": "3.14",
+   "t": 387.0,
+   "sec": 4.5,
+   "place": "drive_night",
+   "cam": "glass_gold",
+   "state": "blue",
+   "who": [],
+   "see": "Her car. Blue light goes round the brick, and the gold in the glass stays.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "3.15a",
+   "row": "3.15",
+   "t": 391.5,
+   "sec": 3.4,
+   "place": "drive_night",
+   "cam": "officer_car",
+   "state": "blue",
+   "who": [
+    "officer_a"
+   ],
+   "see": "Her car from behind. A yellow jacket stops beside it.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.16a",
+   "row": "3.16",
+   "t": 394.9,
+   "sec": 4.6,
+   "place": "evidence_table",
+   "cam": "two_pins",
+   "state": "lamp",
+   "who": [],
+   "see": "Two gold pins side by side: the blank slip, and 2.40am.",
+   "move": "slide 3%"
+  },
+  {
+   "id": "3.16ba",
+   "row": "3.16b",
+   "t": 399.5,
+   "sec": 6.4,
+   "place": "her_kitchen",
+   "cam": "phone",
+   "state": "night",
+   "who": [],
+   "see": "Her kitchen table. The phone, still dark. We stay on it after the words.",
+   "move": "push 2%"
+  },
+  {
+   "id": "3.17a",
+   "row": "3.17",
+   "t": 405.9,
+   "sec": 4.2,
+   "place": "drive_night",
+   "cam": "every_window",
+   "state": "blue",
+   "who": [],
+   "see": "Every window of the house lit, a patrol car outside.",
+   "move": "pull back 4%"
+  },
+  {
+   "id": "3.17b",
+   "row": "3.17",
+   "t": 410.1,
+   "sec": 4.2,
+   "place": "evidence_table",
+   "cam": "owner_reads",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "The owner's phone in the owner's hand, the right way up for the person reading it: “thank you”.",
+   "move": "push 3%"
+  },
+  {
+   "id": "3.18a",
+   "row": "3.18",
+   "t": 414.3,
+   "sec": 1.6,
+   "place": "hospital_bay",
+   "cam": "clock_342",
+   "state": "night",
+   "who": [],
+   "see": "The hospital clock: 3.42.",
+   "move": "still"
+  },
+  {
+   "id": "3.19a",
+   "row": "3.19",
+   "t": 415.9,
+   "sec": 6.5,
+   "place": "real",
+   "cam": "arrest",
+   "state": "",
+   "who": [],
+   "see": "The police's own film of the arrest. Patients and staff are kept out of it.",
+   "move": "",
+   "alt": {
+    "place": "hospital_bay",
+    "cam": "corridor_police"
+   }
+  },
+  {
+   "id": "3.20a",
+   "row": "3.20",
+   "t": 422.4,
+   "sec": 1.9,
+   "place": "evidence_table",
+   "cam": "custody",
+   "state": "lamp",
+   "who": [],
+   "see": "His police photograph as it is, small, one paper among others, at the edge of the light.",
+   "move": "slide past it"
+  },
+  {
+   "id": "3.22a",
+   "row": "3.22",
+   "t": 424.3,
+   "sec": 7.4,
+   "place": "evidence_table",
+   "cam": "threads",
+   "state": "lamp",
+   "who": [],
+   "see": "The whole record from above: his white pins in a row, four gold ones under them, the thread pulled tight at 3.42.",
+   "move": "rise 10%"
+  },
+  {
+   "id": "3.23a",
+   "row": "3.23",
+   "t": 431.7,
+   "sec": 3.4,
+   "place": "her_kitchen",
+   "cam": "phone_him",
+   "state": "night",
+   "who": [
+    "partner"
+   ],
+   "see": "The picture from the opening, the dark phone and the set place. This time there is somebody in it.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.00a",
+   "row": "4.00",
+   "t": 435.1,
+   "sec": 4.5,
+   "place": "evidence_table",
+   "cam": "twelve",
+   "state": "lamp",
+   "who": [],
+   "see": "Twelve pages, closed, squared up under the lamp. The chapter's name.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.01a",
+   "row": "4.01",
+   "t": 439.6,
+   "sec": 5.8,
+   "place": "evidence_table",
+   "cam": "turn_1",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "A hand lifts the cover sheet. From here, every line about him turns a page.",
+   "move": "the page turns"
+  },
+  {
+   "id": "4.04a",
+   "row": "4.04",
+   "t": 445.4,
+   "sec": 4.19,
+   "place": "drive_night",
+   "cam": "morning",
+   "state": "low gold sun",
+   "who": [],
+   "see": "The same street in low winter sun. Her car is gone, and police tape moves across the empty drive.",
+   "move": "track 5%"
+  },
+  {
+   "id": "4.04b",
+   "row": "4.04",
+   "t": 449.59,
+   "sec": 5.12,
+   "place": "drive_night",
+   "cam": "flowers",
+   "state": "low gold sun",
+   "who": [],
+   "see": "A low wall: a pot of flowers, a clear folder with cards in it. Nobody can read them.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.05a",
+   "row": "4.05",
+   "t": 454.7,
+   "sec": 3.4,
+   "place": "pavement",
+   "cam": "hedge",
+   "state": "winter day",
+   "who": [],
+   "see": "On his first story: the same hedge in plain daylight. There is nothing in it.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.05b",
+   "row": "4.05",
+   "t": 458.1,
+   "sec": 3.4,
+   "place": "court",
+   "cam": "wide",
+   "state": "winter day",
+   "who": [],
+   "see": "On his second: an empty courtroom, tall cold windows.",
+   "move": "push 5%"
+  },
+  {
+   "id": "4.06a",
+   "row": "4.06",
+   "t": 461.5,
+   "sec": 6.9,
+   "place": "evidence_table",
+   "cam": "sheet_protect",
+   "state": "lamp",
+   "who": [],
+   "see": "A plain sheet with one line on it: “attempts to protect herself”.",
+   "move": "the light moves"
+  },
+  {
+   "id": "4.07a",
+   "row": "4.07",
+   "t": 468.4,
+   "sec": 5.4,
+   "place": "court",
+   "cam": "door",
+   "state": "winter day",
+   "who": [],
+   "see": "The small door behind the dock, open on a dark stair.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.07b",
+   "row": "4.07",
+   "t": 473.8,
+   "sec": 6.6,
+   "place": "evidence_table",
+   "cam": "sheet_homicide",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "A plain sheet with his words to the psychiatrist. It turns.",
+   "move": "the page turns"
+  },
+  {
+   "id": "4.08a",
+   "row": "4.08",
+   "t": 480.4,
+   "sec": 4.42,
+   "place": "court",
+   "cam": "reports",
+   "state": "winter day",
+   "who": [],
+   "see": "Two bound reports on the judge's bench, plain covers.",
+   "move": "slide 4%"
+  },
+  {
+   "id": "4.08b",
+   "row": "4.08",
+   "t": 484.82,
+   "sec": 3.38,
+   "place": "court",
+   "cam": "bench",
+   "state": "winter day",
+   "who": [],
+   "see": "The bench and the clock over it, dust in the light.",
+   "move": "push 4%"
+  },
+  {
+   "id": "4.08c",
+   "row": "4.08",
+   "t": 488.2,
+   "sec": 5.2,
+   "place": "student_room",
+   "cam": "wall",
+   "state": "day",
+   "who": [],
+   "see": "On “the decision to kill was his own”: his room in plain daylight, the wall bare where the television light used to be.",
+   "move": "still"
+  },
+  {
+   "id": "4.10a",
+   "row": "4.10",
+   "t": 493.4,
+   "sec": 4.29,
+   "place": "court",
+   "cam": "dock",
+   "state": "winter day",
+   "who": [],
+   "see": "The dock, empty. The light goes off the glass.",
+   "move": "still, the light moves"
+  },
+  {
+   "id": "4.10b",
+   "row": "4.10",
+   "t": 497.69,
+   "sec": 3.51,
+   "place": "evidence_table",
+   "cam": "folder",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "A hand closes the folder on him.",
+   "move": "the folder closes"
+  },
+  {
+   "id": "4.02a",
+   "row": "4.02",
+   "t": 501.2,
+   "sec": 7.9,
+   "place": "evidence_table",
+   "cam": "monitor",
+   "state": "lamp",
+   "who": [
+    "hand"
+   ],
+   "see": "The far end of the table. A small screen is switched on. It stands turned away from us.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.03a",
+   "row": "4.03",
+   "t": 509.1,
+   "sec": 7.0,
+   "place": "evidence_table",
+   "cam": "monitor_voice",
+   "state": "lamp",
+   "who": [],
+   "see": "The back of the small screen, its light on the oak. We hear it and never see him: his two words, then the question, with their words and their sound wave. Half a second of nothing.",
+   "move": "still"
+  },
+  {
+   "id": "4.12a",
+   "row": "4.12",
+   "t": 516.1,
+   "sec": 5.6,
+   "place": "suitcase_hall",
+   "cam": "hook",
+   "state": "morning",
+   "who": [],
+   "see": "Hard cut to gold. Maria's hall in the morning: the hook where her coat was.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.12ba",
+   "row": "4.12b",
+   "t": 521.7,
+   "sec": 4.0,
+   "place": "suitcase_hall",
+   "cam": "parcel",
+   "state": "morning",
+   "who": [],
+   "see": "On the shelf under it, a parcel in brown paper, ready to go.",
+   "move": "push goes on"
+  },
+  {
+   "id": "4.13a",
+   "row": "4.13",
+   "t": 525.7,
+   "sec": 6.9,
+   "place": "suitcase_hall",
+   "cam": "case",
+   "state": "morning",
+   "who": [],
+   "see": "The suitcase by the door. Two seconds of nothing after the words.",
+   "move": "push goes on"
+  },
+  {
+   "id": "4.14a",
+   "row": "4.14",
+   "t": 532.6,
+   "sec": 7.9,
+   "place": "evidence_table",
+   "cam": "slips",
+   "state": "gold window",
+   "who": [],
+   "see": "A hundred and seventy-seven blank slips of paper, one for every headline, until they cover the oak. Twenty-nine of them catch the gold.",
+   "move": "the slips fall, the light moves"
+  },
+  {
+   "id": "4.15a",
+   "row": "4.15",
+   "t": 540.5,
+   "sec": 3.4,
+   "place": "evidence_table",
+   "cam": "this_film",
+   "state": "gold window",
+   "who": [],
+   "see": "One more phone is laid on the table. On it is the first shot of this film.",
+   "move": "push 4%"
+  },
+  {
+   "id": "4.16a",
+   "row": "4.16",
+   "t": 543.9,
+   "sec": 3.9,
+   "place": "evidence_table",
+   "cam": "dark_glass",
+   "state": "gold window",
+   "who": [],
+   "see": "The phone goes dark. In the black glass there's a gold window.",
+   "move": "focus goes to it"
+  },
+  {
+   "id": "4.18a",
+   "row": "4.18",
+   "t": 547.8,
+   "sec": 1.3,
+   "place": "evidence_table",
+   "cam": "page_six",
+   "state": "gold window",
+   "who": [],
+   "see": "The foot of a page: 6 of 12.",
+   "move": "still"
+  },
+  {
+   "id": "4.19a",
+   "row": "4.19",
+   "t": 549.1,
+   "sec": 7.29,
+   "place": "real",
+   "cam": "judge_32",
+   "state": "",
+   "who": [],
+   "see": "The judge for the first words.",
+   "move": "",
+   "alt": {
+    "place": "evidence_table",
+    "cam": "page_six"
+   }
+  },
+  {
+   "id": "4.19b",
+   "row": "4.19",
+   "t": 556.39,
+   "sec": 5.94,
+   "place": "romania_table",
+   "cam": "window",
+   "state": "evening",
+   "who": [],
+   "see": "On “Romania”: snow at a window.",
+   "move": "still, the snow moves"
+  },
+  {
+   "id": "4.19c",
+   "row": "4.19",
+   "t": 562.33,
+   "sec": 6.48,
+   "place": "romania_table",
+   "cam": "wide_two",
+   "state": "evening",
+   "who": [],
+   "see": "The Christmas table, lit, and now laid for two. Nobody sits at it.",
+   "move": "push 4%"
+  },
+  {
+   "id": "4.19d",
+   "row": "4.19",
+   "t": 568.81,
+   "sec": 7.29,
+   "place": "romania_table",
+   "cam": "place",
+   "state": "evening",
+   "who": [],
+   "see": "On “her father”: one of the two places, close, a glass, folded cloth, candlelight.",
+   "move": "push 3%"
+  },
+  {
+   "id": "4.20a",
+   "row": "4.20",
+   "t": 576.1,
+   "sec": 6.1,
+   "place": "romania_table",
+   "cam": "candle",
+   "state": "evening",
+   "who": [],
+   "see": "The table, closer. Nobody. A candle moves.",
+   "move": "push 2%"
+  },
+  {
+   "id": "4.21a",
+   "row": "4.21",
+   "t": 582.2,
+   "sec": 6.3,
+   "place": "romania_table",
+   "cam": "chair",
+   "state": "evening",
+   "who": [],
+   "see": "The other chair, with a place laid in front of it. Nothing is said for five seconds.",
+   "move": "push 2%"
+  },
+  {
+   "id": "4.17a",
+   "row": "4.17",
+   "t": 588.5,
+   "sec": 3.0,
+   "place": "photo",
+   "cam": "tune",
+   "state": "gold",
+   "who": [],
+   "see": "Her photograph, whole and unaltered, in gold light.",
+   "move": "still"
+  },
+  {
+   "id": "4.22a",
+   "row": "4.22",
+   "t": 591.5,
+   "sec": 8.0,
+   "place": "photo",
+   "cam": "tune",
+   "state": "gold",
+   "who": [],
+   "see": "Her photograph, held, to the last note of the tune.",
+   "move": "still"
+  },
+  {
+   "id": "4.23a",
+   "row": "4.23",
+   "t": 599.5,
+   "sec": 9.0,
+   "place": "romania_table",
+   "cam": "wide_two",
+   "state": "night",
+   "who": [],
+   "see": "The table, later. One candle left. Only the sound of the room.",
+   "move": "still, the candle moves"
+  }
+ ]
+}

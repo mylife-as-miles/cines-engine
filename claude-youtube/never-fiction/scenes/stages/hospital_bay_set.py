@@ -224,7 +224,7 @@ def batten(name, x, y, on=None, strength=0.0, rgb=TUBE, tilt=0.0, seen=0.10):
     return h
 
 
-def bedhead(x=-1.14, z=1.70, L=1.20, strength=340.0):
+def bedhead(x=-1.30, z=1.70, L=1.20, strength=340.0):
     """The lamp over the trolley: a long wall fitting, one tube up and one down behind a ribbed cover. The light of the room."""
     h = holder("bedhead lamp", (x, YK, z))
     d = 0.088
@@ -243,7 +243,10 @@ def bedhead(x=-1.14, z=1.70, L=1.20, strength=340.0):
         e.location = (s * (L / 2 - 0.011) - 0.013, 0, 0)
     tube("pull cord", [(L / 2 - 0.16, -0.060, -0.050), (L / 2 - 0.160, -0.061, -0.155), (L / 2 - 0.158, -0.060, -0.290)], 0.0011, M["white plastic"], parent=h, seg=6)
     lathe("pull", [(0, 0), (0.0055, 0.001), (0.0068, 0.012), (0.0045, 0.030), (0.0015, 0.034), (0, 0.034)], M["white plastic"], 16, parent=h, loc=(L / 2 - 0.158, -0.060, -0.322))
+    # its upper tube on the white ceiling, and from there down on the bed
+    b = light("bay bounce", "AREA", (x + 0.04, YK - 1.30, H - 0.05), 12.0, TUBE, (1.20, 1.50), rot=(0, 0, 0))
     group("bay", cov)
+    group("bounce", b)
     return cov
 
 
@@ -369,9 +372,13 @@ def services():
     tube("oxygen tubing", loop, 0.0032, M["tubing"], seg=8, parent=f)
 
 
-def clock(x=-2.02, z=2.18, size=0.40, when=3.35):
-    """A plain wall clock, battery driven: dished dial, black numerals, flat hands, a pressed cover glass. Nobody's name on it."""
-    r = 0.158                                                                       # drawn at 32 cm across, then scaled: a big one, 40 cm
+CLOCK = dict(x=-1.76, z=2.205, size=0.56)                                            # over him, beside the lamp: the first thing to be read
+
+
+def clock(x=CLOCK["x"], z=CLOCK["z"], size=CLOCK["size"], when=3.35):
+    """A plain wall clock, battery driven: white dial, twelve bold bars, flat black hands, a pressed cover glass. Nobody's name on it.
+    It has to be read at 3.35 on a telephone: no numerals, they only make the dial grey from afar."""
+    r = 0.158                                                                       # drawn at 32 cm across, then scaled
     h = holder("clock", (x, YK, z))
     h.scale = (size / 0.319,) * 3
     face = holder("clock face", (0, 0, 0), 0, h)
@@ -385,23 +392,27 @@ def clock(x=-2.02, z=2.18, size=0.40, when=3.35):
     R = r - 0.0168
     for k in range(60):
         a = math.radians(90 - 6 * k)
-        big = k % 5 == 0
-        L, w = (0.0120, 0.0038) if big else (0.0065, 0.0013)
-        c = R - 0.0075 - L / 2
+        L, w = (0.0330, 0.0112) if k % 15 == 0 else (0.0250, 0.0082) if k % 5 == 0 else (0.0062, 0.0013)
+        c = R - 0.0060 - L / 2
         t = rbox("tick", (L, w, 0.0003), (c * math.cos(a), c * math.sin(a), 0.01795), M["clock black"], 0, rot=(0, 0, a), parent=face)
         del t
-    for n in range(1, 13):
-        a = math.radians(90 - 30 * n)
-        text(f"numeral {n}", str(n), 0.0330, M["clock black"], parent=face, loc=((R - 0.0400) * math.cos(a), (R - 0.0400) * math.sin(a), 0.0186), depth=0.0001)
 
     def hand(name, outline, z_, m, t=0.0009):
         o = prism(name, outline, t, m, 0.0002, 1, parent=face, loc=(0, 0, z_))
         return o
-    hand("hour hand", [(-0.0056, -0.022), (0.0056, -0.022), (0.0046, 0.071), (0.0, 0.0765), (-0.0046, 0.071)], 0.0235, M["clock black"])
-    hand("minute hand", [(-0.0042, -0.026), (0.0042, -0.026), (0.0031, 0.111), (0.0, 0.1160), (-0.0031, 0.111)], 0.0272, M["clock black"])
+    hand("hour hand", [(-0.0092, -0.026), (0.0092, -0.026), (0.0076, 0.0790), (-0.0076, 0.0790)], 0.0235, M["clock black"])
+    hand("minute hand", [(-0.0070, -0.030), (0.0070, -0.030), (0.0054, 0.1200), (-0.0054, 0.1200)], 0.0272, M["clock black"])
     hand("second hand", [(-0.0026, -0.034), (0.0026, -0.034), (0.0009, -0.010), (0.0005, 0.120), (-0.0005, 0.120), (-0.0009, -0.010)], 0.0306, M["clock red"], 0.0006)
-    lathe("clock boss", [(0, 0.0335), (0.0050, 0.0332), (0.0062, 0.0318), (0.0062, 0.0235), (0, 0.0235)], M["clock black"], 32, parent=face)
+    lathe("clock boss", [(0, 0.0335), (0.0088, 0.0332), (0.0104, 0.0318), (0.0104, 0.0235), (0, 0.0235)], M["clock black"], 32, parent=face)
     set_clock(when)
+    # what the bed lamp gives the dial: a small lamp of the same colour, for the clock alone
+    li = light("clock lamp", "AREA", (x + 0.25, YK - 0.90, z - 0.35), 21.5, TUBE, (0.30, 0.10), aim=(x, YK, z))
+    c = bpy.data.collections.new("clock only")
+    for o in h.children_recursive:
+        if o.type == "MESH":
+            c.objects.link(o)
+    li.light_linking.receiver_collection = c
+    group("clock", li)
     return h
 
 

@@ -142,7 +142,8 @@ def floor(out, seed=3):
             r, a0 = rng.uniform(0.10, 0.45), rng.uniform(0, 6.28)
             th = np.linspace(a0, a0 + rng.uniform(0.3, 1.5), 18)
             rubber(c, np.stack([x + r * np.cos(th), y + r * np.sin(th)], 1), rng.uniform(0.010, 0.028), rng.uniform(0.35, 0.95), rng, hairs=9)
-    marks.draw(wheels)
+    way = S()
+    way.draw(wheels)
 
     def heels(c):
         for _ in range(620):
@@ -158,6 +159,13 @@ def floor(out, seed=3):
     marks.draw(heels)
     br = noise(h, w, 26, rng, 4, 0.6)
     dark = marks.a * np.clip((br - 0.30) / 0.28, 0.12, 1)
+    # a wheel's band comes and goes over half a metre, never in dashes; near the camera in the corridor hardly any
+    r2 = np.random.default_rng(seed + 90)
+    slow, fine = noise(h, w, (420, 260), r2, 3, 0.5), noise(h, w, 7, r2, 3, 0.6)
+    y_, x_ = np.mgrid[0:h, 0:w].astype(np.float32)
+    x_, y_ = ox + x_ * px, oy + (h - y_) * px
+    near = np.clip((x_ - 0.55) / 0.35, 0, 1) * np.clip((7.0 - y_) / 1.5, 0, 1)
+    dark = np.maximum(dark, way.a * np.clip((slow - 0.40) / 0.40, 0, 1) * (0.5 + 0.5 * fine) * 0.72 * (1 - 0.94 * near))
     # the dull ways in the polish, and what the mop leaves: wide arcs, side by side
     lane = S()
     lane.draw(lambda c: [c.drawPath(path(curve(L, 40)), pen(0.95, 0.85, 0.16)) for L in lanes])

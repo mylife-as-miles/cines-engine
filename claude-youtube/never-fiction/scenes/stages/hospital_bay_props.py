@@ -416,7 +416,7 @@ def people():
     a = light("phone", "AREA", hand, 7.0, PHONE, (0.065, 0.135), aim=face, spread=170)
     group("phone", a)
     # what of it reaches the curtain: a pool on the inner side of the cloth, beside him. It lights nothing else
-    b = light("phone on the cloth", "SPOT", (-1.47, 3.96, 1.10), 30.0, PHONE, radius=0.05, aim=(-1.36, 3.22, 1.14), cone=128, blend=1.0)
+    b = light("phone on the cloth", "SPOT", (-1.24, 3.96, 1.24), 60.0, (0.32, 0.58, 1.00), radius=0.05, aim=(-1.10, 3.22, 1.28), cone=74, blend=1.0)
     c = bpy.data.collections.new("curtain only")
     c.objects.link(bpy.data.objects["curtain"])
     b.light_linking.receiver_collection = c
@@ -595,7 +595,7 @@ def extra_mats():
 
 def build():
     extra_mats()
-    trolley("trolley", (-1.26, 5.31, 0), -6.0, rails=("either", False))
+    trolley("trolley", (-1.26, 5.31, 0), -6.0, rails=("either", False), iv=False)             # no drip pole: it would cross the clock
     trolley("parked trolley", (2.06, 9.35, 0), 1.5, made=False, rails=(True, True), iv=False)
     chair("chair a", (-2.06, 2.80, 0), 4.0)
     chair("chair b", (-1.44, 2.76, 0), -9.0)
