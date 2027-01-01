@@ -14,7 +14,7 @@ Everything that is finished, cut into the film at any moment. Run from the film'
 | Any finished clip on its own, with one unbroken stretch of her tune and the room of its place, without narrator and effects (4.20a the candle, 3.08c the car window) | `edit/opening.sh single 4.20a` |
 | How fast our pictures move, beside the last film | `GFXPY edit/speed.py --ours`, or `edit/speed.py FILM.mp4` |
 | The film and a copy for a telephone | `GFXPY edit/film.py --phone` |
-| Is a finished clip right? Length, format, brightness, borders, and whether its grain stays even | `GFXPY edit/clip_check.py out/clips/1.02b.mp4 [more] [--sheet sheet.png]` |
+| Is a finished clip right? Length, format, brightness, borders, even grain, no pictures laid over each other (only every 4th one drawn, the rest mixed), and the whole sheet of the two real photographs inside the frame | `GFXPY edit/clip_check.py out/clips/1.02b.mp4 [more] [--sheet sheet.png]` |
 | When does everything happen: cuts, first and last sound of each line, effects, music | `GFXPY edit/times.py --from 0.01 --to 0.07` |
 | Is it right? | `GFXPY edit/check.py out/film/never_fiction.mp4` (the same `--from`, `--to`, `--as-planned` as film.py had) |
 

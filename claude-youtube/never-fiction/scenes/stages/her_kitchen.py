@@ -12,6 +12,7 @@ import sys
 import traceback
 
 import bpy  # first
+import numpy as np
 
 import her_kitchen_room as room
 import her_kitchen_things as things
@@ -48,7 +49,8 @@ CAMERAS = {
     "cups_close": dict(loc=(-1.140, -0.890, 0.825), aim=(-0.665, 0.300, 0.945), lens=36, focus="cups_mark", fstop=2.8, over=1.23, state="dusk", final_res=BIG),
     "place_dusk": dict(loc=(-0.300, -1.000, 1.350), aim=(-1.020, -0.240, 0.770), lens=36, focus="cover_mark", fstop=4.0, state="set", cam="place", finals="dusk", light="dusk", final_res=BIG),
     # 1.04: from behind her, out of the corner by the table: the lit shade on the left, she a third from the right edge, in front of the last blue of the window
-    "maria_window": dict(loc=(-1.200, -2.200, 1.440), aim=(-0.418, 0.406, 1.447), lens=58, focus="maria_back", fstop=3.5, state="dusk", over=1.10, hide=("k_wall_near",), gone=("m_flower", "m_lemon", "m_house", "m_bird"),      # so small and in this light the other magnets were dark spots; gone, not hidden: a hidden thing leaves its shadow
+    "maria_window": dict(loc=(-1.200, -2.200, 1.440), aim=(-0.418, 0.406, 1.447), lens=58, focus="maria_back", fstop=3.5, state="dusk", over=1.10, hide=("k_wall_near",), gone=("m_flower", "m_lemon", "m_house", "m_bird", "m_dot"),      # so small and in this light the other magnets were dark spots; gone, not hidden: a hidden thing leaves its shadow
+                         hair={"head": (-0.90, 0.30, 1.78, (1.0, 0.66, 0.34), 14.0, 0.30, 0.90), "pool": (0.72, -0.62, 1.72, SNOW, 9.0, 0.16, 0.90)}, gains={"head": 1.0, "pool": 1.0}, beads=0,
                          spots={"maria": ((-0.080, 0.445, 0.0), 0.0)}, cast={"maria": "window"}, final_res=BIG),
     # the same night from the road
     "from_street": dict(loc=(-1.60, 9.60, 1.30), aim=(0.28, 1.60, 1.62), lens=82, focus="sill_mark", fstop=4.0, state="night street", finals="night", spots={"partner": ((0.200, 0.560, 0.0), 180.0)}, cast={"partner": "phone"}, final_res=BIG),
@@ -97,6 +99,36 @@ def light():
     k.empty("maria_back", (0, 0, 1.3))
 
 
+def hair_lights(c):
+    """Two soft lights that only the hair of whoever stands there receives, or dark hair before a window is one black piece: warm from the lamp's side,
+    left and a little above, and a thin cool edge from the window. `hair` in the camera {light group: (to her right, towards the eye, height, colour,
+    watts, wide, high)}, metres from where she stands; the groups are ones that are dark in that picture, so the desk can still say how much."""
+    for o in [o for o in bpy.data.objects if o.name.startswith("hair_light_")]:
+        bpy.data.objects.remove(o)
+    if not c.get("hair"):
+        return
+    who = next(iter(c["cast"]))
+    hair = [o for o in bpy.data.objects if o.name.startswith(f"cast_{who}_") and "hair" in o.name.lower() and not any(q in o.name.lower() for q in ("vellus", "brow"))]
+    if not hair:
+        print("BROKEN hair_lights: no hair found", flush=True)
+        return
+    col = bpy.data.collections.get("only_hair") or bpy.data.collections.new("only_hair")
+    for o in hair:
+        if o.name not in col.objects:
+            col.objects.link(o)
+    at, eye = np.array(c["spots"][who][0], float), np.array(c["loc"], float)
+    d = (eye - at)[:2] / np.linalg.norm((eye - at)[:2])
+    right = np.array([-d[1], d[0]])
+    for g, (r, n, h, rgb, watts, wide, high) in c["hair"].items():
+        p = at[:2] + right * r + d * n
+        o = k.light(f"hair_light_{g}", "AREA", (p[0], p[1], h), rgb, watts, (at[0], at[1], 1.50), shape="RECTANGLE", size=wide, size_y=high)
+        o.visible_camera = o.visible_glossy = False
+        o.light_linking.receiver_collection = col
+        o.light_linking.blocker_collection = col
+        layers.group(g, o)
+    print("HAIR", [o.name for o in hair], list(c["hair"]), flush=True)
+
+
 def prepare(name, c):
     """Before each picture: the hour, the frame, and the focus mark at the back of whoever stands there."""
     sc = bpy.context.scene
@@ -107,6 +139,8 @@ def prepare(name, c):
         if o is not None:
             o.location = (at[0], at[1], 1.30)
     cam = sc.camera
+    hair_lights(c)
+    bpy.data.materials["kitchen pane"].node_tree.nodes["beads"].outputs[0].default_value = float(c.get("beads", 1))
     f = c.get("focus")
     if f and f.endswith("_back") and cam.data.dof.use_dof:
         cam.data.dof.focus_object = bpy.data.objects[f]

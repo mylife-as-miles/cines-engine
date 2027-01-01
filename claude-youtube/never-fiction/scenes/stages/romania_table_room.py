@@ -391,7 +391,7 @@ def yard():
     hx, hy = -3.2, 12.5
     k.span("neighbour", (hx - 2.4, hx + 2.8), (hy, hy + 3), (0, 2.45), M["neighbour"], 0)
     k.mesh("neighbour_roof", [(hx - 2.8, hy - 0.4, 2.35), (hx + 3.2, hy - 0.4, 2.35), (hx + 3.2, hy + 1.8, 4.0), (hx - 2.8, hy + 1.8, 4.0)], np.array([[0, 1, 2, 3]]), M["snow"])
-    k.span("neighbour_window", (hx + 0.75, hx + 1.35), (hy - 0.02, hy), (1.0, 1.75), M["far window"], 0)
+    k.span("neighbour_window", (hx + 0.75, hx + 1.35), (hy - 0.02, hy), (1.0, 1.75), M["neighbour"], 0)      # dark: lit it was a hard pale square behind the curtain
     k.span("chimney", (hx - 1.2, hx - 0.75), (hy + 1.3, hy + 1.75), (3.2, 4.45), M["neighbour"], 0)
     # the air outside: its flakes are drawn by romania_table_alive, so they fall
     w = WIN

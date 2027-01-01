@@ -174,7 +174,9 @@ def wet_pane():
     glow, bead = N("ShaderNodeEmission"), N("ShaderNodeEmission")
     k.put(nt, k.mix(nt, k.ramp(nt, mist, 0.35, 1.0), (0.016, 0.036, 0.092), (0.040, 0.084, 0.190)), glow.inputs["Color"])
     k.put(nt, k.mix(nt, k.ramp(nt, k.xyz(nt, nm)[2], -0.05, -0.65), (0.008, 0.018, 0.046), (0.105, 0.190, 0.360)), bead.inputs["Color"])      # a drop turns the street over: its foot is bright
-    shown = mixed(on, mixed(k.ramp(nt, mist, 0.0, 1.0, 0.0, 0.84), clear, glow), mixed(k.mul(nt, f2.outputs[0], 1.3), bead, shine))
+    beads = N("ShaderNodeValue")                                   # a camera may ask for the mist without its drops (`beads`): half blurred they are dirt
+    beads.name, beads.outputs[0].default_value = "beads", 1.0
+    shown = mixed(k.mul(nt, on, beads.outputs[0]), mixed(k.ramp(nt, mist, 0.0, 1.0, 0.0, 0.84), clear, glow), mixed(k.mul(nt, f2.outputs[0], 1.3), bead, shine))
     way, geo = N("ShaderNodeLightPath"), N("ShaderNodeNewGeometry")
     eye = k.math_(nt, "MAXIMUM", way.outputs["Is Camera Ray"], k.math_(nt, "MAXIMUM", way.outputs["Is Glossy Ray"], way.outputs["Is Transmission Ray"]))
     last = mixed(k.mul(nt, eye, k.sub(nt, 1.0, geo.outputs["Backfacing"])), old, shown)

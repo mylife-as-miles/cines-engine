@@ -24,7 +24,7 @@ PALETTE = {  # name: kind, colour (linear), roughness
     "tea towel": ("cloth", (0.210, 0.200, 0.175), 0.95), "beech": ("plastic", (0.330, 0.190, 0.095), 0.70), "crumb": ("plastic", (0.480, 0.375, 0.235), 0.95),
     "earth": ("plastic", (0.066, 0.064, 0.058), 0.98), "grit": ("plastic", (0.150, 0.140, 0.125), 0.95), "fluff": ("cloth", (0.165, 0.165, 0.165), 1.0), "card": ("plastic", (0.300, 0.310, 0.300), 0.75),
     "note cover": ("plastic", (0.050, 0.060, 0.066), 0.60), "pages": ("plastic", (0.500, 0.495, 0.450), 0.95), "tissue": ("cloth", (0.620, 0.620, 0.600), 1.0), "dead leaf": ("plastic", (0.185, 0.155, 0.095), 0.60),
-    "box": ("plastic", (0.150, 0.190, 0.190), 0.62), "peg wood": ("plastic", (0.400, 0.265, 0.145), 0.80), "nut shell": ("plastic", (0.435, 0.297, 0.140), 0.90), "herb leaf": ("plastic", (0.045, 0.095, 0.035), 0.60),
+    "box": ("plastic", (0.150, 0.190, 0.190), 0.62), "peg wood": ("plastic", (0.400, 0.265, 0.145), 0.80), "nut shell": ("plastic", (0.360, 0.235, 0.112), 0.90), "herb leaf": ("plastic", (0.045, 0.095, 0.035), 0.60),
     "twine": ("plastic", (0.440, 0.320, 0.170), 0.90), "damp leaf": ("plastic", (0.120, 0.102, 0.062), 0.34), "card crumb": ("plastic", (0.330, 0.275, 0.190), 0.95), "honesty": ("plastic", (0.520, 0.460, 0.340), 0.42),
 }
 

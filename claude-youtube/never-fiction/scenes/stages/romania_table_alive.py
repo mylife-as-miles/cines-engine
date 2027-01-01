@@ -262,7 +262,7 @@ def _pane_uv(cam, item, a, b, c, d):
 
 
 def steam(cam, item, layers, t, out, bright=1.0):
-    """Warm damp air: thin sheets that roll up at their edges, rise, widen and are gone."""
+    """Warm damp air: thin sheets that roll up at their edges, rise, widen, grow soft and are gone."""
     q = seen(cam, item, layers)
     if q is None:
         return
@@ -279,7 +279,14 @@ def steam(cam, item, layers, t, out, bright=1.0):
     gate = 0.72 + 0.42 * _look(s + 3, 0.03 * x + 0.2, 0.13 * v - 0.16 * up)
     env = smooth((0.5 - np.abs(x)) / 0.42) * smooth(v / 0.10) * (1 - smooth((v - 0.12) / 0.82)) ** 1.3
     I = (fold * env * np.clip(gate, 0, 1.3) * item["strength"] * bright)[..., None] * np.array(item["colour"])
-    out[c:d, a:b] += disc_blur(I.astype(np.float32), r) * see[..., None]
+    # a sheet's edge is a fine line only where it leaves the cup; higher up it has spread, and a line there is a drawing of steam
+    I = I.astype(np.float32)
+    px = (b - a) / max(float(np.ptp(u)), 1e-3)                     # the pane in pixels
+    high = smooth((v - 0.06) / 0.22)[..., None].astype(np.float32)
+    side = smooth((np.abs(x) - 0.14) / 0.20)[..., None].astype(np.float32) * smooth((v - 0.03) / 0.12)[..., None].astype(np.float32)
+    far = np.maximum(high, side)
+    soft = disc_blur(disc_blur(I, r + 0.085 * px), r + 0.055 * px)
+    out[c:d, a:b] += (disc_blur(I, r + 0.016 * px) * (1 - far) + soft * far) * see[..., None]
 
 
 def smoke(cam, item, layers, t, out, bright=1.0):
@@ -304,7 +311,7 @@ def smoke(cam, item, layers, t, out, bright=1.0):
             M_[c:d, a:b] = see
             D = D * M_
         I = 1 - np.exp(-0.80 * D)
-        out += (I * item["strength"] * 1.9 * bright)[..., None].astype(np.float32) * np.array(item["colour"], np.float32)
+        out += (I * item["strength"] * 1.27 * bright)[..., None].astype(np.float32) * np.array(item["colour"], np.float32)
         return
     u, v = _pane_uv(cam, item, a, b, c, d)
     s, up = item["seed"], item.get("speed", 0.20) * t / item["high"]

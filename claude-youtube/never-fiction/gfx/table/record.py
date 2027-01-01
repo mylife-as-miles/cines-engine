@@ -396,7 +396,7 @@ class Monitor:
     def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((-6, 70, 42), .775 - .048 * u, 24, -3.6 - 3.4 * u); return dict(eye=eye, at=at, mm=50, fstop=5.6, focus=reach(eye, at, (-10, 50, 60)))
 
     def light(s, t):
-        M = s.M; return dict(lamp=lamp((-.220, -.060, .400), (-.135, -.060, 0), 40, 6.0, t), room=(.012, .014, .018), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=dict(at=(M @ np.array([0, .0085, .072, 1]))[:3], normal=M[:3, 1], x=M[:3, 0] * .224, y=M[:3, 2] * .130, rgb=np.array((.62, .86, 1.0)) * 34.0 * s.glow(t)))
+        M = s.M; return dict(lamp=lamp((-.220, -.060, .400), (-.075, -.035, 0), 60, 8.5, t), room=(.044, .050, .061), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=dict(at=(M @ np.array([0, .0085, .072, 1]))[:3], normal=M[:3, 1], x=M[:3, 0] * .224, y=M[:3, 2] * .130, rgb=np.array((.62, .86, 1.0)) * 34.0 * s.glow(t)))
 
 
 class MonitorVoice(Monitor):

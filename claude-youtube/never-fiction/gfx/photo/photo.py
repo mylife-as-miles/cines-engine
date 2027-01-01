@@ -7,9 +7,11 @@ print: its blacks stay the file's blacks. The camera comes slowly closer until h
     <gfx python> gfx/photo/photo.py still [first|name|tune] T out.png [--size 1920x1080] [--n 64]
     <gfx python> gfx/photo/photo.py clip  [first|name|tune] out.mp4   [--size 1920x1080] [--n 40] [--step 4] [--from 0] [--to SECONDS]
     <gfx python> gfx/photo/photo.py check [first|name|tune] T        # her colours in the finished frame against the file
+    <gfx python> gfx/photo/photo.py corners                          # how much room there is round the white border, first to last picture of every shot; do this whenever a camera changes
 
 first: in the opening. name: the start of her chapter, closer and from her other side: she is right of the middle, the sun lies on the wall on
-her left, the frame cuts the print only at its foot. tune: the last picture of the film, hours on, held to the last note; the plan cuts it into two rows (4.17a, 4.22a) which run on without a seam: the second starts where the first ends.
+her left. In every shot the whole white border stays in the picture to the last frame, with a strip of the board under it (`corners` says where it is).
+tune: the last picture of the film, hours on, held to the last note; the plan cuts it into two rows (4.17a, 4.22a) which run on without a seam: the second starts where the first ends.
 The picture is never cropped, cut out, retouched or recoloured (surfaces.py); do not grade these shots again in the edit.
 Lengths in metres: x right, y away from the camera, z up; the print's foot stands at x = 0, the wall is y = 0.
 """
@@ -36,7 +38,7 @@ SHOTS = dict(
                eye=((.0378, -.4699, .1229), (.034, -.446, .120)), at=((.002, -.0198, .0745), (.0, -.020, .0742)), mug=0),
     tune=dict(seconds=11.0, sun=(44.0, 17.0), sunrgb=(1.13, .975, .69), sune=.90, sky=(.42, .80, 1.60), skye=.038, room=(1.0, .96, .98), roome=.011, top=.385, open=(.25, .62), sway=.0035, drift=-.012, gap=.024, cloth=(.02, .18), amb=(.200, .195, .185),
                eye=((-.030, -.452, .096), (-.030, -.452, .096)), at=((.0, -.020, .0752), (.0, -.020, .0752)), mug=0))
-SHOTS["name"] = dict(SHOTS["first"], seconds=5.0, eye=((-0.0441, -0.3888, 0.135), (-0.0427, -0.3689, 0.1318)), at=((-0.0183, -0.02, 0.0764), (-0.0183, -0.02, 0.0764)), mug=0, name=0, drift=.010)       # straight in, 5.7 %: the same direction at both ends
+SHOTS["name"] = dict(SHOTS["first"], seconds=5.0, eye=((-.0483, -.4239, .1350), (-.0468, -.4021, .1315)), at=((-.0200, -.0200, .0708), (-.0200, -.0200, .0708)), mug=0, name=0, drift=.010)       # straight in, 5.7 %: the same direction at both ends
 IDS = {"0.03a": ("first", 0.0), "1.01a": ("name", 0.0), "4.17a": ("tune", 0.0), "4.22a": ("tune", 3.0)}
 
 VERT = """#version 450
@@ -227,7 +229,16 @@ class Between:
 def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, **{**PRINT, "grain": 0}), t1 - t0, path, (w, h), t0, vf="grain")      # only the film's grain: no light is ever added to her photograph
 
 
+def corners():
+    """The white border must never leave the picture: its outer edge all round, in pixels of 1920 x 1080. No picture is drawn for it."""
+    import types
+    cut = {q["id"]: q["frames"] for q in json.loads((Path(__file__).resolve().parents[2] / "edit/cut.json").read_text())["shots"]}; me = types.SimpleNamespace(w=1920, h=1080); g = np.linspace(0, 1, 41); u, v = np.concatenate([g, g, g * 0, g * 0 + 1]), np.concatenate([g * 0, g * 0 + 1, g, g])
+    for i, (m, t0) in IDS.items():
+        for k in (0, cut[i] - 1, cut[i] + 23): P = place(u, v); q = np.c_[P, np.ones(len(P))] @ Scene.camera(me, SHOTS[m], t0 + k / F.FPS)[1].T; x, y = (q[:, 0] / q[:, 3] * .5 + .5) * 1920, (.5 - q[:, 1] / q[:, 3] * .5) * 1080; r = (y.min(), 1080 - y.max(), x.min(), 1920 - x.max()); print(f"{i} picture {k:3d}: over it {r[0]:4.0f}, under it {r[1]:4.0f} ({r[1] / 10.8:.1f} %), left {r[2]:4.0f}, right {r[3]:4.0f}" + ("" if min(r) > 10 else "   CUT"))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["corners"]: corners(); sys.exit()
     a = sys.argv[1:]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d; w, h = (int(q) for q in opt("--size", "1920x1080").split("x")); n = int(opt("--n", 40 if a[0] in ("clip", "final") else 64))
     if a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, n), a[3])
     elif a[0] == "check": S.check(draw(a[1], float(a[2]), w, h, 0, n), scene(w, h).look(a[1], float(a[2])), a[1])

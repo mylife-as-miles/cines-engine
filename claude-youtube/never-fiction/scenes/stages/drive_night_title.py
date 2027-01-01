@@ -29,6 +29,8 @@ ZOOM = 14.0                                                                     
 EYE, SHIFT = .55, .090                                                                        # the camera's height (m), its lens shift in widths of the frame
 
 
+SPECK = (1666, 476, 1692, 504)                                                  # in the wide picture
+
 def crop():
     """The middle of the wide pictures and of their depth, under the names the film knows."""
     import depth as E
@@ -38,7 +40,11 @@ def crop():
         a = WIDE / f"final_title_mist{tag}_wide"
         if not a.with_suffix(".png").exists():
             print("not there yet:", a.name); continue
-        p = cv2.imread(str(a.with_suffix(".png"))); m = (p.shape[1] - 1920) // 2; assert m == SIDE and p.shape[0] == 1080, p.shape
+        p = cv2.imread(str(a.with_suffix(".png")))
+        x0, y0, x1, y1 = SPECK; q = p[y0:y1, x0:x1]; b = q.max(2)                            # the lamp's mirror in a far pane: a white speck that hangs in the mist
+        k = cv2.dilate((b.astype(int) - int(np.median(b)) > 14).astype(np.uint8), np.ones((3, 3), np.uint8))
+        if k.any(): p[y0:y1, x0:x1] = cv2.inpaint(q, k, 4, cv2.INPAINT_TELEA); cv2.imwrite(str(a.with_suffix(".png")), p)
+        m = (p.shape[1] - 1920) // 2; assert m == SIDE and p.shape[0] == 1080, p.shape
         o = WIDE / f"final_title_mist{tag}"; cv2.imwrite(str(o.with_suffix(".png")), p[:, m:-m])
         w = np.load(f"{a}.depth.npz")["w"]; n = (w.shape[1] - 3840) // 2; assert n == 2 * SIDE, w.shape; np.savez_compressed(f"{o}.depth.npz", w=w[:, n:-n])
         j = json.load(open(f"{a}.depth.json")); k = (1920 + 2 * SIDE) / 1920; j.update(camera=o.name, resolution=[3840, 2160], sensor_mm=36.0, shift_y=round(j["shift_y"] * k, 5)); json.dump(j, open(f"{o}.depth.json", "w"), indent=1)

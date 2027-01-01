@@ -23,6 +23,7 @@ from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 
 from bob import bob  # noqa: E402
+from fall import along, close_gaps, furrows, one_fall, over_the_parting, round_crown, skull  # noqa: E402
 from groom import groom, smooth, sparse, turned  # noqa: E402
 from solid import Field  # noqa: E402
 from tied import Head, stubble, tied  # noqa: E402
@@ -163,6 +164,7 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
         own = np.linalg.norm(a["skin"].astype(float) - np.array(json.loads(str(a["joints"]))["head"]), axis=1) < 0.20
         low = hd.o - [0.24, 0.24, 0.13]
         X, R, C = bob(P0, c0, hd, skin[own], Field([], [(skin[own], own_faces(skin_t, own))], low, hd.o + [0.24, 0.24, 0.26]), F, k["bob"], rng, s=samples, beside=held(cid, pose, d), log=log)
+        X = round_crown(X, skull(skin, np.array(json.loads(str(d["joints"]))["head"])), k.get("crown", 0.002), log=log)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
         log(f"  hair: {len(X)} hairs in {time.time() - t0:.0f} s: {path}")
@@ -273,11 +275,14 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
             C = np.array(k["tone"])[None, None] * v[:, None, None] * (1 + k.get("tips", 0.35) * smooth((S / S[:, -1:] - 0.45) / 0.55))[..., None]
     clear = 0.0012
     if long and not scarf:                                         # no ledge at the height of the chin; and clear of a light jumper, which would
-        from fall import one_fall                                  # glint through the strands wherever one dips into it
+        # glint through the strands wherever one dips into it
         X, clear = one_fall(X, head, log=log), 0.0034
         thin = sparse(X, big, np.flatnonzero(~inside))[big] * ~inside
         R = R * (1 + 0.8 * thin[:, None])
         log(f"  hair: {int((thin > 0.3).sum())} hairs in thin locks made stronger")
+    if long:
+        X, R, C, src = last_touch(X, R, C, d["skin"].astype(float), skin_t, head, bare, now, rng, k, log)
+        S, hang, need, inside = along(X), hang[src], need[src], inside[src]
     for _ in range(3):
         o = ~inside
         h, g = after.at(X[o])
@@ -300,6 +305,19 @@ def settle(cid, pose, name, samples=46, steps=240, many=1, wind=(0.0, 0.0), seed
     os.makedirs(os.path.dirname(path), exist_ok=True)
     np.savez(path, P=X.astype(np.float32), radius=R.astype(np.float32), colour=C.astype(np.float32))
     log(f"  hair: {len(X)} hairs settled in {time.time() - t0:.0f} s, lowest {X[..., 2].min():.3f}: {path}")
+
+
+def last_touch(X, R, C, skin, skin_t, head, bare, cloth, rng, k, log):
+    """Long hair seen from behind against a window or a lit wall: a round crown without a pale notch, fine grooves, no closed gaps."""
+    c = skull(skin, head)
+    if os.environ.get("KEEP_TOUCH"):                               # to try this step alone: fall_try.py
+        np.savez(os.environ["KEEP_TOUCH"], X=X, R=R, C=C)
+    own = np.linalg.norm(skin - c, axis=1) < 0.14
+    X = round_crown(X, c, k.get("crown", 0.007), log=log)
+    X, R, C, src = over_the_parting(X, R, C, c, skin[own], own_faces(skin_t, own), rng, log=log)
+    X = furrows(X, c, rng, bare, log=log)
+    X = close_gaps(X, R, np.vstack([P for P, _ in cloth]), rng, log=log)
+    return X, R, C, src
 
 
 def own_faces(T, keep):

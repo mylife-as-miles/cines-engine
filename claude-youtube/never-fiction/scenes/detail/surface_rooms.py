@@ -264,4 +264,5 @@ def evidence_table(cam=None):
         k = T.noise(T.warp(T.stretch(T.pos(), (0.05, 1.0, 1.0)), 0.01, 17), 700.0, 1, 0.5).ramp(0.69, 0.75) * T.noise(T.pos(), 9.0, 3).ramp(0.45, 0.65); T.lay(k * 0.30, tint=(1.35, 1.32, 1.26), gloss=k * 0.12).done()
 
 
-PLACES = {f.__name__: f for f in (drive_night, pavement, lockers, teaching_lab, hospital_bay, her_kitchen, friend_room, plain_room, student_room, evidence_table)}
+# her_kitchen is written but left out: most of its pictures were taken without wear, and a mark must not come and go between two shots
+PLACES = {f.__name__: f for f in (drive_night, pavement, lockers, teaching_lab, hospital_bay, friend_room, plain_room, student_room, evidence_table)}

@@ -282,7 +282,7 @@ def beam(bpy, lamp, body):
     half = door * math.tan(math.radians(cone / 2)) / d.y                                            # half the spot's width on the door
     lamp.data.energy, lamp.data.spot_blend, lamp.data.spot_size = watt * 0.42, 1.0, math.radians(cone * 1.35)
     core = g.spot("torch_core", at, watt * 0.95, col, mid - Vector((half * 0.42, 0, 0)), cone * 0.95, 1.0, r)
-    spill = g.spot("torch_spill", at, watt * 0.050, col, mid - Vector((half * 0.9, 0, 0.02)), 120, 1.0, r)
+    spill = g.spot("torch_spill", at, watt * 0.11, col, mid - Vector((half * 0.9, 0, 0.02)), 120, 1.0, r)
     V = np.array([(body.matrix_world @ v.co)[:] for v in body.data.vertices]) - np.array(at)
     u = V @ np.array(d)
     R = np.linalg.norm(V - u[:, None] * np.array(d)[None], axis=1)

@@ -489,12 +489,12 @@ CAMERAS = {
     "wall": dict(TVWALL, gains=dict(NIGHT, **seen("sea:0.1:0.3")).__or__(dict(street=0.0, out=0.0, hall=0.3, back=0.6)), states=STATES, show=("blind_down", "set"), near=NEARBY),
     "wall_day": dict(TVWALL, gains=dict(DAY, day=(1.7, 1.86, 2.12), sky=1.3), show=("blind_up", "set"), near=NEARBY),       # the same corner by winter daylight, the set dark
     "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
-    "chair": dict(BACK, gains=OFF),
+    "chair": dict(BACK, exposure=-1.8, gains=dict(OFF, hall=1.2)),
     "arm": dict(loc=(1.27, 1.22, 1.00), aim=(1.46, 2.25, 0.62), lens=45, focus="arm_focus", fstop=2.8, exposure=-1.1, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student"), before=things_for),
     # the same light from nearer by and from the right, so that it falls off along the shelf
     "shelf": dict(loc=(1.72, 2.38, 1.88), aim=(W - 0.10, 3.16, 1.565), lens=42, focus="pot", fstop=2.8, gains=dict(NIGHT, **seen("sea:-0.6:0.3")).__or__(dict(street=0.15, hall=0.05)), states=STATES, before=things_for,
                   light_at=dict(loc=(2.05, 1.84, 1.50), aim=(W - 0.10, 2.76, 1.62), watts=1.5, spread=66)),
-    "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=DAY, show=UP, before=things_for),
+    "day": dict(loc=(1.02, -0.70, 1.34), aim=(2.20, 2.40, 0.86), lens=30, focus="rucksack", fstop=4.0, gains=dict(DAY, day=(1.8, 1.96, 2.2), sky=1.2), show=UP, before=things_for),
     "wide": dict(loc=(1.00, -1.00, 1.30), aim=(2.53, 2.43, 0.97), lens=32, focus="duvet", fstop=4.0, gains=tv("sea"), states=STATES, before=things_for),
     "desk": dict(loc=(1.02, 2.72, 1.19), aim=(1.72, 3.66, 0.735), lens=42, focus="notebook", fstop=3.2, gains=tv("sea"), states=STATES, before=things_for),
 }

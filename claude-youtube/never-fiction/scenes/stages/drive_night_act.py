@@ -196,6 +196,33 @@ def shoot(a):
             x0, x1, y0, y1 = min(q.x for q in Q), max(q.x for q in Q), 1 - max(q.y for q in Q), 1 - min(q.y for q in Q)
             return tuple(float(min(max(v, 0.0), 1.0)) for v in (x0 - 0.02, y0 - 0.02, x1 + 0.02, y1 + 0.02))
 
+        def body():
+            """Her triangles in the picture (pixels): in her outline the red of her own lamps is taken back, so that she is not a car in two colours."""
+            w, h = res
+            O = []
+            C = np.array(cam.matrix_world.inverted())
+            f, sh = cam.data.lens / cam.data.sensor_width * w, cam.data.shift_y * w
+            dg = bpy.context.evaluated_depsgraph_get()
+            for q in her.parts:
+                if q.type != "MESH":
+                    continue
+                e = q.evaluated_get(dg)
+                me = e.to_mesh()
+                V = np.empty(len(me.vertices) * 3, np.float32)
+                me.vertices.foreach_get("co", V)
+                me.calc_loop_triangles()
+                F = np.empty(len(me.loop_triangles) * 3, np.int32)
+                me.loop_triangles.foreach_get("vertices", F)
+                P = V.reshape(-1, 3) @ np.array(C @ np.array(e.matrix_world))[:3, :3].T + (C @ np.array(e.matrix_world))[:3, 3]
+                z = np.maximum(-P[:, 2], 0.05)
+                X = np.stack([w / 2 + P[:, 0] / z * f, h / 2 - P[:, 1] / z * f + sh], 1)
+                T3 = np.clip(X[F.reshape(-1, 3)] * 8, -32000, 32000).round().astype(np.int16)     # in eighths of a pixel
+                T3 = T3[(z[F.reshape(-1, 3)] > 0.06).all(1)]
+                a_, b_ = T3[:, 1].astype(int) - T3[:, 0], T3[:, 2].astype(int) - T3[:, 0]
+                O.append(T3[np.abs(a_[:, 0] * b_[:, 1] - a_[:, 1] * b_[:, 0]) > 8])
+                e.to_mesh_clear()
+            return np.concatenate(O)
+
         passes = lambda t: [("car", ("all", "tail", "gold"), box(t), spp), ("light", ("head",), None, spp)]
     else:
         if act == "stairs":
@@ -242,6 +269,10 @@ def shoot(a):
             sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, 0.5
             os.environ["LAYERS_DIR"] = keep
             lt.layers(size, keep=f"part_{what}", box=bx)
+            if what == "car":
+                z = np.load(os.path.join(keep, f"part_{what}.npz"))
+                L = {n: z[n] for n in z.files}
+                np.savez(os.path.join(keep, f"part_{what}.npz"), BODY=body(), **L)
             os.replace(os.path.join(keep, f"part_{what}.npz"), done(what))
         print(f"ACT {act} picture {i}", flush=True)
     print("SHOOT total: act done", flush=True)
@@ -277,7 +308,12 @@ def mix(a):
                     z = np.load(f)
                     seen[i][what] = {n: z[n].astype(np.float32) for n in z.files}
                     for n, v in seen[i][what].items():
-                        if what == "light" and v.ndim == 3 and v.shape[:2] != (h, w):
+                        if n == "BODY":                                                       # her outline, 0..1
+                            k_ = np.zeros((h, w), np.uint8)
+                            for t3 in v.astype(np.int32):
+                                cv2.fillConvexPoly(k_, t3, 255, cv2.LINE_AA, 3)
+                            seen[i][what][n] = cv2.GaussianBlur(k_, (0, 0), 1.2)[..., None].astype(np.float32) / 255
+                        elif what == "light" and v.ndim == 3 and v.shape[:2] != (h, w):
                             seen[i][what][n] = np.maximum(cv2.resize(v, (w, h), interpolation=cv2.INTER_CUBIC), 0)
         return seen[i]
 
@@ -290,7 +326,11 @@ def mix(a):
             m = (e(np.arange(h) + 0.5, y0, y1, h)[:, None] * e(np.arange(w) + 0.5, x0, x1, w)[None])[..., None].astype(np.float32)
             m = m * m * (3 - 2 * m)
             b = lamps(t)
-            lin = lin * (1 - m) + (P["car"]["all"] + P["car"]["tail"] * b["tail"] + P["car"]["gold"] * b["gold"]) * m
+            red = P["car"]["tail"]
+            if "BODY" in P["car"]:                                                            # on her bumper less than half of her own red; her lamps themselves and the road keep it
+                lens = np.clip((red.max(2, keepdims=True) - 0.011) / 0.008, 0, 1)
+                red = red * (1 - P["car"]["BODY"] * (1 - lens) * (1 - float(gains.get("bumper", 0.35))))
+            lin = lin * (1 - m) + (P["car"]["all"] + red * b["tail"] + P["car"]["gold"] * b["gold"]) * m
             lin = lin + P["light"]["head"] * b["head"] * float(gains.get("head", 1.0))
         else:
             for n, v in P["light"].items():

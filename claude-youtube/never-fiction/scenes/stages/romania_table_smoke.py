@@ -95,32 +95,63 @@ def waves(seed, w):
     return np.array(M)
 
 
+STRANDS = ((-0.78, 0.17, 1.0), (0.02, 0.13, 0.55), (0.74, 0.20, 0.80))      # where in the band it is thick, how far, how much: a band is never even
+
+
+def _part(P, c, te, seed, lo, far):
+    """What the band does by itself once the column lets go of it: its strands move apart, and each rolls over as it is carried up. Laid on by when a speck
+    was given off, so the rolls travel with the smoke."""
+    h = P[..., 2].copy()
+    g = np.clip((h - lo) / far, 0, 1)
+    g = g * g * (3 - 2 * g)
+    a = np.linspace(0, 1, 8)
+    ph = np.random.default_rng(seed + 40).uniform(0, 6.283, 8)
+    slow = 0.75 + 0.35 * np.sin(1.7 * te + ph[0]) + 0.20 * np.sin(4.1 * te + ph[1])
+    for lam, amp, turn, q in ((0.074, 0.0080, 1.25, 2), (0.043, 0.0056, 2.10, 3), (0.027, 0.0022, 3.0, 4)):
+        om = 2 * math.pi * 0.165 / lam
+        th = om * te + 0.9 * np.sin(0.31 * om * te + ph[q + 2]) + turn * c[:, None] + ph[q]
+        A = amp * g * slow * (1 + 0.35 * c[:, None])
+        P[..., 0] += A * np.cos(th)
+        P[..., 1] += 0.7 * A * np.cos(th + 1.1)
+        P[..., 2] += 0.80 * A * np.sin(th)
+    wide = 0.0125 * g ** 1.4 * (1 + 0.3 * np.sin(2.3 * te + ph[7]))
+    P[..., 0] += wide * (c[:, None] + 0.25 * np.sin(3.1 * te + 2 * c[:, None]))
+    P[..., 1] += 0.5 * wide * c[:, None]
+
+
 def thickness(cam, project, coc, item, t, shape):
-    """How much smoke each line of sight goes through: (h, w), 1 = the straight thread over the ember."""
-    w, gone = item.get("speed", 0.17), item.get("gone", 0.235)
-    M, half = waves(item["seed"], w), item.get("half", 0.0034)
-    M[:, 5] *= item.get("wild", 1.8)
-    M[:, 7] -= item.get("early", 0.015)
-    D = np.array([item.get("draught", 0.022), 0.95, 0.7 + item["seed"], 2.1, 4.0 + item["seed"]])
-    lanes, many = 9, 760
-    age = np.linspace(0.0, 1.55 * gone / w, many)
+    """How much smoke each line of sight goes through: (h, w), 1 = the straight thread over the ember. A third of the way it is one fine band; then it grows wider
+    and weaker, comes apart into two or three threads that curl, and is gone at `gone` metres."""
+    w, gone = item.get("speed", 0.17), item.get("gone", 0.200)
+    M, half = waves(item["seed"], w), item.get("half", 0.0019)
+    M[:, 5] *= item.get("wild", 0.95)
+    M[:, 7] -= item.get("early", 0.0)
+    D = np.array([item.get("draught", 0.026), 0.95, 0.7 + item["seed"], 2.1, 4.0 + item["seed"]])
+    lanes, many = 25, 620
+    age = np.linspace(0.0, 1.75 * gone / w, many)
     c = np.linspace(-1, 1, lanes)
     P = np.zeros((lanes, many, 3))
-    tw = 0.5 * np.sin(0.8 * (t - age) + item["seed"])              # the band turns a little as the ash burns back
+    te = t - age
+    tw = 0.5 * np.sin(0.8 * te + item["seed"])                     # the band turns a little as the ash burns back
     P[..., 0] = half * c[:, None] * np.cos(tw)
     P[..., 1] = half * c[:, None] * np.sin(tw) + 0.3 * half * (1 - c[:, None] ** 2)
     _carry(P, age, float(t), M, w, D)
+    _part(P, c, te, item["seed"], item.get("lets_go", 0.046), 0.105)
     import cv2
-    n, m = 40, many * 5
+    n, m = 75, many * 6
     Q = np.stack([cv2.resize(P[..., i], (m, n), interpolation=cv2.INTER_CUBIC) for i in range(3)], -1)
     h = Q[..., 2]
     x, y, z = project(cam, Q.reshape(-1, 3) + np.array(item["at"]))
     big = cam["f"] / z                                             # pixels to a metre
     old = np.tile(np.linspace(0, age[-1], m), (n, 1)).ravel()
-    s = np.sqrt((big * (0.00034 + 0.0016 * np.clip(old - 0.35, 0, None) ** 1.2)) ** 2 + 0.55 ** 2 + (coc(cam, z) * 0.22) ** 2)
-    fade = (1 - np.clip((h.ravel() - 0.110) / (gone - 0.110), 0, 1)) ** 0.9 * np.clip(h.ravel() / 0.003, 0, 1)
+    s = np.sqrt((big * (0.00034 + 0.0021 * np.clip(old - 0.22, 0, None) ** 1.25)) ** 2 + 0.55 ** 2 + (coc(cam, z) * 0.22) ** 2)
+    f = np.clip((h.ravel() - 0.050) / (gone - 0.050), 0, 1)
+    fade = (1 - f * f * (3 - 2 * f)) ** 1.15 * np.clip(h.ravel() / 0.003, 0, 1)
+    at = np.linspace(-1, 1, n)
+    thick = 0.16 + sum(k * np.exp(-((at - a) / b) ** 2) for a, b, k in STRANDS)
+    fade = fade * np.repeat(thick / thick.mean(), m)
     out = np.zeros(shape, np.float64)
-    _lay(out, x, y, np.minimum(s, 9.0), fade)
+    _lay(out, x, y, np.minimum(s, 11.0), fade)
     k = float(np.median(big))
     per = n * m / age[-1] / (w * 1.05 * k)                         # specks to a pixel of the straight thread, and how wide it is there
     return out / (per / (2.5066 * math.hypot(k * 0.00085, 0.6)))

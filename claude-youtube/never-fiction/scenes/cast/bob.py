@@ -59,8 +59,12 @@ class Sheet:
         if len(A):
             g = g.copy()
             g[A, B] = g[a, b][cKDTree(p).query(np.stack([np.cos(A / self.n * 2 * np.pi) * 7, np.sin(A / self.n * 2 * np.pi) * 7, B * 1.0], 1))[1]]
-        g[:, :3] = 0.5 * g[:, :3] + 0.5 * g[:, :3].mean()            # one point at the crown
-        return gaussian_filter(g, soft, mode=("wrap", "nearest"))
+        g = gaussian_filter(g, soft, mode=("wrap", "nearest"))
+        ring = np.arange(self.m) + 0.5                               # one point at the crown, and round it ever less smoothing along the ring
+        for j in range(min(12, self.m)):
+            g[:, j] = gaussian_filter1d(g[:, j], 1.1 * 12 / ring[j] * (1 - smooth((ring[j] - 5) / 6)) + 1e-3, mode="wrap")
+        w = 1 - smooth((ring - 0.5) / 4)
+        return g * (1 - w) + g[:, :4].mean() * w
 
     def at(self, g, th, u):
         a, b = self.cell(th, u)
@@ -141,7 +145,7 @@ def bob(P, C, head, scalp, skin, cloth, k, rng, many=54000, s=46, beside=None, l
     # the cut: lower at the sides than behind; every lock its own length, every hair its own
     side = np.abs(np.sin(np.arctan2(X[:, 44, 0], X[:, 44, 1] - TOP[1])))
     hem = k.get("back", -0.060) + (k.get("side", -0.072) - k.get("back", -0.060)) * side ** 2
-    hem = hem + rng.uniform(-0.006, 0.009, n)[lock] + rng.normal(0, 0.0042, many) + 0.030 * rng.random(many) ** 2.5
+    hem = hem + rng.uniform(-0.007, 0.011, n)[lock] + rng.normal(0, 0.0050, many) + 0.034 * rng.random(many) ** 2.2
     S = along(X)
     below = X[..., 2] < hem[:, None]
     i = np.where(below.any(1), below.argmax(1), 63)
@@ -164,10 +168,17 @@ def bob(P, C, head, scalp, skin, cloth, k, rng, many=54000, s=46, beside=None, l
     sway = np.stack([np.sin(f * t + p[:, :1]), np.cos(0.8 * f * t + p[:, 1:])], -1) * 0.0011
     X[..., :2] += sway[lock] * smooth((t - 0.1) / 0.5)[None, :, None]
     X += gaussian_filter1d(rng.normal(0, 1, X.shape), 5.0, axis=1) * 0.0030 * (smooth((t - 0.05) / 0.5) * (0.35 + 0.65 * t))[None, :, None]
-    fly = rng.choice(many, 420, replace=False)
-    lift = rng.uniform(0.0008, 0.0045, 420)[:, None] * np.sin(np.pi * np.clip(t / rng.uniform(0.5, 1.1, 420)[:, None], 0, 1)) ** 2
+    high = np.argsort(depth + 0.25 * rng.random(many))              # those that lie outermost
+    fly = high[:int(0.12 * many)][rng.permutation(int(0.12 * many))[:k.get("loose", 620)]]
+    m_ = len(fly)
+    far = np.where(rng.random(m_) < 0.72, rng.uniform(0.0010, 0.0045, m_), rng.uniform(0.0045, 0.0120, m_))
+    a_, b_ = rng.uniform(0.05, 0.45, m_)[:, None], rng.uniform(0.35, 0.85, m_)[:, None]
+    lift = far[:, None] * np.sin(np.pi * np.clip((t - a_) / b_, 0, 1)) ** 1.5      # out of the outline and back into it
+    free = rng.random(m_) < 0.22                                   # and some end in the air
+    lift = np.where(free[:, None], far[:, None] * smooth((t - a_) / 0.55), lift)
     th, u, r = capsule(X[fly])
     X[fly] = shifted(X[fly], r, r + lift)
+    X[fly, :, 0] += (rng.normal(0, 0.0035, m_)[:, None] * np.sin(np.pi * t * rng.uniform(0.7, 1.6, m_)[:, None]))
     for _ in range(4):                                              # nothing in the skin, nothing in the clothes
         for f_, least in ((skin, 0.0009), (cloth, 0.0013)):
             h, g = at(f_, X)
@@ -175,7 +186,7 @@ def bob(P, C, head, scalp, skin, cloth, k, rng, many=54000, s=46, beside=None, l
             push[:, 1:-1] = np.maximum(push[:, 1:-1], 0.25 * push[:, :-2] + 0.5 * push[:, 1:-1] + 0.25 * push[:, 2:])
             X = X + g * push[..., None]
     R = np.full((many, s), k.get("thick", 0.000072)) * rng.uniform(0.75, 1.2, many)[:, None] * (0.35 + 0.65 * smooth((1 - t) / 0.22))[None]
-    R[fly] *= 0.6
+    R[fly] *= 0.8
     tone = np.einsum("nk,nkc->nc", w, np.median(C[lead], 1)[near])
     col = tone[:, None] * np.exp(0.10 * rng.standard_normal(n)[lock] + 0.13 * rng.standard_normal(many))[:, None, None] * (1 + 0.18 * smooth((t - 0.5) / 0.5))[None, :, None]
     short = resample(Y[fringe], s)

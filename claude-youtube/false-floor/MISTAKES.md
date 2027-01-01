@@ -101,6 +101,10 @@ new production; add to it after one.
 | A strip of light under a door was even and pure white and looked like a neon tube | A gap of light is uneven: brighter in one place, broken by the brush or the floor, and it lights the first centimetres in front of it |
 | Falling snow was drawn into the still picture, so some flakes would have hung in the air while others fell | Whatever moves in the shot must not be in the still layer behind it; compare the first and the last picture enlarged |
 | Two big pictures started into the same free memory, both grew to 5 GB a minute later, and the machine ended both of them | The line counts what running jobs will still need (`LINE_PEAK` in `tools/render_line.sh`), not only what is free at this moment |
+| A shot that moved in on a real person's photograph lost the photograph's lower edge near its end; it was approved because only the first picture and the middle were looked at closely | A photograph of a real person stays whole from the first to the very last picture: measure the four corners of the sheet in both, spare second included |
+| In an older shot only every fourth picture was drawn and the three between were mixed from their neighbours: two photographs lay over each other, a few pixels apart | Draw every picture of a move; the clip check looks for sharpness that rises and falls in a fixed beat |
+| Cigarette smoke drawn as one even line read as a cable, and steam with a sharp edge as a pen drawing | Smoke is fine and even only for the first third, then wider, weaker and parted, and it drifts; steam has no edge at all |
+| A small thing hidden from the camera alone left its shadow behind, a black spot on a pale door | What is taken out of a picture is taken out with its shadow |
 
 ## Protecting people
 
