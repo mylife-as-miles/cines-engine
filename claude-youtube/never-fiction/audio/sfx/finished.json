@@ -1,0 +1,187 @@
+{
+ "amb_candle": {
+  "kind": "bed",
+  "seconds": 24.0,
+  "lufs": -24.0,
+  "loudest": -20.1,
+  "quietest": -45.8,
+  "true_peak": -9.7
+ },
+ "amb_cutlery_far": {
+  "kind": "bed",
+  "seconds": 24.0,
+  "lufs": -24.0,
+  "loudest": -17.6,
+  "quietest": -120.7,
+  "true_peak": -4.3
+ },
+ "amb_tubes": {
+  "kind": "bed",
+  "seconds": 24.0,
+  "lufs": -24.0,
+  "loudest": -22.7,
+  "quietest": -25.6,
+  "true_peak": -16.2
+ },
+ "amb_tv_wall": {
+  "kind": "bed",
+  "seconds": 24.5,
+  "lufs": -24.0,
+  "loudest": -16.4,
+  "quietest": -42.6,
+  "true_peak": -8.3
+ },
+ "sfx_cup": {
+  "kind": "shot",
+  "seconds": 0.28,
+  "lufs": -14.2,
+  "loudest": -14.2,
+  "quietest": -14.2,
+  "true_peak": -0.8,
+  "peak_at": 0.002
+ },
+ "sfx_curtain": {
+  "kind": "shot",
+  "seconds": 3.45,
+  "lufs": -27.5,
+  "loudest": -22.9,
+  "quietest": -57.4,
+  "true_peak": -0.8,
+  "peak_at": 1.752
+ },
+ "sfx_door_shut": {
+  "kind": "shot",
+  "seconds": 2.1,
+  "lufs": -23.6,
+  "loudest": -20.0,
+  "quietest": -62.2,
+  "true_peak": -0.5,
+  "peak_at": 0.99
+ },
+ "sfx_folder": {
+  "kind": "shot",
+  "seconds": 0.42,
+  "lufs": -21.8,
+  "loudest": -21.8,
+  "quietest": -21.8,
+  "true_peak": -1.0,
+  "peak_at": 0.059
+ },
+ "sfx_key_turn": {
+  "kind": "shot",
+  "seconds": 0.73,
+  "lufs": -15.4,
+  "loudest": -14.4,
+  "quietest": -18.1,
+  "true_peak": -0.8,
+  "peak_at": 0.449
+ },
+ "sfx_lamp": {
+  "kind": "shot",
+  "seconds": 0.56,
+  "lufs": -17.4,
+  "loudest": -16.1,
+  "quietest": -19.2,
+  "true_peak": -1.0,
+  "peak_at": 0.282
+ },
+ "sfx_page_1": {
+  "kind": "shot",
+  "seconds": 1.11,
+  "lufs": -18.9,
+  "loudest": -17.7,
+  "quietest": -43.8,
+  "true_peak": -0.1,
+  "peak_at": 0.244
+ },
+ "sfx_page_2": {
+  "kind": "shot",
+  "seconds": 0.95,
+  "lufs": -15.2,
+  "loudest": -13.7,
+  "quietest": -22.9,
+  "true_peak": -0.7,
+  "peak_at": 0.046
+ },
+ "sfx_phone_down": {
+  "kind": "shot",
+  "seconds": 0.37,
+  "lufs": -17.6,
+  "loudest": -17.6,
+  "quietest": -17.6,
+  "true_peak": -1.0,
+  "peak_at": 0.041
+ },
+ "sfx_phone_wood": {
+  "kind": "shot",
+  "seconds": 0.69,
+  "lufs": -11.5,
+  "loudest": -10.8,
+  "quietest": -12.8,
+  "true_peak": -1.0,
+  "peak_at": 0.198
+ },
+ "sfx_phone_wood_long": {
+  "kind": "shot",
+  "seconds": 3.87,
+  "lufs": -12.7,
+  "loudest": -10.3,
+  "quietest": -78.2,
+  "true_peak": -1.0,
+  "peak_at": 0.081
+ },
+ "sfx_pin": {
+  "kind": "shot",
+  "seconds": 0.29,
+  "lufs": -19.5,
+  "loudest": -19.5,
+  "quietest": -19.5,
+  "true_peak": -1.0,
+  "peak_at": 0.029
+ },
+ "sfx_screen_off": {
+  "kind": "shot",
+  "seconds": 0.31,
+  "lufs": -20.8,
+  "loudest": -20.8,
+  "quietest": -20.8,
+  "true_peak": -0.8,
+  "peak_at": 0.004
+ },
+ "sfx_slips": {
+  "kind": "shot",
+  "seconds": 6.48,
+  "lufs": -19.8,
+  "loudest": -15.7,
+  "quietest": -27.7,
+  "true_peak": -1.0,
+  "peak_at": 2.353
+ },
+ "sfx_tube_on": {
+  "kind": "shot",
+  "seconds": 2.43,
+  "lufs": -15.6,
+  "loudest": -12.5,
+  "quietest": -44.4,
+  "true_peak": -1.0,
+  "peak_at": 0.537
+ },
+ "sfx_tube_on2": {
+  "kind": "shot",
+  "seconds": 2.33,
+  "lufs": -12.2,
+  "loudest": -9.1,
+  "quietest": -42.6,
+  "true_peak": -0.9,
+  "peak_at": 0.46
+ },
+ "sfx_tube_on3": {
+  "kind": "shot",
+  "seconds": 2.79,
+  "lufs": -15.5,
+  "loudest": -11.5,
+  "quietest": -42.2,
+  "true_peak": -1.0,
+  "peak_at": 0.788
+ }
+}

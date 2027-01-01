@@ -159,7 +159,7 @@ def snow(cam, item, layers, t, out, bright=1.0):
     (xa, xb), (ya, yb), (za, zb) = item["box"]
     u = rng.random((n, 8))
     y = ya + (yb - ya) * u[:, 1] ** 1.25
-    v = 0.62 + 0.45 * u[:, 3]
+    v = 0.44 + 0.36 * u[:, 3]
     P = np.stack([xa + (xb - xa) * np.mod(u[:, 0] + 0.16 * v * t / (xb - xa), 1.0), y, za + np.mod((zb - za) * u[:, 2] - v * t, zb - za)], 1)
     ph = 6.28 * u[:, 4]
     w = 1.3 + 1.6 * u[:, 5]
@@ -196,10 +196,10 @@ def snow(cam, item, layers, t, out, bright=1.0):
 
 
 # ---------------------------------------------------------------- steam and smoke
-def _tile(seed, n=256):
-    """A picture of soft noise that joins at all its edges."""
+def _tile(seed, n=256, fine=5):
+    """A picture of soft noise that joins at all its edges; `fine` octaves of detail."""
     y, x = np.mgrid[0:n, 0:n] / n
-    a = [fractal(x * 4 + 9 * seed + 4 * i, y * 4 + 4 * j, 700 + seed, 5, 0.55) for i, j in ((0, 0), (-1, 0), (0, -1), (-1, -1))]
+    a = [fractal(x * 4 + 9 * seed + 4 * i, y * 4 + 4 * j, 700 + seed, fine, 0.55) for i, j in ((0, 0), (-1, 0), (0, -1), (-1, -1))]
     u, v = smooth(x), smooth(y)
     return ((a[0] * (1 - u) + a[1] * u) * (1 - v) + (a[2] * (1 - u) + a[3] * u) * v).astype(np.float32)
 
@@ -207,11 +207,11 @@ def _tile(seed, n=256):
 _TILES = {}
 
 
-def _look(seed, u, v):
+def _look(seed, u, v, fine=5):
     """Read a tile at u, v (any numbers)."""
-    if seed not in _TILES:
-        _TILES[seed] = _tile(seed)
-    T = _TILES[seed]
+    if (seed, fine) not in _TILES:
+        _TILES[seed, fine] = _tile(seed, fine=fine)
+    T = _TILES[seed, fine]
     n = T.shape[0]
     x, y = np.mod(u, 1.0) * n, np.mod(v, 1.0) * n
     i, j = np.floor(x).astype(int), np.floor(y).astype(int)
@@ -259,14 +259,20 @@ def smoke(cam, item, layers, t, out, bright=1.0):
     u, v = _pane_uv(cam, item, a, b, c, d)
     s, up = item["seed"], item.get("speed", 0.20) * t / item["high"]
     vv = v[:, :1]
+    one = np.ones_like(vv)
+    dv = np.minimum(np.gradient(vv[:, 0]), -1e-6)[:, None]         # v falls from row to row
     I = np.zeros(u.shape)
-    for i, (amp, w0, a0, ph) in enumerate(((0.20, 0.0060, 1.0, 0.0), (0.24, 0.0042, 0.75, 0.31), (0.27, 0.0050, 0.40, 0.67))):
-        loose = smooth((vv - 0.16) / 0.62)
-        cx = 0.5 + loose * amp * 1.5 * _look(s + i, 0.10 * np.ones_like(vv) + 0.11 * i, 0.55 * vv - 0.60 * up) + 0.05 * vv * math.sin(0.5 * t + s) + smooth((vv - 0.10) / 0.3) * amp * 0.50 * _look(s + 5 + i, 0.37 * np.ones_like(vv) + 0.2 * i, 1.7 * vv - 1.9 * up)
-        bend = np.abs(np.gradient(cx[:, 0], np.maximum(np.gradient(vv[:, 0]), 1e-6) if vv[-1, 0] > vv[0, 0] else np.minimum(np.gradient(vv[:, 0]), -1e-6)))[:, None]
-        w = w0 + 0.030 * np.clip(vv - 0.10, 0, 1) ** 1.4
-        I += a0 * np.exp(-((u - cx) / w) ** 2) * (w0 / w) ** 0.72 * (1 + 0.9 * np.clip(bend, 0, 1.2)) * (1 if i == 0 else smooth((vv - 0.14) / 0.2))
-    env = smooth(v / 0.012) * (1 - smooth((v - 0.35) / 0.62))
+    for i, (amp, w0, a0) in enumerate(((0.20, 0.0060, 1.0), (0.24, 0.0045, 0.70), (0.27, 0.0050, 0.45))):
+        loose = smooth((vv - 0.12 - 0.03 * i) / 0.60)
+        roll = smooth((vv - 0.22 - 0.03 * i) / 0.35)
+        cx = (0.5 + 0.06 * vv * math.sin(0.5 * t + s) + loose * amp * 1.7 * _look(s + 7 * i, 0.37 * one + 0.11 * i, 0.30 * vv - 0.33 * up, 2)
+              + roll * amp * 0.95 * _look(s + 5 + 7 * i, 0.21 * one + 0.2 * i, 0.85 * vv - 0.94 * up, 2))
+        slope = np.gradient(cx[:, 0])[:, None] / dv
+        w = w0 + 0.034 * np.clip(vv - 0.08, 0, 1) ** 1.35
+        across = (u - cx) / np.sqrt(1 + (0.45 * slope) ** 2)       # a thread that leans is no thicker than one that stands
+        line = np.exp(-(across / w) ** 2) + 0.28 * np.exp(-((across - 1.6 * w * np.tanh(3.0 * slope)) / (2.6 * w)) ** 2) * roll
+        I += a0 * line * (w0 / w) ** 0.80 * (1 + 0.5 * np.clip(np.abs(slope), 0, 1.0)) * (1 if i == 0 else smooth((vv - 0.13 - 0.03 * i) / 0.2))
+    env = smooth(v / 0.012) * (1 - smooth((v - 0.30) / 0.66))
     I = (I * env * item["strength"] * bright)[..., None] * np.array(item["colour"])
     out[c:d, a:b] += disc_blur(I.astype(np.float32), r) * see[..., None]
 

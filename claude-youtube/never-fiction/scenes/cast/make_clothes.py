@@ -119,7 +119,8 @@ def tighten(s, piece, length, body, log=print, stages=10, steps=36):
     return s.x
 
 
-def drape(w, cid, pose, name, log=print, seconds=1.4, settle=300, save=True):
+def drape(w, cid, pose, name, log=print, seconds=None, settle=300, save=True):
+    """seconds: how long the body takes from the A pose into this one; if not given, longer the further it has to go."""
     r = garment(w, name)
     if r.get("over"):
         last = w.P if pose == "a" else np.load(os.path.join(OUT, "cloth", f"{cid}-{pose}.npz"))["frames"][-1].astype(float)
@@ -140,6 +141,11 @@ def drape(w, cid, pose, name, log=print, seconds=1.4, settle=300, save=True):
         x = C.run([body], settle, label=f"{name} settles", quiet=r.get("quiet", 2.0))
     else:
         B, F, shift = moving(w, cid, pose, r["pad"])
+        if seconds is None:
+            m = w.arm < 0.5 if name == "trousers" else np.ones(len(w.P), bool)
+            far = np.linalg.norm(B[-1][:len(w.P)] - B[0][:len(w.P)], axis=1)[m].max()
+            seconds = float(np.clip(0.35 + 1.5 * far, 0.5, 1.5))
+            log(f"  {name}: the body goes {far:.2f} m, in {seconds:.1f} s")
         s.body, s.faces, s.x = B[0], F, s.x + shift
         if belt:
             tighten(s, *belt, B[0], log)

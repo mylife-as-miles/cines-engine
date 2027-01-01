@@ -33,6 +33,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import setkit as sk  # noqa: E402
+import drive_night_depth as dp  # noqa: E402
 import drive_night_geo as g  # noqa: E402
 import drive_night_light as lt  # noqa: E402
 import drive_night_mats as mt  # noqa: E402
@@ -67,7 +68,10 @@ CAMERAS = {
     "shelf": aimed((0.60, 2.62, 1.22), (0.03, 1.30, 1.02), 45, 0.0, 2.8, "f_shelf", state="night"),
 }
 for c in CAMERAS.values():
-    c["final_res"] = (1920, 1080)
+    c["final_res"] = (1280, 720)
+for q in ("landing police", "door_line evening", "front_door night", "key night", "guest night", "mat night", "mat police"):    # the names of design/SHOTPLAN.md
+    n, s = q.split()
+    CAMERAS[f"{n}_{s}"] = dict(CAMERAS[n], base=n, state=s)
 
 SPOTS = {                                                  # x, y, floor, the way they face (degrees right of +y)
     "landing": dict(officer_a=(0.84, 4.70, UP, 28.0)),
@@ -250,7 +254,8 @@ def stand(n):
 
 
 def dress(n):
-    state = os.environ.get("STATE") or CAMERAS[n].get("state", "night")
+    """Turn the hall to the state of this camera (a name of CAMERAS, or of the plan)."""
+    state, n = os.environ.get("STATE") or CAMERAS[n].get("state", "night"), CAMERAS[n].get("base", n)
     k = STATES[state]
     door = pose(n, float(os.environ.get("AT", STILL.get(n, 0.0))), state)
     lt.use(k["groups"])
@@ -262,17 +267,16 @@ def dress(n):
     for name in ("front_door_blue", "blue_in"):                                                  # an open door has the street itself, not its picture in the glass
         bpy.data.objects[name].hide_render = "blue" not in k["groups"] or door > 30
     stand(n)
-    return state, door
+    return n, state, door
 
 
 def clay_state(n, c):
-    dress(n)
+    dress(n if n in CAMERAS else "stairs")
 
 
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
     sc = bpy.context.scene
-    n = sc.camera.get("stage_camera", "stairs")
-    state, door = dress(n)
+    n, state, door = dress(sc.camera.get("stage_camera", "stairs"))
     sc.camera.data.shift_y = CAMERAS[n].get("shift_y", 0.0)
     sc.camera.data.clip_start = 0.02
     bpy.context.view_layer.update()
@@ -283,3 +287,6 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
     mix["pane"] = mix.get("pane", 1.0) * max(0.12, 1.0 - door / 45.0)                            # the glass turns away from the street as the door opens
     mix.update({a.split(":")[0]: float(a.split(":")[1]) for a in os.environ.get("MIX", "").split(",") if ":" in a})
     lt.develop(L, mix, path, exposure, halo=((4, 0.03), (16, 0.03), (60, 0.025)))
+    name = os.path.splitext(os.path.basename(path))[0]
+    if name.startswith("final_"):
+        dp.save(os.path.dirname(os.path.abspath(path)), name.replace("final_", ""), "shared_hall", solid=("glass",))

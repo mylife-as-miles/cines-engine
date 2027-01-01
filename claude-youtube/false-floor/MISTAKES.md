@@ -59,6 +59,8 @@ new production; add to it after one.
 | A rebuilt figure did not appear because light layers were cached | Delete caches after changing a model |
 | The disk filled during final encodes | Delete segments and encoder logs; they can be made again |
 | The start time of a borrowed footage excerpt was never written down | Record every excerpt's source and in-point as it is cut |
+| The privacy check skipped two words of its list, because their lines lacked "kind =", and still said "0 hits" | A guard stops when it cannot read something. The tool now refuses such a line. And a check that finds nothing is tried once on a text that must fail |
+| Jobs waited in line while a quarter of the processor stood idle | Watch the real load, not a fixed number of places; short jobs that draw nothing get a lane of their own |
 | The YouTube and reference sites could not be reached at first | Check network access at the start and ask for files |
 
 ## Protecting people

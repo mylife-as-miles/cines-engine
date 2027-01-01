@@ -107,6 +107,8 @@ def materials():
         "case trim": room.kr.plastic("case trim", (0.016, 0.018, 0.020), 0.38, 0.5), "zip": room.ware.k_plain("zip tape", (0.014, 0.016, 0.018), 0.85, scale=500.0), "zip metal": room.ware.metal("zip metal", (0.480, 0.470, 0.440), 0.25, (0.16, 0.14, 0.11), 0.6, False),
         "twine": room.ware.k_plain("twine", (0.440, 0.320, 0.170), 0.9, var=0.35, scale=900.0, bump=0.9, dist=0.0012), "wheel": room.kr.plastic("wheel", (0.022, 0.022, 0.024), 0.5, 0.9)})
     M["scarf"].node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.7
+    M.update({"moss scarf": soft.knit("moss scarf", (0.060, 0.078, 0.034), (0.090, 0.108, 0.050), 0.0060), "hanger": room.ware.varnish("hanger wood", (0.420, 0.250, 0.115), (0.190, 0.090, 0.036), 0.32, (0.520, 0.350, 0.190), 1.6, 1.3),
+              "thread red": room.ware.k_plain("red thread", (0.330, 0.020, 0.018), 0.85, scale=900.0), "thread white": room.ware.k_plain("white thread", (0.720, 0.690, 0.610), 0.85, scale=900.0)})
 
 
 # ---------------------------------------------------------------- the coat
@@ -302,31 +304,30 @@ def belt(h):
         h.patch("coat_belt_end", X, Y, 0.0120 + 0.0045 * s_ + 0.0050 * np.sin(q * 5.0 + 1.0) * (1 - q) + 0.004 * (t - 0.5) * s_, t=0.0042)
 
 
-def scarf(p, h):
-    """A long soft scarf thrown over the same hook, on top of the coat; its halves hang unevenly down the front."""
-    w, L = 0.300, 1.780
+def scarf(p, h=None, m="scarf", w=0.300, L=1.780, slip=0.13):
+    """A long soft scarf thrown over a hook, its halves hanging unevenly; `h`: the coat it lies on, or nothing but the wall."""
     V, F, uv, nu, nv = k.sheet(w, L, 0.0125, seed=41)
-    u, s = V[:, 0] / w, V[:, 1] + 0.13                             # s = 0 on the hook; the long half below it
+    u, s = V[:, 0] / w, V[:, 1] + slip                             # s = 0 on the hook; the long half below it
     fold = 0.0105 * np.sin(u * 2 * math.pi * 3.5)
     a = np.abs(s)
     sg = np.where(s < 0, -1.0, 1.0)
     open_ = smooth((a - 0.05) / 0.40)
     x = sg * (0.014 + 0.070 * smooth(a / 0.25)) + u * w * (0.10 + 0.34 * open_)
-    y = 0.150 + 0.020 * open_ + u * 0.040 * (1 - open_) + fold * (1 - 0.3 * open_) + 0.014 * sg
+    y = (0.150 if h else 0.072) + 0.020 * open_ + u * 0.040 * (1 - open_) + fold * (1 - 0.3 * open_) + 0.014 * sg
     z = 0.040 - np.sqrt(a ** 2 + 0.014 ** 2) * 0.985
     q = np.stack([x, y, z], 1)
     row = np.argsort(np.abs(s))[:nu]                               # the row over the hook
     row = row[np.argsort(u[row])]
     to = np.stack([np.zeros(nu), 0.066 + 0.030 * np.linspace(-1, 1, nu) + 0.004 * np.sin(np.linspace(0, 1, nu) * 2 * math.pi * 4), 0.012 + 0.005 * np.cos(np.linspace(0, 1, nu) * 2 * math.pi * 4)], 1)
-    own = np.stack([p[1] - h.P[:, 1], h.P[:, 0] - room.X0, h.P[:, 2] - p[2]], 1)      # the coat, back in its own frame
-    P = k.drape("scarf", q, F, [(own, h.all, 0.0050, 18.0)] + behind(p), frames=80, pins=row, pin_to=to, rest=V,
+    own = [(np.stack([p[1] - h.P[:, 1], h.P[:, 0] - room.X0, h.P[:, 2] - p[2]], 1), h.all, 0.0050, 18.0)] if h else []      # the coat, back in its own frame
+    P = k.drape(m.replace(" ", "_"), q, F, own + behind(p), frames=80, pins=row, pin_to=to, rest=V,
                 cloth=dict(mass=0.30, tension_stiffness=14.0, compression_stiffness=10.0, shear_stiffness=3.0, bending_stiffness=0.7, air_damping=2.5, quality=9),
                 collide=dict(distance_min=0.0040, use_self_collision=True, self_distance_min=0.0055, collision_quality=4))
     W = to_hall(P, p)
-    ob = k.mesh("scarf", W, F, M["scarf"], uv=uv)
+    ob = k.mesh("scarf", W, F, M[m], uv=uv)
     k.solid(ob, 0.0052, 0.0)
     k.subdiv(ob)
-    soft.fringe(W, nu, nv, "scarf", every=2, length=0.070, seed=9)
+    soft.fringe(W, nu, nv, m, every=2, length=0.070, seed=9)
     return ob
 
 
@@ -443,10 +444,10 @@ def suitcase(x, y, turn):
 
 
 # ---------------------------------------------------------------- the parcel
-def parcel(x, y, turn, size=(0.285, 0.205, 0.118), lean=(0.0, 0.0)):
+def parcel(x, y, turn, size=(0.285, 0.205, 0.118), lean=(0.0, 0.0), z=0.0):
     """A box in brown paper: soft edges, one end folded as people fold it, twine both ways and a bow."""
     sx, sy, sz = size
-    g = k.empty("parcel_at", (x, y, 0.0005), turn, tilt=lean)
+    g = k.empty("parcel_at", (x, y, z + 0.0005), turn, tilt=lean)
     V, F = k.ball_geo(1.0, 240, 120)
     u = V / np.linalg.norm(V, axis=1, keepdims=True)
     q = u / np.max(np.abs(u), axis=1, keepdims=True)               # the sphere pushed out onto a cube, then its edges let down
@@ -488,5 +489,37 @@ def parcel(x, y, turn, size=(0.285, 0.205, 0.118), lean=(0.0, 0.0)):
     for b in bow:
         k.tube("twine_bow", k.curve(np.array(b) + k0, 8), rt, M["twine"], 8, parent=g)
     k.mesh("twine_knot", *k.place_all(*k.ball_geo(1.0, 20, 12), loc=tuple(k0 + (0, 0, 0.002)), scale=(0.0046, 0.0040, 0.0034)), M["twine"], parent=g)
-    k.empty("parcel_mark", (x, y, sz))
+    k.empty("parcel_mark", (x, y, z + sz))
     return g
+
+
+# ---------------------------------------------------------------- where her coat was
+def hanger(p, tilt=2.2, turn=5.0):
+    """The wooden hanger her coat was on, left on its hook: a bent bar as thick as a thumb, a wire hook over the prong. It hangs along the wall."""
+    g = k.empty("hanger_at", tuple(p), 0.0)
+    g.rotation_euler = (math.radians(tilt), 0, math.radians(turn))
+    t = np.linspace(-1, 1, 41)
+    P = np.stack([0.010 * t ** 2, 0.212 * t, -0.078 - 0.072 * np.abs(t) ** 1.55], 1)
+    w = np.interp(np.abs(t), (0, 0.12, 0.80, 1.0), (0.030, 0.034, 0.024, 0.013))
+    k.soften(k.sweep("hanger_bar", P, np.stack([k.rrect(0.0125 * (1 if abs(q) < 0.9 else 0.8), w_, 0.0045, 4) for q, w_ in zip(t, w)]), M["hanger"], up=(0, 0, 1), parent=g), 0.001, 1)
+    a = np.linspace(math.radians(-62), math.radians(205), 26)
+    r = 0.0165
+    H = np.stack([np.zeros(26), r * np.sin(a) * -1.0, 0.0022 - r + r * np.cos(a)], 1)
+    H = np.concatenate([H, k.curve([H[-1], (0, 0.006, -0.040), (0, 0.0, -0.052), (0, 0.0, -0.076)], 6)[1:]])
+    k.tube("hanger_hook", H, 0.00165, M["zip metal"], 10, parent=g)
+    k.empty("hook_mark", tuple(np.asarray(p) + (0.0, 0.0, -0.075)))
+    return g
+
+
+def door_key(p):
+    """The spare key on a loop of red and white thread."""
+    x, y, z = p
+    an = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    for c, ph in (("thread red", 0.0), ("thread white", math.pi)):
+        L = np.stack([np.full(40, x) + 0.0010 * np.cos(an * 14 + ph), y + 0.0085 * np.sin(an) * (1 - 0.45 * np.cos(an)) + 0.0010 * np.sin(an * 14 + ph), z - 0.030 + 0.033 * np.cos(an)], 1)
+        k.tube("key_thread", L, 0.00085, M[c], 6, closed=True)
+    g = k.empty("spare_key_at", (x, y, z - 0.064), 0.0)
+    g.rotation_euler = (0.06, 0, math.radians(14))
+    a = np.linspace(0, 2 * np.pi, 28, endpoint=False)
+    k.tube("spare_key_bow", np.stack([np.zeros(28), 0.0098 * np.cos(a), -0.008 + 0.0088 * np.sin(a)], 1), 0.0014, M["key"], 8, parent=g, closed=True)
+    k.block("spare_key_blade", (0.0020, 0.0064, 0.034), (0, 0, -0.033), M["key"], 0.0005, parent=g)

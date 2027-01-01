@@ -146,6 +146,14 @@ def at_rest(sk, y=27):
     return Pose(st, f, want, dict(left=EASY, right=fingers(22, 33, 12)), note=at_rest.__doc__)
 
 
+def about_to_go(sk):
+    """Standing with the coat on, about to leave: elbows easily bent, the right hand before the hip, the left one lower."""
+    k, st, f, want = standing(sk, "r")
+    st.update({**arms("l", upperarm=(-6, 23, 10), lowerarm=(0, 0, 6), hand=(-8, 0, -4)),
+               **arms("r", upperarm=(-5, 24, 13), lowerarm=(0, 0, -9), hand=(-10, 0, -2)), "head": (6, 1, -5)})
+    return Pose(st, f, want, dict(left=EASY, right=fingers(26, 36, 14)), note=about_to_go.__doc__)
+
+
 def worktop_lean(sk, edge=0.345, top=0.905):
     """At a kitchen window at night, both hands on the edge of the worktop, looking out."""
     k, st, f, want = standing(sk, "l", lean=-9)
@@ -275,7 +283,7 @@ def reaches(sk, seat=0.455, top=0.742, edge=0.180, phone=(-0.100, -0.565)):
                 reaches.__doc__, {"seat": [[-0.19, -0.24, seat - 0.04], [0.19, 0.19, seat]], "table": [[-0.60, -1.20, top - 0.03], [0.60, -edge, top]]})
 
 
-OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "hall": hair_out, "window": worktop_cup, "table": reaches},
+OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall": hair_out, "window": worktop_cup, "table": reaches},
       "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "walk": walking},
       "partner": {"window": worktop_lean, "phone": phone_ear},
       "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r")},

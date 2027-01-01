@@ -558,6 +558,16 @@ def only(tag, fn):
     return r
 
 
+def carried(R, fn):
+    """Run a builder, then carry everything it made by the matrix R: a door swung open, a road brought to stand before another house."""
+    was = set(bpy.data.objects)
+    r = fn()
+    for o in set(bpy.data.objects) - was:
+        if o.parent is None:
+            o.matrix_basis = R @ o.matrix_basis
+    return r
+
+
 def spot(who, at, facing, name=None):
     """A place kept free for a person: feet at `at` (z = the floor; for one who sits the floor under the seat), looking along `facing`
     degrees from +y, counter-clockwise. The cast stand on z = 0 and look along -y, so this empty's turn is what their holder takes."""

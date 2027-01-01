@@ -17,7 +17,7 @@ People will click because of the television show. They should leave remembering 
 | Real footage and voices | Catalogued with rights (`archive/CATALOGUE.md`); the files themselves are not here yet |
 | Script | The final words in `script/script.json`, readable in `script/THE_SCRIPT.md`; the three versions they came from in `script/treatments/`. Nothing is recorded until the author says yes to them |
 | Shot plan | `design/SHOTPLAN.md`, made from the script by `script/tools/shots.py` |
-| Packaging | Titles and thumbnail hooks in `design/PACKAGING.md` |
+| Packaging | Titles and thumbnail hooks in `design/PACKAGING.md`, description with chapters, help lines and sources in `design/DESCRIPTION.md` |
 | Places, people, graphics, music | Being built |
 
 ## How it is built

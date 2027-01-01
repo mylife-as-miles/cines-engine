@@ -866,14 +866,100 @@ def under_belt(G, gap=0.0030, slope=1.1, reach=0.075, rounds=3):
     print(f"  belt: {int((over * (w > 0) > 0.0005).sum())} points of the coat drawn in under it, at most {float(np.maximum(over * w, 0).max()) * 1000:.0f} mm")
 
 
-def wrap_ready(G, out=0.0036):
-    """A belt lies on the coat with its whole thickness, and is not half sunk into it."""
+def soft_belt(G, worn=0.050, seed=4):
+    """A belt of soft wool: flat across, worn a little lower in the middle of the back than at the loops, not quite level, and
+    with a few slanting pulls in it where it was drawn tight."""
+    rng = np.random.default_rng(seed)
+    m = G.piece == G.names.index("belt")
+    v, first = np.unique(G.T[m].ravel(), return_index=True)
+    q = G.K[m][:, :, :2].reshape(-1, 2)[first]
+    G.info["belt"]["worn"] = worn
+    step, lo, mid = 0.012, q[:, 0].min(), (q[:, 1].min() + q[:, 1].max()) / 2
+    x, y = (q[:, 0] - lo) / step, q[:, 1] - mid
+    n = int(x.max()) + 2
+    i, f = x.astype(int), (x - x.astype(int))[:, None]
+    A, B = np.zeros((n, 2, 2)), np.zeros((n, 2, 3))
+    R = np.stack([np.ones(len(y)), y], 1)
+    for j, w in ((i, 1 - f[:, 0]), (i + 1, f[:, 0])):
+        np.add.at(A, j, w[:, None, None] * R[:, :, None] * R[:, None, :])
+        np.add.at(B, j, w[:, None, None] * R[:, :, None] * G.P[v][:, None, :])
+    C = np.linalg.solve(A + np.eye(2) * 1e-9, B)                     # its middle line, and the way across it
+    for k, rounds in ((0, 3), (1, 8)):
+        for _ in range(rounds):
+            C[1:-1, k] = 0.25 * C[:-2, k] + 0.5 * C[1:-1, k] + 0.25 * C[2:, k]
+    u = lo + step * np.arange(n)
+    c = C[:, 0].mean(0)
+    o = unit((C[:, 0] - c) * (1, 1, 0))                              # outward
+    C[:, 0, 2] += -0.0085 * np.exp(-((u - 0.015) / 0.10) ** 2) + 0.010 * u + 0.0016 * np.sin(u * 31 + 1.0)
+    C[:, 0] += o * (0.0016 * np.sin(u * 23 + 0.4) + 0.0010 * np.sin(u * 47))[:, None]
+    C[:, 1] = unit(C[:, 1]) + o * (0.10 * np.sin(u * 19 + 2.0) + 0.05 * np.sin(u * 41))[:, None]
+    C[:, 1] = unit(C[:, 1])
+    D_ = C[i] * (1 - f[:, :, None]) + C[i + 1] * f[:, :, None]
+    y = y * worn / G.info["belt"]["width"]
+    up = np.zeros(len(v))
+    for at_, lean, w, a in ((-0.062, 0.9, 0.0075, 0.0024), (0.038, -1.2, 0.0060, 0.0020), (0.090, 0.7, 0.0080, 0.0022), *((x_, rng.uniform(-1, 1), 0.007, 0.0014) for x_ in rng.uniform(-0.3, 0.3, 4))):
+        d = (q[:, 0] - at_ - lean * y) / w
+        up += a * (np.exp(-d * d) - 0.55 * np.exp(-((d - 1.9) ** 2)))    # a ridge with its own small hollow beside it
+    G.P[v] = D_[:, 0] + D_[:, 1] * y[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+    G.P[v] += G.N[v] * up[:, None]
+
+
+def gathers(G, high=0.0040, seed=8):
+    """The small folds a belt presses into the cloth above and below it: strongest at its edges, gone a hand's breadth away."""
+    rng = np.random.default_rng(seed)
+    b = np.unique(G.T[G.piece == G.names.index("belt")])
+    c = G.P[b].mean(0)
+    body = np.isin(G.piece, [i for i, m in enumerate(G.names) if m not in ("belt", "stand") and not m.startswith("sleeve")])
+    v = np.setdiff1d(np.unique(G.T[body]), b)
+    v = v[np.abs(G.P[v, 2] - c[2]) < 0.20]
+    t = np.arctan2(G.P[v, 1] - c[1], G.P[v, 0] - c[0])
+    bt = np.arctan2(G.P[b, 1] - c[1], G.P[b, 0] - c[0])
+    from scipy.spatial import cKDTree as Tree
+    near = Tree(np.stack([np.cos(bt), np.sin(bt)], 1)).query(np.stack([np.cos(t), np.sin(t)], 1), k=12)[1]
+    hi, lo = G.P[b[near], 2].max(1), G.P[b[near], 2].min(1)
+    d = np.maximum(G.P[v, 2] - hi, lo - G.P[v, 2])
+    below = G.P[v, 2] < c[2]
+    out = np.zeros(len(v))
+    for side in (0, 1):
+        for _ in range(7):
+            n = rng.integers(14, 34)                                 # waves round the waist: 20 to 50 mm each
+            fan = rng.uniform(-2.2, 2.2)
+            a = 0.5 + 0.5 * np.sin(rng.integers(2, 6) * t + rng.random() * 6.28)
+            out += (below == bool(side)) * a * np.sin(n * t + fan * d / 0.05 + rng.random() * 6.28) / 2.1
+    d = np.maximum(d, 0)
+    fade = (1 - np.exp(-d / 0.007)) * np.exp(-d / np.where(below, 0.046, 0.034))
+    G.P[v] += G.N[v] * (high * 1.9 * out * fade)[:, None]
+
+
+def longer_sleeves(G, by, joints=None):
+    """Draw the sleeves down the forearm: the elbow stays, the hem goes `by` metres further."""
+    for sd in "lr":
+        m = np.isin(G.piece, [i for i, n in enumerate(G.names) if n.startswith(f"sleeve_{sd}")])
+        v = np.unique(G.T[m])
+        hem = np.unique(np.concatenate([e for k, e in G.edges.items() if k.startswith(f"sleeve_{sd}") and k.endswith(":hem")]))
+        end = G.P0[hem].mean(0)
+        far = np.linalg.norm(G.P[v] - end, axis=1)
+        ring = G.P[v][(far > 0.16) & (far < 0.22)]
+        a = unit(end - ring.mean(0))
+        t = (G.P[v] - end) @ a                                       # 0 at the hem, falling up the sleeve
+        w = np.clip(1 + t / 0.24, 0, 1.2)
+        G.P[v] += a * (by * w * w * (3 - 2 * np.minimum(w, 1)))[:, None]
+
+
+def wrap_ready(G, out=0.0030, sleeves=0.0):
+    """The belt soft and flat, the cloth drawn in under it and gathered above and below."""
+    if sleeves:
+        longer_sleeves(G, sleeves)
     if "belt" in G.names:
         v = np.unique(G.T[G.piece == G.names.index("belt")])
+        soft_belt(G)
         under_belt(G)
         G.N = D.vertex_normals(G.P, G.T)
-        G.P[v] += G.N[v] * out
+        gathers(G)
         G.N = D.vertex_normals(G.P, G.T)
+        G.P[v] += G.N[v] * out
+    G.N = D.vertex_normals(G.P, G.T)
 
 
 def quilted(G, pitch=0.074, puff=0.0105, pucker=0.0019, skip=("stand",), seed=3):
@@ -957,23 +1043,6 @@ def finish_wrap(G, x=None, key="coat", thick=0.0038):
     out = lapels(G, key, K, h=0.0062, notch=0.42, thick=thick, roll=0.0052, lay=thick + 0.0012, soft=0.006)
     out.append(jacket_collar(G, key, K, notch=0.42, leaf_up=0.020, leaf_out=0.042, back_drop=0.056, side_drop=0.062, thick=thick, roll=0.0056,
                              lay=thick + 0.0014, step=0.0065, rows=23, smooth=70, off=wave))
-    # the pleat: the left half of the back folds over the right, open under the collar, caught by a tack between the blades
-    top, tack = i["back_neck"] + 0.001, i["back_neck"] - 0.215
-    cb = lambda y: flat_x(G, "back_l:cb", y)                                                       # noqa: E731
-    ys = np.linspace(tack, top, 30)
-    t = (ys - tack) / (top - tack)
-    fold = np.stack([[cb(y) for y in ys] - 0.015 * t ** 1.3 - 0.0012, ys], 1)
-    far = fold + np.stack([0.030 + 0.012 * t, np.zeros(len(t))], 1)
-    o = [fold, line(fold[-1], far[-1]), far[::-1], line(far[0], fold[0])]
-
-    def rise(q):
-        d = q[:, 0] - np.interp(q[:, 1], fold[:, 1], fold[:, 0])
-        k = np.clip(d / 0.026, 0, 1)
-        lift = (0.0030 + 0.0035 * np.clip((q[:, 1] - tack) / 0.10, 0, 1))
-        return lift * (1 - k * k * (3 - 2 * k)) - 0.0012 * k
-    out.append(patch(G, "pleat", key, K, "back_l", o, rise, 0.0026, h=0.006, stitched=False))
-    P, N, U, V = G.at("back_l", (cb(tack), tack), 0.0040)            # the tack: a short satin-stitched bar
-    out.append(part("tack", key, K, *tube(np.linspace(P[0] - U[0] * 0.006, P[0] + U[0] * 0.006, 7), 0.0011, 8)))
     # slanted welts, in the side front
     a = np.radians(20)
     R = np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
@@ -983,21 +1052,18 @@ def finish_wrap(G, x=None, key="coat", thick=0.0038):
         out.append(patch(G, f"welt_{sd}", key, K, f"front_{sd}", o, lambda q: 0.0026 + 0.0 * q[:, 0], 0.0026, h=0.007))
     if "belt" not in G.names:
         return out, []
-    b2, L1 = i["belt"]["width"] / 2, float(np.ptp(G.K[G.piece == G.names.index("belt")][:, :, 0]))
+    b2, L1 = i["belt"]["worn"] / 2, float(np.ptp(G.K[G.piece == G.names.index("belt")][:, :, 0]))
+    cut_ = i["belt"]["width"] / i["belt"]["worn"]                    # across the belt: where on its pattern a place on the worn belt is
+    cb = lambda y: flat_x(G, "back_l:cb", y)                                                       # noqa: E731
     W = flat_x(G, "back_l:side", zb) - cb(zb)
     whole = W + flat_x(G, "side_l:front", zb) - i["side_x"] + h - i["side_f"]
     thread = []
-    for sd, sg in (("l", 1), ("r", -1)):
+    for sg in (1, -1):                                               # thin thread loops at the side seams, as long as the belt is wide
         u = sg * W / whole * L1 / 2
-        y = zb + b2 + 0.007
-        A = G.at(f"back_{sd}", (flat_x(G, f"back_{sd}:side", y), y), 0.0004)[0]
-        M = G.at("belt", [(u, v) for v in np.linspace(b2 - 0.002, -b2 + 0.002, 7)], 0.0018)[0]
-        y = zb - b2 - 0.007
-        B = G.at(f"back_{sd}", (flat_x(G, f"back_{sd}:side", y), y), 0.0004)[0]
-        C = np.vstack([A, M, B])
-        for _ in range(3):
-            C[1:-1] = 0.25 * C[:-2] + 0.5 * C[1:-1] + 0.25 * C[2:]
-        thread.append(tube(resample(C, 24), 0.00115, 8))
+        v = np.linspace(b2 + 0.0004, -b2 - 0.0004, 11)
+        M, N, _, _ = G.at("belt", np.stack([np.full(11, u), v * cut_], 1), 0.0015)
+        C = np.vstack([M[:1] - N[:1] * 0.0060, M[:1] - N[:1] * 0.0022, M, M[-1:] - N[-1:] * 0.0022, M[-1:] - N[-1:] * 0.0060])
+        thread.append(tube(resample(C, 30), 0.00085, 8))
     out.append(stack("loops", key, K, thread))
     # the knot in front: one turn of the belt drawn tight over itself, and two long ends
     P, N, U, V = G.at("belt", [(-L1 / 2 + 0.001, 0.0)], 0.0)
@@ -1281,7 +1347,7 @@ def outward(P, T, body):
     return T[ok & ((unit(np.cross(b - a, c - a)) * m).sum(1) > 0.15)]
 
 
-def lies_under(P, body, solids, margin=0.03, reach=0.12):
+def lies_under(P, body, solids, margin=0.03, reach=0.12, past=0.035):
     """Points of an inner piece that the given clothes cover, with a margin left inside every opening; and every point
     that has come out through them."""
     _, m, _, ok = body.closest(P, 0.5)
@@ -1289,7 +1355,7 @@ def lies_under(P, body, solids, margin=0.03, reach=0.12):
     for s in solids:
         t, _ = s.ray(P - m * 0.003, m, reach)
         under |= ok & (t >= 0)
-        t, _ = s.ray(P + m * 0.0005, -m, 0.035)
+        t, _ = s.ray(P + m * 0.0005, -m, past)
         out |= ok & (t >= 0)
     seen = ~(under | out)
     if seen.any():
@@ -1432,7 +1498,7 @@ def outfit(cid, pose, names, name=None, log=print):
     hide = {}
     for g in worn:                                                 # and what the editor's pieces show of themselves under ours
         if g not in outer:
-            hide[g["no"]] = lies_under(g["P"], body_, list(solids.values()) + outer_)
+            hide[g["no"]] = lies_under(g["P"], body_, list(solids.values()) + outer_, past=0.035 if g["shoe"] or "coat" not in names else 0.13)
             log(f"  {g['name']} ({g['mesh']}): {int(hide[g['no']].sum())} of {len(g['P'])} points hidden under our clothes")
     # skin under cloth is hidden, except a margin inside every opening
     N = D.vertex_normals(skin, skin_t)

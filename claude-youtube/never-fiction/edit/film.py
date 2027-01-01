@@ -29,6 +29,7 @@ import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
 import cut as C  # noqa: E402
+import depth as D  # noqa: E402
 import moves as M  # noqa: E402
 
 FPS = C.FPS
@@ -106,7 +107,8 @@ def sixteen_nine(a):
 def recipe(s, spec, size, hold):
     """Everything that a shot is made of: if this is the same, the file that is there is right."""
     p = s["picture"]; files = [p.get("file"), p.get("printed"), p.get("clip")]
-    if p.get("depth"): d = f"out/stages/{s['place']}/{p['depth']}.depth"; files += [d + ".json", d + ".npz"]
+    if p.get("depth"): files.append(p["depth"][1])
+    if s.get("captions"): files += ["edit/real.json", "gfx/voice_rows.json", "gfx/voice_words.json", "gfx/voice.html"]
     st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
     grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
     return dict(v=VERSION, size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
@@ -117,17 +119,19 @@ def make(s, spec, size, f, hold):
     p, n, (w, h) = s["picture"], s["frames"], size
     seed = 1000 + zlib.crc32(s["id"].encode()) % 90000
     enc = [*encoder(size), "-video_track_timescale", "12288", "-an", "-movflags", "+faststart", f]
+    words = captions(s)
+    over = lambda vf: ["-vf", f"{vf},{TO_YUV}"] if not words else [x for q in words for x in ("-i", q)] + ["-filter_complex", layers(vf, len(words), size), "-map", "[v]"]
     if p["source"] in ("a", "real"):
         src = p["file"] if p["source"] == "a" else p["clip"]
         have = frames_in(P(src))
         if p["source"] == "a":
-            vf = f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30,{TO_YUV}"
+            vf = f"scale={w}:{h}:flags=lanczos,tpad=stop_mode=clone:stop_duration=30"
             if have < n: print(f"   {s['id']}: its clip has {have} pictures, the cut needs {n}: the last one is held", flush=True)
-            cmd = ["-i", P(src), "-vf", vf]
+            cmd = ["-i", P(src), *over(vf)]
         else:                                                         # real footage: as it is, whole, on a dark ground if it has another shape
-            vf = f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30,{TO_YUV}"
+            vf = f"fps={FPS}:round=near,scale={w}:{h}:force_original_aspect_ratio=decrease:flags=lanczos,pad={w}:{h}:-1:-1:0x0B0D0E,tpad=stop_mode=clone:stop_duration=30"
             a = C.load(os.path.join(HERE, "real.json"))[p["row"]]
-            cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(src), "-vf", vf]
+            cmd = ["-ss", f"{a['from'] + p['offset']:.4f}", "-i", P(src), *over(vf)]
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *cmd, "-frames:v", str(n), *enc], check=True)
         return
     if p["source"] == "e": a, vf = cloth(s["place"], s["cam"], (int(w * 1.12), int(h * 1.12))), moving(print_of(s["place"]), seed)
@@ -135,20 +139,34 @@ def make(s, spec, size, f, hold):
     else: a, vf = see(p["file"], size), GRAIN.format(seed=seed)
     a, m = sixteen_nine(a), {k: spec[k] for k in ("zoom", "x", "y")}
     u = M.curve(spec["n"], spec["soft_start"], spec["soft_end"])[spec["at"]:spec["at"] + n]
-    cam = None
+    more = {k: v for k, v in hold.items() if k not in ("hold", "frame", "_")}
     if p.get("depth") and any(m.values()):
-        sys.path.insert(0, M.OLD)
-        import dolly
-        d = P("out/stages", s["place"]); a = see(p["file"], (1920, 1080)) if size[0] == 1920 else a
-        cam = M.Deep(a, m, size, dolly.load(d, p["depth"]), d, p["depth"], tuple(hold.get("hold", (.5, .5))), **{k: v for k, v in hold.items() if k not in ("hold", "frame", "_")})
-    cam = cam or M.Flat(a, m, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
-    ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", f"{vf},{TO_YUV}", *enc], stdin=subprocess.PIPE)
+        z, lens = D.load([p["depth"][0], P(p["depth"][1])], size)
+        cam = M.Deep(a, {**m, "circles": spec.get("circles")}, size, z, lens, hold.get("hold"), **more)
+        if cam.share < .99: print(f"   {s['id']}: {cam.share:.0%} of the move, or the picture's border would show", flush=True)
+    else: cam = M.Flat(a, m, size, tuple(hold.get("hold", (.5, .5))), hold.get("frame", 0.0))
+    ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", *over(vf), *enc], stdin=subprocess.PIPE)
     last, was = None, None
     for q in u:
         if last is None or q != was: last, was = cam.frame(q).tobytes() if any(m.values()) or last is None else last, q
         ff.stdin.write(last)
     ff.stdin.close()
     if ff.wait(): raise SystemExit(f"{s['id']}: ffmpeg failed")
+
+
+def captions(s):
+    """The words and the wave of a real voice, as the graphics make them (gfx/voice_card.py): one clear layer for each row that is heard here."""
+    if not s.get("captions"): return []
+    sys.path.insert(0, P("gfx"))
+    import voice_card
+    return [str(voice_card.layer(v["row"], v["at"], s["frames"], os.path.join(OUT, "words", f"{s['id']}_{v['row']}.mov"), shot=s["id"])) for v in s["voice"] if v["row"] in s["captions"]]
+
+
+def layers(vf, n, size):
+    """The picture with its print and grain first, the words over it."""
+    g = f"[0:v]{vf},format=gbrp[p0];"
+    for i in range(n): g += f"[{i + 1}:v]scale={size[0]}:{size[1]}:flags=area,format=gbrap[c{i}];[p{i}][c{i}]overlay=0:0:format=gbrp:eof_action=pass[p{i + 1}];"
+    return g + f"[p{n}]{TO_YUV}[v]"
 
 
 def frames_in(f):
@@ -212,7 +230,7 @@ def main():
     a.add_argument("--out"); a = a.parse_args()
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
-    cut = C.load(os.path.join(HERE, "cut.json"))
+    cut = C.load(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"))
     take = shots_of(cut, a.a, a.b, only)
     files = segments(cut, take, size, a.again)
     if only: print(f"{len(files)} shots in {os.path.dirname(files[0])}"); return

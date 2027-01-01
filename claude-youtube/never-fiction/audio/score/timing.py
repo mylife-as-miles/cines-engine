@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Where everything falls: script/script.json (seconds of every line) and design/shotplan.json -> audio/score/timing.json
+"""Where everything falls. The edit's own cut is the truth (from_cut below; ../tools/parts.py works from it). This file also
+makes the times from the script alone, for the music without an edit:
 
     python3 audio/score/timing.py [script/script.json] [--lines out/edit/lines.json] [--check]
+        script/script.json (seconds of every line) and design/shotplan.json -> audio/score/timing.json
 
-timing.json is the one file that the music (score.py) and the mix (../tools/mix.py) take their times from, and the edit
-may write it itself, in seconds of the finished film:
+What score.py needs, in seconds of the finished film:
   length   how long the film is
   lines    every line of the script: [kind, start, end of the words, end of the pause after them]
            kinds: n narrator, q written words the narrator reads, v a real recording, t the title, b no words
@@ -34,10 +35,38 @@ WHERE = {
     "her_name": ("3.16", "start", 0), "books_again": ("3.17", "start", 0), "arrest": ("3.19", "start", 0), "his_name": ("3.20", "start", 0),
     "other_people": ("3.23", "start", 0), "pages": ("4.00", "start", 0), "flowers": ("4.04", "start", 0), "first_story": ("4.05", "start", 0),
     "untrue": ("4.06", "start", 0), "pleads": ("4.07", "start", 0), "doctors": ("4.08", "start", 0), "sentence": ("4.10", "start", 0),
-    "last_of_him": ("4.10", "said", 0), "interview": ("4.03", "start", 0), "nothing": ("4.12", "start", -0.5), "gold": ("4.12", "start", 0),
-    "page_six": ("4.19", "start", 0), "father": ("4.20", "start", 0), "empty_chair": ("4.21", "said", 0), "photograph": ("4.17", "start", 0),
+    "screen_on": ("4.02", "start", 0), "interview": ("4.03", "start", 0), "nothing": ("4.12", "start", -0.5), "gold": ("4.12", "start", 0),
+    "gold_ends": ("4.13", "said", 0), "headlines": ("4.14", "start", 0), "page_six": ("4.19", "start", 0), "father": ("4.20", "start", 0), "empty_chair": ("4.21", "said", 0), "photograph": ("4.17", "start", 0),
     "last_room": ("4.23", "start", 0),
 }
+
+# A real recording has nothing under it. If it has not come, the narrator reads it, and then the music goes on: this turn
+# moves to another line. turn: (the recordings, the line, which moment of it)
+READ = {"booked": (("2.11",), "2.11", "start"), "bodycam": (("2.24", "2.25"), "2.27", "start"), "detective": (("3.08",), "3.08b", "start"),
+        "page_six": (("4.19",), "4.21", "start")}
+
+
+def turns(lines):
+    """The turns of the music, by name, from {line: [kind, start, end of the words, end of the pause]}."""
+    at, k = {}, {"start": 1, "said": 2, "end": 3}
+    for name, (i, which, plus) in WHERE.items():
+        if i not in lines:
+            raise SystemExit(f"timing.py: the script has no line {i} any more (needed for '{name}'): change WHERE")
+        at[name] = round(lines[i][k[which]] + plus, 3)
+    for name, (real, i, which) in READ.items():
+        if all(lines[r][0] != "v" for r in real if r in lines):
+            at[name] = round(lines[i][k[which]], 3)
+    return at
+
+
+def from_cut(cut):
+    """The same from the edit's own file (edit/cut.json): its rows, its shots, its length."""
+    lines = {r["id"]: [r["kind"], r["t"], r["said"], r["end"]] for r in cut["rows"]}
+    for g in cut.get("left_out", []):
+        lines[g["id"]] = ["-", g["t"], g["t"], g["t"]]
+    fps = cut["fps"]
+    return dict(film=cut["film"], length=cut["frames"] / fps, lines=lines, at=turns(lines), fixed=[],
+                shots={s["id"]: [s["start"] / fps, s["end"] / fps, s["place"], s.get("state", "")] for s in cut["shots"]})
 
 
 def shots(plan, lines):
@@ -66,12 +95,7 @@ def build(script, real=None):
         said = real[r["id"]][1] if r["id"] in real and len(real[r["id"]]) > 1 else start + r["sec"] - after
         lines[r["id"]] = [r["kind"], round(start, 3), round(said, 3), round(said + after, 3)]
         t = said + after
-    at = {}
-    for name, (i, which, plus) in WHERE.items():
-        if i not in lines:
-            raise SystemExit(f"timing.py: the script has no line {i} any more (needed for '{name}'): change WHERE")
-        at[name] = round(lines[i][{"start": 1, "said": 2, "end": 3}[which]] + plus, 3)
-    return dict(film=script["title"], length=round(t, 3), lines=lines, at=at, fixed=[])
+    return dict(film=script["title"], length=round(t, 3), lines=lines, at=turns(lines), fixed=[])
 
 
 if __name__ == "__main__":

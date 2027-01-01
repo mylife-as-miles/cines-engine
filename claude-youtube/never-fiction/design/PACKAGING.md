@@ -63,6 +63,8 @@ her. That is the gap, and it is also the reason not to sound like them.
 
 ## Before publishing
 
+The description, with chapters, help lines and sources, is in `DESCRIPTION.md`.
+
 - Predict the place among the channel's last ten at one hour, one day and one week, and write it here.
 - Count the headlines again (`HEADLINES.md`) and check again for any appeal or referral of the sentence.
 - The film says "Our own title doesn't" have her name: that must still be true of whatever is uploaded.

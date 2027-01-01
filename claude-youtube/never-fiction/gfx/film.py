@@ -88,7 +88,7 @@ def still(img, path):
 def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12, vf=None):
     """draw(t, w, h, frame) -> 8 bit RGB. Written in resumable parts, so a stopped job goes on where it was. vf: a grade (ffmpeg) for
     pictures that have not been printed yet ({seed} in it: another number for every part, so the grain never repeats)."""
-    w, h = size; path = Path(path); tmp = path.parent / (path.stem + ".parts"); tmp.mkdir(parents=True, exist_ok=True); n = round(seconds * FPS); names = []
+    w, h = size; path = Path(path); tmp = Path(__file__).resolve().parents[1] / "out/gfx/parts" / f"{path.parent.name}_{path.stem}"; path.parent.mkdir(parents=True, exist_ok=True); tmp.mkdir(parents=True, exist_ok=True); n = round(seconds * FPS); names = []
     enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     for a in range(0, n, part):
         f = tmp / f"p{a:05d}.mp4"; names.append(f)
@@ -97,6 +97,6 @@ def clip(draw, seconds, path, size=(1280, 720), t0=0.0, part=12, vf=None):
         p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-vf", (vf.replace("{seed}", str(1000 + a)) + "," if vf else "") + "scale=out_color_matrix=bt709:out_range=tv", *enc, "-threads", "2", str(f) + ".tmp.mp4"], stdin=subprocess.PIPE)
         for i in range(a, min(a + part, n)): p.stdin.write(draw(t0 + i / FPS, w, h, i).tobytes())
         p.stdin.close(); assert p.wait() == 0; os.replace(str(f) + ".tmp.mp4", f); print(f"{path.stem} {min(a + part, n)}/{n}", flush=True)
-    (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in names)); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(path)], check=True)
+    (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in names)); subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(tmp / "whole.mp4")], check=True); os.replace(tmp / "whole.mp4", path)      # the film never sees half a clip
     for f in tmp.iterdir(): f.unlink()
     tmp.rmdir(); print("wrote", path, flush=True)

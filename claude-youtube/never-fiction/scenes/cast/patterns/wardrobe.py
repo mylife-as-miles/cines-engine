@@ -115,11 +115,11 @@ def _officer(w, **k):
 
 
 CUT = {
-    ("maria", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLANNEL, hem=0.030, hem_width=0.285, knee_width=0.275, seat_ease=0.12),
+    ("maria", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLANNEL, hem=0.040, hem_width=0.262, knee_width=0.258, seat_ease=0.12),
     ("maria", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=LAMBSWOOL, chest_ease=0.14, waist_ease=0.16,
                                      hip_ease=0.06, hem=w.crotch + 0.075, stand=0.022, stand_fit=0.90, stand_cloth=RIB, front_low=0.006,
                                      neck_stays=True, shoulder=0.020, arm_drop=0.020, arm_ease=0.10, wrist=0.235, cuff=(0.185, 0.065)),
-    ("maria", "coat"): lambda w: _wrap(w),
+    ("maria", "coat"): lambda w: _wrap(w, over=["trousers", "top"], tie=0.135, belt_width=0.052, belt_slack=0.050, hem=0.200, sleeve_end=0.048),
     ("partner", "trousers"): lambda w: _trousers(w, crease=False, cloth=FLEECE, hem=0.020, hem_width=0.170, knee_width=0.215, seat_ease=0.13),
     ("partner", "top"): lambda w: _top(w, over=["trousers"], name="top", opening=None, cloth=KNIT, chest_ease=0.15, waist_ease=0.20, hip_ease=0.05, hem=w.crotch + 0.045,
                                        stand=0.024, stand_fit=0.90, stand_cloth=RIB, front_low=0.006, neck_stays=True, shoulder=0.018, arm_drop=0.022, arm_ease=0.11,

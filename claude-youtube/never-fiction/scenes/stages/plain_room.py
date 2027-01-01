@@ -25,6 +25,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import setkit as sk  # noqa: E402
+import drive_night_depth as dp  # noqa: E402
 import drive_night_geo as g  # noqa: E402
 import drive_night_light as lt  # noqa: E402
 import drive_night_plants as pl  # noqa: E402
@@ -40,7 +41,7 @@ SKY, SUN, BULB = (0.70, 0.84, 1.0), (1.0, 0.955, 0.925), (0.86, 1.0, 0.80)
 
 
 def aimed(loc, aim, lens, shift=0.0, fstop=4.0, focus=None, **kw):
-    return dict(loc=loc, aim=aim, lens=lens, shift_y=shift, fstop=fstop, focus=focus, final_res=(1920, 1080), **kw)
+    return dict(loc=loc, aim=aim, lens=lens, shift_y=shift, fstop=fstop, focus=focus, final_res=(1280, 720), **kw)
 
 
 CAMERAS = {
@@ -49,6 +50,7 @@ CAMERAS = {
     "bed": aimed((2.50, 0.86, 1.06), (0.62, 1.86, 0.74), 35, 0.0, 3.2, "f_towel"),
     "window": aimed((2.02, 1.22, 1.24), (1.30, D, 1.40), 38, 0.0, 3.2, "f_window"),
 }
+CAMERAS["back_out_afternoon"] = dict(CAMERAS["back_out"], base="back_out")                 # its name in design/SHOTPLAN.md
 GAINS = dict(sky=1.0, sun=1.0, view=1.0, hall=1.0)
 TRIM = {}
 OFF = (1.42, -5.52, -2.60)                                 # shared_hall's own coordinates + OFF = this room's: its landing lies outside this door
@@ -260,6 +262,7 @@ def clay_state(n, c):
 def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, **_):
     sc = bpy.context.scene
     n = sc.camera.get("stage_camera", "wide")
+    n = CAMERAS[n].get("base", n)
     sc.camera.data.shift_y = CAMERAS[n].get("shift_y", 0.0)
     sc.camera.data.clip_start = 0.02
     lt.settings(spp, res, noise_threshold, 9, clamp=3.0)
@@ -270,3 +273,6 @@ def render(path, spp=64, res=(1920, 1080), exposure=0.0, noise_threshold=0.02, *
         mix = dict(GAINS, **TRIM.get(n, {}))
         mix.update({a.split(":")[0]: float(a.split(":")[1]) for a in os.environ.get("MIX", "").split(",") if ":" in a})
         lt.develop(L, mix, path if i == 0 else path.replace(".png", f"_t{t:g}.png"), exposure, halo=((3, 0.03), (14, 0.035), (60, 0.03)))
+        name = os.path.splitext(os.path.basename(path))[0]
+        if name.startswith("final_") and i == 0:
+            dp.save(os.path.dirname(os.path.abspath(path)), name.replace("final_", ""), "plain_room", solid=("pane", "glass"))

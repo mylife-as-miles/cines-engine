@@ -396,7 +396,7 @@ def yard():
     # the air outside: its flakes are drawn by romania_table_alive, so they fall
     w = WIN
     y = Y1 + 0.345 + 0.03
-    la.moving("snow", "snow", light="window", seed=5, count=620, glass=Y1 + 0.345, box=((-5.2, 2.6), (Y1 + 0.42, Y1 + 7.5), (0.1, 3.9)), far=(0.085, 0.170, 0.360), warm=(0.55, 0.30, 0.10),
+    la.moving("snow", "snow", light="window", seed=5, count=1150, size=1.30, glass=Y1 + 0.345, box=((-5.2, 2.6), (Y1 + 0.42, Y1 + 7.5), (0.1, 3.9)), far=(0.400, 0.560, 0.860), warm=(1.50, 0.85, 0.34),
               pane=[[w["x0"], y, w["z0"]], [w["x1"], y, w["z0"]], [w["x1"], y, w["z1"]], [w["x0"], y, w["z1"]]])
 
 

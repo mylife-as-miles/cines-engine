@@ -3,7 +3,7 @@ was rendered by itself (ONLY=gold,tail).
 
     heavy <bpy python> -I scenes/stages/drive_night_mix.py -- out.png base.npz[,extra.npz...] gold:4,tail:0.4 [1920x1080] [exposure]
 
-A later file's groups replace those of the same name. Writes out.png and out_graded.png as scenes/shoot.py does.
+A later file's groups replace those of the same name (inside its box, if it is a part of the picture). Writes out.png and out_graded.png as scenes/shoot.py does.
 """
 import os
 import re
@@ -16,16 +16,14 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 
 import drive_night_light as lt  # noqa: E402
+from drive_night_move import over  # noqa: E402
 
 GRADE = re.search(r'GRADE = \((.*?)\)\nCOLD', open(os.path.join(HERE, "..", "shoot.py")).read(), re.S).group(1)
 GRADE = "".join(re.findall(r'"([^"]*)"', GRADE))
 
 
 def mix(out, files, gains, deliver=None, exposure=0.0, **kw):
-    L = {}
-    for f in files:
-        z = np.load(f)
-        L.update({n: z[n].astype(np.float32) for n in z.files})
+    L = over(files)
     print("MIX", {n: round(float(a.mean()), 4) for n, a in L.items()}, "with", gains, flush=True)
     d = lt.develop(L, gains, out, exposure, **kw)
     if deliver:

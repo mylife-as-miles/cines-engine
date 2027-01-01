@@ -31,7 +31,7 @@ X0 = -.42                                                           # the window
 LACE = 1.08                                                         # one drawn millimetre of lace in real ones
 SHM = 2048
 WALL_LESS = .80                                                     # the wall takes this much of its own paint's light: about a tenth darker to the eye
-NAME = dict(text="Maria", size=.0092, at=(.0985, .0640))            # the name on the wall: height of its capital, where its foot begins (x, z)
+NAME = dict(text="Maria", size=.0086, at=(.1040, .0655))            # the name on the wall: height of its capital, where its foot begins (x, z)
 SHOTS = dict(
     first=dict(seconds=9.1, sun=(58.0, 17.0), sunrgb=(1.075, 1.0, .825), sune=.95, sky=(.66, .92, 1.34), skye=.040, room=(1.05, .96, .84), roome=.016, top=.400, open=(.145, .505), sway=.0042, drift=.010, gap=.016,
                eye=((.100, -.560, .170), (.034, -.446, .120)), at=((.007, -.019, .077), (.0, -.020, .0742)), mug=1),
@@ -61,7 +61,7 @@ float curtain(vec3 from, vec3 d){                                               
 float ggx(vec3 n, vec3 v, vec3 l, float a, float f0){ vec3 h=normalize(v+l); float nh=max(dot(n,h),0.), nv=max(dot(n,v),1e-3), nl=max(dot(n,l),0.), a2=a*a; float d=nh*nh*(a2-1.)+1.; float k=a*.5; return a2/(PI*d*d)/((nv*(1.-k)+k)*(nl*(1.-k)+k)*4.)*(f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.))*nl; }
 void main(){
   vec3 V=normalize(eye-P), n=normalize(N); if(dot(n,V)<0.) n=-n; vec3 g=n; vec3 al=base; float R=rough, F0=.04;
-  if(kind==1){ vec4 t=texture(tex,UV,-.4); al=pow(t.rgb,vec3(2.2))*base; vec2 iq=(P.xz-inkbox.xy)/(inkbox.zw-inkbox.xy); if(inkbox.z>inkbox.x&&all(greaterThan(iq,vec2(0.)))&&all(lessThan(iq,vec2(1.)))) al*=mix(vec3(1.),vec3(.150,.100,.066),texture(ink,iq).r); R=t.a; vec3 q=texture(nrm,UV,-.4).rgb*2.-1.; n=abs(g.z)>.5?normalize(vec3(q.x,q.y,q.z)):normalize(vec3(q.x,-q.z,q.y)); }
+  if(kind==1){ vec4 t=texture(tex,UV,-.4); al=pow(t.rgb,vec3(2.2))*base; vec2 iq=(P.xz-inkbox.xy)/(inkbox.zw-inkbox.xy); if(inkbox.z>inkbox.x&&all(greaterThan(iq,vec2(0.)))&&all(lessThan(iq,vec2(1.)))) al*=mix(vec3(1.),vec3(.105,.072,.050),texture(ink,iq).r); R=t.a; vec3 q=texture(nrm,UV,-.4).rgb*2.-1.; n=abs(g.z)>.5?normalize(vec3(q.x,q.y,q.z)):normalize(vec3(q.x,-q.z,q.y)); }
   else if(kind==2){ al=texture(tex,UV,-.7).rgb; F0=.006; }
   else if(kind==4){ float r=smoothstep(.0727,.0731,P.z); al=mix(base,vec3(.300,.190,.100),r); R=mix(R,.6,r); }
   float a=max(R*R,.003); vec3 c=vec3(0.), s=vec3(0.); float nl=dot(n,Sd);
@@ -126,7 +126,7 @@ class Scene:
         """Her name as it stands on the wall: how much of each sample is ink, and the wall's x, z from its lower left to its upper right corner."""
         import skia
         from prints import font
-        f = font("serif", 100, 480); cap = -f.getBounds([f.unicharToGlyph(ord("M"))])[0].top(); f = font("serif", 100 * px / cap, 480); W, H, m = round(f.measureText(NAME["text"]) + px), round(px * 2.0), px // 2; q = skia.Surface.MakeRasterN32Premul(W, H); c = q.getCanvas(); c.clear(0); c.drawString(NAME["text"], m, H - m, f, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF))
+        f = font("serif", 100, 540); cap = -f.getBounds([f.unicharToGlyph(ord("M"))])[0].top(); f = font("serif", 100 * px / cap, 540); W, H, m = round(f.measureText(NAME["text"]) + px), round(px * 2.0), px // 2; q = skia.Surface.MakeRasterN32Premul(W, H); c = q.getCanvas(); c.clear(0); c.drawString(NAME["text"], m, H - m, f, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF))
         k = NAME["size"] / px; x, z = NAME["at"]; return s.tex(q.toarray()[::-1, :, 3:4].copy()), (x - m * k, z - m * k, x + (W - m) * k, z + (H - m) * k)
 
     def tex(s, a, repeat=False):

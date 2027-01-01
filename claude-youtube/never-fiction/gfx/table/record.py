@@ -289,7 +289,7 @@ class Twelve:
 
     def __init__(s, e):
         papers(e, 51, curl=(.18, .14)); e.put("edge_12", *K.skirt(209.6, 296.6, 1.55)); r = np.random.default_rng(5); s.still = []
-        for k in range(12): top = k == 11; s.still.append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.13 * k, map_=.5 if top else 1.5, **(words("father", (-8, -88), (210, 297)) if top else {})))
+        for k in range(12): top = k == 11; s.still.append(paper((10 + r.uniform(-.5, .5) * (not top), 96 + r.uniform(-.7, .7) * (not top)), 9 + r.uniform(-.25, .25) * (not top), 51, up=.13 * k, map_=.5 if top else 1.5, **(words("pages", (-8, -88), (210, 297)) if top else {})))
         s.still += [dict(mesh="edge_12", M=put(10, 96, 9), mat=dict(kind=3, base=(.66, .64, .58), rough=.85), map=1.0), oak(e)]
 
     def camera(s, t): u = ease(-.8, s.seconds + .8, t); eye, at = orbit((8, 1, 0), .430 - .015 * u, 33, -14 + 3 * u); return dict(eye=eye, at=at, mm=62, fstop=8, focus=reach(eye, at, (10, 6, 4)))

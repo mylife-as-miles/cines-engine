@@ -1,10 +1,12 @@
-"""Stage: a self-storage corridor at night. Identical plain doors, a concrete floor, and lamps that wake only when somebody walks.
+"""Stage: a self-storage corridor at night. Identical plain roller doors, a concrete floor, and lamps that wake only when somebody walks.
 
 Every tube is a light group of its own (t1 nearest .. t8), so one render gives the whole walk: the lamps lighting one after the
 other, or going out again. The cool light is a loading door's window at the far end.
 
-Cameras: wide (low, close to the doors, the corridor running away), door (one among the others), lock (the only padlock).
-States beside a final: _s1 .. _s7 (lit as far as that tube), _out (nobody has moved for a minute).
+Cameras: wide (low, close to the doors, the corridor running away; somebody far down it), door (one door coming down: door is shut,
+door_up is the same picture with it open; lockers_door.py makes the clip from the two), lock (the only padlock). Places: student_spot
+(where he is a tenth of the picture's height in `wide`), student_from (where he is when the shot begins), both facing away.
+him_size: `wide` with a stand-in.
 
     heavy <bpy python> -I scenes/shoot.py -- lockers wide out/stages/lockers/prev_wide.png --res 960x540 --spp 24
 """
@@ -24,13 +26,15 @@ import hospital_bay_kit as kit  # noqa: E402
 import hospital_bay_layers as ll  # noqa: E402
 import hospital_bay_mats as mats  # noqa: E402
 import setkit as sk  # noqa: E402
-from hospital_bay_kit import M, Mat, dup, holder, lathe, light, loft, mesh, prism, quads, rbox, round_rect, span, sweep, tube  # noqa: E402
+from hospital_bay_kit import M, Mat, dup, holder, lathe, light, loft, mesh, only, prism, quads, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
 GRADE = ll.GRADE
 EXPOSURE = -2.0
 HALF, Y0, Y1, DOOR, PITCH, TOP, H = 0.80, -2.6, 27.4, 0.98, 1.24, 2.12, 2.52, 
 ROOF = 3.35
 TUBES = [0.9 + 3.35 * k for k in range(8)]
+N_DOORS = int((Y1 - Y0) / PITCH)
+MOVES, UP = (1, 5), 1.38                                                            # the door that comes down: right wall, sixth from the near end; how far up it starts
 WHITE = (0.82, 1.00, 0.82)
 
 
@@ -171,27 +175,79 @@ def unit(h, k, side, locked):
     span("head", (a - 0.045, a + DOOR + 0.045), (-0.0125, 0.05), (TOP, TOP + 0.046), M["galvanised"], 0.0025, 2, o)
     for x0, x1 in ((0.0, a - 0.045), (a + DOOR + 0.045, PITCH)):
         span("pilaster", (x0, x1), (-0.002, 0.03), (0.0, H), M["partition steel"], 0.0015, 2, o)
-    # the leaf: a shallow tray of sheet steel with a turned edge, hung a hair out of true
-    d = holder("leaf", (a + 0.005, 0.012, 0.012), 0, o)
-    d.rotation_euler = (math.radians(rng.gauss(0, 0.05)), 0, math.radians(rng.choice([0.0, 0.0, 0.25, 0.5]) * (0 if locked else 1)))
-    w, t, r = DOOR - 0.010, TOP - 0.018, 0.007
+    for x in (a - 0.012, a + DOOR - 0.030):                                         # the guides the curtain runs in
+        sec = [(0.0, 0.006), (0.0, -0.0175), (0.042, -0.0175), (0.042, -0.0140), (0.0035, -0.0140), (0.0035, 0.006)]
+        if x > a:
+            sec = [(0.042 - u, v) for u, v in sec][::-1]
+        o_ = loft("guide", [[(x + u, v, z) for u, v in sec] for z in (0.0, TOP + 0.03)], M["galvanised"], parent=o, smooth=20, caps=True)
+        del o_
+        for z in np.arange(0.12, TOP, 0.47):
+            lathe("guide screw", [(0, 0.0030), (0.0035, 0.0026), (0.0060, 0.0010), (0.0062, 0), (0, 0)], M["galvanised bright"], 12, parent=o, loc=(x + 0.024 if x < a else x + 0.018, -0.0175, float(z)), rot=(math.pi / 2, 0, 0))
+    px = a + DOOR + (PITCH - DOOR) / 2                                              # a blank plate on the steel between the doors
+    if k < 22:
+        pl = prism("plate", round_rect(0.078, 0.052, 0.004, 4), 0.0014, M["number plate"], 0.0004, 1, parent=o, loc=(px, -0.002, 1.58), rot=(math.pi / 2, 0, 0))
+        pl.rotation_euler.y = math.radians(rng.gauss(0, 0.5))
+        for dx in (-0.032, 0.032):
+            lathe("rivet", [(0, 0.0032), (0.0022, 0.0026), (0.0034, 0.0012), (0.0034, 0), (0, 0)], M["galvanised bright"], 12, parent=o, loc=(px + dx, -0.0023, 1.58), rot=(math.pi / 2, 0, 0))
     q = rng.randrange(4) if not locked else 1
-    nx, nz = 9, 15
-    ol = [(0.0, 0.030), (0.0, r)] + [(r - r * math.cos(s), r - r * math.sin(s)) for s in (0.4, 0.8, 1.2)] + [(x, 0.0) for x in np.linspace(r, w - r, nx)] + \
-         [(w - r + r * math.sin(s), r - r * math.cos(s)) for s in (0.4, 0.8, 1.2)] + [(w, r), (w, 0.030)]
-    P = np.array([[(x, y, z) for x, y in ol] for z in np.linspace(0, t, nz)])
-    uv = np.array([[((q + min(max(x / w, 0.002), 0.998)) / 4, z / 2.1) for x, y in ol] for z in np.linspace(0, t, nz)])
-    mesh("door", P.reshape(-1, 3), quads(nz, len(ol)), M["locker door"], smooth=40, uv=uv.reshape(-1, 2), parent=d)
-    span("door edge", (r, w - r), (0.0005, 0.030), (t - 0.001, t), M["locker door"], 0, parent=d)
-    for z in (0.10, 1.10, t - 0.12):                                                # pressed stiffening folds and the hinges
-        tube("hinge", [(-0.004, -0.008, z), (-0.004, -0.008, z + 0.075)], 0.0062, M["galvanised bright"], parent=d, seg=12)
-        rbox("hinge flap", (0.034, 0.0022, 0.068), (0.016, -0.0012, z + 0.0375), M["galvanised bright"], 0.0008, 1, parent=d)
-    pl = prism("plate", round_rect(0.090, 0.058, 0.004, 4), 0.0014, M["number plate"], 0.0004, 1, parent=d, loc=(0.125, 0.0, 1.66), rot=(math.pi / 2, 0, 0))
-    pl.rotation_euler.y = math.radians(rng.gauss(0, 0.5))
-    for dx in (-0.038, 0.038):
-        lathe("rivet", [(0, 0.0032), (0.0022, 0.0026), (0.0034, 0.0012), (0.0034, 0), (0, 0)], M["galvanised bright"], 12, parent=d, loc=(0.125 + dx, -0.0003, 1.66), rot=(math.pi / 2, 0, 0))
-    bolt(d, w, locked)
+    w = DOOR - 0.006
+    if (side, k_of(k, side)) == MOVES:
+        only("down", curtain(o, a + 0.003, w, 2, 0.0, False))
+        only("up", curtain(o, a + 0.003, w, 2, UP, False))
+        inside(o, a)
+        return o
+    curtain(o, a + 0.003, w, q, 0.004 * (rng.random() < 0.3), locked)
     return o
+
+
+def k_of(k, side):
+    """The same number for doors that face each other, counted from the near end."""
+    return k if side < 0 else N_DOORS - 1 - k
+
+
+RIB = 0.0762
+SLAT = ((0.00, 0.0), (0.10, -0.0012), (0.20, -0.0098), (0.28, -0.0118), (0.45, -0.0122), (0.62, -0.0118), (0.70, -0.0098), (0.80, -0.0012), (0.90, 0.0))
+SHEETS = {}
+
+
+def curtain(o, x, w, q, z0, locked):
+    """A roller door hanging with its foot at z0: one sheet of steel in pressed ribs, a bar with a rubber seal and a handle below."""
+    d = holder("leaf", (x, 0.010, z0), 0, o)
+    n = int((TOP + 0.02 - 0.060 - z0) / RIB) + 1
+    key = (q, n, round(z0, 2) > 0.1)
+    if key not in SHEETS:
+        xs = np.linspace(0, w, 11)
+        rows = [(0.060 + RIB * (i + f), y) for i in range(n) for f, y in SLAT if 0.060 + RIB * (i + f) < TOP + 0.02 - (z0 if z0 > 0.1 else 0)]
+        R = np.random.RandomState(40 + q)
+        bow = np.interp(xs, np.linspace(0, w, 5), R.normal(0, 0.0016, 5)) + 0.0035 * np.sin(math.pi * xs / w)
+        P = np.array([[(u, y - b * (0.6 + 0.4 * math.sin(z * 2.1 + q)), z) for u, b in zip(xs, bow)] for z, y in rows])
+        uv = np.array([[((q + min(max(u / w, 0.002), 0.998)) / 4, z / 2.1) for u in xs] for z, y in rows])
+        SHEETS[key] = mesh("curtain", P.reshape(-1, 3), quads(len(rows), len(xs)), M["locker door"], smooth=32, uv=uv.reshape(-1, 2), parent=d)
+    else:
+        dup(SHEETS[key], parent=d)
+    span("seal", (0.004, w - 0.004), (-0.007, 0.007), (0.0, 0.016), M["tyre rubber"], 0.004, 2, parent=d)
+    bar = [(-0.006, 0.012), (-0.016, 0.014), (-0.017, 0.026), (-0.0125, 0.030), (-0.0125, 0.058), (-0.016, 0.061), (-0.016, 0.070), (-0.004, 0.071), (0.008, 0.071), (0.008, 0.012)]
+    loft("foot bar", [[(u, y, z) for y, z in bar] for u in (0.002, w - 0.002)], M["galvanised bright"], parent=d, smooth=20, caps=True)
+    m = w / 2 + 0.03
+    tube("foot handle", [(m - 0.062, -0.012, 0.044), (m - 0.062, -0.050, 0.046), (m + 0.062, -0.050, 0.046), (m + 0.062, -0.012, 0.044)], 0.0052, M["galvanised bright"], bend=0.014, parent=d, seg=12)
+    if z0 < 0.1:
+        h = holder("bolt place", (0, -0.0118, 0), 0, d)
+        bolt(h, w, locked)
+    return d
+
+
+def inside(o, a):
+    """Behind the one door that moves: a bare steel box, nothing in it."""
+    x0, x1, y1 = a - 0.10, a + DOOR + 0.10, 1.60
+    for name, pts in (("box side", [(x0, 0.05, 0), (x0, y1, 0), (x0, y1, H), (x0, 0.05, H)]), ("box side", [(x1, 0.05, 0), (x1, 0.05, H), (x1, y1, H), (x1, y1, 0)]), ("box back", [(x0, y1, 0), (x1, y1, 0), (x1, y1, H), (x0, y1, H)])):
+        A, B, C, D = (np.array(v, float) for v in pts)
+        L = np.linalg.norm(B - A) if name == "box back" else None
+        if name == "box back":                                                      # profiled sheet across the back
+            prof = ribs(0, L, 0.20, 0.022)
+            mesh(name, [(x0 + u, y1 - v, z) for z in (0.0, H) for u, v in prof], quads(2, len(prof)), M["partition steel"], smooth=20, parent=o)
+        else:
+            mesh(name, pts, [(0, 1, 2, 3)], M["partition steel"], smooth=None, parent=o)
+    mesh("box floor", [(x0, -0.02, 0.0), (x1, -0.02, 0.0), (x1, y1, 0.0), (x0, y1, 0.0)], [(0, 1, 2, 3)], M["concrete floor"], smooth=None, parent=o)
 
 
 def bolt(d, w, locked):
@@ -342,17 +398,44 @@ def lit(n, last=1.0):
     return {f"t{k}": (1.0 if k < n else last if k == n else 0.0) for k in range(1, 9)}
 
 
+def look(c):
+    for o in bpy.data.objects:
+        if o.get("only"):
+            o.hide_render = o["only"] not in c.get("show", ("down",))
+
+
 STATES = {**{f"s{n}": lit(n) for n in range(1, 8)}, "out": lit(0)}
 Y_LOCK = Y0 + PITCH * 4.5
+Y_DOOR = Y0 + PITCH * (MOVES[1] + 0.5)
+WIDE = dict(loc=(-0.50, 0.62, 1.02), aim=(0.20, 8.0, 0.98), lens=26, focus="student_spot", fstop=5.6, shift=(0.0, -0.01))
+TENTH = WIDE["loc"][1] + 1.78 * 10 * 26 / 20.25                                     # where somebody 1.78 m tall is a tenth of its height
+DOOR_CAM = dict(loc=(-0.72, Y_DOOR - 0.98, 0.60), aim=(0.80, Y_DOOR + 0.12, 0.60), lens=29, shift=(0.0, -0.075), focus="door mark", fstop=4.0, gains=lit(4), skip=("t6", "t7", "t8"))
 CAMERAS = {
-    "wide": dict(loc=(-0.50, 0.62, 1.02), aim=(0.20, 8.0, 0.98), lens=26, focus="padlock", fstop=4.5, shift=(0.0, -0.01), gains=lit(4), states=STATES),
-    "door": dict(loc=(-0.62, 1.28, 1.34), aim=(0.80, 3.10, 1.06), lens=30, focus="padlock", fstop=3.5, gains=lit(2), states=STATES),
+    "wide": dict(WIDE, gains=lit(5), states=STATES),
+    "door": dict(DOOR_CAM),
+    "door_up": dict(DOOR_CAM, show=("up",)),
     "lock": dict(loc=(0.34, 2.72, 1.10), aim=(0.772, 3.40, 0.955), lens=70, focus="padlock", fstop=3.2, gains=lit(2), states=STATES),
 }
+CAMERAS["him_size"] = dict(CAMERAS["wide"], show=("down", "figure"), gains=lit(7))
+for c_ in CAMERAS.values():
+    c_["before"] = look
+
+
+def stand_in(y):
+    """Somebody standing with the back to us, only as big as he will be."""
+    h = holder("stand in", (0.10, y, 0), 0)
+    for z0, z1, w, d in ((0.0, 0.86, 0.30, 0.20), (0.84, 1.50, 0.44, 0.24)):
+        rbox("body", (w, d, z1 - z0), (0, 0, (z0 + z1) / 2), M["grey plastic"], 0.08, 4, parent=h)
+    lathe("head", [(0, -0.12), (0.06, -0.10), (0.085, -0.03), (0.088, 0.03), (0.07, 0.09), (0.03, 0.118), (0, 0.12)], M["black plastic"], 24, parent=h, loc=(0, 0, 1.66), smooth=60)
+    return h
 
 
 def build(cast=True):
     build_mats()
     shell()
     lamps()
+    spot("student_spot", (0.10, TENTH, 0.0), (0.0, 1.0))
+    spot("student_from", (0.10, TENTH - 7.3, 0.0), (0.0, 1.0))
+    holder("door mark", (HALF, Y_DOOR - 0.1, 0.5))
+    only("figure", stand_in(TENTH))
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)

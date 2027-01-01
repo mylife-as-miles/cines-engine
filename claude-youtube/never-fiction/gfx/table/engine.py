@@ -83,6 +83,10 @@ void main(){
   em=texture(tex,UV).rgb*glow; al=vec3(.003);
 #elif KIND==6
   vec2 uu=UV*size; al=texture(tex,uu,-.4).rgb*base*(.80+.40*texture(tooth,uu*.231).r); vec2 q_=texture(tex2,uu,-.3).rg*2.-1.; n=normalize(n+(T*q_.x+B*q_.y)*.9);
+#elif KIND==8
+  vec4 t=texture(tex,UV,-.7); al=t.rgb*base; R=clamp(.30+.34*t.a,.3,.75); { float h=dot(t.rgb,vec3(.5,.4,.1))*.0011+(texture(tooth,UV*52.).r-.5)*.00009; vec3 px=dFdx(P), py=dFdy(P), rx=cross(py,g), ry=cross(g,px); float dt=dot(px,rx); n=normalize(abs(dt)*g-sign(dt)*(dFdx(h)*rx+dFdy(h)*ry)); }      // skin: its own fine relief
+#elif KIND==9
+  vec4 t=texture(tex,UV*size,-.3); float tl=dot(t.rgb,vec3(.33)); al=base*(.55+.9*tl); { float h=tl*.0005; vec3 px=dFdx(P), py=dFdy(P), rx=cross(py,g), ry=cross(g,px); float dt=dot(px,rx); n=normalize(abs(dt)*g-sign(dt)*(dFdx(h)*rx+dFdy(h)*ry)); }
 #elif KIND==7
   float sw=sin(6.2832*(UV.x/metal+UV.y*2.)); al*=.70+.42*(.5+.5*sw); n=normalize(n+normalize(cross(g,V)+1e-5)*sw*.30); mt=0.;
 #endif
@@ -98,7 +102,11 @@ void main(){
   #endif
   vec3 l=L0-P; float d=length(l); l/=d; float v=smoothstep(Lk.x,Lk.y,dot(-l,Ld)), e, nl=dot(n,l), k;
   #if LMODE==0
+  #if KIND==8
+  { vec3 j=vec3(fract(seed*7.31),fract(seed*3.17),fract(seed*5.53))-.5; float w=sh(Lm,Ls,P+g*.0007+l*.0022+j*.0032,.0006/d)/(d*d); vec3 k3=vec3(.46,.20,.11), q=clamp((nl+k3)/(1.+k3),0.,1.); c+=Lc*v*q*q*(1.5-.5*q)*w; k=nl>0.?nl*sh(Lm,Ls,P+g*.0004,.0003/d)/(d*d):0.; e=0.; }
+  #else
   e=dot(g,l)>0.&&nl>0.?nl*sh(Lm,Ls,P+g*.00016,.00013/d)/(d*d):0.; k=e;
+  #endif
   #else
   { float q=max(dot(g,l),.05); k=lm.x;
     #if MOVING
@@ -150,6 +158,10 @@ void main(){
   #endif
   #if KIND==6
   c*=1.+.55*x5; s=vec3(0.);
+  #elif KIND==9
+  c*=1.+1.1*x5; s=vec3(0.);
+  #elif KIND==8
+  s*=.9; s+=(wall*.6+Dc*.25)*fr*.5;
   #elif KIND!=1&&KIND!=7&&KIND!=2
   s+=env(r)*mix(vec3(fr),al*mix(1.,1.3,fr),mt)*(1.-smoothstep(.22,.45,R));
   #endif

@@ -1,0 +1,12 @@
+{"_": "How the words of every real voice stand on the screen: one text a page, ' / ' between lines. The words are the script's own (kind v), all of them, in order. Settings as in gfx/voice.html; 'shots' changes them for one shot. 4.03: the detective's question is written here as soon as the recording gives its exact words; until then nothing is shown for it.",
+ "0.06": {"pages": ["To be honest with you, / your story doesn't / quite check out."], "side": "right", "x": 1150, "maxw": 660, "ya": 640, "wy": 760, "veil": 0.35},
+ "2.11": {"pages": ["You then meticulously planned / such a murder, before carrying / your murderous plan into effect,", "inflicted not upon anyone / who had done anything wrong,", "but upon an innocent stranger."]},
+ "2.21": {"pages": ["…wild dog or a fox / or something…"], "veil": 0.5},
+ "2.24": {"pages": ["I was attacked / by a wild dog."]},
+ "2.25": {"pages": ["What's gone on?", "Have you been attacked?", "Have you been somewhere / to meet someone / and something's gone on / and you've ended up injured?", "To be honest with you, / your story doesn't / quite check out."]},
+ "2.26": {"pages": ["I don't know if it was a wild dog / or what happened.", "I don't know."]},
+ "3.08": {"pages": ["It's really sad for her friend / and her partner to know", "that whilst they were reporting / her missing to the police,", "whilst they were making / those inquiries / to try and locate her,", "that she had been killed / at that location."], "shots": {"3.08b": {"veil": 0.6}, "3.08c": {"veil": 0.45}}},
+ "3.19": {"pages": ["Right Ben, it's 3.42 hours", "and you are under arrest / on suspicion of murder."]},
+ "4.03": {"pages": ["No comment."], "side": "right", "x": 1130, "maxw": 660, "veil": 0.0},
+ "4.19": {"pages": ["What is all the more poignant / is that it was at / the present time of year", "that Maria travelled every year / to be with her family / in Romania,", "and she will never again / be able to return home / for Christmas,", "she will never have / the possibility of getting married / and having children,", "and her father will never have / the possibility of becoming / a grandfather."], "ya": 800, "wy": 885, "veil": 0.8, "shots": {"4.19b": {"veil": 0.5}, "4.19c": {"veil": 0.6}, "4.19d": {"veil": 0.6}}}
+}

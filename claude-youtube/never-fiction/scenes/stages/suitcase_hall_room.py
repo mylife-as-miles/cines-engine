@@ -1,8 +1,9 @@
-"""suitcase_hall's room: the narrow front hall of an English terrace, a winter morning. A low sun comes through four reeded panes and under
-the door; the far end of the house behind us still has the blue of the night in it. Old tiled floor, a rag runner, a rail of hooks.
+"""suitcase_hall's room: the narrow front hall of an English terrace. By night one small lamp on the shelf, a damp blue street behind the door
+(the street of her_kitchen: it is the same house). In the morning a low sun through four reeded panes and under the door, the far end of the
+house behind us still blue. Old tiled floor, a rag runner, a rail of hooks with a low bench under it.
 
-Metres. The hall runs along y, its front door at y = Y1. The sun stands SUN degrees to the right of the door's axis and as many above the roofs
-as a December morning allows.
+Metres. The hall runs along y, its front door at y = Y1, hinged on the right. The sun stands SUN degrees to the right of the door's axis and as
+many above the roofs as a December morning allows; a camera may shift it a little (`sun`).
 """
 import math
 
@@ -22,6 +23,8 @@ DOOR = dict(w=0.86, h=2.040, top=2.400)                            # leaf and, a
 PANES = [(-0.318, -0.034, 0.285, 0.940), (0.034, 0.318, 0.285, 0.940), (-0.318, -0.034, 1.105, 1.905), (0.034, 0.318, 1.105, 1.905)]
 SUN = dict(az=15.0, el=14.0)
 RAIL = dict(z=1.715, y0=-0.420, y1=0.620, hooks=(-0.300, -0.090, 0.120, 0.330, 0.520))
+BENCH = dict(y0=-0.400, y1=0.610, d=0.285, h=0.452)                # the low bench under the rail
+HINGE = (DOOR["w"] / 2 - 0.001, Y1 + 0.008)
 
 
 # ---------------------------------------------------------------- materials
@@ -137,7 +140,8 @@ def materials():
         "gloss": rr.paint("hall gloss", (0.560, 0.530, 0.440), (0.20, 0.13, 0.075), 0.30, 0.55), "door paint": rr.paint("front door paint", (0.500, 0.480, 0.410), (0.150, 0.095, 0.060), 0.28, 0.45, grain=(14.0, 14.0, 1.0)),
         "reeded": reeded(), "morning": morning(), "coir": ware.k_plain("coir mat", (0.170, 0.095, 0.040), 0.95, var=0.5, scale=420.0, bump=1.0, dist=0.006),
         "hook iron": rr.iron("hook iron", (0.022, 0.020, 0.019), 0.42), "radiator": kr.plastic("radiator", (0.560, 0.540, 0.460), 0.30, 0.8), "umbrella": rr.cloth("umbrella", (0.028, 0.050, 0.085), pitch=0.0008, uv=False, sheen=0.1, rough=0.55),
-        "key": ware.metal("keys", (0.520, 0.500, 0.450), 0.22, (0.20, 0.16, 0.10), 0.5), "wall plate": ware.porcelain("wall plate", "pottery", 0.250, 0.12, gold=False), "envelope": ware.k_plain("envelope", (0.620, 0.580, 0.490), 0.8, var=0.05, scale=300.0, bump=0.2)})
+        "key": ware.metal("keys", (0.520, 0.500, 0.450), 0.22, (0.20, 0.16, 0.10), 0.5), "wall plate": ware.porcelain("wall plate", "pottery", 0.250, 0.12, gold=False), "bench": rr.paint("bench paint", (0.330, 0.150, 0.095), (0.260, 0.165, 0.090), 0.36, 0.9, grain=(14.0, 1.0, 14.0)), "leather": ware.k_plain("old leather", (0.050, 0.026, 0.016), 0.42, spec=0.5, var=0.35, scale=60.0, bump=0.35), "felt": ware.k_plain("felt slipper", (0.175, 0.060, 0.050), 0.95, var=0.2, scale=300.0, bump=0.5),
+        "envelope": ware.k_plain("envelope", (0.620, 0.580, 0.490), 0.8, var=0.05, scale=300.0, bump=0.2)})
 
 
 # ---------------------------------------------------------------- the shell
@@ -162,9 +166,8 @@ def shell():
 
 
 def door():
-    """Four reeded panes in an old painted door, brass on it, a hand's breadth of morning under it."""
+    """The frame of an old painted door and the light over it. The leaf: four reeded panes, brass, a finger's breadth of outside under it."""
     w, h, y = DOOR["w"], DOOR["h"], Y1 + 0.030
-    foot = 0.013
     t = (y - 0.022, y + 0.022)
     # the frame
     for s in (-1, 1):
@@ -174,48 +177,79 @@ def door():
     k.span("d_top", (-w / 2 - 0.06, w / 2 + 0.06), (Y1 - 0.012, Y1 + 0.090), (DOOR["top"], DOOR["top"] + 0.050), M["gloss"], 0.004)
     k.span("d_trim_top", (-w / 2 - 0.105, w / 2 + 0.105), (Y1 - 0.030, Y1 - 0.002), (DOOR["top"] + 0.018, DOOR["top"] + 0.105), M["gloss"], 0.008)
     k.span("d_sill", (-w / 2, w / 2), (Y1 + 0.004, Y1 + 0.085), (-0.01, 0.0045), M["brass"], 0.002)
-    # the leaf: stiles and rails
+    a, b, c, d = -w / 2 + 0.03, w / 2 - 0.03, h + 0.092, DOOR["top"] - 0.030                      # the fanlight
+    _glass(a, b, c, d, y)
+    for xx, zz in (((-w / 2, a), (c - 0.03, d + 0.03)), ((b, w / 2), (c - 0.03, d + 0.03)), ((a, b), (c - 0.03, c)), ((a, b), (d, d + 0.03))):
+        k.span("d_fan", xx, t, zz, M["gloss"], 0.005)
+    k.block("d_keep", (0.030, 0.030, 0.066), (-w / 2 - 0.022, y - 0.034, 1.310), M["brass"], 0.004)
+    k.block("d_chain_plate", (0.030, 0.006, 0.046), (-w / 2 - 0.040, y - 0.028, 1.545), M["brass"], 0.002)
+    k.span("step", (-0.66, 0.66), (Y1 + 0.095, Y1 + 0.43), (-0.20, -0.004), M["concrete"], 0.010)
+
+
+def _glass(a, b, c, d, y):
+    g = k.mesh("d_glass", [(-(b - a) / 2, 0, -(d - c) / 2), ((b - a) / 2, 0, -(d - c) / 2), ((b - a) / 2, 0, (d - c) / 2), (-(b - a) / 2, 0, (d - c) / 2)], np.array([[0, 1, 2, 3]]), M["reeded"], False)
+    g.location = ((a + b) / 2, y + 0.004, (c + d) / 2)
+
+
+def leaf(swing=0.0):
+    """The leaf with its glass and brass, shut, or swung so many degrees into the hall. Its outer face is the green the street sees."""
+    if swing:
+        T = k.Matrix.Translation
+        return k.carried(T((*HINGE, 0)) @ k.Matrix.Rotation(math.radians(swing), 4, "Z") @ T((-HINGE[0], -HINGE[1], 0)), leaf)
+    w, h, y, foot = DOOR["w"], DOOR["h"], Y1 + 0.030, 0.013
+    t = (y - 0.022, y + 0.022)
     x0, x1 = -w / 2, w / 2
     for xx, zz in (((x0, PANES[0][0]), (foot, h)), ((PANES[1][1], x1), (foot, h)), ((PANES[0][1], PANES[1][0]), (PANES[0][2], PANES[2][3])), ((PANES[0][0], PANES[1][1]), (foot, PANES[0][2])), ((PANES[0][0], PANES[1][1]), (PANES[0][3], PANES[2][2])), ((PANES[0][0], PANES[1][1]), (PANES[2][3], h))):
         k.span("d_leaf", xx, t, zz, M["door paint"], 0.0012)
-    for a, b, c, d in PANES + [(-w / 2 + 0.03, w / 2 - 0.03, h + 0.092, DOOR["top"] - 0.030)]:
-        fan = c > h
-        g = k.mesh("d_glass", [(-(b - a) / 2, 0, -(d - c) / 2), ((b - a) / 2, 0, -(d - c) / 2), ((b - a) / 2, 0, (d - c) / 2), (-(b - a) / 2, 0, (d - c) / 2)], np.array([[0, 1, 2, 3]]), M["reeded"], False)
-        g.location = ((a + b) / 2, y + 0.004, (c + d) / 2)
+        k.span("d_leaf_out", xx, (t[1], t[1] + 0.0016), zz, M["door green"], 0.0004)
+    for a, b, c, d in PANES:
+        _glass(a, b, c, d, y)
         q = 0.016                                                  # the bead that holds the glass
-        if not fan:
-            for xx, zz in (((a - 0.004, a + q), (c - 0.004, d + 0.004)), ((b - q, b + 0.004), (c - 0.004, d + 0.004)), ((a + q, b - q), (c - 0.004, c + q)), ((a + q, b - q), (d - q, d + 0.004))):
-                k.span("d_bead", xx, (y - 0.027, y - 0.004), zz, M["door paint"], 0.006)
-        else:
-            for xx, zz in (((-w / 2, a), (c - 0.03, d + 0.03)), ((b, w / 2), (c - 0.03, d + 0.03)), ((a, b), (c - 0.03, c)), ((a, b), (d, d + 0.03))):
-                k.span("d_fan", xx, t, zz, M["gloss"], 0.005)
-    # the letter flap, latch, lock, chain
+        for xx, zz in (((a - 0.004, a + q), (c - 0.004, d + 0.004)), ((b - q, b + 0.004), (c - 0.004, d + 0.004)), ((a + q, b - q), (c - 0.004, c + q)), ((a + q, b - q), (d - q, d + 0.004))):
+            k.span("d_bead", xx, (y - 0.027, y - 0.004), zz, M["door paint"], 0.006)
+            k.span("d_bead_out", xx, (y + 0.012, y + 0.026), zz, M["door green"], 0.005)
+    # the letter flap, latch, knob
     yb = y - 0.022
     k.block("d_flap_plate", (0.262, 0.006, 0.072), (0, yb - 0.003, 1.022), M["brass"], 0.0025)
     k.block("d_flap", (0.226, 0.006, 0.046), (0, yb - 0.008, 1.020), M["brass"], 0.0022, rot=(0.05, 0, 0))
     for s in (-1, 1):
         k.mesh("d_screw", *k.place_all(*k.ball_geo(0.0042, 14, 8), loc=(s * 0.122, yb - 0.0062, 1.022), scale=(1, 0.45, 1)), M["brass"])
-    lx = PANES[1][1] + 0.060
+    lx = -PANES[1][1] - 0.060
     k.block("d_latch", (0.086, 0.030, 0.066), (lx, yb - 0.015, 1.310), M["brass"], 0.005)
     n = k.lathe("d_latch_knob", [(0.0, 0.0), (0.010, 0.0), (0.010, 0.008), (0.016, 0.012), (0.017, 0.022), (0.013, 0.027), (0.0, 0.028)], M["brass"], 32)
-    n.location, n.rotation_euler = (lx - 0.012, yb - 0.030, 1.310), (math.pi / 2, 0, 0)
-    k.block("d_keep", (0.030, 0.030, 0.066), (w / 2 + 0.022, yb - 0.012, 1.310), M["brass"], 0.004)
+    n.location, n.rotation_euler = (lx + 0.012, yb - 0.030, 1.310), (math.pi / 2, 0, 0)
     n = k.lathe("d_knob", k.curve([(0.0, 0.0), (0.028, 0.0), (0.028, 0.004), (0.012, 0.008), (0.010, 0.026), (0.024, 0.038), (0.029, 0.050), (0.022, 0.062), (0.0, 0.066)], 5), M["brass"], 48)
-    n.location, n.rotation_euler = (lx + 0.006, yb, 1.045), (math.pi / 2, 0, 0)
-    a, b = np.array((lx + 0.020, yb - 0.006, 1.480)), np.array((w / 2 + 0.040, yb - 0.006, 1.545))
-    k.block("d_chain_plate", (0.088, 0.006, 0.020), tuple(a - (0.03, 0, 0)), M["brass"], 0.002)
-    k.block("d_chain_plate", (0.030, 0.006, 0.046), tuple(b), M["brass"], 0.002)
-    for i, s in enumerate(np.linspace(0, 1, 15)):                  # it hangs in a loop, each link turned to the last
-        p = a + (b - a) * s + np.array((0, -0.006, -0.075 * 4 * s * (1 - s)))
+    n.location, n.rotation_euler = (lx - 0.006, yb, 1.045), (math.pi / 2, 0, 0)
+    k.block("d_chain_plate", (0.088, 0.006, 0.020), (lx + 0.010, yb - 0.006, 1.480), M["brass"], 0.002)
+
+
+def chain(hooked=True):
+    """The safety chain: in a loop between frame and leaf, or let hang from the frame."""
+    b = np.array((-DOOR["w"] / 2 - 0.040, Y1 + 0.002, 1.545))
+    a = np.array((-PANES[1][1] - 0.080, Y1 + 0.002, 1.480)) if hooked else b + (0.004, -0.004, -0.170)
+    sag = 0.075 if hooked else 0.0
+    for i, s in enumerate(np.linspace(0, 1, 15)):                  # each link turned to the last
+        p = a + (b - a) * s + np.array((0, -0.006, -sag * 4 * s * (1 - s)))
         an = np.linspace(0, 2 * np.pi, 16, endpoint=False)
         q = np.stack([0.0072 * np.cos(an), np.zeros(16), 0.0046 * np.sin(an)], 1)
         V, F = k.sweep_geo(q, k.ring(0.0011, 6), closed=True)
-        dx = math.atan2((b - a)[2] - 0.075 * 4 * (1 - 2 * s), (b - a)[0])
+        dx = math.atan2((b - a)[2] - sag * 4 * (1 - 2 * s), (b - a)[0])
         k.mesh("d_link", k.place(V, tuple(p), (i % 2 * math.pi / 2, -dx, 0)), F, M["brass"])
-    # the morning itself, and its light on the step
+
+
+def outside_morning():
+    """The morning itself, as the reeded glass sees it."""
     o = k.mesh("outside", [(-6, Y1 + 7.0, -0.5), (6, Y1 + 7.0, -0.5), (6, Y1 + 7.0, 6.0), (-6, Y1 + 7.0, 6.0)], np.array([[3, 2, 1, 0]]), M["morning"], False)
     o.visible_diffuse = o.visible_shadow = False
-    k.span("step", (-0.9, 0.9), (Y1 + 0.095, Y1 + 1.2), (-0.16, -0.004), M["hall floor"], 0.006)
+
+
+def outside_night():
+    """The road of her_kitchen, moved to stand before this door, and this house's own low wall with the gap where the path goes out."""
+    k.carried(k.Matrix.Translation((-1.77, Y1 - kr.Y1, 0)), kr.street)
+    gz = -0.28
+    for xx in ((-5.5, -0.62), (0.70, 5.0)):
+        k.span("low_wall", xx, (Y1 + 1.55, Y1 + 1.77), (gz, gz + 0.62), M["front brick"], 0.004)
+        k.span("low_coping", (xx[0] - 0.02, xx[1] + 0.02), (Y1 + 1.52, Y1 + 1.80), (gz + 0.62, gz + 0.685), M["concrete"], 0.012)
 
 
 def mat_and_runner():
@@ -319,7 +353,7 @@ def right_wall():
         an = np.linspace(0, 2 * np.pi, 24, endpoint=False)
         k.tube("key_bow", np.stack([0.0095 * np.cos(an) - 0.020, 0.0085 * np.sin(an), np.zeros(24)], 1), 0.0014, M["key"], 8, parent=g, closed=True)
         k.block("key_blade", (0.032, 0.0062, 0.0020), (0.0045, 0, 0), M["key"], 0.0005, parent=g)
-    k.block("letter", (0.110, 0.160, 0.0016), (x - 0.080, -0.160, zt + 0.0010), M["envelope"], 0.0004, rot=(0, 0, 0.16))
+    k.block("letter", (0.110, 0.160, 0.0016), (x - 0.080, 0.262, zt + 0.0010), M["envelope"], 0.0004, rot=(0, 0, 0.16))
     o = k.lathe("wall_plate", ware.plate_profile(0.118, 0.004), M["wall plate"], 110)
     o.location, o.rotation_euler = (x - 0.012, 0.000, 1.480), (0, -math.pi / 2 - 0.05, 0)
     # a switch by the door
@@ -327,15 +361,80 @@ def right_wall():
     k.block("switch_rocker", (0.006, 0.014, 0.026), (x - 0.0115, 1.335, 1.290), M["radiator"], 0.002, rot=(0, 0.09, 0))
 
 
+def bench():
+    """A low bench under the coats, painted once and sat on since: a seat of two boards, a shelf near the floor."""
+    q = BENCH
+    y0, y1, d, h = q["y0"], q["y1"], q["d"], q["h"]
+    for xx in ((X0 + 0.004, X0 + d * 0.48), (X0 + d * 0.49, X0 + d)):
+        k.span("bench_seat", xx, (y0 - 0.012, y1 + 0.012), (h - 0.022, h), M["bench"], 0.005)
+    k.span("bench_shelf", (X0 + 0.010, X0 + d - 0.020), (y0 + 0.02, y1 - 0.02), (0.100, 0.118), M["bench"], 0.004)
+    k.span("bench_apron", (X0 + d - 0.030, X0 + d - 0.012), (y0 + 0.02, y1 - 0.02), (h - 0.090, h - 0.022), M["bench"], 0.004)
+    for yy in (y0 + 0.006, y1 - 0.030):
+        k.span("bench_end", (X0 + 0.006, X0 + d - 0.008), (yy, yy + 0.024), (0.0, h - 0.022), M["bench"], 0.005)
+    for s, yy, turn in ((1, -0.255, 84), (-1, -0.150, 90), (1, 0.300, 92), (-1, 0.400, 87)):
+        shoe("boot" if yy < 0 else "slipper", (X0 + 0.135, yy, 0.118), turn, s, boot=yy < 0)
+
+
+def shoe(name, at, turn, side, boot=True, size=0.262):
+    """One shoe seen from a few steps away: sole, vamp, and for a boot its shaft with a fold at the ankle. It points along +y of its own."""
+    g = k.empty(name + "_at", at, turn)
+    n = 30
+    s = np.linspace(0, 1, 26)
+    w = np.interp(s, (0, 0.06, 0.22, 0.45, 0.72, 0.92, 1.0), (0.030, 0.056, 0.066, 0.064, 0.090, 0.066, 0.022)) * size / 0.262
+    off = side * 0.008 * np.sin(s * math.pi)
+    hi = np.interp(s, (0, 0.08, 0.30, 0.48, 0.70, 0.92, 1.0), (0.070, 0.084, 0.088, 0.078, 0.052, 0.040, 0.022))
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    V = []
+    for i in range(len(s)):
+        c, e = np.cos(a), np.sin(a)
+        x = off[i] + w[i] / 2 * np.sign(c) * np.abs(c) ** 0.75
+        z = np.where(e > 0, 0.016 + (hi[i] - 0.016) * np.abs(e) ** 0.8, 0.016 * (1 - np.abs(e) ** 0.6))
+        V.append(np.stack([x, np.full(n, (s[i] - 0.28) * size), z], 1))
+    up = k.mesh(name, np.concatenate(V), [k.grid_faces(n, len(s), wrap=True), np.arange(n)[::-1][None].astype(np.int32), (np.arange(n) + (len(s) - 1) * n)[None].astype(np.int32)], M["leather" if boot else "felt"], parent=g)
+    k.subdiv(up, 1)
+    k.sweep(name + "_sole", np.stack([off, (s - 0.28) * size, np.full(26, 0.007)], 1)[1:-1], np.stack([k.rrect(q + 0.006, 0.014, 0.004, 2) for q in w[1:-1]]), M["wheel"], up=(0, 0, 1), parent=g)
+    if boot:
+        h = np.linspace(0, 1, 16)
+        rx, ry = np.interp(h, (0, 0.3, 1.0), (0.032, 0.034, 0.046)), np.interp(h, (0, 0.3, 1.0), (0.046, 0.041, 0.056))
+        V = []
+        for q, x_, y_ in zip(h, rx, ry):
+            f = 1 + 0.05 * math.sin(q * 15) * math.exp(-((q - 0.30) / 0.16) ** 2)
+            V.append(np.stack([x_ * f * np.cos(a), -0.012 - 0.012 * q + y_ * f * np.sin(a), np.full(n, 0.055 + q * 0.150)], 1))
+        o = k.mesh(name + "_shaft", np.concatenate(V), k.grid_faces(n, 16, wrap=True), M["leather"], parent=g)
+        k.solid(o, 0.0035, -1.0)
+    else:
+        o = k.mesh(name + "_mouth", *k.place_all(*k.ball_geo(1.0, 28, 14), loc=(0, -0.016, 0.0840), scale=(0.024, 0.044, 0.0070)), M["hook iron"], parent=g)
+    return g
+
+
 # ---------------------------------------------------------------- light
-def light():
-    az, el = math.radians(SUN["az"]), math.radians(SUN["el"])
-    d = np.array((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el)))
-    p = np.array((0.0, Y1, 1.1)) - d * 9.0
-    s = k.light("sun", "SUN", tuple(p), (1.0, 0.655, 0.330), 9.0, tuple(p + d), angle=math.radians(1.6))
+def set_sun(az=None, el=None):
+    az, el = math.radians(SUN["az"] if az is None else az), math.radians(SUN["el"] if el is None else el)
+    d = k.Vector((-math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), -math.sin(el)))
+    o = bpy.data.objects["sun"]
+    o.location, o.rotation_euler = k.Vector((0.0, Y1, 1.1)) - d * 9.0, d.to_track_quat("-Z", "Y").to_euler()
+
+
+def morning_light():
+    k.light("sun", "SUN", (0, 9, 3), (1.0, 0.655, 0.330), 9.0, (0, 0, 0), angle=math.radians(1.6))
+    set_sun()
     # the sky's share of what comes in at the glass, and the strip under the door
     k.light("door_sky", "AREA", (0.0, Y1 + 0.16, 1.22), (1.0, 0.80, 0.56), 7.0, (0.0, 0.0, 0.85), shape="RECTANGLE", size=0.70, size_y=1.70)
     k.light("under_door", "AREA", (0.0, Y1 + 0.150, 0.010), (1.0, 0.70, 0.38), 0.55, (0.0, 0.0, 0.0), shape="RECTANGLE", size=0.84, size_y=0.012)
     # behind us: the back of the house, still blue
     k.light("blue_house", "AREA", (0.10, Y0 + 0.15, 1.55), (0.300, 0.500, 1.0), 9.0, (-0.05, 1.0, 0.95), shape="RECTANGLE", size=0.95, size_y=1.60)
-    return s
+
+
+def lamp():
+    """The small lamp on the shelf: always there, lit at night."""
+    k.carried(k.Matrix.Translation((X1 - 0.090, -0.170, 0.820)) @ k.Matrix.Scale(0.66, 4), lambda: soft.lamp(0, 0, 0, 9.0))
+    for o in bpy.data.objects:
+        if o.name.startswith(("lamp_bulb", "lamp_light")):
+            o["only"] = "night"
+
+
+def night_light():
+    """The small lamp's light as the ochre walls give it back; the blue of the road where the door lets it in."""
+    o = k.light("hall_gold", "AREA", (0.05, -1.55, 2.38), (1.0, 0.66, 0.34), 9.0, (-0.05, 0.9, 0.95), shape="RECTANGLE", size=0.8, size_y=1.3)
+    o.visible_glossy = False
+    k.light("street_in", "AREA", (0.0, Y1 + 0.62, 1.50), (0.30, 0.50, 1.0), 8.0, (-0.05, 0.3, 0.55), shape="RECTANGLE", size=0.95, size_y=1.50)

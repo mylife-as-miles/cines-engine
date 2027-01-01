@@ -110,7 +110,7 @@ def write_camera(path):
     dof = cam.data.dof
     z = (dof.focus_object.matrix_world.translation - cam.matrix_world.translation).dot(fwd) if dof.use_dof and dof.focus_object else dof.focus_distance if dof.use_dof else float(np.median(LAST["depth"]))
     with open(os.path.splitext(path)[0] + ".camera.json", "w") as f:
-        json.dump(dict(lens=cam.data.lens, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd]), f)
+        json.dump(dict(lens=cam.data.lens, fstop=round(dof.aperture_fstop, 3) if dof.use_dof else 64.0, shift=[cam.data.shift_x, cam.data.shift_y], focus=round(float(z), 4), loc=[round(v, 4) for v in cam.matrix_world.translation], looks=[round(v, 5) for v in fwd]), f)
 
 
 def render_layers(samples, res, skip=(), **kw):

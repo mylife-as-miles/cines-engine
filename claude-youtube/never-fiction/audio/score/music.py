@@ -4,9 +4,10 @@
 ONE PIECE, TWO IDEAS, one key (D), one bar of five beats (about 66 to the minute, a bar is about 4.5 s).
 
 The clock   strokes on beats 1 and 3 of five (2 + 3): patient and a little lame, so it never ticks. A low D with its open
-            fifth, and an answer that creeps A, B-flat, A, G and never arrives. It has no third, so it is neither major
-            nor minor: nobody lives there. Felt piano, low strings that breathe once and stop, bowed metal far above.
-            It belongs to the night, not to the man: it never quickens for him and never swells at what he plans.
+            fifth, and an answer in bare fourths and fifths (A, G, A, C) that never arrives. It has no third, so it is
+            neither major nor minor: nobody lives there. Felt piano, low strings that breathe once and stop. It belongs to
+            the night, not to the man: it never quickens for him and never swells at what he plans, and there is no half
+            step in it, nothing that creeps. (In the listening sketches the answer still had a B flat.)
 Maria       a tune in eight bars. It brings the one note the clock does not have: the third. Two versions to choose from:
   carol     solo violin. Short, short, short, long in every bar, as carol singers sing. D with a lowered seventh and, once,
             a raised fourth (the scale of many songs of the Carpathians); the cadence falls 2, flat 7, 1.
@@ -106,7 +107,7 @@ HANDS = {
 VOICE = {"carol": dict(bank="violin", layer="p", pan=-0.14, vib=None, slide=0.35, lp=2600),
          "lullaby": dict(bank="cello", layer="p", pan=0.12, vib=(5.1, 12.0, 0.28), slide=0.45, lp=1700)}
 LEAN = {"carol": {1: -0.015, 2: 0.012, 3: 0.04}, "lullaby": {2: 0.045, 3: 0.02}}   # beats: no singer is a clock
-ANSWER = [("A2", "E4"), ("Bb2", "D4"), ("A2", "E4"), ("G2", "D4")]        # the second stroke of the clock, four bars round
+ANSWER = [("A2", "E4"), ("G2", "D4"), ("A2", "E4"), ("C3", "G4")]         # the second stroke of the clock, four bars round
 
 
 class Clock:
@@ -251,6 +252,27 @@ def sung(ck, which, bars, at, level=0.0, late=0.03, cut=None, last=None, enter=0
     return notes, sorted(lev)
 
 
+def even(part, ns, lv, wet, most=3.5):
+    """Recorded notes are never equally loud, and a room takes a little from some and gives to others. So each note is measured as
+    it sounds in the room and brought back to where the curve wants it: no note of the tune falls out of the line."""
+    t0, x = part
+    for _ in range(2):
+        y = x * np.float32(np.sqrt(1 - wet)) + E.reverb(x * np.float32(np.sqrt(wet)), E.room())[:len(x)]
+        k = (E.kweight(y.astype(np.float64)) ** 2).sum(1)
+        off = []
+        for t, d, _, _ in ns:
+            a, b = int((t + 0.12 * d - t0) * E.SR), int((t + 0.9 * d - t0) * E.SR)
+            want = np.interp(np.linspace(t + 0.12 * d, t + 0.9 * d, 20), [q[0] for q in lv], [q[1] for q in lv]).mean()
+            off.append(10 * np.log10(k[a:b].mean() + 1e-14) - want if d > 0.25 else np.nan)
+        off = np.array(off)
+        g = np.clip(np.nanmedian(off) - off, -most, most)
+        for i in np.flatnonzero(np.isnan(g)):                            # a grace note goes with the note before it
+            g[i] = g[i - 1] if i else 0.0
+        pts = [(u, v) for (t, d, _, _), v in zip(ns, g) for u in (t + min(0.05, 0.3 * d), t + d - min(0.05, 0.3 * d))]
+        x = x * E.amp(np.interp(np.arange(len(x)) / E.SR + t0, [q[0] for q in pts], [q[1] for q in pts]))[:, None].astype(np.float32)
+    return t0, x
+
+
 def tune(sc, ck, which, bars, at, level=0.0, far=0.0, tag="", cut=None, last=None, up=0, voice=None, gain=0.0, enter=0.0):
     """Maria's tune by the solo instrument. far: 0 in the room with us, 1 somewhere else in the house."""
     v = dict(VOICE[which], **(voice or {}))
@@ -258,12 +280,13 @@ def tune(sc, ck, which, bars, at, level=0.0, far=0.0, tag="", cut=None, last=Non
     ns = [(t, d, E.m(p) + up, how) for t, d, p, how in ns]
     for t, d, p, _ in ns:
         sc.note("tune", t, d, p)
-    sc.add("melody", "tune" + tag, lambda r: E.line(v["bank"], ns, lv, sc.dur, r, v["layer"], v["vib"], v["slide"], lp=v["lp"]),
-           gain=gain - 5 * far, pan=v["pan"] * (1 + far), wet=0.34 + 0.5 * far, lo=120 if v["bank"] == "violin" else 60,
+    wet = 0.34 + 0.5 * far
+    sc.add("melody", "tune" + tag, lambda r: even(E.line(v["bank"], ns, lv, sc.dur, r, v["layer"], v["vib"], v["slide"], lp=v["lp"]), ns, lv, wet),
+           gain=gain - 5 * far, pan=v["pan"] * (1 + far), wet=wet, lo=120 if v["bank"] == "violin" else 60,
            hi=9000 - 5200 * far)
 
 
-def hands(sc, ck, which, at, bars=range(8), level=0.0, tag="", bass_from=0):
+def hands(sc, ck, which, at, bars=range(8), level=0.0, tag="", bass_from=0, stem="melody"):
     """The soft piano under the tune. Before bar `bass_from` of the tune the clock is still there and plays the low notes itself."""
     ns = []
     for b, q, n, ps, v in HANDS[which]:
@@ -274,16 +297,16 @@ def hands(sc, ck, which, at, bars=range(8), level=0.0, tag="", bass_from=0):
                 ns.append((ck.t(at + b, q) + 0.016 * j, ck.d(at + b, q, n) + 0.22, p.lstrip("-"), level + v - (1.5 * j if q else 2.5 * j)))
     for t, d, p, _ in ns:
         sc.note("hands", t, d, p)
-    sc.add("melody", "hands" + tag, lambda r: E.keys([(t + r.normal(0.004, 0.009), d, p, g + r.normal(0, 0.7)) for t, d, p, g in ns], r, soft=1.1),
+    sc.add(stem, "hands" + tag, lambda r: E.keys([(t + r.normal(0.004, 0.009), d, p, g + r.normal(0, 0.7)) for t, d, p, g in ns], r, soft=1.1),
            gain=0.0, pan=-0.08, wet=0.38, lo=42)
 
 
 def accordion(sc, ck, notes, tag="", gain=0.0):
-    """Someone else's accordion, two rooms away: (bar, beat, beats, pitch, velocity)."""
+    """Someone else's accordion, two rooms away: (bar, beat, beats, pitch, velocity). It knows her tune, so it belongs to it."""
     ns = [(ck.t(b, q), ck.d(b, q, n), p, v) for b, q, n, p, v in notes]
     t0, t1 = min(x[0] for x in ns), max(x[0] + x[1] for x in ns)
     cc = [(t0, 20)] + [(t0 + 0.05 * k, 20 + 82 * float(E.ease(min(1, 0.05 * k / 1.6) * min(1, max(0, (t1 - t0 - 0.05 * k) / 1.8))))) for k in range(int((t1 - t0) / 0.05))]
-    sc.add("pad", "accordion" + tag, lambda r: E.font(0, 21, ns, cc), gain=gain, pan=-0.42, wet=0.74, lo=170, hi=2300)
+    sc.add("melody", "accordion" + tag, lambda r: E.font(0, 21, ns, cc), gain=gain, pan=-0.42, wet=0.74, lo=170, hi=2300)
 
 
 def cimbalom(sc, ck, rolls, tag="", gain=0.0):

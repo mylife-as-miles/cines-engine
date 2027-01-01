@@ -24,7 +24,7 @@ FABRIC = {
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
     "rib": dict(weave=("rib", 0.0034, 0.00090), slub=(0.015, 0.00015), rough=0.92, sheen=0.35, stitch=None, fleck=0.08, seam=0.0008),
-    "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.55, stitch=0.008, fleck=0.0, seam=0.0016, nap=True),
+    "coat": dict(weave=None, slub=None, rough=0.90, sheen=0.55, stitch=0.008, fleck=0.0, seam=0.0010, nap=True),
     "scarf": dict(weave=("open", 0.0026, 0.00110), slub=(0.006, 0.00030), rough=0.95, sheen=0.45, stitch=None, fleck=0.10, seam=0.0),
     "scarf_yarn": dict(weave=None, slub=None, rough=0.95, sheen=0.45, stitch=None, fleck=0.0, seam=0.0),
     "flannel": dict(weave=("twill", 0.00085, 0.00010), slub=(0.005, 0.00007), rough=0.90, sheen=0.35, stitch=None, fleck=0.16, seam=0.0010, melange=0.16),

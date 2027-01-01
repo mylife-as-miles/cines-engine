@@ -15,7 +15,9 @@ A gain is a number or r/g/b. Programs:
             the light stands still, a pause; --off: at this second the set is switched off
     beacon  pavement: the light bar's twelve modules lit one after the other, two beams opposite each other going round (--turns a second)
 Moves (from <name>_depth.png beside the layers): push:3 pull:3 (per cent, on the plane of --plane metres), drift:5 (the camera slides to the
-right, minus to the left, by per cent of the width on that plane, and keeps looking at it), track:6 (the same without turning back).
+right, minus to the left, and keeps looking at that plane: what is far away shifts by this share of the width), track:6 (the same without
+turning back); drift:2.5+push:1 is both. Speed as in edit/moves.py: half at a cut, whole in the middle; --soft 0/1: the move comes over the
+cut before at full speed (1/0: it goes on after this one). --wind: what the wind moves, see the class Wind.
 
 The print is the stage's: AgX through a table that Blender wrote once (out/stages/agx_base.npz, made by
 `<bpy python> -I scenes/stages/hospital_bay_relight.py table`), then the same grade chain in ffmpeg, its grain moving.
@@ -340,14 +342,30 @@ def _warp():
     return lay, fill
 
 
-class Move:
-    """Where each pixel of the delivered picture comes from. kind:amount as in the head of this file."""
+def curve(t, over, start=True, end=True):
+    """How far along its move the camera is at t, 0 at the first picture of a shot and 1 at its cut, as edit/moves.py has it: slower towards an
+    end that is soft. After the cut (the spare second) it goes on as fast as it was."""
+    x = (np.arange(4000) + 0.5) / 4000
 
-    def __init__(self, spec, npz, size, still, lens, shift=(0.0, 0.0), plane=None):
+    def rise(q):
+        q = np.clip(q / 0.38, 0, 1)
+        return q * q * (3 - 2 * q)
+    v = 0.5 + 0.5 * (rise(x) if start else 1.0) * (rise(1 - x) if end else 1.0) * np.ones_like(x)
+    k = np.asarray(t, float) / over
+    return np.interp(k, np.linspace(0, 1, 4001), np.concatenate([[0.0], np.cumsum(v)]) / v.sum()) + np.maximum(k - 1, 0) * v[-1] / v.mean()
+
+
+class Move:
+    """Where each pixel of the delivered picture comes from. spec as in the head of this file; last: how far the move gets (1: to the cut)."""
+
+    def __init__(self, spec, npz, size, still, lens, shift=(0.0, 0.0), plane=None, last=1.0):
         import cv2
         self.cv2, (self.W, self.H), (self.w, self.h) = cv2, size, still
-        self.kind, amt = (spec.split(":") + ["0"])[:2]
-        self.amt = float(amt) / 100.0
+        self.amt = dict(push=0.0, pull=0.0, drift=0.0, track=0.0)
+        for part in spec.split("+"):
+            k, v = (part.split(":") + ["0"])[:2]
+            if k != "hold":
+                self.amt[k] = float(v) / 100.0
         d = cv2.imread(npz.replace(".layers.npz", "_depth.png"), cv2.IMREAD_UNCHANGED)
         if d is None:
             raise SystemExit(f"no depth beside {npz}")
@@ -361,36 +379,115 @@ class Move:
         self.cx, self.cy = self.w * (0.5 - shift[0]) - 0.5, self.h * 0.5 + shift[1] * self.w - 0.5
         self.lay, self.fill = _warp()
         self.room = 1.0
-        if self.kind not in ("push", "hold"):                                       # a little inside the picture, so that no edge comes in
-            lim = [self._at(e, 1.0) for e in (0.0, 1.0)]
+        if self.amt["drift"] or self.amt["track"]:                                  # a little inside the picture, so that no edge comes in
             need = 1.0
-            for tx, ty in lim:
-                c = self.w / 2 - 0.5
-                need = max(need, c / max(1.0, c - max(0.0, float(tx[:, 0].max()))), c / max(1.0, float(tx[:, -1].min()) - c) if tx[:, -1].min() < self.w - 1 else 1.0,
-                           (self.h / 2 - 0.5) / max(1.0, self.h / 2 - 0.5 - max(0.0, float(ty[0].max()))))
+            for e in (0.0, float(last)):
+                tx, ty = self._at(e, 1.0)
+                c, r = self.w / 2 - 0.5, self.h / 2 - 0.5
+                l, q, o, u = float(tx[:, 0].max()), float(tx[:, -1].min()), float(ty[0].max()), float(ty[-1].min())
+                need = max(need, c / (c - max(0.0, l)), c / (c - max(0.0, self.w - 1 - q)), r / (r - max(0.0, o)), r / (r - max(0.0, self.h - 1 - u)))
             self.room = min(need, 1.12)
-            print(f"MOVE {spec}: enlarged {self.room:.3f} so that no edge shows; plane {self.Z:.2f} m", flush=True)
+            print(f"MOVE {spec}: enlarged {self.room:.3f} so that no edge shows{' (it would take %.3f)' % need if need > self.room else ''}; plane {self.Z:.2f} m", flush=True)
 
-    def _at(self, e, room):
-        """Where every pixel of the still goes (still's pixels) at e, 0 .. 1 along the move."""
-        inv, Z = self.inv, self.Z
-        if self.kind in ("push", "pull"):
-            dz = Z * (1 - 1 / (1 + self.amt)) * (e if self.kind == "push" else 1 - e)
+    def _at(self, e, room, blown=None):
+        """Where every pixel of the still goes (still's pixels) at e, 0 .. 1 along the move. blown: metres that the thing at each pixel
+        has been moved by the wind, (right, up) as the camera sees it."""
+        inv, Z, a = self.inv, self.Z, self.amt
+        x, y = (self.X, self.Y) if blown is None else (self.X + blown[0] * inv * self.f, self.Y - blown[1] * inv * self.f)
+        for k in ("drift", "track"):
+            if a[k]:
+                x = x - a[k] * self.w * Z * (e - 0.5) * (inv - (1 / Z if k == "drift" else 0.0))
+        dz = Z * ((1 - 1 / (1 + a["push"])) * e + (1 - 1 / (1 + a["pull"])) * (1 - e))
+        if dz:
             w = 1.0 / np.maximum(1 - dz * inv, 0.15)
-            x, y = self.X * w, self.Y * w
-        else:
-            dx = self.amt * self.w * Z / self.f * (e - 0.5)
-            x, y = self.X - self.f * dx * (inv - (1 / Z if self.kind == "drift" else 0.0)), self.Y
+            x, y = x * w, y * w
         c, r = self.w / 2 - 0.5, self.h / 2 - 0.5
         return (x + self.cx - c) * room + c, (y + self.cy - r) * room + r
 
-    def maps(self, e):
+    def maps(self, e, blown=None):
         """Where to read the still (its pixels) for every pixel of the delivered picture."""
-        tx, ty = self._at(e, self.room)
+        tx, ty = self._at(e, self.room, blown)
         k = self.k
         tx, ty = ((tx + 0.5) * k - 0.5).astype(np.float32), ((ty + 0.5) * k - 0.5).astype(np.float32)
         mx, my, z = self.lay(tx, ty, self.inv.astype(np.float32), self.W, self.H, k, 1.035, 8)
         return self.fill(mx, my, z, 40)
+
+
+class Wind:
+    """A breeze through the leaves of a still. Each pixel has its place in the world (from the depth and the camera), and the wind is a
+    field in that world: gusts that travel along the hedge, shoots that bend with them, leaves that flutter, each patch in its own time.
+    boxes: [(x0, x1, y0, y1, z0, z1, kind)], kind "leaves" or "twigs"; everything else stands still."""
+
+    def __init__(self, mv, cam, boxes, force=1.0, seed=3):
+        import numba
+        self.mv, self.force = mv, force
+        f = np.array(cam["looks"], float)
+        r = np.cross(f, (0, 0, 1.0))
+        r /= np.linalg.norm(r)
+        u = np.cross(r, f)
+        Z = 1.0 / mv.inv
+        a, b = (mv.X / mv.f * Z)[..., None], (-mv.Y / mv.f * Z)[..., None]
+        self.P = (np.array(cam["loc"]) + a * r + b * u + Z[..., None] * f).astype(np.float32)
+        self.r, self.u = r.astype(np.float32), u.astype(np.float32)
+        kind = np.zeros(Z.shape, np.uint8)
+        x, y, z = self.P[..., 0], self.P[..., 1], self.P[..., 2]
+        for x0, x1, y0, y1, z0, z1, k in boxes:
+            kind[(x > x0) & (x < x1) & (y > y0) & (y < y1) & (z > z0) & (z < z1)] = 1 if k == "leaves" else 2
+        self.kind = kind
+        rng = np.random.default_rng(seed)
+
+        def waves(n, lo, hi, w0, w1):
+            k = rng.normal(0, 1, (n, 3))
+            k *= (2 * math.pi / rng.uniform(lo, hi, n) / np.linalg.norm(k, axis=1))[:, None]
+            return np.concatenate([k, 2 * math.pi * rng.uniform(w0, w1, (n, 1)) * rng.choice([-1, 1], (n, 1)), rng.uniform(0, 6.28, (n, 1))], 1).astype(np.float32)
+        self.bend, self.flut, self.glint = waves(7, 0.24, 0.65, 0.55, 1.15), waves(10, 0.055, 0.13, 1.8, 3.9), waves(6, 0.05, 0.11, 1.5, 3.5)
+        numba.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", 2)))
+
+        @numba.njit(parallel=True, fastmath=True, cache=False)
+        def blow(P, kind, t, bend, flut, glint, r, u, force):
+            h, w = kind.shape
+            dx, dy, g = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32), np.ones((h, w), np.float32)
+            nb, nf, ng = len(bend), len(flut), len(glint)
+            for j in numba.prange(h):
+                for i in range(w):
+                    k = kind[j, i]
+                    if k == 0:
+                        continue
+                    x, y, z = P[j, i, 0], P[j, i, 1], P[j, i, 2]
+                    s = (y * 0.8 + x * 0.3) - 2.6 * t                               # a gust comes along the hedge at walking pace and a half
+                    gust = 0.42 + 0.30 * math.sin(s * 0.95) + 0.20 * math.sin(s * 2.17 + 1.3) + 0.14 * math.sin(t * 1.9 + y * 0.5)
+                    gust = max(0.10, gust) * force
+                    if k == 1:
+                        up = min(max((z - 0.10) / 1.55, 0.0), 1.15)
+                        up = 0.25 + 0.75 * up
+                        a1, a2, a3 = 0.0, 0.0, 0.0
+                        for q in range(nb):
+                            v = math.sin(bend[q, 0] * x + bend[q, 1] * y + bend[q, 2] * z + bend[q, 3] * t + bend[q, 4])
+                            a1 += v
+                            a3 += v * (1.0 if q % 2 else -1.0)
+                        for q in range(nf):
+                            v = math.sin(flut[q, 0] * x + flut[q, 1] * y + flut[q, 2] * z + flut[q, 3] * t + flut[q, 4])
+                            a2 += v * (1.0 if q % 2 else -1.0)
+                            a1 += 0.42 * v
+                        my = gust * up * (0.0070 + 0.0058 * a1)                     # along the hedge, with the gust
+                        mx = gust * up * 0.0030 * a3
+                        mz = gust * (0.0030 * a2 - 0.0012 * abs(a1))
+                        e = 0.0
+                        for q in range(ng):
+                            e += math.sin(glint[q, 0] * x + glint[q, 1] * y + glint[q, 2] * z + glint[q, 3] * t + glint[q, 4])
+                        g[j, i] = 1.0 + 0.13 * e * min(gust, 1.0)
+                    else:                                                           # a bare tree: the thin ends swing, the stem hardly
+                        up = max(z - 2.0, 0.0)
+                        v = math.sin(0.5 * y + 0.7 * x + 3.7 * t + 0.35 * z) + 0.5 * math.sin(1.9 * y - 1.3 * x + 6.1 * t + 0.9 * z)
+                        my = gust * 0.0060 * up * (0.5 + v)
+                        mx, mz = 0.3 * my, 0.0
+                    dx[j, i] = mx * r[0] + my * r[1]
+                    dy[j, i] = mx * u[0] + my * u[1] + mz * u[2]
+            return dx, dy, g
+        self.blow = blow
+
+    def at(self, t):
+        return self.blow(self.P, self.kind, float(t), self.bend, self.flut, self.glint, self.r, self.u, float(self.force))
 
 
 def clip(npz, out, o):
@@ -403,21 +500,31 @@ def clip(npz, out, o):
     frames = programme(o.get("--program", "hold"), t, int(o.get("--seed", 1)), o)
     W, H = (int(v) for v in o.get("--deliver", f"{p.w}x{p.h}").split("x"))
     spec = o.get("--move", "")
-    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane")) if spec and spec != "still" else None
+    boxes = o.get("--wind")
+    if boxes and not spec:
+        spec = "hold"
+    span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
+    way = curve(t, span, *(float(v) > 0 for v in o.get("--soft", "1/1").split("/")))
+    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane"), way[-1]) if spec and spec != "still" else None
+    wind = Wind(mv, json.load(open(npz.replace(".layers.npz", ".camera.json"))), boxes, float(o.get("--force", 1.0))) if boxes else None
     sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (p.w, p.h) else ""
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",format=yuv420p",
                              "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     still, moving = None, None
-    span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
     for i, g in enumerate(frames):
         mine = tuple(sorted(n for n in g if n in p.layers))
         if mine != moving:                                                          # what does not change is summed once
             still = sum((p.layers[n] * np.asarray(base.get(n, 1.0), np.float32) for n in p.layers if n not in mine and np.any(np.asarray(base.get(n, 1.0)))), np.zeros((p.h, p.w, 3), np.float32))
             moving = mine
-        d = p.print(still + sum((p.layers[n] * (np.asarray(g[n], np.float32) * np.asarray(base.get(n, 1.0), np.float32)) for n in mine), np.zeros((p.h, p.w, 3), np.float32)))
+        lin = still + sum((p.layers[n] * (np.asarray(g[n], np.float32) * np.asarray(base.get(n, 1.0), np.float32)) for n in mine), np.zeros((p.h, p.w, 3), np.float32))
+        blown = None
+        if wind:
+            ax, ay, tw = wind.at(t[i])
+            lin, blown = lin * tw[..., None], (ax, ay)
+        d = p.print(lin)
         if mv:
-            mx, my = mv.maps(t[i] / span)
+            mx, my = mv.maps(way[i], blown)
             d = cv2.remap(d, mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
         elif (W, H) != (p.w, p.h):
             d = cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4)
@@ -430,12 +537,15 @@ def clip(npz, out, o):
 
 # ---------------------------------------------------------------- the shots of the plan that this tool makes
 ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", gains="street=1,day=0")
+STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 SHOTS = {
     "0.05a": dict(ROOM, seed=5, offset=40.0),
     "2.00a": dict(ROOM, seed=5, offset=0.0), "2.01a": dict(ROOM, seed=5, offset=6.5, move="push:3"),
-    "2.02a": dict(ROOM, seed=5, offset=12.4, move="drift:4"), "2.02b": dict(ROOM, seed=5, offset=16.0, move="drift:4"),
+    "2.02a": dict(ROOM, seed=5, offset=12.4, move="drift:2.5+push:1"), "2.02b": dict(ROOM, seed=5, offset=16.0, move="drift:2.5+push:1"),
+    "2.04b": dict(npz="teaching_lab/final_{cam}_day.layers.npz", program="walk", names="t3,t2,t1", step=0.95, wait=0.55, move="drift:4.9", soft="0/1"),
     "2.10a": dict(ROOM, seed=5, offset=60.0, stop=1.25),
     "2.29a": dict(ROOM, npz="student_room/final_chair_tv_goes_off.layers.npz", seed=5, offset=80.0, off=0.75),
+    "2.20a": dict(STREET, move="push:3"), "2.21a": dict(STREET), "4.05a": dict(STREET, npz="pavement/final_{cam}_winter_day.layers.npz", gains="", move="push:3", force=0.8),
 }
 
 
@@ -443,10 +553,15 @@ def shot(i, extra):
     plan = {q["id"]: q for q in json.load(open(os.path.join(HERE, "..", "..", "design", "shotplan.json")))["shots"]}
     q, c = plan[i], dict(SHOTS[i])
     npz = os.path.join(OUT, c.pop("npz").format(cam=q["cam"]))
-    o = {"--seconds": q["sec"] + 1.0, "--over": q["sec"], "--deliver": "1920x1080", **{"--" + k: v for k, v in c.items()}}
-    if "--move" in o:
+    sec = float(q["sec"])
+    cut = os.path.join(HERE, "..", "..", "edit", "cut.json")
+    if os.path.exists(cut):                                                         # as long as the cut has it, and never shorter than the plan
+        sec = max([sec] + [r["frames"] / 24.0 for r in json.load(open(cut))["shots"] if r["id"] == i])
+    o = {"--seconds": sec + 1.0, "--over": sec, "--deliver": "1920x1080", **{"--" + k: v for k, v in c.items()}}
+    if "--move" in o or "--wind" in o:
         cam = json.load(open(npz.replace(".layers.npz", ".camera.json")))
         o.update({"--lens": cam["lens"], "--shift": "/".join(str(v) for v in cam["shift"]), "--plane": o.get("--plane", cam["focus"])})
+        o.setdefault("--move", "hold")
     o.update(extra)
     clip(npz, o.get("--out", os.path.join(OUT, "..", "clips", i + ".mp4")), o)
 

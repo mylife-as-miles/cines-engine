@@ -52,6 +52,29 @@ def blur(a, s):
         cv2.GaussianBlur(cv2.resize(a, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA), (0, 0), s / 4, borderType=cv2.BORDER_REFLECT), (a.shape[1], a.shape[0]), interpolation=cv2.INTER_LINEAR)
 
 
+def over(files, feather=10):
+    """Kept layers of several files as one set: a later file's groups replace those of the same name, inside its box if it has
+    one, with a soft border."""
+    L = {}
+    for f in files:
+        z = np.load(f)
+        m = None
+        for n in z.files:
+            if n == "BOX":
+                continue
+            a = z[n].astype(np.float32)
+            if "BOX" in z.files and n in L:
+                if m is None:
+                    h, w = a.shape[:2]
+                    x0, y0, x1, y1 = z["BOX"] * (w, h, w, h)
+                    e = lambda q, lo, hi, top: np.clip(np.minimum((q - lo) / feather if lo > 1 else 1.0, (hi - q) / feather if hi < top - 1 else 1.0), 0, 1)
+                    m = (e(np.arange(h) + 0.5, y0 + 2, y1 - 2, h)[:, None] * e(np.arange(w) + 0.5, x0 + 2, x1 - 2, w)[None])[..., None].astype(np.float32)
+                    m = m * m * (3 - 2 * m)
+                a = L[n] * (1 - m) + a * m
+            L[n] = a
+    return L
+
+
 def smooth(a, b, x):
     t = min(max((x - a) / (b - a), 0.0), 1.0)
     return t * t * (3 - 2 * t)
@@ -113,10 +136,7 @@ class Film:
     """Layers that remember their own bleed, so a frame is only a sum."""
 
     def __init__(self, files, mix, halo=HALO):
-        L = {}
-        for f in files:
-            z = np.load(f)
-            L.update({n: z[n] for n in z.files})
+        L = over(files)
         self.mix, self.halo, self.L, self.B = mix, halo, L, {}
         self.h, self.w = next(iter(L.values())).shape[:2]
         self.still, self.moving = None, ()

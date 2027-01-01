@@ -24,10 +24,12 @@ def words():
     if not p or not Path(p).expanduser().is_file():
         stop("set PRIVATE_WORDS to your private word list")
     out = []
-    for line in Path(p).expanduser().read_text(encoding="utf8").splitlines():
-        if "=" in line and not line.startswith("#"):
-            kind, word = (x.strip() for x in line.split("=", 1))
-            if word:
+    for n, line in enumerate(Path(p).expanduser().read_text(encoding="utf8").splitlines(), 1):
+        if line.strip() and not line.startswith("#"):
+            kind, _, word = (x.strip() for x in line.partition("="))
+            if not word:                                             # a line skipped in silence is a word nobody checks
+                stop(f"line {n} of the word list is not 'kind = word'")
+            else:
                 pattern = r"[\s_\-]*".join(re.escape(part) for part in word.split())
                 out.append((kind, re.compile(r"(?<![^\W\d_])" + pattern + r"(?![^\W\d_])", re.I)))
     return out or stop("the word list is empty")

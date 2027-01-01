@@ -483,8 +483,9 @@ class Car:
         B = Parts(9)
         # the blank plate in its shallow frame, a dark bar with the tailgate's catch over it, number plate lamps
         p, R = self._seat((-3, 0, 0.760), (1, 0, 0))
-        B.boxes([p + R @ (0, 0, 0.003)], [(0.268, 0.064, 0.004)], 0, c=0.003, R=R)
-        B.boxes([p + R @ (0, 0, 0.0085)], [(0.260, 0.0555, 0.0014)], 1, c=0.001, R=R)
+        B.boxes([p + R @ (0, 0, 0.003)], [(0.271, 0.067, 0.004)], 0, c=0.003, R=R)
+        B.boxes([p + R @ (0, 0, 0.0076)], [(0.260, 0.0555, 0.0010)], 1, c=0.0008, R=R)
+        B.boxes([p + R @ q for q in ((0, 0.0612, 0.0095), (0, -0.0612, 0.0095), (0.2655, 0, 0.0095), (-0.2655, 0, 0.0095))], [(0.271, 0.0062, 0.0062), (0.271, 0.0062, 0.0062), (0.0062, 0.0560, 0.0062), (0.0062, 0.0560, 0.0062)], 0, c=0.002, R=R)     # its frame stands proud and shades it
         p, R = self._seat((-3, 0, 0.860), (1, 0, 0))
         B.boxes([p + R @ (0, 0, 0.006)], [(0.300, 0.020, 0.012)], 2, c=0.008, R=R)
         # lower bumper: black lip, two reflectors, a tow cap
@@ -559,7 +560,7 @@ class Car:
         B = Parts(2)
         p = Gd[30, -12]
         B.boxes([p + (-0.004, 0, -0.006)], [(0.010, 0.085, 0.006)], 0, c=0.003)
-        self.add(B.obj(f"{self.name}_high_lamp", M["lamp_red"], shade=True))
+        self.add(B.obj(f"{self.name}_high_lamp", M["lamp_high"], shade=True))
 
     def mirrors(self):
         s, M = self.s, self.M

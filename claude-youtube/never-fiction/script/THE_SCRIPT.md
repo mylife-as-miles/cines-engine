@@ -117,6 +117,6 @@ judge's published remarks, PA the Press Association; the rest are named in `../d
 | 4.19 | 9:10 | **REAL VOICE, The judge:** “What is all the more poignant is that it was at the present time of year that Maria travelled every year to be with her family in Romania, and she will never again be able to return home for Christmas, she will never have the possibility of getting married and having children, and her father will never have the possibility of becoming a grandfather.” | The judge for the first words. On “Romania”, snow at a window. Then the Christmas table, candles lit, laid for two. Nobody sits at it. | J32 |
 | 4.20 | 9:37 | Her father gave the judge a statement too, and asked that it not be read out. | The table, closer. Nobody. A candle moves. | two outlets, not yet read on a page |
 | 4.21 | 9:43 | We don't know what it says. | One chair, with a place laid in front of it. Nothing is said for five seconds. |  |
-| 4.17 | 9:49 | Maria Saceanu. Her family called her Emi. | Her photograph, whole and unaltered. The tune comes in, all of it, for the first time. | Irish Times |
+| 4.17 | 9:49 | Maria Saceanu. Her family called her Emi. | Her photograph, whole and unaltered. Under it her tune comes back, and for the first time it reaches its end. | Irish Times |
 | 4.22 | 9:52 | (no words) | Her photograph, held, to the last note of the tune. It ends there. |  |
 | 4.23 | 10:00 | (no words) | The Christmas table, later. One candle left. Only the sound of the room. YouTube's end cards sit here, never on her photograph. |  |

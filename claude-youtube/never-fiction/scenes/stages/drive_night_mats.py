@@ -714,6 +714,66 @@ def _lens(name, colours, rounds=(), ember=0.0):
     return T.m
 
 
+def _tail(name, ember=0.0):
+    """A rear lamp, unlit: one piece of clear-topped plastic round the corner in a dark housing. Above: a round deep-red bowl
+    and, going round the corner, flutes; below: a small clear bowl and smoked flutes. The mesh gives `ar` (metres round the
+    end, from the middle of the car) and `tl` (to the outline, negative inside)."""
+    T = Mat(name)
+    P = T.obj()
+    x, y, z = T.oxyz()
+    u, rim = T.attr("ar").abs(), -T.attr("tl")
+    web = 0.838
+    upper = z.over(web)
+    house = rim.ramp(0.0055, 0.0095, 1.0, 0.0).max((z - web).abs().ramp(0.0045, 0.0080, 1.0, 0.0))             # what is not lens: the black frame, the bar across
+    f = (z / 0.0205).fract() * 2.0 - 1.0
+    flute = (1.0 - f * f).max(0.0).sqrt()
+    bowl, glint, h = 0.0, 0.0, flute * 0.0055
+    for u0, z0, r in ((0.694, 0.911, 0.0560), (0.690, 0.773, 0.0445)):
+        d = ((u - u0) * (u - u0) + (z - z0) * (z - z0)).sqrt()
+        k = d.ramp(r - 0.0012, r + 0.0012, 1.0, 0.0)
+        house = house.max(d.ramp(r, r + 0.0015) * d.ramp(r + 0.0060, r + 0.0085, 1.0, 0.0))
+        q = d / r
+        dish = q * q * r * 0.34 + ((d * 2 * math.pi / 0.0115).sin() * 0.5 + 0.5) * 0.0007                          # hollow, in steps
+        h = T.fmix(k, h, dish)
+        bowl = k.max(bowl)
+        glint = (d.ramp(0.0055, 0.0085, 1.0, 0.0)).max(glint)                                                   # the bulb, unlit
+    red = T.fmix(bowl, flute * 0.70 + 0.22, 1.0)
+    col = T.mix(upper, T.mix(bowl, T.times((0.060, 0.030, 0.030), flute * 0.7 + 0.3), (0.13, 0.14, 0.145)), T.times(T.mix(bowl, (0.155, 0.0040, 0.0045), (0.150, 0.0036, 0.0040)), red))
+    col = T.mix(glint * 0.6, col, T.times(col, 1.5))
+    col = T.mix(house, col, (0.0075, 0.0075, 0.0080))
+    h = h * house.inv() - house * 0.0035
+    inner = T.shader("ShaderNodeBsdfPrincipled", **{"Base Color": col, "Metallic": house.inv() * T.fmix(bowl, 0.45, T.fmix(upper, 0.75, 0.40)), "Roughness": T.fmix(house, T.fmix(bowl, 0.27, T.fmix(upper, 0.34, 0.50)), 0.55), "Normal": T.bumped(h, 1.0)})
+    no = T.bumped(drops(T, P, 170.0, 0.4), 0.0014, dial(T, "wet") * T.dist().ramp(3.0, 9.0, 1.0, 0.0))
+    fn = T.n("ShaderNodeFresnel")
+    fn.inputs["IOR"].default_value = 1.50
+    sh = T.blend(S(T, fn.outputs[0]), inner, T.shader("ShaderNodeBsdfGlossy", Color=(1, 1, 1), Roughness=0.03, Normal=no))
+    sh = T.blend(_dirt(T, P, z) * 0.30, sh, T.shader("ShaderNodeBsdfDiffuse", Color=(0.040, 0.037, 0.033)))
+    if ember:                                                                     # unlit, yet the bowl gives a little back: dull red, from its middle outwards
+        em = T.shader("ShaderNodeEmission", Color=(1.0, 0.026, 0.014), Strength=upper * house.inv() * T.fmix(bowl, flute * 0.16, (1.0 - ((u - 0.694) * (u - 0.694) + (z - 0.905) * (z - 0.905)).sqrt() / 0.064).max(0.0)) * ember)
+        add = T.n("ShaderNodeAddShader")
+        T.nt.links.new(sh, add.inputs[0])
+        T.nt.links.new(em, add.inputs[1])
+        sh = add.outputs[0]
+    T.surface(sh)
+    return T.m
+
+
+def _plate(name):
+    """A rear plate after a wet December: blank, what there was of yellow gone under road film, splashed from below, in the
+    shade of the bar over it."""
+    T = Mat(name)
+    P = T.obj()
+    x, y, z = T.oxyz()
+    up = z.ramp(0.7045, 0.8155, 0, 1, False)
+    side = y.abs().ramp(0.17, 0.262)
+    run = T.noise(T.stretch(P, (1.0, 46.0, 2.6)), 1.0, 4, 0.62)
+    film = (0.84 + (T.noise(P, 11, 5, 0.62) - 0.5) * 0.75 + up.ramp(0.0, 0.55, 0.16, 0.0) + side * 0.10 - run.ramp(0.50, 0.72) * 0.26).clamp()
+    c = T.mix(film, lin("#A48D46"), T.mix(T.noise(P, 60, 3, 0.6).ramp(0.3, 0.7), (0.020, 0.0195, 0.0180), (0.041, 0.038, 0.034)))
+    c = T.times(c, up.ramp(0.45, 1.0, 1.0, 0.30) * side.ramp(0, 1, 1.0, 0.72))
+    T.set(color=c, rough=0.62, spec=0.22)
+    return T.m
+
+
 def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.045, 0.947)):
     """Everything a car of drive_night_car needs. feet: height of the lower edge of its side, rear and front glass."""
     own = "her" if tag == "her" else "red"                                       # every other car shares the red one's mist
@@ -726,21 +786,16 @@ def car_mats(tag, hexa, metallic=0.45, dust=1.0, trim="#7F868C", feet=(0.950, 1.
             return T.m
         return finish(T, T.mix(_dirt(T, P, T.oxyz()[2]) * 0.5 * dust, col, (0.050, 0.047, 0.042)), rough, damp(T, film or 0.3, P=P, lie=(0.3, 0.9), big=2.0, mid=9), None, porous=0.0, beads=beads, P=P, metal=metal, spec=spec)
     paint = car_paint(f"{tag} paint", hexa, metallic, dust)
-    red, amber, clear_c = (0.36, 0.012, 0.010), (0.42, 0.12, 0.012), (0.62, 0.66, 0.66)
-    plate = Mat(f"{tag} plate")                                            # a blank plate under road film
-    P = plate.obj()
-    col = plate.mix((plate.noise(P, 14, 4, 0.6).ramp(0.30, 0.70) * 0.45 + 0.50).clamp(), lin("#8D875F"), (0.052, 0.052, 0.050))
-    plate.set(color=col, rough=0.42)
     return dict(
         paint=paint, paint_low=paint, void=dark(0.003), black=plain("black", (0.016, 0.017, 0.018), 0.50, film=0.4, beads=0.8),
         black_gloss=plain("black gloss", (0.008, 0.008, 0.009), 0.12), rubber=plain("rubber", (0.012, 0.012, 0.013), 0.55),
-        steel=plain("steel", (0.40, 0.40, 0.41), 0.4, 1.0), lamp_red=_lens(f"{tag} tail lens", [(0.66, clear_c), (0.762, amber), (0.826, red)], [(0.712, 0.905, 0.046), (0.712, 0.795, 0.027)], 0.055 if tag == "her" else 0.0),
+        steel=plain("steel", (0.40, 0.40, 0.41), 0.4, 1.0), lamp_red=_tail(f"{tag} tail lens", 0.055 if tag == "her" else 0.0), lamp_high=_lens(f"{tag} high lens", [(0.66, (0.12, 0.005, 0.005)), (0.90, (0.16, 0.006, 0.006))]),
         lamp_clear=_lens(f"{tag} head lens", [(0.60, (0.85, 0.88, 0.88)), (0.95, (0.85, 0.88, 0.88))], [(0.50, 0.700, 0.055), (0.66, 0.705, 0.040)]), lamp_bowl=plain("bowl", (0.55, 0.56, 0.57), 0.22, 1.0),
         lamp_bowl_red=plain("tail bowl", (0.50, 0.50, 0.50), 0.30, 0.9),
         glass_side=car_glass(f"{tag} side glass", "side", (0.62, 0.72, 0.70), feet[0], own, 0.26),
         glass_rear=car_glass(f"{tag} rear glass", "rg", (0.55, 0.66, 0.64), feet[1], own, 0.24),
         glass_front=car_glass(f"{tag} windscreen", "ws", (0.70, 0.80, 0.77), feet[2], own, 0.27, ((-0.22, 1.300, 0.08, 0.42), (0.17, 1.255, 0.36, 0.30), (-0.03, 1.340, 0.62, 0.36)) if tag == "her" else ()),
-        plate_rear=plate.m, plate_front=plain("front plate", lin("#8A8C88"), 0.45, film=0.3), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
+        plate_rear=_plate(f"{tag} plate"), plate_front=plain("front plate", lin("#8A8C88"), 0.45, film=0.3), reflector=plain("reflector", (0.16, 0.006, 0.006), 0.15, coat=1.0),
         mirror=plain("mirror", (0.80, 0.82, 0.84), 0.02, 1.0), tyre=plain("tyre", (0.017, 0.017, 0.018), 0.62, film=0.25),
         trim=plain("wheel trim", lin(trim), 0.34, 0.35, film=0.2, beads=0.5), cloth=plain("seat cloth", (0.045, 0.050, 0.060), 0.95, spec=0.2),
         cabin=plain("cabin plastic", (0.022, 0.023, 0.025), 0.62))

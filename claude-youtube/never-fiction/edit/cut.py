@@ -10,6 +10,7 @@ Writes  edit/cut.json            every shot: first and last frame, where its pic
         out/edit/timing.json     the same times in the form that the music wants (audio/score/score.py --timing ...)
         out/film/missing.txt     what is missing or standing in
         out/film/captions.srt    every spoken word, for YouTube
+        With --as-planned all of them get "_planned" in their names and cut_planned.json lies in out/edit: cut.json is always today's cut.
 
 How long a row is: a narrator's row is its take plus its pause; without a take, the seconds that the script gives it. A real
 recording is as long as the piece of it that real.json names. If the recording is not there, the row's "without" is read by
@@ -24,11 +25,19 @@ import re
 import struct
 import sys
 
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import depth  # noqa: E402
+
 ROOT = os.path.dirname(HERE)
 FPS = 24
 PAUSE = 0.45                                                         # after a line that names no pause of its own (script/tools/clock.py)
 HIS_VOICE = ("2.21", "2.24", "2.26", "4.03")                         # rows in which he himself is heard: 4.16 speaks of his voice
+AFTER_REAL = {"4.03": 0.5}                                           # half a second of nothing before the cut to gold; other recordings: PAUSE
+INSTEAD = {"2.27b": ("hospital_bay", "him_far", "night")}            # a shot whose picture has another name than the plan gives it (the lead, 1 January)
+MARKS = {"2.08b": {"lets go": 0.30, "strikes": 1.35, "strikes again": 1.50}, "2.10a": {"the television stops": 1.25}, "2.29a": {"the television goes off": 0.75}}      # seconds into a clip, for the sound
+LANDS = {"2.08b": ("strikes", 0.30)}                                 # this mark comes so many seconds after the row's last word: the shot starts where that makes it start
 P = lambda *a: os.path.join(ROOT, *a)
 load = lambda f, d=None: json.load(open(f, encoding="utf8")) if os.path.exists(f) else d
 rel = lambda f: os.path.relpath(f, ROOT)
@@ -55,7 +64,7 @@ def rows_now(script, takes, real, as_planned):
                 q["voice"] = "real" if clip else "planned"
                 q["clip"] = clip
                 speech = clip["to"] - clip["from"] if clip else r["sec"] - r.get("after", 0.0)
-                after = (clip or {}).get("after", r.get("after", 0.0))
+                after = clip.get("after", r.get("after", AFTER_REAL.get(r["id"], PAUSE))) if clip else r.get("after", 0.0)
             elif "left out" in r["without"]:
                 gone.append(dict(id=r["id"], t=round(t, 3), say=say))
                 continue
@@ -138,11 +147,16 @@ def shelf(place):
     return out
 
 
-def best(pics, cam, state=None, final=None):
-    """The best picture of a camera. state: only pictures of that state (a name that carries no state counts as the camera's own)."""
+def camera_of(name, cams):
+    """Which camera a picture's name belongs to: him_far_night is him_far's, not him's."""
+    return max((c for c in cams if name == c or name.startswith(c + "_")), key=len, default=None)
+
+
+def best(pics, cam, cams, state=None, final=None):
+    """The best picture of a camera. state: pictures of that state first, then those whose name carries none."""
     hit = []
     for name, rank, n, w, raw, printed in pics:
-        if name != cam and not name.startswith(cam + "_"): continue
+        if camera_of(name, cams | {cam}) != cam: continue
         if final is not None and (rank == 5) != final: continue
         tail = name[len(cam) + 1:]
         fits = 2 if state and tail == state else 1 if not tail or not state else 0
@@ -150,14 +164,7 @@ def best(pics, cam, state=None, final=None):
     return max(hit, key=lambda h: h[:4]) if hit else None
 
 
-def depth_of(place, cam):
-    d = P("out/stages", place)
-    for n in (cam,):
-        if os.path.exists(os.path.join(d, f"{n}.depth.json")) and any(os.path.exists(os.path.join(d, f)) for f in (f"{n}.depth.npz", f".{n}.depth.exr")): return n
-    return None
-
-
-def picture(shot, place, cam, state, uses):
+def picture(shot, place, cam, state, uses, cams):
     """Where the picture comes from: a a finished clip, b a final still, c the best look at the same camera, d the nearest picture
     of the same place, e dark cloth."""
     s, c = slug(state or ""), P("out/clips")
@@ -168,15 +175,17 @@ def picture(shot, place, cam, state, uses):
     if place == "real": return dict(source="e")
     pics = shelf(place)
     for source, final in (("b", True), ("c", False)):
-        h = best(pics, cam, s, final) if place != "photo" else None
+        h = best(pics, cam, cams, s, final) if place != "photo" else None
         if h:
-            q = dict(source=source, file=rel(h[4]), printed=rel(h[5]) if h[5] else None, width=h[3], depth=depth_of(place, cam))
+            q = dict(source=source, file=rel(h[4]), printed=rel(h[5]) if h[5] else None, width=h[3])
+            deep = depth.find(h[4], cam)
+            if deep: q["depth"] = [deep[0], rel(deep[1])]
             if s and h[1] < 2: q["state_not_sure"] = True
             return q
     near = NEAR.get(place, {})
     if near is None: return dict(source="e")
     for n in near.get(cam, "").split() + ["wide", "him", "title", None]:
-        h = best(pics, n) if n else max([(p[1], 0, p[2], p[3], p[4], p[5], p[0]) for p in pics], key=lambda h: h[:4]) if pics else None
+        h = best(pics, n, cams) if n else max([(p[1], 0, p[2], p[3], p[4], p[5], p[0]) for p in pics], key=lambda h: h[:4]) if pics else None
         if h: return dict(source="d", file=rel(h[4] or h[5]), printed=rel(h[5]) if h[5] else None, width=h[3], of=h[6], flat=h[4] is None)
     return dict(source="e")
 
@@ -193,28 +202,32 @@ def build(as_planned=False):
     real = {k: v for k, v in (load(os.path.join(HERE, "real.json"), {}) or {}).items() if not k.startswith("_")}
     rows, gone = rows_now(script, takes_now(), real, as_planned)
     by = {}
+    frame = lambda t: int(round(t * FPS + 1e-6))
+    plan = [dict(q, **dict(zip(("place", "cam", "state"), INSTEAD[q["id"]]))) if q["id"] in INSTEAD else q for q in plan]
     for q in plan: by.setdefault(q["row"], []).append(q)
     lost = [r["id"] for r in rows if r["id"] not in by]
     if lost: raise SystemExit(f"cut.py: no shot in the plan for {', '.join(lost)}: run script/tools/shots.py")
-    frame = lambda t: int(round(t * FPS + 1e-6))
-    on, uses, shots, seen = moves_on(plan), {}, [], set()
+    on, uses, cams, shots = moves_on(plan), {}, {}, []
     for q in plan:
-        if (q["place"], q["cam"]) != ("real", q["cam"]): uses[q["place"], q["cam"]] = len({x["state"] for x in plan if (x["place"], x["cam"]) == (q["place"], q["cam"])})
-        if q.get("alt"): uses.setdefault((q["alt"]["place"], q["alt"]["cam"]), 1)
+        for w in [q] + ([dict(q["alt"], state="")] if q.get("alt") else []): uses.setdefault((w["place"], w["cam"]), set()).add(w["state"]); cams.setdefault(w["place"], set()).add(w["cam"])
+    uses = {k: len(v) for k, v in uses.items()}
+    table_marks = {c: {**({"wakes": v["wake"]} if "wake" in v else {}), **{f"lights up {i + 1}": x for i, x in enumerate(v.get("on", []))}} for c, v in load(P("gfx/table/times.json"), {}).items() if isinstance(v, dict)}
     for r in rows:
-        mine, t = by[r["id"]], r["t"]
-        whole = sum(q["sec"] for q in mine)
-        for q in mine:
-            t1 = r["end"] if q is mine[-1] else t + (r["end"] - r["t"]) * q["sec"] / whole
+        mine, whole, at = by[r["id"]], sum(q["sec"] for q in by[r["id"]]), [r["t"]]
+        for q in mine: at.append(at[-1] + (r["end"] - r["t"]) * q["sec"] / whole)
+        at[-1] = r["end"]
+        for i, q in enumerate(mine):
+            if i and q["id"] in LANDS: m, late = LANDS[q["id"]]; at[i] = max(at[i - 1] + 1, min(r["said"] + late - MARKS[q["id"]][m], at[i + 1] - 1))
+        for q, t, t1 in zip(mine, at, at[1:]):
             place, cam, state, alt = q["place"], q["cam"], q["state"], False
             if place == "real" and not (r.get("clip") and r["clip"].get("picture", True)) and q.get("alt"):
                 place, cam, state, alt = q["alt"]["place"], q["alt"]["cam"], "", True
             s = dict(id=q["id"], row=r["id"], place=place, cam=cam, state=state, move=q["move"] or ("" if place == "real" else "push 2%"), start=frame(t), end=frame(t1))
             if alt: s["stands_for"] = q["cam"]
-            s["picture"] = dict(source="real", clip=r["clip"]["file"], row=r["id"], offset=round(t - r["t"], 4)) if place == "real" and r.get("clip") else picture(q["id"], place, cam, state, {**uses, ("real", cam): 1})
+            s["picture"] = dict(source="real", clip=r["clip"]["file"], row=r["id"], offset=round(t - r["t"], 4)) if place == "real" and r.get("clip") else picture(q["id"], place, cam, state, uses, cams[place])
+            m = {**table_marks.get({"2.22a": "owner_phone_days"}.get(q["id"], cam), {}), **MARKS.get(q["id"], {})} if place != "real" else {}
+            if m: s["marks"] = m
             shots.append(s)
-            seen.add(q["id"])
-            t = t1
     for s in shots: s.update(frames=s["end"] - s["start"], seconds=round((s["end"] - s["start"]) / FPS, 3))
     # one move through several shots
     for i, s in enumerate(shots):
@@ -278,7 +291,7 @@ def write(f, d, rows_on_a_line=()):
         os.replace(f + ".tmp", f)
 
 
-def for_the_music(cut, script):
+def for_the_music(cut, script, f):
     """audio/score/timing.json's own form, made by its own tool, with this cut's times."""
     sys.path.insert(0, P("audio/score")); sys.dont_write_bytecode = True
     import timing
@@ -288,7 +301,7 @@ def for_the_music(cut, script):
     s = dict(script, rows=[dict(r, kind=now[r["id"]]["kind"] if r["id"] in now else r["kind"], after=(now[r["id"]]["end"] - now[r["id"]]["said"]) if r["id"] in now else 0.0) for r in script["rows"]])
     t = timing.build(s, at)
     t["length"] = cut["seconds"]
-    write(P("out/edit/timing.json"), t)
+    write(f, t)
 
 
 def stamp(t, comma=","):
@@ -323,12 +336,12 @@ def pieces(say, most=84, good=52):
 
 def captions(cut, f):
     """Every spoken word, for YouTube. The narrator's pieces get their share of the line by their letters; a real recording's own word
-    times are used where real.json has them."""
-    n, out = 0, []
+    times are used: from real.json, or as the captions on the picture found them (gfx/voice_words.json)."""
+    n, out, heard = 0, [], load(P("gfx/voice_words.json"), {})
     for r in cut["rows"]:
         if r["kind"] not in "nqv" or not r["say"]: continue
         say = r["say"]
-        words = (r.get("clip") or {}).get("words")
+        words = (r.get("clip") or {}).get("words") or (heard.get(r["id"]) or {}).get("words") if r.get("clip") else None
         cut_ = pieces(" ".join(w for w, _ in words) if words else say)
         size = [sum(len(re.sub(r"\W", "", w)) + 1.5 + 3 * (w[-1] in ".?!,;:") for w in p) for p in cut_]
         t, k = r["t"], 0
@@ -358,7 +371,7 @@ def missing(cut, f):
         note = []
         if p["source"] in "cde" and p["source"] != "real": note.append(SAYS[p["source"]] + (f": {p['file']}" if p.get("file") else ""))
         if s.get("stands_for"): note.append(f"stands for the footage '{s['stands_for']}'")
-        if p["source"] == "b" and not p.get("depth") and not re.match("still|$", s["move"]): note.append("no depth yet: a flat move")
+        if p["source"] == "b" and not p.get("depth") and not re.match("still|$", s["move"]): note.append("no depth beside it: a flat move")
         if p.get("state_not_sure") and p["source"] == "b": note.append("the file's name does not say which state it is")
         if p["source"] in "bcd" and p.get("width", 1920) < 1600: note.append(f"only {p['width']} pixels wide")
         if note: L.append(f"  {s['id']:7s} {name:44s} {'; '.join(note)}")
@@ -378,13 +391,14 @@ def main():
     a.add_argument("--quiet", action="store_true")
     a = a.parse_args()
     cut, script = build(a.as_planned)
-    write(os.path.join(HERE, "cut.json"), cut, ("rows", "left_out", "silences", "shots"))
+    x = "_planned" if a.as_planned else ""
+    write(P("out/edit/cut_planned.json") if x else os.path.join(HERE, "cut.json"), cut, ("rows", "left_out", "silences", "shots"))
     now = {r["id"]: r for r in cut["rows"]}
-    write(P("out/edit/script_now.json"), dict(title=script["title"], note="made by edit/cut.py: the script as this cut needs it", rows=[dict(r, kind=now[r["id"]]["kind"], say=now[r["id"]]["say"]) for r in script["rows"] if r["id"] in now]), ("rows",))
-    for_the_music(cut, script)
-    captions(cut, P("out/film/captions.srt"))
-    count = missing(cut, P("out/film/missing.txt"))
-    if not a.quiet: print(f"cut.json: {stamp(cut['seconds'], '.')[3:-1]}, {len(cut['shots'])} shots, {cut['frames']} frames; pictures {count}; left out: {', '.join(g['id'] for g in cut['left_out']) or 'nothing'}")
+    write(P(f"out/edit/script_now{x}.json"), dict(title=script["title"], note="made by edit/cut.py: the script as this cut needs it", rows=[dict(r, kind=now[r["id"]]["kind"], say=now[r["id"]]["say"]) for r in script["rows"] if r["id"] in now]), ("rows",))
+    for_the_music(cut, script, P(f"out/edit/timing{x}.json"))
+    captions(cut, P(f"out/film/captions{x}.srt"))
+    count = missing(cut, P(f"out/film/missing{x}.txt"))
+    if not a.quiet: print(f"{'cut_planned' if x else 'cut'}.json: {stamp(cut['seconds'], '.')[3:-1]}, {len(cut['shots'])} shots, {cut['frames']} frames; pictures {count}; left out: {', '.join(g['id'] for g in cut['left_out']) or 'nothing'}")
 
 
 if __name__ == "__main__":

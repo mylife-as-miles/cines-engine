@@ -44,7 +44,8 @@ def build(which, only=None):
     sc.add("pulse", "first", lambda r: E.keys([(ck.t(0, 2), ck.d(0, 2, 2.9), "A2", -17), (ck.t(0, 2) + 0.02, ck.d(0, 2, 2.5), "A3", -22)], r, soft=0.8),
            pan=-0.10, wet=0.36, lo=45)
     # --- the clock alone
-    M.pulse(sc, ck, list(range(2, 10)), [-6, -5.5, -5, -5.5, -5.5, -5, -6, -8.5], tag="a")
+    M.pulse(sc, ck, list(range(2, 10)), [-6, -5.5, -5, -5.5, -5.5, -5, -6, -8.5], tag="a",
+            answers=[("A2", "E4"), ("Bb2", "D4"), ("A2", "E4"), ("G2", "D4")])      # the clock as it was when the sketches were made
     M.metal(sc, ck, [(1, 4.2, 7, "E6", -26, -0.4), (3, 2, 7, "A5", -20, 0.3), (5, 0.5, 6.5, "D5", -18, 0.35), (7, 1.5, 7, "E6", -25, -0.35),
                      (8, 3, 8.5, "A5", -21, 0.3)], "a")
     M.strings(sc, ck, [(1, 1, 15, ["A3", "D4"], -20), (3, 4, 14, ["A3", "E4"], -20), (5, 4, 13, ["G3", "D4"], -19.5), (7, 3, 16, ["A3", "D4"], -17.5)],

@@ -55,13 +55,16 @@ def dipped(T, a, b):
     return cut * (hot * 1.5 + wide * 0.42) + 0.006
 
 
-def breath(core, wide, k=0.30):
+def breath(core, wide, k=0.30, seed=0.0):
     """A warm light behind breathed-on glass: brightest in one soft place, a wide skirt round it that has died before the
-    frame. core, wide: (half width, half height) at half strength, as tangents; k: how much of it is skirt."""
+    frame. core, wide: (half width, half height) at half strength, as tangents; k: how much of it is skirt. Nothing is left
+    1.8 half widths of the skirt from the middle. No breath has a ruled outline: a slow noise shifts it."""
     def f(T, a, b):
+        p = T.comb(a / wide[0], b / wide[1], seed)
+        a, b = a + (T.noise(p, 1.15, 3, 0.55) - 0.5) * wide[0] * 0.75, b + (T.noise(T.vec("ADD", p, (7.3, 2.1, 0.0)), 1.15, 3, 0.55) - 0.5) * wide[1] * 0.75
         q1 = (a / core[0]) * (a / core[0]) + (b / core[1]) * (b / core[1])
         q2 = (a / wide[0]) * (a / wide[0]) + (b / wide[1]) * (b / wide[1])
-        return T.math("POWER", 2.0, -q1) * (1.0 - k) + T.math("POWER", 2.0, -q2) * k
+        return (T.math("POWER", 2.0, -q1) * (1.0 - k) + T.math("POWER", 2.0, -q2) * k) * q2.sqrt().ramp(1.0, 1.8, 1.0, 0.0)
     return f
 
 

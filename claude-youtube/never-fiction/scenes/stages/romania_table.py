@@ -34,12 +34,12 @@ EVENING = {"window": (0.34, 0.41, 0.56), "snow": 0.60, "small": (1.6, 1.45, 1.25
 NIGHT = {"window": (0.13, 0.17, 0.27), "snow": 0.22, "candle_a": 0.0, "lamp": 0.0, "stove": 0.25, "small": 0.8, "candle_her": 1.0}
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 CAMERAS = {
-    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="candle_a_at", fstop=3.5, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
+    "window": dict(loc=(0.16, -0.98, 1.06), aim=(-0.62, 1.20, 0.96), lens=42, focus="pane_mark", fstop=4.5, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
     "wide": dict(loc=(0.62, -1.95, 1.22), aim=(-0.19, 0.42, 0.872), lens=36, focus="her_mark", fstop=4.0, state="family", finals="blue_hour", gains=BLUE, final_res=BIG),
-    "window_evening": dict(loc=(-0.02, -0.46, 1.13), aim=(-0.66, 1.20, 1.15), lens=40, focus="candle_a_at", fstop=3.5, state="two", cam="window", finals="evening", gains=EVENING, final_res=BIG),
+    "window_evening": dict(loc=(-0.08, -0.36, 1.14), aim=(-0.665, 1.20, 1.185), lens=42, focus="pane_mark", fstop=4.0, state="two", cam="window", finals="evening", gains=EVENING, final_res=BIG),
     "wide_two": dict(loc=(0.74, -2.78, 1.42), aim=(0.24, 0.35, 0.86), lens=33, focus="her_mark", fstop=4.0, state="two", hide=("wall_near", "cupboard", "lamp"), finals="evening", gains=EVENING, states={"night": NIGHT}, final_res=BIG),
     "place": dict(loc=(0.42, -0.98, 1.10), aim=(-0.215, -0.12, 0.835), lens=40, focus="his_plate", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
-    "candle": dict(loc=(-0.06, -0.80, 1.13), aim=(-0.325, 0.35, 0.930), lens=48, focus="candle_a_at", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
+    "candle": dict(loc=(-0.17, -0.80, 1.13), aim=(-0.325, 0.35, 0.935), lens=48, focus="candle_a_at", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
     "chair": dict(loc=(0.53, -0.58, 1.09), aim=(-0.10, 0.62, 0.885), lens=43, focus="her_mark", fstop=3.2, state="two", finals="evening", gains=EVENING, final_res=BIG),
 }
 EXPOSURE = 0.0
@@ -55,6 +55,7 @@ def light():
     k.light("window_shade", "AREA", (cx, room.Y1 + 0.50, 1.42), SNOW, 15.0, (cx + 0.25, 0.0, 0.70), shape="RECTANGLE", size=1.10, size_y=1.15)
     o = k.light("stove_side", "AREA", (0.74, 0.98, 1.34), (1.0, 0.62, 0.30), 2.2, (0.35, -0.10, 0.80), shape="RECTANGLE", size=0.60, size_y=0.60)
     o.visible_glossy = False                                       # warm air and honey tiles: what the stove gives back
+    k.empty("pane_mark", (cx, room.Y1 + 0.20, 1.35))
     wd = bpy.context.scene.world or bpy.data.worlds.new("dusk")
     bpy.context.scene.world = wd
 

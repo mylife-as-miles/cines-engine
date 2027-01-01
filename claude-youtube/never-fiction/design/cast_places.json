@@ -1,0 +1,469 @@
+{
+ "about": "Marked places for people in the places helper's sets. Metres in the set's own axes. height: the seat for somebody who sits, else the floor under the shoes. looks: the way the person faces, level (x, y); turn: the same in degrees about Z for a figure that looks along -Y, as cast_link.place(turn=) takes it. looks_at: what the eyes are on. Every spot is an empty of that name in the set, so cast_link.place(who, pose, at=spot) needs no numbers. Poses are the names of cast_spec.json; null: none is planned yet. Other helpers may add rows for their own places.",
+ "places": [
+  {
+   "place": "hospital_bay",
+   "spot": "student_spot",
+   "x": -1.455,
+   "y": 5.055,
+   "height": 0.803,
+   "looks": [
+    -0.819,
+    0.574
+   ],
+   "turn": -125.0,
+   "who": "student",
+   "pose": "trolley",
+   "looks_at": [
+    -1.783,
+    5.285,
+    1.173
+   ],
+   "cameras": [
+    "him",
+    "him_far",
+    "nurse"
+   ],
+   "note": "Sits on the far edge of the trolley, back to the gap in the curtain, head bent to the phone, both hands low in front (the empty phone_spot). A quarter of the picture high; the clock is bigger than his head."
+  },
+  {
+   "place": "hospital_bay",
+   "spot": "nurse_spot",
+   "x": -1.02,
+   "y": 2.9,
+   "height": 0.0,
+   "looks": [
+    -0.2,
+    0.98
+   ],
+   "turn": -168.5,
+   "who": "nurse",
+   "pose": null,
+   "looks_at": [
+    -1.1,
+    3.2,
+    1.35
+   ],
+   "cameras": [
+    "nurse"
+   ],
+   "note": "Stands at the curtain's free edge, x -1.10 at y 3.20, and draws it. The rail is at y 3.20; the cloth hangs from 2.18 m down to 0.26 m, folds up to 0.20 m deep behind the rail (away from us)."
+  },
+  {
+   "place": "hospital_bay",
+   "spot": "officer_a_spot",
+   "x": 1.02,
+   "y": 6.55,
+   "height": 0.0,
+   "looks": [
+    -0.622,
+    0.783
+   ],
+   "turn": -141.5,
+   "who": "officer_a",
+   "pose": null,
+   "looks_at": [
+    -1.455,
+    5.055,
+    1.45
+   ],
+   "cameras": [
+    "corridor_police"
+   ],
+   "note": "Only if the footage never comes."
+  },
+  {
+   "place": "hospital_bay",
+   "spot": "officer_b_spot",
+   "x": 1.66,
+   "y": 7.05,
+   "height": 0.0,
+   "looks": [
+    -0.954,
+    0.301
+   ],
+   "turn": -107.5,
+   "who": "officer_b",
+   "pose": null,
+   "looks_at": [
+    -1.455,
+    5.055,
+    1.45
+   ],
+   "cameras": [
+    "corridor_police"
+   ],
+   "note": "Only if the footage never comes."
+  },
+  {
+   "place": "student_room",
+   "spot": "student_spot",
+   "x": 1.679,
+   "y": 2.354,
+   "height": 0.4,
+   "looks": [
+    -0.792,
+    0.611
+   ],
+   "turn": -127.7,
+   "who": "student",
+   "pose": "armchair",
+   "looks_at": [
+    0.33,
+    3.3,
+    0.98
+   ],
+   "cameras": [
+    "him",
+    "arm"
+   ],
+   "note": "A low easy chair, sat-in cushion 0.405, arms 0.585 high. He looks at the television, which no camera sees. Half the picture high in him. In arm only his sleeve on the chair's arm nearer to us."
+  },
+  {
+   "place": "teaching_lab",
+   "spot": "student_spot",
+   "x": 0.97,
+   "y": 3.62,
+   "height": 0.625,
+   "looks": [
+    -0.898,
+    0.439
+   ],
+   "turn": -116.1,
+   "who": "student",
+   "pose": "stool",
+   "looks_at": [
+    0.565,
+    3.818,
+    0.9
+   ],
+   "cameras": [
+    "him"
+   ],
+   "note": "A round lab stool, seat 0.625, bench top 0.90. He leans over his notes. A quarter of the picture high."
+  },
+  {
+   "place": "lockers",
+   "spot": "student_spot",
+   "x": 0.1,
+   "y": 23.474,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": 180.0,
+   "who": "student",
+   "pose": "walk",
+   "looks_at": [
+    0.1,
+    27.4,
+    1.5
+   ],
+   "cameras": [
+    "wide"
+   ],
+   "note": "Where he is a tenth of the picture high. He walks here from student_from while the lamps wake over him."
+  },
+  {
+   "place": "lockers",
+   "spot": "student_from",
+   "x": 0.1,
+   "y": 16.174,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": 180.0,
+   "who": "student",
+   "pose": "walk",
+   "looks_at": [
+    0.1,
+    27.4,
+    1.5
+   ],
+   "cameras": [
+    "wide"
+   ],
+   "note": "Where he is when 2.08a begins: 7.3 m in 6.2 s."
+  },
+  {
+   "place": "pavement",
+   "spot": "student_spot",
+   "x": -0.1,
+   "y": 3.6,
+   "height": 0.118,
+   "looks": [
+    1.0,
+    0.0
+   ],
+   "turn": 90.0,
+   "who": "student",
+   "pose": null,
+   "looks_at": [
+    5.8,
+    3.6,
+    0.9
+   ],
+   "cameras": [
+    "police"
+   ],
+   "note": "Sits on the kerb, feet on the road (road is 0, kerb 0.118). Only if the footage never comes."
+  },
+  {
+   "place": "pavement",
+   "spot": "officer_a_spot",
+   "x": 0.05,
+   "y": 7.9,
+   "height": 0.118,
+   "looks": [
+    -0.1,
+    -0.995
+   ],
+   "turn": -5.7,
+   "who": "officer_a",
+   "pose": null,
+   "looks_at": [
+    -0.1,
+    3.6,
+    0.9
+   ],
+   "cameras": [
+    "police"
+   ],
+   "note": "Only if the footage never comes."
+  },
+  {
+   "place": "pavement",
+   "spot": "officer_b_spot",
+   "x": -0.95,
+   "y": 8.6,
+   "height": 0.118,
+   "looks": [
+    0.552,
+    -0.834
+   ],
+   "turn": 33.5,
+   "who": "officer_b",
+   "pose": null,
+   "looks_at": [
+    -0.1,
+    3.6,
+    0.9
+   ],
+   "cameras": [
+    "police"
+   ],
+   "note": "Only if the footage never comes."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "maria_spot.maria_window",
+   "x": -0.08,
+   "y": 0.48,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": -180.0,
+   "who": "maria",
+   "pose": "window",
+   "looks_at": [
+    0.135,
+    1.6,
+    1.35
+   ],
+   "cameras": [
+    "maria_window"
+   ],
+   "note": "Dusk. Stands at her end of the worktop, back to us, looking out; the lamp is behind her left shoulder. The worktop's front edge is at y 0.845, its top 0.905; the window is x -0.40 to 0.74, z 1.08 to 2.05."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "maria_spot.maria_reaches",
+   "x": -1.03,
+   "y": -0.96,
+   "height": 0.455,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": -180.0,
+   "who": "maria",
+   "pose": "table",
+   "looks_at": [
+    -0.985,
+    -0.33,
+    0.745
+   ],
+   "cameras": [
+    "maria_reaches"
+   ],
+   "note": "Sits at the near end of the table, seat 0.455, table top 0.742; her hand on the phone (phone_mark). The camera stands behind her right shoulder."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "partner_spot.partner_window",
+   "x": 0.55,
+   "y": 0.5,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": -180.0,
+   "who": "partner",
+   "pose": null,
+   "looks_at": [
+    0.48,
+    1.6,
+    1.4
+   ],
+   "cameras": [
+    "partner_window"
+   ],
+   "note": "Night. Stands close to the worktop, back to us, looking out of the window; hands on the worktop's edge (0.905 high, front edge y 0.845) or hanging."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "partner_spot.partner_stands",
+   "x": -0.3,
+   "y": -0.45,
+   "height": 0.0,
+   "looks": [
+    -0.669,
+    0.743
+   ],
+   "turn": -138.0,
+   "who": "partner",
+   "pose": null,
+   "looks_at": [
+    -0.985,
+    0.06,
+    0.76
+   ],
+   "cameras": [
+    "partner_stands"
+   ],
+   "note": "Night. On his feet, a phone at his right ear, head a little down to the set table in front of him; back to us."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "partner_spot.phone_him",
+   "x": -0.42,
+   "y": -0.1,
+   "height": 0.455,
+   "looks": [
+    0.259,
+    0.966
+   ],
+   "turn": 165.0,
+   "who": "partner",
+   "pose": null,
+   "looks_at": [
+    -0.3,
+    0.9,
+    0.8
+   ],
+   "cameras": [
+    "phone_him"
+   ],
+   "note": "Night. Sits on a chair drawn to the long side of the table, seat 0.455, turned from us; only his back, shoulder and arm come into the picture's right half, soft, behind the phone."
+  },
+  {
+   "place": "her_kitchen",
+   "spot": "partner_spot.from_street",
+   "x": 0.2,
+   "y": 0.56,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    -1.0
+   ],
+   "turn": 0.0,
+   "who": "partner",
+   "pose": null,
+   "looks_at": [
+    -0.8,
+    -0.8,
+    0.9
+   ],
+   "cameras": [
+    "from_street"
+   ],
+   "note": "Night, seen from the road through the lit window: his back to the glass, he looks into the room. Only if the footage never comes."
+  },
+  {
+   "place": "suitcase_hall",
+   "spot": "maria_spot.coat_on",
+   "x": 0.0,
+   "y": 0.25,
+   "height": 0.0,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": -180.0,
+   "who": "maria",
+   "pose": "hall",
+   "looks_at": [
+    0.0,
+    1.78,
+    1.45
+   ],
+   "cameras": [
+    "coat_on"
+   ],
+   "note": "Night. Faces the front door, coat on, lifts her hair out over the scarf. The hall is 1.12 m wide; rail and bench are at her left. Her elbows must stay inside x -0.27 to 0.50."
+  },
+  {
+   "place": "suitcase_hall",
+   "spot": "maria_spot.door_open",
+   "x": 0.08,
+   "y": 2.02,
+   "height": -0.004,
+   "looks": [
+    0.0,
+    1.0
+   ],
+   "turn": -180.0,
+   "who": "maria",
+   "pose": "stand",
+   "looks_at": [
+    0.3,
+    8.0,
+    1.4
+   ],
+   "cameras": [
+    "door_open"
+   ],
+   "note": "Night. On the step just outside the open door, back in the gold of the hall, the wet street before her."
+  },
+  {
+   "place": "friend_room",
+   "spot": "friend_spot",
+   "x": -0.25,
+   "y": 0.35,
+   "height": 0.0,
+   "looks": [
+    0.225,
+    0.974
+   ],
+   "turn": 167.0,
+   "who": "friend",
+   "pose": null,
+   "looks_at": [
+    0.05,
+    1.6,
+    1.45
+   ],
+   "cameras": [
+    "friend",
+    "past"
+   ],
+   "note": "Night. Stands before a dark window in a big cardigan, a phone at her right ear, left arm round herself; back to us in both pictures. The one lamp is a metre to her right, its shade 1.28 to 1.52 high."
+  }
+ ]
+}

@@ -111,9 +111,14 @@ def _exr(path, res):
     return px.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
-def layers(res, keep=None):
-    """Render the scene as it stands: {group: float32 (h, w, 3), scene linear, denoised}."""
+def layers(res, keep=None, box=None):
+    """Render the scene as it stands: {group: float32 (h, w, 3), scene linear, denoised}. box: only this part of the picture
+    (x0, y0, x1, y1 from its top left, 0..1), the rest stays black; it is kept with the layers, for over()."""
     sc, vl = bpy.context.scene, bpy.context.view_layer
+    r = sc.render
+    r.use_border, r.use_crop_to_border = bool(box), False
+    if box:
+        r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box[0], box[2], 1 - box[3], 1 - box[1]
     names = groups()
     vl.cycles.denoising_store_passes = True
     tmp = tempfile.mkdtemp(prefix="layers_")
@@ -160,7 +165,8 @@ def layers(res, keep=None):
     where = os.environ.get("LAYERS_DIR")
     if where and keep:
         os.makedirs(where, exist_ok=True)
-        np.savez(os.path.join(where, keep + ".npz"), **{n: np.minimum(a, 6e4).astype(np.float16) for n, a in L.items()})
+        np.savez(os.path.join(where, keep + ".npz"), **{n: np.minimum(a, 6e4).astype(np.float16) for n, a in L.items()}, **(dict(BOX=np.array(box, np.float32)) if box else {}))
+    r.use_border = False
     return L
 
 
