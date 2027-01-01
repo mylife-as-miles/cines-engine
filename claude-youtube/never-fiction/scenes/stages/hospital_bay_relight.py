@@ -342,7 +342,9 @@ def programme(name, t, seed, args):
     if name == "tremble":                                                           # the unsteady tube fails once, catches itself, and runs on; before and after it is quite steady
         u = t - float(args.get("--at", 2.0))
         g = np.interp(u, (-0.02, 0.0, 0.06, 0.08, 0.13, 0.15, 0.24, 0.27, 0.36, 0.39, 0.55, 1.5), (1.0, 0.30, 0.22, 0.85, 0.78, 0.16, 0.10, 0.62, 0.70, 0.88, 0.92, 1.0))
-        return [{"flicker": float(v)} for v in g]
+        phone = (1 + 0.07 * np.sin(1.7 * t + 0.6) + 0.04 * np.sin(4.3 * t)) * np.interp(t, (0, 1.55, 1.65, 4.0, 4.1, 9), (0.92, 0.92, 1.12, 1.12, 0.96, 0.96))     # he moves something on with his thumb, twice
+        lamp = 1 + 0.012 * np.sin(2 * np.pi * 5.1 * t) * np.sin(1.3 * t) - 0.06 * np.exp(-((t - 3.45) / 0.05) ** 2)       # an old tube, hardly seen
+        return [{"flicker": float(v), "phone": float(q), "screen": float(q), "fill": float(w)} for v, q, w in zip(g, phone, lamp)]
     if name == "wake":
         K = wake(t, float(args.get("--over", t[-1])), args.get("--names", "t1,t2,t3,t4,t5,t6,t7,t8").split(","), found=float(args.get("--found", 1.0)))
         return [{q: float(K[q][i]) for q in K} for i in range(n)]
@@ -694,6 +696,27 @@ class Life:
         lin[self.box] = lin[self.box] * (1 - self.mask) + new * self.mask
 
 
+class Hand:
+    """The clock's second hand goes on, a step for every second (at .5, 1.5, 2.5 ... of the clip): the clock alone, rendered once for each."""
+
+    def __init__(self, npz, p, base, edge=5):
+        self.base = base
+        with np.load(npz.replace(".layers.npz", ".hand.npz")) as z:
+            b, self.img = z["_box"], {n: z[n].astype(np.float32) for n in z.files if n[0] != "_"}
+        self.box = np.s_[b[1]:b[3], b[0]:b[2]]
+        h, w = b[3] - b[1], b[2] - b[0]
+        y, x = np.mgrid[0:h, 0:w]
+        q = np.clip(np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / edge, 0, 1)
+        self.mask = (q * q * (3 - 2 * q))[..., None].astype(np.float32)
+        self.keep, self.veil = 1 - sum(w for _, w in BLOOM), veil(npz, p, self.box)
+
+    def lay(self, lin, g, t):
+        gain = lambda n: np.asarray(g.get(n, 1.0), np.float32) * np.asarray(self.base.get(n, 1.0), np.float32)
+        k = min(int(t + 0.5), len(self.img["rest"]) - 1)
+        new = sum(v[k] * (gain(n) if n != "rest" else 1) for n, v in self.img.items()) * self.keep + sum(v * gain(n) for n, v in self.veil.items())
+        lin[self.box] = lin[self.box] * (1 - self.mask) + new * self.mask
+
+
 def veil(npz, p, box=np.s_[:, :]):
     """What lies over the picture itself: the light scattered in the lens and in the air, by lamp."""
     keep = 1 - sum(w for _, w in BLOOM)
@@ -790,6 +813,7 @@ def clip(npz, out, o):
     light, far = Mix(p, base), Mix(q, base) if q else None
     figure = Life(npz, p, base) if o.get("--life") and os.path.exists(npz.replace(".layers.npz", ".live.npz")) else None
     how = life(o.get("--life"), t, span) if figure else None
+    hand = Hand(npz, p, base) if figure and os.path.exists(npz.replace(".layers.npz", ".hand.npz")) else None
     walker = Walk(npz, p, base) if mv and os.path.exists(npz.replace(".layers.npz", ".walk.npz")) else None
     if q:                                                                           # the same surface in both: better from the one where nothing stands before it
         same = (q.hold > 0.5) & (np.abs(mv.back / mv.inv - 1) < 0.02)
@@ -803,6 +827,8 @@ def clip(npz, out, o):
         lin, blown = light(g), None
         if figure:
             figure.lay(lin, g, how[i])
+        if hand:
+            hand.lay(lin, g, t[i])
         if wind:
             ax, ay, tw = wind.at(t[i])
             lin, blown = lin * tw[..., None], (ax, ay)
@@ -896,6 +922,7 @@ def marks(i, sec, o):
         m["lamps"] = [dict(lamp=q, click=a, hum=b) for q, (a, b) in zip(o["--names"].split(","), wakes(sec, o["--names"].split(","), found=float(o.get("--found", 1.0))))]
     if o.get("--program") == "tremble":
         m["the tube trembles"] = [float(o["--at"]), float(o["--at"]) + 0.55]
+        m["the clock's second hand"] = [q + 0.5 for q in range(int(sec + 0.5))]
     if o.get("--program") == "walk":
         m["lamps"] = [dict(lamp=q, click=round(float(o.get("--wait", 0.5)) + (k - int(o.get("--from", 1))) * float(o.get("--step", 0.9)) + 0.11 * math.sin(k * 2.4), 3)) for k, q in enumerate(o["--names"].split(","), 1)]
     for k, w in (("--stop", "the television light stands still"), ("--off", "the television goes off")):

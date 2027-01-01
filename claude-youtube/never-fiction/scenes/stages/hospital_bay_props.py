@@ -438,7 +438,7 @@ def alone(lamp, objs, blocks=None):
         setattr(lamp.light_linking, what, c)
 
 
-def phone_light(him, eye=(0.55, 0.15, 1.22), away=-14.0, tip=25.0):
+def phone_light(him, eye=(0.55, 0.15, 1.22), away=-10.0, tip=25.0):
     """The cast's own student holds a phone. He turns `away` degrees about his seat, so that only ear, neck and hair are seen; the phone is
     tipped towards the picture's eye, and its light falls on his bandage, his sleeves and the front of his hood. Two lamps are his alone: a low cool
     one from our side of the bay (group "fill"), and the corridor's along his shoulder and hood (group "edge")."""
@@ -454,18 +454,21 @@ def phone_light(him, eye=(0.55, 0.15, 1.22), away=-14.0, tip=25.0):
     a = bpy.data.objects["phone"]
     a.location, a.rotation_euler = at + way * 0.006, way.to_track_quat("-Z", "Y").to_euler()
     him.glow(2.5, PHONE)
-    group("phone", him.phone)
+    group("screen", him.phone)                                                       # the glass itself; "phone" is the light it throws
     his = [o for o in him.objects if o.type in ("MESH", "CURVES") and not o.get("never_rendered")]
     skin = [o for o in his if o is not him.phone]
+    dark = [o for o in his if not any(q in o.name.lower() for q in ("shoe", "sole", "lace", "trainer", "sneaker", "sock"))]     # white shoes in this lamp would be the brightest thing in the bay
     bed = [bpy.data.objects[n] for n in ("sheet", "blanket") if n in bpy.data.objects]
-    b = light("screen on him", "AREA", at + way * 0.012, 1.2, PHONE, (0.060, 0.130), aim=at + way, spread=175)
+    b = light("screen on him", "AREA", at + way * 0.012, 3.0, PHONE, (0.060, 0.130), aim=at + way, spread=175)
     alone(b, skin)
-    group("screen", b)
+    group("phone", b)
     back = him.joint("spine_03") if "spine_03" in him.rig.pose.bones else seat + Vector((0, 0, 1.2))
-    f = light("our lamp", "AREA", back + Vector((-0.30, -2.35, -0.25)), 300.0, (0.80, 1.00, 0.97), (0.60, 0.45), aim=back + Vector((0, 0, 0.05)), spread=120)
-    alone(f, his + bed, his)
-    group("fill", f)
-    e = light("corridor on him", "AREA", back + Vector((1.75, 2.10, 0.85)), 260.0, (0.72, 0.93, 1.00), (0.25, 0.90), aim=back + Vector((0, 0, 0.15)), spread=120)
+    f = light("our lamp", "AREA", back + Vector((-0.30, -2.35, -0.25)), 90.0, (0.80, 1.00, 0.97), (0.60, 0.45), aim=back + Vector((0, 0, 0.05)), spread=120)
+    alone(f, dark, his)
+    g = light("our lamp on the bed", "AREA", back + Vector((-0.30, -2.35, -0.25)), 12.0, (0.80, 1.00, 0.97), (0.60, 0.45), aim=back, spread=120)
+    alone(g, bed, his + bed)
+    group("fill", f, g)
+    e = light("corridor on him", "AREA", back + Vector((1.75, 2.10, 0.85)), 220.0, (0.72, 0.93, 1.00), (0.25, 0.90), aim=back + Vector((0, 0, 0.15)), spread=120)
     alone(e, skin)
     group("edge", e)
 

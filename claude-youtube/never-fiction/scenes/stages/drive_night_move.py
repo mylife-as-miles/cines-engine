@@ -165,6 +165,17 @@ def steps(t, T, **_):
     return g
 
 
+def wake(t, T, **_):
+    """The house wakes: a lamp in the hall, the room beside it, then the two upstairs; after that the blue goes round on the brick."""
+    g = {}
+    for i, t0 in enumerate((0.55, 1.15, 1.95, 2.45)):
+        u = t - t0
+        g[f"inside{i}"] = float(smooth(0.0, 0.07, u) * (1.0 + 0.22 * np.exp(-max(u, 0.0) / 0.12)))
+    b = float(smooth(2.7, 3.3, t))
+    g.update({n: v * b for n, v in beacon(t, T).items()})
+    return g
+
+
 def sweep(t, T, amount=1.0, **_):
     """The patrol car's lamp comes up the well and passes over wall and door, from left to right, twice; between, almost nothing."""
     g, far = {}, 8
@@ -181,7 +192,7 @@ def pulse(t, T, turns=1.15, **_):
     return {"blue": 1.5 * math.exp(-(d / 0.16) ** 2) + 0.05}
 
 
-PROGRAMMES = dict(hold=lambda t, T, **_: {}, sweep=sweep, beacon=beacon, arrive=arrive, sets=sets, steps=steps, pulse=pulse)
+PROGRAMMES = dict(hold=lambda t, T, **_: {}, wake=wake, sweep=sweep, beacon=beacon, arrive=arrive, sets=sets, steps=steps, pulse=pulse)
 
 
 class Film:

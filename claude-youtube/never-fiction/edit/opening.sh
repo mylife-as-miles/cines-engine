@@ -13,8 +13,11 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${GFXPY:-/root/venv-gfx/bin/python}; O=$PWD/out/film
-run() { if [ -n "${HEAVY:-}" ]; then HEAVY_PRIO=${HEAVY_PRIO:-3} HEAVY_NAME=edit GFX_BUDGET=${GFX_BUDGET:-420} "$HEAVY" "$@"; else "$@"; fi; }
-film() { local e; while :; do run $PY edit/film.py --final --phone "$@"; e=$?; [ $e = 3 ] || return $e; done; }       # 3: it gave the machine back and goes on in its next turn
+case "${1:-}" in title|single) first=1;; *) first=2;; esac                     # what is to be looked at next goes first
+# One at a time: every step takes the lock that single.py takes too, and only when it has its turn on the machine.
+locked="flock $PWD/out/score/stems_single.lock"
+run() { if [ -n "${HEAVY:-}" ]; then HEAVY_PRIO=${HEAVY_PRIO:-$first} HEAVY_NAME=edit GFX_BUDGET=${GFX_BUDGET:-420} "$HEAVY" "$@"; else "$@"; fi; }
+film() { local e; while :; do run $locked $PY edit/film.py --final --phone "$@"; e=$?; [ $e = 3 ] || return $e; done; }       # 3: it gave the machine back and goes on in its next turn
 if [ "${1:-}" = single ]; then
   run $PY edit/single.py "${@:2}"
 elif [ "${1:-}" = title ]; then
@@ -26,5 +29,5 @@ elif [ "${1:-}" = title ]; then
 else
   film --from 0.01 --to 0.07 --without 0.06 --out "$O/opening.mp4" || exit
   film --from 0.01 --to 0.07 --out "$O/opening_narrator.mp4" || exit
-  for f in opening opening_narrator; do run $PY edit/check.py "$O/$f.mp4" --from 0.01 --to 0.07; done
+  for f in opening opening_narrator; do run $locked $PY edit/check.py "$O/$f.mp4" --from 0.01 --to 0.07; done
 fi

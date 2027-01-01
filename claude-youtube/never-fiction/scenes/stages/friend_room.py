@@ -25,13 +25,13 @@ LAMP = (0.78, 0.08)
 BIG = (1280, 720)                                                  # delivered at 1920x1080 by romania_table_layers
 _her = {"friend": ((-0.25, 0.35, 0.0), -13.0)}
 CAMERAS = {
-    "friend": dict(loc=(0.34, -1.75, 1.46), aim=(0.08, 0.60, 1.33), lens=35, focus="friend_back", fstop=3.5, state="night", spots=_her, pose={"friend": "phone"}, final_res=BIG),
-    "past": dict(loc=(0.34, -0.62, 1.47), aim=(0.12, 1.60, 1.42), lens=35, focus="sill_mark", fstop=2.8, state="night", spots=_her, pose={"friend": "phone"}, final_res=BIG),
+    "friend": dict(loc=(0.34, -1.75, 1.46), aim=(0.08, 0.60, 1.33), lens=35, focus="friend_back", fstop=3.5, state="night", spots=_her, pose={"friend": "phone"}, cast={"friend": "phone"}, final_res=BIG),
+    "past": dict(loc=(0.34, -0.62, 1.47), aim=(0.12, 1.60, 1.42), lens=35, focus="sill_mark", fstop=2.8, state="night", spots=_her, pose={"friend": "phone"}, cast={"friend": "phone"}, final_res=BIG),
 }
 EXPOSURE = 0.0
 GROUPS = [("lamp", "lamp"), ("wall_gold", "bounce"), ("room_gold", "bounce"), ("sky", "sky"), ("far_home", "homes"), ("window_blue", "blue")]
 for _c in CAMERAS.values():
-    _c["planes"] = (("out", "sky_night far_"), ("room", ""), ("sill", "f_aloe f_pot f_soil f_jar f_stalks f_coins f_mug"), ("curtains", "f_curtain_"), ("lamp", "f_lamp f_shade lamp_bulb_f"))
+    _c["planes"] = (("out", "sky_night far_"), ("room", ""), ("sill", "f_aloe f_pot f_soil f_jar f_stalks f_coins f_mug"), ("curtains", "f_curtain_"), ("friend", "cast_friend"), ("lamp", "f_lamp f_shade lamp_bulb_f"))
     _c["sweep"] = ((X0 - 0.1, X1 + 0.1), (Y0 + 0.14, Y1 + 0.1), (-0.05, TOP + 0.1))
     _c["sweep_window"] = dict(x0=-1.00, x1=0.55, z0=0.80, z1=2.10, y=Y0, bars=(3, 2), behind=True, last=Y1 + 0.03)      # the street is on that side
     _c["gains"] = {"lamp": 1.5, "bounce": 1.9, "blue": 1.5, "homes": 1.0, **_c.get("gains", {})}

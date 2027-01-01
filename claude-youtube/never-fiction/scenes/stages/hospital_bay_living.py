@@ -21,7 +21,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "
 OUT = os.path.join(HERE, "..", "..", "out", "stages")
 TV = tuple(f"tv{k}" for k in range(1, 7))
 SHOTS = {
-    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=9, apart=("flicker", "phone", "screen", "fill")),
+    "0.01a": dict(place="hospital_bay", cam="him", final="final_him_night", who="student", keys=9, apart=("flicker", "phone", "screen", "fill"), clock=(3.35, 47, 9)),
     "2.01a": dict(place="student_room", cam="him", final="final_him_tv", who="student", keys=13, apart=TV),
     "2.04a": dict(place="teaching_lab", cam="him", final="final_him_day", who="student", keys=9, apart=("day", "sky")),
     "2.08a": dict(place="lockers", cam="wide", final="final_wide_night", who="student", keys=9, apart=tuple(f"t{k}" for k in range(1, 9))),
@@ -150,6 +150,23 @@ def main():
                 got.append(shoot(b))
             keep.update(_keys=ks, _box=np.array(b), **{n: np.stack([g[n] for g in got]) for n in got[0]})
             np.savez_compressed(out + ".live.npz", **keep)
+            if "clock" in s:                                                         # the second hand goes on: the clock alone, once for every second
+                import hospital_bay_set as hs
+                who.second(0.0)
+                when, first, n = s["clock"]
+                e = bpy.data.objects["clock case"]
+                m, d = cam.matrix_world.inverted(), cam.data
+                q = [m @ e.matrix_world @ Vector(v) for v in e.bound_box]
+                x = [W * (0.5 - d.shift_x) + d.lens / 36.0 * W * v.x / -v.z for v in q]
+                y = [H * 0.5 + d.shift_y * W - d.lens / 36.0 * W * v.y / -v.z for v in q]
+                b = (max(0, int(min(x)) - 8), max(0, int(min(y)) - 8), min(W, int(max(x)) + 9), min(H, int(max(y)) + 9))
+                got = []
+                for i in range(n):
+                    hs.set_clock(when, first + i)
+                    got.append(shoot(b))
+                np.savez_compressed(out + ".hand.npz", _box=np.array(b), _res=np.array([W, H]), **{k: np.stack([g[k] for g in got]) for k in got[0]})
+                hs.set_clock(when, first)
+                print(f"HAND {n} seconds of {b}", flush=True)
             print(f"LIVING {a[0]}: {len(ks)} steps of {b}, {time.time() - t0:.0f} s", flush=True)
             return
         way = json.load(open(f"{out}.way.json"))

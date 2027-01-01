@@ -415,7 +415,7 @@ def steps_past(sk):
 
 
 OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall": hair_out, "window": worktop_cup, "table": reaches, "door_b": steps_off},
-      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "stand": at_rest, "trolley_b": breathes, "armchair_b": leans_in, "stool_b": lab_breath, "stand_b": other_foot, "walk_b": other_step},
+      "student": {"trolley": trolley, "armchair": armchair, "stool": stool, "stand": at_rest, "walk": walking, "trolley_b": breathes, "armchair_b": leans_in, "stool_b": lab_breath, "stand_b": other_foot, "walk_b": other_step},
       "partner": {"window": worktop_lean, "phone": phone_ear, "table": at_table},
       "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r"), "phone_b": phone_down},
       "guest": {"stairs": frozen, "step": phone_read},

@@ -77,14 +77,15 @@ def peel():
     c = k.mix(nt, k.ramp(nt, slow, 0.3, 0.7), (0.700, 0.185, 0.0125), (0.800, 0.270, 0.022))
     c = k.mix(nt, k.ramp(nt, r, 0.0, 1.0, 0.0, 0.35), c, (0.780, 0.330, 0.030))
     c = k.mix(nt, k.ramp(nt, k.add(nt, z, k.mul(nt, k.sub(nt, slow, 0.5), 0.012)), 0.0290, 0.0365, 0.0, 0.5), c, (0.420, 0.300, 0.040))
-    pit = k.cells(nt, o, 780.0)
-    c = k.mix(nt, k.ramp(nt, pit, 0.28, 0.05, 0.0, 0.35), c, (0.560, 0.130, 0.008))
+    pit = k.cells(nt, k.moved(nt, o, loc=(0.3, 0.1, 0.7)), 610.0)   # pores 1.6 mm apart, some deeper than others, little hills between them
+    hill = k.nz(nt, o, 170.0, 3, 0.55, offset=r)
+    c = k.mix(nt, k.ramp(nt, pit, 0.30, 0.05, 0.0, 0.55), c, (0.500, 0.110, 0.007))
     k.put(nt, c, b.inputs["Base Color"])
-    k.put(nt, k.ramp(nt, slow, 0.3, 0.7, 0.30, 0.42), b.inputs["Roughness"])
-    k.set_(b, spec=0.5, sss=0.35, sss_scale=0.006)
+    k.put(nt, k.add(nt, k.ramp(nt, hill, 0.32, 0.68, 0.36, 0.54), k.ramp(nt, pit, 0.30, 0.05, 0.0, 0.16)), b.inputs["Roughness"])
+    k.set_(b, spec=0.45, sss=0.35, sss_scale=0.004)
     b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.08)
-    w = k.bump(nt, None, slow, 0.35, 0.004)
-    k.bump(nt, b, k.ramp(nt, pit, 0.0, 0.40, soft=True), 0.45, 0.00045, under=w)
+    w = k.bump(nt, None, hill, 0.45, 0.0016, under=k.bump(nt, None, slow, 0.45, 0.004))
+    k.bump(nt, b, k.ramp(nt, pit, 0.0, 0.46, soft=True), 0.95, 0.00095, under=w)
     return m
 
 
@@ -299,7 +300,7 @@ def orange(name, loc, r=0.037, rot=(0.3, 0.2, 0.0), parent=None, seed=1):
     V, F = k.ball_geo(1.0, 72, 48)
     u = V / np.linalg.norm(V, axis=1, keepdims=True)
     a = np.arctan2(u[:, 1], u[:, 0])
-    d = 1 + 0.012 * fractal(u[:, 0] * 1.7 + seed, u[:, 1] * 1.7 + u[:, 2], 420 + seed, 2) - 0.045 * np.exp(-((1 - u[:, 2]) / 0.012)) * (1 + 0.2 * np.cos(5 * a)) - 0.02 * np.exp(-((1 + u[:, 2]) / 0.006))
+    d = 1 + 0.020 * fractal(u[:, 0] * 1.7 + seed, u[:, 1] * 1.7 + u[:, 2], 420 + seed, 2) + 0.007 * fractal(u[:, 0] * 5.0 + seed, u[:, 1] * 5.0 + u[:, 2] * 4.0, 460 + seed, 3) - 0.045 * np.exp(-((1 - u[:, 2]) / 0.012)) * (1 + 0.2 * np.cos(5 * a)) - 0.02 * np.exp(-((1 + u[:, 2]) / 0.006))
     P = u * d[:, None] * np.array((1.0, 1.0, 0.95)) * 0.037
     ob = k.mesh(name, P, F, M["peel"], parent=parent)
     ob.location, ob.rotation_euler, ob.scale = loc, rot, (r / 0.037,) * 3

@@ -175,7 +175,7 @@ STATES = {
     "cold": dict(sky="night", groups=NIGHT, her_mist=0.22, red_mist=0.80, wet=1.0),
     "mist": dict(sky="night", groups=NIGHT, her_mist=0.60, red_mist=0.85, wet=1.0),
     "blue": dict(sky="night", groups=NIGHT + BLUE, her_mist=0.64, red_mist=0.88, wet=1.0, show=("patrol",)),
-    "lit": dict(sky="night", groups=NIGHT + BLUE + ("inside",), her_mist=0.64, red_mist=0.88, wet=1.0, show=("patrol", "inside")),
+    "lit": dict(sky="night", groups=NIGHT + BLUE + ("inside0", "inside1", "inside2", "inside3"), her_mist=0.64, red_mist=0.88, wet=1.0, show=("patrol", "inside")),
     "evening": dict(sky="evening", groups=("lamp", "brick", "street", "sky", "home", "xmas", "tv0", "tv1", "tv2", "tv3", "near_wall", "near_floor"), her_mist=0.3, red_mist=0.6, wet=1.0, hide=("her", "red")),
     "afternoon": dict(sky="grey", groups=("sky", "xmas"), her_mist=0.0, red_mist=0.0, wet=0.45, hide=("her", "red")),
     "morning": dict(sky="morning", groups=("sky", "sun"), her_mist=0.0, red_mist=0.0, wet=0.0, hide=("her", "red")),

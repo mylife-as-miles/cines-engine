@@ -142,7 +142,8 @@ def inside():
     d0, d1 = c + Hh * 0.50, c + Hh - 0.115
     V = [fr(a, -0.0885, d0), fr(b, -0.0885, d0), fr(b, -0.0885, d1), fr(a, -0.0885, d1)]
     out.append(g.obj("inside_door", g.mesh("inside", V, [(0, 1, 2, 3)], mats=mt.lit_obscure(2.2), uv=[(0, 0), (1, 0), (1, 1), (0, 1)])))
-    lt.group("inside", *out)
+    for i, k in enumerate((3, 0, 1, 2)):                                                       # the hall first, then the room beside it, then upstairs: each can be switched on by itself
+        lt.group(f"inside{i}", out[k])
     return out
 
 

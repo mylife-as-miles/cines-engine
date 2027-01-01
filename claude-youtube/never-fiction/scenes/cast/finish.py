@@ -1048,6 +1048,81 @@ def cuffs_to(G, joints, skin, ends, ease=0.0035, over=None, up=0.21, seed=5):
     G.N = D.vertex_normals(G.P, G.T)
 
 
+def ridge(q, line_, size):
+    """Along a drawn line: how high a soft fold stands at the points q (1 on its crest, a valley on each side, the lower one
+    deeper, as weight pulls it over), and how far along the line (0..1) each of them is."""
+    a, d = line_[:-1], np.diff(line_, axis=0)
+    w = q[:, None] - a[None]
+    s = np.clip((w * d).sum(-1) / np.maximum((d * d).sum(-1), 1e-12), 0, 1)
+    v = w - s[..., None] * d
+    r = np.linalg.norm(v, axis=-1)
+    i = r.argmin(1)
+    k = np.arange(len(q))
+    side = np.sign(d[i, 0] * v[k, i, 1] - d[i, 1] * v[k, i, 0])
+    u = r[k, i] * side / size
+    along_ = np.r_[0, np.cumsum(np.linalg.norm(d, axis=1))]
+    return np.exp(-u ** 2) - 0.50 * np.exp(-((u - 1.9) / 1.1) ** 2) - 0.28 * np.exp(-((u + 2.1) / 1.3) ** 2), (along_[i] + s[k, i] * np.linalg.norm(d[i], axis=1)) / along_[-1]
+
+
+def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3):
+    """The folds a net of this size is too coarse to find: long soft ones pulled from the armpit across the back to the far hip,
+    a small stack where the hem sits on the seat, short creases inside a bent elbow. They are drawn on the cloth's own pattern
+    and raised as shape. high: how high (1 = heavy cotton), size: how broad."""
+    rng = np.random.default_rng(seed)
+    i = G.names.index("back")
+    mine = np.flatnonzero(G.piece == i)
+    v, first = np.unique(G.T[mine].ravel(), return_index=True)
+    q = G.K[mine][:, :, :2].reshape(-1, 2)[first]
+    arm_ = {sd: np.array(G.info["cut"][f"back:armhole_{sd}"]) for sd in "lr"}
+    pit = {sd: L[L[:, 1].argmin()] for sd, L in arm_.items()}
+    hem = np.array(G.info["cut"]["back:hem"])
+    y0, xh = hem[:, 1].mean(), np.abs(hem[:, 0]).max()
+    tall = pit["l"][1] - y0
+    seated = joints["thigh_l"][2] - joints["calf_l"][2] < 0.30
+    far = {sd: np.linalg.norm(np.array(joints[f"lowerarm_{sd}"]) - np.array(joints[f"thigh_{o}"])) for sd, o in ("lr", "rl")}
+    lead = max(far, key=far.get)                                   # the arm that pulls more
+    h = np.zeros(len(v))
+    draws = []
+    for sd, n, k in ((lead, pull, 1.0), ("r" if lead == "l" else "l", pull - 1, 0.62)):
+        m = np.sign(pit[sd][0])
+        for j, (x1, y1, a, w, run) in enumerate(((-0.52, 0.24, 0.0062, 0.0115, 1.0), (-0.12, 0.12, 0.0052, 0.0100, 0.94), (-0.80, 0.47, 0.0042, 0.0125, 0.86))[:n]):
+            A = pit[sd] * [0.965, 1] + [0, (-0.004, -0.030, 0.026)[j]]
+            B = np.array([m * x1 * xh, y0 + y1 * tall])
+            t = np.linspace(0, run * (1 if k == 1 else 0.66), 26)[:, None]
+            L = A + (B - A) * t + np.c_[np.zeros(26), -0.030 * np.sin(np.pi * t[:, 0]) + 0.0045 * np.sin(7 * t[:, 0] + rng.random() * 6.28)]
+            draws.append((L if m > 0 else L, a * k, w, lambda s: np.clip(s / 0.10, 0, 1) ** 0.6 * np.clip((1 - s) / 0.55, 0, 1) ** 1.2))
+    for j in range(stack):
+        x = np.linspace(*sorted(((-0.86, -0.62, -0.30)[j % 3] * xh, (0.52, 0.84, 0.66)[j % 3] * xh)), 26)
+        y = y0 + 0.017 + 0.0235 * j + 0.0060 * np.sin(x * 21 + rng.random() * 6.28) + 0.10 * x * (-1) ** j * 0.35
+        draws.append((np.c_[x, y], (0.0056, 0.0050, 0.0036)[j % 3] * (1.0 if seated else 0.50), 0.0082, lambda s: np.sin(np.pi * np.clip(s, 0, 1)) ** 0.6))
+    for L, a, w, fade in draws:
+        r, s = ridge(q, L, w * size)
+        h += a * high * r * fade(s)
+    edge_ = np.minimum(*(np.abs(q[:, 0] - np.interp(q[:, 1], *(P_ := np.array(G.info["cut"][f"back:side_{sd}"])[np.argsort(np.array(G.info["cut"][f"back:side_{sd}"])[:, 1])].T)[::-1])) for sd in "lr"))
+    h *= np.where(q[:, 1] < pit["l"][1], np.clip(edge_ / 0.012, 0.25, 1), 1)
+    N = G.N
+    G.P[v] += N[v] * h[:, None]
+    for sd in "lr":                                                # inside a bent elbow
+        S, E, W = (np.array(joints[f"{b}_{sd}"]) for b in ("upperarm", "lowerarm", "hand"))
+        a, b = unit(E - S), unit(W - E)
+        bend = np.degrees(np.arccos(np.clip(a @ b, -1, 1)))
+        if bend < 25:
+            continue
+        sl = np.unique(G.T[np.isin(G.piece, [i for i, n in enumerate(G.names) if n.startswith(f"sleeve_{sd}")])])
+        inner, mid = unit(b - a), unit(a + b)
+        side = unit(np.cross(a, b))
+        rel = G.P[sl] - E
+        t, y = rel @ mid, rel @ side
+        face = np.clip((G.N[sl] @ inner - 0.05) / 0.5, 0, 1)
+        m = np.zeros(len(sl))
+        for j in range(elbows):
+            t0, sl_ = (-0.026, 0.004, 0.031)[j % 3], (0.30, -0.16, -0.38)[j % 3]
+            u = (t - t0 - sl_ * y) / (0.0074 * size)
+            m += (0.0046, 0.0052, 0.0040)[j % 3] * (np.exp(-u ** 2) - 0.45 * np.exp(-((np.abs(u) - 2.0) / 1.1) ** 2)) * np.exp(-(y / (0.042, 0.050, 0.036)[j % 3]) ** 2)
+        G.P[sl] += N[sl] * (m * face * high * min(1, bend / 70) * (np.linalg.norm(rel, axis=1) < 0.13))[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+
+
 def stand_off(P, T, onto, seats=(), deep=0.035, rounds=14, passes=3, log=None):
     """The fit, by signed distance: every cloth point that lies nearer than it may to what it is worn over (or inside it) goes
     out along the distance's gradient, its neighbours go with it, and after every light smoothing it is asked again.
@@ -1673,6 +1748,8 @@ def outfit(cid, pose, names, name=None, log=print):
             cuffs_to(G[n], joints, skin, how[n]["cuffs_to"], over=how[n].get("dressed", {}).get(pose.split("_")[0]))
         if how[n].get("even_seams"):
             clean_seams(G[n], log=log)
+        if "folds" in how[n]:
+            body_folds(G[n], joints, **how[n]["folds"])
         if "soft_heads" in how[n]:
             soft_heads(G[n], **how[n]["soft_heads"])
         if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin

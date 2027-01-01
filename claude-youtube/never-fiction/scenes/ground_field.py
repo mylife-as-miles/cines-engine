@@ -5,9 +5,13 @@ The author's idea (1 January 2027): let every part of a place know what is near 
 measured once. Light, shade and bounce need no field here: Cycles follows the real surfaces.
 
     F = Field((x0, y0, x1, y1), ground=street.ground)      # cuts all meshes just above the ground, measures the distance to the cuts
-    F.weather("flags", "joint dirt", "concrete")           # ground: damp, dirt, then moss toward whatever stands there
-    F.foot("galvanised", rise=0.14)                        # what stands there: splashed mud and moss at its foot
+    F.weather("flags", "joint dirt", "concrete")           # ground: damp, leaf mould, a green film, then moss toward whatever stands there
+    F.foot("galvanised", rise=0.14)                        # what stands there: splashed mud and green at its foot
+    F.cushions()                                           # the thickest moss as real small cushions, with an outline and a shadow
     F.grit(1500)                                           # small stones and crumbs that collect along it
+
+How much grows where is worked out once, in numbers, and kept in one picture (red mould, green moss, blue damp, alpha the ground's height);
+a material only reads it and adds one fine noise for the ragged edge. Joints between slabs are the stage's own affair: nothing is added there.
 """
 import math
 
@@ -52,6 +56,9 @@ class _Nodes:
         n = s.new("ShaderNodeTexNoise"); s.put(n.inputs["Vector"], p); n.inputs["Scale"].default_value = scale; n.inputs["Detail"].default_value = detail; return n.outputs[0]
     def mix(s, k, a, b):
         n = s.new("ShaderNodeMix", data_type="RGBA"); s.put(n.inputs[0], k); s.put(n.inputs[6], a); s.put(n.inputs[7], b); return n.outputs[2]
+    def tint(s, k, a, by):
+        """A colour multiplied by another, by k."""
+        n = s.new("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY"); s.put(n.inputs[0], k); s.put(n.inputs[6], a); s.put(n.inputs[7], by); return n.outputs[2]
     def lerp(s, k, a, b):
         n = s.new("ShaderNodeMix", data_type="FLOAT"); s.put(n.inputs[0], k); s.put(n.inputs[2], a); s.put(n.inputs[3], b); return n.outputs[0]
 
@@ -79,13 +86,10 @@ class Field:
             e.to_mesh_clear()
             if n: s.cut[o.name] = n
         s.hit = hit
-        s.d = distances(hit) * cell
+        s.d = distances(hit, int(0.6 / cell)) * cell
         gx, gy = np.meshgrid(x0 + (np.arange(s.w) + .5) * cell, y0 + (np.arange(s.h) + .5) * cell)
         s.z = np.asarray(ground(gx, gy), np.float32)
-        px = np.ones((s.h, s.w, 4), np.float32); px[..., 0], px[..., 1], px[..., 2] = s.d, s.z, 0.0
-        for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:, 0] = np.maximum(q[:, 0], 2.0)          # beyond the map nothing is near
-        s.img = bpy.data.images.new(name, s.w, s.h, float_buffer=True, is_data=True)
-        s.img.pixels.foreach_set(px.ravel()); s.img.update(); s.img.pack()
+        s.name, s.grown = name, {}
 
     def _slice(s, me, M, hit):
         me.calc_loop_triangles(); nt = len(me.loop_triangles)
@@ -112,49 +116,99 @@ class Field:
             hit[iy[o], ix[o]] = True; total += int(o.sum())
         return total
 
+    # ---- how much grows where
+    def _fbm(s, size, seed, octaves=4):
+        """Smooth noise over the map, about 0..1; size: metres of its largest lumps."""
+        rs = np.random.RandomState(seed); out = np.zeros((s.h, s.w), np.float32); amp, tot = 1.0, 0.0
+        for k in range(octaves):
+            c = max(size / 2 ** k / s.cell, 1.01); g = rs.uniform(0, 1, (int(s.h / c) + 3, int(s.w / c) + 3)).astype(np.float32)
+            y, x = np.arange(s.h) / c, np.arange(s.w) / c; iy, ix = y.astype(int), x.astype(int); fy, fx = y - iy, x - ix
+            fy, fx = (fy * fy * (3 - 2 * fy))[:, None].astype(np.float32), (fx * fx * (3 - 2 * fx))[None].astype(np.float32)
+            a = g[iy][:, ix] * (1 - fx) + g[iy][:, ix + 1] * fx; b = g[iy + 1][:, ix] * (1 - fx) + g[iy + 1][:, ix + 1] * fx
+            out += amp * (a * (1 - fy) + b * fy); tot += amp; amp *= 0.55
+        return np.clip((out / tot - 0.5) * 1.7 + 0.5, 0, 1)
+
+    def grow(s, dirt=0.16, moss=0.085, damp=0.42, seed=0):
+        """Measure mould, moss and damp for these reaches (metres, where each goes farthest) and keep them as one picture."""
+        key = (dirt, moss, damp, seed)
+        if key in s.grown: return s.grown[key]
+        near = lambda d, to: (lambda t: t * t * (3 - 2 * t))(np.clip(1 - d / np.maximum(to, 1e-4), 0, 1))
+        broad, mid = s._fbm(1.1, seed + 1), s._fbm(0.16, seed + 2)
+        D = near(s.d, dirt * (0.06 + 0.60 * broad ** 1.5 + 0.55 * mid)) ** 0.7
+        place = np.clip((s._fbm(0.75, seed + 3) - 0.36) / 0.22, 0, 1)                                 # moss takes some stretches and leaves others
+        G = near(s.d, moss * (0.15 + 0.35 * broad + 0.75 * s._fbm(0.07, seed + 4))) ** 0.6 * place
+        W = near(s.d, damp * (0.30 + 0.45 * broad + 0.40 * mid))
+        px = np.stack([D, G, W, s.z], 2).astype(np.float32)
+        for q in (px[0], px[-1], px[:, 0], px[:, -1]): q[:, :3] = 0.0                                 # beyond the map nothing grows
+        im = bpy.data.images.new(f"{s.name} {len(s.grown)}", s.w, s.h, alpha=True, float_buffer=True, is_data=True); im.alpha_mode = "CHANNEL_PACKED"
+        im.pixels.foreach_set(px.ravel()); im.update(); im.pack()
+        s.grown[key] = (im, D, G, W); return s.grown[key]
+
     # ---- what the materials read
-    def _read(s, N):
+    def _read(s, N, im):
         x0, y0, x1, y1 = s.box; P = N.new("ShaderNodeNewGeometry").outputs["Position"]
         m = N.new("ShaderNodeMapping", vector_type="TEXTURE"); N.put(m.inputs["Vector"], P)
         m.inputs["Location"].default_value = (x0, y0, 0); m.inputs["Scale"].default_value = (x1 - x0, y1 - y0, 1)
-        t = N.new("ShaderNodeTexImage", image=s.img, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0])
+        t = N.new("ShaderNodeTexImage", image=im, interpolation="Linear", extension="EXTEND"); N.put(t.inputs["Vector"], m.outputs[0])
         c = N.new("ShaderNodeSeparateColor"); N.put(c.inputs[0], t.outputs["Color"])
         z = N.new("ShaderNodeSeparateXYZ"); N.put(z.inputs[0], P)
-        return P, c.outputs[0], N.math("SUBTRACT", z.outputs[2], c.outputs[1])
+        return P, c.outputs, N.math("SUBTRACT", z.outputs[2], t.outputs["Alpha"])
 
     def _mats(s, names): return [m for m in bpy.data.materials if m.use_nodes and any(m.name == n or m.name.startswith((n + ".", n + " ")) for n in names)]
 
     def _skins(s, mat): return [n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"]
 
-    def _lay(s, N, b, P, dirt, moss, damp):
-        """Damp darkens and shines, dirt covers, moss sits on top and has a height."""
-        fine = N.noise(P, 190, 3); col = _was(b.inputs["Base Color"])
-        col = N.mix(N.math("MULTIPLY", damp, 0.50), col, (0.012, 0.012, 0.011, 1))
-        col = N.mix(N.math("MULTIPLY", dirt, 0.90), col, N.mix(fine, (0.016, 0.014, 0.010, 1), (0.058, 0.049, 0.036, 1)))
-        col = N.mix(N.math("MULTIPLY", moss, 0.94), col, N.mix(fine, (0.016, 0.030, 0.007, 1), (0.062, 0.094, 0.024, 1)))
-        ro = N.lerp(N.math("MULTIPLY", damp, 0.6), _was(b.inputs["Roughness"]), 0.34)
-        N.put(b.inputs["Roughness"], N.lerp(N.math("MAXIMUM", dirt, moss), ro, 0.92)); N.put(b.inputs["Base Color"], col)
-        up = N.new("ShaderNodeBump"); up.inputs["Distance"].default_value = 0.006; up.inputs["Strength"].default_value = 0.9
-        N.put(up.inputs["Height"], N.math("MULTIPLY", N.math("ADD", N.math("MULTIPLY", dirt, 0.5), moss), N.math("ADD", N.math("MULTIPLY", fine, 0.8), 0.25)))
+    def _lay(s, N, b, fine, dirt, moss, damp, film):
+        """Damp darkens, a film of algae greens, mould covers, moss sits on top and has a height. Neither mould nor moss shines."""
+        col = _was(b.inputs["Base Color"])
+        col = N.tint(N.math("MULTIPLY", damp, 0.80), col, (0.44, 0.45, 0.43, 1))
+        col = N.tint(N.math("MULTIPLY", film, 0.85), col, (0.52, 0.78, 0.34, 1))
+        col = N.mix(N.math("MULTIPLY", dirt, 0.92), col, N.mix(fine, (0.010, 0.008, 0.006, 1), (0.052, 0.042, 0.029, 1)))
+        col = N.mix(moss, col, N.mix(fine, (0.014, 0.026, 0.005, 1), (0.085, 0.118, 0.026, 1)))
+        N.put(b.inputs["Base Color"], col); cover = N.math("MAXIMUM", dirt, moss); bare = N.math("SUBTRACT", 1.0, cover)
+        ro = N.lerp(N.math("MULTIPLY", damp, 0.5), _was(b.inputs["Roughness"]), 0.42)
+        N.put(b.inputs["Roughness"], N.lerp(cover, ro, 0.93)); N.put(b.inputs["Specular IOR Level"], N.lerp(cover, _was(b.inputs["Specular IOR Level"]), 0.22))
+        N.put(b.inputs["Coat Weight"], N.math("MULTIPLY", _was(b.inputs["Coat Weight"]), bare))
+        up = N.new("ShaderNodeBump"); up.inputs["Distance"].default_value = 0.005; up.inputs["Strength"].default_value = 0.9
+        N.put(up.inputs["Height"], N.math("MULTIPLY", N.math("ADD", N.math("MULTIPLY", dirt, 0.4), moss), N.math("ADD", N.math("MULTIPLY", fine, 0.8), 0.25)))
         if b.inputs["Normal"].is_linked: N.put(up.inputs["Normal"], _was(b.inputs["Normal"]))
         N.put(b.inputs["Normal"], up.outputs[0])
 
-    def weather(s, *names, dirt=0.16, moss=0.085, damp=0.42):
+    def weather(s, *names, **reach):
         """Ground materials. dirt, moss, damp: how far from a thing each reaches where it reaches farthest, in metres."""
+        im = s.grow(**reach)[0]
         for mat in s._mats(names):
-            N = _Nodes(mat); P, d, h = s._read(N); low = N.near(N.math("MAXIMUM", h, 0.0), 0.10)     # only near the ground: a sill of the same concrete stays clean
-            big, mid = N.ramp(N.noise(P, 1.7, 3), 0.34, 0.68), N.ramp(N.noise(P, 13, 4), 0.30, 0.72)
-            reach = lambda m, k=.22: N.math("MULTIPLY", N.math("ADD", N.math("MULTIPLY", N.math("MULTIPLY", big, 0.45), 1.0), N.math("ADD", N.math("MULTIPLY", mid, 0.55 - k), k)), m)
-            D = N.math("MULTIPLY", N.near(d, reach(dirt)), low); W = N.math("MULTIPLY", N.near(d, reach(damp, .35)), low)
-            G = N.math("MULTIPLY", N.math("MULTIPLY", N.near(d, reach(moss, .10)), N.ramp(N.noise(P, 3.1, 4), 0.44, 0.58)), low)
-            for b in s._skins(mat): s._lay(N, b, P, D, G, W)
+            N = _Nodes(mat); P, (d, g, w), h = s._read(N, im); low = N.near(N.math("ABSOLUTE", h), 0.10)     # only near the ground: a sill of the same concrete stays clean
+            fine = N.noise(P, 210, 3); rag = N.math("MULTIPLY", N.math("SUBTRACT", fine, 0.5), 0.9)
+            D = N.math("MULTIPLY", N.ramp(N.math("ADD", d, rag), 0.26, 0.74), low); G = N.math("MULTIPLY", N.ramp(N.math("ADD", g, rag), 0.34, 0.60), low)
+            D, G = N.math("MULTIPLY", D, N.ramp(d, 0.0, 0.08)), N.math("MULTIPLY", G, N.ramp(g, 0.0, 0.08)); W = N.math("MULTIPLY", w, low)
+            F = N.math("MULTIPLY", N.ramp(w, 0.25, 0.85), N.ramp(N.noise(P, 21, 4), 0.38, 0.66))
+            for b in s._skins(mat): s._lay(N, b, fine, D, G, W, N.math("MULTIPLY", F, low))
 
     def foot(s, *names, rise=0.14, moss=0.05):
-        """What stands there: splashed mud, and some moss at the very bottom."""
+        """What stands there: splashed mud, a green film fading upward, and some moss at the very bottom."""
+        im = s.grow()[0]
         for mat in s._mats(names):
-            N = _Nodes(mat); P, d, h = s._read(N); h = N.math("MAXIMUM", h, 0.0); mid = N.ramp(N.noise(P, 17, 4), 0.28, 0.74)
-            D = N.near(h, N.math("MULTIPLY", N.math("ADD", N.math("MULTIPLY", mid, 0.8), 0.2), rise)); G = N.math("MULTIPLY", N.near(h, N.math("MULTIPLY", N.math("ADD", mid, 0.1), moss)), N.ramp(N.noise(P, 6, 3), 0.46, 0.60))
-            for b in s._skins(mat): s._lay(N, b, P, D, G, N.near(h, rise * 2.2))
+            N = _Nodes(mat); P, (d, g, w), h = s._read(N, im); in_ = N.ramp(w, 0.0, 0.05); h = N.math("MAXIMUM", h, 0.0); mid = N.ramp(N.noise(P, 17, 4), 0.28, 0.74); fine = N.noise(P, 210, 3)
+            up = lambda k, c, to: N.near(h, N.math("MULTIPLY", N.math("ADD", N.math("MULTIPLY", mid, k), c), to))
+            D = N.math("MULTIPLY", N.ramp(N.math("ADD", up(.8, .2, rise), N.math("MULTIPLY", N.math("SUBTRACT", fine, .5), .8)), .30, .80), 0.85)
+            G = N.ramp(N.math("ADD", up(1.0, .1, moss), N.math("MULTIPLY", N.math("SUBTRACT", fine, .5), .8)), .42, .66)
+            D, G, W, F = (N.math("MULTIPLY", q, in_) for q in (D, G, N.near(h, rise * 2.2), N.math("MULTIPLY", N.near(h, rise * 1.8), mid)))
+            for b in s._skins(mat): s._lay(N, b, fine, D, G, W, F)
+
+    def cushions(s, high=0.011, over=0.40, seed=7, where=None, keep=lambda x, y: np.ones_like(x, bool)):
+        """The thickest moss as a shape of its own. high: metres of the tallest; over: how thick it must be to become one; keep(x, y): where the ground is stone, not grass."""
+        G = s.grow()[2]; k = np.clip((G - over) / (1 - over), 0, 1); x = s.box[0] + (np.arange(s.w) + .5) * s.cell; y = s.box[1] + (np.arange(s.h) + .5) * s.cell; X, Y = np.meshgrid(x, y)
+        if where: k = k * ((X > where[0]) & (X < where[2]) & (Y > where[1]) & (Y < where[3]))
+        k = k * keep(X, Y); lump = s._fbm(0.035, seed, 3); z = s.z - 0.004 + (high + 0.004) * np.sqrt(k) * (0.35 + 0.65 * lump)
+        q = (k[:-1, :-1] > 0) | (k[1:, :-1] > 0) | (k[:-1, 1:] > 0) | (k[1:, 1:] > 0); iy, ix = np.nonzero(q)
+        if not len(iy): return None
+        V = np.stack([iy * s.w + ix, iy * s.w + ix + 1, (iy + 1) * s.w + ix + 1, (iy + 1) * s.w + ix], 1); u, inv = np.unique(V, return_inverse=True)
+        me = bpy.data.meshes.new("moss"); me.from_pydata(np.stack([X.ravel()[u], Y.ravel()[u], z.ravel()[u]], 1).tolist(), [], inv.reshape(-1, 4).tolist()); me.polygons.foreach_set("use_smooth", np.ones(len(iy), bool))
+        m = bpy.data.materials.new("moss cushion"); m.use_nodes = True; N = _Nodes(m); b = s._skins(m)[0]; P = N.new("ShaderNodeNewGeometry").outputs["Position"]; f = N.ramp(N.noise(P, 430, 3), .28, .74)
+        col = N.mix(f, (0.012, 0.022, 0.004, 1), (0.105, 0.140, 0.030, 1)); N.put(b.inputs["Base Color"], N.mix(N.ramp(N.noise(P, 9, 3), .45, .70), col, N.mix(f, (0.016, 0.018, 0.005, 1), (0.125, 0.115, 0.034, 1))))
+        b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.2; u = N.new("ShaderNodeBump"); u.inputs["Distance"].default_value = 0.0035; N.put(u.inputs["Height"], f); N.put(b.inputs["Normal"], u.outputs[0])
+        me.materials.append(m); o = bpy.data.objects.new("moss", me); bpy.context.scene.collection.objects.link(o); return o
 
     def grit(s, count=1500, size=(0.0016, 0.0062), reach=0.05, seed=4, where=None):
         """Small stones and crumbs, thick along things, thin away from them. where: only in this box."""

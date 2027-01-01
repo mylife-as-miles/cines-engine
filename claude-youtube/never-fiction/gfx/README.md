@@ -10,7 +10,9 @@ paper, words on a phone, paint, or letters that the street lamp lights. No label
     AGAIN=1 HEAVY_NAME=gfx bash gfx/finals.sh 0.02a 3.16a ...      # out/clips/<shot id>.mp4, through the queue, in turns of five minutes
 
 1920x1080, 24 a second, no sound, as long as `edit/cut.json` says and one second more. They are graded and have their grain: **do not print them
-again.** Without `AGAIN=1` a clip that exists is left alone. A new one replaces the old one only when it is whole.
+again.** The grain is the film's (`edit/grain.py`, independent from frame to frame, strongest in the middle tones). The film's glow (`edit/halo.py`) is
+on the title, the chapter names and the court only: on the table it lifts black print on white paper from 1 to 25 and more and the slips shine like
+light boxes; her photograph and his never get a glow. Without `AGAIN=1` a clip that exists is left alone. A new one replaces the old one only when it is whole.
 
 | Shots | Program | What it is |
 |---|---|---|

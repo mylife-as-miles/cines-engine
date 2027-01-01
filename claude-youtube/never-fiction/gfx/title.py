@@ -92,14 +92,12 @@ def drift(w, h, seed):
 def wall(b, z):
     """The street without the second car either, as far as the camera sees round it: under its outline the house goes on downwards, every column as it
     is just above (bricks by whole courses, the door, the pipe). Also where that car is."""
-    k = b.shape[1] / 1920; b, z = b.copy(), z.copy(); x0, x1, y0, y1 = (round(q * k) for q in (600, 1019, 480, 736)); pane = round(822 * k); hid = np.zeros(z.shape, np.float32)
-    for x in range(x1 - 1, x0 - 1, -1):
-        low = y0 if x < 880 * k else round(560 * k); col = z[2 * low:2 * y1, 2 * x:2 * x + 2].min(1); near = np.flatnonzero((col > 0) & (col < 10.8))      # the roof over the door begins at 11 m
+    k = b.shape[1] / 1920; b, z = b.copy(), z.copy(); r = lambda v: round(v * k); hid = np.zeros(z.shape, np.float32); dark = np.median(b[r(500):r(511), r(775):r(828)].reshape(-1, 3), 0)
+    for x in range(r(1049) - 1, r(600) - 1, -1):
+        low, y1 = r(480 if x < 880 * k else 560), r(736 if x < 1019 * k else 713); col = z[2 * low:2 * y1, 2 * x:2 * x + 2].min(1); near = np.flatnonzero((col > 0) & (col < 10.8))      # the roof over the door begins at 11 m, the garden's wall at 1049
         if not len(near): continue
-        t = low + near[0] // 2 - max(2, round(3 * k)); y = np.arange(t, y1); hid[2 * low + near[0]:, 2 * x:2 * x + 2] = 1
-        n = round((1 if x < 858 * k else 2) * COURSE * k)      # the window's post, or the bond of the bricks, which comes again every second course
-        if x < pane: b[t:y1, x] = b[t:y1, pane + (pane - x) % max(3, round(10 * k))]                                       # the dark pane under the window's bar
-        else: b[t:y1, x] = b[t - n + (y - t) % n, x]
+        t = low + near[0] // 2 - max(2, r(3)); y = np.arange(t, y1); hid[2 * low + near[0]:, 2 * x:2 * x + 2] = 1; n = r((1 if x < 858 * k else 2) * COURSE); door = r(36) if 952 * k < x < 1036 * k else 0      # a course for the window's post; two for bricks, whose bond comes again every second one
+        b[t:y1, x] = dark if x < r(843) else b[t - door - n + (y - t) % n, x]                                      # the dark pane under the window's bar; the door from above its lower panel, the bricks beside it from above the bell
         z[2 * t:2 * y1, 2 * x:2 * x + 2] = np.median(z[2 * (t - n):2 * t, 2 * x:2 * x + 2])
     return b, z, hid
 

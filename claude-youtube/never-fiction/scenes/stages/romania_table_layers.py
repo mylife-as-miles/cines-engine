@@ -555,6 +555,34 @@ def pick(plan, name):
     return next(i for i, (_, words) in enumerate(plan) if not words)
 
 
+KNOWN = set()                                                      # what the place itself has built (install)
+
+
+def lies_on(o, obs, of, plan, rest):
+    """The plane of a small thing added after the place was built: its own word for it (o["plane"] = "table", or o["on"] = "her_plate"), or else what is
+    under it, or the nearest thing of ours round it."""
+    import bpy
+    from mathutils import Vector
+    names = [n for n, _ in plan]
+    if o.get("plane") in names:
+        return names.index(o["plane"])
+    if o.get("on") in of:
+        return of[o["on"]]
+    w = [o.matrix_world @ Vector(q) for q in o.bound_box]
+    low, mid, size = min(q.z for q in w), sum(w, Vector()) / 8, max((a - b).length for a in w for b in w)
+    sc, dg = bpy.context.scene, bpy.context.evaluated_depsgraph_get()
+    for d in (Vector((0, 0, -1)), Vector((0, 1, 0)), Vector((0, -1, 0)), Vector((1, 0, 0)), Vector((-1, 0, 0))):
+        at = Vector((mid.x, mid.y, low + 0.004)) if d.z else mid
+        for _ in range(12):
+            hit, p, _n, _i, h, _m = sc.ray_cast(dg, at, d, distance=0.03 if d.z else 0.5 * size + 0.03)
+            if not hit:
+                break
+            if h.name in KNOWN and h.name in of:
+                return of[h.name]
+            at = p + d * 0.0004
+    return rest
+
+
 def _round(m, r):
     """How many of the pixels in the square of 2r+1 round each one are set."""
     n = 2 * r + 1
@@ -649,6 +677,10 @@ def render_planes(plan, samples, res, tmp, threshold=None):
     was = (c.samples, c.use_adaptive_sampling, d.dof.use_dof, r.filepath, c.max_bounces, r.film_transparent, r.use_persistent_data)
     obs = [o for o in sc.objects if o.type not in ("EMPTY", "CAMERA") and not o.hide_render and o.visible_camera]
     of = {o.name: pick(plan, o.name) for o in obs}
+
+    rest = next(i for i, (_, words) in enumerate(plan) if not words)
+    for o in [o for o in obs if KNOWN and o.name not in KNOWN and of[o.name] == rest]:      # what scenes/detail laid down later: the plane of what it lies on
+        of[o.name] = lies_on(o, obs, of, plan, rest)
 
     def eye(i):
         for o in obs:
@@ -797,6 +829,8 @@ def install(cameras, grade=None, exposure=0.0):
     import bpy
     import setkit as sk
     plain = sk.render
+    KNOWN.clear()
+    KNOWN.update(o.name for o in bpy.data.objects)
 
     def render(path, samples=24, res=(960, 540), exposure=exposure, **kw):
         sc = bpy.context.scene

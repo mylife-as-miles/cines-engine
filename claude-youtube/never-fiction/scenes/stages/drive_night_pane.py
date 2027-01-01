@@ -22,11 +22,12 @@ for p in (os.path.join(HERE, "..", "..", "..", "noir-kit"), os.path.join(HERE, "
 import numpy as np  # noqa: E402
 
 FPS, W, H = 24, 1920, 1080
+BREATH = 1.9                                                # how much of the street's light the breath gives back: it has to be seen as breath, not as dark glass
 MID = np.array((-1.268, -4.635, 1.268))                     # the gold's middle on the glass
 FOCAL, SENSOR = 78.0, 36.0
 AWAY = np.array((-1.10, -0.42, 0.09))                       # from there to the camera, half way through the shot
 AIM = np.array((0.0, -0.070, -0.018))                       # the gold stands left of the middle; the foot of the glass and the bar towards the rear are seen
-GOLD = np.array((1.0, 0.56, 0.19), np.float32)
+GOLD = np.array((1.0, 0.535, 0.165), np.float32)
 WIDE = 1.16                                                 # the body's picture is that much wider than the shot, for the camera's way
 TY, TZ, MM = (-5.06, -4.30), (1.06, 1.45), 0.0002           # the glass as a sheet: along the car, up, metres a texel
 BIG = 0.001                                                 # the grid on which it is found out where glass is seen
@@ -159,13 +160,15 @@ def shoot(a):
 
 
 # ---------------------------------------------------------------- 2
-# a drop: where it gathers (along the car from the gold's middle, up from it), when it lets go, its size, then (seconds after, metres fallen)
+# a drop: where it gathers (along the car from the gold's middle, up from it), when it lets go, its size, then (seconds after, metres fallen);
+# where the way is flat it stands, and there it takes in the neighbour that hangs in its path
 DROPS = (
-    (0.043, 0.086, 0.60, 0.0047, ((0.20, 0.008), (0.55, 0.050), (0.95, 0.057), (1.40, 0.114), (1.75, 0.121), (2.25, 0.186), (2.60, 0.232))),
-    (-0.050, 0.098, 3.55, 0.0041, ((0.25, 0.008), (0.70, 0.044), (1.25, 0.050), (1.75, 0.108), (2.20, 0.115), (2.85, 0.195), (3.30, 0.250))),
-    (-0.150, 0.066, 5.10, 0.0043, ((0.30, 0.010), (0.90, 0.060), (1.40, 0.067), (2.10, 0.140), (2.80, 0.215))),
-    (0.012, 0.036, 6.30, 0.0034, ((0.40, 0.006), (1.00, 0.036), (1.60, 0.085))),
+    (0.043, 0.086, 0.60, 0.0047, ((0.16, 0.003), (0.40, 0.024), (0.62, 0.047), (0.74, 0.0505), (1.02, 0.0520), (1.22, 0.068), (1.55, 0.112), (1.90, 0.150), (2.25, 0.197), (2.55, 0.250))),
+    (-0.050, 0.098, 3.55, 0.0041, ((0.20, 0.003), (0.55, 0.026), (0.85, 0.043), (1.00, 0.0460), (1.40, 0.0475), (1.70, 0.066), (2.10, 0.112), (2.55, 0.150), (3.00, 0.210), (3.30, 0.262))),
+    (-0.150, 0.066, 5.10, 0.0043, ((0.22, 0.003), (0.60, 0.026), (0.95, 0.050), (1.10, 0.0530), (1.45, 0.0545), (1.80, 0.080), (2.30, 0.150), (2.70, 0.225))),
+    (0.012, 0.036, 6.30, 0.0034, ((0.30, 0.003), (0.70, 0.022), (1.00, 0.040), (1.20, 0.0425), (1.50, 0.0440), (1.90, 0.080))),
 )
+TRAIL = 0.135                                               # metres behind the drop after which its film is gone
 
 
 def smooth(a, b, x):
@@ -174,13 +177,22 @@ def smooth(a, b, x):
 
 
 def fallen(u, stops):
-    """Metres fallen u seconds after it let go: it slips, holds, slips again."""
-    T, Z = [0.0] + [q[0] for q in stops], [0.0] + [q[1] for q in stops]
+    """Metres fallen u seconds after it let go, a smooth way through the stops that never turns back."""
+    T, Z = np.array([0.0] + [q[0] for q in stops]), np.array([0.0] + [q[1] for q in stops])
+    h, d = np.diff(T), np.diff(Z) / np.diff(T)
     if u >= T[-1]:
-        return Z[-1] + (u - T[-1]) * 0.10
-    i = int(np.searchsorted(T, max(u, 0.0), side="right")) - 1
-    k = (max(u, 0.0) - T[i]) / (T[i + 1] - T[i])
-    return Z[i] + (Z[i + 1] - Z[i]) * k * k * (3 - 2 * k)
+        return float(Z[-1] + (u - T[-1]) * d[-1])
+    m = np.concatenate([[0.0], [0.0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(d[:-1], d[1:])], [d[-1]]])
+    u = max(u, 0.0)
+    i = int(np.searchsorted(T, u, side="right")) - 1
+    k = (u - T[i]) / h[i]
+    return float((1 + 2 * k) * (1 - k) ** 2 * Z[i] + k * (1 - k) ** 2 * h[i] * m[i] + k * k * (3 - 2 * k) * Z[i + 1] + k * k * (k - 1) * h[i] * m[i + 1])
+
+
+def stand(stops):
+    """Where it stands: seconds after it let go, metres fallen."""
+    i = min(range(1, len(stops)), key=lambda i: (stops[i][1] - stops[i - 1][1]) / (stops[i][0] - stops[i - 1][0]))
+    return stops[i][0], stops[i][1]
 
 
 class Sheet:
@@ -196,7 +208,7 @@ class Sheet:
         low = smooth(1.34, 1.12, z)
         lumps = n(0.12, 0.42) + n(0.045, 0.26) + n(0.016, 0.16)
         fine = n(0.0010, 0.34) + n(0.0005, 0.30)
-        self.breath = np.clip(0.70 + 0.20 * low + lumps * 0.72, 0.24, 0.97) * (1.0 + fine * 0.55)
+        self.breath = np.clip(0.70 + 0.20 * low + lumps * 0.72, 0.24, 0.97) * (1.0 + fine * 0.36)
         # beads that stand: many small, few large, more of them low on the glass; each has drunk the breath round it
         self.sy, self.sz, self.bead = (np.zeros((self.h, self.w), np.float32) for _ in range(3))
         P = []
@@ -208,17 +220,34 @@ class Sheet:
                     continue
                 P.append((y, zz * self.h, rs.uniform(r0, r1) / MM, rs.uniform(0.92, 1.12), rs.uniform(-0.12, 0.12)))
                 m += 1
+        r2, self.breath = np.random.RandomState(seed + 40), self.breath.astype(np.float32)
+        self.smoothed = cv2.GaussianBlur(self.breath, (0, 0), 14)
+        self.ways = [(r2.uniform(0, 99), r2.uniform(0, 99)) for _ in DROPS]
+        self.inway = [[] for _ in DROPS]
+        self.chain = []
+        for i, (y0, z0, t0, a, st) in enumerate(DROPS):                                       # what is left of the film when it breaks: a string of tiny beads
+            z_, q = z0 - 0.004, []
+            while z_ > -0.20:
+                q.append((z_, r2.uniform(-0.10, 0.10) * a, r2.uniform(0.00045, 0.00095), r2.uniform(0, 0.5)))
+                z_ -= r2.uniform(0.0035, 0.0105)
+            self.chain.append(q)
         placed = {}
         for y, zz, r, k, tilt in P:
             c = (int(y // 24), int(zz // 24))
             if any((y - b[0]) ** 2 + (zz - b[1]) ** 2 < (r + b[2] + 1.0) ** 2 for i in (-1, 0, 1) for j in (-1, 0, 1) for b in placed.get((c[0] + i, c[1] + j), ())):
                 continue
             placed.setdefault(c, []).append((y, zz, r))
+            ym, zm, mine = y * MM + TY[0] - MID[1], zz * MM + TZ[0] - MID[2], None
+            for i, (y0, z0, t0, a, st) in enumerate(DROPS):
+                if abs(ym - self.way(i, min(zm, z0))) < a * 1.05 + r * MM and zm < z0 + a * 1.6:
+                    mine = i
+            if mine is not None:
+                if zm < DROPS[mine][1] - DROPS[mine][3] * 1.6:
+                    self.inway[mine].append((y, zz, r, r * k * 1.06, tilt, zm))
+                continue
             self.cap(self.sy, self.sz, self.bead, y, zz, r, r * k * 1.06, tilt, 0.55 + 0.45 * float(smooth(0.0006, 0.0016, r * MM)))
         ring = cv2.GaussianBlur(self.bead, (0, 0), 3.0)
-        self.breath *= 1 - np.clip(ring * 1.15, 0, 0.55)
-        self.trackbeads = [[(rs.uniform(0, 1), rs.uniform(-0.55, 0.55), rs.uniform(0.0003, 0.0009), rs.uniform(0, 1)) for _ in range(20)] for _ in DROPS]
-        self.ways = [(rs.uniform(0, 99), rs.uniform(0, 99)) for _ in DROPS]
+        self.breath = self.breath * (1 - np.clip(ring * 1.15, 0, 0.55))
 
     def cap(self, sy, sz, bead, y, z, rw, rh, tilt=0.0, k=1.0):
         """A drop lying on the sheet (texels): its slopes outward from the middle, 0..1 at the rim, and where it is."""
@@ -267,53 +296,71 @@ class Sheet:
         return DROPS[i][0] + f(z) - f(DROPS[i][1])
 
     def at(self, t):
-        """breath, slope along, slope up, bead, film at t seconds (texel maps)."""
+        """Texel maps at t seconds: breath, slope along, slope up, bead, place across the film (-1..1), its edges, the film."""
         k, sy, sz, bead = self.breath.copy(), self.sy.copy(), self.sz.copy(), self.bead.copy()
-        film = np.zeros_like(k)
+        film, lip, self.lane = (np.zeros_like(k) for _ in range(3))
         tx = lambda y: (MID[1] + y - TY[0]) / MM
         tz = lambda z: (MID[2] + z - TZ[0]) / MM
         zz = (np.arange(self.h) + 0.5) * MM + TZ[0] - MID[2]
         for i, (y0, z0, t0, a, stops) in enumerate(DROPS):
+            dz = fallen(t - t0, stops) if t > t0 else 0.0
+            head, small = z0 - dz, lambda r_: 0.55 + 0.45 * float(smooth(0.0006, 0.0016, r_ * MM))
+            for y, z, rw, rh, tilt, zm in self.inway[i]:
+                if zm < head - 0.75 * a:
+                    self.cap(sy, sz, bead, y, z, rw, rh, tilt, small(rw))
             g = smooth(t0 - 2.6, t0, t)                                                      # it gathers: its neighbours run into it, one after the other
+            # the neighbour lower down: it hangs in the way, is touched while the drop stands, and is drawn into it
+            ts, ds = stand(stops)
+            touch, zn = t0 + ts - 0.10, z0 - ds - 1.02 * a - 0.0013
+            took = float(smooth(touch, touch + 0.13, t))
+            if took < 1:
+                yn = self.way(i, zn) - 0.0027
+                self.cap(sy, sz, bead, float(tx(yn + (self.way(i, head) - yn) * took)), float(tz(zn + (head - zn) * took)), 0.0023 * (1 - 0.3 * took) / MM, 0.0026 * (1 - 0.3 * took) / MM)
             if g <= 0:
                 continue
             grow = 0.45 + 0.55 * (g * 0.7 + 0.3 * sum(smooth(t0 - q, t0 - q + 0.10, t) for q in (1.5, 0.85, 0.3)) / 3)
-            dz = fallen(t - t0, stops) if t > t0 else 0.0
-            head = z0 - dz
-            size = a * grow * (1.0 - 0.10 * smooth(0.0, 0.3, dz))
+            size = a * grow * (1.0 - 0.06 * smooth(0.0, 0.05, dz) + 0.07 * took - 0.08 * smooth(0.06, 0.25, dz))
             v = max((dz - fallen(t - t0 - 0.05, stops)) / 0.05, 0.0) if t > t0 + 0.05 else 0.0  # metres a second: a fast drop is long
             if dz > 0.0005:
-                wy = tx(self.way(i, zz))
-                wid = size * (0.80 + 0.09 * np.sin(zz * 310 + i) + 0.07 * np.sin(zz * 131 + 2 * i)) / MM
                 row0, row1 = max(int(tz(head)), 0), min(int(tz(z0)), self.h)
                 if row0 < row1:
-                    c0, c1 = max(int(wy[row0:row1].min() - 3 * size / MM), 0), min(int(wy[row0:row1].max() + 3 * size / MM) + 1, self.w)
-                    d = (np.arange(c0, c1, dtype=np.float32)[None] + 0.5 - wy[row0:row1, None]) / wid[row0:row1, None]
-                    top = smooth(0.0, 0.006, z0 - zz[row0:row1])[:, None]
-                    lane = (smooth(1.12, 0.94, np.abs(d)) * top).astype(np.float32)
-                    age = np.clip(t - t0 - np.array([self.when(stops, z0 - q) for q in zz[row0:row1]]), 0, 9)[:, None]
-                    back = 0.14 * smooth(1.2, 6.5, age) + 0.02                                 # the breath comes back, slowly
+                    z_ = zz[row0:row1]
+                    wy, up = tx(self.way(i, z_)), z_ - head
+                    age = np.array([t - t0 - self.when(stops, z0 - q) for q in z_])
+                    wid = size * 0.42 * (1 - 0.50 * np.clip(up / TRAIL, 0, 1)) * (1 + 0.07 * np.sin(z_ * 310 + i) + 0.05 * np.sin(z_ * 131 + 2 * i)) / MM
+                    there = (smooth(TRAIL, TRAIL * 0.55, up) * smooth(1.55, 1.0, age) * smooth(0.0, 0.010, z0 - z_))[:, None]
+                    c0, c1 = max(int(wy.min() - size / MM), 0), min(int(wy.max() + size / MM) + 1, self.w)
+                    off = np.arange(c0, c1, dtype=np.float32)[None] + 0.5 - wy[:, None]
+                    d = off / wid[:, None]
+                    lane = (smooth(1.10, 0.90, np.abs(d)) * there).astype(np.float32)
                     box = (slice(row0, row1), slice(c0, c1))
-                    k[box] *= (1 - lane * (1 - back)).astype(np.float32)
-                    for A in (sy, sz, bead):
-                        A[box] *= 1 - lane
-                    lip = (np.exp(-((np.abs(d) - 1.05) / 0.11) ** 2) * top).astype(np.float32)   # water drawn up along both edges
-                    sy[box] += np.sign(d) * lip * 0.55 * (1 - bead[box])
-                    film[box] = np.maximum(film[box], lane * (1 - 0.6 * smooth(0.3, 2.5, age)).astype(np.float32))
-                    for p, off, r, hang in self.trackbeads[i]:
-                        zb = z0 - p * 0.28
-                        if head + size * 3.2 < zb < z0:
-                            self.cap(sy, sz, bead, float(tx(self.way(i, zb)) + off * size / MM), float(tz(zb)), r / MM, r * (1.0 + 0.5 * hang) / MM)
+                    k[box] = k[box] * (1 - lane) + 0.97 * self.smoothed[box] * lane                # the same light as beside it, without the grain of the breath
+                    film[box] = film[box] * (1 - lane) + lane * np.clip(d, -1, 1).astype(np.float32)
+                    self_ = np.exp(-((np.abs(off) - wid[:, None]) / (0.00033 / MM)) ** 2) * there
+                    lip[box] = lip[box] + (np.sign(d) * self_).astype(np.float32)
+                    self.lane[box] = np.maximum(self.lane[box], lane)
+                for zb, off, r_, wait in self.chain[i]:                                            # the film breaks: first a swelling, then a bead
+                    if head + size * 1.5 < zb < z0:
+                        u = t - t0 - self.when(stops, z0 - zb) - 1.0 - wait
+                        if u > 0:
+                            q = float(smooth(0.0, 0.35, u))
+                            self.cap(sy, sz, bead, float(tx(self.way(i, zb) + off)), float(tz(zb)), r_ * (0.55 + 0.45 * q) / MM, r_ * (1.35 - 0.20 * q) / MM, 0.0, q * 0.92)
             # the drop: a round head, a back that narrows upward the faster it goes
             L = float(min(v * 8.0, 1.3) + 0.55 * smooth(0.0, 0.006, dz))
             self.tear(sy, sz, bead, tx(self.way(i, zz)), float(tz(head)), size / MM, L)
-        return k, sy, sz, bead, film
+        return k, sy, sz, bead, film, lip, self.lane
 
     @staticmethod
     def when(stops, d):
         """When the drop had fallen d metres (seconds after it let go)."""
-        T, Z = [0.0] + [q[0] for q in stops], [0.0] + [q[1] for q in stops]
-        return float(np.interp(d, Z, T)) if d <= Z[-1] else T[-1] + (d - Z[-1]) / 0.10
+        key = id(stops)
+        if key not in Sheet._when:
+            u = np.linspace(0, stops[-1][0], 400)
+            Sheet._when[key] = u, np.maximum.accumulate([fallen(q, stops) for q in u])
+        u, z = Sheet._when[key]
+        return float(np.interp(d, z, u)) if d <= z[-1] else float(u[-1] + (d - z[-1]) / max((z[-1] - z[-20]) / (u[-1] - u[-20]), 0.02))
+
+    _when = {}
 
 
 def house_window(y, z, soft, half=(0.092, 0.080), bar=0.0105):
@@ -371,7 +418,11 @@ class Pane:
         ok = ((on > 0.98) & (x > 2) & (x < self.body.shape[1] - 3) & (yv > 2) & (yv < self.body.shape[0] - 3)).astype(np.float32)
         ok = cv2.erode(ok, np.ones((3, 3)))
         b = lambda q: cv2.GaussianBlur(q, (0, 0), 9)
-        self.veil = b(v * ok[..., None]) / np.maximum(b(ok), 1e-3)[..., None]
+        lum = v.max(-1)
+        top_ = np.percentile(lum[ok > 0], 75)
+        wide = cv2.GaussianBlur(np.minimum(lum, top_) * ok, (0, 0), 40) / np.maximum(cv2.GaussianBlur(ok, (0, 0), 40), 1e-3)
+        v = v * np.minimum(1.0, 1.25 * wide / np.maximum(lum, 1e-6))[..., None].astype(np.float32)      # no lamp's glint is smeared into the breath
+        self.veil = BREATH * b(v * ok[..., None]) / np.maximum(b(ok), 1e-3)[..., None]
         print("PANE breath in the street's light", self.veil[ok > 0].mean(0).round(4), "inside", self.inner.mean((0, 1)).round(4), "body", self.body.mean((0, 1)).round(4))
 
     @staticmethod
@@ -411,7 +462,7 @@ class Pane:
         y, z = y + float(MID[1]), z + float(MID[2])
         mx, my = (gy + float(MID[1] - TY[0])) / MM - 0.5, (gz + float(MID[2] - TZ[0])) / MM - 0.5
         get = lambda A, c=1.0: cv2.remap(A, (mx + 0.5) * c - 0.5, (my + 0.5) * c - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        b, sy, sz, bead, film = (get(q) for q in s.at(t))
+        b, sy, sz, bead, film, lip, lane = (get(q) for q in s.at(t))
         mask, rim, veil = get(self.mask), get(self.rim), get(self.veil, 1 / 10)
         out_ = (mx < 0) | (mx > s.w - 1) | (my < 0) | (my > s.h - 1)
         mask = np.where(out_, 0, mask)
@@ -427,7 +478,7 @@ class Pane:
             ix, iy, _ = self.project(P4 + d4 * far[..., None], INNER_AT, INNER_TO, INNER_LENS, SENSOR, self.inner.shape)
             dd = cv2.remap(self.depth, ix.astype(np.float32), iy.astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
             far = np.clip(0.5 * far + 0.5 * np.maximum((dd - (P4 - INNER_AT) @ ff) / np.maximum(d4 @ ff, 0.15), 0.05), 0.05, 80.0)
-        back = np.minimum(cv2.remap(self.inner, ix.astype(np.float32), iy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 6.0)
+        back = np.minimum(cv2.remap(self.inner, ix.astype(np.float32), iy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0.045)                # no lamp stands behind the breath as a round spot
         disc = lambda rad: (lambda g: (g / g.sum()).astype(np.float32))((np.hypot(*np.mgrid[-rad:rad + 1, -rad:rad + 1]) <= rad + 0.3).astype(np.float32))
         one, two = cv2.filter2D(back, -1, disc(max(int(5 * self.k), 1))), cv2.filter2D(back, -1, disc(max(int(16 * self.k), 2)))
         m = cv2.GaussianBlur(smooth(0.5, 2.5, far).astype(np.float32), (0, 0), 3)[..., None]
@@ -441,7 +492,10 @@ class Pane:
         g = float(self.gold)
         near = np.exp(-((gy / 0.13) ** 2 + (gz / 0.11) ** 2))
         fog2 = 0.84 + 0.32 * cv2.resize(self.drift(yy * 0.7 - 0.018 * t + 5, zz * 0.7), (self.W, self.H), interpolation=cv2.INTER_CUBIC)
-        soft = (house_window(gy, gz, 0.0062) * 0.90 + 0.045 * near) * fog2
+        soft = house_window(gy, gz, 0.0062)
+        if lane.max() > 0:                                                                    # through the film the same window, a little clearer, a hair to the side
+            soft = soft * (1 - lane) + house_window(gy + 0.0009 * film, gz + 0.0005, 0.0034) * lane
+        soft = (soft * 0.90 + 0.045 * near) * fog2
         sharp = house_window(gy + 0.0010 * np.sin(gz * 150), gz, 0.0013) * 1.30
         lens = 0.185
         inv = house_window(gy * 0.55 - sy * lens, gz * 0.55 - sz * lens, 0.012) * (1.9 * np.exp(-((gy / 0.24) ** 2 + (gz / 0.20) ** 2)))
@@ -450,15 +504,15 @@ class Pane:
         clean = np.clip(1 - bb, 0, 1) * (1 - bead)
         tint = np.float32((0.80, 0.88, 0.90))
         col = veil * bb[..., None] * 1.05 + GOLD * (g * soft * bb ** 1.15)[..., None]
-        col = col + back * tint * clean[..., None] + GOLD * (g * 0.34 * sharp * clean)[..., None]
+        col = col + back * tint * clean[..., None] + GOLD * (g * 0.24 * sharp * clean)[..., None]
         # a drop: the dark of the street at its top, the pale ground-light low in it, its rim dark, the lamp one hard point
         sky = smooth(0.15, -0.95, sz) * 0.55 + 0.12
         water = veil * (sky * (1 - 0.75 * smooth(0.74, 1.0, q2)))[..., None] * 1.25 + GOLD * (g * inv * (1 - 0.55 * smooth(0.80, 1.0, q2)))[..., None]
         star = np.exp(-(((sy + 0.30) / 0.15) ** 2 + ((sz - 0.46) / 0.15) ** 2))
         water = water + np.float32((0.80, 0.90, 1.0)) * (0.85 * star * smooth(0.62, 0.45, sz))[..., None]
         col = col * (1 - bead[..., None]) + water * bead[..., None]
-        edge = np.clip(np.abs(sy) * (1 - bead) * 1.6, 0, 1)                                     # the lips of the tracks
-        col = col + (veil * 0.9 + GOLD * (g * 0.35 * soft)[..., None]) * edge[..., None]
+        lit, dark = (np.clip(v, 0, 1) * (1 - bead) for v in (-lip, lip))                        # the film's two edges: a fine bright line towards the lamp, a fine dark one opposite
+        col = col * (1 - 0.42 * dark[..., None]) + (veil * 0.9 + GOLD * (g * 0.34 * soft)[..., None]) * lit[..., None]
         col = col * (1 - 0.55 * rim[..., None])
         return np.maximum(body * (1 - mask[..., None]) + col * mask[..., None], 0).astype(np.float32)
 
@@ -481,7 +535,7 @@ def mix(a):
     o = lambda k, d: a[a.index(k) + 1] if k in a else d
     where, out = a[0], os.path.abspath(a[1])
     T = float(o("--seconds", 8))
-    P = Pane(where, float(o("--scale", 1.0)), float(o("--gold", 1.0)))
+    P = Pane(where, float(o("--scale", 1.0)), float(o("--gold", 1.3)))
     tmp = tempfile.mkdtemp(prefix="pane_")
     lut = mv.cube(os.path.join(tmp, "agx.cube"))
     k = 2.0 ** float(o("--ev", 0.0))

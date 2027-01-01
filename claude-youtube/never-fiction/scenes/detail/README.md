@@ -28,3 +28,8 @@ already true, and the work is to give them something to be true about.
 8. A part edits nothing in `stages/`; it works on the scene after `build()`, and finds materials and objects by name.
 9. People are never touched here. No figure is ever shown without clothes.
 10. Proof is two pictures with the same camera, light, noise seed and size, DETAIL=none and DETAIL=<part>, looked at enlarged. A change nobody can see at full size is not worth its time and is taken out again.
+11. Finals of her_kitchen, romania_table, suitcase_hall and friend_room are put together from planes (table, things, chair, room), each rendered alone.
+    So one object for each thing it lies on: a crumb on the table and a mark on the wall are never one mesh. Say where it belongs: `o["plane"] = "table"` or `o["on"] = "her_plate"`.
+12. No new lamp and no glowing material anywhere: every light belongs to a light group, and a new one would be missing from the finished picture. Something put
+    behind the camera to be mirrored is lit by the lamps that are there; where that is too dark, report it to the lead.
+13. Things belong to states ("two", "family", "night"). Copy `o["only"]` from what the new thing lies on, or it floats over a place that is not laid.
