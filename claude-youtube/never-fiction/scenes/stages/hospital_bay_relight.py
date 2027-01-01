@@ -250,7 +250,7 @@ LOOKS = {
     "white": ((0.98, 1.00, 0.97), (0.84, 0.92, 1.00), (0.0, 0.1), 1.36), "room": ((1.00, 0.84, 0.90), (0.54, 0.50, 0.84), (-0.5, 0.1), 0.42),
     "sea": ((0.66, 0.87, 1.00), (0.38, 0.74, 0.96), (0.1, 0.55), 0.82), "black": ((0.60, 0.75, 1.00), (0.60, 0.75, 1.00), (0.0, 0.0), 0.02),
     "lab": ((0.64, 1.00, 0.86), (0.44, 0.70, 0.92), (0.45, 0.2), 0.70), "face": ((1.00, 0.91, 0.93), (0.46, 0.52, 0.82), (-0.3, -0.25), 0.60),
-    "red": ((1.00, 0.36, 0.42), (0.50, 0.30, 0.56), (0.3, -0.3), 0.32), "ice": ((0.74, 0.90, 1.00), (0.52, 0.80, 1.00), (0.5, -0.4), 1.10),
+    "red": ((1.00, 0.36, 0.42), (0.50, 0.30, 0.56), (0.3, -0.3), 0.32), "ice": ((0.74, 0.90, 1.00), (0.52, 0.80, 1.00), (0.5, -0.4), 0.80),
 }
 
 
@@ -496,8 +496,9 @@ class Move:
     focus), goes closer to it, slides and rises. The still is the middle of the way. zoom: how much larger the picture is laid, so that
     its border stays outside; None: just enough, and if that is more than 13 % the camera goes less far."""
 
-    def __init__(self, way, npz, size, still, lens, shift=(0.0, 0.0), plane=None, last=1.0, zoom=None):
+    def __init__(self, way, npz, size, still, lens, shift=(0.0, 0.0), plane=None, last=1.0, zoom=None, mid=0.5):
         import cv2
+        self.mid, self.grow = mid, 0.0
         self.cv2, (self.W, self.H), (self.w, self.h) = cv2, size, still
         self.way = {**dict(dolly=0.0, arc=0.0, truck=0.0, lift=0.0), **{k: float(v) for k, v in way.items() if k in ("dolly", "arc", "truck", "lift")}}
         d = self._depth(npz.replace(".layers.npz", "_depth.png"))
@@ -517,7 +518,11 @@ class Move:
         b = self._depth(npz.replace(".layers.npz", ".back0_depth.png"))
         self.back = None if b is None else 1.0 / cv2.erode(cv2.medianBlur(b, 3), np.ones((3, 3), np.uint8))
         self.room, share = float(zoom or 1.0), 1.0
-        if any(self.way.values()):
+        if mid == 0.0:                                                              # from the still onwards: the first picture is the still itself, and the border is kept out as the camera goes
+            self.room, self.back = 1.0, None
+            self.grow = max(0.0, max((self._need(e) - 1) / e for e in np.linspace(0.2, 1.0, 5) * float(last)))
+            print("MOVE from the still: " + ", ".join(f"{k} {v:.3g}" for k, v in self.way.items() if v) + f", held point {self.Z:.2f} m away, enlarged by {self.grow * float(last):.3f} at its end", flush=True)
+        elif any(self.way.values()):
             full, need = dict(self.way), self._need(float(last))
             while zoom is None and need > 1.13 and share > 0.35:
                 share -= 0.1
@@ -531,9 +536,12 @@ class Move:
         d = self.cv2.imread(f, self.cv2.IMREAD_UNCHANGED) if os.path.exists(f) else None
         return None if d is None else np.maximum(self.cv2.resize(d.astype(np.float32) / 1000.0, (self.w, self.h), interpolation=self.cv2.INTER_NEAREST), 0.05)
 
+    def small(self, d):
+        return np.maximum(self.cv2.resize(d.astype(np.float32), (self.w, self.h), interpolation=self.cv2.INTER_NEAREST), 0.05)
+
     def _need(self, last):
         need, c, r = 1.0, self.w / 2 - 0.5, self.h / 2 - 0.5
-        for e in (0.0, last):
+        for e in (0.0, last) if self.mid else (last,):
             tx, ty = self._at(e, 1.0)
             l, q, o, u = (float(np.percentile(v, p)) for v, p in ((tx[:, 0], 98), (tx[:, -1], 2), (ty[0], 98), (ty[-1], 2)))
             need = max(need, c / (c - max(0.0, l)), c / (c - max(0.0, self.w - 1 - q)), r / (r - max(0.0, o)), r / (r - max(0.0, self.h - 1 - u)))
@@ -541,7 +549,7 @@ class Move:
 
     def pose(self, e):
         """Rotation and place of the second camera (right, down, ahead) at e, 0 .. 1 along the move."""
-        k, m = e - 0.5, self.way
+        k, m = e - self.mid, self.way
         a, d = math.radians(m["arc"]) * k, 1 - m["dolly"] / 100.0 * k
         R = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
         return R, self.pivot - R.T @ (self.pivot * d) + np.array([m["truck"] * k, -m["lift"] * k, 0.0])
@@ -559,7 +567,7 @@ class Move:
         return ((R[0, 0] * x + R[0, 1] * y + R[0, 2] * z) * q + self.cx - c) * room + c, ((R[1, 0] * x + R[1, 1] * y + R[1, 2] * z) * q + self.cy - r) * room + r
 
     def _lay(self, e, blown, inv):
-        tx, ty = self._at(e, self.room, blown, inv)
+        tx, ty = self._at(e, self.room + self.grow * e, blown, inv)
         k = self.k
         return self.lay(((tx + 0.5) * k - 0.5).astype(np.float32), ((ty + 0.5) * k - 0.5).astype(np.float32), inv.astype(np.float32), self.W, self.H, k, 1.035, 8)
 
@@ -733,7 +741,7 @@ class Life:
 class Hand:
     """The clock's second hand goes on, a step for every second (at .5, 1.5, 2.5 ... of the clip): the clock alone, rendered once for each."""
 
-    def __init__(self, npz, p, base, edge=5):
+    def __init__(self, npz, p, base, edge=5, bare=False):
         self.base = base
         with np.load(npz.replace(".layers.npz", ".hand.npz")) as z:
             b, self.img = z["_box"], {n: z[n].astype(np.float32) for n in z.files if n[0] != "_"}
@@ -742,13 +750,215 @@ class Hand:
         y, x = np.mgrid[0:h, 0:w]
         q = np.clip(np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / edge, 0, 1)
         self.mask = (q * q * (3 - 2 * q))[..., None].astype(np.float32)
-        self.keep, self.veil = 1 - sum(w for _, w in BLOOM), veil(npz, p, self.box)
+        self.keep, self.veil = (1.0, {}) if bare else (1 - sum(w for _, w in BLOOM), veil(npz, p, self.box))
 
     def lay(self, lin, g, t):
         gain = lambda n: np.asarray(g.get(n, 1.0), np.float32) * np.asarray(self.base.get(n, 1.0), np.float32)
         k = min(int(t + 0.5), len(self.img["rest"]) - 1)
         new = sum(v[k] * (gain(n) if n != "rest" else 1) for n, v in self.img.items()) * self.keep + sum(v * gain(n) for n, v in self.veil.items())
         lin[self.box] = lin[self.box] * (1 - self.mask) + new * self.mask
+
+
+def spread(a, w):
+    """Colours where w is 1, carried on smoothly to where it is 0."""
+    import cv2
+    steps, a, w = [], a * w[..., None], w.copy()
+    while min(w.shape) > 2:
+        steps.append((a, w))
+        h, v = max(1, w.shape[0] // 2), max(1, w.shape[1] // 2)
+        a, w = cv2.resize(a, (v, h), interpolation=cv2.INTER_AREA).reshape(h, v, -1), cv2.resize(w, (v, h), interpolation=cv2.INTER_AREA)
+        big = np.maximum(w, 1e-6) / np.maximum(np.minimum(w * 2, 1), 1e-6)              # half a pixel full is enough to speak for it
+        a, w = a / big[..., None], np.minimum(w * 2, 1)
+    f = a / np.maximum(w, 1e-6)[..., None]
+    for a, w in reversed(steps):
+        f = a + (1 - np.minimum(w, 1))[..., None] * cv2.resize(f, (w.shape[1], w.shape[0]), interpolation=cv2.INTER_LINEAR).reshape(*w.shape, -1)
+    return f
+
+
+class Sheets:
+    """A picture in sheets (hospital_bay_peel.py): the empty place at the back, and before it every set of things with its own soft edge and its own
+    depth. Each goes where the camera sees it, and they are laid over each other in the light of the scene. What the camera uncovers is the
+    empty place, nothing else."""
+
+    def __init__(self, npz, p, base, mv, moving):
+        import cv2
+        self.cv2, self.p, self.base, self.mv = cv2, p, base, mv
+        one = lambda n: np.asarray(base.get(n, 1.0), np.float32)
+        live = npz.replace(".layers.npz", ".live.npz")
+        L = {}
+        if os.path.exists(live):
+            with np.load(live) as z:
+                L = {n: z[n].astype(np.float32) if n[0] != "_" else z[n] for n in z.files}
+        apart = tuple(sorted({n for n in L if n[0] != "_" and n != "rest"} | {n for n in moving if n in p.layers}))
+
+        def groups(read):
+            out = {"rest": sum(read(n) * one(n) for n in p.layers if n not in apart and np.any(one(n)))}
+            return {**out, **{n: read(n) for n in apart}}
+        with np.load(npz) as z:
+            now = groups(lambda n: z[n].astype(np.float32))
+        H, W = p.h, p.w
+        sheets, soiled, front = [], np.zeros((H, W), bool), np.zeros((H, W), np.float32)
+        with np.load(npz.replace(".layers.npz", ".sheets.npz")) as z:
+            self.names = [str(q) for q in z["_sets"]]
+            self.figure = int(z["_figure"]) if "_figure" in z.files else 0
+            for k in range(1, len(self.names) + 1):
+                if f"a{k}" not in z.files:
+                    continue
+                b = z[f"b{k}"]
+                cut, a = np.s_[b[1]:b[3], b[0]:b[2]], z[f"a{k}"].astype(np.float32) / 65535
+                t = np.zeros((H, W), np.float32)
+                t[cut] = z[f"t{k}"].astype(np.float32)
+                part = groups(lambda n: z[f"p{k}_{n}"].astype(np.float32))
+                under = {n: v.copy() for n, v in now.items()}
+                for n in under:
+                    under[n][cut] = now[n][cut] * (1 - t[cut][..., None]) + part[n] * t[cut][..., None]
+                ok = (a > 0.5).astype(np.float32)
+                y, x = np.nonzero((a > 0.002).any(1))[0], np.nonzero((a > 0.002).any(0))[0]
+                box = np.s_[max(0, y[0] - 12):y[-1] + 13, max(0, x[0] - 12):x[-1] + 13]
+                F = {n: spread((np.maximum(now[n] - (1 - a[..., None]) * under[n], 0) / np.maximum(a, 0.5)[..., None])[box], ok[box]) for n in now}
+                d = z[f"z{k}"]
+                inv = spread(np.where(d > 0, 1 / np.maximum(d, 0.05), 0)[..., None].astype(np.float32), (d > 0).astype(np.float32))[..., 0]
+                inv = cv2.GaussianBlur(cv2.medianBlur(inv.astype(np.float32), 5), (0, 0), 5.0)
+                sheets.append(dict(k=k, a=a[box], F=F, box=box, inv=inv))
+                soiled |= (a > 0.02) & (t < 0.98)
+                if k == self.figure and "_steps" in z.files:
+                    self._steps(sheets[-1], L, z["_steps"].astype(np.float32) / 65535, under, front, a)
+                front = np.maximum(front, a)
+                now = under
+            mv.inv = 1.0 / np.maximum(cv2.erode(cv2.medianBlur(mv.small(z["_empty"]), 3), np.ones((3, 3), np.uint8)), 0.05)
+        self.empty, self.sheets, self.soiled, self.groups = now, sheets, soiled, tuple(now)
+        self.taken = np.zeros((H, W), np.float32)
+        for q in sheets:
+            self.taken[q["box"]] = np.maximum(self.taken[q["box"]], q["a"])
+        print(f"SHEETS {len(sheets)} over the empty place: " + ", ".join(self.names[q["k"] - 1].split(" *")[0] for q in sheets), flush=True)
+
+    def _steps(self, q, L, A, under, front, a0):
+        """The figure in its steps, each with its own soft edge; where something stands before it, it stays as the picture has it."""
+        cv2, b = self.cv2, L["_box"]
+        cut = np.s_[b[1]:b[3], b[0]:b[2]]
+        h, w = b[3] - b[1], b[2] - b[0]
+        y0, x0 = q["box"][0].start, q["box"][1].start
+        F0 = {}
+        for n, v in q["F"].items():                                                 # from the sheet's own box to that of the steps
+            full = np.zeros((self.p.h, self.p.w, 3), np.float32)
+            full[q["box"]] = v
+            got = np.zeros((self.p.h, self.p.w), np.float32)
+            got[q["box"]] = 1
+            F0[n] = spread(full[cut], got[cut])
+        free = cv2.GaussianBlur((cv2.dilate(front[cut], np.ones((5, 5), np.uint8)) < 0.02).astype(np.float32), (0, 0), 2.0)
+        free = np.clip(free * 2 - 1, 0, 1)
+        self.keys, steps = L["_keys"], []
+        for k in range(len(self.keys)):
+            a = A[k]
+            f = {}
+            for n in F0:
+                s = np.maximum(L[n][k] - (1 - a[..., None]) * under[n][cut], 0) / np.maximum(a, 0.5)[..., None]
+                s = F0[n] * (1 - free[..., None]) + s * free[..., None]
+                f[n] = spread(s, ((a > 0.5) | ((free < 0.5) & (a0[cut] > 0.5))).astype(np.float32))
+            steps.append((a, f))
+        g = {n: np.asarray(self.base.get(n, 1.0), np.float32) if n != "rest" else np.float32(1) for n in F0}
+        tone = []
+        for a, f in steps:
+            v = np.clip(sum(f[n] * g[n] for n in f) @ np.array([0.3, 0.6, 0.1], np.float32) * 2.0 ** self.p.ev * 1.6, 0, 1) ** 0.42
+            tone.append(np.clip(255 * (v * a + 0.95 * (1 - a)), 0, 255).astype(np.uint8))
+        dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+        flow = [dis.calc(tone[k], tone[k + 1], None) for k in range(len(tone) - 1)]
+        y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+        q.update(steps=steps, flow=flow, gx=x, gy=y, box=cut)
+        print(f"LIFE {len(steps)} steps of {w}x{h}, the largest step {max(np.percentile(np.hypot(*np.moveaxis(f, -1, 0)), 99.5) for f in flow):.1f} pixels", flush=True)
+
+    def _now(self, q, gain, s):
+        """(soft edge, colour) of a sheet at this moment."""
+        cv2 = self.cv2
+        if "steps" not in q or s is None:
+            return q["a"], sum(v * gain[n] for n, v in q["F"].items() if np.any(gain[n]))
+        e = float(np.clip(s, 0, 1)) * (len(self.keys) - 1)
+        k = min(int(e), len(self.keys) - 2)
+        u, f = e - k, q["flow"][k]
+        near = dict(interpolation=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        m, n_ = (q["gx"] - u * f[..., 0], q["gy"] - u * f[..., 1]), (q["gx"] + (1 - u) * f[..., 0], q["gy"] + (1 - u) * f[..., 1])
+        (a0, f0), (a1, f1) = q["steps"][k], q["steps"][k + 1]
+        c0, c1 = (sum(v * gain[n] for n, v in z.items() if np.any(gain[n])) for z in (f0, f1))
+        mix = lambda p, r: (1 - u) * cv2.remap(p, *m, **near) + u * cv2.remap(r, *n_, **near)
+        return np.clip(mix(a0, a1), 0, 1), np.maximum(mix(c0, c1), 0)
+
+    def _from(self, q, e):
+        """For every delivered pixel that this sheet can reach: where on the sheet to read. (box in the delivered picture, x, y)"""
+        cv2, mv = self.cv2, self.mv
+        tx, ty = mv._at(e, mv.room + mv.grow * e, None, q["inv"])
+        dx, dy = (tx - mv.X - mv.cx).astype(np.float32), (ty - mv.Y - mv.cy).astype(np.float32)
+        rows, cols = q["box"]
+        cut, k = np.s_[rows, cols], mv.k
+        x0, x1 = max(0, int((tx[cut].min() + 0.5) * k) - 2), min(mv.W, int((tx[cut].max() + 0.5) * k) + 3)
+        y0, y1 = max(0, int((ty[cut].min() + 0.5) * k) - 2), min(mv.H, int((ty[cut].max() + 0.5) * k) + 3)
+        if x1 <= x0 or y1 <= y0:
+            return None
+        oy, ox = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+        ox, oy = (ox + 0.5) / k - 0.5, (oy + 0.5) / k - 0.5
+        sx, sy = ox.copy(), oy.copy()
+        for _ in range(9):
+            sx, sy = ox - cv2.remap(dx, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), oy - cv2.remap(dy, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return np.s_[y0:y1, x0:x1], sx, sy
+
+    def light(self, g, e, s=None, hand=None, t=0.0, check=None):
+        """The scene's light in the delivered picture: gains g, the camera at e, the figure at s."""
+        cv2, mv, k = self.cv2, self.mv, self.mv.k
+        gain = {n: (np.asarray(g.get(n, 1.0), np.float32) * np.asarray(self.base.get(n, 1.0), np.float32)) if n != "rest" else np.float32(1) for n in self.groups}
+        enc, dec = (lambda v: np.sqrt(np.sqrt(np.maximum(v, 0)))), (lambda v: np.maximum(v, 0) ** 4)
+        lin = sum(v * gain[n] for n, v in self.empty.items() if np.any(gain[n]))
+        if hand:
+            hand.lay(lin, g, t)
+        mx, my, *_ = mv.maps(e)
+        out = dec(cv2.remap(enc(lin), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT))
+        cover = np.zeros((mv.H, mv.W), np.float32)
+        for q in reversed(self.sheets):
+            at = self._from(q, e)
+            if at is None:
+                continue
+            box, sx, sy = at
+            a, f = self._now(q, gain, s)
+            # outside its own box a sheet has no edge, but where the picture ends it goes on
+            r0, c0 = q["box"][0].start, q["box"][1].start
+            h, w = a.shape
+            r1, c1 = r0 + h, c0 + w
+            ends = (r0 == 0, r1 >= self.p.h, c0 == 0, c1 >= self.p.w)
+            x, y = sx - c0, sy - r0
+            x = np.where((x < 0) & ends[2], 0, np.where((x > w - 1) & ends[3], w - 1, x)).astype(np.float32)
+            y = np.where((y < 0) & ends[0], 0, np.where((y > h - 1) & ends[1], h - 1, y)).astype(np.float32)
+            A = np.clip(cv2.remap(a, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=0), 0, 1)[..., None]
+            C = dec(cv2.remap(enc(f), x, y, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE))
+            out[box] = out[box] * (1 - A) + C * A
+            cover[box] = np.maximum(cover[box], A[..., 0])
+        if check is not None:
+            self._check(check, e, mx, my, cover)
+        return out
+
+    def _check(self, what, e, mx, my, cover):
+        """Nothing that is uncovered may come from a picture that had somebody in it."""
+        cv2 = self.cv2
+        seen = cover < 0.95
+        x, y = np.clip(np.round(mx).astype(int), 0, self.p.w - 1), np.clip(np.round(my).astype(int), 0, self.p.h - 1)
+        new = seen & (self.taken[y, x] > 0.5)                                       # the empty place, where something stood in the still
+        bad = seen & self.soiled[y, x]
+        print(f"CHECK {what}: {100 * new.mean():.2f} % of the picture is newly uncovered, all of it from the empty place; {int(bad.sum())} pixels of it come from a picture with the things still in it", flush=True)
+        if bad.sum() > 20:
+            raise SystemExit("the clip would show somebody or something twice")
+
+    def scatter(self, lin):
+        """The light scattered in the lens, as Plate does it for the still."""
+        cv2, k = self.cv2, self.mv.H / 1080.0
+        top = np.minimum(lin, 60.0)
+        o = lin - top * sum(w for _, w in BLOOM)
+        for s, w in BLOOM:
+            s, q = s * k, max(1, int(s * k / 6))
+            small = cv2.resize(top, (self.mv.W // q, self.mv.H // q), interpolation=cv2.INTER_AREA) if q > 1 else top
+            b = cv2.GaussianBlur(small, (0, 0), s / q, borderType=cv2.BORDER_REFLECT)
+            o += w * (cv2.resize(b, (self.mv.W, self.mv.H), interpolation=cv2.INTER_LINEAR) if q > 1 else b)
+        return np.maximum(o, 0)
+
+    def print(self, lin):
+        d = self.p.look(self.scatter(lin), self.p.lut, 2.0 ** self.p.ev, LO, HI)
+        return self.cv2.GaussianBlur(d, (0, 0), 0.55 * self.mv.H / 1080.0)
 
 
 def veil(npz, p, box=np.s_[:, :]):
@@ -832,7 +1042,8 @@ def clip(npz, out, o):
     fps, sec = float(o.get("--fps", 24)), float(o.get("--seconds", 6))
     t = np.arange(int(round(fps * sec))) / fps
     frames = programme(o.get("--program", "hold"), t, int(o.get("--seed", 1)), o)
-    base = {**{k: v for k, v in kept.get("gains", {}).items() if k not in frames[0]}, **parse(o.get("--gains"))}
+    whole = o.get("--program") in ("tv", "screen", "beacon", "wake", "walk")        # these say how bright a lamp is; the others how much of its light in the still is left
+    base = {**{k: v for k, v in kept.get("gains", {}).items() if not (whole and k in frames[0])}, **parse(o.get("--gains"))}
     W, H = (int(v) for v in o.get("--deliver", f"{p.w}x{p.h}").split("x"))
     spec = o.get("--move", "")
     spec = spec if isinstance(spec, dict) else numbers(spec)
@@ -840,14 +1051,20 @@ def clip(npz, out, o):
     boxes = o.get("--wind")
     span = float(o.get("--over", sec))                                              # the move is measured over the shot, not over its spare second
     way = curve(t, span, *(float(v) > 0 for v in o.get("--soft", "1/1").split("/")))
-    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane"), way[-1], o.get("--zoom")) if goes or boxes else None
+    apart = npz.replace(".layers.npz", ".sheets.npz")
+    sheets = goes and not boxes and os.path.exists(apart)
+    lives = o.get("--life") and os.path.exists(npz.replace(".layers.npz", ".live.npz"))
+    if goes and not sheets and (lives or os.path.exists(npz.replace(".layers.npz", ".walk.npz"))) and not o.get("--unchecked"):
+        raise SystemExit("somebody is in this picture and the camera goes round them: hospital_bay_peel.py first, or they are seen twice")
+    mv = Move(spec, npz, (W, H), (p.w, p.h), float(o["--lens"]), tuple(float(v) for v in o.get("--shift", "0/0").split("/")), o.get("--plane"), way[-1], None if sheets else o.get("--zoom"), 0.0 if sheets else 0.5) if goes or boxes else None
     wind = Wind(mv, json.load(open(npz.replace(".layers.npz", ".camera.json"))), boxes, float(o.get("--force", 1.0))) if boxes else None
     b0 = npz.replace(".layers.npz", ".back0.layers.npz")
     q = Plate(npz, p.ev, b0) if goes and mv.back is not None and os.path.exists(b0) else None
     light, far = Mix(p, base), Mix(q, base) if q else None
-    figure = Life(npz, p, base) if o.get("--life") and os.path.exists(npz.replace(".layers.npz", ".live.npz")) else None
-    how = life(o.get("--life"), t, span) if figure else None
-    hand = Hand(npz, p, base) if figure and os.path.exists(npz.replace(".layers.npz", ".hand.npz")) else None
+    sheets = Sheets(npz, p, base, mv, tuple(frames[0])) if sheets else None
+    figure = Life(npz, p, base) if lives and not sheets else None
+    how = life(o.get("--life"), t, span) if lives else None
+    hand = Hand(npz, p, base, bare=bool(sheets)) if lives and os.path.exists(npz.replace(".layers.npz", ".hand.npz")) else None
     walker = Walk(npz, p, base) if mv and os.path.exists(npz.replace(".layers.npz", ".walk.npz")) else None
     if q:                                                                           # the same surface in both: better from the one where nothing stands before it
         same = (q.hold > 0.5) & (np.abs(mv.back / mv.inv - 1) < 0.02)
@@ -855,9 +1072,12 @@ def clip(npz, out, o):
         box = np.s_[max(0, ys[0] - 4):ys[-1] + 5, max(0, xs[0] - 4):xs[-1] + 5]
     sharp = "unsharp=5:5:0.35:5:5:0," if (W, H) != (p.w, p.h) else ""
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for i, g in enumerate(frames):
+    only = [int(v) for v in str(o["--pictures"]).split(",")] if "--pictures" in o else []
+    flat = float(o.get("--flat", 0)) / 100.0                                         # per cent closer, the picture as it is: nothing in it uncovers anything
+
+    def picture(i, g):
+        if sheets:
+            return sheets.print(sheets.light(g, way[i], how[i] if lives else None, hand, t[i], f"picture {i}" if i in (len(t) - 1, int(round(span * fps)) - 1) or only else None))
         lin, blown = light(g), None
         if figure:
             figure.lay(lin, g, how[i])
@@ -877,9 +1097,20 @@ def clip(npz, out, o):
             if q and use.any():
                 e = np.where(use[..., None], cv2.remap(d2, bx, by, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT), e)
             d = walker.lay(e, i, g, mx, my) if walker else e
+        elif flat:
+            k, c, r = (1 + flat * way[i]) * W / p.w, p.w / 2 - 0.5, p.h / 2 - 0.5
+            d = cv2.warpAffine(d, np.array([[k, 0, W / 2 - 0.5 - k * c], [0, k, H / 2 - 0.5 - k * r]], np.float32), (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
         elif (W, H) != (p.w, p.h):
             d = cv2.resize(d, (W, H), interpolation=cv2.INTER_LANCZOS4)
-        pipe.stdin.write(raw(np.clip(d, 0, 1), 7 + i).tobytes())
+        return d
+    if only:                                                                         # some pictures by themselves, as they will be in the clip
+        for i in only:
+            write(np.clip(picture(i, frames[i]), 0, 1), out.replace(".mp4", f"_{i:03d}.png"), sharp + grade)
+        return
+    pipe = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-vf", sharp + grade + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                             "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for i, g in enumerate(frames):
+        pipe.stdin.write(raw(np.clip(picture(i, g), 0, 1), 7 + i).tobytes())
     pipe.stdin.close()
     if pipe.wait():
         raise SystemExit("ffmpeg failed")
@@ -888,14 +1119,14 @@ def clip(npz, out, o):
 
 # ---------------------------------------------------------------- the shots of the plan that this tool makes
 ROOM = dict(npz="student_room/final_{cam}_tv.layers.npz", program="tv", seed=5)
-SET = dict(npz="student_room/final_wall_tv.layers.npz", program="screen", move="push 2%", plane=1.7)                       # the set from behind: its light jumps over the wall
+SET = dict(npz="student_room/final_wall_tv.layers.npz", program="screen", move="still", flat=2.0)                       # the set from behind: its light jumps over the wall
 RUN = dict(ROOM, run="2.00a", offset=981.88)                                        # one stretch of the programme under four shots: the light carries on over the cuts
 STREET = dict(npz="pavement/final_{cam}_one_in_the_morning.layers.npz", program="hold", wind=[(7.35, 9.3, -9.6, 18.9, 0.06, 2.3, "leaves"), (8.9, 30.0, -9.6, 18.9, 2.0, 12.0, "twigs")])
 LAB = dict(npz="teaching_lab/final_{cam}_day.layers.npz")
 SHOTS = {
     "0.01a": dict(npz="hospital_bay/final_{cam}_night.layers.npz", program="tremble", at=2.3, life="sinks", frames=121),
     "2.27b": dict(npz="hospital_bay/final_him_far_night.layers.npz", program="hold", life="breathes"),
-    "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.375,1.292,2.167"),                 # frames 9, 31, 52
+    "0.05a": dict(SET, looks="sea:0.1:0.3,night:0.9:0.1,lab:-0.8:0.3,ice:0.6:-0.5", cuts="0.370,1.287,2.162"),                 # frames 9, 31, 52
     "2.00a": dict(SET, looks="ice:-0.7:-0.3,night:0.8:0.2,sea:-0.2:0.5,lab:0.9:-0.2,night:-0.8:0.1,sea:0.6:-0.3", cuts="0.708,1.917,2.583,4.292,5.125", offset=3), "2.01a": dict(RUN, life="leans"), "2.02a": RUN, "2.02b": RUN,
     "2.04a": dict(LAB, program="cloud", life="breathes"), "2.04b": dict(LAB, program="walk", names="t3,t2,t1", step=0.95, wait=0.55),
     "2.05a": dict(npz="student_room/final_{cam}_day.layers.npz", program="cloud"),

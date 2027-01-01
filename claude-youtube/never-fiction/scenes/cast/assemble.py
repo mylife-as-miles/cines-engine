@@ -193,6 +193,9 @@ if __name__ == "__main__":
     if spec.get("holds") or spec.get("dressing"):
         import things
         objs += things.give(a.cid, a.pose, spec, holder, next(o for o in holder.children_recursive if o.type == "ARMATURE"), body)
+    import whole
+    bpy.context.view_layer.update()
+    whole.stop_if_not(holder)
     print("PARTS", sorted(parts), "+", [o.name for o in objs])
     path = os.path.join(OUT, f"{a.cid}-{a.name or a.pose}.blend")
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=True)

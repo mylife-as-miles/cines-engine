@@ -43,6 +43,7 @@ def roll(pictures, size, out, camera, fps=24, deliver=(1920, 1080), graded=True)
     """Print a clip the way the film is printed: the pictures (uint16 rgb, `size`) through `camera` (an ffmpeg filter: look, move,
     size), then lamps and windows glow (edit/halo.py), then the print with moving grain (edit/grain.py)."""
     import threading
+    part = os.path.splitext(out)[0] + ".part.mp4"                                              # the clip has its name only when it is whole
     sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
     import grain
     import halo
@@ -66,13 +67,14 @@ def roll(pictures, size, out, camera, fps=24, deliver=(1920, 1080), graded=True)
             vf = grain.moving(grade(), sum(ord(c) * (i + 7) for i, c in enumerate(os.path.basename(out))) % 9973, grain.level(rgb)) if graded else "null"
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
             two = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", f"{fps:g}", "-i", "-", "-filter_complex" if ";" in vf else "-vf", vf + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+                                    "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", part], stdin=subprocess.PIPE)
         two.stdin.write(rgb.tobytes())
         n += 1
     th.join()
     two.stdin.close()
     if one.wait() or two.wait():
         raise RuntimeError("ffmpeg failed")
+    os.replace(part, out)
     return n
 
 

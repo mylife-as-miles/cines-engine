@@ -15,10 +15,10 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=${GFXPY:-/root/venv-gfx/bin/python}; O=$PWD/out/film
-case "${1:-}" in title|single) first=1;; *) first=2;; esac                     # what is to be looked at next goes first
+case "${1:-}" in title|single) turn=420;; *) turn=900;; esac                   # seconds of one turn: the opening should need few of them
 # One at a time: every step takes the lock that single.py takes too, and only when it has its turn on the machine.
 locked="flock $PWD/out/score/stems_single.lock"
-run() { if [ -n "${HEAVY:-}" ]; then HEAVY_PRIO=${HEAVY_PRIO:-$first} HEAVY_NAME=edit GFX_BUDGET=${GFX_BUDGET:-420} "$HEAVY" "$@"; else "$@"; fi; }
+run() { if [ -n "${HEAVY:-}" ]; then HEAVY_PRIO=${HEAVY_PRIO:-1} HEAVY_NAME=edit GFX_BUDGET=${GFX_BUDGET:-$turn} "$HEAVY" "$@"; else "$@"; fi; }      # every turn at the same rank
 final=--final
 film() { local e; while :; do run $locked $PY edit/film.py $final --phone "$@"; e=$?; [ $e = 3 ] || return $e; done; }       # 3: it gave the machine back and goes on in its next turn
 if [ "${1:-}" = single ]; then

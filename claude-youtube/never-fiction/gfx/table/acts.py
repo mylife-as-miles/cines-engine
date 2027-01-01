@@ -80,7 +80,7 @@ class OwnerPicksUp:
     seconds = 5.3; mid = (.02, .0, .02); wide = 52.0; step = 2; n = 32; level = 7.0; grain = .5; AT = (-4, 6, -9.0)
 
     def __init__(s, e):
-        s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.o = over(s.h); s.still = [R.oak(e)]; s.wake, s.take = s.cue["wake"], s.cue["take"]; s.m = R.C.Screen(e, "lock_photos", "msg=0.120", 1.2, s.wake); s.buzz = [(s.wake + .08, s.wake + .46), (s.wake + .72, s.wake + 1.10)]
+        s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.o = over(s.h); s.still = [R.oak(e)]; s.wake, s.take = s.cue["wake"], s.cue["take"]; s.m = R.C.Screen(e, "lock_photos", "msg=-8", 0, s.wake); s.buzz = [(s.wake + .08, s.wake + .46), (s.wake + .72, s.wake + 1.10)]
 
     def quick(s, t): return s.wake - .05 < t < s.take + 1.9
 
@@ -102,7 +102,7 @@ class OwnerPicksUp:
 
 class OwnerReads:
     """3.17 The owner's phone in the owner's hand, the right way up for the one who reads it. It lights, and the whole message is there at once."""
-    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 3; n = 24; level = 104.0; grain = .5
+    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 1; n = 24; level = 104.0; grain = .5
 
     def __init__(s, e):
         s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.c = cradle(s.h); s.m = R.C.Chat(e, "keys", dict(msg=-9), wake=s.cue["wake"]); s.still = [R.oak(e)]

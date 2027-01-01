@@ -209,14 +209,14 @@ def hood_down(s, x, w, frames=29, grip=0.055):
 def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease=0.10, hem=None, neck=None, collar=None, front_low=0.0, back_drop=0.018,
         stand=0.0, stand_fit=1.0, opening=None, vneck=None, arm_ease=0.07, arm_drop=0.012, shoulder=0.0, wrist=0.22, cuff=None, hem_band=None, rib=RIB,
         sleeve_length=None, pad=0.005, gather=0.02, cloth=POPLIN, stand_cloth=None, tuck=False, sleeves=True, neck_stays=False,
-        neck_seat=None, round_front=0.0, hood=None, past=0.055):
+        neck_seat=None, round_front=0.0, hood=None, past=0.055, slit=0.0):
     """neck: half the neck opening at the shoulder. front_low: how far the front neck lies under the pit of the
     neck; or collar: dict(off, low, lean, apart) for a stiff collar stand,
     which is set round the neck (Wearer.neck_ring) and not left to the solver; apart: how far its ends stand open. stand: height of a band sewn to the neck (a shirt's collar stand, a T-shirt's rib), stand_fit: its length
     against the neck edge. sleeves=False leaves the armholes open, for a shirt whose sleeves a jacket hides. opening: None (closed front) or the overlap past the middle front (negative: a gap).
     neck_seat: the back neck edge is set round the base of the neck this far off it, and stays there. round_front: radius
     of an open front's lower corner. vneck: height where a V begins, for a cardigan. hood: measures for
-    hood_panels. past: how far a long sleeve goes past the wrist joint. hem_band: (girth against the hem, height)."""
+    hood_panels. slit: how far the side seams stay open above the hem. past: how far a long sleeve goes past the wrist joint. hem_band: (girth against the hem, height)."""
     g = Garment(name, spacing)
     g.info = {}
     ng = neck_girth(w)
@@ -288,14 +288,30 @@ def top(w, name="top", spacing=0.013, chest_ease=0.12, waist_ease=0.14, hip_ease
         return np.linalg.norm(P[:, None] - a - t[..., None] * d, axis=-1).min(1) < 1.5e-3
     back = dict(neck=np.vstack([neck_b, mir(neck_b)[::-1][1:]]), shoulder_r=line(mir(neck_b)[0], (-sh, ySb)), armhole_r=mir(arm_b)[::-1], side_r=mir(sb),
                 hem=line(mir(sb)[-1], sb[-1], n=60), side_l=sb[::-1], armhole_l=arm_b, shoulder_l=line((sh, ySb), (nw, yNb)))
-    g.add(Piece("back", back, body(0.0), **cloth))
+    def opened(e):
+        """The side seams end above the hem; below that front and back hang each for themselves."""
+        if not slit:
+            return e
+        out = {}
+        for k, L in e.items():
+            if not k.startswith("side_"):
+                out[k] = L
+                continue
+            up = L[-1, 1] > L[0, 1]
+            i = int(np.argmax(L[:, 1] > zh + slit)) if up else int(np.argmax(L[:, 1] < zh + slit))
+            t = (zh + slit - L[i - 1, 1]) / (L[i, 1] - L[i - 1, 1])
+            c = L[i - 1] + (L[i] - L[i - 1]) * t
+            one, two = np.vstack([L[:i], c]), np.vstack([c, L[i:]])
+            out.update({k.replace("side", "slit"): one, k: two} if up else {k: one, k.replace("side", "slit"): two})
+        return out
+    g.add(Piece("back", opened(back), body(0.0), **cloth))
     SNP, TIP = np.array([half - nw, yNf]), np.array([fsh, ySf])
     if opening is None:
         nf = nf_at(fd)
         F = lambda P: np.array([2 * half, 0]) + P * [-1, 1]                         # noqa: E731  mirrored across the middle front
         front = dict(neck=np.vstack([nf, F(nf)[::-1][1:]]), shoulder_r=line(F(SNP[None])[0], F(TIP[None])[0]), armhole_r=F(arm_f)[::-1], side_r=F(sf),
                      hem=line(F(sf)[-1], sf[-1], n=60), side_l=sf[::-1], armhole_l=arm_f, shoulder_l=line(TIP, SNP))
-        g.add(Piece("front", front, body(0.0, half), **cloth))
+        g.add(Piece("front", opened(front), body(0.0, half), **cloth))
         fronts = {"l": ("front", "_l"), "r": ("front", "_r")}
     else:
         ex = half + opening

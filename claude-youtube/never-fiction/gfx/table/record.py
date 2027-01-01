@@ -12,6 +12,7 @@ turned to their own camera through the table's plane (Between); quick(t) says wh
 """
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 import cv2
@@ -312,7 +313,7 @@ class Call:
 
 class ThreePhones:
     """3.08 Three plain phones in a row wake one after another, and each calls: his in a cool light, the two others' in a warm one. Each is answered."""
-    seconds = 9.0; mid = (.0, .0, 0.0); wide = 46.0; step = 2; level = 7.8; PLACES = [(-83, 2, 3.5), (1, -3, -2.0), (85, 3, -4.5)]; grain = .5
+    seconds = 9.0; mid = (.0, .0, 0.0); wide = 46.0; step = 1; n = 18; level = 7.8; PLACES = [(-83, 2, 3.5), (1, -3, -2.0), (85, 3, -4.5)]; grain = .5
 
     def __init__(s, e):
         s.still, s.calls = [oak(e)], []
@@ -565,13 +566,25 @@ def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0
 def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, n), frame, t, .010 * getattr(q, "grain", 1.0))
 
 
+def waits(i):
+    """A shot that shows or needs something that has to be looked at first: out/gfx/ok/<name> is laid down by hand once the lead has said yes. The phone of
+    4.15 and 4.16 plays 0.01a: its clip must be whole and not newer than that yes."""
+    ok = K.P.ROOT / "out/gfx/ok"; need = {"4.15a": "0.01a", "4.16a": "0.01a", "3.12a": "3.12a"}.get(i); v = K.P.ROOT / "out/clips/0.01a.mp4"
+    if need is None: return
+    if not (ok / need).exists(): sys.exit(f"{i} waits for the lead's yes to {need} (out/gfx/ok/{need})")
+    if need == "0.01a":
+        if not v.exists() or v.stat().st_mtime > (ok / need).stat().st_mtime: sys.exit(f"{i}: out/clips/0.01a.mp4 is missing or newer than the lead's yes")
+        r = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(v)], capture_output=True, text=True)
+        if r.returncode or r.stderr.strip() or int((r.stdout.strip().strip(",") or "0")) < 60: sys.exit(f"{i}: out/clips/0.01a.mp4 cannot be read whole")
+
+
 def main(a):
     opt = lambda k, d: a[a.index(k) + 1] if k in a else d; w, h = (int(q) for q in opt("--size", "1920x1080").split("x"))
     if a[0] == "list": print("\n".join(f"{k:18s} {LONG.get(k, c.seconds):5.1f} s  {next((i for i, n in IDS.items() if n == k), ""):6s}  {(c.__doc__ or '').split('.')[0]}" for k, c in SHOTS.items()))
     elif a[0] == "still": F.still(draw(a[1], float(a[2]), w, h, 0, int(opt("--n", 40))), a[3])
     elif a[0] == "final":
         for i in a[1:]:
-            if i in ("4.15a", "4.16a") and not (K.P.ROOT / "out/clips/0.01a.mp4").exists(): sys.exit(f"{i} waits for out/clips/0.01a.mp4, the film that plays on its phone")
+            waits(i)
             if i in IDS: c = SHOTS[IDS[i]]; clip(IDS[i], K.P.ROOT / f"out/clips/{i}.mp4", 1920, 1080, getattr(c, "n", 16), getattr(c, "step", 4), 0.0, LONG[IDS[i]] + 1.0)
     else: clip(a[1], a[2], w, h, int(opt("--n", 16)), int(opt("--step", getattr(SHOTS[a[1]], "step", 4))), float(opt("--from", 0)), float(opt("--to", shot(a[1], w, h).seconds)))
 

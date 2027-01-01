@@ -64,8 +64,12 @@ class Chat:
 
     def on(s, t): u = np.clip((t - s.wake) / .16, 0, 1); return float(u * u * (3 - 2 * u))
 
+    def frame(s, t):
+        """One screen picture for the whole of a film frame, wherever in the open shutter t is: or moving letters lie there twice."""
+        return min(max(int(math.floor(math.floor(t * 24 + .5) - s.start * 24 + .5)), 0), len(s.f) - 1)
+
     def picture(s, t):
-        i = min(max(int((t - s.start) * 24 + .5), 0), len(s.f) - 1)
+        i = s.frame(t)
         if i != s.now:
             q = cv2.imread(str(s.f[i])); a = np.stack([(s.curve * k + .5).astype(np.uint8)[q[..., 2 - j]] for j, k in enumerate(s.tint)], -1); s.now = i; s.mean = (np.where(a <= 10.31, a / 255 / 12.92, ((a / 255 + .055) / 1.055) ** 2.4)).reshape(-1, 3).mean(0)
             if s.tx: s.tx.release()
@@ -87,7 +91,7 @@ class Film(Chat):
     def __init__(s, e, at, start, long=600, seconds=6, white=1.0): s.set(e, frames("film", f"from=0.0,long={long}", math.ceil(seconds * 24) + 1), start, start, white); s.at = at
 
     def picture(s, t):
-        i = min(max(int((t - s.start) * 24 + .5), 0), len(s.f) - 1)
+        i = s.frame(t)
         if i != s.now:
             over = np.rot90(cv2.resize(cv2.imread(str(s.f[i])), (528, 1136), interpolation=cv2.INTER_AREA)).astype(np.float32) / 255; a = s.at(i / 24); H, W = a.shape[:2]; w, h = 1136, 528; k = w / h
             a = a[:, round((W - H * k) / 2):round((W + H * k) / 2)] if W / H > k else a[round((H - W / k) / 2):round((H + W / k) / 2)]; a = cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; y = np.linspace(0, 1, h, dtype=np.float32)[:, None, None]

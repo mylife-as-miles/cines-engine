@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
+from cut import clip_length  # noqa: E402
 
 STEADY = .85
 LIGHT = (30, 140)                                                     # mean brightness of a shot
@@ -58,6 +59,7 @@ def clip(f, want):
     top = BRIGHTER.get(os.path.splitext(os.path.basename(f))[0], LIGHT[1])
     import check
     bad, see = [], []
+    if not clip_length(f): print(f"WRONG  {f}: cannot be read; it is half written"); return False, 0
     v = next(s for s in json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-of", "json", f], capture_output=True, text=True, check=True).stdout)["streams"] if s["codec_type"] == "video")
     got = (v["width"], v["height"], v["r_frame_rate"], v["codec_name"], v.get("pix_fmt"), *(v.get(k) for k in ("color_primaries", "color_transfer", "color_space", "color_range")))
     if got[:5] != (1920, 1080, "24/1", "h264", "yuv420p"): bad.append("made as " + " ".join(map(str, got[:5])))
@@ -90,7 +92,7 @@ def main():
     need = {s["id"]: s["frames"] for s in json.load(open(os.path.join(HERE, "cut.json"), encoding="utf8"))["shots"]}; fine, rows = True, []
     for f in a.clips:
         ok, n = clip(f, need.get(os.path.splitext(os.path.basename(f))[0])); fine &= ok
-        if a.sheet: import check; rows.append([check.grab(f, i / 24, (640, 360)) for i in (0, n // 2, n - 1)])
+        if a.sheet and n: import check; rows.append([check.grab(f, i / 24, (640, 360)) for i in (0, n // 2, n - 1)])
     if a.sheet: check.sheet(rows, a.sheet); print(a.sheet)
     sys.exit(0 if fine else 1)
 

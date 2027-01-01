@@ -24,6 +24,7 @@ it raises when a camera stands less than 100 degrees from the way they face. Pos
 import json
 import math
 import os
+import sys
 
 import bpy
 from mathutils import Matrix, Vector
@@ -152,4 +153,7 @@ def place(who, pose, at=None, loc=(0, 0, 0), turn=0.0, name=None):
         where, way = Vector(loc), math.radians(turn)
     p.root.matrix_world = Matrix.Translation(where) @ Matrix.Rotation(way, 4, "Z")
     bpy.context.view_layer.update()
+    sys.path.insert(0, os.path.join(HERE, "cast"))
+    import whole
+    whole.stop_if_not(p.root)                                      # an arm or a leg with a gap in it is never rendered
     return p

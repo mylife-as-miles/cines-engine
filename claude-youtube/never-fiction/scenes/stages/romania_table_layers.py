@@ -859,7 +859,7 @@ def install(cameras, grade=None, exposure=0.0):
                 import importlib
                 importlib.import_module(c["also"]).shoot(c, path, samples, res, tmp, kw.get("noise_threshold"))
                 return
-            if c.get("planes"):
+            if c.get("planes") and not os.environ.get("FLAT"):     # FLAT: a small quick look, without the planes
                 return from_planes(c, name, in_planes(c, path, samples, res, tmp, exposure, kw.get("noise_threshold")), path, res, c.get("t", 1.0))
             cam = lens(res)
             panes, items = mattes(cam, c.get("state", ""))

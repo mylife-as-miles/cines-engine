@@ -60,7 +60,7 @@ def view(loc, az, el, lens, shift=0.0, fstop=4.0, focus=None, **kw):
 
 
 CAMERAS = {
-    "landing": view((1.52, 3.18, UP + 0.93), -10.0, -4.5, 24, 0.0, 4.0, "f_room", state="police"),
+    "landing": view((1.62, 2.48, UP + 0.84), -9.5, 0.0, 22, 0.004, 4.0, "f_room", state="police"),
     "door_line": aimed((0.90, 4.36, UP + 0.17), (1.33, 5.40, UP + 0.13), 32, 0.03, 2.8, "f_line", state="evening"),
     "front_door": aimed((0.44, 3.60, 1.36), (0.80, 0.0, 1.33), 32, 0.030, 4.0, "f_door", state="night"),
     "stairs": aimed((0.33, 0.24, 1.46), (1.00, 3.00, 1.80), 24, 0.0, 5.6, "f_stairs", state="night"),
@@ -77,7 +77,7 @@ for q in ("landing police", "door_line evening", "front_door night", "key night"
     CAMERAS[f"{n}_{s}"] = dict(CAMERAS[n], base=n, state=s)
 
 SPOTS = {                                                  # x, y, floor, the way they face (degrees right of +y)
-    "landing": dict(officer_a=(0.84, 4.70, UP, 28.0)),
+    "landing": dict(officer_a=(0.70, 4.92, UP, 16.0)),
     "guest": dict(guest=(1.10, 1.04, 0.0, 12.0)),
     "key": dict(guest=(0.66, -0.62, 0.0, 0.0)),
     "mat": dict(officer_a=(0.92, -0.30, 0.0, 4.0), officer_b=(0.52, -0.85, -0.15, 0.0)),

@@ -23,6 +23,7 @@ import json
 import os
 import re
 import struct
+import subprocess
 import sys
 import textwrap
 
@@ -194,6 +195,15 @@ def best(pics, cam, cams, state=None, final=None):
     return max(hit, key=lambda h: h[:4]) if hit else None
 
 
+BROKEN = {}                                                          # clips that cannot be read: a job was stopped while it wrote them, or still writes
+
+
+def clip_length(f):
+    """How many pictures a clip has; 0 if it cannot be read. Such a file is not there, whatever its name says."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", f], capture_output=True, text=True)
+    n = r.stdout.strip().strip(","); return int(n) if r.returncode == 0 and n.isdigit() else 0
+
+
 def picture(shot, place, cam, state, uses, cams, light):
     """Where the picture comes from: a a finished clip, b a final still, c the best look at the same camera, d the nearest picture
     of the same place, e dark cloth."""
@@ -201,7 +211,9 @@ def picture(shot, place, cam, state, uses, cams, light):
     shared = [f"{place}_{cam}_{s}", f"{place}/{cam}_{s}", f"{cam}_{s}"] + ([f"{place}_{cam}", f"{place}/{cam}"] if uses[place, cam] == 1 or not s else [])
     for n in [shot] + shared:
         f = os.path.join(c, n + ".mp4")
-        if os.path.exists(f): return dict(source="a", file=rel(f), own=n == shot)
+        if os.path.exists(f):
+            if clip_length(f): return dict(source="a", file=rel(f), own=n == shot)
+            BROKEN[shot] = rel(f)
     if place == "real": return dict(source="e")
     pics = shelf(place)
     if place == "photo":
@@ -430,6 +442,7 @@ def missing(cut, f):
     if torn and not cut["as_planned"]:
         L += ["", "ONE MOVE, NO LONGER JOINED"] + torn
         print("\n".join(["a clip no longer goes on from the one before it:"] + torn), file=sys.stderr)
+    if BROKEN: L += ["", "CLIPS THAT CANNOT BE READ  counted as missing: a job was stopped while it wrote them, or is still writing"] + [f"  {i:7s} {x}" for i, x in BROKEN.items()]
     R, L = cut["rows"], L + ["", "VOICES"]
     def those(say, ids):
         if ids: L.extend(textwrap.wrap(f"{say} ({len(ids)}): " + "  ".join(ids), 150, initial_indent="  ", subsequent_indent="      "))

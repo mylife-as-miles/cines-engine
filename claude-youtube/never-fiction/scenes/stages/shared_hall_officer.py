@@ -314,9 +314,9 @@ def blender(a):
 def shape(bpy, man, folder):
     """Everything as triangles in the world: the place, and him at rest (his hair as ribbons turned to the camera)."""
     dg = bpy.context.evaluated_depsgraph_get()
-    mine, V, T, k = {o.name for o, _, _ in man}, [], [], 0
+    mine, V, T, k, kinds = {o.name for o, _, _ in man}, [], [], 0, {}
     for o in bpy.data.objects:
-        if o.type != "MESH" or o.hide_render or o.name in mine or not o.visible_camera or o.name in ("front_door_blue", "sill_strip"):
+        if o.type not in ("MESH", "CURVE", "SURFACE") or o.hide_render or o.name in mine or not o.visible_camera or o.name in ("front_door_blue", "sill_strip"):
             continue
         e = o.evaluated_get(dg)
         me = e.to_mesh()
@@ -325,7 +325,11 @@ def shape(bpy, man, folder):
         me.vertices.foreach_get("co", v)
         me.loop_triangles.foreach_get("vertices", t)
         A = np.array(o.matrix_world)
-        V.append(v.reshape(-1, 3) @ A[:3, :3].T + A[:3, 3])
+        v = v.reshape(-1, 3) @ A[:3, :3].T + A[:3, 3]
+        if o.name in ("line0", "line1", "line2"):                                                   # down to the carpet: no hair of darkness under the light
+            v[v[:, 2] < UP + 0.005, 2] = UP + 0.0004
+        V.append(v)
+        kinds[o.type] = kinds.get(o.type, 0) + 1
         T.append(t.reshape(-1, 3) + k)
         k += len(V[-1])
         e.to_mesh_clear()
@@ -362,6 +366,7 @@ def shape(bpy, man, folder):
         k += len(P)
     os.makedirs(folder, exist_ok=True)
     np.savez(os.path.join(folder, "him_shape.npz"), V=V, T=T, MV=np.concatenate(MV).astype(np.float32), MT=np.concatenate(MT), MK=np.concatenate(MK))
+    print("  things of the place:", kinds, "left out:", sorted({o.type for o in bpy.data.objects} - set(kinds)), flush=True)
     print(f"OFFICER shape: place {len(T)}, man {sum(map(len, MT))} triangles", flush=True)
 
 

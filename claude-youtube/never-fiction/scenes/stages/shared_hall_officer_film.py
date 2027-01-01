@@ -75,9 +75,9 @@ def draw(P, T, w, h, bands):
 
 
 @nb.njit(parallel=True, cache=True, fastmath=True)
-def look_up(K, A, B, T, Q, at, R, s, sh, w, h, lo, hi, tol):
-    """Where the points of a picture lie in a plate of w x h, and how well the plate sees them (lo, hi: the plate's depth, nearest
-    and farthest round each pixel)."""
+def look_up(K, A, B, T, Q, at, R, s, sh, w, h, hi, him, first, tol):
+    """Where the points of a picture lie in a plate of w x h, and whether the plate sees them (hi: the farthest the plate's surface
+    may be at each pixel; him: where he stands in it)."""
     hh, ww = K.shape
     X, Y, C = np.zeros((hh, ww), np.float32), np.zeros((hh, ww), np.float32), np.zeros((hh, ww), np.float32)
     for y in nb.prange(hh):
@@ -101,50 +101,151 @@ def look_up(K, A, B, T, Q, at, R, s, sh, w, h, lo, hi, tol):
             ix, iy = int(fx), int(fy)
             if fx < 0 or fy < 0 or ix >= w or iy >= h:
                 C[y, x] = 0.01 if -6 < fx < w + 6 and -6 < fy < h + 6 else 0.001
-            elif z > hi[iy, ix] + tol:
-                C[y, x] = 0.002                                                                    # something stands before it there
-            elif z > lo[iy, ix] + tol:
-                C[y, x] = 0.06                                                                     # right beside something nearer
+            elif z > hi[iy, ix] + tol or him[iy, ix] != (n >= first):
+                C[y, x] = 0.002                                                                    # something else stands there
             else:
                 C[y, x] = 1.0
     return X, Y, C
 
 
+CONE = 1920 / 36.0 * (22 / 4.0) * 22 / (2923 - 22)                                            # the lens's softness: pixels of a 1920 picture x |z - 2.92| / z
+
+
+@nb.njit(parallel=True, cache=True)
+def borders(Z, scale, out, inn):
+    """Where a nearer thing ends before a farther one, and the pixels beside that line which a print mixes from both (out: on the
+    far thing, inn: on the near one, in pixels of a 1920 picture, more where the lens is soft). Gives marks and the near thing's depth."""
+    h, w = Z.shape
+    J, Mk, N = np.zeros((h, w), np.uint8), np.zeros((h, w), np.uint8), np.zeros((h, w), np.float32)
+    for band in nb.prange(8):
+        for y in range(band * h // 8, (band + 1) * h // 8):
+            for x in range(w):
+                for dy, dx in ((0, 1), (1, 0)):
+                    y1, x1, y0, x0, y2, x2 = y + dy, x + dx, max(y - dy, 0), max(x - dx, 0), min(y + 2 * dy, h - 1), min(x + 2 * dx, w - 1)
+                    if y1 >= h or x1 >= w:
+                        continue
+                    a, b = Z[y, x], Z[y1, x1]
+                    if abs(a - b) <= 0.022 + 3 * min(abs(a - Z[y0, x0]), abs(b - Z[y2, x2])):
+                        continue
+                    J[y, x] = J[y1, x1] = 1
+                    near, far = min(a, b), max(a, b)
+                    c = CONE * abs(near - 2.923) / near / 2
+                    ro, ri = (out + c) * scale, (inn + c) * scale
+                    r = int(max(ro, ri))
+                    for yy in range(max(y - r, 0), min(y + r + 1, h)):
+                        for xx in range(max(x - r, 0), min(x + r + 1, w)):
+                            d = (yy - y) ** 2 + (xx - x) ** 2
+                            beyond = Z[yy, xx] > near + 0.4 * (far - near)
+                            if d <= (ro * ro if beyond else ri * ri):
+                                Mk[yy, xx] = 1
+                                if N[yy, xx] == 0 or near < N[yy, xx]:
+                                    N[yy, xx] = near
+    return J, Mk, N
+
+
+@nb.njit(parallel=True, cache=True)
+def beside(want, good, Z, him, far):
+    """For every wanted pixel the nearest good one of the same surface (own depth, him or the place): flat index, -1 if none."""
+    h, w = Z.shape
+    I = np.full((h, w), -1, np.int32)
+    for y in nb.prange(h):
+        for x in range(w):
+            if not want[y, x]:
+                continue
+            best = 1e9
+            for r in range(1, far + 1):
+                if best < r * r:
+                    break
+                for k in range(-r, r + 1):
+                    for yy, xx in ((y - r, x + k), (y + r, x + k), (y + k, x - r), (y + k, x + r)):
+                        if 0 <= yy < h and 0 <= xx < w and good[yy, xx] and him[yy, xx] == him[y, x] and abs(Z[yy, xx] - Z[y, x]) < 0.05 * Z[y, x]:
+                            d = (yy - y) ** 2 + (xx - x) ** 2
+                            if d < best:
+                                best, I[y, x] = d, yy * w + xx
+    return I
+
+
+def taken(im, I):
+    """The picture with its wanted pixels taken from beside."""
+    at = np.flatnonzero(I.ravel() >= 0)
+    out = im.reshape(-1, 3).copy()
+    out[at] = out[I.ravel()[at]]
+    return out.reshape(im.shape)
+
+
+def halved(V, T, least=0.06):
+    """Triangles that reach from before a camera to behind it are halved until only a few centimetres are lost beside the lens."""
+    V, T = V.astype(np.float32), T.astype(np.int64)
+    for _ in range(40):
+        cut = np.zeros(len(T), bool)
+        e = np.stack([np.linalg.norm(V[T[:, (i + 1) % 3]] - V[T[:, i]], axis=1) for i in range(3)], 1)
+        for c in so.CAMS:
+            at, R, _, _ = frame_of(c)
+            z = ((V - at) @ R[2])[T]
+            cut |= (z.min(1) < 0.08) & (z.max(1) > 0.05)
+        cut &= e.max(1) > least
+        if not cut.any():
+            break
+        t, k = T[cut], e[cut].argmax(1)
+        r = np.arange(len(t))
+        a, b, c = t[r, k], t[r, (k + 1) % 3], t[r, (k + 2) % 3]
+        m = len(V) + r
+        V = np.concatenate([V, (V[a] + V[b]) / 2])
+        T = np.concatenate([T[~cut], np.stack([a, m, c], 1), np.stack([m, b, c], 1)])
+    return V.astype(np.float32), T
+
+
 class Shot:
     def __init__(self, folder, fine=2):
         q = np.load(os.path.join(folder, "him_shape.npz"))
-        self.V, self.MV, self.fine = q["V"], q["MV"], fine
-        self.T = np.concatenate([q["T"], q["MT"] + len(self.V)]).astype(np.int32)
-        self.first = len(q["T"])
+        self.MV, self.fine = q["MV"], fine
+        self.V, near = halved(q["V"], q["T"])                                                       # walls and handrail run past the camera
+        self.T = np.concatenate([near, q["MT"] + len(self.V)]).astype(np.int32)
+        self.first = len(near)
         self.kind = np.concatenate([np.zeros(self.first, np.uint8), q["MK"]]) if "MK" in q else np.zeros(len(self.T), np.uint8)
         self.at = [np.concatenate([self.V, so.way(self.MV, **p)]) for p in so.POSES]
         self.cams = [frame_of(c) for c in so.CAMS]
         self.size = (W, H)
-        self.depth, self.silver = [], []
+        self.plate, self.silver = [], []
         for P, c in zip(self.at, so.CAMS):
             Z, K, _, _ = draw(seen(P, c, *self.size), self.T, *self.size, 8)
+            him = K >= self.first
             self.silver.append(((self.kind[np.maximum(K, 0)] == 1) & (K >= 0)).astype(np.float32))
-            box = np.ones((3, 3), np.uint8)
-            self.depth.append((cv2.erode(Z, box), cv2.dilate(Z, box)))
+            J, Mk, _ = borders(Z, 1.0, 3.2, 2.6)
+            E = np.pad(Z, 1, mode="edge")
+            slope = np.minimum(abs(E[1:-1, 2:] - Z), abs(Z - E[1:-1, :-2])) + np.minimum(abs(E[2:, 1:-1] - Z), abs(Z - E[:-2, 1:-1]))
+            self.plate.append((beside(Mk == 1, Mk == 0, Z, him, 24), cv2.dilate(J, np.ones((3, 3), np.uint8)), Z + 1.5 * slope, him))
 
     def maps(self, u, **how):
-        """For the picture at camera u (0..1) and this state of him: for each plate x, y and how well it sees; and where he is."""
+        """For the picture at camera u (0..1) and this state of him: for each plate x, y and whether it sees; and where he is."""
         w, h = W * self.fine, H * self.fine
         P = np.concatenate([self.V, so.way(self.MV, **how)])
         Z, K, A, B = draw(seen(P, between(u), w, h), self.T, w, h, 8)
-        M = [look_up(K, A, B, self.T, Q, c[0], c[1], c[2], c[3], *self.size, *d, 0.03) for Q, c, d in zip(self.at, self.cams, self.depth)]
+        M = [look_up(K, A, B, self.T, Q, c[0], c[1], c[2], c[3], *self.size, d[2], d[3], self.first, 0.03) for Q, c, d in zip(self.at, self.cams, self.plate)]
+        self.Z, self.him = Z, K >= self.first
+        _, self.soft, self.near = borders(Z, float(self.fine), 1.5, 1.5)
         return M, K
 
     def mixed(self, M, lin, s):
-        """The two plates (linear, already W x H) laid on the shapes and mixed: s of the second."""
+        """The two plates (linear, already W x H) laid on the shapes and mixed: s of the second. Each plate first gets clean edges
+        (what a print mixes at an outline is taken from the same surface beside it); the outline itself is drawn anew here."""
         tot, den = None, None
-        blind = np.maximum(M[0][2], M[1][2]) < 0.5                                                 # a sliver neither plate sees well: from the nearer end alone
-        last = min(max((s - 0.47) / 0.06, 0.0), 1.0)
-        for (X, Y, C), L, k, e in zip(M, lin, (1 - s, s), (1 - last, last)):
-            g = np.where(blind, e + 1e-4, C * (k + 0.004)).astype(np.float32)
-            p = cv2.remap(L, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * g[..., None]
+        good = np.maximum(M[0][2], M[1][2]) > 0.5
+        for (X, Y, C), L, k, (I, J, _, _) in zip(M, lin, (1 - s, s), self.plate):
+            L = taken(L, I)
+            g = (C * (k + 0.004)).astype(np.float32)
+            hard = cv2.remap(J, X, Y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)[..., None] > 0
+            p = np.where(hard, cv2.remap(L, X, Y, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE), cv2.remap(L, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)) * g[..., None]
             tot, den = (p, g) if tot is None else (tot + p, den + g)
-        return cv2.resize(tot / den[..., None], (W, H), interpolation=cv2.INTER_AREA)
+        q = taken((tot / den[..., None]).astype(np.float32), beside(~good, good, self.Z, self.him, 110))
+        f = self.fine                                                                               # the lens: near things end softly, he almost sharply
+        m = cv2.GaussianBlur(self.soft.astype(np.float32), (0, 0), 0.6 * f)
+        n = np.where(self.near > 0, self.near, 2.5)
+        k = np.clip((CONE * np.abs(n - 2.923) / n - 1.0) / 5.0, 0, 1).astype(np.float32)
+        k = cv2.GaussianBlur(k * self.soft, (0, 0), 0.6 * f) / np.maximum(m, 1e-3)
+        a, b = cv2.GaussianBlur(q, (0, 0), 0.55 * f), cv2.GaussianBlur(q, (0, 0), 1.75 * f)
+        q += np.minimum(m, 1)[..., None] * (a + (b - a) * k[..., None] - q)
+        return cv2.resize(q, (W, H), interpolation=cv2.INTER_AREA)
 
 
 def acting(t, T):

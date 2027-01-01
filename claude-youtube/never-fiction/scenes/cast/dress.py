@@ -21,6 +21,8 @@ FABRIC = {
     "suit": dict(weave=("twill", 0.00075, 0.00012), slub=(0.004, 0.00006), rough=0.82, sheen=0.25, stitch=None, fleck=0.10, seam=0.0009),
     "shirt": dict(weave=("plain", 0.00050, 0.00005), slub=(0.012, 0.00005), rough=0.72, sheen=0.05, stitch=0.0055, fleck=0.02, seam=0.0006),
     "cotton": dict(weave=("twill", 0.00090, 0.00013), slub=(0.006, 0.00008), rough=0.85, sheen=0.1, stitch=0.006, fleck=0.07, seam=0.0010),
+    "work": dict(weave=("twill", 0.00105, 0.00016), slub=(0.006, 0.00010), rough=0.87, sheen=0.1, stitch=0.0230, fleck=0.09, seam=0.0015, worn=1.5),
+    "scrubs": dict(weave=("plain", 0.00055, 0.00006), slub=(0.010, 0.00012), rough=0.86, sheen=0.08, stitch=0.0220, stitch2=0.0165, fleck=0.03, seam=0.0008),
     "jersey": dict(weave=("knit", 0.0011, 0.00012), slub=(0.010, 0.00006), rough=0.88, sheen=0.15, stitch=0.016, fleck=0.04, seam=0.0007),
     "sweat": dict(weave=("knit", 0.0015, 0.00013), slub=(0.007, 0.00012), rough=0.93, sheen=0.28, stitch=0.021, fleck=0.05, seam=0.0015, melange=0.07, rib=(0.0036, 0.00085)),
     "knit": dict(weave=("knit", 0.0030, 0.00060), slub=(0.015, 0.00020), rough=0.92, sheen=0.35, stitch=None, fleck=0.10, seam=0.0012),
@@ -150,6 +152,18 @@ def fabric(name, colour, kind):
             r.inputs["Color"].default_value = (*rgb, 1)
             nt.links.new(math("MULTIPLY_ADD", n2.outputs[0], f["fleck"] * 4, 1 - f["fleck"] * 2), r.inputs["Value"])
             nt.links.new(r.outputs[0], b.inputs["Base Color"])
+    if f.get("worn"):                                            # rubbed paler where the hem drags over the heel
+        n4 = nt.nodes.new("ShaderNodeTexNoise")
+        n4.inputs["Scale"].default_value, n4.inputs["Detail"].default_value = 70.0, 4.0
+        rub = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", attr("edge").outputs["Fac"], 0.0065), 2), -1))
+        r4 = nt.nodes.new("ShaderNodeHueSaturation")
+        src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+        if src is None:
+            r4.inputs["Color"].default_value = (*rgb, 1)
+        else:
+            nt.links.new(src, r4.inputs["Color"])
+        nt.links.new(math("ADD", 1.0, math("MULTIPLY", math("MULTIPLY", rub, n4.outputs[0]), f["worn"])), r4.inputs["Value"])
+        nt.links.new(r4.outputs[0], b.inputs["Base Color"])
     if f.get("melange"):                                         # light and dark fibres spun together
         n3 = nt.nodes.new("ShaderNodeTexNoise")
         mp = nt.nodes.new("ShaderNodeMapping")
@@ -212,13 +226,16 @@ def fabric(name, colour, kind):
         g2 = math("SMOOTH_MIN", math("DIVIDE", d, 0.009), 1.0, 0.3)
         add(math("MULTIPLY", g2, -0.00025))
     if f["stitch"]:
-        for a in ("edge",) if kind != "cotton" else ("edge", "seam"):
+        for a in ("edge",) if kind not in ("cotton", "work") else ("edge", "seam"):
             d = attr(a).outputs["Fac"]
             g = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", math("SUBTRACT", d, f["stitch"]), 0.0007), 2), -1))
             if "rib" in f:                                         # a ribbed band has no hem to stitch
                 g = math("MULTIPLY", g, math("SUBTRACT", 1.0, attr("trim").outputs["Fac"]))
             dash = math("GREATER_THAN", math("SINE", math("MULTIPLY", math("ADD", u, math("MULTIPLY", v, 0.93)), 2 * np.pi / 0.0032)), -0.45)
             add(math("MULTIPLY", g, math("MULTIPLY_ADD", dash, 0.0007, -0.0005)))
+            if f.get("stitch2"):                                   # a hem stitched twice
+                g = math("EXPONENT", math("MULTIPLY", math("POWER", math("DIVIDE", math("SUBTRACT", d, f["stitch2"]), 0.0007), 2), -1))
+                add(math("MULTIPLY", g, math("MULTIPLY_ADD", dash, 0.0007, -0.0005)))
     if h is not None:
         bump = nt.nodes.new("ShaderNodeBump")
         bump.inputs["Distance"].default_value = 1.0

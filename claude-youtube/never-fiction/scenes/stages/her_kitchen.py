@@ -29,6 +29,9 @@ _phone = dict(loc=(-1.330, -0.950, 0.915), aim=(-0.505, 0.055, 0.711), lens=27, 
 CAMERAS = {
     # night
     "phone": dict(_phone, states={"late": {"homes": 0.0, "sky": 0.05, "street": 0.4, "shade": 0.46}, "lit": {"phone": 4.0, "pool": 1.0, "lamp": 0.64, "bounce": 0.62}}),      # later the same night; and the one moment it lights up (2.14)
+    # 2.14: it wakes. Close, so that what is on the glass can be read on a telephone too; the way in is long, so the picture has a wide margin
+    "phone_lights": dict(_phone, loc=(-1.0844, -0.6886, 0.8892), aim=(-0.727, 0.1143, 0.4121), lens=28, fstop=7.0, over=1.24, final_res=(1600, 900), gains={"lamp": 0.27, "bounce": 0.27, "shade": 0.30, "street": 0.5},
+                         states={"lit": {"phone": 18.0, "pool": 2.4, "phone_picture": 5.0, "lamp": 0.24, "bounce": 0.24}}),
     "wide": dict(loc=(1.20, -1.80, 1.46), aim=(-0.47, 0.36, 1.06), lens=25, focus="cover_mark", fstop=5.0, state="night", final_res=BIG),
     "phone_him": dict(_phone, state="night near sat", finals="night", spots={"partner": ((-0.420, -0.100, 0.0), -15.0)}, pose={"partner": "sit"}),
     "place": dict(loc=(-0.370, -0.700, 1.240), aim=(-1.000, -0.010, 0.795), lens=46, focus="cover_mark", fstop=3.5, state="night place", final_res=BIG),
@@ -53,7 +56,7 @@ _hers = " ".join("k_chair_hers_" + q for q in ("post", "slat", "seat", "rails", 
 _out, _room, _washing = ("out", "far_light pavement_ road terrace garden_wall t_ lamp_post lamp_box lamp_glass car_ night_back"), ("room", ""), ("washing", "clothes_line line_ pillowcase peg_ sock")
 _chair, _table = ("chair", _hers + " cardigan"), ("table", "k_table_top k_apron k_leg runner")
 _things = ("things", "dinner cover k_fork k_napkin mug_ k_knife phone k_bowl clementine salt pepper plate_his fork_his knife_his cup ash_saucer cigarette stub crumbs walnut k_shell steam smoke")
-for _n in ("phone", "cups", "cups_close", "place", "place_dusk"):
+for _n in ("phone", "phone_lights", "cups", "cups_close", "place", "place_dusk"):
     CAMERAS[_n].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other k_chair_hers_now pendant")))
 CAMERAS["wide"].update(planes=(_out, _room, _washing, _chair, _table, _things, ("near", "k_chair_other"), ("lamp", "pendant")))
 CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}      # 3.01a, the camera stands still: day, dusk and night go over the same table
@@ -78,8 +81,8 @@ def light():
     for n in ("lamp_bounce", "blue_air"):
         bpy.data.objects[n].visible_glossy = False
     x, y, _ = things.PHONE
-    k.light("phone_glow", "AREA", (x, y, room.TABLE["h"] + 0.022), (0.66, 0.80, 1.0), 0.16, (x, y, 2.0), shape="RECTANGLE", size=0.064, size_y=0.140)
-    o = k.light("phone_pool", "AREA", (x, y, room.TABLE["h"] + 0.125), (0.58, 0.77, 1.0), 0.030, (x, y, 0.0), shape="DISK", size=0.10)      # what it does to the cloth round it, as one would see it
+    k.light("phone_glow", "AREA", (x, y, room.TABLE["h"] + 0.022), (0.42, 0.66, 1.0), 0.16, (x, y, 2.0), shape="RECTANGLE", size=0.064, size_y=0.140)
+    o = k.light("phone_pool", "AREA", (x, y, room.TABLE["h"] + 0.125), (0.42, 0.68, 1.0), 0.030, (x, y, 0.0), shape="DISK", size=0.10)      # what it does to the cloth round it, as one would see it
     o.visible_camera = o.visible_glossy = False
     k.empty("sill_mark", (0.15, room.Y1 + 0.02, 1.30))
     k.empty("partner_back", (0, 0, 1.3))

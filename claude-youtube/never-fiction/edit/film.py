@@ -128,7 +128,7 @@ def recipe(s, spec, size, hold):
     st = lambda f: [f, os.path.getsize(P(f)), int(os.path.getmtime(P(f)))] if f and os.path.exists(P(f)) else None
     grade = print_of(s["place"]) if p["source"] in "bcde" and p["source"] != "real" else ""
     if drawn(s): files.append("edit/halo.py")
-    return dict(v=VERSION, size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
+    return dict(v=VERSION, encoder=encoder(size), size=size, frames=s["frames"], picture={k: v for k, v in p.items() if k != "width"}, files=[x for x in map(st, files) if x], spec=spec, hold=hold, grade=grade, captions=s.get("captions"))
 
 
 def still(s, spec, size, hold):
@@ -220,6 +220,7 @@ def waits(s):
     if p["source"] not in "ab": return "no final picture yet" + (f" (now: {p['file']})" if p.get("file") else "")
     if rule.startswith("clip") and p["source"] != "a": return "it is being filmed: no clip yet"
     old = rule.removeprefix("clip").strip()
+    if p["source"] == "a" and (n := C.clip_length(P(p["file"]))) < s["frames"]: return f"{p['file']} cannot be read" if not n else f"{p['file']} has {n} pictures, the cut needs {s['frames']}"
     if old and os.path.getmtime(P(p["file"])) < calendar.timegm(time.strptime(old, "%Y-%m-%d %H:%M")): return f"{p['file']} is the old version"
     if p["source"] == "b" and not p.get("depth") and s["place"] != "photo": return f"{p['file']} has no depth"
 

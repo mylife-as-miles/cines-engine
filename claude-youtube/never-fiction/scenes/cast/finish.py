@@ -1064,7 +1064,7 @@ def ridge(q, line_, size):
     return np.exp(-u ** 2) - 0.50 * np.exp(-((u - 1.9) / 1.1) ** 2) - 0.28 * np.exp(-((u + 2.1) / 1.3) ** 2), (along_[i] + s[k, i] * np.linalg.norm(d[i], axis=1)) / along_[-1]
 
 
-def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3):
+def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, waist=0, seed=3):
     """The folds a net of this size is too coarse to find: long soft ones pulled from the armpit across the back to the far hip,
     a small stack where the hem sits on the seat, short creases inside a bent elbow. They are drawn on the cloth's own pattern
     and raised as shape. high: how high (1 = heavy cotton), size: how broad."""
@@ -1096,6 +1096,10 @@ def body_folds(G, joints, high=1.0, size=1.0, pull=3, stack=3, elbows=3, seed=3)
         x = np.linspace(*sorted(((-0.86, -0.62, -0.30)[j % 3] * xh, (0.52, 0.84, 0.66)[j % 3] * xh)), 26)
         y = y0 + 0.017 + 0.0235 * j + 0.0060 * np.sin(x * 21 + rng.random() * 6.28) + 0.10 * x * (-1) ** j * 0.35
         draws.append((np.c_[x, y], (0.0056, 0.0050, 0.0036)[j % 3] * (1.0 if seated else 0.50), 0.0082, lambda s: np.sin(np.pi * np.clip(s, 0, 1)) ** 0.6))
+    for j in range(waist):                                         # a loose straight top: soft folds that begin at the sides of the waist and run out
+        m, y = (1, -1, 1)[j % 3] * (1 if lead == "l" else -1), y0 + (0.40, 0.47, 0.29)[j % 3] * tall
+        x = np.linspace(0.97, (0.34, 0.46, 0.55)[j % 3], 26) * m * xh
+        draws.append((np.c_[x, y - (0.055, 0.045, -0.030)[j % 3] * np.linspace(0, 1, 26) ** 1.3 * tall / 0.42], (0.0052, 0.0046, 0.0040)[j % 3], 0.0125, lambda s: np.clip(s / 0.15, 0, 1) * np.clip((1 - s) / 0.7, 0, 1) ** 1.3))
     for L, a, w, fade in draws:
         r, s = ridge(q, L, w * size)
         h += a * high * r * fade(s)
@@ -1180,6 +1184,30 @@ def no_pits(G, reach=0.085, sharp=55, log=print):
     log(f"  below the armpits: {was} hard edges before, {int(bad.sum())} after")
 
 
+def even_hems(G, starts="sleeve", sigma=0.022, over=0.035):
+    """A short sleeve's hem is a stitched edge: it runs round the arm in one even curve and has no corner at the underarm seam."""
+    for i in [i for i, n in enumerate(G.names) if n.startswith(starts)]:
+        T = G.T[G.piece == i]
+        ends = np.unique(np.concatenate([e for k, e in G.edges.items() if k.startswith(G.names[i]) and k.endswith(":hem")]))
+        loops = [np.array(L) for L in boundary_loops(G.T)]
+        L = min(loops, key=lambda L: cKDTree(G.P0[ends]).query(G.P[L])[0].mean())
+        p = G.P[L]
+        gap = np.linalg.norm(np.roll(p, -1, 0) - p, axis=1)
+        s = np.cumsum(gap) - gap[0]
+        d = np.abs(s[:, None] - s[None])
+        d = np.minimum(d, gap.sum() - d)
+        k = np.exp(-0.5 * (d / sigma) ** 2) * np.minimum(gap, np.median(gap) * 3)
+        move = (k @ p) / k.sum(1, keepdims=True) - p
+        move *= 1 + 0.0 * s[:, None]
+        v = np.unique(T)
+        far, near = cKDTree(p).query(G.P[v], k=6)
+        w = 1 / (far + 1e-4)
+        m = (move[near] * w[..., None]).sum(1) / w.sum(1, keepdims=True)
+        c = np.clip(1 - far[:, 0] / over, 0, 1)
+        G.P[v] += m * (c * c * (3 - 2 * c))[:, None]
+    G.N = D.vertex_normals(G.P, G.T)
+
+
 def stand_off(P, T, onto, seats=(), deep=0.035, rounds=14, passes=3, log=None):
     """The fit, by signed distance: every cloth point that lies nearer than it may to what it is worn over (or inside it) goes
     out along the distance's gradient, its neighbours go with it, and after every light smoothing it is asked again.
@@ -1244,6 +1272,7 @@ def wrap_ready(G, out=0.0030, sleeves=0.0):
 def quilted(G, pitch=0.074, puff=0.0105, pucker=0.0019, skip=("stand",), seed=3):
     """A padded jacket: stitched through to its lining in level lines, full between them, drawn into small puckers along each."""
     rng = np.random.default_rng(seed)
+    deep = rng.random(64) * 6.28
     add, cnt = np.zeros(len(G.P)), np.zeros(len(G.P))
     for k, name in enumerate(G.names):
         m = np.flatnonzero(G.piece == k)
@@ -1254,8 +1283,10 @@ def quilted(G, pitch=0.074, puff=0.0105, pucker=0.0019, skip=("stand",), seed=3)
         full = puff * (0.45 if name in skip else 1.0) * (1 - (1 - f) ** 2.4) ** 0.62
         r = np.zeros_like(x)
         for j in range(6):                                                        # every line is drawn up in its own way
-            w, ph = 2 * np.pi / rng.uniform(0.009, 0.030), rng.random(64) * 6.28
-            r += np.sin(x * w + ph[line_.astype(int) % 64]) / (1 + 0.5 * j)
+            w, ph, ph2, k_ = 2 * np.pi / rng.uniform(0.009, 0.034), rng.random(64) * 6.28, rng.random(64) * 6.28, line_.astype(int) % 64
+            own = x * rng.uniform(0.82, 1.20, 64)[k_] + 0.0035 * np.sin(2 * np.pi * x / 0.083 + ph2[k_]) + 0.0016 * np.sin(2 * np.pi * x / 0.031 + 2 * ph2[k_])      # closer here, wider there
+            r += np.sin(own * w + ph[k_]) / (1 + 0.5 * j)
+        r *= 1 + 0.38 * np.sin(2 * np.pi * x / 0.127 + deep[line_.astype(int) % 64]) + 0.24 * np.sin(2 * np.pi * x / 0.049 + 3 * deep[line_.astype(int) % 64])      # deep in some places, nearly flat in others
         v = full + pucker * r * np.exp(-f / 0.35) * np.clip(f / 0.06, 0, 1)
         v = v * np.clip(G.K[m][:, :, 3] / 0.012, 0.15, 1) * np.clip(G.K[m][:, :, 2] / 0.010, 0.35, 1)      # thin at edges and seams
         np.add.at(add, G.T[m], v)
@@ -1731,6 +1762,63 @@ def legs_hang(G, joints, free=0.016):
     return said
 
 
+def legs_laid(G, joints, skin, low=0.050, top=0.30, over=0.16, seed=7, log=print):
+    """The last foot of a trouser leg laid round the shin again by its pattern, hanging straight down to the shoe: the drape
+    often leaves an end flattened, folded or standing off beside the boot. Above `top` metres from the hem the drape stays."""
+    rng, said = np.random.default_rng(seed), []
+    for sd in "lr":
+        C, F_ = np.array(joints[f"calf_{sd}"]), np.array(joints[f"foot_{sd}"])
+        half = {}
+        for piece in (f"front_{sd}", f"back_{sd}"):
+            m = np.flatnonzero(G.piece == G.names.index(piece))
+            v, first = np.unique(G.T[m].ravel(), return_index=True)
+            q = G.K[m][:, :, :2].reshape(-1, 2)[first]
+            y = q[:, 1] - q[:, 1].min()
+            at_ = np.arange(0.006, 0.50, 0.012)
+            lo, hi = (np.array([f(q[np.abs(y - a) < 0.012, 0]) for a in at_]) for f in (np.min, np.max))
+            a, b = np.interp(y, at_, lo), np.interp(y, at_, hi)
+            half[piece[:-2]] = (v, y, np.clip((q[:, 0] - a) / (b - a), 0, 1), b - a)
+        (vf, yf, uf, wf), (vb, yb, ub, wb) = half["front"], half["back"]
+        both, i, j = np.intersect1d(vf, vb, return_indices=True)
+        one = (uf[i] < 0.1) & (yf[i] < 0.45)
+        tf, tb = np.pi * uf, -np.pi * (ub if ub[j][one].mean() < 0.5 else 1 - ub)
+        new = ~np.isin(vb, vf)
+        v, y, th = np.r_[vf, vb[new]], np.r_[yf, yb[new]], np.r_[tf, tb[new]]
+        wide = np.interp(y, np.arange(0, 0.5, 0.02), [wf[np.abs(yf - a) < 0.02].mean() + wb[np.abs(yb - a) < 0.02].mean() for a in np.arange(0, 0.5, 0.02)])
+        bone = lambda z: C[:2] + (F_ - C)[:2] * np.clip((C[2] - z) / (C[2] - F_[2]), 0, 1.0)[:, None]      # noqa: E731
+        zs = np.arange(0.11, 0.44, 0.02)
+        mid = []
+        for z, b in zip(zs, bone(zs)):                             # the middle of the flesh, not of the bone
+            s = skin[(np.abs(skin[:, 2] - z) < 0.012) & (np.linalg.norm(skin[:, :2] - b, axis=1) < 0.085), :2]
+            mid.append((s.min(0) + s.max(0)) / 2 if len(s) > 8 else b)
+        mid = np.array(mid)
+        calf = mid[np.abs(zs - 0.32).argmin()]
+        axis = lambda z: np.stack([np.interp(z, zs, mid[:, k] * 0.65 + calf[k] * 0.35 * (zs < 0.32) + mid[:, k] * 0.35 * (zs >= 0.32)) for k in (0, 1)], 1)      # noqa: E731
+        P = G.P[v]
+        ring = (y > top) & (y < top + 0.10)
+        d = P[:, :2] - axis(P[:, 2])
+        now = np.arctan2(d[:, 1], d[:, 0])
+        z_ = {sg: np.exp(1j * (now - sg * th))[ring].sum() for sg in (1, -1)}
+        sg = max(z_, key=lambda k: abs(z_[k]))
+        phi = sg * th + np.angle(z_[sg])
+        y1 = top + 0.02
+        z1 = P[np.abs(y - y1) < 0.02, 2].mean()
+        s = min(1.0, (z1 - low) / y1)
+        z = z1 - (y1 - y) * s
+        front = np.cos(phi + np.pi / 2)                            # +1 at the shin, -1 at the calf
+        ph = rng.random(6) * 6.28
+        bend = (0.0024 + 0.05 * (1 - s)) * np.exp(-((y - 0.085) / 0.065) ** 2) * np.sin(2 * np.pi * y / 0.060 + 1.1 * np.sin(phi + ph[0]) + ph[1]) * (0.55 + 0.45 * front)
+        soft = 0.0030 * np.sin(2 * phi + ph[2] + 5 * y) + 0.0022 * np.sin(3 * phi + ph[3] - 7 * y) + 0.0012 * np.sin(5 * phi + ph[4] + 9 * y)
+        r = wide / (2 * np.pi) + bend + soft
+        aim = np.c_[axis(z) + r[:, None] * np.stack([np.cos(phi), np.sin(phi)], 1) + [0, 0.004], z + 0.004 * np.sin(phi + ph[5]) * np.clip(1 - y / 0.1, 0, 1)]
+        k = np.clip((top - y) / over, 0, 1)
+        k = (k * k * (3 - 2 * k))[:, None]
+        G.P[v] = (1 - k) * P + k * aim
+        said.append((round(1000 * float(np.median(np.linalg.norm(aim - P, axis=1)[y < 0.1]))), round(float(z.min()), 3)))
+    G.N = D.vertex_normals(G.P, G.T)
+    log(f"  trousers: the ends of the legs laid round the shins again (moved mm, height of the hem): {said}")
+
+
 def press_under(G, over, gap, most=None):
     was = G.P
     G.P = tuck(G.P, G.T, over, gap)
@@ -1833,6 +1921,8 @@ def outfit(cid, pose, names, name=None, log=print):
         if "folds" in how[n]:
             body_folds(G[n], joints, **how[n]["folds"])
             no_pits(G[n], log=log)
+        if how[n].get("short"):
+            even_hems(G[n])
         if "soft_heads" in how[n]:
             soft_heads(G[n], **how[n]["soft_heads"])
         if "neck_fair" in how[n]:                                # a clean neck line, lying on the skin
@@ -1869,6 +1959,8 @@ def outfit(cid, pose, names, name=None, log=print):
             standing = joints["thigh_l"][2] - joints["calf_l"][2] > 0.30
             if "coat" not in names:
                 log(f"  {n}: the ends of the legs went back over the shoes by {np.round(legs_hang(G[n], joints))} mm")
+            if standing and how[n].get("laid"):
+                legs_laid(G[n], joints, skin, low=how[n].get("low", 0.050), log=log)
             for o in on_feet:
                 was = G[n].P
                 G[n].P = lift_off(was, G[n].T, o, how[n].get("thick", 0.002) + 0.0025)
@@ -1969,7 +2061,7 @@ def outfit(cid, pose, names, name=None, log=print):
     for s in [*solids.values(), *outer_]:
         t, _ = s.ray(skin - N * 0.014, N, 0.10)
         hid |= t >= 0
-    hid &= cKDTree(skin[~hid]).query(skin)[0] > 0.032
+    hid &= cKDTree(skin[~hid]).query(skin)[0] > 0.045               # the skin goes on at least 4 cm inside every opening
     hand = np.zeros(len(skin), bool)
     for sd, sg in (("l", 1), ("r", -1)):
         E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
@@ -1987,7 +2079,9 @@ def outfit(cid, pose, names, name=None, log=print):
                 E, W = np.array(joints[f"lowerarm_{sd}"]), np.array(joints[f"hand_{sd}"])
                 d_ = unit(W - E)
                 t1 = np.percentile((G[n].P0[np.unique(np.concatenate(hem))] - W) @ d_, 10)
-                hid |= (w.arm[near] > 0.6) & (skin_a[:, 0] * sg > 0) & (((skin - W) @ d_ < t1 - 0.03) | (np.linalg.norm(skin - E, axis=1) < 0.09))
+                if t1 < -np.linalg.norm(W - E) * 0.75:             # a short sleeve: the whole forearm is seen, and what the cloth covers is known from the rays
+                    continue
+                hid |= (w.arm[near] > 0.6) & (skin_a[:, 0] * sg > 0) & (((skin - W) @ d_ < t1 - 0.045) | (np.linalg.norm(skin - E, axis=1) < 0.09))
         if how[n]["key"] == "trousers":
             hid |= (w.arm[near] < 0.4) & (skin_a[:, 2] > 0.21) & (skin_a[:, 2] < G[n].info["top"] - 0.02)
     for o in on_feet:                                              # a foot is inside its shoe whatever the rays say

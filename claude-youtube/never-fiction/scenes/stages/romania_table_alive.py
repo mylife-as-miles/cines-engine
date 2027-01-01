@@ -390,7 +390,7 @@ def screen(cam, item, layers, t, out, bright=1.0):
     M = cv2.getPerspectiveTransform(np.float32([(0, 0), (n, 0), (n, h), (0, h)]), np.float32([((p - a) * S, (q - c0) * S) for p, q in zip(x, y)]))
     im = cv2.warpPerspective(s, M, ((b - a) * S, (d - c0) * S), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     im = cv2.resize(im, (b - a, d - c0), interpolation=cv2.INTER_AREA)
-    out[c0:d, a:b] += disc_blur(im, c) * np.float32(item["strength"] * bright)
+    out[c0:d, a:b] += disc_blur(im, c) * np.float32(item.get("tint", (1.0, 1.0, 1.0))) * np.float32(item["strength"] * bright)
 
 
 DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke, "thread": thread, "screen": screen}

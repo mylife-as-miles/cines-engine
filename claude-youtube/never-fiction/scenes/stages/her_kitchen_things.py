@@ -75,8 +75,8 @@ def screen_mat():
     k.set_(b, spec=0.22)
     o = k.obj(nt)
     x, y, _ = k.xyz(nt, o)
-    smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.46, 0.66)
-    k.put(nt, k.ramp(nt, smear, 0.0, 1.0, 0.055, 0.24), b.inputs["Roughness"])
+    smear = k.ramp(nt, k.nz(nt, k.moved(nt, o, rot=(0, 0, 0.5)), 1.0, 4, 0.62, stretch=(70.0, 24.0, 1.0)), 0.40, 0.74)
+    k.put(nt, k.ramp(nt, smear, 0.0, 1.0, 0.050, 0.125), b.inputs["Roughness"])
 
     return m
 
@@ -341,7 +341,7 @@ def waiting(o):
     phone((x, y, z), t)
     a = math.radians(t)
     at = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y + u * math.sin(a) + v * math.cos(a), z + 0.0084 + 0.0008)
-    la.moving("screen", "phone_picture", at=(x, y, z + 0.0092), wide=0.07, low=-0.01, high=0.01, light="phone", strength=0.25, corners=[at(-0.0314, 0.0696), at(0.0314, 0.0696), at(0.0314, -0.0696), at(-0.0314, -0.0696)])
+    la.moving("screen", "phone_picture", at=(x, y, z + 0.0092), wide=0.07, low=-0.01, high=0.01, light="phone", strength=0.25, tint=[0.86, 1.0, 1.20], corners=[at(-0.0314, 0.0696), at(0.0314, 0.0696), at(0.0314, -0.0696), at(-0.0314, -0.0696)])
     k.empty("phone_mark", (x, y - 0.02, o(x, y) + 0.008))
 
 
