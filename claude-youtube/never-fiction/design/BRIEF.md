@@ -6,9 +6,17 @@ minutes. Everyone who works on this film reads this page, then `FACTS.md`, then 
 ## The story in four sentences
 
 In December 2025 a forensic science student set out to copy a television killer and murder a stranger without being
-caught. He had planned for weeks. It lasted five hours and twenty minutes, because of something he did not know: the
-woman he killed, Maria Saceanu, was expected home, and people had started looking for her. He wanted to be someone from
-television; she was a real person, and the film is hers.
+caught. He had planned for weeks. It lasted five hours and twenty minutes, because of two things he did not know:
+someone was waiting to hear from the woman he killed, Maria Saceanu, and had raised the alarm; and another guest had
+come back to the house. He wanted to be someone from television; she was a real person, and the film is hers.
+
+**How it really ran (judge, paragraphs 30 and 31; keep it exact).** Her partner was worried, a friend of hers called the
+police, and the police knew her car's number. Separately, the other guest sent photographs to the owner at about 2.20am,
+the owner called the police, and officers went in at about 2.40am. That call brought them to the door; the missing
+report and her car on the drive told them who she was. Nobody has published when the friend rang or what the police did
+with the number, so the film never says they were searching for the car, never puts a clock on her call, and never
+suggests anyone failed. The sentence to build to is the detective's: "whilst they were reporting her missing to the
+police ... she had been killed at that location."
 
 Her family's own words are the film's conscience: **"For my family this is not entertainment."** He turned a programme
 into a murder. We do not turn the murder back into a programme.

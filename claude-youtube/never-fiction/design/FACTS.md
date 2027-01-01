@@ -17,8 +17,8 @@ Court, 4 December 2026 (12 pages, paragraph numbers given; read in full). **CPS*
 | Lived near the property with her partner | J 15 |
 | Every year, at this time of year, she travelled to Romania to be with her family for Christmas | J 32 |
 | "She will never again be able to return home for Christmas", never marry or have children; "her father will never have the possibility of becoming a grandfather" | J 32 |
-| "She came to try to have all the things she never had when she was growing up. He took that away from her." "She was a survivor." Ina Suci, a friend and part of her partner's family (sources differ: partner's sister, or brother's partner) | CBS |
-| "For my family this is not entertainment, a headline. We are the ones who must continue living with the consequences." Ina Suci | CBS |
+| "She came to try to have all the things she never had when she was growing up. He took that away from her." "She was a survivor." Ina Suci, her partner's sister (best supported; CBS has it turned round, see `RESEARCH_RECORD.md` 6) | CBS |
+| "For my family this is not entertainment, a headline." and, printed apart from it, "We are the ones who must continue living with the consequences." Ina Suci | CBS |
 | "Maria was much-loved to her family and to her friends and to everyone that knew her, and she's really missed by everyone." "They've got a hole in their lives now where Maria was that they can never fill." Det Ch Insp Samantha Lewis | PA |
 | She advertised as a sex worker; that is how he found her. The judge: the nature of her work made her "uniquely vulnerable"; she was "an innocent stranger" who had done nothing wrong | J 5, 13, 14, 48 |
 | She fought: seven wounds to her left hand and four to her right, likely from trying to protect herself | J 19 |
@@ -62,8 +62,8 @@ Court, 4 December 2026 (12 pages, paragraph numbers given; read in full). **CPS*
 | | "I was attacked by a wild dog." Officer: "Where did you get the gaffer tape from?" "I brought it with me. It was in my car." Officer: "To be honest with you, your story doesn't quite check out." "I don't know if it was a wild dog or what happened. I don't know." | SWNS |
 | | At the hospital he keeps the lie up with paramedics, then tells a nurse he did it himself with a knife, and does not say how | J 28 |
 | the same hours | **What he did not know:** her partner had not heard from her and was worried; he contacted a friend of hers; the friend called the police. They had her car's registration | J 30 |
-| about 2.20am | The other guest, home early, finds blood in the hall and on the stairs, looks through a door left ajar, calls his girlfriend to fetch him, and sends the owner photographs | J 30 |
-| about 2.40am | The owner calls the police; officers go in and find her. She is soon identified by a tattoo, and by her car outside | J 31 |
+| about 2.20am | The other guest, who had been out for the night, comes back after he has left, finds blood in the hall and on the stairs, looks through a door left ajar, calls his girlfriend to fetch him, and sends the owner photographs | J 30 |
+| about 2.20am to 2.40am | The owner calls the police (about 2.20am by the police account); officers go in at about 2.40am and find her. She is soon identified by a tattoo, and by her car outside | J 31 |
 | 3.35am | From the hospital he books the same room for the next night: "I already have the keys and won't be needing checking, thank you" | J 29 |
 | 3.42am | Arrested on suspicion of murder, on a hospital trolley | J 31, SWNS |
 
