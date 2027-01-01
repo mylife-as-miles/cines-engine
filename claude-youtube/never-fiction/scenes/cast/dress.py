@@ -32,7 +32,7 @@ FABRIC = {
     "denim": dict(weave=("twill", 0.00100, 0.00014), slub=(0.004, 0.00008), rough=0.86, sheen=0.06, stitch=0.0065, fleck=0.12, seam=0.0016, melange=0.10),
     "shell": dict(weave=("plain", 0.0008, 0.00007), slub=(0.016, 0.00030), rough=0.76, sheen=0.0, stitch=0.0060, fleck=0.02, seam=0.0009),
     "padded": dict(weave=("plain", 0.00060, 0.00004), slub=(0.009, 0.00016), rough=0.64, sheen=0.0, stitch=None, fleck=0.02, seam=0.0012),
-    "tape": dict(weave=("plain", 0.0010, 0.00002), slub=None, rough=0.34, sheen=0.0, stitch=0.0025, fleck=0.0, seam=0.0, metal=0.55),
+    "tape": dict(weave=("plain", 0.0010, 0.00003), slub=None, rough=0.50, sheen=0.0, stitch=0.0020, fleck=0.0, seam=0.0, metal=0.35),
     "silk": dict(weave=("twill", 0.00070, 0.00010), slub=(0.02, 0.00004), rough=0.48, sheen=0.15, stitch=None, fleck=0.03, seam=0.0005),
     "leather": dict(weave=("grain", 0.0016, 0.00012), slub=(0.02, 0.0001), rough=0.45, sheen=0.0, stitch=0.0035, fleck=0.04, seam=0.0006),
     "button": dict(weave=None, slub=None, rough=0.32, sheen=0.0, stitch=None, fleck=0.0, seam=0.0),

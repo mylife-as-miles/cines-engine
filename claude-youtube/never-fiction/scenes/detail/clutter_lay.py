@@ -272,7 +272,7 @@ class Around:
         return Q.reshape(P.shape)
 
     # ------------------------------------------------ grains
-    def bits(self, name, n, at, far, sizes, material, flat=0.6, top=0.03, inside=None, keep=(), rough=0.35, detail=1, long=1.0, fall=1.0, plane=None, step=0.02):
+    def bits(self, name, n, at, far, sizes, material, flat=0.6, top=0.03, inside=None, keep=(), rough=0.24, detail=1, long=1.0, fall=1.0, plane=None, step=0.02):
         """n grains about `at`, most of them near it, none past 2.2 times `far` (a distance, or (along x, along y)). sizes: smallest and largest across;
         flat: height against width; long: some are this much longer than wide; fall: under 1 spreads them, over 1 heaps them."""
         from hospital_bay_kit import mesh

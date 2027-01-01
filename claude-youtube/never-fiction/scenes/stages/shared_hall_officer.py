@@ -3,10 +3,12 @@ last steps a little; he shifts his weight to the other foot and breathes; the pa
 
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- look  <out.png> [--res 640x360] [--spp 12] [--box x0,y0,x1,y1] [--pose 0]
     heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- plate <folder> 0|1 [--spp 24]        first and last picture, base and blue
+    heavy <bpy python> -I scenes/stages/shared_hall_officer.py -- hand  <folder>                      the hand with the torch anew, in both
     light <bpy python> -I scenes/stages/shared_hall_officer.py -- shape <folder>                       the place and him as triangles, no drawing
     heavy <graphics python> scenes/stages/shared_hall_officer.py film <folder> <out.mp4> [--seconds 6.1] [--still t out.png] [--sheet out.png]
 
-The film is made from two pictures, the first and the last: every picture between is found on the real shapes, each point of wall,
+<folder> lies under /home/user/cast (his shape does not belong in the project), with a copy of his file, so that all passes have the same man:
+CAST_OUT=<folder> for the Blender ones. The film is made from two pictures, the first and the last: every picture between is found on the real shapes, each point of wall,
 banister and officer looked up where it lies in the first and in the last, whichever sees it, and mixed. So the banister passes before
 the door as it must, and he moves as a body, not as a cut-out. way() is his movement, the same in Blender and here.
 """
@@ -19,9 +21,10 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 UP, LONG = 2.60, 5.40
 SPOT = (0.70, 4.92, 16.0)                                                                     # x, y, the way he faces (degrees right of +y)
-CAMS = (dict(loc=(1.62, 2.48, UP + 0.84), az=-9.5, el=0.0, lens=22, shift=-0.010), dict(loc=(1.605, 2.54, UP + 0.89), az=-9.5, el=0.0, lens=22, shift=-0.010))
-BASE = ("bulb", "pane", "street", "air", "line0", "line1", "line2", "rise_left", "rise_right")
-MIX = dict(rise_left=0.60, rise_right=0.20)
+CAMS = (dict(loc=(1.62, 2.48, UP + 0.84), az=-9.5, el=0.0, lens=22, shift=0.004), dict(loc=(1.605, 2.54, UP + 0.89), az=-9.5, el=0.0, lens=22, shift=0.004))
+BASE = ("bulb", "pane", "street", "air", "line0", "line1", "line2", "rise_left", "rise_right", "bounce")
+MIX = dict(rise_left=0.60, rise_right=0.20, bounce=1.0)
+HAND = (0.435, 0.405, 0.505, 0.545)                                                           # of the picture, from its top left
 BACK = 2.6                                                                                    # the silver bands in the blue light, white paper = 0.8
 step = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))          # noqa: E731
 
@@ -39,7 +42,7 @@ def way(P, s=0.0, breath=0.0, head=0.0):
     dz = s * 0.055 * np.clip(x, -0.3, 0.3) * step(0.80, 1.35, z) * (1 - step(1.50, 1.62, z))       # the shoulders level themselves against the hips
     dz = dz + 0.0055 * breath * step(1.02, 1.42, z)
     k = 1 + 0.012 * breath * step(1.0, 1.2, z) * (1 - step(1.42, 1.52, z))
-    w = np.radians(2.2 * s * step(0.95, 1.45, z) + (4.0 * head - 1.0 * s) * step(1.53, 1.66, z))   # a turn to his right: clockwise from above
+    w = np.radians(2.2 * s * step(0.95, 1.45, z) + (2.5 * head - 1.0 * s) * step(1.53, 1.66, z))   # a turn to his right: clockwise from above
     x, y = x * k, y * k
     x, y = np.cos(w) * x + np.sin(w) * y + dx, -np.sin(w) * x + np.cos(w) * y + dy
     z = z + dz
@@ -69,6 +72,11 @@ def scene(pose=0):
         g.obj("side_sill", g.mesh("side_sill", [(1.86, 4.30, UP + 0.0004), (2.10, 4.30, UP + 0.0004), (2.10, 5.20, UP + 0.0004), (1.86, 5.20, UP + 0.0004), (2.10, 4.30, UP + 0.3), (2.10, 5.20, UP + 0.3)],
                                   polys=[(0, 1, 2, 3), (1, 4, 5, 2)], mats=mm.carpet(kind="hall")))
     p = cast_link.place("officer_a", "stand", at="officer_a_spot")
+    near = g.area("bounce", (1.83, 4.15, UP + 1.15), (0.9, 1.3), 1.0, (0.86, 0.95, 1.0), (SPOT[0], SPOT[1], UP + 1.35), glossy=False)
+    near.light_linking.receiver_collection = bpy.data.collections.new("only him")                 # what the pale wall beside us gives back, on him alone: the walls have theirs already
+    for q in p.objects:
+        near.light_linking.receiver_collection.objects.link(q)
+    m.lt.group("bounce", near)
     p.torch(0)
     man = freeze(bpy, p)
     for o in p.objects:
@@ -92,7 +100,7 @@ def bands(bpy, back=None):
         geo = t.nodes.new("ShaderNodeNewGeometry")
         way_ = t.nodes.new("ShaderNodeVectorMath")
         way_.operation = "SUBTRACT"
-        way_.inputs[0].default_value = (0.80, 1.51, UP - 0.04)                                          # between the two lamps of SWEEP
+        way_.inputs[0].default_value = (1.27, 2.02, UP - 0.03)                                          # between the two lamps of SWEEP
         t.links.new(geo.outputs["Position"], way_.inputs[1])
         one = t.nodes.new("ShaderNodeVectorMath")
         one.operation = "NORMALIZE"
@@ -100,13 +108,13 @@ def bands(bpy, back=None):
         d, g, a, out = (t.nodes.new(k) for k in ("ShaderNodeBsdfDiffuse", "ShaderNodeBsdfDiffuse", "ShaderNodeMixShader", "ShaderNodeOutputMaterial"))
         d.name, a.name = "back", "how"
         t.links.new(one.outputs[0], d.inputs["Normal"])
-        g.inputs["Color"].default_value = (0.34, 0.36, 0.38, 1)
+        g.inputs["Color"].default_value = (0.15, 0.16, 0.17, 1)
         t.links.new(g.outputs[0], a.inputs[1])
         t.links.new(d.outputs[0], a.inputs[2])
         t.links.new(a.outputs[0], out.inputs["Surface"])
     t = mt.node_tree.nodes
     t["back"].inputs["Color"].default_value = (*((back or 0.45),) * 3, 1)
-    t["how"].inputs["Fac"].default_value = 0.85 if back else 0.15
+    t["how"].inputs["Fac"].default_value = 0.85 if back else 0.10
     return mt
 
 
@@ -136,6 +144,9 @@ def freeze(bpy, p):
     for o in fresh:
         if o.name.startswith("Slouch knit"):
             trim(bpy, o, jacket, J)
+    for o in fresh:
+        if o.name == "officer_a_jacket":
+            under_bands(o, [q for q in fresh if "_tape_" in q.name], np.array(p.root.matrix_world)[:3, 3], J)
     for o, (d, M) in fresh.items():
         A = np.array(M)
         q = points(o) if o.type == "MESH" else d @ A[:3, :3].T + A[:3, 3]
@@ -148,6 +159,39 @@ def points(o):
     o.data.vertices.foreach_get("co", q)
     A = np.array(o.matrix_world)
     return q.reshape(-1, 3) @ A[:3, :3].T + A[:3, 3]
+
+
+def under_bands(jacket, bands_, root, J):
+    """No fold of the jacket may come through a silver band: what stands above a band goes three millimetres under it."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    P = points(jacket)
+    for o in bands_:
+        B = points(o)
+        t = BVHTree.FromPolygons([Vector(v) for v in B], [tuple(f.vertices) for f in o.data.polygons])
+        d = o.name.rsplit("_", 1)[1]
+        if "sleeve" in o.name:
+            a, n = J["lowerarm_" + d], J["hand_" + d] - J["lowerarm_" + d]
+        else:
+            a, n = root, np.array((0.0, 0.0, 1.0))
+        n = n / np.linalg.norm(n)
+        lo, hi, moved = B.min(0) - 0.025, B.max(0) + 0.025, 0
+        for i in np.flatnonzero(np.all((P > lo) & (P < hi), axis=1)):
+            at, nor, _, far = t.find_nearest(Vector(P[i]), 0.022)
+            if at is None:
+                continue
+            at, nor = np.array(at), np.array(nor)
+            out = at - a - ((at - a) @ n) * n
+            nor = nor if nor @ out > 0 else -nor
+            v = P[i] - at
+            h = v @ nor
+            if h > -0.003 and np.linalg.norm(v - h * nor) < 0.0015:
+                P[i] += nor * (-0.003 - h)
+                moved += 1
+        print(f"  {o.name}: {moved} points of the jacket laid under it", flush=True)
+    A = np.linalg.inv(np.array(jacket.matrix_world))
+    jacket.data.vertices.foreach_set("co", (P @ A[:3, :3].T + A[:3, 3]).astype(np.float32).ravel())
+    jacket.data.update()
 
 
 def trim(bpy, o, jacket, J):
@@ -170,7 +214,7 @@ def trim(bpy, o, jacket, J):
         hem = np.percentile(t[arm], 99.7)
         wide = np.percentile(r[arm & (t > hem - 0.02)], 30)
         t, r, c = polar(P)
-        k = (t > hem - 0.030) & (r < 0.12) & (t < L + 0.16)
+        k = (t > hem - 0.030) & (r < 0.12) & (t < (L + 0.16 if d == "l" else -9))                      # the right wrist is bare: the cuff hung over the hand that holds the torch
         most = np.where(t < hem + 0.004, wide * 0.86, wide * 0.86 + (t - hem - 0.004) * 0.35)
         f = np.minimum(1.0, most / np.maximum(r, 1e-6))
         P = np.where(k[:, None], c + (P - c) * f[:, None], P)
@@ -236,6 +280,17 @@ def blender(a):
         return shape(bpy, man, a[1])
     res = tuple(int(v) for v in o("--res", "1280x720" if a[0] == "plate" else "640x360").split("x"))
     spp = int(o("--spp", 24 if a[0] == "plate" else 12))
+    if a[0] == "hand":                                                                              # the hand with the torch alone, laid into both plates
+        os.environ["LAYERS_DIR"] = os.path.abspath(a[1])
+        for i in (0, 1):
+            move(man, **POSES[i])
+            camera(bpy, sk, CAMS[i])
+            bands(bpy)
+            draw(bpy, m, BASE, (1280, 720), 24, keep=f"him_hand_base{i}", box=HAND)
+            bands(bpy, BACK)
+            draw(bpy, m, m.SWEEP, (1280, 720), 24, keep=f"him_hand_blue{i}", box=HAND)
+        print("OFFICER hand", flush=True)
+        return
     if a[0] == "plate":
         os.environ["LAYERS_DIR"] = os.path.abspath(a[1])
         draw(bpy, m, BASE, res, spp, keep=f"him_base{pose}")
@@ -244,12 +299,15 @@ def blender(a):
         print("OFFICER plate", pose, flush=True)
         return
     box = tuple(float(v) for v in o("--box", "0.2,0,0.72,1").split(","))
-    L = draw(bpy, m, BASE, res, spp, box=box)
-    m.lt.develop(L, dict(MIX), a[1].replace(".png", "_dark.png"), 0.0)
+    if "--base" in a:                                                                              # the base light of an earlier look, only the blue anew
+        L = {k: v for k, v in np.load(o("--base", "")).items() if not k.startswith("sweep")}
+    else:
+        L = draw(bpy, m, BASE, res, spp, box=box)
+        m.lt.develop(L, dict(MIX), a[1].replace(".png", "_dark.png"), 0.0)
     bands(bpy, BACK)
-    L.update(draw(bpy, m, ("sweepa2", "sweepa3", "sweepb5"), res, max(spp // 2, 4), box=box))
+    L.update(draw(bpy, m, ("sweepa1", "sweepa3", "sweepa5", "sweepb3"), res, max(spp // 2, 4), box=box))
     np.savez(a[1].replace(".png", ".npz"), **L)
-    m.lt.develop(L, dict(MIX, sweepb5=0.1), a[1], 0.0)
+    m.lt.develop(L, dict(MIX, sweepa1=0.3, sweepa5=0.3, sweepb3=0.1), a[1], 0.0)
     print("OFFICER look", a[1], flush=True)
 
 
@@ -271,7 +329,7 @@ def shape(bpy, man, folder):
         T.append(t.reshape(-1, 3) + k)
         k += len(V[-1])
         e.to_mesh_clear()
-    V, T, MV, MT, k = np.concatenate(V).astype(np.float32), np.concatenate(T), [], [], 0
+    V, T, MV, MT, MK, k = np.concatenate(V).astype(np.float32), np.concatenate(T), [], [], [], 0
     eye = np.array(CAMS[0]["loc"])
     for o, _, _ in man:
         if o.type == "MESH":
@@ -300,9 +358,10 @@ def shape(bpy, man, folder):
         print(f"  {o.name}: {len(P)} points", flush=True)
         MV.append(P)
         MT.append(t + k)
+        MK.append(np.full(len(t), 1 if "_tape_" in o.name else 2 if "torch" in o.name else 3 if "body" in o.name else 0, np.uint8))      # silver, torch, skin: for the grey picture
         k += len(P)
     os.makedirs(folder, exist_ok=True)
-    np.savez(os.path.join(folder, "him_shape.npz"), V=V, T=T, MV=np.concatenate(MV).astype(np.float32), MT=np.concatenate(MT))
+    np.savez(os.path.join(folder, "him_shape.npz"), V=V, T=T, MV=np.concatenate(MV).astype(np.float32), MT=np.concatenate(MT), MK=np.concatenate(MK))
     print(f"OFFICER shape: place {len(T)}, man {sum(map(len, MT))} triangles", flush=True)
 
 

@@ -46,7 +46,7 @@ def student_room(cam=None):
     a.bits("desk crumbs", 60, (1.440, 3.455, z), (0.120, 0.028), (0.0005, 0.0026), t.M("crumb"))
     # the floor: the charger by the chair, what fell, dust where nobody vacuums
     a, z = Around("student_room", (0.0, 1.60, -0.02), (W, D, 0.45), real), 0.0
-    plug(a, "floor charger", (0.865, 3.150), z, rz=-28, at=(0.985, 2.985), R=0.046, loops=3.4, out=((1.080, 2.875), (1.150, 2.895)), seed=5)
+    plug(a, "floor charger", (0.865, 3.150), z, rz=138, at=(0.985, 2.985), R=0.046, loops=3.4, out=((1.080, 2.875), (1.150, 2.895)), seed=5)
     a.put(t.pencil("lost pencil", 0.096, "pencil blue"), (1.250, 3.560, z), rz=35, reach=0.02)
     a.bits("floor crumbs", 70, (1.300, 2.620, z), (0.170, 0.150), (0.0008, 0.0040), t.M("crumb"))
     for k, (x, n) in enumerate(((0.10, 90), (0.93, 120), (1.32, 70), (1.88, 110), (2.72, 120), (2.96, 80))):
@@ -156,15 +156,6 @@ def teaching_lab(cam=None):
     a.bits("lab grit", 110, (0.75, 2.60, z), (0.28, 1.10), (0.0007, 0.0032), t.M("grit"), step=0.005, fall=0.8)
 
 
-def plain_room(cam=None):
-    """A rented room, cleaned for the next guest: only the lint a vacuum leaves along the skirting."""
-    W, D = 3.35, 3.15
-    a, z = Around("plain_room", (0.3, 0.9, -0.03), (W, D, 0.14)), 0.0
-    for k, (x, y) in enumerate(((2.10, D - 0.022), (2.73, D - 0.022), (W - 0.56, 1.990))):
-        t.fluff(a, f"room fluff {k + 1}", (x, y), z, (0.030, 0.012, 0.007), 90)
-    a.bits("room lint", 26, (2.05, D - 0.07, z), (0.45, 0.05), (0.0010, 0.0034), t.M("fluff"), flat=0.35, long=2.0, fall=0.7, step=0.006)
-
-
 def shared_hall(cam=None):
     """A hall floor and nothing else: grit in the door mat, lint on the carpet upstairs."""
     UP, L = 2.60, 5.40
@@ -178,4 +169,5 @@ def shared_hall(cam=None):
 
 
 PLACES = {"student_room": student_room, "her_kitchen": her_kitchen, "friend_room": friend_room, "suitcase_hall": suitcase_hall, "lockers": lockers,
-          "teaching_lab": teaching_lab, "plain_room": plain_room, "shared_hall": shared_hall}
+          "teaching_lab": teaching_lab, "shared_hall": shared_hall}
+# plain_room and evidence_table have nothing: the one camera of the rented room never looks at its floor, and the table of the record is tidy

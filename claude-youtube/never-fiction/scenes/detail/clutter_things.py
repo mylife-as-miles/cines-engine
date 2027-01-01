@@ -16,7 +16,7 @@ PALETTE = {  # name: kind, colour (linear), roughness
     "pencil black": ("plastic", (0.014, 0.015, 0.018), 0.22), "pencil blue": ("plastic", (0.025, 0.060, 0.130), 0.24), "pencil dip": ("plastic", (0.300, 0.310, 0.300), 0.30),
     "pen cap": ("plastic", (0.018, 0.030, 0.085), 0.30), "rubber grey": ("plastic", (0.360, 0.365, 0.350), 0.85), "band": ("plastic", (0.330, 0.215, 0.120), 0.62),
     "wire": ("metal", (0.52, 0.53, 0.54), 0.24), "copper coin": ("metal", (0.270, 0.125, 0.070), 0.42), "nickel coin": ("metal", (0.460, 0.455, 0.430), 0.34), "key steel": ("metal", (0.420, 0.410, 0.380), 0.30),
-    "key brass": ("metal", (0.400, 0.300, 0.130), 0.34), "cable black": ("plastic", (0.016, 0.017, 0.019), 0.48), "cable white": ("plastic", (0.480, 0.485, 0.465), 0.45), "plug black": ("plastic", (0.018, 0.019, 0.021), 0.40),
+    "cable black": ("plastic", (0.016, 0.017, 0.019), 0.48), "cable white": ("plastic", (0.480, 0.485, 0.465), 0.45), "plug black": ("plastic", (0.018, 0.019, 0.021), 0.40),
     "plug white": ("plastic", (0.500, 0.505, 0.485), 0.38), "cord": ("cloth", (0.030, 0.038, 0.050), 0.95), "hair tie": ("cloth", (0.040, 0.026, 0.030), 0.95), "lens cloth": ("cloth", (0.110, 0.125, 0.140), 0.95),
     "tea towel": ("cloth", (0.420, 0.400, 0.350), 0.95), "beech": ("plastic", (0.330, 0.190, 0.095), 0.70), "crumb": ("plastic", (0.300, 0.190, 0.095), 0.95), "crumb dark": ("plastic", (0.120, 0.070, 0.035), 0.95),
     "earth": ("plastic", (0.028, 0.020, 0.015), 0.98), "grit": ("plastic", (0.150, 0.140, 0.125), 0.95), "fluff": ("cloth", (0.165, 0.165, 0.165), 1.0), "card": ("plastic", (0.300, 0.310, 0.300), 0.75),
@@ -199,7 +199,7 @@ def wall_plug(name="wall plug", colour="plug black"):
     rbox("plug face", (0.004, 0.047, 0.043), (0.0160, 0, 0.023), M(colour), 0.0015, 3, parent=h)
     for y, z, s in ((-0.0111, 0.012, (0.0177, 0.0064, 0.0040)), (-0.0111, 0.034, (0.0177, 0.0064, 0.0040)), (0.0112, 0.023, (0.0227, 0.0080, 0.0040))):
         y_, z_ = y, z
-        rbox("pin", (s[0], s[2] if s[0] > 0.02 else s[1], s[1] if s[0] > 0.02 else s[2]), (0.0180 + s[0] / 2, y_, z_), M("key brass"), 0.0005, 2, parent=h)
+        rbox("pin", (s[0], s[2] if s[0] > 0.02 else s[1], s[1] if s[0] > 0.02 else s[2]), (0.0180 + s[0] / 2, y_, z_), M("key steel"), 0.0005, 2, parent=h)
         rbox("pin sleeve", (0.009, (s[2] if s[0] > 0.02 else s[1]) + 0.0003, (s[1] if s[0] > 0.02 else s[2]) + 0.0003), (0.0225, y_, z_), M("plug black"), 0.0005, 2, parent=h)
     rbox("plug grip", (0.014, 0.0120, 0.0070), (-0.021, 0, 0.024), M(colour.replace("plug", "cable")), 0.0026, 4, parent=h)
     return h
@@ -283,9 +283,10 @@ def pod(name="honesty pod", L=0.034, W=0.026, m="honesty"):
     """The silver skin of a honesty seed: a flat oval, its rim a thread, its face not quite flat."""
     N = Noise(len(name) * 7 + int(L * 1e4))
     R, n = [], 40
-    for f in (0.02, 0.3, 0.55, 0.78, 0.93, 1.0):
+    for f in (0.0001, 0.3, 0.55, 0.78, 0.93, 1.0):
         th = np.linspace(0, 2 * math.pi, n, endpoint=False)
-        x, y = L / 2 * f * np.cos(th), W / 2 * f * np.sin(th)
+        edge = 1 + 0.05 * np.array([N(3 * math.cos(a), 3 * math.sin(a)) for a in th]) + 0.10 * np.maximum(0, np.cos(th)) ** 24
+        x, y = L / 2 * f * np.cos(th) * edge, W / 2 * f * np.sin(th) * edge
         R.append(np.column_stack([x, y, 0.0011 * f ** 2 * (1 + np.cos(th)) + 0.0006 * np.array([N(a * 90, b * 90) + 1 for a, b in zip(x, y)]) * f]))
     o = mesh(name, np.concatenate(R), quads(len(R), n, wrap_u=True), M(m), smooth=60)
     low = min(float(r[:, 2].min()) for r in R)
@@ -339,7 +340,7 @@ def key(name, m="key steel", seed=1, L=0.052, bow=0.0120):
     return o
 
 
-def keys_on_hook(name, at, out, side, metal=0.0042, drop=0.060, metals=("key steel", "key brass"), seed=3, tag=None):
+def keys_on_hook(name, at, out, side, metal=0.0042, drop=0.060, metals=("key steel", "key steel"), seed=3, tag=None):
     """Two keys on a ring on a loop of cord, hung over a hook. at: the lowest point of the hook's hollow, top of the metal (a bar of radius `metal`); out: from the wall to the room;
     side: along the wall. All of it hangs straight down, so nothing leans on anything but the cord on the hook."""
     o_, s_, up = V3(*out).normalized(), V3(*side).normalized(), V3(0, 0, 1)
@@ -374,27 +375,28 @@ def keys_on_hook(name, at, out, side, metal=0.0042, drop=0.060, metals=("key ste
 
 # ---------------------------------------------------------------- what gathers by itself
 def fluff(a, name, at, z, size=(0.022, 0.014, 0.008), n=90):
-    """Dust that has rolled itself together: hairs and lint, more air than anything; pressed against whatever stopped it."""
+    """Dust that has rolled itself together: curled hairs and lint, more air than anything; pressed against whatever stopped it."""
     g = np.random.RandomState(a.rng(name).randrange(2 ** 31))
-    V, F, k = [], [], 0
-    for _ in range(n):
-        c = g.normal(0, 0.42, 3) * (size[0] / 2, size[1] / 2, size[2] / 2)
-        L, t = g.uniform(0.006, 0.022), g.uniform(0, 2 * math.pi)
-        d = np.array([math.cos(t), math.sin(t), g.uniform(-0.25, 0.25)])
-        P, bend = [c], g.uniform(-60, 60)
-        for _ in range(9):
-            t += bend * L / 9 + g.normal(0, 0.25)
-            d = np.array([math.cos(t), math.sin(t), d[2] * 0.8 + g.normal(0, 0.12)])
-            P.append(P[-1] + d * L / 9)
+    V, F, k, half = [], [], 0, np.array(size) / 2
+    for _ in range(int(n * 1.7)):
+        c = g.normal(0, 0.40, 3)
+        L, t, bend, tilt = g.uniform(0.008, 0.026), g.uniform(0, 2 * math.pi), g.uniform(-230, 230), g.uniform(-0.3, 0.3)
+        P, lim = [c * half], 1.45 * g.uniform(0.12, 1.0) ** 0.5                     # some hairs stay deep in, a few stand out: no hard edge
+        for _ in range(11):
+            t += bend * L / 11 + g.normal(0, 0.22)
+            tilt = 0.8 * tilt + g.normal(0, 0.15)
+            p = P[-1] + np.array([math.cos(t), math.sin(t), tilt]) * L / 11
+            out = np.linalg.norm(p / half)
+            P.append(p * (1 if out < lim else 0.5 + 0.5 * lim / out))            # what rolls on a floor keeps its hairs in
         P = np.array(P)
-        P[:, 2] = np.abs(P[:, 2] + size[2] * 0.35)
-        r = g.uniform(0.00005, 0.00012)
+        P[:, 2] = np.abs(P[:, 2] + half[2] * 0.7)
+        r = g.uniform(0.00003, 0.00008)
         for p in P:
             V += [p + (r, 0, 0), p + (-r * 0.5, r * 0.87, 0), p + (-r * 0.5, 0, r)]
-        for i in range(9):
+        for i in range(11):
             for j in range(3):
                 F.append((k + 3 * i + j, k + 3 * i + (j + 1) % 3, k + 3 * i + 3 + (j + 1) % 3, k + 3 * i + 3 + j))
-        k += 30
+        k += 36
     V = np.array(V)
     V[:, 2] = np.maximum(V[:, 2], 0) + a.heights(V[:1] * 0 + (at[0], at[1], 0), z + 0.03)[0] + 0.00005
     V[:, :2] += at[:2]

@@ -16,7 +16,7 @@ cut in two: [whole=9.6,2.875] this clip is the part of one way of 9.6 s that beg
 
 What else may move: [sway=lace:0.022] a plane that hangs breathes, its foot by so many metres; [draws=candle_a:0.16@1.5+3] a flame draws itself up once; [burn=candle_her:0.05] a candle grows shorter by so
 much over the shot and its light comes from lower down; [slide=sun] the light goes from <sun>_1 over <sun> to <sun>_3; [car=0.4 car_for=3 car_gain=1]
-a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz).
+a light goes by outside (her_kitchen_sweep.py, from <x>.sweep.npz); [hum=0.02 swing=0.5] the lamp over the table is never quite even and never quite still.
 """
 import json
 import math
@@ -31,6 +31,7 @@ import romania_table_alive as live  # noqa: E402
 import romania_table_layers as lay  # noqa: E402
 
 cv2 = live.cv2
+HANGS = ("lamp", "lamp_2", "bounce")
 K = 60.0                                                           # light is laid on the frame as the eye sees it (its logarithm): no rings round small lights
 
 
@@ -113,7 +114,7 @@ class Planes:
 
 
 class Way:
-    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None):
+    def __init__(s, P, size, move=None, gains=None, vary=(), but=(), sway=None, burn=None, slide=(), passing=None, hum=0.0, swing=0.0):
         """move: push, arc, rise, truck, lift, hold; vary: groups whose gain changes in the shot; but: planes left out; sway {plane: metres};
         burn {candle: metres}; slide: lamps that wander from <n>_1 to <n>_3; passing(seconds since the start): more light, seen from the picture's own
         place (h, w, 3) or None, with passing.depth."""
@@ -127,6 +128,10 @@ class Way:
         for n in s.burn:
             s.gains[n + "_3"] = s.gains.get(n, 1.0)
             vary = (*vary, n + "_3")
+        s.hum, s.swing = hum, swing
+        if hum or swing:
+            vary = (*vary, *HANGS)
+        vary = (*vary, *(n + "_2" for n in vary))
         flick = set(live.breath(s.meta, 0.0))
         g = lambda n: np.broadcast_to(np.asarray(live.gain_of(s.gains, n), np.float32), (3,))
         s.over = float(s.meta.get("over", 1.0))
@@ -254,6 +259,10 @@ class Way:
         coded, over = kernels()
         now = {**s.gains, **(gains or {})}
         flick = live.breath(s.meta, t)
+        if s.hum or s.swing:                                       # a lamp on its flex: its light is never quite even, and it has not quite stopped swinging (from one of its two places to the other)
+            a, b = 1 + s.hum * live.wander(t, 0.55, 17), s.swing * math.sin(2 * math.pi * t / 2.05 + 0.4) * (0.8 + 0.2 * live.wander(t, 0.2, 5))
+            for n in HANGS:
+                flick[n] = a * (1 + (b if n == "lamp" else -b if n == "lamp_2" else 0.0))
         was_ = lambda n: np.broadcast_to(np.asarray(live.gain_of(s.gains, n), np.float32), (3,))
         for n in s.slide:
             for q, at in (("_1", 0.0), ("", 0.5), ("_3", 1.0)):
@@ -403,13 +412,16 @@ def main(argv):
     if "car" in arg:
         import her_kitchen_sweep as sweep
         passing = sweep.passing(src.replace(".planes.npz", ".sweep.npz"), float(arg.pop("car")), take("car_for", 3.4), take("car_gain", 0.5), arg.pop("car_way", ""))
+    hum, swing = float(arg.pop("hum", 0.0)), float(arg.pop("swing", 0.0))
+    if swing and not any("lamp_2" in p["groups"] for p in P.meta["planes"]):      # a picture from before the lamp was a pair
+        swing = 0.0
     timed, base = {}, {}
     for n, v in arg.items():
         if ">" in v:
             timed[n], base[n] = travels(v)
         else:
             base[n] = num(v)
-    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing)
+    W = Way(P, size, move, {**gains, **base}, tuple(timed), but, sway, burn, slide, passing, hum, swing)
     at = (lambda s, x: {n: f(s, x) for n, f in timed.items()}) if timed else None
     if dst.endswith(".mp4"):
         film(W, dst, secs, fps, t, a0, a1, at, ex, ends=ends, whole=whole)

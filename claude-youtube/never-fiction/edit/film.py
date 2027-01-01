@@ -213,11 +213,13 @@ def layers(vf, n, size):
 
 def waits(s):
     """Why a shot is not final yet, or nothing. edit/waiting.json: {shot: "YYYY-MM-DD HH:MM" (UTC)}: what is older than this is an old version;
-    {shot: "clip"}: it is being filmed, a still will not do."""
-    p, old = s["picture"], C.load(os.path.join(HERE, "waiting.json"), {}).get(s["id"])
+    {shot: "clip"}: it is being filmed, a still will not do; {shot: "clip YYYY-MM-DD HH:MM"}: both.
+    "for the rhythm only": {shot: a rejected clip}, used by `opening.sh now` and nothing else."""
+    p, rule = s["picture"], C.load(os.path.join(HERE, "waiting.json"), {}).get(s["id"]) or ""
     if p["source"] == "real": return None
     if p["source"] not in "ab": return "no final picture yet" + (f" (now: {p['file']})" if p.get("file") else "")
-    if old == "clip": return None if p["source"] == "a" else "it is being filmed: no clip yet"
+    if rule.startswith("clip") and p["source"] != "a": return "it is being filmed: no clip yet"
+    old = rule.removeprefix("clip").strip()
     if old and os.path.getmtime(P(p["file"])) < calendar.timegm(time.strptime(old, "%Y-%m-%d %H:%M")): return f"{p['file']} is the old version"
     if p["source"] == "b" and not p.get("depth") and s["place"] != "photo": return f"{p['file']} has no depth"
 
@@ -285,6 +287,10 @@ def main():
     size = tuple(int(v) for v in a.size.split("x")); only = set(a.only.split(",")) if a.only else None
     subprocess.run([sys.executable, os.path.join(HERE, "cut.py")] + (["--as-planned"] if a.as_planned else []), check=True)
     cut = C.load(P("out/edit/cut_planned.json") if a.as_planned else os.path.join(HERE, "cut.json"))
+    if os.path.basename(a.out or "").startswith("opening_now"):          # never sent on: there a rejected clip may hold the place of its shot, for the rhythm
+        for s in cut["shots"]:
+            f = C.load(os.path.join(HERE, "waiting.json"), {}).get("for the rhythm only", {}).get(s["id"])
+            if f and s["picture"]["source"] != "a" and os.path.exists(P(f)): s["picture"] = dict(source="a", file=f, own=True); print(f"{s['id']}: {f}, for the rhythm only")
     take = shots_of(cut, a.a, a.b, only)
     if a.look: look(cut, take, size, a.look); return
     if a.final:

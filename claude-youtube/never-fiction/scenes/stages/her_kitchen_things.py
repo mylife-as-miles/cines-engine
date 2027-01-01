@@ -663,7 +663,9 @@ def pendant(watts=17.0):
     b = k.mesh("pendant_bulb", *k.ball_geo(0.029, 28, 18), M["pendant bulb"])
     b.location = (x, y, zb + 0.112)
     b.visible_shadow = b.visible_diffuse = False
-    return k.light("pendant_light", "POINT", (x, y, zb + 0.108), GOLD, watts, shadow_soft_size=0.030)
+    for n, s in (("pendant_light", -1), ("pendant_light2", 1)):    # the same lamp at two places a finger apart: it hangs, and the desk can let it swing between them
+        o = k.light(n, "POINT", (x + 0.0062 * s, y + 0.0035 * s, zb + 0.108), GOLD, watts / 2, shadow_soft_size=0.030)
+    return o
 
 
 CARDIGAN = [(-0.262, 0.0), (0.262, 0.0), (0.258, 0.400), (0.452, 0.1425), (0.548, 0.1975), (0.232, 0.612), (0.085, 0.648), (0.050, 0.622), (0.0, 0.612), (-0.050, 0.622), (-0.085, 0.648), (-0.232, 0.612), (-0.548, 0.1975), (-0.452, 0.1425), (-0.258, 0.400)]
@@ -752,6 +754,7 @@ def chairs():
     t = room.TABLE["at"]
     ware.chair("k_chair_hers", (t[0] + 0.005, t[1] + 0.620), 180, "table leg", "table top", slats=4, high=0.93)
     cardigan((t[0] + 0.005, t[1] + 0.620), 180)
+    la.moving("thread", "cardigan_thread", at=(-0.752, 0.4625, 0.4085), wide=0.03, low=-0.05, high=0.0, seed=2)      # a loose end at the cuff
     k.only("sat", lambda: ware.chair("k_chair_sat", (-0.426, -0.124), -15, "table leg", "table top", slats=4, high=0.93))
     k.only("night dusk street -reach -sat", lambda: ware.chair("k_chair_other", (t[0] + 0.235, t[1] - 0.730), -28, "table leg", "table top", slats=4, high=0.93))
     k.only("reach set", lambda: ware.chair("k_chair_hers_now", (-1.030, -0.985), 0, "table leg", "table top", slats=4, high=0.93))

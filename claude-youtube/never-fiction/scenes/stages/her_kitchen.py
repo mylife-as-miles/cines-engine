@@ -59,7 +59,7 @@ CAMERAS["wide"].update(planes=(_out, _room, _washing, _chair, _table, _things, (
 CAMERAS["day"] = {n: v for n, v in CAMERAS["place"].items() if n != "planes"}      # 3.01a, the camera stands still: day, dusk and night go over the same table
 for _n in ("ceiling", "day"):             # a light goes by outside, a car's or the sun's (her_kitchen_sweep)
     CAMERAS[_n]["sweep"] = ((-1.5, 1.5), (-2.1, 1.75), (-0.05, 2.45))
-GROUPS = [("k_pane", "shade"), ("far_light_1", "street"), ("far_light_2", "homes"), ("pendant", "lamp"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
+GROUPS = [("k_pane", "shade"), ("far_light_1", "street"), ("far_light_2", "homes"), ("pendant_light2", "lamp_2"), ("pendant_light", "lamp"), ("pendant", "bounce"), ("lamp_bounce", "bounce"), ("street_shade", "shade"), ("blue_air", "shade"), ("night_back", "sky"), ("sky_over_road", "sky"), ("t_curtain", "homes"), ("t_fanlight", "homes"),
           ("lamp_glass", "street"), ("street_lamp", "street"), ("front_lamp", "street"), ("headlight", "head"), ("phone_pool", "pool"), ("phone", "phone")]
 GAINS = {"night": {"sky": 0.10, "shade": 1.0, "street": 1.0, "homes": 1.0, "phone": 0.0, "pool": 0.0, "head": 0.0},
          "dusk": {"lamp": 0.85, "bounce": 0.85, "sky": 1.0, "shade": 2.2, "street": 0.5, "homes": 0.8, "phone": 0.0, "pool": 0.0, "head": 0.0}}

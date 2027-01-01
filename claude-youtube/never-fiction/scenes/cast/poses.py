@@ -357,9 +357,9 @@ def lab_breath(sk):
     return Pose(st, [f"{b}_{sd}" for b in ("upperarm", "lowerarm", "hand") for sd in "lr"], hands_stay(s0), spec["digits"], 0.62, "ring", lab_breath.__doc__, spec["props"])
 
 
-def other_foot(sk):
+def other_foot(sk, cid="student"):
     """Standing still: a breath, and a little of the weight goes to the other foot."""
-    spec, a, s0 = first(sk, "student", "stand")
+    spec, a, s0 = first(sk, cid, "stand")
     go = np.array([0.028, -0.006, 0.0])
     st = moved(a, pelvis=(1, 2.2, 0), spine_02=(0, -1.0, 0), spine_04=(0, -0.9, 0.5), spine_05=(0, 0, 0.6), clavicle_l=(0, -1.5, 0), clavicle_r=(0, -1.5, 0), head=(4, 0, -2))
     want = []
@@ -367,7 +367,7 @@ def other_foot(sk):
         want += [point(place_of(f"foot_{sd}"), lambda s, sd=sd: np.r_[s0.at(f"foot_{sd}")[:2] - go[:2], s.at(f"foot_{sd}")[2]], 0.002), pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, -1, 0)), s0.turn(f"foot_{sd}", (0, -1, 0)), 1.5),
                  pointing(lambda s, sd=sd: s.turn(f"foot_{sd}", (0, 0, 1)), s0.turn(f"foot_{sd}", (0, 0, 1)), 1.5)]
     want += [lambda s: (s.at("foot_l")[2] - s.at("foot_r")[2] - s0.at("foot_l")[2] + s0.at("foot_r")[2]) / 0.002]
-    return Pose(st, LEG("l") + LEG("r"), want, spec["digits"], note=other_foot.__doc__, more=dict(shift=go.tolist()))
+    return Pose(st, LEG("l") + LEG("r"), want, spec["digits"], note=other_foot.__doc__, more=dict(shift=go.tolist(), **({"holds": spec["holds"]} if "holds" in spec else {})))
 
 
 def other_step(sk):
@@ -419,7 +419,7 @@ OF = {"maria": {"rest": lambda sk: at_rest(sk, 20), "door": about_to_go, "hall":
       "partner": {"window": worktop_lean, "phone": phone_ear, "table": at_table},
       "friend": {"phone": lambda sk: phone_ear(sk, "r", "elbow", weight="r"), "phone_b": phone_down},
       "guest": {"stairs": frozen, "step": phone_read},
-      "officer_a": {"stand": torch_low, "car": looks_in, "stand_b": torch_swings}, "officer_b": {"stand": belt_hand},
+      "officer_a": {"stand": torch_low, "car": looks_in, "stand_b": lambda sk: other_foot(sk, "officer_a")}, "officer_b": {"stand": belt_hand, "stand_b": lambda sk: other_foot(sk, "officer_b")},
       "nurse": {"curtain": draws_curtain, "curtain_b": steps_past}}
 OF = {who: {n: f for n, f in of.items() if f} for who, of in OF.items()}
 __all__ = ["OF", "HANG"]

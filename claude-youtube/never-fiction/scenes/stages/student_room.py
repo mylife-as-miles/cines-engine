@@ -31,6 +31,7 @@ import hospital_bay_mats as mats  # noqa: E402
 import hospital_bay_relight as rl  # noqa: E402
 import setkit as sk  # noqa: E402
 import student_room_cloth as cloth  # noqa: E402
+import student_room_set as tvset  # noqa: E402
 import student_room_things as things  # noqa: E402
 from hospital_bay_kit import M, Mat, Noise, grid, holder, lathe, light, mesh, only, person, prism, rbox, round_rect, span, spot, sweep, tube  # noqa: E402
 
@@ -46,7 +47,7 @@ TV = dict(loc=(0.33, 3.30, 0.98), aim=(2.30, 1.75, 0.90), w=0.96, h=0.54)
 # ---------------------------------------------------------------- materials
 def build_mats():
     wall_rgb = (0.600, 0.570, 0.500)                                                # the cream that every rented room has: it gives each light its own colour back
-    mats.paint("lit wall", wall_rgb, "y", 0.17, tex=("wall", 11), rough=0.55, scuff=0.55)
+    mats.paint("lit wall", wall_rgb, "y", 0.17, tex=("bare", 11), rough=0.55, scuff=0.55)
     mats.paint("far wall", mats.k(wall_rgb, 0.96), "x", 0.52, tex=("wall", 11), rough=0.55, scuff=0.55)
     mats.paint("near wall", mats.k(wall_rgb, 0.92), "x", 0.72, tex=("wall", 11), scuff=0.5)
     mats.paint("ceiling", (0.62, 0.63, 0.62), "x", 0.30, tex=("wall", 11), scuff=0.0, clean=0.9)
@@ -470,6 +471,7 @@ def easy_chair():
     things.easy_chair((x, y, 0), math.degrees(math.atan2(f[0], -f[1])))
     seat = (x - 0.075 * f[0], y - 0.075 * f[1], things.CHAIR["seat"] - 0.005)
     spot("student_spot", seat, f)
+    holder("chair shadow", (W - 0.02, 1.90, 0.9))
     only("figure", hp.figure(dict(loc=seat, faces=f), phone=False))
     # a mug on the arm nearer to us, by day a rucksack on the bed where the cover is turned back
     left = (-f[1], f[0])                                                            # the sitter's left hand
@@ -488,6 +490,7 @@ def build(cast=True):
     chair()
     easy_chair()
     lamps()
+    tvset.build()
     person("student", "armchair", "student_spot", CAMERAS)
     sk.render = ll.renderer(CAMERAS, EXPOSURE, GRADE)
 
@@ -498,9 +501,10 @@ def things_for(c):
     for o in bpy.data.objects:
         if o.get("only"):
             o.hide_render = o["only"] not in show
+    tvset.arrange(c)
 
 
-NIGHT = dict(street=1.0, out=1.0, hall=0.25, day=0.0, sky=0.0)
+NIGHT = dict(street=1.0, out=1.0, hall=0.25, day=0.0, sky=0.0, back=1.0)
 OFF = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=2.2, out=1.5, hall=0.8, day=0.0, sky=0.0)
 DAY = dict({f"tv{k}": 0.0 for k in range(1, 7)}, street=0.0, out=0.0, hall=0.0, day=1.0, sky=1.0)
 STATES = dict({k: rl.tv_tiles(k) for k in rl.LOOKS}, off=OFF)
@@ -513,8 +517,11 @@ def tv(look):
 
 BACK = dict(loc=(2.15, -0.65, 1.12), aim=(1.46, 3.00, 1.12), lens=37, focus="student_spot", fstop=3.2, shift=(0.0, -0.060), before=things_for)
 WALL = dict(loc=(1.18, 0.62, 1.55), aim=(W, 1.08, 1.56), lens=35, focus=None, fstop=5.6, before=things_for)
+# the set from behind: its back in the near left, the wall beyond, and on it the shadow of the chair that is empty tonight
+TVWALL = dict(loc=(-0.25, 2.62, 0.70), aim=(3.05, 2.343, 0.70), lens=30, focus="chair shadow", fstop=4.0, before=things_for,
+              corner=dict(tv=(0.60, 3.02, 0.60), to=-12.0, chair=(1.44, 2.50), chair_to=(0.60, 3.02), spread=110))
 CAMERAS = {
-    "wall": dict(WALL, gains=tv("day"), states=STATES, show=("blind_down", "desk_mug", "jacket")),
+    "wall": dict(TVWALL, gains=dict(tv("sea"), street=0.0, out=0.0, hall=0.12), states=STATES, show=("blind_down", "set")),
     "wall_day": dict(WALL, gains=DAY, show=UP),
     "him": dict(BACK, exposure=-1.6, gains=tv("sea"), states=STATES, show=("blind_down", "desk_mug", "student")),
     "chair": dict(BACK, gains=OFF),
@@ -526,4 +533,4 @@ CAMERAS = {
 }
 CAMERAS["him_size"] = dict(CAMERAS["him"], show=("blind_down", "desk_mug", "figure"))
 for c_ in CAMERAS.values():                                                          # lamps that are dark in a picture cost it no time
-    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall") if c_["gains"] is DAY else ("day", "sky")
+    c_["skip"] = tuple(f"tv{k}" for k in range(1, 7)) + ("street", "out", "hall", "back") if c_["gains"] is DAY else ("day", "sky") + (("street", "out") if "corner" in c_ else ("back",))

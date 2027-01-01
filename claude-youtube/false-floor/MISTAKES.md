@@ -40,6 +40,11 @@ new production; add to it after one.
 | A street in England went out with grey number plates at the back of the cars; there they are yellow | Things that differ from country to country (number plates, sockets, road paint, door locks, uniforms) are checked against real photographs before a picture leaves |
 | A new shot plan asked for camera moves of 2 to 3 %, half of the last film's, in straight lines; on a phone that is a still picture | Measure against the last film before the first picture is rendered: about 6 % closer and 3 degrees round the subject. Nothing important in the outer 7 % of a picture, and what a near thing hides must exist |
 | Hair made of evenly spread strands shone in level bands and read as a wig | Hair comes in locks of different length, each with its own slow wave. Put the test beside a real photograph at the same angle before the expensive picture |
+| A message from the record was shown as one bubble on a plain blue ground, its words arriving one by one; the author: "This don't look like a real chat interface" | A phone in the picture shows a whole screen: clock, signal, battery, the person at the top, the day, bubbles with tails and times, three dots, then the whole message at once, and the line to type in. Our own design, no brand, only words from the record (`never-fiction/gfx/chat/`) |
+| The lamp's reflection lay over the head of the chat and bleached the clock and the name | A reflection on a lit glass stays beside what has to be read |
+| A police jacket lay over a pullover, and the pullover came through in five places | What a closed jacket hides is deleted under it, before the cloth is draped |
+| Silver bands stood three millimetres off the jacket and looked like padded tubes | Sewn-on tape is a strip of the jacket's own surface, less than a millimetre high |
+| A wall lit by a television looked like grey fog with a cardboard coat on it | Light needs its source in the picture, or the dark edge of it; film past the back of the set |
 
 ## Pace and sound
 
@@ -75,6 +80,7 @@ new production; add to it after one.
 | On 1 January 2027 a quick look at a join loaded 255 full HD frames at once; the machine ran out of memory and ended a helper's render | A check of pictures or clips holds two frames at a time, never all of them (`tools/clip_check.py`) |
 | The same ended render still wrote "exit 0" in its log, and would have been taken for done | A script says it is finished only after testing that the picture is there (`set -o pipefail`, then `test -s`) |
 | The first ground test measured everything rightly and changed 0.3 of 255 | A before and after that shows no visible difference is reported as that, and not sent as an improvement |
+| The opening's shots and a title stood behind long renders with the same rank, and the machine worked for later chapters first | What the author waits for gets rank 1, by itself; the line is read again whenever something new is promised |
 
 ## Protecting people
 

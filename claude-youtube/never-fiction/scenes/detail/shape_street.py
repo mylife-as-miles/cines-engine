@@ -226,7 +226,9 @@ def hedges(eyes):
             d = np.maximum(np.abs(q) - (H - r), 0)
             d[:, 2] = np.where(q[:, 2] > 0, d[:, 2], 0)
             l = np.linalg.norm(d, axis=1)
+            foot = np.where(q[:, 2] < 0, q[:, 2], np.nan)
             q = np.sign(q) * (np.minimum(np.abs(q), H - r) + d * np.where(l > r, r / np.maximum(l, 1e-6), 1.0)[:, None]) if skin else q
+            q[:, 2] = np.where(np.isnan(foot), q[:, 2], foot)                               # down to the ground as it was
             f = np.clip((q[:, 2] + H[2]) / (2 * H[2]), 0, 1)
             lng = np.stack([q[:, 0], np.zeros(len(q)), np.zeros(len(q))], 1)
             q[:, 2] += f * (N3.at(lng + 3.3, 0.75) * 0.085 + N3.at(lng + 5.1, 2.1) * 0.040 - 0.020 + N3.at(q + 2.2, 4.5) * 0.018)
@@ -247,6 +249,7 @@ def hedges(eyes):
             W = np.empty_like(B)
             W[:, :2] = o + B[:, :1] * a + B[:, 1:2] * b
             W[:, 2] = B[:, 2] + (P[:, 2].max() + P[:, 2].min()) / 2 - 0.01
+            W[:, 2] -= np.where(B[:, 2] < 0, 0.12 * B[:, 2] / B[:, 2].min(), 0)             # its rounded underside stays in the earth
             old = h.data
             n = len(Q)
             h.data = t.build(old.name, reshape(W, False), Q.ravel() if np.linalg.det(np.array(((a[0], b[0], 0), (a[1], b[1], 0), (0, 0, 1)))) > 0 else Q[:, ::-1].ravel(), np.arange(n) * 4, np.zeros(n, int), list(old.materials), {"rnd": ("FLOAT_COLOR", np.full((len(W), 4), 0.5))})

@@ -322,7 +322,38 @@ def smoke(cam, item, layers, t, out, bright=1.0):
     out[c:d, a:b] += disc_blur(I.astype(np.float32), r) * see[..., None]
 
 
-DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke}
+def thread(cam, item, layers, t, out, bright=1.0):
+    """A loose end of wool that hangs from a hem and is hardly ever still. It has the colour and the light of the wool just above it."""
+    s = np.linspace(0, 1, 40)
+    k, long = item["seed"], item.get("long", 0.028)
+    a = item.get("moves", 0.0042) * (math.sin(2 * math.pi * t / 3.9 + k) + 0.45 * math.sin(2 * math.pi * t / 1.7 + 2.0 * k))
+    P = np.array(item["at"], float) + np.stack([0.0035 * np.sin(3.4 * s + 0.6) - 0.0020 + a * s ** 1.7, 0.0020 * np.sin(5.0 * s) + 0.4 * a * s ** 1.7, -long * s * (1 - 0.06 * s)], 1)
+    x, y, z = project(cam, P)
+    r, px = float(coc(cam, z.mean())) / 2, cam["f"] / float(z.mean())
+    half, soft = 0.00052 * px, 0.65 + 0.9 * r
+    w = _window(cam["res"], x.min() - half - 3 * soft - 2, x.max() + half + 3 * soft + 2, y.min() - 4, y.max() + half + 3 * soft + 2)
+    if w is None:
+        return
+    a0, b0, c0, d0 = w
+    gx, gy = np.meshgrid(np.arange(a0, b0) + 0.5, np.arange(c0, d0) + 0.5)
+    d = np.full(gx.shape, 1e9)
+    n = np.zeros(gx.shape, int)
+    for i in range(len(x)):
+        q = (gx - x[i]) ** 2 + (gy - y[i]) ** 2
+        n, d = np.where(q < d, i, n), np.minimum(d, q)
+    d = np.sqrt(d)
+    al = np.clip(0.5 + (half - d) / (2 * soft), 0, 1) * min(1.0, half / 0.5)
+    yy, xx = int(y[0]) - int(0.006 * px), int(x[0])
+    m = max(2, int(0.004 * px))
+    wool = out[max(0, yy - m):max(1, yy + m), max(0, xx - m):max(1, xx + m)]
+    if not wool.size:
+        return
+    c = wool.reshape(-1, 3).mean(0) * (1.10 + 0.18 * np.sin(n * 1.9))[..., None]      # two strands turned round each other
+    al = (al * np.clip(bright, 0, 1))[..., None].astype(np.float32)
+    out[c0:d0, a0:b0] = out[c0:d0, a0:b0] * (1 - al) + c.astype(np.float32) * al
+
+
+DRAW = {"flame": flame, "snow": snow, "steam": steam, "smoke": smoke, "thread": thread}
 
 
 def add(lin, layers, meta, gains, t=0.0):

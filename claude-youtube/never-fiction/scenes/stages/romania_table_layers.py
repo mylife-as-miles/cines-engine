@@ -750,6 +750,11 @@ def laid_in(kept_, P, edge=14):
     R = []
     for j, p in enumerate(old):
         R.append(dict(name=p["name"], box=p["box"], alpha=Z[f"p{j}_m_alpha"].astype(np.float32) if f"p{j}_m_alpha" in Z.files else None, depth=Z[f"p{j}_m_depth"], light={n: Z[f"p{j}_{n}"].astype(np.float32) for n in p["groups"]}))
+    for n in {n for p in P for n in p["light"] if n.endswith("_2")}:       # a lamp that has become a pair since: the old parts give half to each
+        for r in R:
+            if n not in r["light"] and n[:-2] in r["light"]:
+                r["light"][n[:-2]] = 0.5 * r["light"][n[:-2]]
+                r["light"][n] = r["light"][n[:-2]].copy()
     for p in P:
         r = next(q for q in R if q["name"] == p["name"])
         b, o = p["box"], r["box"]

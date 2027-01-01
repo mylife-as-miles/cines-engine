@@ -421,6 +421,11 @@ def missing(cut, f):
         if note: L.append(f"  {s['id']:7s} {name:44s} {'; '.join(note)}")
     halves_ = [(a, b) for a, b in zip(S, S[1:]) if b.get("goes_on") == "same camera" and (a["picture"]["source"] == "a") != (b["picture"]["source"] == "a")]
     if halves_: L += ["", "ONE MOVE, TWO SOURCES  look at the cut: one half is a finished clip, the other is moved here"] + [f"  {a['id']} > {b['id']}" for a, b in halves_]
+    now = {s["id"]: s["frames"] for s in S}
+    torn = [f"  {i} has {now[i]} frames, {after} was filmed to go on after {n}: film it again" for i, (n, after) in (load(os.path.join(HERE, "keep.json")) or {}).get("joined", {}).items() if i in now and now[i] != n]
+    if torn and not cut["as_planned"]:
+        L += ["", "ONE MOVE, NO LONGER JOINED"] + torn
+        print("\n".join(["a clip no longer goes on from the one before it:"] + torn), file=sys.stderr)
     R, L = cut["rows"], L + ["", "VOICES"]
     def those(say, ids):
         if ids: L.extend(textwrap.wrap(f"{say} ({len(ids)}): " + "  ".join(ids), 150, initial_indent="  ", subsequent_indent="      "))

@@ -13,7 +13,7 @@ RX = (math.pi / 2, 0, 0)
 
 
 # ---------------------------------------------------------------- materials
-def upholstery(name="chair cloth", rgb=(0.118, 0.112, 0.040)):
+def upholstery(name="chair cloth", rgb=(0.066, 0.060, 0.030)):
     """Hard-wearing woven cloth of a hall of residence: two yarns, rubbed pale where people sit and lean. UV in metres."""
     m = Mat(name, rgb, 0.95, spec=0.15)
     o = m.obj()

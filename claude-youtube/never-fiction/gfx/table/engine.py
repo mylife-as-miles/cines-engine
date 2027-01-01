@@ -89,7 +89,7 @@ void main(){
 #elif KIND==3
   vec2 b=texture(tooth,UV*size+P.xz*40.).rg-.5; R=clamp(R+b.x*.10,.05,1.);
 #elif KIND==5
-  em=texture(tex,UV).rgb*glow; al=vec3(.003);
+  em=texture(tex,UV).rgb*glow; al=vec3(.003); if(press>0.){ vec2 q=texture(tex2,UV,-.6).rg*press; R=mix(rough,.36,q.r*.85); al+=.16*q.g; em*=1.-.05*q.r-.25*q.g; }      // finger marks spread the lamp's light, dust catches it
 #elif KIND==6
   vec2 uu=UV*size; al=texture(tex,uu,-.4).rgb*base*(.80+.40*texture(tooth,uu*.231).r); vec2 q_=texture(tex2,uu,-.3).rg*2.-1.; n=normalize(n+(T*q_.x+B*q_.y)*.9);
 #elif KIND==8
@@ -179,6 +179,10 @@ void main(){
   #elif KIND==8
   s*=.9; s+=(wall*.6+Dc*.25)*fr*.5;
   #elif KIND!=1&&KIND!=7&&KIND!=2
+  #if KIND==5
+  if(press>0.){ float q=texture(tex2,UV,-.6).r*press; vec3 b=normalize(L0-P); float k_=acos(clamp(dot(r,b),-1.,1.)); s*=.32*q; s+=fr*mix(1.,.7,q)*(min(env(r),vec3(.2))+normalize(Lc+1e-6)*(1.9*(1.-smoothstep(.075,.150,k_))+3.6*(1.-smoothstep(.030,.052,k_)))); }      // a lamp in clean glass: its bright mouth in the softer shade
+  else
+  #endif
   s+=env(r)*mix(vec3(fr),al*mix(1.,1.3,fr),mt)*(1.-smoothstep(.22,.45,R));
   #endif
   o=vec4(al*c*(1.-mt)/PI+s+em,1.);

@@ -201,7 +201,7 @@ def floor(out, seed=3):
     save(out, dark, dull, scr.a)
 
 
-def wall(out, seed=5):
+def wall(out, seed=5, tapes_left=1.0):
     rng = np.random.default_rng(seed)
     W, H, px = 10.24, 2.56, 0.0025
     S = lambda: Sheet(W, H, px)                                                                  # noqa: E731
@@ -257,7 +257,7 @@ def wall(out, seed=5):
                     c.drawRect(skia.Rect.MakeXYWH(-0.022, -0.009, 0.044, 0.018), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1, 1, 1, rng.uniform(0.25, 0.8))))
                     c.restore()
     tape.draw(tapes)
-    g = np.clip(pat.a * (0.7 + 0.3 * noise(h, w, (60, 8), rng, 2)) * 0.55 + tape.a * (0.5 + 0.5 * br) * 0.95, 0, 1)
+    g = np.clip(pat.a * (0.7 + 0.3 * noise(h, w, (60, 8), rng, 2)) * 0.55 + tape.a * (0.5 + 0.5 * br) * 0.95 * tapes_left, 0, 1)
     chip = S()
 
     def chips(c):
@@ -281,7 +281,7 @@ def wall(out, seed=5):
     save(out, dark, g, chip.a)
 
 
-KINDS = dict(floor=floor, wall=wall)
+KINDS = dict(floor=floor, wall=wall, bare=lambda out, seed=5: wall(out, seed, 0.0))                                # bare: nobody ever taped a notice there
 if __name__ == "__main__":
     kind, out, *s = sys.argv[1:]
     KINDS[kind](out, *(int(v) for v in s))

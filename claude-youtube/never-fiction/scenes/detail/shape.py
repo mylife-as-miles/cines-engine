@@ -12,9 +12,9 @@ def _of(module, name="dress"):
     return dress
 
 
+# looked at and left alone, because no film camera shows a difference: shared_hall, court, romania_table
 PLACES = {
     "drive_night": _of("shape_street"),
-    "shared_hall": _of("shape_hall"),
     "pavement": _of("shape_pavement"),
     "her_kitchen": _of("shape_kitchen"),
     **{n: _of("shape_rooms", n) for n in ("friend_room", "suitcase_hall", "teaching_lab", "lockers", "plain_room", "student_room", "hospital_bay", "evidence_table")},

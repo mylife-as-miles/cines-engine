@@ -105,68 +105,46 @@ def student_room(cam=None):
 
 # ---------------------------------------------------------------- the hospital
 def hospital_bay(cam=None):
-    """The curtain's lower and free edges are turned over and sewn, as every ward curtain's are: the cloth lies double there and
-    lets less light through, its seam draws the folds a little together. The blankets were folded by somebody in a hurry."""
+    """The blankets were folded by somebody in a hurry, and the mattress has its seam all the way round. (A sewn hem along the
+    curtain was tried and taken out: no camera of the film shows it.)"""
     blankets()
-    for ob in objects("curtain"):
-        me = ob.data
-        V = t.points(ob)
-        uv, li = np.empty(len(me.loops) * 2, np.float32), np.empty(len(me.loops), np.int32)
-        me.uv_layers[0].data.foreach_get("uv", uv)
-        me.loops.foreach_get("vertex_index", li)
-        UV = np.zeros((len(V), 2))
-        UV[li] = uv.reshape(-1, 2)
-        nu = int((np.abs(UV[:, 1] - UV[0, 1]) < 1e-6).sum())
-        nv = len(V) // nu
-        if nu * nv != len(V):
+    piping()
+
+
+def piping():
+    """The mattress's welded seams ran along its sides only and stopped at the corners; they go round the foot end as well."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    for ob in objects("mattress"):
+        old = objects("piping")
+        if not old:
             continue
-        G, T = V.reshape(nv, nu, 3), UV.reshape(nv, nu, 2)
-        low = G[0, :, 2].mean() < G[-1, :, 2].mean()
-        if not low:
-            G, T = G[::-1], T[::-1]
-        rows = np.concatenate([np.arange(0, 7, 0.25), np.arange(7, nv)])                     # four times as fine near its foot
-        i = np.minimum(rows.astype(int), nv - 2)
-        f = (rows - i)[:, None, None]
-        P, W = G[i] * (1 - f) + G[i + 1] * f, T[i] * (1 - f) + T[i + 1] * f
-        cols = np.concatenate([np.arange(0, 5, 0.25), np.arange(5, nu)])                     # and along its free edge
-        i = np.minimum(cols.astype(int), nu - 2)
-        f = (cols - i)[None, :, None]
-        P, W = P[:, i] * (1 - f) + P[:, i + 1] * f, W[:, i] * (1 - f) + W[:, i + 1] * f
-        nu = len(cols)
-        z = np.abs(W[..., 1] - W[0, 0, 1])
-        du, dv = np.gradient(P, axis=1), np.gradient(P, axis=0)
-        N = np.cross(du, dv)
-        N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
-        seam, s, edge = 0.042, W[..., 0], np.abs(W[..., 0] - W[0, 0, 0])
-        pull = np.exp(-((z - seam) / 0.006) ** 2)
-        ruck = 0.0016 * N3.at(np.stack([s, 0 * s, 0 * s + 3.0], -1), 38.0) * np.exp(-np.abs(z - seam) / 0.018)
-        fold = np.exp(-((edge - 0.026) / 0.0045) ** 2)
-        tuck = 0.0020 * N3.at(np.stack([z, 0 * s, 0 * s + 8.0], -1), 30.0) * np.exp(-np.abs(edge - 0.020) / 0.016)
-        P = P + N * (ruck + tuck - 0.0011 * np.maximum(pull, fold))[..., None]
-        t1 = (P[:, 1] - P[:, 0]) / np.maximum(np.linalg.norm(P[:, 1] - P[:, 0], axis=1, keepdims=True), 1e-9)
-        run = 0.0030 * N3.sum(np.column_stack([z[:, 0], 0 * z[:, 0], 0 * z[:, 0] + 5.0]), 14.0, 2)
-        P = P + t1[:, None] * (run[:, None] * np.exp(-edge / 0.020))[..., None]              # the edge itself runs in and out between its stitches
-        m = P.shape[0]
-        F = t.grid(m, nu)
-        k = int(np.searchsorted(z[:, 0], seam)) + 1                                         # the part turned up, on the far side
-        B = P[:k] - N[:k] * (0.0014 * np.sin(np.pi * np.clip(z[:k] / seam, 0, 1)) ** 0.5 + 0.0002)[..., None]
-        Q = t.grid(k, nu)[:, ::-1] + m * nu
-        c = int(np.searchsorted(edge[0], 0.026)) + 1
-        C = P[:, :c] - N[:, :c] * (0.0014 * np.sin(np.pi * np.clip(edge[:, :c] / 0.026, 0, 1)) ** 0.5 + 0.0004)[..., None]
-        Q2 = t.grid(m, c)[:, ::-1] + m * nu + k * nu
-        V2, F2 = np.concatenate([P.reshape(-1, 3), B.reshape(-1, 3), C.reshape(-1, 3)]), np.concatenate([F, Q, Q2])
-        UV2 = np.concatenate([W.reshape(-1, 2), W[:k].reshape(-1, 2), W[:, :c].reshape(-1, 2)])
-        want = np.empty(len(me.polygons) * 3, np.float32)
-        me.polygons.foreach_get("normal", want)
-        q = F[len(F) // 2]
-        now = np.cross(V2[q[1]] - V2[q[0]], V2[q[3]] - V2[q[0]])
-        c = V2[q].mean(0)
-        cen = np.empty(len(me.polygons) * 3, np.float32)
-        me.polygons.foreach_get("center", cen)
-        j = int(np.argmin(np.linalg.norm(cen.reshape(-1, 3) - c, axis=1)))
-        if now @ want.reshape(-1, 3)[j] < 0:
-            F2 = F2[:, ::-1]
-        ob.data = t.build(me.name, V2, F2.ravel(), np.arange(len(F2)) * 4, np.zeros(len(F2), int), list(me.materials), None, UV2[F2.ravel()], None)
+        V = t.points(ob)
+        T = BVHTree.FromPolygons(V.tolist(), [tuple(f.vertices) for f in ob.data.polygons])
+        hw, foot, top = np.abs(V[:, 0]).max(), V[:, 1].min(), V[V[:, 1] < V[:, 1].min() + 0.25][:, 2].max()
+        low = V[V[:, 1] < foot + 0.25][:, 2].min()
+        L = np.concatenate([t.points(o) for o in old])
+        start = L[:, 1].min() + 0.02
+        m, lines, rad = 0.10, [], []
+        q = np.linspace(0, math.pi / 2, 12)
+        ys, xs = np.arange(start, foot + m, -0.02), np.linspace(hw - m, m - hw, 48)
+        path = [(hw - m, y, 1.0, 0.0) for y in ys] + [(hw - m, foot + m, math.cos(a), -math.sin(a)) for a in q] + [(x, foot + m, 0.0, -1.0) for x in xs]
+        path += [(m - hw, foot + m, -math.sin(a), -math.cos(a)) for a in q] + [(m - hw, y, -1.0, 0.0) for y in ys[::-1]]
+        for z in (top - 0.018, low + 0.018):
+            P = []
+            for x, y, dx, dy in path:
+                hit, n, _, _ = T.ray_cast(Vector((x, y, z)), Vector((dx, dy, 0)))
+                if hit is not None:
+                    P.append(np.array(hit) - 0.0016 * np.array((dx, dy, 0)))
+            P = np.array(P)
+            P = P[np.concatenate([[True], np.linalg.norm(np.diff(P, axis=0), axis=1) > 0.004])]
+            s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+            P[:, 2] += 0.0012 * N3.at(np.column_stack([s, 0 * s + z * 50, 0 * s]), 9.0)
+            lines.append(P)
+            rad.append(0.0032 + 0.0003 * N3.at(np.column_stack([s, 0 * s, 0 * s + z * 50]), 30.0))
+        V, Q = t.tubes("", lines, rad, None, sides=8)
+        new = t.new_object("piping_foot", V, Q, list(ob.data.materials), sharp=180, like=ob)
+        new.matrix_world = ob.matrix_world.copy()
 
 
 def blankets():

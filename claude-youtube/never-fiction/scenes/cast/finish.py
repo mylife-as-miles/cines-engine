@@ -1270,22 +1270,42 @@ def ribbed(G, high=0.060):
     G.K[:, :, 4] = np.maximum(G.K[:, :, 4], body[:, None] * np.clip((G.info["hem"] + high - G.K[:, :, 1]) / 0.004, 0, 1))
 
 
-def tape(G, name, piece, y0, y1, key="tape", lift=0.0030, thick=0.0007, step=0.0045, m=12):
-    """A level band of reflective tape sewn across a piece, from one side of it to the other."""
-    cut = np.vstack([np.array(v) for k, v in G.info["cut"].items() if k.split(":")[0] == piece])
-    rows = []
-    for y in np.linspace(y0, y1, m):
-        a, b = cut[:-1], cut[1:]
-        hit = ((a[:, 1] - y) * (b[:, 1] - y) < 0) & (np.linalg.norm(b - a, axis=1) < 0.05)
-        x = a[hit, 0] + (y - a[hit, 1]) / (b[hit, 1] - a[hit, 1]) * (b[hit, 0] - a[hit, 0])
-        rows.append((x.min(), x.max()))
-    n = max(4, int((rows[0][1] - rows[0][0]) / step))
-    Q = np.vstack([np.stack([np.linspace(a, b, n), np.full(n, y)], 1) for (a, b), y in zip(rows, np.linspace(y0, y1, m))])
-    rim = np.minimum(np.arange(m), np.arange(m)[::-1]).repeat(n)   # its two edges lie down on the cloth, its middle clears every fold
-    X, N, _, _ = G.at(piece, Q, 0.0012 + (lift - 0.0012) * np.clip(rim / 2, 0, 1))
-    t = facing(X, grid_tris(m, n), N)
-    X = lift_off(X, t, Solid(G.P, G.T[G.piece == G.names.index(piece)]), 0.0011, rounds=8, deep=0.008)
-    return sheet(name, key, "tape", np.stack([Q[:, 1] - y0, Q[:, 0]], 1), t, X, thick, stitched=True)
+def tape(G, name, piece, y0, y1, key="tape", lift=0.0008, thick=0.0006):
+    """A level band of flat reflective tape sewn across a piece from side to side. It is a strip of the cloth's own triangles, cut
+    off at y0 and y1 and lifted: where the cloth folds the tape folds with it, and nothing can come through."""
+    m = np.flatnonzero(G.piece == G.names.index(piece))
+    X2, Nn, Pp = G.K[m][:, :, :2], G.N[G.T[m]], G.P[G.T[m]]
+    row = np.concatenate([X2, Pp, Nn], 2)                          # per corner: flat place, place in space, normal
+    hit = (X2[..., 1].max(1) > y0) & (X2[..., 1].min(1) < y1)
+    V, F, index = [], [], {}
+
+    def number(r):
+        k = (round(r[0] * 2e5), round(r[1] * 2e5))
+        if k not in index:
+            index[k] = len(V)
+            V.append(r)
+        return index[k]
+    for poly in row[hit]:
+        poly = list(poly)
+        for y, side in ((y0, 1), (y1, -1)):
+            cut = []
+            for a, b in zip(poly, poly[1:] + poly[:1]):
+                da, db = side * (a[1] - y), side * (b[1] - y)
+                if da >= 0:
+                    cut.append(a)
+                if (da > 0) != (db > 0) and da != 0 and db != 0:
+                    cut.append(a + (b - a) * da / (da - db))
+            poly = cut
+            if len(poly) < 3:
+                break
+        ids = list(dict.fromkeys(number(r) for r in poly)) if len(poly) > 2 else []
+        F += [(ids[0], ids[i], ids[i + 1]) for i in range(1, len(ids) - 1)]
+    V, F = np.array(V), np.array(F)
+    Q, X, N = V[:, :2], V[:, 2:5], unit(V[:, 5:8])
+    e = Q[F]
+    area = np.abs((e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 1, 1] - e[:, 0, 1]) * (e[:, 2, 0] - e[:, 0, 0]))
+    F = facing(X, F[area > 1e-10], N)
+    return sheet(name, key, "tape", np.stack([Q[:, 1] - y0, Q[:, 0]], 1), F, X + N * lift, thick, stitched=True)
 
 
 def zipper(G, key, piece="front_l", width=0.016):
@@ -1300,7 +1320,8 @@ def finish_jacket_shell(G, key="jacket", tapes=()):
     z0, z1 = G.info["hem"], G.info["chest_line"]
     for i, (a, b) in enumerate(tapes):
         for p in ("back", "front_l", "front_r"):
-            out.append(tape(G, f"tape_{i}_{p}", p, z0 + a * (z1 - z0), z0 + b * (z1 - z0)))
+            mid = z0 + (a + b) / 2 * (z1 - z0)
+            out.append(tape(G, f"tape_{i}_{p}", p, mid - 0.025, mid + 0.025))
     if tapes:
         for sd in "lr":
             lo = np.array(G.info["cut"][f"sleeve_{sd}:hem"])[:, 1].mean()

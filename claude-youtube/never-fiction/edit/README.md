@@ -36,7 +36,7 @@ Nothing has to be told: run `film.py` again. Only the shots whose picture, lengt
 | `moves.py` | the words of the plan ("push 3%", "track left 6%") as numbers; the camera that travels through a picture with depth, and the plain one. `moves.json`: to which side each shot circles, which ones stand still, and what a single camera needs beyond that |
 | `halo.py`, `grain.py` | how light spreads, and the grain that follows the brightness |
 | `speed.py` | how many pixels a second the picture moves |
-| `opening.sh`, `waiting.json` | the opening in one command; the pictures of it that are being made again |
+| `opening.sh`, `waiting.json` | the opening in one command; the pictures of it that are being made again (anything older than the time there is refused), and rejected clips that may hold a place in `opening.sh now` only |
 | `depth.py` | how far everything in a picture is away |
 | `film.py` | makes the shots (`out/film/shots/`), joins them with straight cuts, lays the sound under them |
 | `mix.py` | narrator, real voices and the four parts of `audio/tools/parts.py` → -14 LUFS, true peak at most -1.5 dBTP. It dips nothing: the dips are in the parts |

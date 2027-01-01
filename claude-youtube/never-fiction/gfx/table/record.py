@@ -16,9 +16,11 @@ import sys
 from pathlib import Path
 import cv2
 import numpy as np
-sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2] / "edit")]
+import halo  # noqa: E402
 import film as F  # noqa: E402
 import kit as K  # noqa: E402
+import chat as C  # noqa: E402
 from engine import MM, Engine, Window  # noqa: E402
 from gl3 import Rx, Ry, Rz, S3, T3, put  # noqa: E402,F401
 
@@ -185,19 +187,31 @@ def cloth(e, at, rot, size=(150, 130)):
 
 
 class OwnerPhone:
-    """0.02, 2.22 The owner's phone, face up on the dark oak: it lights, and his own words come up as they are read."""
-    what = ("keys", ["I already have", "the keys and", "won\u2019t be needing", "checking,", "thank you"], ""); seconds = 4.1; mid = (.0, .0, 0.0); level = 7.8
+    """0.02, 2.22 The owner's phone, face up on the dark oak, and on it the chat with his own words. The camera begins over the whole phone and
+    goes down to the last message; the phone shakes once as it arrives."""
+    mode, seconds, run, span, foot = "keys", 4.2, (.10, 3.75), (178, 69), -41.5; mid = (.0, .0, 0.0); step = 1; n = 24; lit, halo = .5, .60; AT = (0, 0, -6.0)      # run: when the camera goes; span: how much of the table it sees from top to bottom, first and last (mm)
 
-    def __init__(s, e):
-        n, lines, tm = s.what; s.root = put(26, -18, -7.0); s.m = Message(e, s.cue, lines, tm, *((6.2, 8.5, 28.0) if n == "keys" else (8.0, 10.2, 40.0))); s.still = phone(e, s.root, s.m.mat()) + cloth(e, (-122, 62), 17.0) + [oak(e)]
-        for it in s.still:
-            if "phone_screen" in it["mesh"]: it["live"] = s.m.live
+    def __init__(s, e): s.m = C.Chat(e, s.mode, s.cue); s.still = cloth(e, (-118, 84), 17.0) + [oak(e)]
+    def quick(s, t): return True
 
-    def camera(s, t): u = t / s.seconds; eye, at = orbit((-9 + 6 * u, 3, 0), .378 - .009 * u, 55, -5.5 + 3.6 * u); return dict(eye=eye, at=at, mm=80, fstop=9, focus=reach(eye, at, (22, 4, 8)))
-    def light(s, t): return dict(lamp=lamp((-.215, .120, .340), (-.075, .020, 0), 46, 11.0, t), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010))
+    def root(s, t):
+        a = t - s.m.msg; k = ease(0, .03, a) * (1 - ease(.19, .25, a)); u = np.clip(a / .25, 0, 1); x, y, r = s.AT
+        return put(x + .62 * u + .17 * k * math.sin(t * 190), y - .36 * u + .14 * k * math.sin(t * 226 + 1), r - .75 * u + .22 * k * math.sin(t * 205 + 2))
+
+    def moving(s, t): return [dict(q, mat={**s.m.mat(), **s.m.live(t)}) if "phone_screen" in q["mesh"] else dict(q, mat=dict(q["mat"], rough=.05, spec=.022)) if q["mat"] is NAMES["phone glass"] else q for q in phone(s.engine, s.root(t))]
+
+    def go(s, t):
+        """0..1: an even way with soft ends, then only a breath further."""
+        a, b = s.run; p, q = .7, .9; f = lambda x: 0 if x < 0 else x * x / (2 * p) if x < p else x - p / 2; L = b - a; top = L - p / 2 - q / 2; x = t - a; return (f(x) if x < L - q else top - (max(L - x, 0)) ** 2 / (2 * q)) / top + .010 * max(t - b + .6, 0)
+
+    def camera(s, t):
+        u = s.go(t); w = s.span[0] * (s.span[1] / s.span[0]) ** u; v = (w - s.span[1]) / (s.span[0] - s.span[1]); el = 66 - 12 * v; r = math.radians(s.AT[2]); d = w * math.sin(math.radians(el)) / (20.25 / 80) * MM; a = ((1 - v) * -s.foot * math.sin(r), 1.5 * v + (1 - v) * s.foot * math.cos(r), 7)
+        eye, at = orbit(a, d, el, s.AT[2] * .85 - 7.0 * v); return dict(eye=eye, at=at, mm=80, fstop=12 + 34 * (1 - v), focus=reach(eye, at, (a[0], a[1], 8)))
+
+    def light(s, t): return dict(lamp=lamp((.063, .281, .330), (.000, .020, 0), 52, 9.5, t, radius=.034), room=(.022, .024, .028), wall=(.010, .011, .013), ground=(.030, .017, .010), screen=s.m.light(s.root(t), t))
 
 
-class OwnerPhoneDays(OwnerPhone): what = ("days", ["at least", "2 or 3 days"], "1.05am"); seconds = 6.7      # the record gives this hour for this very message
+class OwnerPhoneDays(OwnerPhone): mode, seconds, run, span = "days", 6.3, (.10, 4.3), (178, 84)
 
 
 # ---------------------------------------------------------------- one sentence of the judge's, alone on a plain sheet
@@ -532,10 +546,20 @@ class Between:
         return np.maximum(o, 0)
 
 
-def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: F.finish(b(t, w, h, i), i, ev=-1.0, glow=0 if name == "custody" else .03, grain=0, **LOOK), t1 - t0, path, (w, h), t0, vf="grain")      # no light is added round his photograph
+def printed(q, a, i, t, grain=0):
+    """A finished picture. A lit screen (q.halo) spreads a little over what lies round it, as lamps do in the other places, never over its own letters
+    and its black edge; white paper does not: its print would turn grey."""
+    o = F.finish(a, i, ev=-1.0, glow=0 if q.name == "custody" else .03, grain=grain, **LOOK); k = getattr(q, "halo", 0)
+    if not k: return o
+    h, w = o.shape[:2]; M = q.root(t); P = [(x, y) for cx, cy, a0 in ((27, 65.5, 0), (-27, 65.5, 90), (-27, -65.5, 180), (27, -65.5, 270)) for b in range(0, 91, 15) for x, y in ((cx + 10 * math.cos(math.radians(a0 + b)), cy + 10 * math.sin(math.radians(a0 + b))),)]
+    p = (np.array([(x * MM, y * MM, z, 1) for x, y in P for z in (.0078, 0)]) @ M.T) @ q.engine.lens(q.camera(t), 0, 1, still=True)[1].T; p = np.stack([(p[:, 0] / p[:, 3] + 1) * w / 2, (1 - p[:, 1] / p[:, 3]) * h / 2], -1)
+    m = np.zeros((h, w), np.float32); cv2.fillPoly(m, [np.round(cv2.convexHull(p.astype(np.float32)) * 16).astype(np.int32)], 1.0, cv2.LINE_AA, 4); m = (1 - .9 * cv2.GaussianBlur(m, (0, 0), 2.0 * w / 1920))[..., None]; return (o + (halo.halo(o, k, .03).astype(np.float32) - o) * m + .5).astype(np.uint8)
 
 
-def draw(name, t, w=1920, h=1080, frame=0, n=14, ev=-1.0): return F.finish(engine(w, h).draw(shot(name, w, h), t, n), frame, ev=ev, glow=.03, grain=.010, **LOOK)
+def clip(name, path, w, h, n, step, t0, t1): b = Between(name, w, h, n, step, t0); F.clip(lambda t, w, h, i: printed(b.q, b(t, w, h, i), i, t), t1 - t0, path, (w, h), t0, vf="grain", lit=getattr(b.q, "lit", 1.0))      # no light is added round his photograph
+
+
+def draw(name, t, w=1920, h=1080, frame=0, n=14): q = shot(name, w, h); return printed(q, engine(w, h).draw(q, t, n), frame, t, .010 * getattr(q, "lit", 1.0))
 
 
 def main(a):

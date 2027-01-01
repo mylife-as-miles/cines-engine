@@ -110,16 +110,16 @@ class OwnerPicksUp:
 
 class OwnerReads:
     """3.17 The owner's phone in the owner's hand, the right way up for the one who reads it. It lights, and the whole message is there at once."""
-    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 3; n = 24; level = 104.0
+    seconds = 4.2; mid = (.01, .0, .07); wide = 50.0; step = 3; n = 24; level = 104.0; lit = .5
 
     def __init__(s, e):
-        n, lines, tm = R.OwnerPhone.what; s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.c = cradle(s.h); w = sum(len(q.split()) for q in lines); s.m = R.Message(e, dict(wake=s.cue["wake"], words=[s.cue["words"]] * w), lines, tm, 6.2, 8.5, 28.0); s.still = [R.oak(e)]
+        s.h = H.Hand(e, sleeve=OWNER, skin=(.84, .95, 1.02)); s.c = cradle(s.h); s.m = R.C.Chat(e, "keys", dict(msg=-9), wake=s.cue["wake"]); s.still = [R.oak(e)]
 
     def root(s, t): return T3(.000, .004 + .0005 * math.sin(t * .9), .108 + .0007 * math.sin(t * 1.25)) @ Rz(5 + .25 * math.sin(t * .8)) @ Rx(50 + .35 * math.sin(t * 1.1 + 1)) @ Ry(2)
-    def quick(s, t): return t < s.cue["words"] + .4
-    def moving(s, t): M = s.root(t); return R.phone(s.engine, M @ DOWN, {**s.m.mat(), **s.m.live(t, 1.5)}) + s.h.items(**H.placed(s.c, M))
+    def quick(s, t): return t < s.cue["wake"] + .4
+    def moving(s, t): M = s.root(t); return R.phone(s.engine, M @ DOWN, {**s.m.mat(), **s.m.live(t)}) + s.h.items(**H.placed(s.c, M))
     def camera(s, t): u = ease(-.6, s.seconds + .8, t); eye, at = orbit((7 - 1 * u, 0, 101), .384 * (1 - .066 * u), 41, -1.5 - 3.6 * u); return dict(eye=eye, at=at, mm=66, fstop=5.6, focus=reach(eye, at, (0, 0, 108)))
-    def light(s, t): M = s.root(t); return dict(lamp=lamp((-.150, -.050, .460), (.010, -.010, .060), 46, 11.0, t), room=(.046, .050, .056), wall=(.014, .015, .017), ground=(.030, .017, .010), screen=dict(s.m.light(M @ DOWN, t), live=True))
+    def light(s, t): M = s.root(t); return dict(lamp=lamp((-.150, -.050, .460), (.010, -.010, .060), 46, 11.0, t), room=(.046, .050, .056), wall=(.014, .015, .017), ground=(.030, .017, .010), screen=s.m.light(M @ DOWN, t))
 
 # ---------------------------------------------------------------- a pin for somebody who is not named
 class NoTime:

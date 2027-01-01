@@ -215,9 +215,9 @@ def build(cast=True):
     lt.group("touch", g.spot("touch", (1.66, 2.30, UP + 0.55), 60.0, (0.03, 0.17, 1.0), (1.850, 5.30, UP + 1.20), 6.5, 1.0, 0.05))
     # the patrol car's two lamps through the glass downstairs and up the well: each a wide soft beam in seven places, side by
     # side, each place its own group, so that a clip can let them pass over wall, banister and door (SWEEP=1 renders these alone)
-    for name in SWEEP:
+    for name in SWEEP:                                                                            # both stand in the open well beside the landing: anywhere else the floor or the wall shuts them in
         k, i = name[5] == "b", int(name[6])
-        o = g.spot(name, (0.98, 1.42, UP - 0.16) if k else (0.66, 1.58, UP + 0.06), 260.0, (0.03, 0.17, 1.0), (-0.75 + 0.54 * i, LONG, UP + (1.15 if k else 0.98)), 36, 1.0, 0.10)
+        o = g.spot(name, (1.42, 2.01, UP - 0.10) if k else (1.12, 2.03, UP + 0.04), 260.0, (0.03, 0.17, 1.0), (-0.75 + 0.45 * i, LONG, UP + (1.15 if k else 0.98)), 36, 1.0, 0.10)
         o.visible_glossy = False
         lt.group(name, o)
     lt.group("blue", g.spot("blue_out", (2.6, -9.0, 1.4), 2400, (0.03, 0.17, 1.0), (0.75, 0.0, 0.9), 40, 0.5, 0.10))

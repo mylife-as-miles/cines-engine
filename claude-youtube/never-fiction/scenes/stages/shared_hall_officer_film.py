@@ -116,6 +116,7 @@ class Shot:
         self.V, self.MV, self.fine = q["V"], q["MV"], fine
         self.T = np.concatenate([q["T"], q["MT"] + len(self.V)]).astype(np.int32)
         self.first = len(q["T"])
+        self.kind = np.concatenate([np.zeros(self.first, np.uint8), q["MK"]]) if "MK" in q else np.zeros(len(self.T), np.uint8)
         self.at = [np.concatenate([self.V, so.way(self.MV, **p)]) for p in so.POSES]
         self.cams = [frame_of(c) for c in so.CAMS]
         self.size = (W, H)
@@ -136,8 +137,10 @@ class Shot:
     def mixed(self, M, lin, s):
         """The two plates (linear, already W x H) laid on the shapes and mixed: s of the second."""
         tot, den = None, None
-        for (X, Y, C), L, k in zip(M, lin, (1 - s, s)):
-            g = C * (k + 0.004)
+        blind = np.maximum(M[0][2], M[1][2]) < 0.5                                                 # a sliver neither plate sees well: from the nearer end alone
+        last = min(max((s - 0.47) / 0.06, 0.0), 1.0)
+        for (X, Y, C), L, k, e in zip(M, lin, (1 - s, s), (1 - last, last)):
+            g = np.where(blind, e + 1e-4, C * (k + 0.004)).astype(np.float32)
             p = cv2.remap(L, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * g[..., None]
             tot, den = (p, g) if tot is None else (tot + p, den + g)
         return cv2.resize(tot / den[..., None], (W, H), interpolation=cv2.INTER_AREA)
@@ -151,16 +154,17 @@ def acting(t, T):
     return dict(s=s, breath=b ** 1.25, head=e(0.55, 1.50) * 0.55 + e(3.5, 4.6) * 0.45)
 
 
-def grey(S, u, size=(960, 540), **how):
+def grey(S, u, size=(960, 540), cam=None, **how):
     """The shapes alone, lit from the side: to see place and clothes without a render."""
     w, h = size
     P = np.concatenate([S.V, so.way(S.MV, **how)])
-    Z, K, A, B = draw(seen(P, between(u), w, h), S.T, w, h, 4)
+    Z, K, A, B = draw(seen(P, cam or between(u), w, h), S.T, w, h, 4)
     a, b, c = (P[S.T[np.maximum(K, 0), i]] for i in range(3))
     n = np.cross(b - a, c - a)
     n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
     v = 0.25 + 0.75 * np.abs(n @ np.array([0.35, -0.75, 0.55]))
     im = v[..., None] * np.where((K >= S.first)[..., None], (1.0, 0.8, 0.5), (0.75, 0.8, 0.85))
+    im = im * np.array(((1, 1, 1), (0.5, 1.1, 2.0), (0.3, 1.2, 0.5), (1, 0.75, 1.5)))[S.kind[np.maximum(K, 0)]]
     return (np.clip(im, 0, 1) * 255).astype(np.uint8)
 
 
@@ -174,7 +178,7 @@ def main(a):
         return
     T, out, amount = float(o("--seconds", 6.1)), os.path.abspath(a[2]), float(o("--amount", 1.0))
     mix = {**so.MIX, **{q.split(":")[0]: float(q.split(":")[1]) for q in o("--mix", "").split(",") if ":" in q}}
-    F = [mv.Film([os.path.join(folder, f"him_base{i}.npz"), os.path.join(folder, f"him_blue{i}.npz")], mix) for i in (0, 1)]
+    F = [mv.Film([q for q in (os.path.join(folder, f"him_{k}{i}.npz") for k in ("base", "blue", "hand_base", "hand_blue")) if os.path.exists(q)], mix) for i in (0, 1)]
     sys.path.insert(0, os.path.join(HERE, "..", "..", "edit"))
     import moves
     n = int(round(T * FPS))

@@ -145,7 +145,7 @@ def contact(place, write=True, skip=("smoke", "steam", "haze", "air", "mist", "g
             c = (low.lo + low.hi) / 2
             names = ", ".join(sorted({q.name.split(".")[0] for q in h})[:4])
             w = f"{d * 1000:7.2f} mm over {who}" if who else "nothing under it"
-            lines.setdefault(f"FLOATS {w:34s} {names}  at ({c[0]:.3f}, {c[1]:.3f}, {low.lo[2]:.3f})", []).append(s)
+            lines.setdefault(f"{'FLOATS' if d < 0.03 else 'HANGS '} {w:34s} {names}  at ({c[0]:.3f}, {c[1]:.3f}, {low.lo[2]:.3f})", []).append(s)
     seen = {}
     for d, a, b in sunk:
         if place in WORDS and a.only and b.only and not set(a.only.split()) & set(b.only.split()):
