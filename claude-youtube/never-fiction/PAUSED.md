@@ -20,6 +20,9 @@ stretch of the music (`edit/merged.py`). It is a showing of finished parts, not 
 6. Pairs with and without the fine detail: landing, pavement, lockers, hospital, friend's room, suitcase hall.
 7. Both tunes as files of the same length and loudness, violin and cello, for the author to choose.
 
+Small things seen on the way: the candle's picture (4.20a) still has the neighbour's lit window that was taken out of 1.05b; the picture at her partner's
+window (1.07a) was stopped while it was drawn and starts again from the beginning. The jobs that waited at the pause are listed in `out/pause/`, on the machine only.
+
 ## Open with the author
 - Does the chat on the phones look real now, and is there anything to change in the opening?
 - Which tune is hers, the violin or the cello?
