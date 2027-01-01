@@ -172,7 +172,8 @@ def materials():
         "soap": ware.clear("washing-up liquid", (0.280, 0.620, 0.200), 1.38, smear=0.0, shadow=0.7), "sponge": p("sponge", (0.620, 0.420, 0.080), 0.9, var=0.3, scale=420.0, bump=1.0, dist=0.003), "scourer": p("scourer", (0.030, 0.120, 0.060), 0.95, var=0.4, scale=600.0, bump=1.0, dist=0.002),
         "kettle": room.plastic("kettle", (0.520, 0.480, 0.380), 0.22, 0.6), "herb": soft.leaf("basil", (0.045, 0.130, 0.030), (0.080, 0.200, 0.045)), "basket": p("basket", (0.330, 0.200, 0.090), 0.7, var=0.4, scale=120.0, bump=0.9, dist=0.003),
         "magnet rose": room.plastic("magnet rose", (0.690, 0.400, 0.390), 0.25, 0.3), "magnet yellow": room.plastic("magnet yellow", (0.780, 0.640, 0.200), 0.3, 0.3), "magnet green": room.plastic("magnet green", (0.300, 0.470, 0.280), 0.3, 0.3),
-        "magnet blue": room.plastic("magnet blue", (0.170, 0.340, 0.570), 0.3, 0.3), "magnet ochre": room.plastic("magnet ochre", (0.640, 0.420, 0.130), 0.35, 0.3), "magnet moss": room.plastic("magnet moss", (0.170, 0.290, 0.160), 0.3, 0.3),      # pale like the others: out of focus a dark one is a hole "magnet white": room.plastic("magnet white", (0.640, 0.620, 0.560), 0.3, 0.3), "pendant bulb": k.glow_mat("pendant bulb", GOLD, 34.0),
+        "magnet blue": room.plastic("magnet blue", (0.170, 0.340, 0.570), 0.3, 0.3), "magnet ochre": room.plastic("magnet ochre", (0.640, 0.420, 0.130), 0.35, 0.3), "magnet moss": room.plastic("magnet moss", (0.170, 0.290, 0.160), 0.3, 0.3),      # pale like the others: out of focus a dark one is a hole
+        "magnet white": room.plastic("magnet white", (0.640, 0.620, 0.560), 0.3, 0.3), "pendant bulb": k.glow_mat("pendant bulb", GOLD, 34.0),
         "enamel white": rr.glaze("enamel white", (0.640, 0.620, 0.550), (0.540, 0.520, 0.440), 0.14)})
 
 

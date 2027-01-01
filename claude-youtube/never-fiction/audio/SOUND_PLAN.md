@@ -87,6 +87,21 @@ public domain, popular Romanian carols among them, in any key and also in other 
 came too near to known tunes. Of these two, no eight notes in a row stand in any of them in a like rhythm; the longest run is seven. That
 covers what those collections hold, not every song that exists.
 
+The collections were only searched. Nothing of them is in the film or in this repository, and the search files (2.5 GB) are deleted.
+`audio/tools/tune_check/build.sh` fetches the same versions and builds them again (it is written from the commands that were used, but has not
+been run from start to end); `tunes_idx.py` and `pdmx_scan.py` beside it do the search.
+
+| Collection | From | What its makers say about the terms |
+| --- | --- | --- |
+| MelodyHub: 221,040 melodies, among them The Session, FolkWiki, the Dutch tune collections, Bach's chorales | huggingface.co, `sander-wood/melodyhub`, version fd08ed84, `train.jsonl` and `validation.jsonl` | MIT; "for research use only", they believe all of it to be in the public domain |
+| PDMX: 254,077 scores of MuseScore users, every part's top line (418,651 lines) | huggingface.co, `openmusic/pdmx`, version 1abcc481, `PDMX.tar.gz` (a mirror of zenodo.org/records/13763756) | each score is marked: 210,364 public domain, 43,713 CC0 |
+| Folk tunes with Romania and the Balkans | github.com, `syntithenai/abc2book`, version 962838a1, `abcresources` and `scrape` | the program is MIT; nothing is said about the tunes |
+| Essen folk songs | github.com, `ccarh/essen-folksong-collection`, version 2d0ca75e | CCARH's own licence: for academic use, not for commercial editions |
+| Christmas and Dutch songs | github.com, `AlexKetelaars/SMT-project-C-Christmasify`, version 5b919c7a, `datasets_original` | no licence named |
+| The scores inside music21 10.5.3 | pypi.org | the program is BSD; the scores have terms of their own |
+
+Together 267,998 melodies, 206,988 without copies, and the scores of PDMX beside them.
+
 ## The rooms
 
 Every shot has the sound of its place and light (`rooms` in `cues.json`; the first line that fits counts). At a cut one goes over into the

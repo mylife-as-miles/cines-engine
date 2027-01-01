@@ -34,12 +34,18 @@ OUT = os.environ.get("CAST_OUT", "/home/user/cast/out")
 SPEC = json.load(open(os.path.join(HERE, "cast", "cast_spec.json")))["characters"]
 
 
+def made(who, pose):
+    """The file of a person in a pose; where the pose was made again with real folds in the cloth, that one."""
+    folds = os.path.join(OUT, f"{who}-{pose}-folds.blend")
+    return folds if os.path.exists(folds) else os.path.join(OUT, f"{who}-{pose}.blend")
+
+
 def poses():
     """{who: [pose, ...]} of everybody who is finished."""
     have = {}
     for who in SPEC:
         for p in SPEC[who]["poses"]:
-            if os.path.exists(os.path.join(OUT, f"{who}-{p}.blend")):
+            if os.path.exists(made(who, p)):
                 have.setdefault(who, []).append(p)
     return have
 
@@ -126,7 +132,7 @@ class Person:
 
 
 def place(who, pose, at=None, loc=(0, 0, 0), turn=0.0, name=None):
-    path = os.path.join(OUT, f"{who}-{name or pose}.blend")
+    path = made(who, name or pose)
     if not os.path.exists(path):
         raise FileNotFoundError(f"{path} is not made yet (finished people: {poses()})")
     with bpy.data.libraries.load(path, link=False) as (src, dst):

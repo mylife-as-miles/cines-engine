@@ -45,13 +45,13 @@ def leap(a, b, c):
 
 def twice(q):
     """q: the leap at picture 1, 2, 3 ... Steady in a real movement; if only every p-th picture was drawn it leaps there and is still in between. Gives (p, the pictures between that show it) or None."""
-    q = np.asarray(q); k = np.arange(1, len(q) + 1)
+    q = np.asarray(q)
     for p in range(2, 9):
-        for o in range(p):
-            d = k % p == o
-            if d.sum() < 4: continue
-            there = np.interp(k, k[d], q[d]); m = ~d & (there > JUMP) & (k > k[d][0]) & (k < k[d][-1])
-            if m.sum() >= 6 and np.percentile(q[m] / there[m], 80) < .6: return p, k[m]
+        show = set()
+        for a in range(len(q) - 3 * p):                                 # four drawn pictures in a row that leap, all between them still: one or two alone may be a lamp that flickers
+            w = q[a:a + 3 * p + 1]; d = np.arange(len(w)) % p == 0
+            if w[d].min() > JUMP and np.percentile(w[~d] / np.interp(np.arange(len(w)), np.flatnonzero(d), w[d])[~d], 80) < .6: show.update((a + 1 + np.flatnonzero(~d)).tolist())
+        if show: return p, sorted(show)
     return None
 
 

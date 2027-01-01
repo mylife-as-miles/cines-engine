@@ -197,13 +197,6 @@ def friend_room(cam):
     street_window(-1.00, 0.55, 0.80, 2.10, -2.30 + 0.006, M["room gloss"], M["curtain"])
 
 
-def romania_table(cam):
-    """The homespun over the warm bowl, with her candle behind it: where it hangs free of the bowl the flame shines through. The lace at the window lets
-    the evening through its threads already (romania_table_room.lace_mat), the wax and the frost are true too."""
-    import romania_table_soft as soft
-    cloth("cover", 0.20, soft.COVER, soft.COVER, hem=0.009, uneven=0.35, slub=0.25)
-
-
 def suitcase_hall(cam):
     """The small lamp on the shelf."""
     shade("lamp_shade", seam=-150.0)
@@ -229,4 +222,4 @@ class Places(dict):
         return super().get(place, other) or (lambda cam: print(f"DETAIL through: nothing to do in {place}", flush=True))
 
 
-PLACES = Places({"her_kitchen": her_kitchen, "friend_room": friend_room, "romania_table": romania_table, "suitcase_hall": suitcase_hall, "teaching_lab": teaching_lab})
+PLACES = Places({"her_kitchen": her_kitchen, "friend_room": friend_room, "suitcase_hall": suitcase_hall, "teaching_lab": teaching_lab})
